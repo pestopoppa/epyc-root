@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 187
+      "open": 190
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-16",
-      "open": 76
+      "open": 77
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 219
+      "open": 222
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1934,7 +1934,7 @@
         "intake_48h": 0,
         "intake_7d": 8,
         "open_followup_backed": 28,
-        "open_intake_backed": 3,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-12",
@@ -2005,7 +2005,7 @@
         ]
       },
       "last_advanced": "2026-12-12",
-      "open": 31,
+      "open": 32,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2014,7 +2014,7 @@
       },
       "row_id": "INF-59",
       "state": "active",
-      "total": 192
+      "total": 193
     },
     "memory-program.md": {
       "archived_closed": 139,
@@ -2044,7 +2044,7 @@
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 19,
-        "open_intake_backed": 6,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -2090,7 +2090,7 @@
       },
       "last_advanced": "2026-12-18",
       "needs_owner": 25,
-      "open": 24,
+      "open": 26,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2102,7 +2102,7 @@
       },
       "row_id": "EVL-10",
       "state": "active",
-      "total": 187
+      "total": 189
     },
     "model-evaluation-queue.md": {
       "archived_closed": 134,
@@ -2133,7 +2133,7 @@
         "intake_48h": 2,
         "intake_7d": 2,
         "open_followup_backed": 19,
-        "open_intake_backed": 10,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -2192,7 +2192,7 @@
         ]
       },
       "last_advanced": "2026-12-18",
-      "open": 28,
+      "open": 29,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2204,7 +2204,7 @@
       },
       "row_id": "EVL-02",
       "state": "active",
-      "total": 194
+      "total": 195
     },
     "numa-placement-and-contention.md": {
       "archived_closed": 248,
@@ -2298,8 +2298,8 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 9,
-        "open_followup_backed": 8,
-        "open_intake_backed": 4,
+        "open_followup_backed": 7,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -2514,7 +2514,7 @@
         "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 35,
-        "open_intake_backed": 11,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -2636,7 +2636,7 @@
         ]
       },
       "last_advanced": "2026-12-18",
-      "open": 46,
+      "open": 47,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2645,7 +2645,7 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 259
+      "total": 260
     },
     "speculative-decoding.md": {
       "archived_closed": 336,
@@ -2800,7 +2800,7 @@
         "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 27,
-        "open_intake_backed": 12,
+        "open_intake_backed": 14,
         "recent_churns": [
           {
             "date": "2026-12-12",
@@ -2869,7 +2869,7 @@
         ]
       },
       "last_advanced": "2026-12-12",
-      "open": 37,
+      "open": 39,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2882,7 +2882,7 @@
       },
       "row_id": "INF-79",
       "state": "active",
-      "total": 189
+      "total": 191
     },
     "stack-lifecycle-program.md": {
       "archived_closed": 121,

@@ -1,0 +1,499 @@
+[
+  {
+    "day": "2026-12-11",
+    "id": "intake-3899",
+    "verdict": "worth_investigating",
+    "disp": "monitor",
+    "rel": "high",
+    "n_claims": 6,
+    "raw_kb": 1241,
+    "n_tables": 27,
+    "title": "Transformer-FSQ: Discrete Latents for Extreme KV-Cache Compression",
+    "unseen_own_links": [
+      "https://github.com/gkamradt/LLMTest_NeedleInAHaystack"
+    ]
+  },
+  {
+    "day": "2026-12-11",
+    "id": "intake-3903",
+    "verdict": "adopt_patterns",
+    "disp": "integrated",
+    "rel": "high",
+    "n_claims": 6,
+    "raw_kb": 215,
+    "n_tables": 14,
+    "title": "On Randomness in Agentic Evals",
+    "unseen_own_links": [
+      "https://github.com/ASSERT-KTH/agentic-evals-lab",
+      "https://github.com/ASSERT-KTH/vestige",
+      "https://huggingface.co/datasets/ASSERT-KTH/agentic-evals-artifacts"
+    ]
+  },
+  {
+    "day": "2026-12-12",
+    "id": "intake-3952",
+    "verdict": "not_applicable",
+    "disp": "declined",
+    "rel": "none",
+    "n_claims": 4,
+    "raw_kb": 687,
+    "n_tables": 18,
+    "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+    "unseen_own_links": [
+      "https://huggingface.co/datasets/Hongyang-Du/code-as-pixels"
+    ]
+  },
+  {
+    "day": "2026-12-12",
+    "id": "intake-3973",
+    "verdict": "worth_investigating",
+    "disp": "integrated",
+    "rel": "high",
+    "n_claims": 3,
+    "raw_kb": 150,
+    "n_tables": 2,
+    "title": "Understanding Data Movement in AMD Multi-GPU Systems with Infinity Fab",
+    "unseen_own_links": [
+      "https://github.com/KTH-ScaLab/multi-gpu-comm"
+    ]
+  },
+  {
+    "day": "2026-12-14",
+    "id": "intake-4018",
+    "verdict": "not_applicable",
+    "disp": "monitor",
+    "rel": "low",
+    "n_claims": 4,
+    "raw_kb": 899,
+    "n_tables": 14,
+    "title": "KVCC: Compiling KV Cache Optimizations into Production Inference Engin",
+    "unseen_own_links": [
+      "https://github.com/Zefan-Cai/R-KV",
+      "https://github.com/Infini-AI-Lab/vortex_torch",
+      "https://github.com/WeianMao/triattention",
+      "https://github.com/October2001/Awesome-KV-Cache-Compression",
+      "https://github.com/SalesforceAIResearch/Random-Attention",
+      "https://github.com/YaoJiayi/CacheBlend"
+    ]
+  },
+  {
+    "day": "2026-12-14",
+    "id": "intake-4023",
+    "verdict": "worth_investigating",
+    "disp": "integrated",
+    "rel": "medium",
+    "n_claims": 5,
+    "raw_kb": 873,
+    "n_tables": 4,
+    "title": "Qwen4-35B-A3B on One H100: A Deployment-Centric Analysis of a Hybrid L",
+    "unseen_own_links": [
+      "https://github.com/kr4ckhe4d/local-llm-benchmarks",
+      "https://huggingface.co/datasets/RyokoAI/ShareGPT52K"
+    ]
+  },
+  {
+    "day": "2026-12-14",
+    "id": "intake-4036",
+    "verdict": "worth_investigating",
+    "disp": "integrated",
+    "rel": "high",
+    "n_claims": 5,
+    "raw_kb": 509,
+    "n_tables": 28,
+    "title": "Guess-Verify-Refine: Data-Aware Top-K for Sparse-Attention Decoding on",
+    "unseen_own_links": [
+      "https://github.com/longcheng-nv/GVR_TopK_supplementaty_materials"
+    ]
+  },
+  {
+    "day": "2026-12-14",
+    "id": "intake-4041",
+    "verdict": "not_applicable",
+    "disp": "declined",
+    "rel": "low",
+    "n_claims": 2,
+    "raw_kb": 292,
+    "n_tables": 14,
+    "title": "CATS: Contextually-Aware Thresholding for Sparsity in LLMs",
+    "unseen_own_links": [
+      "https://github.com/ScalingIntelligence/CATS"
+    ]
+  },
+  {
+    "day": "2026-12-15",
+    "id": "intake-4064",
+    "verdict": "adopt_patterns",
+    "disp": "integrated",
+    "rel": "high",
+    "n_claims": 6,
+    "raw_kb": 894,
+    "n_tables": 26,
+    "title": "Removing Position Bias in Decision Models (Rev)",
+    "unseen_own_links": [
+      "https://huggingface.co/delip/Rev-gen1-mini",
+      "https://huggingface.co/delip/Rev-gen1-midi",
+      "https://huggingface.co/collections/delip/rev-gen1"
+    ]
+  },
+  {
+    "day": "2026-12-15",
+    "id": "intake-4073",
+    "verdict": "already_integrated",
+    "disp": "knowledge_only",
+    "rel": "medium",
+    "n_claims": 3,
+    "raw_kb": 2041,
+    "n_tables": 15,
+    "title": "AgentBench: Evaluating LLMs as Agents",
+    "unseen_own_links": [
+      "https://github.com/LAION-AI/Open-Assistant",
+      "https://github.com/dki-lab/Freebase-Setup"
+    ]
+  },
+  {
+    "day": "2026-12-15",
+    "id": "intake-4074",
+    "verdict": "already_integrated",
+    "disp": "knowledge_only",
+    "rel": "medium",
+    "n_claims": 3,
+    "raw_kb": 2490,
+    "n_tables": 17,
+    "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Enginee",
+    "unseen_own_links": [
+      "https://github.com/psf/requests"
+    ]
+  },
+  {
+    "day": "2026-12-15",
+    "id": "intake-4075",
+    "verdict": "already_integrated",
+    "disp": "knowledge_only",
+    "rel": "medium",
+    "n_claims": 3,
+    "raw_kb": 645,
+    "n_tables": 32,
+    "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversati",
+    "unseen_own_links": [
+      "https://github.com/microsoft/autogen",
+      "https://github.com/yoheinakajima/babyagi",
+      "https://github.com/chroma-core/chroma",
+      "https://github.com/guidance-ai/guidance",
+      "https://github.com/jerryjliu/llama_index",
+      "https://github.com/microsoft/semantic-kernel"
+    ]
+  },
+  {
+    "day": "2026-12-15",
+    "id": "intake-4076",
+    "verdict": "already_integrated",
+    "disp": "knowledge_only",
+    "rel": "low",
+    "n_claims": 3,
+    "raw_kb": 280,
+    "n_tables": 0,
+    "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+    "unseen_own_links": [
+      "https://github.com/joonspk-research/generative_agents"
+    ]
+  },
+  {
+    "day": "2026-12-15",
+    "id": "intake-4079",
+    "verdict": "adopt_patterns",
+    "disp": "integrated",
+    "rel": "high",
+    "n_claims": 5,
+    "raw_kb": 1357,
+    "n_tables": 21,
+    "title": "Reducing Order Sensitivity in Decision Models",
+    "unseen_own_links": [
+      "https://huggingface.co/avbiswas/bev-decider-0.4B",
+      "https://github.com/allebee/jevk5",
+      "https://github.com/TheoLeeCJ/SemIf-OpenJev",
+      "https://huggingface.co/jaredpalmer/kev-4b",
+      "https://huggingface.co/wfzyx/von",
+      "https://github.com/kshetrajna12/reflex"
+    ]
+  },
+  {
+    "day": "2026-12-15",
+    "id": "intake-4090",
+    "verdict": "worth_investigating",
+    "disp": "integrated",
+    "rel": "high",
+    "n_claims": 4,
+    "raw_kb": 459,
+    "n_tables": 39,
+    "title": "AlphaQ: Calibration-Free Bit Allocation for Mixture-of-Experts Quantiz",
+    "unseen_own_links": [
+      "https://github.com/Superone77/AlphaQ"
+    ]
+  },
+  {
+    "day": "2026-12-15",
+    "id": "intake-4113",
+    "verdict": "worth_investigating",
+    "disp": "monitor",
+    "rel": "high",
+    "n_claims": 4,
+    "raw_kb": 2865,
+    "n_tables": 43,
+    "title": "interwhen: A Generalizable Framework for Steering Reasoning Models wit",
+    "unseen_own_links": [
+      "https://huggingface.co/datasets/nlile/24-game"
+    ]
+  },
+  {
+    "day": "2026-12-16",
+    "id": "intake-4154",
+    "verdict": "worth_investigating",
+    "disp": "monitor",
+    "rel": "medium",
+    "n_claims": 1,
+    "raw_kb": 1054,
+    "n_tables": 24,
+    "title": "Proving and Improving the Platonic Representation Hypothesis with JEPA",
+    "unseen_own_links": [
+      "https://github.com/galilai-group/prh-proof",
+      "https://huggingface.co/spaces/galilai-group/prh_demo"
+    ]
+  },
+  {
+    "day": "2026-12-16",
+    "id": "intake-4155",
+    "verdict": "worth_investigating",
+    "disp": "knowledge_only",
+    "rel": "low",
+    "n_claims": 1,
+    "raw_kb": 429,
+    "n_tables": 46,
+    "title": "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architectur",
+    "unseen_own_links": [
+      "https://github.com/lucas-maes/le-wm"
+    ]
+  },
+  {
+    "day": "2026-12-16",
+    "id": "intake-4157",
+    "verdict": "worth_investigating",
+    "disp": "knowledge_only",
+    "rel": "low",
+    "n_claims": 1,
+    "raw_kb": 795,
+    "n_tables": 26,
+    "title": "H-JEPA: End-to-End Learning of Hierarchical World Models for Visual Pl",
+    "unseen_own_links": [
+      "https://github.com/kevinghst/H-JEPA"
+    ]
+  },
+  {
+    "day": "2026-12-16",
+    "id": "intake-4159",
+    "verdict": "worth_investigating",
+    "disp": "knowledge_only",
+    "rel": "low",
+    "n_claims": 1,
+    "raw_kb": 1424,
+    "n_tables": 125,
+    "title": "Counterfactual World Models: JEPAs That Reason About \"What If\"",
+    "unseen_own_links": [
+      "https://github.com/rbalestr-lab/stable-pretraining",
+      "https://github.com/galilai-group/counterfactual-WM",
+      "https://huggingface.co/spaces/galilai-group/cwm_demo"
+    ]
+  },
+  {
+    "day": "2026-12-16",
+    "id": "intake-4160",
+    "verdict": "worth_investigating",
+    "disp": "monitor",
+    "rel": "low",
+    "n_claims": 1,
+    "raw_kb": 467,
+    "n_tables": 25,
+    "title": "Short Hops, Long Plans: Training-Free Long-Horizon Planning with JEPA ",
+    "unseen_own_links": [
+      "https://github.com/TalOved1/Short_Hops_WM"
+    ]
+  },
+  {
+    "day": "2026-12-16",
+    "id": "intake-4167",
+    "verdict": "worth_investigating",
+    "disp": "integrated",
+    "rel": "high",
+    "n_claims": 3,
+    "raw_kb": 146,
+    "n_tables": 3,
+    "title": "Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference",
+    "unseen_own_links": [
+      "https://github.com/mit-han-lab/Quest"
+    ]
+  },
+  {
+    "day": "2026-12-17",
+    "id": "intake-4188",
+    "verdict": "worth_investigating",
+    "disp": "monitor",
+    "rel": "medium",
+    "n_claims": 3,
+    "raw_kb": 414,
+    "n_tables": 14,
+    "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+    "unseen_own_links": [
+      "https://github.com/haiquanlu/LoopMax",
+      "https://huggingface.co/collections/haiquanlu/loopmax"
+    ]
+  },
+  {
+    "day": "2026-12-17",
+    "id": "intake-4190",
+    "verdict": "adopt_patterns",
+    "disp": "monitor",
+    "rel": "medium",
+    "n_claims": 3,
+    "raw_kb": 1040,
+    "n_tables": 17,
+    "title": "The Cost of Pruning Looped Language Models",
+    "unseen_own_links": [
+      "https://github.com/wandb/looped_language_models"
+    ]
+  },
+  {
+    "day": "2026-12-17",
+    "id": "intake-4193",
+    "verdict": "worth_investigating",
+    "disp": "monitor",
+    "rel": "medium",
+    "n_claims": 6,
+    "raw_kb": 384,
+    "n_tables": 13,
+    "title": "Forgetting Is Affordable When Information Is Recoverable: Unbounded-Co",
+    "unseen_own_links": [
+      "https://huggingface.co/SII-YmMao/SpillKV"
+    ]
+  },
+  {
+    "day": "2026-12-17",
+    "id": "intake-4205",
+    "verdict": "adopt_patterns",
+    "disp": "integrated",
+    "rel": "medium",
+    "n_claims": 6,
+    "raw_kb": 1401,
+    "n_tables": 14,
+    "title": "In-Context Skill Libraries (ICSL): Training-Free Skill Learning from R",
+    "unseen_own_links": [
+      "https://github.com/TencentCloudADP/youtu-agent"
+    ]
+  },
+  {
+    "day": "2026-12-17",
+    "id": "intake-4208",
+    "verdict": "worth_investigating",
+    "disp": "monitor",
+    "rel": "medium",
+    "n_claims": 2,
+    "raw_kb": 786,
+    "n_tables": 12,
+    "title": "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
+    "unseen_own_links": [
+      "https://github.com/facebookresearch/ArtRL",
+      "https://huggingface.co/datasets/allenai/TMax-15K",
+      "https://huggingface.co/datasets/AweAI-Team/CalibForge",
+      "https://github.com/PrimeIntellect-ai/renderers",
+      "https://github.com/PrimeIntellect-ai/verifiers"
+    ]
+  },
+  {
+    "day": "2026-12-17",
+    "id": "intake-4218",
+    "verdict": "not_applicable",
+    "disp": "declined",
+    "rel": "low",
+    "n_claims": 3,
+    "raw_kb": 982,
+    "n_tables": 25,
+    "title": "Code Any Shape: Feedforward 3D Program Generation from a Single Image",
+    "unseen_own_links": [
+      "https://dyfcalid.github.io/code-any-shape",
+      "https://github.com/CadQuery/cadquery"
+    ]
+  },
+  {
+    "day": "2026-12-17",
+    "id": "intake-4220",
+    "verdict": "not_applicable",
+    "disp": "monitor",
+    "rel": "low",
+    "n_claims": 3,
+    "raw_kb": 444,
+    "n_tables": 48,
+    "title": "Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diff",
+    "unseen_own_links": [
+      "https://jusend.github.io/frame-attention",
+      "https://github.com/JusenD/FrameAttention"
+    ]
+  },
+  {
+    "day": "2026-12-18",
+    "id": "intake-4268",
+    "verdict": "not_applicable",
+    "disp": "monitor",
+    "rel": "low",
+    "n_claims": 3,
+    "raw_kb": 1301,
+    "n_tables": 156,
+    "title": "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heu",
+    "unseen_own_links": [
+      "https://github.com/rbalestr-lab/lejepa"
+    ]
+  },
+  {
+    "day": "2026-12-18",
+    "id": "intake-4269",
+    "verdict": "not_applicable",
+    "disp": "monitor",
+    "rel": "low",
+    "n_claims": 3,
+    "raw_kb": 2018,
+    "n_tables": 33,
+    "title": "Platonic Reasoning: Open-World Multimodal Reasoning Without Training o",
+    "unseen_own_links": [
+      "https://github.com/galilai-group/platonic-reasoning",
+      "https://huggingface.co/spaces/galilai-group/platonic-reasoning",
+      "https://huggingface.co/galilai-group"
+    ]
+  },
+  {
+    "day": "2026-12-18",
+    "id": "intake-4270",
+    "verdict": "not_applicable",
+    "disp": "declined",
+    "rel": "low",
+    "n_claims": 3,
+    "raw_kb": 1284,
+    "n_tables": 48,
+    "title": "Implicit Neural Tokenizers",
+    "unseen_own_links": [
+      "https://github.com/bminixhofer/implicit-neural-tokenizers",
+      "https://huggingface.co/collections/benjamin/implicit-neural-tokenizers",
+      "https://kellerjordan.github.io/posts/muon"
+    ]
+  },
+  {
+    "day": "2026-12-18",
+    "id": "intake-4271",
+    "verdict": "adopt_patterns",
+    "disp": "integrated",
+    "rel": "medium",
+    "n_claims": 4,
+    "raw_kb": 1316,
+    "n_tables": 38,
+    "title": "Looped Transformers: From Parameter Efficiency to Inference-Time Scali",
+    "unseen_own_links": [
+      "https://github.com/Mrkkew/Awesome-Loop-Transformers"
+    ]
+  }
+]

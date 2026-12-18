@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T16:24:54Z",
-  "head_sha": "0273e3dbc52bb196511aa94032e96f19987cae9b",
+  "generated_at": "2026-12-18T16:35:45Z",
+  "head_sha": "f2f1be82402380c199269042aec85e69ee5e7b7f",
   "inflow_summary": {
     "churn_48h": 21,
     "churn_7d": 123,
@@ -223,12 +223,12 @@
       "blocked_by": [],
       "closed": 164,
       "closed_in_file": 30,
-      "dispatchable": 28,
+      "dispatchable": 29,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 7,
-        "dep_blocked": 4,
+        "dep_blocked": 5,
         "inference_gated": 15,
         "operator_gated": 3
       },
@@ -257,7 +257,7 @@
         "intake_48h": 2,
         "intake_7d": 2,
         "open_followup_backed": 19,
-        "open_intake_backed": 10,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -317,7 +317,7 @@
       },
       "last_advanced": "2026-12-18",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 29,
+      "open": 30,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -430,12 +430,12 @@
       "blocked_by": [],
       "closed": 162,
       "closed_in_file": 23,
-      "dispatchable": 24,
+      "dispatchable": 26,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 2,
+        "dep_blocked": 4,
         "inference_gated": 15,
         "operator_gated": 8
       },
@@ -464,7 +464,7 @@
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 19,
-        "open_intake_backed": 6,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -510,7 +510,7 @@
       },
       "last_advanced": "2026-12-18",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 25,
+      "open": 27,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -1058,12 +1058,12 @@
       "blocked_by": [],
       "closed": 161,
       "closed_in_file": 23,
-      "dispatchable": 31,
+      "dispatchable": 32,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 3,
-        "dep_blocked": 15,
+        "dep_blocked": 16,
         "inference_gated": 9,
         "operator_gated": 4
       },
@@ -1092,7 +1092,7 @@
         "intake_48h": 0,
         "intake_7d": 8,
         "open_followup_backed": 28,
-        "open_intake_backed": 3,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-12",
@@ -1164,7 +1164,7 @@
       },
       "last_advanced": "2026-12-12",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 31,
+      "open": 32,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -1645,12 +1645,12 @@
       "blocked_by": [],
       "closed": 150,
       "closed_in_file": 29,
-      "dispatchable": 37,
+      "dispatchable": 39,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 19,
-        "dep_blocked": 3,
+        "dep_blocked": 5,
         "inference_gated": 14,
         "operator_gated": 3
       },
@@ -1679,7 +1679,7 @@
         "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 27,
-        "open_intake_backed": 12,
+        "open_intake_backed": 14,
         "recent_churns": [
           {
             "date": "2026-12-12",
@@ -1749,7 +1749,7 @@
       },
       "last_advanced": "2026-12-12",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 39,
+      "open": 41,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -1808,8 +1808,8 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 9,
-        "open_followup_backed": 8,
-        "open_intake_backed": 4,
+        "open_followup_backed": 7,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -2940,12 +2940,12 @@
       "blocked_by": [],
       "closed": 213,
       "closed_in_file": 28,
-      "dispatchable": 46,
+      "dispatchable": 47,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 2,
-        "dep_blocked": 9,
+        "dep_blocked": 10,
         "inference_gated": 23,
         "operator_gated": 12
       },
@@ -2974,7 +2974,7 @@
         "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 35,
-        "open_intake_backed": 11,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -3097,7 +3097,7 @@
       },
       "last_advanced": "2026-12-18",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 46,
+      "open": 47,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",

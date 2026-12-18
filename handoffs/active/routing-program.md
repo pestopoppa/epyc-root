@@ -342,6 +342,7 @@
 - [x] **HARNESS-KSTABLE-EARLY-STOP-1** [non-inference] Implement an offline K-Stable answer early-stop rule (halting once the same extracted answer appears k consecutive times) behind the repl_thinking_budget / thinking_budget_headroom path and evaluate tokens saved vs accuracy delta on frozen math/QA traces before enabling any live flag. — **DONE 2026-12-15 (`epyc-orchestrator@f7918ffa`, `epyc-inference-research@38636a361`, `data/neurips26/harness_kstable_early_stop_20261215.json`, `4/4` pytest + ruff):** Real persisted logs (`n=31`): `k=2/3/4` saved `24.9%/21.4%/18.7%` estimated tokens at `-6.45 pp` accuracy (`44.4%-66.7%` flip-after-k) -> **`CONDITIONAL`** (live flag held OFF); structured frozen corpus (`n=10`): `k=4` saved `11.7%` at `0.0 pp` loss (`GO`).
       · done when: Offline K-Stable early-stop prototype passes targeted pytest + ruff clean and files frozen math/QA trace replay reporting tokens saved vs accuracy delta across k in {2, 3, 4} with GO/DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261215-neurips26/d08.md`
+      · *(2026-12-18 audit erratum `G5`)*: Only Rev-gen1-nano has an official GGUF (10 Apache-2.0 HF repos nano..midi). Convert mini to GGUF locally, record SHA; add Rev-gen1-nano-GGUF (0.8B) low-cost CPU sidecar arm. Score each option in a separate request/slot: flat single-prompt llama.cpp is leaky joint/mask-only mode (+9-11 pp flips).
 
 ### Typed Decision Plane — one-pass typed decisions over the local stack
     - [ ] **TD-1d.0 — OWNER/OPERATOR: re-settle the acceptance.** Either re-run the 09-17 arms with a repeated
@@ -728,3 +729,12 @@
   - ✅ 2026-12-18 DONE (`epyc-orchestrator@a6be9fb1`, `orchestration/repl_memory/skill_bank.py`, `docs/design/skillbank-icsl-causal-prune-gate-20261218.md`, `tests/unit/test_skillbank_icsl_causal_gate.py`; `12/12` pytest PASS, `0` ruff): added `identify_icsl_prune_advisory(..., pick_opportunity_measured=None)` explicitly refusing low-pick prune decisions (`low_pick_status=refused_no_pick_opportunity`) under all-in prompting with zero measured picks while keeping `identify_icsl_prune_candidates` backwards-compatible, marked `replay_icsl_prune_ab` explicitly as `descriptive_cohort_filter` (`causal_evidence=False`, `selection_bias_caveat`), specified matched full-denominator later-window causal gate, automatic eviction remains OFF.
       · done when: Advisory guard refusing low-pick prune without pick opportunity, documented replay_icsl_prune_ab selection caveat, and full-denominator causal gate spec.
       · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d03.md`
+
+### Forensic Audit Recovery — 2026-12-18
+
+*Operator-approved 2026-12-18 via [research/deep-dives/audit-20261218/README.md](../../research/deep-dives/audit-20261218/README.md); 0 Colab G4-h added.*
+
+- [ ] **ROUTING-EMBED-DIST-SATURATION-CHECK-1** [non-inference] J5: Step 0 only: audit whether any live MemRL/SkillBank/AutoPilot component uses embedding distance as a multi-step progress/cost signal; 0 G4-h.
+      · done when: Record inspected symbols/configs with source SHAs and actual consumers. Stop if none uses this signal; any T5 waypoint planner remains gated on EVAL-FACTORIO-T5-VERIFIER-PILOT-1. No planner implementation in this audit.
+      · gate: none for step 0; EVAL-FACTORIO-T5-VERIFIER-PILOT-1 for any planner
+      · inputs: intake-4160; research/deep-dives/audit-20261218/README.md

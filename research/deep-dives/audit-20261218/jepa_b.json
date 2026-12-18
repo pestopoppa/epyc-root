@@ -1,0 +1,923 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "scope": "Stage2adversarialredive;reportonly,nohandoff/index/checkoutmutation",
+  "verdict": {
+    "intake-4269": "worth_investigating;overturnblanketnot_applicable",
+    "intake-4154": "worth_investigating;expandmechanismandlimits"
+  },
+  "key_claims": {
+    "intake-4269": [
+      {
+        "status": "confirmed_conditional",
+        "claim": "PVS selects text rewrite positives using held-out modal-to-distinct-text retrieval; final map fitting pairs are separate from hundreds of validation pairs.",
+        "evidence": "Sections3.1/4.1;Tables4/27"
+      },
+      {
+        "status": "confirmed_conditional",
+        "claim": "The imperfect-anchor theorem is conditional on population whitening, eigengaps and a spectral JEPA; it does not certify real LeJEPA or arbitrary ten-pair recovery.",
+        "evidence": "Sections2.1–2.3;AppendixA"
+      },
+      {
+        "status": "confirmed",
+        "claim": "Table 8 supplies explicit GPU and 16-core CPU latency and GPU memory, including photographs 1,935 ms/60.7 GB and physics CPU 13,288 ms.",
+        "evidence": "Table8"
+      },
+      {
+        "status": "confirmed",
+        "claim": "Fourteen evaluated domains include EEG, motion, audio, scientific images, physics, photo/video, molecules and proteins; native VLMs remain ahead on common photographs and sounds.",
+        "evidence": "Tables4,19–27"
+      },
+      {
+        "status": "confirmed_live_artifact",
+        "claim": "The 109M Wikipedia JEPA is publicly nested in photo captioner/search; the standalone wiki BERT-L has 334,092,288 weight scalars and is marketed as 335M.",
+        "evidence": "HFfiletrees+rangedSafeTensorsheaders"
+      },
+      {
+        "status": "confirmed_live_artifact",
+        "claim": "Both GitHub repos are MIT; component/data licenses differ. The direct public Wikipedia views dataset exists despite omission from the supplied listing. Table 8 benchmark code/results are absent from the inspected public tree.",
+        "evidence": "PinnedLICENSE/modelcards/treeandHFAPI"
+      }
+    ],
+    "intake-4154": [
+      {
+        "status": "confirmed_conditional",
+        "claim": "Equal-width population JEPAs align up to rotation under a shared positive kernel, injective world and unique optimum; the cutoff eigengap is essential.",
+        "evidence": "Theorem1/Proposition1;AppendixA"
+      },
+      {
+        "status": "narrowed",
+        "claim": "Improving means training with better positive views; no theorem retrofits arbitrary frozen LLM/audio/code spaces from ten pairs.",
+        "evidence": "Sections2–4"
+      },
+      {
+        "status": "narrowed",
+        "claim": "The 42× claim compares scored sample endpoints of 21.6M and 900M, not training time, token count or inference speed; earlier NTP checkpoints were not scored.",
+        "evidence": "Section4.2"
+      },
+      {
+        "status": "narrowed",
+        "claim": "The 109M alignment win depends on metric, readout, protocol and seeds. A fourth SIGReg seed scores .121 and lowers the four-seed mean to .168; downstream utility needs separate tests.",
+        "evidence": "Tables3,14–18"
+      },
+      {
+        "status": "confirmed",
+        "claim": "The unpaired geometry solver is more complex and variable than SVD. In one seed ten known pairs give R@1 .32 with this solver versus about .01 for direct rotation.",
+        "evidence": "AppendixC"
+      },
+      {
+        "status": "not_established",
+        "claim": "No direct guarantee establishes speculative-head reuse, embedding-store continuity, phone quantization, OCR, exact coordinates or code behavior.",
+        "evidence": "Scopeauditandliveconsumercomparison"
+      }
+    ]
+  },
+  "claim_anchors": [
+    {
+      "intake_id": "intake-4269",
+      "locator": "Section 2.1",
+      "quote": "No number of pairs and no supervision recovers the part of the anchor that the target modality cannot predict.",
+      "char_start": 26453,
+      "char_end": 26563,
+      "length_chars": 110,
+      "quote_sha256": "18e9d3a896604dc650f3cf91db017fdf6601c8af2013c3af498890c7a203dd0e",
+      "source_revision": "https://arxiv.org/html/2611.41696v1",
+      "source_text_sha256": "4d533ec38ada854a968a6cfca3c43d6a795d04bc0762c535e7895b50e72d3caa",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4269",
+      "locator": "Appendix C.1",
+      "quote": "Section 2.3 (iv) bounds only the estimate of R R itself, not this proxy.",
+      "char_start": 155356,
+      "char_end": 155428,
+      "length_chars": 72,
+      "quote_sha256": "db420210b7cc6a2e66f4097bc796892ff4bd4c53c30f19fc62300cf11fc10b0c",
+      "source_revision": "https://arxiv.org/html/2611.41696v1",
+      "source_text_sha256": "4d533ec38ada854a968a6cfca3c43d6a795d04bc0762c535e7895b50e72d3caa",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4269",
+      "locator": "Section 3.2",
+      "quote": "This prompt reaches an R@1 of .309 against .246 for the oracle, in every seed.",
+      "char_start": 43757,
+      "char_end": 43835,
+      "length_chars": 78,
+      "quote_sha256": "6cb85ab109ad893816a38b2c8971bd907eed8ccf2b2a5e4c0e6d290361c9f9eb",
+      "source_revision": "https://arxiv.org/html/2611.41696v1",
+      "source_text_sha256": "4d533ec38ada854a968a6cfca3c43d6a795d04bc0762c535e7895b50e72d3caa",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4269",
+      "locator": "Section 4.3",
+      "quote": "the corpus holds 21,000 descriptions but only 1,266 distinct texts, which describe 147 configurations.",
+      "char_start": 79625,
+      "char_end": 79727,
+      "length_chars": 102,
+      "quote_sha256": "7cee87f10162dbb45944bbfac436446bd8e14c6e95d509227eaf7c1a35c3feb9",
+      "source_revision": "https://arxiv.org/html/2611.41696v1",
+      "source_text_sha256": "4d533ec38ada854a968a6cfca3c43d6a795d04bc0762c535e7895b50e72d3caa",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4269",
+      "locator": "Appendix E.2",
+      "quote": "On simulations, every selection labels all seven systems, whereas the first random draw labels only four of them",
+      "char_start": 186866,
+      "char_end": 186978,
+      "length_chars": 112,
+      "quote_sha256": "a1442363fd17075f73941e44856593f46af118558e09810de58cb50447840ec5",
+      "source_revision": "https://arxiv.org/html/2611.41696v1",
+      "source_text_sha256": "4d533ec38ada854a968a6cfca3c43d6a795d04bc0762c535e7895b50e72d3caa",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4269",
+      "locator": "Appendix E.2",
+      "quote": "Captioning by retrieval runs on 16 CPU cores in under a second, except for physical simulations, whose encoder has 1.3B parameters.",
+      "char_start": 188122,
+      "char_end": 188253,
+      "length_chars": 131,
+      "quote_sha256": "85a55402b561a7cd9974ef42bd6c4201947efa72b8df921844854e1e7433c2b0",
+      "source_revision": "https://arxiv.org/html/2611.41696v1",
+      "source_text_sha256": "4d533ec38ada854a968a6cfca3c43d6a795d04bc0762c535e7895b50e72d3caa",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4269",
+      "locator": "Appendix F",
+      "quote": "With 100 pairs, the pairs’ own descriptions suffice.",
+      "char_start": 204667,
+      "char_end": 204719,
+      "length_chars": 52,
+      "quote_sha256": "d93215d7e1f4baa3d924aa8c917d205f16fc181c3f0be1953af5417f992a9af8",
+      "source_revision": "https://arxiv.org/html/2611.41696v1",
+      "source_text_sha256": "4d533ec38ada854a968a6cfca3c43d6a795d04bc0762c535e7895b50e72d3caa",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4269",
+      "locator": "Appendix H",
+      "quote": "gpt-oss-120b writes the open questions and their references. gpt-oss-120b is also one of the two judges and our best reader.",
+      "char_start": 219495,
+      "char_end": 219619,
+      "length_chars": 124,
+      "quote_sha256": "9d237538d0cf2e718e88e480f0c6ad865c10ba8d86d10481d73bf543dbd4843f",
+      "source_revision": "https://arxiv.org/html/2611.41696v1",
+      "source_text_sha256": "4d533ec38ada854a968a6cfca3c43d6a795d04bc0762c535e7895b50e72d3caa",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4154",
+      "locator": "Section 2.1",
+      "quote": "in this idealized JEPA setting–one finite world rendered injectively, shared positives, population optima, and minimizers unique up to rotation–the PRH becomes a theorem, for images and texts as for any other set of modalities.",
+      "char_start": 15894,
+      "char_end": 16121,
+      "length_chars": 227,
+      "quote_sha256": "6c6d02d96a961f32593fdada8157299405a76454b3fc5cd38bd608774cc660c6",
+      "source_revision": "https://arxiv.org/html/2610.39302v1",
+      "source_text_sha256": "80f015909d209297e2935b9f05f2e2bcdf3f5a634c312517a9b1b369c20cf79d",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4154",
+      "locator": "Section 2.2",
+      "quote": "When the two embedding dimensions differ (768 for DINOv2, 384 for our text JEPA) we fit a linear map with orthonormal rows, a case the theory does not cover",
+      "char_start": 22249,
+      "char_end": 22405,
+      "length_chars": 156,
+      "quote_sha256": "bafe26339a723d689fe5ebd332f8f9b637737da229868752ae64bb665ff304a8",
+      "source_revision": "https://arxiv.org/html/2610.39302v1",
+      "source_text_sha256": "80f015909d209297e2935b9f05f2e2bcdf3f5a634c312517a9b1b369c20cf79d",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4154",
+      "locator": "Section 2.4",
+      "quote": "Section 2.3 assumes one encoder and a kernel on one space, so this is a prediction to test rather than a corollary–which we do next.",
+      "char_start": 37068,
+      "char_end": 37200,
+      "length_chars": 132,
+      "quote_sha256": "c021fcc04a7286e3c452ac1c9c83c4205875034ea4e0dee38a4177cf38d27541",
+      "source_revision": "https://arxiv.org/html/2610.39302v1",
+      "source_text_sha256": "80f015909d209297e2935b9f05f2e2bcdf3f5a634c312517a9b1b369c20cf79d",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4154",
+      "locator": "Section 4.2",
+      "quote": "the alignment that next-token prediction reaches after 900M samples (.111, the texts of 940M images; we scored no earlier next-token checkpoint)",
+      "char_start": 57136,
+      "char_end": 57280,
+      "length_chars": 144,
+      "quote_sha256": "d15e758e2fa68dd6a6aa78857281347b7c5d0387d59d5a00c29039eb1711c2dd",
+      "source_revision": "https://arxiv.org/html/2610.39302v1",
+      "source_text_sha256": "80f015909d209297e2935b9f05f2e2bcdf3f5a634c312517a9b1b369c20cf79d",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4154",
+      "locator": "Section 4.3",
+      "quote": "A fourth seed, trained with twice the effective SIGReg weight, reaches only .121 on WIT, after which we kept the first seed’s weight for the others; all four seeds average .168, still above every language model ( Appendix C ).",
+      "char_start": 59565,
+      "char_end": 59791,
+      "length_chars": 226,
+      "quote_sha256": "1514d28483a6adb628cc786565cb5cf56e013ed79d7e72a24ad0a534857803d8",
+      "source_revision": "https://arxiv.org/html/2610.39302v1",
+      "source_text_sha256": "80f015909d209297e2935b9f05f2e2bcdf3f5a634c312517a9b1b369c20cf79d",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4154",
+      "locator": "Section 5.1",
+      "quote": "an unconstrained linear map gains a little on Flickr (CIDEr .531 against .504, web-pretrained decoder, beam 3) but loses a fifth on COCO (.635 against .802), and a two-layer MLP loses on both (.498 and .585)",
+      "char_start": 67197,
+      "char_end": 67404,
+      "length_chars": 207,
+      "quote_sha256": "8f179b914a985d418b2f0aa836eeab98a8843698877aadad272a1af00bb4d2a5",
+      "source_revision": "https://arxiv.org/html/2610.39302v1",
+      "source_text_sha256": "80f015909d209297e2935b9f05f2e2bcdf3f5a634c312517a9b1b369c20cf79d",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4154",
+      "locator": "Section 7",
+      "quote": "Paired information thus enters through the definition of positives, one fitted linear map and, on Recap, captioner-generated texts, never through a cross-modal loss.",
+      "char_start": 79433,
+      "char_end": 79598,
+      "length_chars": 165,
+      "quote_sha256": "837c5f73b288c4f5ec6826197fad3eeb18a2d6d30f4fd169b8dd2c236596eeb3",
+      "source_revision": "https://arxiv.org/html/2610.39302v1",
+      "source_text_sha256": "80f015909d209297e2935b9f05f2e2bcdf3f5a634c312517a9b1b369c20cf79d",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    },
+    {
+      "intake_id": "intake-4154",
+      "locator": "Appendix C, pair-free alignment",
+      "quote": "given 10 known pairs, the same method reaches R@1 .32 with the good-view JEPA (one seed), against about .01 for Procrustes on those 10 pairs and .067 for CLIP’s text encoder.",
+      "char_start": 157428,
+      "char_end": 157602,
+      "length_chars": 174,
+      "quote_sha256": "f8b77a0972b3d99085056e59c2d074776a6f84e963cef07a0d5caf24577f59d5",
+      "source_revision": "https://arxiv.org/html/2610.39302v1",
+      "source_text_sha256": "80f015909d209297e2935b9f05f2e2bcdf3f5a634c312517a9b1b369c20cf79d",
+      "verified_substring": true,
+      "complete_word_boundary": true
+    }
+  ],
+  "proposed_tasks": [
+    {
+      "id": "T1",
+      "title": "Future embedding-upgrade continuity on copied stores",
+      "owner_handoff": "handoffs/active/memory-program.md",
+      "consumers": [
+        "handoffs/active/routing-program.md",
+        "REPL-EMB-2.x"
+      ],
+      "status": "stage2_candidate_not_filed",
+      "calibration_pairs": [
+        10,
+        30,
+        100,
+        300,
+        1000
+      ],
+      "heldout_queries": 1000,
+      "controls": [
+        "oldincumbent",
+        "fullnewreembed",
+        "unaligned",
+        "meanshift",
+        "shuffled",
+        "ranklimitedProcrustes",
+        "ridge"
+      ],
+      "acceptance": [
+        "paired95%LBnDCGdelta_vs_fullnew>=-.01",
+        "routeaccuracyLB>=-1pp",
+        "noincreasedcriticalmisscount",
+        "adapterp95<=1msondeclared4cores",
+        "measuredupdatecost>=2xcheaper",
+        "meetincumbentquality"
+      ],
+      "stop_rules": [
+        "leakage/provenance/fallbackmismatch",
+        "shuffledcontrolparity",
+        "fixed1000endpointwideCI=INCONCLUSIVE",
+        "collectionover2CPUh0GPUhrequiresseparatecostedwindow"
+      ],
+      "budget": "CPUfirst0Colab;preservecurrentcanonicalEG2migration"
+    },
+    {
+      "id": "T2",
+      "title": "Timestamped macOS screen event/retrieval sidecar",
+      "owner_handoff": "handoffs/active/speech-and-multimodal.md",
+      "existing_task": "SPEECH-MACOS-DESKTOP-AGENT-DRYRUN-1",
+      "consumers": [
+        "handoffs/active/context-and-token-economy.md"
+      ],
+      "status": "stage2_candidate_not_filed",
+      "calibration_transitions": 200,
+      "heldout_transitions": 1000,
+      "critical_test_events_min": 200,
+      "controls": [
+        "everyframeVLM",
+        "pixeldiff/phash",
+        "CLIP",
+        "smallanchorlinearclassifier",
+        "anchor_generictextmap",
+        "anchorJEPAmap"
+      ],
+      "acceptance": [
+        "zeroaditionalcriticalmisses",
+        "VLMcallsreduced>=30%",
+        "paired95%walltimesavingLB>0",
+        "tagF1LBdelta>=-.02",
+        "4corep95<=100ms",
+        "selectedsidecarRSS<=512MiB"
+      ],
+      "stop_rules": [
+        "halfway>=2criticalmisses",
+        "CPUduty>20%",
+        "simplebaselineParetoDominates",
+        "noeligiblemacrecordings=awaitexistingrealmacdryrun"
+      ],
+      "budget": "0Colab;noactions;phoneexportonlyafterwin"
+    },
+    {
+      "id": "T3",
+      "title": "Environmental audio tagging with frozen anchor and cheap label maps",
+      "owner_handoff": "handoffs/active/speech-and-multimodal.md",
+      "existing_consumer": "M18audio-understanding",
+      "consumers": [
+        "handoffs/active/memory-program.md"
+      ],
+      "status": "stage2_candidate_not_filed",
+      "calibration_clips": 300,
+      "heldout_clips": 1000,
+      "pair_counts": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "controls": [
+        "directlinearclassifier",
+        "nearestprototype",
+        "energyVAD",
+        "generictextmap",
+        "Platonicmap",
+        "existingaudioVLMifapproved"
+      ],
+      "acceptance": [
+        "paired95%macroF1gainLB>=.02_vs_bestsimple",
+        "rareclassrecallloss<=5pp",
+        "unknownFPR<=5%",
+        "rawaudioCPU4core<=1sorMI210<=100ms<=2GB"
+      ],
+      "stop_rules": [
+        "halfwaygainupperCI<=0",
+        "rareclasscoverageinvalid",
+        "fit<=1CPUh/GPUeval<=30mincap",
+        "fixedNwideCI=INCONCLUSIVE"
+      ],
+      "budget": "0Colab;nopvstraining;noreplacementASR/TTS"
+    }
+  ],
+  "expansion_urls": [
+    {
+      "url": "https://github.com/galilai-group/platonic-reasoning",
+      "kind": "companion",
+      "reason": "Pin the implementation, missing benchmark-source gap, release loaders/maps, licensing and reproducibility environments."
+    },
+    {
+      "url": "https://github.com/galilai-group/prh-proof",
+      "kind": "companion",
+      "reason": "Executable theorem/fit checks and the precise earlier Recap/decoder recipe; distinct from the paper."
+    },
+    {
+      "url": "https://huggingface.co/galilai-group/platonic-captioner-photo",
+      "kind": "checkpoint",
+      "reason": "Nested public109M JEPA, decoder/map licenses and83k-pair configuration."
+    },
+    {
+      "url": "https://huggingface.co/galilai-group/platonic-search-photo",
+      "kind": "checkpoint",
+      "reason": "Feature-only retrieval loader, published maps and matching109M nested encoder."
+    },
+    {
+      "url": "https://huggingface.co/galilai-group/platonic-reasoner-physics",
+      "kind": "checkpoint",
+      "reason": "100-pair ridge,7-system corpus, Walrusdependency and full-pipeline cost boundary."
+    },
+    {
+      "url": "https://huggingface.co/datasets/galilai-group/platonic-views-wikipedia-10m",
+      "kind": "dataset",
+      "reason": "Public10M-view dataset absent from suppliedorglist; share-alike data and exacttraininginputs."
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.09411v3",
+      "kind": "method",
+      "reason": "Shared Geometry As A Rosetta Stone (Schnaus et al.), live arXiv v3; separates simple SVD from coarse initialization and Wasserstein Procrustes refinement."
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.25252v1",
+      "kind": "adversarial",
+      "reason": "Persistent Representational Misalignment: test intrinsic/shared-information limits and induceddownstreamfailures."
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.27252v1",
+      "kind": "adversarial",
+      "reason": "Structure over Geometry: relational-neighbor agreement need not imply distance/isometry needed forrotation."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.12869v1",
+      "kind": "adversarial",
+      "reason": "Closer Look: width/depth,captionquality andunimodalbaseline calibration of alignmentmetrics."
+    }
+  ],
+  "missed_by_d07": [
+    {
+      "location": "Dec18d07/intake4269",
+      "type": "false",
+      "issue": "No hardware numbers",
+      "correction": "ExactTable8latency/memory/ratios;no localZen5measurement is narrower truecaveat"
+    },
+    {
+      "location": "Dec18d07/M4handoffs",
+      "type": "false",
+      "issue": "No non-text modality workload",
+      "correction": "LivevisionOCRspeechCLIPsearchvideo/macOSscreenseams"
+    },
+    {
+      "location": "Dec18d07Portability",
+      "type": "overgeneralization",
+      "issue": "Trivially CPU",
+      "correction": "Mapcheap;anchorsCPU393–730msaudio/13288msphysics/14962mssatellite"
+    },
+    {
+      "location": "Dec18d07",
+      "type": "omission",
+      "issue": "Benchmarktables/domains/controlsgone",
+      "correction": "28reasoningtables/14domainsre-read;completeinventoryincluded"
+    },
+    {
+      "location": "Dec18d07Expansion",
+      "type": "omission",
+      "issue": "Noexpansionwarranted",
+      "correction": "Companionrepos/HFmodels,datasetandadversarialsources"
+    },
+    {
+      "location": "intake4269authors",
+      "type": "false_metadata",
+      "issue": "Unknown",
+      "correction": "RandallBalestriero/YannLeCun"
+    },
+    {
+      "location": "intake4269claim0",
+      "type": "missing_conditions",
+      "issue": "Unqualifiedboundattainment",
+      "correction": "Finitepopulationwhitenedspectralsetting/held-outproxycaveat"
+    },
+    {
+      "location": "Dec18d07tenpairs",
+      "type": "missing_budget",
+      "issue": "Only10pairsimplied",
+      "correction": "Hundredsvalidation,shippedphoto82783physics100,geometrysolver"
+    },
+    {
+      "location": "Dec16intake4154",
+      "type": "omission",
+      "issue": "Only1anchorandduplicatedtechnique",
+      "correction": "Theorem2–4NTPGLgauge,spectralgap,all18tables"
+    },
+    {
+      "location": "Dec16d08monitor",
+      "type": "unverified_absence",
+      "issue": "Waitforcheckpoint/pairedviews",
+      "correction": "Companioncode/liveartifactstatusnotinspected;currentnestedweightsavailable"
+    },
+    {
+      "location": "Dec16d08vsDec18d07",
+      "type": "contradiction",
+      "issue": "CLIPconsumerfoundthenignored",
+      "correction": "Existingvisionsearchisrealbaseline"
+    },
+    {
+      "location": "Bothdives",
+      "type": "omission",
+      "issue": "Rankandactiveselection",
+      "correction": "Centered10pairsrank9,TypiClustcoverage/rareclassfailures"
+    },
+    {
+      "location": "Bothdives",
+      "type": "omission",
+      "issue": "RelatedPlatonictechniques",
+      "correction": "IntraLLMactivationpatch/interLLMreadout/donorpretrainingdistinct"
+    },
+    {
+      "location": "Bothdives",
+      "type": "omission",
+      "issue": "Metricandnegativecontrols",
+      "correction": "No-input,samesystem,OOD,sensitivity,42xdenominators"
+    },
+    {
+      "location": "Bothdives",
+      "type": "omission",
+      "issue": "Device/artifactreadiness",
+      "correction": "Nested109M,standalone335M,licenses,missingbench,phoneunknown"
+    },
+    {
+      "location": "Dec18M4",
+      "type": "overgeneralization",
+      "issue": "Zero serving levers",
+      "correction": "Nodirectkernelknob,butretrieval/gating/continuitycandidateconsumers"
+    }
+  ],
+  "source_raw_sha256": {
+    "4269": "39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8",
+    "4154": "9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014"
+  },
+  "source_text_sha256": {
+    "4269": "4d533ec38ada854a968a6cfca3c43d6a795d04bc0762c535e7895b50e72d3caa",
+    "4154": "80f015909d209297e2935b9f05f2e2bcdf3f5a634c312517a9b1b369c20cf79d"
+  },
+  "github_tree_revisions": {
+    "platonic-reasoning": "214d2d8e9025b4cea17d89783381f972a8bfdb9d",
+    "prh-proof": "5f660895d370083eeecb6a8da86407835cf50ceb"
+  },
+  "benchmark_table_inventory": {
+    "4269": [
+      {
+        "number": 1,
+        "anchor": "S3.T1",
+        "rows": 11
+      },
+      {
+        "number": 2,
+        "anchor": "S3.T2",
+        "rows": 5
+      },
+      {
+        "number": 3,
+        "anchor": "S3.T3",
+        "rows": 21
+      },
+      {
+        "number": 4,
+        "anchor": "S4.T4",
+        "rows": 17
+      },
+      {
+        "number": 5,
+        "anchor": "S4.T5",
+        "rows": 8
+      },
+      {
+        "number": 6,
+        "anchor": "S4.T6",
+        "rows": 18
+      },
+      {
+        "number": 7,
+        "anchor": "S4.T7",
+        "rows": 6
+      },
+      {
+        "number": 8,
+        "anchor": "A5.T8",
+        "rows": 16
+      },
+      {
+        "number": 9,
+        "anchor": "A6.T9",
+        "rows": 10
+      },
+      {
+        "number": 10,
+        "anchor": "A6.T10",
+        "rows": 3
+      },
+      {
+        "number": 11,
+        "anchor": "A6.T11",
+        "rows": 7
+      },
+      {
+        "number": 12,
+        "anchor": "A6.T12",
+        "rows": 6
+      },
+      {
+        "number": 13,
+        "anchor": "A7.T13",
+        "rows": 14
+      },
+      {
+        "number": 14,
+        "anchor": "A10.T14",
+        "rows": 17
+      },
+      {
+        "number": 15,
+        "anchor": "A10.T15",
+        "rows": 27
+      },
+      {
+        "number": 16,
+        "anchor": "A10.T16",
+        "rows": 49
+      },
+      {
+        "number": 17,
+        "anchor": "A10.T17",
+        "rows": 5
+      },
+      {
+        "number": 18,
+        "anchor": "A10.T18",
+        "rows": 18
+      },
+      {
+        "number": 19,
+        "anchor": "A10.T19",
+        "rows": 45
+      },
+      {
+        "number": 20,
+        "anchor": "A10.T20",
+        "rows": 32
+      },
+      {
+        "number": 21,
+        "anchor": "A10.T21",
+        "rows": 27
+      },
+      {
+        "number": 22,
+        "anchor": "A10.T22",
+        "rows": 26
+      },
+      {
+        "number": 23,
+        "anchor": "A10.T23",
+        "rows": 14
+      },
+      {
+        "number": 24,
+        "anchor": "A10.T24",
+        "rows": 15
+      },
+      {
+        "number": 25,
+        "anchor": "A10.T25",
+        "rows": 55
+      },
+      {
+        "number": 26,
+        "anchor": "A11.T26",
+        "rows": 9
+      },
+      {
+        "number": 27,
+        "anchor": "A11.T27",
+        "rows": 15
+      },
+      {
+        "number": 28,
+        "anchor": "A12.T28",
+        "rows": 211
+      }
+    ],
+    "4154": [
+      {
+        "number": 1,
+        "anchor": "S3.T1",
+        "rows": 7
+      },
+      {
+        "number": 2,
+        "anchor": "S3.T2",
+        "rows": 25
+      },
+      {
+        "number": 3,
+        "anchor": "S4.T3",
+        "rows": 9
+      },
+      {
+        "number": 4,
+        "anchor": "S5.T4",
+        "rows": 11
+      },
+      {
+        "number": 5,
+        "anchor": "A3.T5",
+        "rows": 6
+      },
+      {
+        "number": 6,
+        "anchor": "A3.T6",
+        "rows": 11
+      },
+      {
+        "number": 7,
+        "anchor": "A3.T7",
+        "rows": 10
+      },
+      {
+        "number": 8,
+        "anchor": "A3.T8",
+        "rows": 23
+      },
+      {
+        "number": 9,
+        "anchor": "A3.T9",
+        "rows": 11
+      },
+      {
+        "number": 10,
+        "anchor": "A3.T10",
+        "rows": 16
+      },
+      {
+        "number": 11,
+        "anchor": "A3.T11",
+        "rows": 17
+      },
+      {
+        "number": 12,
+        "anchor": "A3.T12",
+        "rows": 16
+      },
+      {
+        "number": 13,
+        "anchor": "A3.T13",
+        "rows": 9
+      },
+      {
+        "number": 14,
+        "anchor": "A3.T14",
+        "rows": 16
+      },
+      {
+        "number": 15,
+        "anchor": "A3.T15",
+        "rows": 11
+      },
+      {
+        "number": 16,
+        "anchor": "A3.T16",
+        "rows": 13
+      },
+      {
+        "number": 17,
+        "anchor": "A3.T17",
+        "rows": 20
+      },
+      {
+        "number": 18,
+        "anchor": "A3.T18",
+        "rows": 11
+      }
+    ]
+  },
+  "table8": [
+    {
+      "domain": "EEG",
+      "gpu_ms": 26,
+      "cpu_16core_ms": 32,
+      "gpu_GB": 0.2
+    },
+    {
+      "domain": "Wristmotion",
+      "gpu_ms": 6,
+      "cpu_16core_ms": 12,
+      "gpu_GB": 0.2
+    },
+    {
+      "domain": "Lungsounds",
+      "gpu_ms": 23,
+      "cpu_16core_ms": 393,
+      "gpu_GB": 1.3
+    },
+    {
+      "domain": "Birdcalls",
+      "gpu_ms": 47,
+      "cpu_16core_ms": 617,
+      "gpu_GB": 1.3
+    },
+    {
+      "domain": "Insectfrog",
+      "gpu_ms": 49,
+      "cpu_16core_ms": 730,
+      "gpu_GB": 1.3
+    },
+    {
+      "domain": "Physics",
+      "gpu_ms": 194,
+      "cpu_16core_ms": 13288,
+      "gpu_GB": 5.0
+    },
+    {
+      "domain": "Satellite3Bdecoder",
+      "gpu_ms": 829,
+      "cpu_16core_ms": 14962,
+      "gpu_GB": 13.2
+    },
+    {
+      "domain": "Photo7Bdecoder",
+      "gpu_ms": 1935,
+      "cpu_16core_ms": null,
+      "gpu_GB": 60.7
+    }
+  ],
+  "limitations": [
+    "paperreportednumbersnotlocallyreproduced",
+    "benchmarksourceabsentfrompublictree",
+    "noMI210EPYCColabPixelruntimeperformanceverified",
+    "Stage3/4notfiled",
+    "threeadversarialexpansionsabstractonly"
+  ],
+  "report_path": "/mnt/raid0/llm/tmp/audit-20261218/jepa_b_report.md",
+  "artifact_revisions": {
+    "physics": "341970240d2d6318598bb3b99648af5d8bdabfee",
+    "photo_captioner": "c93499dfd07fc19c03469074216d9ae26f409f39",
+    "wiki_bert_l": "349abdb3fbaf2e26e82b1d5145f4d86927917281",
+    "photo_search": "ac05ed8f299f0e3e50aaf66d52acf3765b61c875",
+    "vqa": "3a238023c5b27cff713640bde66e057b33e7df30",
+    "wiki_views_dataset": "dcef4ef44d83f9782fccb548b0358e06743a467e",
+    "reasoning_space": "40d5f4923bd76207c6b4686ee5315a9acecfbea8",
+    "proof_space": "0200beade7cc9823f12cb73cd20ca68ec9d6b8ad"
+  },
+  "artifact_details": {
+    "base_jepa": {
+      "parameters": 108891648,
+      "dtype": "F32",
+      "bytes": 435588776,
+      "license": "MIT",
+      "path": "text_jepa/model.safetensors",
+      "weight_sha256": "9b53aee225a56aec1339e011cb2fd53ce34b88f17b56a070d02b12f9722d83c8"
+    },
+    "wiki_bert_l": {
+      "parameters": 334092288,
+      "bytes": 1336413848,
+      "license": "Apache-2.0"
+    },
+    "views_dataset": {
+      "rows": 10000000,
+      "parquet_shards": 40,
+      "bytes": 4343226941,
+      "license": "CC-BY-SA-4.0"
+    },
+    "photo_rotation": {
+      "bytes": 81901792,
+      "dtype": "F64",
+      "shape": [
+        13312,
+        768
+      ],
+      "fit_pairs": 82783
+    },
+    "physics_map": {
+      "bytes": 1459736,
+      "dtype": "F64",
+      "shape": [
+        1408,
+        384
+      ],
+      "fit_pairs": 100
+    }
+  },
+  "validation": {
+    "result": "PASS",
+    "report_lines": 286,
+    "complete_table_counts": {
+      "intake-4269": 28,
+      "intake-4154": 18
+    },
+    "whole_word_quote_counts": {
+      "intake-4269": 8,
+      "intake-4154": 8
+    },
+    "quotes_python_verified": true,
+    "report_sha256": "c03572718e4f6a2bd05cb2f9746183f54f16d54ae0619ed45804e014c9acae89"
+  }
+}

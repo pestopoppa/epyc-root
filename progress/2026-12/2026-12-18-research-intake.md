@@ -31,3 +31,9 @@
 1. `HIP-TOPK-MOE-BITPACK-SHUFFLE-1` (`kernel-champion-and-promotion.md`, v14 `topk-moe.cu`)
 2. `QUANT-ATOMICCHAT-AD-V2-KLD-1` (`quantization-and-low-bit.md`, MTP-capable `AD-Q4_K_M-v2` KLD vs `:8070`, cc `S2` for offline BF16/KLD if run on CPU)
 3. `LLAMA-LFM3-ARCH-FORWARD-PORT-PLAN-1` (`kernel-champion-and-promotion.md`, experimental `lfm3` forward-port + CPU/MI210 parity smoke, cc `S2` CPU leg)
+
+### 2026-12-18T16:35:02Z — Operator-approved forensic audit [B]
+
+[A] f2f1be824 shipped stage2-quality/v1 (149 passed). [B] archived 14 compact audit reports/artifacts; filed dated errata, verdict/disposition/relevance corrections and honest PARTIAL labels; backfilled 34 JEPA + 6 Unsloth verified anchors; filed 7 recovery tasks with 7 fresh briefs, 0 added Colab G4-h (INF-89 14–34 h unchanged), and refreshed the PLE headline/brief and capability hashes. Validation results are reported with the execution receipt.
+
+Next: owning sessions execute the bounded recovery gates; intake owner runs the approved Stage-2b recovery expansion.

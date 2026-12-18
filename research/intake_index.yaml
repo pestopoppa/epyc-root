@@ -110108,212 +110108,201 @@
   url: https://arxiv.org/abs/2608.17981
   source_type: paper
   title: Recirculation
-  authors: [Michael C. Mozer (Google DeepMind), Shoaib Ahmed Siddiqui (Google DeepMind),
-    Danny Sawyer (Google DeepMind), Sunny Sanyal (University of Texas Austin),
-    Rosanne Liu (Google DeepMind)]
-  categories: [local_inference, inference_serving]
+  authors:
+  - Michael C. Mozer (Google DeepMind)
+  - Shoaib Ahmed Siddiqui (Google DeepMind)
+  - Danny Sawyer (Google DeepMind)
+  - Sunny Sanyal (University of Texas Austin)
+  - Rosanne Liu (Google DeepMind)
+  categories:
+  - local_inference
+  - inference_serving
   key_claims:
-  - 'Recirculation is a TRAINING-FREE, inference-time architectural modification to off-the-shelf
-    pretrained transformers: after processing input token t, the residual output of a DEEP source layer
-    s is mixed into a SHALLOW destination layer d at step t+1, per z_{t+1,t,d} = a*f(z_{t,t,s}|d,t) +
-    b*z_{t,t,d} with a+b=1, plus L2 renormalization. Original weights are FROZEN; only {s, d, a,
-    normalization} are tuned.'
-  - 'The claimed novelty vs the looped/depth-recurrent lineage is that recirculation recurs in BOTH
-    depth AND the input-step dimension, whereas looping recurs in depth only. The paper argues
-    feedforward transformer state updates are bounded by model depth and that this is a different
-    problem from chain-of-thought, which is "better reserved for complex inferences rather than basic
-    state tracking".'
-  - 'An ADAPTIVE variant trains a small MLP mapping token-specific source/destination embeddings to
-    vector-valued token-conditioned a and b coefficients, still with the base model frozen. This
-    variant carries the headline numbers.'
-  - 'Cost profile as stated: "When generating responses, recirculation incurs almost no additional
-    computation cost; although recirculation requires running two transformer stacks in parallel instead
-    of a single stack, modern AI hardware parallelizes efficiently in this case." BUT: "there is an
-    additional cost of processing the prefill context autoregressively, which for large-context
-    problems, can be quite slow."'
-  - 'Benefit is model-family-dependent and the authors say so: the technique is tuned and demonstrated
-    on Gemma3, and the limitations section attributes the size of the gain to "Gemma''s Peri-LN
-    architecture and training".'
-  techniques: [recirculation (deep-source to shallow-destination residual leak across input steps),
-    convex mixture with L2 renormalization, adaptive recirculation (learned token-conditioned vector
-    mixing coefficients, base weights frozen), source/destination layer-pair sweep]
+  - 'Recirculation is a TRAINING-FREE, inference-time architectural modification to off-the-shelf pretrained transformers:
+    after processing input token t, the residual output of a DEEP source layer s is mixed into a SHALLOW destination layer
+    d at step t+1, per z_{t+1,t,d} = a*f(z_{t,t,s}|d,t) + b*z_{t,t,d} with a+b=1, plus L2 renormalization. Original weights
+    are FROZEN; only {s, d, a, normalization} are tuned.'
+  - The claimed novelty vs the looped/depth-recurrent lineage is that recirculation recurs in BOTH depth AND the input-step
+    dimension, whereas looping recurs in depth only. The paper argues feedforward transformer state updates are bounded by
+    model depth and that this is a different problem from chain-of-thought, which is "better reserved for complex inferences
+    rather than basic state tracking".
+  - An ADAPTIVE variant trains a small MLP mapping token-specific source/destination embeddings to vector-valued token-conditioned
+    a and b coefficients, still with the base model frozen. This variant carries the headline numbers.
+  - 'Cost profile as stated: "When generating responses, recirculation incurs almost no additional computation cost; although
+    recirculation requires running two transformer stacks in parallel instead of a single stack, modern AI hardware parallelizes
+    efficiently in this case." BUT: "there is an additional cost of processing the prefill context autoregressively, which
+    for large-context problems, can be quite slow."'
+  - 'Benefit is model-family-dependent and the authors say so: the technique is tuned and demonstrated on Gemma3, and the
+    limitations section attributes the size of the gain to "Gemma''s Peri-LN architecture and training".'
+  techniques:
+  - recirculation (deep-source to shallow-destination residual leak across input steps)
+  - convex mixture with L2 renormalization
+  - adaptive recirculation (learned token-conditioned vector mixing coefficients
+  - base weights frozen)
+  - source/destination layer-pair sweep
   reported_results:
-  - 'TABLE 1 (perplexity % reduction, Gemma3 1B / 4B / 12B PT): arXiv 13.99 / 11.26 / 25.20; Big Patent
-    9.13 / 7.08 / 24.76; Billsum 1.25 / 4.46 / 10.96; BookSum 15.95 / 15.95 / 32.91; C4-WebTextLike 3.93
-    / 4.37 / 13.01; Gov Report 7.26 / 9.37 / 30.74; Lambada -0.72 / 0.53 / -2.81; Newsroom 2.56 / 3.87 /
-    9.40; PG19 14.41 / 15.72 / 35.40; PubMed 11.08 / 9.21 / 24.49. NOTE the BookSum 1B and 4B cells are
-    both 15.95, which may be a rendering-transcription artifact; Stage 2 must confirm against the PDF.'
-  - 'Headline (abstract): adaptive recirculation on Gemma3 gives "a 23% reduction in perplexity on a
-    suite of datasets, a 21% increase in accuracy on GSM8k".'
-  - 'TABLE 2 (Gemma3 4B PT, baseline -> recirculation, hyperparameters tuned on MMLU dev): MMLU 57.90 ->
-    59.83; ARC-Easy 81.78 -> 82.07; ARC-Challenge 54.44 -> 54.86; PiQA 79.98 -> 80.52; BoolQ 79.08 ->
-    79.11; WinoGrande 69.46 -> 69.38 (REGRESSION); HellaSwag 75.89 -> 75.86 (REGRESSION); Lambada 70.02
-    -> 70.27. Median gain is well under 1 point.'
-  - 'TEMPERATURE-BASELINE CHECK (verbatim): "with the base Gemma3 1B model, a temperature of 1.2 (versus
-    the default of 1.0) reduced perplexity by 8.48%. Recirculation alone reduces perplexity by 14.21%,
-    and therefore recirculation must not be reducible to temperature adjustment. When we combine
-    recirculation with temperature tuning, we obtain a reduction in perplexity of 19.55%."'
-  - 'Optimal {source, destination} layer pairs: {11, 4} for 1B, {18, 9} for 4B, {35, 16} for 12B.
-    Mixture coefficient a typically 0.10-0.15.'
-  - 'MEDIUM-CONFIDENCE, FIGURE-TRANSCRIBED (Stage 2 must re-read from the PDF): Figure 7 cross-family -
-    Gemma3 ~5% perplexity reduction while Ministral3, Pythia, Qwen3 and Phi2 are <0.5% without
-    architecture-specific tuning. Figure 12 GSM8k Gemma3 4B PT - pass@1 baseline 28% / recirc 31% /
-    adaptive 34%; pass@128 52% / 56% / 61%. Figure 13 ablation on 1B, nine datasets - fixed coefficients
-    8.5%; learned conditional VECTORS (best) 23.0%; FULL MODEL FINE-TUNING 21.6%, i.e. the frozen-weight
+  - 'TABLE 1 (perplexity % reduction, Gemma3 1B / 4B / 12B PT): arXiv 13.99 / 11.26 / 25.20; Big Patent 9.13 / 7.08 / 24.76;
+    Billsum 1.25 / 4.46 / 10.96; BookSum 15.95 / 15.95 / 32.91; C4-WebTextLike 3.93 / 4.37 / 13.01; Gov Report 7.26 / 9.37
+    / 30.74; Lambada -0.72 / 0.53 / -2.81; Newsroom 2.56 / 3.87 / 9.40; PG19 14.41 / 15.72 / 35.40; PubMed 11.08 / 9.21 /
+    24.49. NOTE the BookSum 1B and 4B cells are both 15.95, which may be a rendering-transcription artifact; Stage 2 must
+    confirm against the PDF.'
+  - 'Headline (abstract): adaptive recirculation on Gemma3 gives "a 23% reduction in perplexity on a suite of datasets, a
+    21% increase in accuracy on GSM8k".'
+  - 'TABLE 2 (Gemma3 4B PT, baseline -> recirculation, hyperparameters tuned on MMLU dev): MMLU 57.90 -> 59.83; ARC-Easy 81.78
+    -> 82.07; ARC-Challenge 54.44 -> 54.86; PiQA 79.98 -> 80.52; BoolQ 79.08 -> 79.11; WinoGrande 69.46 -> 69.38 (REGRESSION);
+    HellaSwag 75.89 -> 75.86 (REGRESSION); Lambada 70.02 -> 70.27. Median gain is well under 1 point.'
+  - 'TEMPERATURE-BASELINE CHECK (verbatim): "with the base Gemma3 1B model, a temperature of 1.2 (versus the default of 1.0)
+    reduced perplexity by 8.48%. Recirculation alone reduces perplexity by 14.21%, and therefore recirculation must not be
+    reducible to temperature adjustment. When we combine recirculation with temperature tuning, we obtain a reduction in perplexity
+    of 19.55%."'
+  - 'Optimal {source, destination} layer pairs: {11, 4} for 1B, {18, 9} for 4B, {35, 16} for 12B. Mixture coefficient a typically
+    0.10-0.15.'
+  - 'MEDIUM-CONFIDENCE, FIGURE-TRANSCRIBED (Stage 2 must re-read from the PDF): Figure 7 cross-family - Gemma3 ~5% perplexity
+    reduction while Ministral3, Pythia, Qwen3 and Phi2 are <0.5% without architecture-specific tuning. Figure 12 GSM8k Gemma3
+    4B PT - pass@1 baseline 28% / recirc 31% / adaptive 34%; pass@128 52% / 56% / 61%. Figure 13 ablation on 1B, nine datasets
+    - fixed coefficients 8.5%; learned conditional VECTORS (best) 23.0%; FULL MODEL FINE-TUNING 21.6%, i.e. the frozen-weight
     adaptive variant is reported edging out full fine-tuning.'
-  - 'NO FLOPs, memory, wall-clock, tokens/s, or hardware measurements of any kind. The latency claim is
-    argued, not measured.'
-  referenced_arxiv_ids: ['2505.06120', '2605.23872', '2510.07358', '2511.07384', '2403.08295']
+  - NO FLOPs, memory, wall-clock, tokens/s, or hardware measurements of any kind. The latency claim is argued, not measured.
+  referenced_arxiv_ids:
+  - '2505.06120'
+  - '2605.23872'
+  - '2510.07358'
+  - '2511.07384'
+  - '2403.08295'
   novelty: high
-  novelty_justification: >-
-    grep -i recirculation over research/intake_index.yaml returns ZERO matches across all 99k lines,
-    while the surrounding lineage is heavily covered (intake-332 Ouro, intake-420, intake-457, intake-582
-    and the dedicated intake-902..912 sweep). What makes it high rather than medium:
-    handoffs/active/reasoning-compression.md defines a four-way loop-placement taxonomy - model-loop,
-    layer-loop, token-routed recursion, converted recurrence - and recirculation fits NONE of them. It is
-    a fifth placement: a cross-INPUT-STEP feedback path, where all four tracked placements recur in depth
-    only. Second, that same handoff records the scope gate that closed every one of those four ("All
-    four share the scope gate: no llama.cpp/GGUF path", and separately that the techniques "require
-    training architectures from scratch"). Recirculation requires ZERO training and ZERO new checkpoint.
+  novelty_justification: 'grep -i recirculation over research/intake_index.yaml returns ZERO matches across all 99k lines,
+    while the surrounding lineage is heavily covered (intake-332 Ouro, intake-420, intake-457, intake-582 and the dedicated
+    intake-902..912 sweep). What makes it high rather than medium: handoffs/active/reasoning-compression.md defines a four-way
+    loop-placement taxonomy - model-loop, layer-loop, token-routed recursion, converted recurrence - and recirculation fits
+    NONE of them. It is a fifth placement: a cross-INPUT-STEP feedback path, where all four tracked placements recur in depth
+    only. Second, that same handoff records the scope gate that closed every one of those four ("All four share the scope
+    gate: no llama.cpp/GGUF path", and separately that the techniques "require training architectures from scratch"). Recirculation
+    requires ZERO training and ZERO new checkpoint.'
   relevance: medium
-  relevance_justification: >-
-    Home handoff is reasoning-compression.md, whose 2026-07-28 lineage section owns this area and carries
-    explicit watch-triggers. Secondary: cpu-prefill-compute-large-models.md (the serial-prefill cost
-    lands squarely on our known CPU-prefill bottleneck) and multiscreen-attention-evaluation.md. NOT
-    high, for three reasons. (1) Our production families are Qwen3.x and Gemma4; the paper''s own Figure
-    7 puts Qwen3 at <0.5% perplexity reduction versus Gemma3''s ~5%, and Gemma4 is untested. The one
-    family where it works is the authors'' own. (2) The prefill must be processed autoregressively
-    token-by-token - on a memory-bandwidth-bound EPYC box where batched prefill is already the expensive
-    phase, that is a first-order cost the paper never measures. (3) No code release and no llama.cpp/GGUF
-    path; landing it means graph surgery in llama.cpp-experimental. NOT low because it uniquely clears
-    the gate that closed the rest of the lineage: a screening test needs no training, no new weights and
-    no kernel work, and gemma-3-1b-it-Q8_0.gguf is already on disk.
+  relevance_justification: 'Home handoff is reasoning-compression.md, whose 2026-07-28 lineage section owns this area and
+    carries explicit watch-triggers. Secondary: cpu-prefill-compute-large-models.md (the serial-prefill cost lands squarely
+    on our known CPU-prefill bottleneck) and multiscreen-attention-evaluation.md. NOT high, for three reasons. (1) Our production
+    families are Qwen3.x and Gemma4; the paper''''s own Figure 7 puts Qwen3 at <0.5% perplexity reduction versus Gemma3''''s
+    ~5%, and Gemma4 is untested. The one family where it works is the authors'''' own. (2) The prefill must be processed autoregressively
+    token-by-token - on a memory-bandwidth-bound EPYC box where batched prefill is already the expensive phase, that is a
+    first-order cost the paper never measures. (3) No code release and no llama.cpp/GGUF path; landing it means graph surgery
+    in llama.cpp-experimental. NOT low because it uniquely clears the gate that closed the rest of the lineage: a screening
+    test needs no training, no new weights and no kernel work, and gemma-3-1b-it-Q8_0.gguf is already on disk.'
   credibility_score: 2
-  credibility_justification: >-
-    0 base. Peer-reviewed venue +0 (arXiv preprint, cs.LG, 3 days old, no venue). Recent +1. Major lab /
-    known contributor +1 (Google DeepMind; Michael C. Mozer is long-established - the title is a
-    deliberate nod to the classical recirculation algorithm from the connectionist literature).
-    Commercial bias 0, NOT -1 - no product is sold and the checkpoints are public. Recorded separately as
-    a METHODOLOGICAL concern rather than a credibility deduction: a DeepMind technique works an order of
-    magnitude better on DeepMind''s own Gemma3 family (~5%) than on four outside families (<0.5%); the
-    authors do disclose and attempt to explain this (Peri-LN). Independent corroboration +0 - none exists
-    at 3 days; the only third-party artifact found is a toy-scale teaching reimplementation, which is not
-    a replication. Total 2. Capped by recency, not weakness; re-score on peer review or first replication.
+  credibility_justification: '0 base. Peer-reviewed venue +0 (arXiv preprint, cs.LG, 3 days old, no venue). Recent +1. Major
+    lab / known contributor +1 (Google DeepMind; Michael C. Mozer is long-established - the title is a deliberate nod to the
+    classical recirculation algorithm from the connectionist literature). Commercial bias 0, NOT -1 - no product is sold and
+    the checkpoints are public. Recorded separately as a METHODOLOGICAL concern rather than a credibility deduction: a DeepMind
+    technique works an order of magnitude better on DeepMind''''s own Gemma3 family (~5%) than on four outside families (<0.5%);
+    the authors do disclose and attempt to explain this (Peri-LN). Independent corroboration +0 - none exists at 3 days; the
+    only third-party artifact found is a toy-scale teaching reimplementation, which is not a replication. Total 2. Capped
+    by recency, not weakness; re-score on peer review or first replication.'
   verdict: worth_investigating
-  verdict_justification: >-
-    Not not_applicable: in-domain (inference-time enhancement of open pretrained checkpoints we host),
-    open-methods, self-hostable, targets a handoff we actively track. Not superseded: it is the first
-    cross-step-recurrence entry. Not adopt_patterns/adopt_component: no code exists, and the one measured
-    cross-family datapoint puts our production families near zero benefit - adopting on this evidence
-    would violate the standing rule against acting on a single unreplicated source. Not new_opportunity:
-    the serial-prefill requirement is a real and unmeasured cost on the exact axis where this host is
-    weakest. worth_investigating is the honest fit: cheap to screen (frozen weights, public checkpoints,
-    transformers-CPU path, no kernel work) with a well-defined kill criterion - if the mechanism does not
-    transfer off Gemma3, it dies in one afternoon.
+  verdict_justification: 'Not not_applicable: in-domain (inference-time enhancement of open pretrained checkpoints we host),
+    open-methods, self-hostable, targets a handoff we actively track. Not superseded: it is the first cross-step-recurrence
+    entry. Not adopt_patterns/adopt_component: no code exists, and the one measured cross-family datapoint puts our production
+    families near zero benefit - adopting on this evidence would violate the standing rule against acting on a single unreplicated
+    source. Not new_opportunity: the serial-prefill requirement is a real and unmeasured cost on the exact axis where this
+    host is weakest. worth_investigating is the honest fit: cheap to screen (frozen weights, public checkpoints, transformers-CPU
+    path, no kernel work) with a well-defined kill criterion - if the mechanism does not transfer off Gemma3, it dies in one
+    afternoon.'
   contradicting_evidence:
-  - 'SELF-UNDERCUTTING (Figure 7): Gemma3 ~5% perplexity reduction vs <0.5% for Ministral3, Pythia, Qwen3
-    and Phi2 without architecture-specific tuning. The limitations section concedes "Gemma''s Peri-LN
-    architecture and training yield larger benefits than other families" and that "generalizability
-    requires further investigation". Our production families are Qwen3.x (measured near zero) and Gemma4
-    (untested).'
-  - 'SELF-UNDERCUTTING (Table 2): on 8 standard multiple-choice benchmarks the gains are +1.93 on MMLU -
-    THE TASK THE HYPERPARAMETERS WERE TUNED ON - and then +0.29, +0.42, +0.54, +0.03, +0.25, with
-    WinoGrande -0.08 and HellaSwag -0.03 going backwards. The only large number is on the tuning target.
-    A much weaker picture than the abstract''s "23% / 21%" framing.'
-  - 'SELF-UNDERCUTTING (Table 1 + Figure 11): Lambada perplexity gets WORSE at 1B (-0.72%) and 12B
-    (-2.81%); Figure 11 reports the 12B model performing WORSE on 2 of 3 Racing Thoughts question types.
-    The technique is not uniformly beneficial and the harm is not size-monotone.'
-  - 'BASELINE-STRENGTH ASSESSMENT - MIXED, LEANING ADEQUATE-BUT-NARROW. Credit where due: the authors
-    PRE-EMPTED the obvious cheap-baseline objection by explicitly testing softmax temperature (T=1.2
-    alone gives 8.48% vs recirculation''s 14.21%, combined 19.55%) and ran a same-model training-free
-    LOOPING comparator. Those are real strong-baseline checks. Three gaps remain: (a) no comparison to
-    any other training-free inference-time intervention (contrastive decoding, DoLa-style layer contrast,
-    logit-lens interventions) - the family recirculation most resembles operationally; (b) the
-    recirculation arm gets a per-domain sweep over {s, d, alpha, normalization} while the baseline gets
-    no tuning beyond the single temperature check, so part of the delta is a tuning-budget asymmetry;
-    (c) GSM8k is run on Gemma3 4B PT (pretrained, non-instruct) at a 28% pass@1 baseline - a
-    low-headroom starting point, exactly the weak-and-overthinking-beneficiary pattern our own
+  - 'SELF-UNDERCUTTING (Figure 7): Gemma3 ~5% perplexity reduction vs <0.5% for Ministral3, Pythia, Qwen3 and Phi2 without
+    architecture-specific tuning. The limitations section concedes "Gemma''s Peri-LN architecture and training yield larger
+    benefits than other families" and that "generalizability requires further investigation". Our production families are
+    Qwen3.x (measured near zero) and Gemma4 (untested).'
+  - 'SELF-UNDERCUTTING (Table 2): on 8 standard multiple-choice benchmarks the gains are +1.93 on MMLU - THE TASK THE HYPERPARAMETERS
+    WERE TUNED ON - and then +0.29, +0.42, +0.54, +0.03, +0.25, with WinoGrande -0.08 and HellaSwag -0.03 going backwards.
+    The only large number is on the tuning target. A much weaker picture than the abstract''s "23% / 21%" framing.'
+  - 'SELF-UNDERCUTTING (Table 1 + Figure 11): Lambada perplexity gets WORSE at 1B (-0.72%) and 12B (-2.81%); Figure 11 reports
+    the 12B model performing WORSE on 2 of 3 Racing Thoughts question types. The technique is not uniformly beneficial and
+    the harm is not size-monotone.'
+  - 'BASELINE-STRENGTH ASSESSMENT - MIXED, LEANING ADEQUATE-BUT-NARROW. Credit where due: the authors PRE-EMPTED the obvious
+    cheap-baseline objection by explicitly testing softmax temperature (T=1.2 alone gives 8.48% vs recirculation''s 14.21%,
+    combined 19.55%) and ran a same-model training-free LOOPING comparator. Those are real strong-baseline checks. Three gaps
+    remain: (a) no comparison to any other training-free inference-time intervention (contrastive decoding, DoLa-style layer
+    contrast, logit-lens interventions) - the family recirculation most resembles operationally; (b) the recirculation arm
+    gets a per-domain sweep over {s, d, alpha, normalization} while the baseline gets no tuning beyond the single temperature
+    check, so part of the delta is a tuning-budget asymmetry; (c) GSM8k is run on Gemma3 4B PT (pretrained, non-instruct)
+    at a 28% pass@1 baseline - a low-headroom starting point, exactly the weak-and-overthinking-beneficiary pattern our own
     gpu-cot-scaffold-sidecar study found produces inflated deltas that vanish on saturated models.'
-  - 'POSSIBLE TRAIN-ON-TEST DEFECT - MUST VERIFY: the fetched rendering labels the adaptive Table 2 row
-    "Trained on MMLU test", while the non-adaptive row says hyperparameters were tuned on MMLU DEV. If
-    that label is literal, the adaptive MMLU number is contaminated. If it is a fetch-summarizer
-    misreading, it must be corrected. Stage 2 must read this table in the PDF before any number from it
-    is quoted.'
-  - 'INTERNAL NUMERIC INCONSISTENCY: at least four different "perplexity reduction" figures appear under
-    different settings - 23.0% (adaptive, 1B, nine datasets), 8.5% (fixed, 1B, nine datasets), 14.21%
-    ("recirculation alone", temperature-comparison context), and 4.72% ("best average reduction" over
-    arXiv/PG19/C4 in the layer sweep). Not obviously reconcilable from the rendered text. Which
-    denominator backs the abstract''s headline needs pinning.'
-  - 'NOT CORROBORATION - RESTATEMENT/EXERCISE: github.com/avikds/recirculation-from-scratch is a
-    third-party toy-scale PyTorch teaching reimplementation (3 commits, no license visible), explicitly
-    "following Mozer et al. 2026". Its toy numbers are baseline 5.26 / fixed mixer 5.26 / adaptive 5.17
-    - about a 1.7% reduction, with the FIXED mixer showing NO gain at all. An implementation exercise at
-    a scale where the paper''s own Figure 9 says the effect should be weak; it neither confirms nor
-    refutes the 23% headline and MUST NOT be cited as replication.'
-  - 'NO OFFICIAL CODE OR CHECKPOINTS. Confirmed absent from the arXiv HTML body and from
-    papers.cool/arxiv/2608.17981 as of 2026-08-21. Every number is unreproducible from the paper alone.'
+  - 'POSSIBLE TRAIN-ON-TEST DEFECT - MUST VERIFY: the fetched rendering labels the adaptive Table 2 row "Trained on MMLU test",
+    while the non-adaptive row says hyperparameters were tuned on MMLU DEV. If that label is literal, the adaptive MMLU number
+    is contaminated. If it is a fetch-summarizer misreading, it must be corrected. Stage 2 must read this table in the PDF
+    before any number from it is quoted.'
+  - 'INTERNAL NUMERIC INCONSISTENCY: at least four different "perplexity reduction" figures appear under different settings
+    - 23.0% (adaptive, 1B, nine datasets), 8.5% (fixed, 1B, nine datasets), 14.21% ("recirculation alone", temperature-comparison
+    context), and 4.72% ("best average reduction" over arXiv/PG19/C4 in the layer sweep). Not obviously reconcilable from
+    the rendered text. Which denominator backs the abstract''s headline needs pinning.'
+  - 'NOT CORROBORATION - RESTATEMENT/EXERCISE: github.com/avikds/recirculation-from-scratch is a third-party toy-scale PyTorch
+    teaching reimplementation (3 commits, no license visible), explicitly "following Mozer et al. 2026". Its toy numbers are
+    baseline 5.26 / fixed mixer 5.26 / adaptive 5.17 - about a 1.7% reduction, with the FIXED mixer showing NO gain at all.
+    An implementation exercise at a scale where the paper''s own Figure 9 says the effect should be weak; it neither confirms
+    nor refutes the 23% headline and MUST NOT be cited as replication.'
+  - NO OFFICIAL CODE OR CHECKPOINTS. Confirmed absent from the arXiv HTML body and from papers.cool/arxiv/2608.17981 as of
+    2026-08-21. Every number is unreproducible from the paper alone.
   cross_references:
-    handoffs: [reasoning-compression.md, cpu-prefill-compute-large-models.md,
-      multiscreen-attention-evaluation.md, gpu-cot-scaffold-sidecar.md,
-      log-linear-gated-deltanet-readiness.md]
-    intake_entries: [intake-911, intake-905, intake-902, intake-910, intake-332, intake-907]
+    handoffs:
+    - reasoning-compression.md
+    - cpu-prefill-compute-large-models.md
+    - multiscreen-attention-evaluation.md
+    - gpu-cot-scaffold-sidecar.md
+    - log-linear-gated-deltanet-readiness.md
+    intake_entries:
+    - intake-911
+    - intake-905
+    - intake-902
+    - intake-910
+    - intake-332
+    - intake-907
   discovered_via: input
   ingested_date: '2026-08-21'
   verification: dive-overturned
-  source_revision: >-
-    arXiv v1, submitted Tue 18 Aug 2026 16:30:21 UTC; retrieved 2026-08-21. ar5iv FAILED (redirect loop
-    ar5iv.org -> ar5iv.labs.arxiv.org -> back to arxiv.org/abs, no rendering obtainable); the native
-    arXiv HTML render is the basis. TRANSCRIPTION CONFIDENCE IS SPLIT: Tables 1/2 values come from
-    rendered text tables and are high-confidence; every value attributed to a FIGURE (7,8,9,10,11,12,13)
-    was transcribed by the fetch summarizing model and is MEDIUM-confidence, marked inline.
-  reader_should_conclude: >-
-    THE DECISIVE SCREENING QUESTION IS FAMILY TRANSFER, AND IT IS ANSWERABLE IN ONE AFTERNOON WITH NO
-    KERNEL WORK: run fixed-coefficient recirculation on Gemma3 1B PT via transformers on CPU to
-    reproduce the claimed ~14% perplexity reduction, then run the identical sweep on a Qwen3.x and a
-    Gemma4 checkpoint. The paper''s own Figure 7 PREDICTS near-zero for Qwen3. If that prediction holds
-    on our models, the entry closes and costs us nothing further. Do NOT open any llama.cpp-experimental
-    work before that - graph surgery is only justified after family transfer is demonstrated on OUR
-    models, and the paper offers no code to port. TWO CAUTIONS ON CITING IT: several figure-derived
-    numbers here are summarizer-transcribed and one table cell (BookSum 1B = 4B = 15.95) looks like a
-    transcription artifact, so no figure value should gate anything until re-read from the PDF; and the
-    Table 2 "Trained on MMLU test" label may be a genuine train-on-test contamination of the headline
-    downstream numbers. Recirculation belongs in reasoning-compression.md''s taxonomy as a FIFTH
-    placement - cross-input-step feedback - and is the first member of that lineage to which the
-    requires-training-from-scratch scope gate does not apply.
-  notes: >-
-    Operator-submitted via /research-intake 2026-08-21. NUMERIC ADJACENCY IS COINCIDENCE: 2608.17896 was
-    submitted in the same batch and handled by a different analyst; the reference list of 2608.17981
-    does NOT cite it, and no figure, claim or number was carried between them. A genuinely interesting
-    hardware-side HYPOTHESIS worth stating and testing SEPARATELY: our CPU decode is memory-bandwidth-
-    bound on weight reads, so two stacks traversing the SAME weights may cost far less than 2x - closer
-    to a batch-of-2 than a doubled workload. If so, the authors'' "almost no additional cost" claim, made
-    for GPUs, could hold on our EPYC decode path for a DIFFERENT reason than they give. That is a
-    hypothesis about arithmetic intensity, NOT a measurement, and the prefill penalty is unaffected by it
-    either way. Also unaddressed by the paper and first-order for us: any interaction with QUANTIZATION
-    (recirculation mixes residuals across layers and renormalizes; whether that survives Q4_K_M/Q8_0 is
-    untouched, and every model we serve is quantized) and with the KV CACHE (a deep-to-shallow feedback
-    path at step t+1 plainly has cache-validity implications; the paper contains no KV discussion at
-    all). The watch-trigger list in reasoning-compression.md may need widening: its three triggers are
-    all phrased around converted/looped CHECKPOINTS, and recirculation satisfies none of them literally
-    while being strictly cheaper than all of them.
+  source_revision: 'arXiv v1, submitted Tue 18 Aug 2026 16:30:21 UTC; retrieved 2026-08-21. ar5iv FAILED (redirect loop ar5iv.org
+    -> ar5iv.labs.arxiv.org -> back to arxiv.org/abs, no rendering obtainable); the native arXiv HTML render is the basis.
+    TRANSCRIPTION CONFIDENCE IS SPLIT: Tables 1/2 values come from rendered text tables and are high-confidence; every value
+    attributed to a FIGURE (7,8,9,10,11,12,13) was transcribed by the fetch summarizing model and is MEDIUM-confidence, marked
+    inline.'
+  reader_should_conclude: 'THE DECISIVE SCREENING QUESTION IS FAMILY TRANSFER, AND IT IS ANSWERABLE IN ONE AFTERNOON WITH
+    NO KERNEL WORK: run fixed-coefficient recirculation on Gemma3 1B PT via transformers on CPU to reproduce the claimed ~14%
+    perplexity reduction, then run the identical sweep on a Qwen3.x and a Gemma4 checkpoint. The paper''''s own Figure 7 PREDICTS
+    near-zero for Qwen3. If that prediction holds on our models, the entry closes and costs us nothing further. Do NOT open
+    any llama.cpp-experimental work before that - graph surgery is only justified after family transfer is demonstrated on
+    OUR models, and the paper offers no code to port. TWO CAUTIONS ON CITING IT: several figure-derived numbers here are summarizer-transcribed
+    and one table cell (BookSum 1B = 4B = 15.95) looks like a transcription artifact, so no figure value should gate anything
+    until re-read from the PDF; and the Table 2 "Trained on MMLU test" label may be a genuine train-on-test contamination
+    of the headline downstream numbers. Recirculation belongs in reasoning-compression.md''''s taxonomy as a FIFTH placement
+    - cross-input-step feedback - and is the first member of that lineage to which the requires-training-from-scratch scope
+    gate does not apply.'
+  notes: 'Operator-submitted via /research-intake 2026-08-21. NUMERIC ADJACENCY IS COINCIDENCE: 2608.17896 was submitted in
+    the same batch and handled by a different analyst; the reference list of 2608.17981 does NOT cite it, and no figure, claim
+    or number was carried between them. A genuinely interesting hardware-side HYPOTHESIS worth stating and testing SEPARATELY:
+    our CPU decode is memory-bandwidth- bound on weight reads, so two stacks traversing the SAME weights may cost far less
+    than 2x - closer to a batch-of-2 than a doubled workload. If so, the authors'''' "almost no additional cost" claim, made
+    for GPUs, could hold on our EPYC decode path for a DIFFERENT reason than they give. That is a hypothesis about arithmetic
+    intensity, NOT a measurement, and the prefill penalty is unaffected by it either way. Also unaddressed by the paper and
+    first-order for us: any interaction with QUANTIZATION (recirculation mixes residuals across layers and renormalizes; whether
+    that survives Q4_K_M/Q8_0 is untouched, and every model we serve is quantized) and with the KV CACHE (a deep-to-shallow
+    feedback path at step t+1 plainly has cache-validity implications; the paper contains no KV discussion at all). The watch-trigger
+    list in reasoning-compression.md may need widening: its three triggers are all phrased around converted/looped CHECKPOINTS,
+    and recirculation satisfies none of them literally while being strictly cheaper than all of them.'
   claim_anchors:
   - claim_index: 4
     kind: page-and-quote
     locator: p.9, section 4.4.1
-    quote: The second and fourth generations of the Gemma family show gains as pronounced as those
-      observed with Gemma3 (Appendix C.1), highlighting that Gemma models are particularly compatible
-      with recirculation.
+    quote: The second and fourth generations of the Gemma family show gains as pronounced as those observed with Gemma3 (Appendix
+      C.1), highlighting that Gemma models are particularly compatible with recirculation.
     quote_sha256: 3b8ba2da8390b6567c86385fed7e6f0f5eb2d6f29b155a11e2dab8751b2f565d
     source_revision: arXiv:2608.17981v1, 18 Aug 2026
     verified_by: research-intake/stage2
-    note: 'THIS ANCHOR OVERTURNS THE ENTRY. Gemma4 is NOT untested - Appendix C.1 sweeps Gemma4 E2B, E4B
-      and 12B plus Gemma2 2B.'
+    note: THIS ANCHOR OVERTURNS THE ENTRY. Gemma4 is NOT untested - Appendix C.1 sweeps Gemma4 E2B, E4B and 12B plus Gemma2
+      2B.
   - claim_index: 2
     kind: page-and-quote
     locator: p.13, Table 2 caption
-    quote: The success of adaptive recirculation is highly dependent on the dataset used for fine tuning
-      (shown at the top of the column); consistent improvements in accuracy are observed when the MMLU
-      test set is used for fine tuning. * denotes overlap between the train and test distributions.
+    quote: The success of adaptive recirculation is highly dependent on the dataset used for fine tuning (shown at the top
+      of the column); consistent improvements in accuracy are observed when the MMLU test set is used for fine tuning. * denotes
+      overlap between the train and test distributions.
     quote_sha256: 6544e4175bd19e88931da414461f769c6379048e5070e73ef423a7b1571a989e
     source_revision: arXiv:2608.17981v1, 18 Aug 2026
     verified_by: research-intake/stage2
@@ -110321,19 +110310,19 @@
   - claim_index: 3
     kind: page-and-quote
     locator: p.4, section 2
-    quote: The cost of state tracking is that sequential passes must be made through the architecture,
-      and because of this sequential updating, recirculation cannot be parallelized, even when an entire
-      input sequence is provided, such as during prefill.
+    quote: The cost of state tracking is that sequential passes must be made through the architecture, and because of this
+      sequential updating, recirculation cannot be parallelized, even when an entire input sequence is provided, such as during
+      prefill.
     quote_sha256: c55ffc25c1fc7ac478f7be91f3c0ebcd9f46a0451bdeea497aefff23beb2e631
     source_revision: arXiv:2608.17981v1, 18 Aug 2026
     verified_by: research-intake/stage2
-    note: Makes the serial-prefill cost structural, not an implementation detail. Decisive on a
-      compute-bound-prefill CPU host.
+    note: Makes the serial-prefill cost structural, not an implementation detail. Decisive on a compute-bound-prefill CPU
+      host.
   - claim_index: 0
     kind: page-and-quote
     locator: p.8, section 4.3
-    quote: The Appendix also addresses the Gemma3 4B and 12B models, which turn out to critically require
-      a non-convex mixture with beta = 1 instead of beta = 1 - alpha.
+    quote: The Appendix also addresses the Gemma3 4B and 12B models, which turn out to critically require a non-convex mixture
+      with beta = 1 instead of beta = 1 - alpha.
     quote_sha256: b8e734b9edc3f74aa475947ddf2ac3825a8f59d960eda381d17afce1bf911674
     source_revision: arXiv:2608.17981v1, 18 Aug 2026
     verified_by: research-intake/stage2
@@ -110341,131 +110330,124 @@
   - claim_index: 2
     kind: page-and-quote
     locator: p.16, section 5.1 - the authors' own scope disclaimer
-    quote: We view recirculation not as a shovel ready technique to be incorporated into
-      state-of-the-art models, but rather as a methodological or philosophical contribution.
+    quote: We view recirculation not as a shovel ready technique to be incorporated into state-of-the-art models, but rather
+      as a methodological or philosophical contribution.
     quote_sha256: c85f5fcbec40254dc1572f669b567336c9abb4913d68ba330de8e91fe281a7f2
     source_revision: arXiv:2608.17981v1, 18 Aug 2026
     verified_by: research-intake/stage2
-    note: Anchored deliberately so any future citation of this entry as an adoption candidate trips over
-      the authors' own disclaimer.
+    note: Anchored deliberately so any future citation of this entry as an adoption candidate trips over the authors' own
+      disclaimer.
   claim_corrections:
   - claim_index: 0
     effect: narrowed
-    note: Mechanism and equation confirmed, but convex beta = 1 - alpha applies ONLY to Gemma3 1B and
-      Gemma2. Gemma3 4B/12B and all Gemma4 critically require non-convex beta = 1. The tuned set is also
-      larger than recorded - it includes an 8-way normalization-scheme choice and a 10-step alpha ramp.
+    note: Mechanism and equation confirmed, but convex beta = 1 - alpha applies ONLY to Gemma3 1B and Gemma2. Gemma3 4B/12B
+      and all Gemma4 critically require non-convex beta = 1. The tuned set is also larger than recorded - it includes an 8-way
+      normalization-scheme choice and a 10-step alpha ramp.
   - claim_index: 1
     effect: unaffected
-    note: Depth-AND-step recurrence confirmed verbatim. The authors additionally frame it as a re-indexed
-      looped transformer, which sharpens but does not contradict the claim.
+    note: Depth-AND-step recurrence confirmed verbatim. The authors additionally frame it as a re-indexed looped transformer,
+      which sharpens but does not contradict the claim.
   - claim_index: 2
     effect: narrowed
-    note: 'Confirmed with the full training recipe (BPTT, 100 steps, batch 32, 750 documents, lr 3e-4).
-      LOAD-BEARING NARROWING: adaptive recirculation REQUIRES GRADIENT TRAINING. The abstract calls the
-      approach "training-free"; the genuinely training-free arm delivers 8.5%, not 23.0%.'
+    note: 'Confirmed with the full training recipe (BPTT, 100 steps, batch 32, 750 documents, lr 3e-4). LOAD-BEARING NARROWING:
+      adaptive recirculation REQUIRES GRADIENT TRAINING. The abstract calls the approach "training-free"; the genuinely training-free
+      arm delivers 8.5%, not 23.0%.'
   - claim_index: 3
     effect: unaffected
-    note: 'Both cost quotes verbatim, and the absence is STRONGER than recorded. Mutation-controlled
-      search of all 33 pages: FLOP 0, GPU/TPU 0, wall-clock/throughput/tok-per-s/speedup 0, quantiz* 0,
-      KV-cache validity analysis 0. The paper names no accelerator and no timing unit at all.'
+    note: 'Both cost quotes verbatim, and the absence is STRONGER than recorded. Mutation-controlled search of all 33 pages:
+      FLOP 0, GPU/TPU 0, wall-clock/throughput/tok-per-s/speedup 0, quantiz* 0, KV-cache validity analysis 0. The paper names
+      no accelerator and no timing unit at all.'
   - claim_index: 4
     effect: overturned
-    note: 'THE ENTRY''S RELEVANCE VERDICT RESTED ON THIS AND IT IS FALSE. Gemma4 is NOT untested:
-      Appendix C.1 / Figure C.1 sweeps Gemma4 E2B, E4B and 12B (plus Gemma2 2B) with gains "as
-      pronounced as those for Gemma3". Qualifiers that must travel: alpha=0.07, arXiv TRAIN split only,
-      no eval-set table for any Gemma4 variant, and a majority-harmful hyperparameter landscape which
-      the authors attribute to cross-layer KV-cache sharing and per-layer embedding in E2B/E4B. Gemma4
-      26B-A4B - our actual worker - is MoE and remains untested. The Qwen3 figure is also now
-      quantified: -0.37% best cell versus Gemma3''s -5.53%, a 15x shortfall.'
-  dive_corrections: >-
-    2026-08-21 (Stage-2 dive against the v1 PDF, 33pp, all appendices; figure panels extracted and
-    geometry-resolved rather than read in caption order). VERDICT dive-overturned.
+    note: 'THE ENTRY''S RELEVANCE VERDICT RESTED ON THIS AND IT IS FALSE. Gemma4 is NOT untested: Appendix C.1 / Figure C.1
+      sweeps Gemma4 E2B, E4B and 12B (plus Gemma2 2B) with gains "as pronounced as those for Gemma3". Qualifiers that must
+      travel: alpha=0.07, arXiv TRAIN split only, no eval-set table for any Gemma4 variant, and a majority-harmful hyperparameter
+      landscape which the authors attribute to cross-layer KV-cache sharing and per-layer embedding in E2B/E4B. Gemma4 26B-A4B
+      - our actual worker - is MoE and remains untested. The Qwen3 figure is also now quantified: -0.37% best cell versus
+      Gemma3''s -5.53%, a 15x shortfall.'
+  dive_corrections: '2026-08-21 (Stage-2 dive against the v1 PDF, 33pp, all appendices; figure panels extracted and geometry-resolved
+    rather than read in caption order). VERDICT dive-overturned.
 
-    (1) GEMMA4 IS NOT UNTESTED. Appendix C.1 / Figure C.1 sweeps Gemma2 2B and Gemma4 E2B, E4B and 12B;
-    the paper states gains "as pronounced as those for Gemma3". The entry''s relevance_justification
-    reason (1) is void. Qualifiers: alpha=0.07, arXiv TRAIN split only, no eval-set table, and the
-    harmful region is the MAJORITY of the swept space on all three Gemma4 panels (unlike Gemma3 1B where
-    harm is confined to the destination-layer-0 column). Gemma4 26B-A4B (MoE, our worker) is untested.
+    (1) GEMMA4 IS NOT UNTESTED. Appendix C.1 / Figure C.1 sweeps Gemma2 2B and Gemma4 E2B, E4B and 12B; the paper states gains
+    "as pronounced as those for Gemma3". The entry''''s relevance_justification reason (1) is void. Qualifiers: alpha=0.07,
+    arXiv TRAIN split only, no eval-set table, and the harmful region is the MAJORITY of the swept space on all three Gemma4
+    panels (unlike Gemma3 1B where harm is confined to the destination-layer-0 column). Gemma4 26B-A4B (MoE, our worker) is
+    untested.
 
-    (2) FIGURE 12 WAS WRONG BY ~40 POINTS. pass@128 is 94.9 / 95.4 / 96.0, NOT 52 / 56 / 61; pass@1 is
-    29.3 / 30.6 / 35.5, not 28 / 31 / 34. Cross-validated three ways (bar labels, plotted axis ranges
-    20-40 and 93.5-96.5, and the body''s stated error-rate reductions reproducing arithmetically).
+    (2) FIGURE 12 WAS WRONG BY ~40 POINTS. pass@128 is 94.9 / 95.4 / 96.0, NOT 52 / 56 / 61; pass@1 is 29.3 / 30.6 / 35.5,
+    not 28 / 31 / 34. Cross-validated three ways (bar labels, plotted axis ranges 20-40 and 93.5-96.5, and the body''''s stated
+    error-rate reductions reproducing arithmetically).
 
-    (3) TABLE 2 HAS SIX COLUMNS, NOT THREE, AND THE ENTRY MIXED THEM. Plain recirculation on MMLU is
-    58.28 (+0.38), NOT 59.83 (+1.93). The +1.93 belongs to the adaptive column fine-tuned on 3,600
-    examples of the MMLU TEST split and evaluated on the full test set including them. So the entry''s
-    contradicting-evidence line "the only large number is on the tuning target" is false in both
-    directions: there is NO large number anywhere in the honest recirculation column (max +0.54 on
-    PiQA), and the +1.93 that exists is train-on-test. The NON-adaptive arm is CLEAN - its
-    hyperparameters were swept on the 1,531-problem MMLU DEV set, disjoint from eval.
+    (3) TABLE 2 HAS SIX COLUMNS, NOT THREE, AND THE ENTRY MIXED THEM. Plain recirculation on MMLU is 58.28 (+0.38), NOT 59.83
+    (+1.93). The +1.93 belongs to the adaptive column fine-tuned on 3,600 examples of the MMLU TEST split and evaluated on
+    the full test set including them. So the entry''''s contradicting-evidence line "the only large number is on the tuning
+    target" is false in both directions: there is NO large number anywhere in the honest recirculation column (max +0.54 on
+    PiQA), and the +1.93 that exists is train-on-test. The NON-adaptive arm is CLEAN - its hyperparameters were swept on the
+    1,531-problem MMLU DEV set, disjoint from eval.
 
-    (4) THE TRAIN-ON-TEST DEFECT IS REAL AND AUTHOR-DISCLOSED (asterisk + caption + body). Additionally,
-    cross-dataset transfer of the adaptive MLP is materially NEGATIVE: training on ARC-Easy/ARC-Challenge
-    drops MMLU to 56.05/55.02 (below the 57.90 baseline) and Lambada to 62.95/62.22 (from 70.02).
+    (4) THE TRAIN-ON-TEST DEFECT IS REAL AND AUTHOR-DISCLOSED (asterisk + caption + body). Additionally, cross-dataset transfer
+    of the adaptive MLP is materially NEGATIVE: training on ARC-Easy/ARC-Challenge drops MMLU to 56.05/55.02 (below the 57.90
+    baseline) and Lambada to 62.95/62.22 (from 70.02).
 
-    (5) NEW AND UNFLAGGED: the GSM8k adaptive training split is NEVER STATED (Appendix D.4). Given the
-    Table 2 precedent, the abstract''s 21% GSM8k headline rests on an MLP trained on GSM8k with an
-    unspecified split. NOT-FOUND-IN-SOURCE - the largest remaining hole in the paper.
+    (5) NEW AND UNFLAGGED: the GSM8k adaptive training split is NEVER STATED (Appendix D.4). Given the Table 2 precedent,
+    the abstract''''s 21% GSM8k headline rests on an MLP trained on GSM8k with an unspecified split. NOT-FOUND-IN-SOURCE -
+    the largest remaining hole in the paper.
 
-    (6) THE "INTERNAL NUMERIC INCONSISTENCY" IS NOT ONE. All four perplexity figures reconcile once
-    (arm, alpha, dataset-set, split) is pinned: 23.0% adaptive/1B/nine eval sets; 8.5% fixed/1B/same
-    nine; 14.21% fixed/1B/PG-19 only; 4.72% fixed/alpha=0.10/tuning split. Figure 13''s 54 cells
-    reconstruct all three headline means to within 0.01. Reclassify from contradicting evidence to a
-    signposting note.
+    (6) THE "INTERNAL NUMERIC INCONSISTENCY" IS NOT ONE. All four perplexity figures reconcile once (arm, alpha, dataset-set,
+    split) is pinned: 23.0% adaptive/1B/nine eval sets; 8.5% fixed/1B/same nine; 14.21% fixed/1B/PG-19 only; 4.72% fixed/alpha=0.10/tuning
+    split. Figure 13''''s 54 cells reconstruct all three headline means to within 0.01. Reclassify from contradicting evidence
+    to a signposting note.
 
-    (7) BookSum 15.95/15.95 IS GENUINE ARITHMETIC, not a transcription artifact (32.48->27.30 = 15.947%;
-    29.09->24.45 = 15.950%). Every Table 1 cell verified.
+    (7) BookSum 15.95/15.95 IS GENUINE ARITHMETIC, not a transcription artifact (32.48->27.30 = 15.947%; 29.09->24.45 = 15.950%).
+    Every Table 1 cell verified.
 
-    (8) "BEATS FULL FINE-TUNING" IS AN OVERSTATEMENT OF THE PAPER''S OWN HEDGE ("performs at least as
-    well as"). Full fine-tuning WINS on 5 of 9 datasets; the 1.4-point mean gap collapses to 0.14 without
-    BillSum; and the fine-tuning comparator got only 100 steps at lr 1e-5 on 750 documents.
+    (8) "BEATS FULL FINE-TUNING" IS AN OVERSTATEMENT OF THE PAPER''''S OWN HEDGE ("performs at least as well as"). Full fine-tuning
+    WINS on 5 of 9 datasets; the 1.4-point mean gap collapses to 0.14 without BillSum; and the fine-tuning comparator got
+    only 100 steps at lr 1e-5 on 750 documents.
 
-    (9) THE LOOPING COMPARATOR IS A STRAW MAN. Section 4.4.3 implements the authors'' OWN naive
-    layer-duplication with no damping, no residual-ODE integrator and no KV-cache scheme - precisely the
-    configuration the training-free-looping literature reports as a known failure mode. The paper CITES
-    three training-free looping works and implements NONE of them. Its negative looping result is
-    therefore not evidence that published training-free looping fails on Gemma3.
+    (9) THE LOOPING COMPARATOR IS A STRAW MAN. Section 4.4.3 implements the authors'''' OWN naive layer-duplication with no
+    damping, no residual-ODE integrator and no KV-cache scheme - precisely the configuration the training-free-looping literature
+    reports as a known failure mode. The paper CITES three training-free looping works and implements NONE of them. Its negative
+    looping result is therefore not evidence that published training-free looping fails on Gemma3.
 
-    (10) HEADROOM-CONDITIONALITY IS DEMONSTRABLE INSIDE THE PAPER. The corrected Figure 12 gives the
-    signature within one experiment: pass@1 (70.7pp of headroom) moves +6.2pp while pass@128 (5.1pp of
-    headroom) moves +1.1pp. Our production models are instruct-tuned and sit far above a 29.3% GSM8k
-    baseline; the headline is measured on a NON-INSTRUCT 4B PT base model at a low-headroom operating
-    point. This is the PRIMARY discount on the 21% figure, ahead of family transfer.
+    (10) HEADROOM-CONDITIONALITY IS DEMONSTRABLE INSIDE THE PAPER. The corrected Figure 12 gives the signature within one
+    experiment: pass@1 (70.7pp of headroom) moves +6.2pp while pass@128 (5.1pp of headroom) moves +1.1pp. Our production models
+    are instruct-tuned and sit far above a 29.3% GSM8k baseline; the headline is measured on a NON-INSTRUCT 4B PT base model
+    at a low-headroom operating point. This is the PRIMARY discount on the 21% figure, ahead of family transfer.
 
-    (11) The screening design in reader_should_conclude must be re-pointed: drop Qwen3-dense (answered at
-    -0.37%), keep Gemma3 1B as the positive control, and add Gemma4 at beta=1.0 / alpha=0.07 as the arm
-    with a real prior. Note also that Qwen3.5 is PARTIAL Peri-LN (attention post-norm, no FFN post-norm,
-    per the frozen tree''s qwen35.cpp) and is a DIFFERENT architecture from the Qwen3 the paper tested -
-    so the -0.37% null does not cover it, and the paper''s own mechanism makes no prediction for it.
+    (11) The screening design in reader_should_conclude must be re-pointed: drop Qwen3-dense (answered at -0.37%), keep Gemma3
+    1B as the positive control, and add Gemma4 at beta=1.0 / alpha=0.07 as the arm with a real prior. Note also that Qwen3.5
+    is PARTIAL Peri-LN (attention post-norm, no FFN post-norm, per the frozen tree''''s qwen35.cpp) and is a DIFFERENT architecture
+    from the Qwen3 the paper tested - so the -0.37% null does not cover it, and the paper''''s own mechanism makes no prediction
+    for it.
 
     (12) LICENSE: CC BY-NC-SA 4.0 (non-commercial). No code, no checkpoints.
 
-    STAGE-2b DECLINE LEDGER (2026-08-21). Nothing from this entry was selected. Surfaced and NOT
-    selected: arXiv 2502.02732 (Peri-LN) - THE highest-value follow-up and a CANDIDATE depends_on, since
-    the paper's entire mechanistic explanation for why recirculation works on Gemma and not elsewhere
-    rests on it, and it would let us predict transfer to each of our checkpoints from architecture alone
-    before running anything; declined this round only because the dive already answered the immediate
-    question (Gemma4 IS tested) and this is the top re-raise candidate. Lepori et al. Racing Thoughts -
-    also a candidate depends_on (it supplies both the motivating 60% patching result and the entire
-    Figure 11 evaluation dataset) but it SHARES AUTHOR MOZER, so it is not independent evidence.
-    arXiv 2604.17121 (the same authors' topological-trouble theory paper, cited 3x for the core premise),
-    2507.07996 (Skip a layer or loop it - a second training-free depth-adaptation method this paper names
-    but never runs), dnhkng.github.io/posts/rys/ (a zero-weight-change layer-manipulation method with
-    claimed leaderboard results - operationally the nearest known comparator), 2511.05963 (the MLP
-    architecture adaptive recirculation is adapted from), 2506.09047, 2401.06102 (Patchscopes), the
-    curse-of-depth NeurIPS paper and the co-author's looped-gpt blog - all declined as baseline-strength
-    or lineage reading that does not change a claim here.
+    STAGE-2b DECLINE LEDGER (2026-08-21). Nothing from this entry was selected. Surfaced and NOT selected: arXiv 2502.02732
+    (Peri-LN) - THE highest-value follow-up and a CANDIDATE depends_on, since the paper''s entire mechanistic explanation
+    for why recirculation works on Gemma and not elsewhere rests on it, and it would let us predict transfer to each of our
+    checkpoints from architecture alone before running anything; declined this round only because the dive already answered
+    the immediate question (Gemma4 IS tested) and this is the top re-raise candidate. Lepori et al. Racing Thoughts - also
+    a candidate depends_on (it supplies both the motivating 60% patching result and the entire Figure 11 evaluation dataset)
+    but it SHARES AUTHOR MOZER, so it is not independent evidence. arXiv 2604.17121 (the same authors'' topological-trouble
+    theory paper, cited 3x for the core premise), 2507.07996 (Skip a layer or loop it - a second training-free depth-adaptation
+    method this paper names but never runs), dnhkng.github.io/posts/rys/ (a zero-weight-change layer-manipulation method with
+    claimed leaderboard results - operationally the nearest known comparator), 2511.05963 (the MLP architecture adaptive recirculation
+    is adapted from), 2506.09047, 2401.06102 (Patchscopes), the curse-of-depth NeurIPS paper and the co-author''s looped-gpt
+    blog - all declined as baseline-strength or lineage reading that does not change a claim here.'
   integration_disposition: monitor
   handoffs_updated:
   - handoffs/active/context-and-token-economy.md
   handoffs_created: []
   disposition_evidence:
-  - '2026-12-18: Verified arXiv version is now 2608.17981v3 (index anchors cite v1); re-read quotes against v3 before any citation.
-    No active handoff and no llama.cpp or orchestrator code mentions Recirculation. Stays dive-overturned: adaptive variant
-    needs MLP training on a frozen base, Gemma-specific gains, serial prefill. Qwen3.8 is retired/frozen and Qwen4 RL is blocked,
-    so no near-term owner. Looped Transformers survey (intake-4271) caveat: intermediate supervision helps refinement but can
-    hinder longer chains; recirculation targets perplexity/state tracking, so judge it on refinement-only terms. Not re-read
-    from the paper text in this dive.'
+  - '2026-12-18: Verified arXiv version is now 2608.17981v3 (index anchors cite v1); re-read quotes against v3 before any
+    citation. No active handoff and no llama.cpp or orchestrator code mentions Recirculation. Stays dive-overturned: adaptive
+    variant needs MLP training on a frozen base, Gemma-specific gains, serial prefill. Qwen3.8 is retired/frozen and Qwen4
+    RL is blocked, so no near-term owner. Looped Transformers survey (intake-4271) caveat: intermediate supervision helps
+    refinement but can hinder longer chains; recirculation targets perplexity/state tracking, so judge it on refinement-only
+    terms. Not re-read from the paper text in this dive.'
+  - '2026-12-18 audit erratum: A2-08: arXiv advanced v1 -> v3; beta = 1 - alpha -> beta = 1 and layers retuned. Normal BOS-present
+    PT PPL gain ~0.09-0.62%; headline large gain is IT/BOS-absent. Keep monitor, re-anchor before citing v3 numbers.'
 - id: intake-1261
   arxiv_id: null
   url: https://github.com/vllm-project/vllm/issues/40831
@@ -635983,6 +635965,8 @@
   integration_disposition: declined
   disposition_evidence:
   - 'K4 declines TransLatent: interpretability focus requiring second-model forward pass; low serving relevance.'
+  - '2026-12-18 audit erratum: Cross-modal image->text translation reports 29% top-1 / 58% top-10 on Qwen3.5/Gemma 4; frozen
+    shared SAE dictionary is a pointer for ROUTE-MOER-SHADOW-1. Retain not_applicable/low for serving.'
 - id: intake-3951
   arxiv_id: null
   url: https://github.com/poloclub/TransLatent
@@ -649011,7 +648995,7 @@
   verdict: worth_investigating
   credibility_score: 4
   verification: dive-verified
-  read_depth: FULL
+  read_depth: PARTIAL
   key_claims:
   - 'Linearity theorem links per-layer l2 weight error linearly to perplexity increase, enabling HIGGS: data-free Hadamard
     rotation + Gaussian MSE-optimal grids, outperforming data-free baselines such as NF4.'
@@ -649120,6 +649104,8 @@
   integration_disposition: monitor
   disposition_evidence:
   - M2 defers HIGGS format (no ROCm/CPU FLUTE kernel); retains DP per-layer bit allocation as --tensor-type reference.
+  - '2026-12-18 audit erratum: PARTIAL: abstract + sections 4–6 only; 11 data tables not all checked. Custody did not establish
+    FULL reading.'
 - id: intake-4040
   arxiv_id: '2607.02234'
   url: https://arxiv.org/abs/2607.02234v1
@@ -649147,7 +649133,7 @@
   verdict: worth_investigating
   credibility_score: 3
   verification: dive-verified
-  read_depth: FULL
+  read_depth: PARTIAL
   key_claims:
   - Standard OPSD yields at best marginal, short-lived gains and can degrade long-CoT models (Qwen3-8B, Qwen3-4B, R1-Distill-7B,
     OLMo-7B on AIME 2025).
@@ -649250,6 +649236,7 @@
   disposition_evidence:
   - M3 keeps Purified OPSD unqueued/monitor (0 G4-h; retains privileged reference context conflicting with G1; held CDOPD
     pilot unchanged).
+  - '2026-12-18 audit erratum: PARTIAL: exact accuracy deltas from tables not verified; prior FULL was inaccurate.'
 - id: intake-4041
   arxiv_id: '2404.08763'
   url: https://arxiv.org/abs/2404.08763v4
@@ -651845,11 +651832,15 @@
     audits. Venn 580-Q (venn_bilinear_head.py) is structurally immune ((x@U)@(O@V).T+b satisfies Prop. 1) but advisory-only.
   integration_disposition: integrated
   handoffs_updated:
-  - "handoffs/active/routing-program.md"
-  - "handoffs/active/eval-tower-program.md"
+  - handoffs/active/routing-program.md
+  - handoffs/active/eval-tower-program.md
   handoffs_created: []
   disposition_evidence:
-  - "P6 / TD-ORDER-AUDIT-AND-REV-BENCH-1 audits live :8197/:8198 debias=1 position flips + Rev-gen1-mini and EVL14-JUDGE-REPEAT-AND-KSHIFT-1 adds AA-repeat & K>=3 cyclic checks."
+  - P6 / TD-ORDER-AUDIT-AND-REV-BENCH-1 audits live :8197/:8198 debias=1 position flips + Rev-gen1-mini and EVL14-JUDGE-REPEAT-AND-KSHIFT-1
+    adds AA-repeat & K>=3 cyclic checks.
+  - '2026-12-18 audit erratum: **`G5` (MED, `4064` Rev):** Task `TD-ORDER-AUDIT-AND-REV-BENCH-1` assumes `Rev-gen1-mini` Q8_0
+    GGUF — **only `nano` has an official GGUF** (10 Apache-2.0 HF repos `nano..midi`). Order invariance requires isolated
+    per-option scoring (flat `llama.cpp` is leaky joint mode).'
 - id: intake-4065
   arxiv_id: '2612.16206'
   url: https://arxiv.org/abs/2612.16206v1
@@ -656042,10 +656033,14 @@
       byte_length: 472670
   integration_disposition: integrated
   handoffs_updated:
-  - "handoffs/active/quantization-and-low-bit.md"
+  - handoffs/active/quantization-and-low-bit.md
   handoffs_created: []
   disposition_evidence:
-  - "P2 files QUANT-ALPHAQ-HTSR-PRIOR-1 (offline EPYC PL_Alpha_Hill spectrum ranker) and QUANT-ALPHAQ-MOE-MAP-1 (equal-size ILP --tensor-type A/B vs imatrix UD)."
+  - P2 files QUANT-ALPHAQ-HTSR-PRIOR-1 (offline EPYC PL_Alpha_Hill spectrum ranker) and QUANT-ALPHAQ-MOE-MAP-1 (equal-size
+    ILP --tensor-type A/B vs imatrix UD).
+  - '2026-12-18 audit erratum: **`G3` (MED, `4090` AlphaQ):** Task `D02-A1` assumes per-expert `--tensor-type`, impossible
+    because GGUF stores merged `ffn_*_exps` (one type per layer); amend to per-layer aggregation. `Superone77/AlphaQ` has
+    no `LICENSE`; FARMS default is `128×128` (not `256×256`).'
 - id: intake-4091
   arxiv_id: 2611.10634v1
   url: https://arxiv.org/abs/2611.10634v1
@@ -656919,10 +656914,14 @@
       byte_length: 413022
   integration_disposition: monitor
   handoffs_updated:
-  - "handoffs/active/long-context-program.md"
+  - handoffs/active/long-context-program.md
   handoffs_created: []
   disposition_evidence:
-  - "M1 records UniPrefill token-drop hybrid prefill feasibility note (requires GDN recurrent-state/rollback/DFlash2 & multi-hop KV-retrieval verification before prototyping)."
+  - M1 records UniPrefill token-drop hybrid prefill feasibility note (requires GDN recurrent-state/rollback/DFlash2 & multi-hop
+    KV-retrieval verification before prototyping).
+  - '2026-12-18 audit erratum: **`G4` (MED, `4094` UniPrefill):** Headline `2.1×` is dense LLaMA; hybrid Qwen3-Next (3:1,
+    Qwen4-like) is `1.68×` TTFT@128K. Missed zero-GPU synergy: reuse `QSA-GVR-TOPK-1` indexer dumps for block top-p retention
+    screening.'
 - id: intake-4095
   arxiv_id: null
   url: https://github.com/qhfan/UniPrefill
@@ -666002,6 +666001,9 @@
   disposition_evidence:
   - P3 / QWEN4-PLE-OFFLOAD-AND-Q8-AB-1 runs a controlled one-slot A/B of -ot per_layer_token_embd=CPU and --ple Q8_0 table
     swap on live :8070 Qwen4-35B-A3B.
+  - '2026-12-18 audit erratum: **`G2` (MED, `4152/4153` PLE):** Stale `"shard-3 4.9 GB PLE"` text in `d07`, `stage3-plan`,
+    and `quantization-and-low-bit.md:529` checkbox title (live GGUF header = `IQ4_NL` shard 2, `10.73 GiB`, already caught
+    in S1 status note); Q8 swap is only `-6%` mean KLD (`0.0375 → 0.0352`) for `+10.5 GiB` RAM — add futility look.'
 - id: intake-4153
   arxiv_id: null
   url: https://unsloth.ai/docs/models/qwen4
@@ -666028,6 +666030,14 @@
   - The bundled Qwen4 MTP head gives ~1.3x decode; acceptance is about 0.89 at n-max 1, 0.68 at 2 and 0.48-0.51 at 3, and
     depth 2 is the recommended default.
   - The engram is moved to SSD/CPU (-ot per_layer_token_embd=CPU with mmap lazy load), saving over 30% of RAM and VRAM.
+  - 'Official sampling: thinking temperature 1.0, top_p 0.95, top_k 20, min_p 0.0, presence_penalty 0.0; non-thinking 0.7/0.80/20/0.0/1.5;
+    reasoning/final output caps 262,144/131,072.'
+  - 'Architecture: hidden size 2,048, vocabulary 248,320; 256 experts, 8 routed plus 1 shared active, expert FFN 512.'
+  - Smaller UD-IQ1_S, UD-IQ1_M and UD-IQ2_XXS quants can loop; use min_p=0.01 and presence_penalty=1.5.
+  - 'Vendor cache decode table: 24 GB 131-138 vs 69-72; 16 GB 127 vs 70; 8 GB 95 vs 53; not a local gfx90a measurement.'
+  - 'Full 21-quant table: UD-Q4_K_M mean KLD 0.0387, top-1 93.20%; UD-Q4_K_XL mean KLD 0.0375.'
+  - Vendor evaluation covers BFCL v3 AST, RULER-style 32K/64K/128K, and 300 vision items (ChartQA/DocVQA/TextVQA); paired
+    controls and intervals are vendor results.
   techniques:
   - engram precision/KLD tradeoff
   - MTP n-max 2 default
@@ -666050,8 +666060,14 @@
       Q4_K_M, 3 shards, no MTP flags.
   - claim_index: 2
     effect: narrowed
-    note: Live :8070 uses --no-mmap -ngl 99 without -ot, so the 20 GB-class table is not host-pinned; SSD offload is irrelevant
-      on 1.13 TB DDR5.
+    note: '2026-12-18 audit correction: G2: prior 20 GB-class table / shard-3 4.9 GB description is stale. IQ4_NL PLE is shard
+      2, 10.73 GiB; Q8_0 swap ~20.27 GiB. Official sampling, architecture, loop guard, cache decode, 21-quant and BFCL/RULER/vision
+      sections re-anchored.'
+  - claim_index: 0
+    effect: narrowed
+    note: '2026-12-18 audit correction: G2: prior 20 GB-class table / shard-3 4.9 GB description is stale. IQ4_NL PLE is shard
+      2, 10.73 GiB; Q8_0 swap ~20.27 GiB. Official sampling, architecture, loop guard, cache decode, 21-quant and BFCL/RULER/vision
+      sections re-anchored.'
   claim_anchors:
   - claim_index: 0
     kind: page-and-quote
@@ -666158,6 +666174,168 @@
       relative_path: sha256/ac/ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11.raw
       raw_sha256: ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11
       byte_length: 2088681
+  - claim_index: 3
+    kind: page-and-quote
+    locator: Recommended Qwen4 Settings
+    quote: 'Parameter Thinking Mode Non-thinking Mode temperature 1.0 0.7 top_p 0.95 0.80 top_k 20 20 min_p 0.0 0.0 presence_penalty
+      0.0 (Off) 1.5 repetition_penalty 1.0 (Off) 1.0 (Off) Output length: Qwen suggests up to 262,144 tokens for reasoning
+      and 131,072 for the final response on agentic tasks.'
+    quote_sha256: 7b6552969674918850d5b2586b94478d3633b772d99cfdbb5a19b13b3bff48d1
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11, found: true}
+    source_revision: https://unsloth.ai/docs/models/qwen4
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://unsloth.ai/docs/models/qwen4
+      requested_url: https://unsloth.ai/docs/models/qwen4
+      effective_url: https://unsloth.ai/docs/models/qwen4
+      retrieved_at_utc: '2026-12-16T08:49:24.137206Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11
+      relative_path: sha256/ac/ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11.raw
+      raw_sha256: ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11
+      byte_length: 2088681
+  - claim_index: 4
+    kind: page-and-quote
+    locator: About Qwen4-35B-A3B
+    quote: 'Hidden size: 2,048; vocabulary: 248,320 tokens. MoE: 256 experts, with 8 routed and 1 shared active; expert intermediate
+      size of 512.'
+    quote_sha256: 004983ed12205cf2251b160f3091e33149fcf45421a38f03188fa9167ea780b5
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11, found: true}
+    source_revision: https://unsloth.ai/docs/models/qwen4
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://unsloth.ai/docs/models/qwen4
+      requested_url: https://unsloth.ai/docs/models/qwen4
+      effective_url: https://unsloth.ai/docs/models/qwen4
+      retrieved_at_utc: '2026-12-16T08:49:24.137206Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11
+      relative_path: sha256/ac/ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11.raw
+      raw_sha256: ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11
+      byte_length: 2088681
+  - claim_index: 5
+    kind: page-and-quote
+    locator: Small-quant loop guard
+    quote: When using smaller quants like UD-IQ1_S, UD-IQ1_M and UD-IQ2_XXS, set min_p=0.01 and use a presence_penalty=1.5
+      - Unsloth auto does this. We found smaller quants to sometimes loop.
+    quote_sha256: faa52c4e3d51eb424b28f6f19335e4e503276f23704a35f777f69dd561201308
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11, found: true}
+    source_revision: https://unsloth.ai/docs/models/qwen4
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://unsloth.ai/docs/models/qwen4
+      requested_url: https://unsloth.ai/docs/models/qwen4
+      effective_url: https://unsloth.ai/docs/models/qwen4
+      retrieved_at_utc: '2026-12-16T08:49:24.137206Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11
+      relative_path: sha256/ac/ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11.raw
+      raw_sha256: ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11
+      byte_length: 2088681
+  - claim_index: 6
+    kind: page-and-quote
+    locator: GPU cache decode table
+    quote: VRAM Decode with --moe-cache-mib Decode normally 24 GB 131-138 (2x faster) 69-72 16 GB 127 70 8 GB 95 53
+    quote_sha256: 59ce26aee8935c5470a3d2ad0828e42b888265400ac121c30e487623909aa48f
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11, found: true}
+    source_revision: https://unsloth.ai/docs/models/qwen4
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://unsloth.ai/docs/models/qwen4
+      requested_url: https://unsloth.ai/docs/models/qwen4
+      effective_url: https://unsloth.ai/docs/models/qwen4
+      retrieved_at_utc: '2026-12-16T08:49:24.137206Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11
+      relative_path: sha256/ac/ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11.raw
+      raw_sha256: ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11
+      byte_length: 2088681
+  - claim_index: 7
+    kind: page-and-quote
+    locator: Full quantization table (21 quants)
+    quote: Click for the full quant table Quant Engram table MoE total size Download size Weights with engram on disk Mean
+      KLD Top-1 agreement Accuracy (vs BF16) pp4096 (t/s) tg128 (t/s) UD-IQ1_S IQ4_NL / 11.5 GB 7.6 GB 21.3 GB 9.8 GB 0.3008
+      80.10% 89.6% (-5.8) 6887 168.2 UD-IQ1_M IQ4_NL / 11.5 GB 8.6 GB 22.3 GB 10.8 GB 0.2458 81.99% 93.4% (-1.9) 6697 165.9
+      UD-IQ2_XXS IQ4_NL / 11.5 GB 9.5 GB 23.4 GB 11.9 GB 0.1935 84.00% 93.6% (-1.8) 6942 165.0 UD-IQ2_XS IQ4_NL / 11.5 GB
+      10.4 GB 24.5 GB 13.0 GB 0.1616 85.42% 93.8% (-1.6) 6647 162.4 UD-IQ2_S IQ4_NL / 11.5 GB 11.6 GB 25.5 GB 14.0 GB 0.1312
+      86.80% 94.7% (-0.7) 6431 157.3 UD-IQ2_M IQ4_NL / 11.5 GB 12.6 GB 26.6 GB 15.1 GB 0.1084 88.00% 94.3% (-1.0) 6511 156.9
+      UD-Q2_K_XL IQ4_NL / 11.5 GB 13.4 GB 27.7 GB 16.2 GB 0.0928 88.98% 94.8% (-0.6) 6588 159.0 UD-IQ3_XXS IQ4_NL / 11.5 GB
+      14.4 GB 28.7 GB 17.2 GB 0.0760 89.96% 94.8% (-0.5) 6881 163.1 UD-IQ3_S IQ4_NL / 11.5 GB 15.7 GB 29.8 GB 18.3 GB 0.0664
+      90.66% 94.7% (-0.7) 6561 168.0 UD-Q3_K_XL IQ4_NL / 11.5 GB 16.4 GB 30.9 GB 19.4 GB 0.0569 91.39% 94.0% (-1.3) 6606 170.6
+      UD-IQ4_XS IQ4_NL / 11.5 GB 17.7 GB 32.0 GB 20.5 GB 0.0532 91.83% 95.2% (-0.1) 6148 172.3 UD-IQ4_NL IQ4_NL / 11.5 GB
+      18.5 GB 33.1 GB 21.6 GB 0.0474 92.34% 95.0% (-0.3) 7075 171.8 UD-Q4_K_S IQ4_NL / 11.5 GB 19.5 GB 34.2 GB 22.7 GB 0.0429
+      92.72% 94.5% (-0.8) 6159 171.4 UD-Q4_K_M IQ4_NL / 11.5 GB 20.4 GB 35.2 GB 23.7 GB 0.0387 93.20% 94.4% (-0.9) 7450 169.7
+      UD-Q4_K_XL IQ4_NL / 11.5 GB 21.6 GB 36.2 GB 24.7 GB 0.0375 93.20% 95.0% (-0.3) 7533 167.3 UD-Q5_K_S Q5_1 / 15.4 GB 22.3
+      GB 41.3 GB 25.9 GB 0.0319 93.78% 95.3% (0.0) 6503 168.7 UD-Q5_K_M Q5_1 / 15.4 GB 23.8 GB 42.4 GB 27.0 GB 0.0292 94.00%
+      95.2% (-0.2) 6849 169.1 UD-Q5_K_XL Q5_1 / 15.4 GB 24.4 GB 43.2 GB 27.8 GB 0.0278 94.20% 95.0% (-0.3) 6698 168.7 UD-Q6_K
+      Q8_0 / 21.8 GB 25.5 GB 50.9 GB 29.2 GB 0.0259 94.35% 95.3% (0.0) 6816 167.0 UD-Q6_K_XL Q8_0 / 21.8 GB 26.6 GB 52.2 GB
+      30.5 GB 0.0247 94.52% 94.9% (-0.4) 7119 167.9 UD-Q8_K_XL Q8_0 / 21.8 GB 34.6 GB 62.3 GB 40.5 GB 0.0171 95.49% 94.8%
+      (-0.5) 7727 152.5
+    quote_sha256: 369b4728cdae4ebfe57bea64c1eb1b2355912a09bbe329b8b6570310910502ad
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11, found: true}
+    source_revision: https://unsloth.ai/docs/models/qwen4
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://unsloth.ai/docs/models/qwen4
+      requested_url: https://unsloth.ai/docs/models/qwen4
+      effective_url: https://unsloth.ai/docs/models/qwen4
+      retrieved_at_utc: '2026-12-16T08:49:24.137206Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11
+      relative_path: sha256/ac/ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11.raw
+      raw_sha256: ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11
+      byte_length: 2088681
+  - claim_index: 8
+    kind: page-and-quote
+    locator: BFCL v3 AST / RULER / vision
+    quote: 'Tool calling tests are ran with BFCL v3 AST (200 items * 2 samples, thinking on, official sampling) on an A100
+      80GB, compared with UD-Q8_K_XL paired by item (95% bootstrap CI). Click for the full tool calling and long context analysis
+      table Quant Score vs UD-Q8_K_XL (points) 95% CI UD-IQ1_S 0.818 -5.2 [-9.2, -1.8] UD-IQ1_M 0.840 -3.0 [-6.5, +0.2] UD-IQ2_XXS
+      0.860 -1.0 [-4.0, +2.0] UD-IQ2_XS 0.875 +0.5 [-2.5, +3.8] UD-IQ2_S 0.873 +0.2 [-2.2, +2.8] UD-IQ2_M 0.868 -0.2 [-3.0,
+      +2.5] UD-Q2_K_XL 0.873 +0.2 [-2.5, +2.8] UD-IQ3_XXS 0.868 -0.2 [-2.5, +1.8] UD-IQ3_S 0.863 -0.8 [-3.0, +1.5] UD-Q3_K_XL
+      0.868 -0.2 [-3.2, +2.8] UD-IQ4_XS 0.868 -0.2 [-3.0, +2.2] UD-IQ4_NL 0.885 +1.5 [-0.8, +4.0] UD-Q4_K_XL 0.863 -0.8 [-4.0,
+      +2.3] UD-Q8_K_XL 0.870 reference Long context is checked via a RULER-style set (needle retrieval and variable tracking,
+      thinking off, greedy) at 32K, 64K and 128K. UD-Q8_K_XL scores 1.000 at all three lengths. UD-Q3_K_XL , UD-IQ4_XS and
+      UD-Q4_K_XL also score 1.000 at all three lengths, and every other quant tested at 128K scores 0.980 to 1.000. Only UD-IQ1_S
+      is clearly lower when pooled over lengths (0.983, -1.7 points [-3.9, -0.1]) Vision benchmarks We tested 300 items (100
+      ChartQA relaxed accuracy, 100 DocVQA ANLS, 100 TextVQA VQA accuracy), greedy, thinking off, mmproj-BF16 , on an A100
+      80GB: Click for the full vision analysis table Quant Score ChartQA DocVQA TextVQA vs UD-Q8_K_XL (points) 95% CI UD-Q4_K_M
+      0.880 0.840 0.953 0.848 +0.8 [-1.2, +2.8] UD-Q4_K_XL 0.880 0.850 0.942 0.848 +0.7 [-1.6, +3.1] UD-Q5_K_S 0.877 0.830
+      0.952 0.848 +0.4 [-1.7, +2.5] UD-Q5_K_M 0.888 0.840 0.968 0.855 +1.5 [-0.5, +3.7] UD-Q5_K_XL 0.868 0.830 0.939 0.835
+      -0.4 [-2.9, +2.0] UD-Q6_K 0.883 0.850 0.954 0.844 +1.0 [-1.1, +3.1] UD-Q6_K_XL 0.874 0.830 0.933 0.859 +0.2 [-1.9, +2.2]
+      UD-Q8_K_XL 0.873 0.830 0.947 0.841 reference'
+    quote_sha256: 9f274572c0a00996f9d0db6c18276e3130cf22cb471eabc49d6a69cd305b4f3b
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11, found: true}
+    source_revision: https://unsloth.ai/docs/models/qwen4
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://unsloth.ai/docs/models/qwen4
+      requested_url: https://unsloth.ai/docs/models/qwen4
+      effective_url: https://unsloth.ai/docs/models/qwen4
+      retrieved_at_utc: '2026-12-16T08:49:24.137206Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11
+      relative_path: sha256/ac/ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11.raw
+      raw_sha256: ac421606968caac4e97d3279a0e235430ad3c7069c08bf348bfb60d67ca19d11
+      byte_length: 2088681
   integration_disposition: monitor
   handoffs_updated:
   - handoffs/active/colab-training-program.md
@@ -666165,6 +666343,9 @@
   disposition_evidence:
   - M2 treats Unsloth Qwen4 guide MTP acceptance rates as a prior only per alpha-before-specdec rule; engram offload tested
     under P3.
+  - '2026-12-18 audit erratum: G2: prior 20 GB-class table / shard-3 4.9 GB description is stale. IQ4_NL PLE is shard 2, 10.73
+    GiB; Q8_0 swap ~20.27 GiB. Official sampling, architecture, loop guard, cache decode, 21-quant and BFCL/RULER/vision sections
+    re-anchored.'
 - id: intake-4154
   arxiv_id: '2610.39302'
   url: https://arxiv.org/abs/2610.39302v1
@@ -666187,6 +666368,23 @@
   key_claims:
   - In an idealized whitened-JEPA model, shared world-state positives yield embeddings identical up to rotation under uniqueness
     and spectral-gap conditions.
+  - 'The paper states: in this idealized JEPA setting–one finite world rendered injectively, shared positives, population
+    optima, and minimizers unique up to rotation–the PRH becomes a theorem, for images and texts as for any other set of modalities.'
+  - 'The paper states at Section 2.2: When the two embedding dimensions differ (768 for DINOv2, 384 for our text JEPA) we
+    fit a linear map with orthonormal rows, a case the theory does not cover'
+  - 'The paper states at Section 2.4: Section 2.3 assumes one encoder and a kernel on one space, so this is a prediction to
+    test rather than a corollary–which we do next.'
+  - 'The paper states at Section 4.2: the alignment that next-token prediction reaches after 900M samples (.111, the texts
+    of 940M images; we scored no earlier next-token checkpoint)'
+  - 'The paper states: A fourth seed, trained with twice the effective SIGReg weight, reaches only .121 on WIT, after which
+    we kept the first seed’s weight for the others; all four seeds average .168, still above every language model ( Appendix
+    C ).'
+  - 'The paper states at Section 5.1: an unconstrained linear map gains a little on Flickr (CIDEr .531 against .504, web-pretrained
+    decoder, beam 3) but loses a fifth on COCO (.635 against .802), and a two-layer MLP loses on both (.498 and .585)'
+  - 'The paper states: Paired information thus enters through the definition of positives, one fitted linear map and, on Recap,
+    captioner-generated texts, never through a cross-modal loss.'
+  - 'The paper states at Appendix C, pair-free alignment: given 10 known pairs, the same method reaches R@1 .32 with the good-view
+    JEPA (one seed), against about .01 for Procrustes on those 10 pairs and .067 for CLIP’s text encoder.'
   techniques:
   - In an idealized whitened-JEPA model, shared world-state positives yield embeddings identical up to rotation under uniqueness
     and spectral-gap conditions.
@@ -666206,6 +666404,182 @@
     anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014, found: true}
     source_revision: https://arxiv.org/html/2610.39302v1
     verified_by: research-intake/stage2
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2610.39302v1
+      requested_url: https://arxiv.org/html/2610.39302v1
+      effective_url: https://arxiv.org/html/2610.39302v1
+      retrieved_at_utc: '2026-12-16T08:49:24.554555Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      relative_path: sha256/9f/9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014.raw
+      raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      byte_length: 1087275
+  - claim_index: 1
+    kind: page-and-quote
+    locator: Section 2.1
+    quote: in this idealized JEPA setting–one finite world rendered injectively, shared positives, population optima, and
+      minimizers unique up to rotation–the PRH becomes a theorem, for images and texts as for any other set of modalities.
+    quote_sha256: 6c6d02d96a961f32593fdada8157299405a76454b3fc5cd38bd608774cc660c6
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014, found: true}
+    source_revision: https://arxiv.org/html/2610.39302v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2610.39302v1
+      requested_url: https://arxiv.org/html/2610.39302v1
+      effective_url: https://arxiv.org/html/2610.39302v1
+      retrieved_at_utc: '2026-12-16T08:49:24.554555Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      relative_path: sha256/9f/9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014.raw
+      raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      byte_length: 1087275
+  - claim_index: 2
+    kind: page-and-quote
+    locator: Section 2.2
+    quote: When the two embedding dimensions differ (768 for DINOv2, 384 for our text JEPA) we fit a linear map with orthonormal
+      rows, a case the theory does not cover
+    quote_sha256: bafe26339a723d689fe5ebd332f8f9b637737da229868752ae64bb665ff304a8
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014, found: true}
+    source_revision: https://arxiv.org/html/2610.39302v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2610.39302v1
+      requested_url: https://arxiv.org/html/2610.39302v1
+      effective_url: https://arxiv.org/html/2610.39302v1
+      retrieved_at_utc: '2026-12-16T08:49:24.554555Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      relative_path: sha256/9f/9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014.raw
+      raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      byte_length: 1087275
+  - claim_index: 3
+    kind: page-and-quote
+    locator: Section 2.4
+    quote: Section 2.3 assumes one encoder and a kernel on one space, so this is a prediction to test rather than a corollary–which
+      we do next.
+    quote_sha256: c021fcc04a7286e3c452ac1c9c83c4205875034ea4e0dee38a4177cf38d27541
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014, found: true}
+    source_revision: https://arxiv.org/html/2610.39302v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2610.39302v1
+      requested_url: https://arxiv.org/html/2610.39302v1
+      effective_url: https://arxiv.org/html/2610.39302v1
+      retrieved_at_utc: '2026-12-16T08:49:24.554555Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      relative_path: sha256/9f/9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014.raw
+      raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      byte_length: 1087275
+  - claim_index: 4
+    kind: page-and-quote
+    locator: Section 4.2
+    quote: the alignment that next-token prediction reaches after 900M samples (.111, the texts of 940M images; we scored
+      no earlier next-token checkpoint)
+    quote_sha256: d15e758e2fa68dd6a6aa78857281347b7c5d0387d59d5a00c29039eb1711c2dd
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014, found: true}
+    source_revision: https://arxiv.org/html/2610.39302v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2610.39302v1
+      requested_url: https://arxiv.org/html/2610.39302v1
+      effective_url: https://arxiv.org/html/2610.39302v1
+      retrieved_at_utc: '2026-12-16T08:49:24.554555Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      relative_path: sha256/9f/9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014.raw
+      raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      byte_length: 1087275
+  - claim_index: 5
+    kind: page-and-quote
+    locator: Section 4.3
+    quote: A fourth seed, trained with twice the effective SIGReg weight, reaches only .121 on WIT, after which we kept the
+      first seed’s weight for the others; all four seeds average .168, still above every language model ( Appendix C ).
+    quote_sha256: 1514d28483a6adb628cc786565cb5cf56e013ed79d7e72a24ad0a534857803d8
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014, found: true}
+    source_revision: https://arxiv.org/html/2610.39302v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2610.39302v1
+      requested_url: https://arxiv.org/html/2610.39302v1
+      effective_url: https://arxiv.org/html/2610.39302v1
+      retrieved_at_utc: '2026-12-16T08:49:24.554555Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      relative_path: sha256/9f/9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014.raw
+      raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      byte_length: 1087275
+  - claim_index: 6
+    kind: page-and-quote
+    locator: Section 5.1
+    quote: an unconstrained linear map gains a little on Flickr (CIDEr .531 against .504, web-pretrained decoder, beam 3)
+      but loses a fifth on COCO (.635 against .802), and a two-layer MLP loses on both (.498 and .585)
+    quote_sha256: 8f179b914a985d418b2f0aa836eeab98a8843698877aadad272a1af00bb4d2a5
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014, found: true}
+    source_revision: https://arxiv.org/html/2610.39302v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2610.39302v1
+      requested_url: https://arxiv.org/html/2610.39302v1
+      effective_url: https://arxiv.org/html/2610.39302v1
+      retrieved_at_utc: '2026-12-16T08:49:24.554555Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      relative_path: sha256/9f/9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014.raw
+      raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      byte_length: 1087275
+  - claim_index: 7
+    kind: page-and-quote
+    locator: Section 7
+    quote: Paired information thus enters through the definition of positives, one fitted linear map and, on Recap, captioner-generated
+      texts, never through a cross-modal loss.
+    quote_sha256: 837c5f73b288c4f5ec6826197fad3eeb18a2d6d30f4fd169b8dd2c236596eeb3
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014, found: true}
+    source_revision: https://arxiv.org/html/2610.39302v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2610.39302v1
+      requested_url: https://arxiv.org/html/2610.39302v1
+      effective_url: https://arxiv.org/html/2610.39302v1
+      retrieved_at_utc: '2026-12-16T08:49:24.554555Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      relative_path: sha256/9f/9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014.raw
+      raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014
+      byte_length: 1087275
+  - claim_index: 8
+    kind: page-and-quote
+    locator: Appendix C, pair-free alignment
+    quote: given 10 known pairs, the same method reaches R@1 .32 with the good-view JEPA (one seed), against about .01 for
+      Procrustes on those 10 pairs and .067 for CLIP’s text encoder.
+    quote_sha256: f8b77a0972b3d99085056e59c2d074776a6f84e963cef07a0d5caf24577f59d5
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 9f65ca9a0604f619159593887a070558df2daed861886733e11e711b3b8fd014, found: true}
+    source_revision: https://arxiv.org/html/2610.39302v1
+    verified_by: research-intake/stage2-audit-20261218
     source_artifact:
       entry_url: https://arxiv.org/abs/2610.39302v1
       requested_url: https://arxiv.org/html/2610.39302v1
@@ -666253,6 +666627,14 @@
   key_claims:
   - LeWM combines next-embedding prediction with Gaussian latent regularization to train a pixel-based world model end to
     end.
+  - LeWM uses offline observations and recorded actions,without task/reward labels.
+  - Training objective has next-embedding prediction and regularization terms.
+  - Paper encoder isViT-Tiny withpatch14.
+  - Paper history3 forPushT/Cube and1 forTwoRoom; releaseTwoRoom differs.
+  - CEM becomes difficult in large action spaces.
+  - Original planner is short-horizon; no demonstrated general long-horizon agent success.
+  - Low data diversity weakensSIGReg in low-dimensional environments.
+  - AppendixD says300 candidates,30PushT/10other iterations; generic release config differs.
   techniques:
   - LeWM combines next-embedding prediction with Gaussian latent regularization to train a pixel-based world model end to
     end.
@@ -666272,6 +666654,179 @@
     anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058, found: true}
     source_revision: https://arxiv.org/html/2603.19312v3
     verified_by: research-intake/stage2
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2603.19312v3
+      requested_url: https://arxiv.org/html/2603.19312v3
+      effective_url: https://arxiv.org/html/2603.19312v3
+      retrieved_at_utc: '2026-12-16T08:49:24.903594Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      relative_path: sha256/4a/4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058.raw
+      raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      byte_length: 442467
+  - claim_index: 1
+    kind: page-and-quote
+    locator: §3.1 data
+    quote: LeWorldModel is trained solely from unannotated trajectories of observations and actions, without access to reward
+      signals or task specifications.
+    quote_sha256: b073d35700304edd76dde9aa5cded4fa210f7658c2ec204b897a36634e2a5675
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058, found: true}
+    source_revision: https://arxiv.org/html/2603.19312v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2603.19312v3
+      requested_url: https://arxiv.org/html/2603.19312v3
+      effective_url: https://arxiv.org/html/2603.19312v3
+      retrieved_at_utc: '2026-12-16T08:49:24.903594Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      relative_path: sha256/4a/4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058.raw
+      raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      byte_length: 442467
+  - claim_index: 2
+    kind: page-and-quote
+    locator: §3.1 objective
+    quote: 'LeWorldModel training objective is the sum of two terms: a prediction loss and a regularization loss.'
+    quote_sha256: c10c34f5cd7ab51053753d989f89a3cdeab04d5febd4cb455aa7bf14768bfb15
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058, found: true}
+    source_revision: https://arxiv.org/html/2603.19312v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2603.19312v3
+      requested_url: https://arxiv.org/html/2603.19312v3
+      effective_url: https://arxiv.org/html/2603.19312v3
+      retrieved_at_utc: '2026-12-16T08:49:24.903594Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      relative_path: sha256/4a/4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058.raw
+      raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      byte_length: 442467
+  - claim_index: 3
+    kind: page-and-quote
+    locator: Appendix D encoder
+    quote: The encoder is a Vision Transformer Tiny (ViT-Tiny) model from the Hugging Face library, using a patch size of
+      14.
+    quote_sha256: eecde9462f1cd2df81b7731704ee9e7232e82cb0e70aecf0881d0cb4cf834a9b
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058, found: true}
+    source_revision: https://arxiv.org/html/2603.19312v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2603.19312v3
+      requested_url: https://arxiv.org/html/2603.19312v3
+      effective_url: https://arxiv.org/html/2603.19312v3
+      retrieved_at_utc: '2026-12-16T08:49:24.903594Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      relative_path: sha256/4a/4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058.raw
+      raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      byte_length: 442467
+  - claim_index: 4
+    kind: page-and-quote
+    locator: Appendix D predictor
+    quote: The history length is set to 3 for the PushT and OGBench-Cube environments, and to 1 for TwoRoom .
+    quote_sha256: f91e4e3f644b33fa37fc15cfdccc568ebab2eab0ad31a9973dbf9a40b30fd1d1
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058, found: true}
+    source_revision: https://arxiv.org/html/2603.19312v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2603.19312v3
+      requested_url: https://arxiv.org/html/2603.19312v3
+      effective_url: https://arxiv.org/html/2603.19312v3
+      retrieved_at_utc: '2026-12-16T08:49:24.903594Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      relative_path: sha256/4a/4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058.raw
+      raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      byte_length: 442467
+  - claim_index: 5
+    kind: page-and-quote
+    locator: Appendix B CEM limitation
+    quote: CEM suffers from the curse of dimensionality and becomes increasingly difficult to apply when the action space
+      is large.
+    quote_sha256: e0753777df3c33486c82d6c1a6931f6e8eb17b5a09901d52d78d209b4a696067
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058, found: true}
+    source_revision: https://arxiv.org/html/2603.19312v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2603.19312v3
+      requested_url: https://arxiv.org/html/2603.19312v3
+      effective_url: https://arxiv.org/html/2603.19312v3
+      retrieved_at_utc: '2026-12-16T08:49:24.903594Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      relative_path: sha256/4a/4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058.raw
+      raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      byte_length: 442467
+  - claim_index: 6
+    kind: page-and-quote
+    locator: §6 limitations
+    quote: Planning remains restricted to short horizons, motivating hierarchical world modeling for long-horizon reasoning.
+    quote_sha256: 4dc828ea1eb55349db678422d674b2f11f8cec40eed4bc54438543ab5b0c65a8
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058, found: true}
+    source_revision: https://arxiv.org/html/2603.19312v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2603.19312v3
+      requested_url: https://arxiv.org/html/2603.19312v3
+      effective_url: https://arxiv.org/html/2603.19312v3
+      retrieved_at_utc: '2026-12-16T08:49:24.903594Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      relative_path: sha256/4a/4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058.raw
+      raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      byte_length: 442467
+  - claim_index: 7
+    kind: page-and-quote
+    locator: §6 limitations
+    quote: low data diversity weakens SIGReg in simple, low-dimensional environments where matching a high-dimensional Gaussian
+      prior is harder.
+    quote_sha256: d4d0edd7e28a32eb85661e92ac173a08be414a23b559943eba57ae2c877ad747
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058, found: true}
+    source_revision: https://arxiv.org/html/2603.19312v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2603.19312v3
+      requested_url: https://arxiv.org/html/2603.19312v3
+      effective_url: https://arxiv.org/html/2603.19312v3
+      retrieved_at_utc: '2026-12-16T08:49:24.903594Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      relative_path: sha256/4a/4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058.raw
+      raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058
+      byte_length: 442467
+  - claim_index: 8
+    kind: page-and-quote
+    locator: Appendix D planner
+    quote: At each planning step, CEM samples 300 candidate action sequences and optimizes them for a maximum of 30 iterations
+      in PushT and 10 iterations in the other environments.
+    quote_sha256: 349ece4e71bbac5d08d1db3a302f46f310d88322235b7c4ac3ce9752d5d18d71
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4a8d5e513e7f979af51eb8479886877fe0cb47194766ba6ab6fc6d620d5b6058, found: true}
+    source_revision: https://arxiv.org/html/2603.19312v3
+    verified_by: research-intake/stage2-audit-20261218
     source_artifact:
       entry_url: https://arxiv.org/abs/2603.19312v3
       requested_url: https://arxiv.org/html/2603.19312v3
@@ -666355,6 +666910,8 @@
   handoffs_created: []
   disposition_evidence:
   - M3 monitors LeVJEPA video pretraining token dropping if a supported video encoder and retrieval workload are scoped.
+  - '2026-12-18 audit erratum: Two live HF video weights exist: LeVJEPA-1.5-Large and LeVJEPA-VideoMix-Large, CC-BY-NC-4.0,
+    custom_code. 95% uniform patch-token dropping plus block-causal attention; retain monitor/low.'
 - id: intake-4157
   arxiv_id: '2610.06805'
   url: https://arxiv.org/abs/2610.06805v2
@@ -666484,9 +667041,12 @@
   integration_disposition: monitor
   handoffs_updated:
   - handoffs/active/routing-program.md
+  - handoffs/active/memory-program.md
   handoffs_created: []
   disposition_evidence:
   - M3 retains SADL encoder-rank/variance diagnostic as a monitor if JEPA representation training is ever commissioned.
+  - '2026-12-18 audit erratum: J1 MEMRL-SADL-SIGREG-GEOMETRY-DIAG-1 files diagnostic variance-energy/cosine collapse checks.
+    No code URL in HTML; zenodo is Galaxy10.'
 - id: intake-4159
   arxiv_id: '2611.24778'
   url: https://arxiv.org/abs/2611.24778v1
@@ -666501,7 +667061,7 @@
   - multimodal
   - agent_architecture
   novelty: medium
-  relevance: low
+  relevance: medium
   verdict: worth_investigating
   credibility_score: 3
   verification: dive-verified
@@ -666544,6 +667104,8 @@
   handoffs_created: []
   disposition_evidence:
   - K1 retains Counterfactual World Models identifiability warning as background for routing evaluation design.
+  - '2026-12-18 audit erratum: Cross-reference intake-4257 CoMO leave-one-out credit identifiability: factual logs alone cannot
+    identify per-case counterfactuals. MIT code galilai-group/counterfactual-WM; MAE-B weights NC.'
 - id: intake-4160
   arxiv_id: '2612.11606'
   url: https://arxiv.org/abs/2612.11606v1
@@ -666558,7 +667120,7 @@
   - multimodal
   - agent_architecture
   novelty: medium
-  relevance: low
+  relevance: medium
   verdict: worth_investigating
   credibility_score: 3
   verification: dive-verified
@@ -666602,6 +667164,8 @@
   handoffs_created: []
   disposition_evidence:
   - M3 monitors Graph-JEPA action-conditioned planning if a recorded-transition planner workload is scoped.
+  - '2026-12-18 audit erratum: J5 ROUTING-EMBED-DIST-SATURATION-CHECK-1 is step-0 audit only. TalOved1/Short_Hops_WM beats
+    H-JEPA-2 56.0% vs 39.3% (p=0.005), PushT Table 7.'
 - id: intake-4161
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/34310
@@ -667403,7 +667967,12 @@
   ingested_date: '2026-12-16'
   discovered_via: expansion
   authors:
-  - Unknown
+  - Jiaming Tang
+  - Yilong Zhao
+  - Kan Zhu
+  - Guangxuan Xiao
+  - Baris Kasikci
+  - Song Han
   categories:
   - kv_cache
   - context_management
@@ -667505,6 +668074,8 @@
   disposition_evidence:
   - P7 / QSA-LEASE-AND-QUEST-OFFLINE-SCREEN-1 adds Quest channel-extrema page selection as a matched-budget offline baseline
     alongside Lease and QSA/LSA.
+  - '2026-12-18 audit erratum: G7: mit-han-lab/Quest is MIT, CUDA-only; Support GQA models TODO unchecked. P7 must define
+    its own GQA-aware page bound.'
 - id: intake-4168
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/34386
@@ -670564,6 +671135,8 @@
   disposition_evidence:
   - P3 / SPEC-LUCKYSPEC-COPRUNE-REPLAY-1 runs offline Qwen4/DS41F CoPrune router-union replay with DriftGuard isolated and
     default-off.
+  - '2026-12-18 audit erratum: `LuckySpec` (`4184`): recovered **`github.com/larryllr/LuckySpec`** at **34.4%** of raw HTML
+    + Zenodo `10.5281/zenodo.25074813`.'
 - id: intake-4185
   arxiv_id: '2612.25909'
   url: https://arxiv.org/abs/2612.25909v1
@@ -670718,7 +671291,7 @@
   verdict: worth_investigating
   credibility_score: 1
   verification: dive-verified
-  read_depth: FULL
+  read_depth: PARTIAL
   key_claims:
   - The supplied anchored HTML identifies arXiv 2612.26162v1 and a rendering failure; it contains no substantive Ocyroe claims,
     so it cannot machine-anchor the PDF algorithm or performance findings.
@@ -670769,6 +671342,9 @@
   disposition_evidence:
   - P2 / SPEC-RETREE-AND-OCYROE-PROBE-1 evaluates Ocyroe prefix/suffix LSE masks in microprobe (verified provenance only;
     M2 holds distillation arms).
+  - '2026-12-18 audit erratum: A2-14: PARTIAL; prior anchor was a 1,659-char arXiv HTML rendering-error wrapper. 15-page PDF
+    recovers github.com/hzeng2000/Ocyroe + four HF checkpoints naughtyrabbit/Qwen3-{4B,4B-NonThinking,8B,14B}-Ocyroe-b16;
+    expansion queued.'
 - id: intake-4187
   arxiv_id: '2612.26034'
   url: https://arxiv.org/abs/2612.26034v1
@@ -671898,6 +672474,9 @@
   disposition_evidence:
   - M2 holds SpillKV dual-mode-awakening smoke (<=4 G4-h, 0 h added to committed ceiling) because Wave-1 intake-4238 confirmed
     trainer/weights not yet public.
+  - '2026-12-18 audit erratum: `SpillKV` (`4193/4238`): both GitHub and HF `SII-YmMao/SpillKV` verified as **README-only placeholders**
+    (no weights yet — `M2` hold is right); fix stale `d05` closing line and note 35B drop is `-0.31 pp` (`80.94 → 80.63`),
+    not 9B''s `-2.2 pp`.'
 - id: intake-4194
   arxiv_id: '2612.25352'
   url: https://arxiv.org/abs/2612.25352v1
@@ -677123,6 +677702,9 @@
   handoffs_created: []
   disposition_evidence:
   - 'M2 records Yingming-Mao/SpillKV: trainer/selector/weights/data not yet public; 0 G4-h added to committed Colab ceiling.'
+  - '2026-12-18 audit erratum: `SpillKV` (`4193/4238`): both GitHub and HF `SII-YmMao/SpillKV` verified as **README-only placeholders**
+    (no weights yet — `M2` hold is right); fix stale `d05` closing line and note 35B drop is `-0.31 pp` (`80.94 → 80.63`),
+    not 9B''s `-2.2 pp`.'
 - id: intake-4239
   arxiv_id: null
   url: https://github.com/Adamlong3/ReTree
@@ -677370,6 +677952,8 @@
   disposition_evidence:
   - P1 / HIP-TOPK-MOE-BITPACK-SHUFFLE-1 packs (ordered_float_key, ~expert) into one 64-bit shuffle in ggml-cuda/topk-moe.cu:201-204
     (D01-A1).
+  - '2026-12-18 audit erratum: **`A2-01` (HIGH, `4240` TopK):** 64-bit shuffle = 2×32-bit `GpuShuffleWord`; bias branch needs
+    separate `wt`. *(Sent to `S1`; already verified & landed with real ISA win. Update box bullet wording.)*'
 - id: intake-4241
   arxiv_id: null
   url: https://github.com/lifeiteng/FTQ
@@ -677531,7 +678115,11 @@
   - handoffs/active/quantization-and-low-bit.md
   handoffs_created: []
   disposition_evidence:
-  - M1 monitors FTQ (AGPL-3.0, no ROCm backend, separate llama.cpp fork); revisit if HIP support or upstream type appears (D01-A2).
+  - M1 monitors FTQ (AGPL-3.0, no ROCm backend, separate llama.cpp fork); revisit if HIP support or upstream type appears
+    (D01-A2).
+  - '2026-12-18 audit erratum: `FTQ` (`4241/4276`): `libftq` source **is public** in `lifeiteng/FTQ/tree/main/src` (`src/cuda/ftq_cuda_decode.cu`
+    uses `lane = threadIdx.x & 31`, shared LUTs, scalar warp shuffles; Vulkan sources also present; license `AGPL-3.0-only
+    OR commercial`).'
 - id: intake-4242
   arxiv_id: null
   url: https://huggingface.co/FIT17/Qwen4-35B-A3B-FTQ-GGUF/raw/main/README.md
@@ -677729,12 +678317,16 @@
       relative_path: sha256/8f/8f925ca91e488dee59b7aca1d27c2dc10c10351870a8307b6ca99002e7efa966.raw
       raw_sha256: 8f925ca91e488dee59b7aca1d27c2dc10c10351870a8307b6ca99002e7efa966
       byte_length: 8340
-  integration_disposition: declined
-  handoffs_updated: []
+  integration_disposition: monitor
+  handoffs_updated:
+  - handoffs/active/quantization-and-low-bit.md
   handoffs_created: []
   disposition_evidence:
   - FIT17 FTQ 10.01 GiB Qwen4-35B-A3B is a Swift fine-tune requiring a separate 10.73-19.37 GiB --ple n-gram table (real footprint
     20.74-29.38 GiB) with 87.81% vs 94.57% top-1 agreement; not a :8070 replacement.
+  - '2026-12-18 audit erratum: A2-03: FTQ 20.74 GiB includes 10.73 GiB PLE vs Q4_K_M backbone-only 22.04 GiB. With matching
+    10.73 GiB PLE Swift Q4_K_M is 32.77 GiB, so FTQ is 12.03 GiB smaller. Monitor, still NOT a :8070 replacement: Swift base
+    and 87.81% vs 94.57% top-1.'
 - id: intake-4243
   arxiv_id: null
   url: https://huggingface.co/AtomicChat/Qwen4-35B-A3B-GGUF/raw/main/README.md
@@ -677929,8 +678521,12 @@
   - handoffs/active/quantization-and-low-bit.md
   handoffs_created: []
   disposition_evidence:
-  - P1 / QUANT-ATOMICCHAT-AD-V2-KLD-1 benchmarks MTP-capable AD-Q4_K_M-v2 (38.58 GB) against live :8070 Q4_K_M via paired KLD
-    vs BF16 + A/A floor (D01-A3).
+  - P1 / QUANT-ATOMICCHAT-AD-V2-KLD-1 benchmarks MTP-capable AD-Q4_K_M-v2 (38.58 GB) against live :8070 Q4_K_M via paired
+    KLD vs BF16 + A/A floor (D01-A3).
+  - '2026-12-18 audit erratum: **`A2-04` / `A2-05` (HIGH/MED, `4243` AtomicChat):** Historical `0.03609` predates Dec 14 BF16
+    correction; BF16 GGUF has **18 `Q4_K` tensors** (`output.weight` + 17 `blk.40.*` MTP); 87-window corpus is tuned, not
+    held-out; 7 NoMTP tiers & 26-quant MTP-v2 catalog omitted; 4 Atomic tiers lose to smaller Unsloth tiers on both core bytes
+    and KLD. *(Sent to `S1`; harness already hard-blocked. Update box bullet.)*'
 - id: intake-4244
   arxiv_id: null
   url: https://github.com/plotarmordev/halo
@@ -680691,8 +681287,10 @@
   handoffs_created: []
   disposition_evidence:
   - 'Declined ARC activation compression for both 2x MI210 (no inter-GPU layer split) and experimental CPU+GPU hybrid (-ncmoe/llama-moe-cache/partial
-    -ngl): PCIe Gen4 x16 (~25 GB/s) transfers activations in ~2-14 us (decode) / ~0.07 ms (32-tok chunk) / ~0.3 ms (8 MB) vs
-    ~2-4 ms/hop ARC coding overhead (D05-A2); K1 retains slow-round inflation term tok/s = E[C] / ((1+delta)*T_round) (D05-A3).'
+    -ngl): PCIe Gen4 x16 (~25 GB/s) transfers activations in ~2-14 us (decode) / ~0.07 ms (32-tok chunk) / ~0.3 ms (8 MB)
+    vs ~2-4 ms/hop ARC coding overhead (D05-A2); K1 retains slow-round inflation term tok/s = E[C] / ((1+delta)*T_round) (D05-A3).'
+  - '2026-12-18 audit erratum: `Pluralis ARC` (`4261/4262`): `DECLINE` holds; reword `~0.3 ms/hop` as break-even bound (not
+    local `gfx90a` measurement) and note replay datasets exist.'
 - id: intake-4262
   arxiv_id: null
   url: https://github.com/PluralisResearch/lampas
@@ -681808,8 +682406,8 @@
   - training_distillation
   - multimodal
   novelty: medium
-  relevance: low
-  verdict: not_applicable
+  relevance: medium
+  verdict: worth_investigating
   credibility_score: 4
   verification: dive-verified
   read_depth: FULL
@@ -681820,6 +682418,16 @@
     no schedulers) and stable across architectures and domains.
   - In-domain LeJEPA pretraining on Galaxy10 beats transferred frontier foundation models (DINOv2/v3) from 1-shot to full
     supervision.
+  - Authors advertise 10+ datasets and60+ architectures; actual tested modality scope needs §6 inspection.
+  - Paper code uses17 nodes on[-5,5]; this is distinct from live package positive-half quadrature.
+  - ECF averages permit distributed all-reduce; implementation and uneven-batch parity require separate code checks.
+  - Paper does not test U-statistic debiasing or sample splitting.
+  - Authors assert negligible bias at batch16; this is not a measured ImageNet batch16 accuracy.
+  - Paper recommends17 nodes,[-5,5],1024 slices.
+  - ImageNet10 architecture sweep reaches91.5–95% frozen linear top1.
+  - Actual training uses LR warmup/cosine; no schedulers is false literally.
+  - Galaxy10 has approximately11k training images across10 galaxy classes.
+  - SIGReg microbenchmark caption identifies V100,ms,mini-batch/slice factors; not totalGPU-hours.
   techniques:
   - SIGReg
   - Epps-Pulley characteristic-function sketching
@@ -681841,7 +682449,14 @@
   claim_corrections:
   - claim_index: 2
     effect: narrowed
-    note: Table is small-model vision (ConvNeXt-V2 Nano, ResNet-34 vs DINO ViT-S); says nothing about LLM or serving workloads.
+    note: '2026-12-18 audit correction: Overturn blanket not_applicable: LeJEPA tests 304M ViT-L, 660M ConvNeXtV2-H and 1.8B
+      ViT-g stability; LR warmup/cosine remains. J1 MEMRL-SADL-SIGREG-GEOMETRY-DIAG-1 is CPU-first; optional Colab P1–P3 remain
+      gated, 0 G4-h reserved. See archived jepa_a_report.md.'
+  - claim_index: 0
+    effect: narrowed
+    note: '2026-12-18 audit correction: Overturn blanket not_applicable: LeJEPA tests 304M ViT-L, 660M ConvNeXtV2-H and 1.8B
+      ViT-g stability; LR warmup/cosine remains. J1 MEMRL-SADL-SIGREG-GEOMETRY-DIAG-1 is CPU-first; optional Colab P1–P3 remain
+      gated, 0 G4-h reserved. See archived jepa_a_report.md.'
   claim_anchors:
   - claim_index: 0
     kind: page-and-quote
@@ -681909,12 +682524,232 @@
       relative_path: sha256/f4/f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4.raw
       raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
       byte_length: 1344067
+  - claim_index: 3
+    kind: page-and-quote
+    locator: Abstract; scope requires §6 qualification
+    quote: Our empirical validation covers 10+ datasets, 60+ architectures, all with varying scales and domains.
+    quote_sha256: 1f3f040bcb11e05f27e7256633cad97afbaf3698d5020e0b59c4ed20779e3566
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4, found: true}
+    source_revision: https://arxiv.org/html/2511.08544v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2511.08544v3
+      requested_url: https://arxiv.org/html/2511.08544v3
+      effective_url: https://arxiv.org/html/2511.08544v3
+      retrieved_at_utc: '2026-12-18T09:40:11.937088Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      relative_path: sha256/f4/f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4.raw
+      raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      byte_length: 1344067
+  - claim_index: 4
+    kind: page-and-quote
+    locator: §4.2.3 code integration grid
+    quote: t = torch . linspace (-5, 5, 17, ** dev )
+    quote_sha256: 256423c2930d4ff57eb9f641201686db3558f0ebb31571f54208e72c813cbac7
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4, found: true}
+    source_revision: https://arxiv.org/html/2511.08544v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2511.08544v3
+      requested_url: https://arxiv.org/html/2511.08544v3
+      effective_url: https://arxiv.org/html/2511.08544v3
+      retrieved_at_utc: '2026-12-18T09:40:11.937088Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      relative_path: sha256/f4/f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4.raw
+      raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      byte_length: 1344067
+  - claim_index: 5
+    kind: page-and-quote
+    locator: §4.2.3 DDP
+    quote: is naturally differentiable and easily computed in distributed settings via efficient all_reduce operations, as
+      the ECF is a simple average of complex exponentials.
+    quote_sha256: 245c16354d0f8c334857d6012218e589f7b8b01c56c6945b85fef45c91e4e75e
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4, found: true}
+    source_revision: https://arxiv.org/html/2511.08544v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2511.08544v3
+      requested_url: https://arxiv.org/html/2511.08544v3
+      effective_url: https://arxiv.org/html/2511.08544v3
+      retrieved_at_utc: '2026-12-18T09:40:11.937088Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      relative_path: sha256/f4/f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4.raw
+      raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      byte_length: 1344067
+  - claim_index: 6
+    kind: page-and-quote
+    locator: §5.1 untested bias remedies
+    quote: Unbiased alternatives include using U-statistic debiasing of | ϕ θ | 2 |\phi_{\theta}|^{2} or sample splitting,
+      which we do not explore in this study.
+    quote_sha256: 0484df86b913de850bde881dc2e3749c426bbc8a82f88a6f42d40b69e5ccad26
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4, found: true}
+    source_revision: https://arxiv.org/html/2511.08544v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2511.08544v3
+      requested_url: https://arxiv.org/html/2511.08544v3
+      effective_url: https://arxiv.org/html/2511.08544v3
+      retrieved_at_utc: '2026-12-18T09:40:11.937088Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      relative_path: sha256/f4/f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4.raw
+      raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      byte_length: 1344067
+  - claim_index: 7
+    kind: page-and-quote
+    locator: §5.1 bias
+    quote: We found this bias to be minimal and not a concern even for minibatches as small as 16.
+    quote_sha256: 2fc4ffef64270a2ff934b5d37575aebef5f97a40bdbaa7d13861f194cccf6b91
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4, found: true}
+    source_revision: https://arxiv.org/html/2511.08544v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2511.08544v3
+      requested_url: https://arxiv.org/html/2511.08544v3
+      effective_url: https://arxiv.org/html/2511.08544v3
+      retrieved_at_utc: '2026-12-18T09:40:11.937088Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      relative_path: sha256/f4/f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4.raw
+      raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      byte_length: 1344067
+  - claim_index: 8
+    kind: page-and-quote
+    locator: §6.1 recommended quadrature
+    quote: We thus recommend to use 17 integration points, an integration domain of [ − 5 , 5 ] [-5,5] , and 1024 slices as
+      starting points .
+    quote_sha256: c5fbd33901753f6d6bf592fb4686b83d21d6fee24f39461c8c9d358969f90bad
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4, found: true}
+    source_revision: https://arxiv.org/html/2511.08544v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2511.08544v3
+      requested_url: https://arxiv.org/html/2511.08544v3
+      effective_url: https://arxiv.org/html/2511.08544v3
+      retrieved_at_utc: '2026-12-18T09:40:11.937088Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      relative_path: sha256/f4/f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4.raw
+      raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      byte_length: 1344067
+  - claim_index: 9
+    kind: page-and-quote
+    locator: §6.1 architecture benchmark
+    quote: All models are able to learn high-quality representations reaching between 91.5% to 95% top 1 accuracy with frozen
+      backbone linear probing.
+    quote_sha256: 6c93b9800bdac7bd0402227e3cb6c17994e2bc8397b5a6c04c8d7327070f6123
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4, found: true}
+    source_revision: https://arxiv.org/html/2511.08544v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2511.08544v3
+      requested_url: https://arxiv.org/html/2511.08544v3
+      effective_url: https://arxiv.org/html/2511.08544v3
+      retrieved_at_utc: '2026-12-18T09:40:11.937088Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      relative_path: sha256/f4/f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4.raw
+      raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      byte_length: 1344067
+  - claim_index: 10
+    kind: page-and-quote
+    locator: §6.1 optimizer
+    quote: no scheduler on weight-decay, standard linear warm-up cosine-annealing for lr
+    quote_sha256: 0f9d25147fd3fd28b9d796c1633d5e71720a5c0ce787d503cd36d02ca427ce53
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4, found: true}
+    source_revision: https://arxiv.org/html/2511.08544v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2511.08544v3
+      requested_url: https://arxiv.org/html/2511.08544v3
+      effective_url: https://arxiv.org/html/2511.08544v3
+      retrieved_at_utc: '2026-12-18T09:40:11.937088Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      relative_path: sha256/f4/f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4.raw
+      raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      byte_length: 1344067
+  - claim_index: 11
+    kind: page-and-quote
+    locator: §6.3 Galaxy10
+    quote: The dataset contains 11,000 training samples across 10 galaxy types.
+    quote_sha256: baad5c076bc02260de1aa27cbb500cd051b0ee0c62e73b55045b4c8935c86042
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4, found: true}
+    source_revision: https://arxiv.org/html/2511.08544v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2511.08544v3
+      requested_url: https://arxiv.org/html/2511.08544v3
+      effective_url: https://arxiv.org/html/2511.08544v3
+      retrieved_at_utc: '2026-12-18T09:40:11.937088Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      relative_path: sha256/f4/f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4.raw
+      raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      byte_length: 1344067
+  - claim_index: 12
+    kind: page-and-quote
+    locator: Table 6 caption
+    quote: Time (in millisecond) to compute the proposed SIGReg loss from on a Tesla V100-SXM2-16GB for varying mini-batch
+      size
+    quote_sha256: 451d857815b944bb2203e19bbc3e5dcce8b9528f2f64a89d565b8a60889c0fa3
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4, found: true}
+    source_revision: https://arxiv.org/html/2511.08544v3
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2511.08544v3
+      requested_url: https://arxiv.org/html/2511.08544v3
+      effective_url: https://arxiv.org/html/2511.08544v3
+      retrieved_at_utc: '2026-12-18T09:40:11.937088Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      relative_path: sha256/f4/f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4.raw
+      raw_sha256: f4bf7600eac92c0030501dd1c0c54b47a1f1d7cafae0d5919fde836a962e66d4
+      byte_length: 1344067
   integration_disposition: monitor
   handoffs_updated:
   - handoffs/active/context-and-token-economy.md
+  - handoffs/active/memory-program.md
+  - handoffs/active/colab-training-program.md
   handoffs_created: []
   disposition_evidence:
   - M4 tracks LeJEPA/SIGReg as vision-SSL training-stability companion to intake-4155 LeWorldModel; no serving lever (D07-A4).
+  - '2026-12-18 audit erratum: Overturn blanket not_applicable: LeJEPA tests 304M ViT-L, 660M ConvNeXtV2-H and 1.8B ViT-g
+    stability; LR warmup/cosine remains. J1 MEMRL-SADL-SIGREG-GEOMETRY-DIAG-1 is CPU-first; optional Colab P1–P3 remain gated,
+    0 G4-h reserved. See archived jepa_a_report.md.'
 - id: intake-4269
   arxiv_id: '2611.41696'
   url: https://arxiv.org/abs/2611.41696v1
@@ -681923,14 +682758,15 @@
   ingested_date: '2026-12-18'
   discovered_via: input
   authors:
-  - Unknown
+  - Randall Balestriero
+  - Yann LeCun
   categories:
   - multimodal
   - retrieval_augmented_decoding
   - training_distillation
   novelty: medium
-  relevance: low
-  verdict: not_applicable
+  relevance: medium
+  verdict: worth_investigating
   credibility_score: 3
   verification: dive-verified
   read_depth: FULL
@@ -681939,6 +682775,19 @@
     reaches that bound.
   - A 109M-parameter Platonic JEPA trained on Wikipedia alone aligns with DINOv2 better than language models up to 284B parameters.
   - Captioning by retrieval over a corpus is much faster and lighter than fine-tuned VLMs and runs fast on CPU for most domains.
+  - 'The paper states: No number of pairs and no supervision recovers the part of the anchor that the target modality cannot
+    predict.'
+  - 'The paper states at Appendix C.1: Section 2.3 (iv) bounds only the estimate of R R itself, not this proxy.'
+  - 'The paper states at Section 3.2: This prompt reaches an R@1 of .309 against .246 for the oracle, in every seed.'
+  - 'The paper states at Section 4.3: the corpus holds 21,000 descriptions but only 1,266 distinct texts, which describe 147
+    configurations.'
+  - 'The paper states at Appendix E.2: On simulations, every selection labels all seven systems, whereas the first random
+    draw labels only four of them'
+  - 'The paper states at Appendix E.2: Captioning by retrieval runs on 16 CPU cores in under a second, except for physical
+    simulations, whose encoder has 1.3B parameters.'
+  - 'The paper states at Appendix F: With 100 pairs, the pairs’ own descriptions suffice.'
+  - 'The paper states at Appendix H: gpt-oss-120b writes the open questions and their references. gpt-oss-120b is also one
+    of the two judges and our best reader.'
   techniques:
   - Platonic View Search
   - linear anchor-to-JEPA map fit on ~10 pairs
@@ -681959,6 +682808,11 @@
   - claim_index: 2
     effect: uncertain
     note: CPU claim is for the authors' non-LLM retrieval pipeline; no tok/s or hardware numbers given; not a Zen 5 measurement.
+  - claim_index: 0
+    effect: narrowed
+    note: '2026-12-18 audit correction: Table 8 reports exact GPU/16-core CPU ms/GB (photographs 1,935 ms / 60.7 GB); demo/bench.py
+      is absent from public GitHub. Live vision/OCR/speech/CLIP/macOS screen seams exist; J2/J3/J4 filed at 0 G4-h. See archived
+      jepa_b_report.md.'
   claim_anchors:
   - claim_index: 0
     kind: page-and-quote
@@ -682025,13 +682879,188 @@
       relative_path: sha256/39/39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8.raw
       raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
       byte_length: 2076221
+  - claim_index: 3
+    kind: page-and-quote
+    locator: Section 2.1
+    quote: No number of pairs and no supervision recovers the part of the anchor that the target modality cannot predict.
+    quote_sha256: 18e9d3a896604dc650f3cf91db017fdf6601c8af2013c3af498890c7a203dd0e
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8, found: true}
+    source_revision: https://arxiv.org/html/2611.41696v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.41696v1
+      requested_url: https://arxiv.org/html/2611.41696v1
+      effective_url: https://arxiv.org/html/2611.41696v1
+      retrieved_at_utc: '2026-12-18T09:40:12.781460Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      relative_path: sha256/39/39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8.raw
+      raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      byte_length: 2076221
+  - claim_index: 4
+    kind: page-and-quote
+    locator: Appendix C.1
+    quote: Section 2.3 (iv) bounds only the estimate of R R itself, not this proxy.
+    quote_sha256: db420210b7cc6a2e66f4097bc796892ff4bd4c53c30f19fc62300cf11fc10b0c
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8, found: true}
+    source_revision: https://arxiv.org/html/2611.41696v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.41696v1
+      requested_url: https://arxiv.org/html/2611.41696v1
+      effective_url: https://arxiv.org/html/2611.41696v1
+      retrieved_at_utc: '2026-12-18T09:40:12.781460Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      relative_path: sha256/39/39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8.raw
+      raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      byte_length: 2076221
+  - claim_index: 5
+    kind: page-and-quote
+    locator: Section 3.2
+    quote: This prompt reaches an R@1 of .309 against .246 for the oracle, in every seed.
+    quote_sha256: 6cb85ab109ad893816a38b2c8971bd907eed8ccf2b2a5e4c0e6d290361c9f9eb
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8, found: true}
+    source_revision: https://arxiv.org/html/2611.41696v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.41696v1
+      requested_url: https://arxiv.org/html/2611.41696v1
+      effective_url: https://arxiv.org/html/2611.41696v1
+      retrieved_at_utc: '2026-12-18T09:40:12.781460Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      relative_path: sha256/39/39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8.raw
+      raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      byte_length: 2076221
+  - claim_index: 6
+    kind: page-and-quote
+    locator: Section 4.3
+    quote: the corpus holds 21,000 descriptions but only 1,266 distinct texts, which describe 147 configurations.
+    quote_sha256: 7cee87f10162dbb45944bbfac436446bd8e14c6e95d509227eaf7c1a35c3feb9
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8, found: true}
+    source_revision: https://arxiv.org/html/2611.41696v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.41696v1
+      requested_url: https://arxiv.org/html/2611.41696v1
+      effective_url: https://arxiv.org/html/2611.41696v1
+      retrieved_at_utc: '2026-12-18T09:40:12.781460Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      relative_path: sha256/39/39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8.raw
+      raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      byte_length: 2076221
+  - claim_index: 7
+    kind: page-and-quote
+    locator: Appendix E.2
+    quote: On simulations, every selection labels all seven systems, whereas the first random draw labels only four of them
+    quote_sha256: a1442363fd17075f73941e44856593f46af118558e09810de58cb50447840ec5
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8, found: true}
+    source_revision: https://arxiv.org/html/2611.41696v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.41696v1
+      requested_url: https://arxiv.org/html/2611.41696v1
+      effective_url: https://arxiv.org/html/2611.41696v1
+      retrieved_at_utc: '2026-12-18T09:40:12.781460Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      relative_path: sha256/39/39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8.raw
+      raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      byte_length: 2076221
+  - claim_index: 8
+    kind: page-and-quote
+    locator: Appendix E.2
+    quote: Captioning by retrieval runs on 16 CPU cores in under a second, except for physical simulations, whose encoder
+      has 1.3B parameters.
+    quote_sha256: 85a55402b561a7cd9974ef42bd6c4201947efa72b8df921844854e1e7433c2b0
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8, found: true}
+    source_revision: https://arxiv.org/html/2611.41696v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.41696v1
+      requested_url: https://arxiv.org/html/2611.41696v1
+      effective_url: https://arxiv.org/html/2611.41696v1
+      retrieved_at_utc: '2026-12-18T09:40:12.781460Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      relative_path: sha256/39/39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8.raw
+      raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      byte_length: 2076221
+  - claim_index: 9
+    kind: page-and-quote
+    locator: Appendix F
+    quote: With 100 pairs, the pairs’ own descriptions suffice.
+    quote_sha256: d93215d7e1f4baa3d924aa8c917d205f16fc181c3f0be1953af5417f992a9af8
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8, found: true}
+    source_revision: https://arxiv.org/html/2611.41696v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.41696v1
+      requested_url: https://arxiv.org/html/2611.41696v1
+      effective_url: https://arxiv.org/html/2611.41696v1
+      retrieved_at_utc: '2026-12-18T09:40:12.781460Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      relative_path: sha256/39/39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8.raw
+      raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      byte_length: 2076221
+  - claim_index: 10
+    kind: page-and-quote
+    locator: Appendix H
+    quote: gpt-oss-120b writes the open questions and their references. gpt-oss-120b is also one of the two judges and our
+      best reader.
+    quote_sha256: 9d237538d0cf2e718e88e480f0c6ad865c10ba8d86d10481d73bf543dbd4843f
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8, found: true}
+    source_revision: https://arxiv.org/html/2611.41696v1
+    verified_by: research-intake/stage2-audit-20261218
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.41696v1
+      requested_url: https://arxiv.org/html/2611.41696v1
+      effective_url: https://arxiv.org/html/2611.41696v1
+      retrieved_at_utc: '2026-12-18T09:40:12.781460Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      relative_path: sha256/39/39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8.raw
+      raw_sha256: 39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8
+      byte_length: 2076221
   integration_disposition: monitor
   handoffs_updated:
   - handoffs/active/context-and-token-economy.md
+  - handoffs/active/memory-program.md
+  - handoffs/active/speech-and-multimodal.md
   handoffs_created: []
   disposition_evidence:
   - M4 tracks Platonic Reasoning as extension of intake-4154 JEPA cluster; no retrieval or non-text modality workload to trigger
     (D07-A3).
+  - '2026-12-18 audit erratum: Table 8 reports exact GPU/16-core CPU ms/GB (photographs 1,935 ms / 60.7 GB); demo/bench.py
+    is absent from public GitHub. Live vision/OCR/speech/CLIP/macOS screen seams exist; J2/J3/J4 filed at 0 G4-h. See archived
+    jepa_b_report.md.'
 - id: intake-4270
   arxiv_id: '2612.26601'
   url: https://arxiv.org/abs/2612.26601v1
@@ -682040,14 +683069,18 @@
   ingested_date: '2026-12-18'
   discovered_via: input
   authors:
-  - Unknown
+  - Benjamin Minixhofer
+  - Clara Meister
+  - Omer Goldman
+  - Anna Korhonen
+  - Edoardo M. Ponti
   categories:
   - training_distillation
   - reinforcement_learning
   - local_inference
   novelty: medium
-  relevance: low
-  verdict: not_applicable
+  relevance: medium
+  verdict: worth_investigating
   credibility_score: 3
   verification: dive-verified
   read_depth: FULL
@@ -682072,8 +683105,10 @@
   claim_corrections:
   - claim_index: 0
     effect: narrowed
-    note: 'Appendix B lists limits: pre-tokenization lookahead, restricted context (digit chunking gap +25.5% on Gnuplot),
-      unreachable tokens. Serving needs a GGUF-embedded tokenizer anyway; a learned tokenizer breaks that contract.'
+    note: '2026-12-18 audit correction: A2-06: BFS materializes a finite vocab and cached Uni-context-gram/Viterbi tokenizer
+      with zero neural calls at inference. Table 1: Qwen FIM 26.1->41.2, Llama FIM 20.3->32.5, Qwen long-context 75.9->78.0,
+      math 44.6->42.4. Monitor pending Stage-2b expansion of bminixhofer/implicit-neural-tokenizers; prior fixed-tokenizer
+      decline overturned.'
   claim_anchors:
   - claim_index: 0
     kind: page-and-quote
@@ -682140,12 +683175,16 @@
       relative_path: sha256/83/833c0a650d05a43adb2d8a0ca35902ef38b7dd80124b6439ff7c5b5c0a4c222c.raw
       raw_sha256: 833c0a650d05a43adb2d8a0ca35902ef38b7dd80124b6439ff7c5b5c0a4c222c
       byte_length: 1322715
-  integration_disposition: declined
-  handoffs_updated: []
+  integration_disposition: monitor
+  handoffs_updated:
+  - handoffs/active/model-evaluation-queue.md
   handoffs_created: []
   disposition_evidence:
   - 'Implicit Neural Tokenizers declined: GGUF tokenizers are fixed at conversion, Qwen4 own-harness RL is blocked, and evidence
     is under 1B tokens (D07-A5).'
+  - '2026-12-18 audit erratum: A2-06: BFS materializes a finite vocab and cached Uni-context-gram/Viterbi tokenizer with zero
+    neural calls at inference. Table 1: Qwen FIM 26.1->41.2, Llama FIM 20.3->32.5, Qwen long-context 75.9->78.0, math 44.6->42.4.
+    Monitor pending Stage-2b expansion of bminixhofer/implicit-neural-tokenizers; prior fixed-tokenizer decline overturned.'
 - id: intake-4271
   arxiv_id: '2612.21644'
   url: https://arxiv.org/abs/2612.21644v3
@@ -682288,6 +683327,8 @@
   handoffs_created: []
   disposition_evidence:
   - P6 / EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1 adds refinement-vs-composition task-type split to the TTC adoption receipt (D07-A1).
+  - '2026-12-18 audit erratum: `Looped Transformers` (`4271`): missed Table 12/13 cache policies (Ouro-1.4B all-passes-one-slot
+    collapses `78.09 → 0.23` vs last-pass reuse `78.92 → 78.85`) & `PackLoop`.'
 - id: intake-4272
   arxiv_id: null
   url: https://github.com/kyegomez/Open-Neon
@@ -682793,6 +683834,9 @@
   disposition_evidence:
   - 'M1 Stage-2b Wave-1 expansion of intake-4241: ftq.cu is CUDA-only glue over external libftq (FP16-MMA fused M<=128, W8A8
     32<=M<=256, fused MoE <=8 tokens, no HIP CMake branch) (W1A-A1, W1A-A2).'
+  - '2026-12-18 audit erratum: `FTQ` (`4241/4276`): `libftq` source **is public** in `lifeiteng/FTQ/tree/main/src` (`src/cuda/ftq_cuda_decode.cu`
+    uses `lane = threadIdx.x & 31`, shared LUTs, scalar warp shuffles; Vulkan sources also present; license `AGPL-3.0-only
+    OR commercial`).'
 - id: intake-4277
   arxiv_id: null
   url: https://huggingface.co/datasets/junlinw/autoresearch-solo-vs-forum/raw/main/README.md

@@ -469,4 +469,13 @@
       · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d06.md`
       · receipt (2026-12-18 S2): CLOSED (`EIR@13d2b82be`, `11/11` pytest PASS + clean `ruff`, `inference_executed=False`): `scripts/analysis/voltron_lfm3_packet.py`, `tests/test_voltron_lfm3_packet.py`, `data/s2-dec18-intake-20261218/MODEL-VOLTRON-LFM3-GRAPHENE-CARRYOVER-1.json`, `MODEL-VOLTRON-LFM3-GRAPHENE-PACKET.md`, `VOLTRON-M85-ABLATION-PACKET.md`. Preserves strict Packet A (PRIMARY `graphene-root` incumbent vs official `LFM3-1.7B` vs standalone `Voltron-1.4-mini` BF16/Q8_0/Q6_K/Q4_K_M/Q2_K, rejects inheriting BF16+M8.5 scores or claiming phone fit from `1.25 GB` Q4_K_M weights, logs local `llama.cpp` `lfm2`/`lfm2moe` gap lacking `lfm3`, enforces `LB > -2 pp` & `>=10%` TTFA advance gate) and Packet B (SEPARATE optional `M8.5` `2.43 GB` ablation: BF16+M8.5 provenance, `LFM Open License v1.0` `$10M` / missing `LICENSE` & 13-gram decontam fail-closed audit, `voltron-plugin.py:225-260` `np.array(np.memmap(...))` -> `self.device` zero-VRAM refutation, clean-room 6-view hash / INT8+FP16 rank-8 / zone-router rollback / bounded-KL CPU reference).
 
-- **Declines (`2026-12-18`, zero checkboxes):** `Implicit Neural Tokenizers` (`intake-4270`, `D07-A5`) **DECLINED** (GGUF tokenizers fixed at conversion, Qwen4 own-harness RL blocked, `<1B` token evidence).
+- **Monitors (`2026-12-18`, zero checkboxes):** `Implicit Neural Tokenizers` (`intake-4270`) **M3 monitor** (audit A2-06): BFS materializes a finite vocab and cached Uni-context-gram/Viterbi tokenizer, zero neural calls at inference; Qwen FIM 26.1->41.2, Llama FIM 20.3->32.5, Qwen long-context 75.9->78.0, math 44.6->42.4. Stage-2b bminixhofer/implicit-neural-tokenizers expansion pending.
+
+### Forensic Audit Recovery — 2026-12-18
+
+*Operator-approved 2026-12-18 via [research/deep-dives/audit-20261218/README.md](../../research/deep-dives/audit-20261218/README.md); 0 Colab G4-h added.*
+
+- [ ] **QWEN4-GEN-DEFAULTS-1** [non-inference] G1-T2: Audit and align Qwen4-35B-A3B generation_defaults in epyc-orchestrator model_registry.yaml against official sampling: think T=1.0/top_p=0.95/top_k=20/min_p=0/pp=0; non-think T=0.7/top_p=0.80/top_k=20/pp=1.5; output caps 262,144/131,072; <=UD-IQ2_XXS loop guard min_p=0.01, pp=1.5; 0 G4-h.
+      · done when: Record canonical source SHA, config diff and sampled effective request settings. Canonical epyc-orchestrator-main already has Qwen4 on :8070; stale /mnt/raid0/llm/epyc-orchestrator@ab2f9aa3 has Qwen3.6. Do NOT modify live :8070 without a paired trial; produce reviewable offline alignment and trial conditions.
+      · gate: offline config audit; paired trial before any live :8070 change
+      · inputs: intake-4153; retained official Unsloth sampling table; research/deep-dives/audit-20261218/README.md

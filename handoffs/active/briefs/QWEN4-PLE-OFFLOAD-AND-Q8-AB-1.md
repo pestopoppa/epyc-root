@@ -1,7 +1,7 @@
 ---
 schema: epyc.brief.v1
 id: QWEN4-PLE-OFFLOAD-AND-Q8-AB-1
-box_text_sha: t:2943cd45c02183e8
+box_text_sha: t:e7485a245e770f77
 author: intake
 written: '2026-12-16'
 accepted: owner
@@ -19,8 +19,8 @@ non_goals:
 - Do not interrupt live Wave 20 serving on :8070; treat Unsloth MTP rates as prior only.
 tier: local
 grounded:
-  at: '2026-12-16'
+  at: '2026-12-18'
   blobs:
-    epyc-root:handoffs/active/quantization-and-low-bit.md: fc53d4748c0c22571dd9d81284162a63dc4f6a6c
+    epyc-root:handoffs/active/quantization-and-low-bit.md: 44301b642b5d97d2294affa9fdd84914e79d0694
 quality_override: intake-stage4-new-box-brief
 ---

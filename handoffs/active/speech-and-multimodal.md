@@ -440,4 +440,18 @@
       · done when: Dry-run-only paired screen+speech compatibility receipt covering image/streaming/STT/cancellation/permissions with zero unintended actions.
       · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d08.md`
 
-- **Monitors (`2026-12-18`, zero checkboxes):** `M4` retains `Platonic Representation` (`intake-4154`, v1, `D07-A3`) + `Platonic Reasoning` (`intake-4269`) JEPA cluster (no retrieval/non-text modality workload trigger).
+- **Monitors (`2026-12-18`, zero checkboxes):** `M4` retains Platonic Representation (`intake-4154`) + Platonic Reasoning (`intake-4269`); live seams are covered by J3/J4 below (2026-12-18 audit); generic encoder replacement remains unproven.
+
+### Forensic Audit Recovery — 2026-12-18
+
+*Operator-approved 2026-12-18 via [research/deep-dives/audit-20261218/README.md](../../research/deep-dives/audit-20261218/README.md); 0 Colab G4-h added.*
+
+- [ ] **SPEECH-MACOS-SCREEN-SIDECAR-GATE-1** [non-inference] J3: Benchmark frozen anchor plus cheap text/JEPA/CLIP/pixel-diff/pHash sidecar on timestamped Mac screen transitions; 0 G4-h.
+      · done when: Freeze manifest, 200 calibration / 1,000 held-out transitions with >=200 critical events; retain per-event outputs, failures and abstentions. Require 0 added critical misses, >=30% VLM call reduction, 4-core p95 <=100 ms and RSS <=512 MiB; otherwise DROP.
+      · gate: SPEECH-MACOS-DESKTOP-AGENT-DRYRUN-1; real Mac recordings
+      · inputs: intake-4269; research/deep-dives/audit-20261218/README.md
+
+- [ ] **SPEECH-AUDIO-ANCHOR-TAGGING-SCREEN-1** [non-inference] J4: For M18 audio-understanding, screen frozen audio anchor plus 10..300-pair label map: generic text vs Platonic map vs linear/prototype/VAD; <=1 CPU-h / <=30 min GPU, 0 G4-h.
+      · done when: Freeze manifest and separate calibration from 1,000 held-out environmental audio clips; retain per-item raw outputs and all invalid/abstention denominators. Require paired 95% LB macro-F1 >= +0.02 vs best simple baseline; otherwise DROP. Does NOT replace whisper.cpp/TTS.
+      · gate: M18 consumer and frozen audio anchor available
+      · inputs: intake-4269; research/deep-dives/audit-20261218/README.md

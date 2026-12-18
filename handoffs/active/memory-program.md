@@ -442,3 +442,17 @@ coherent, 0 degenerate; skills a clean post-purge slate. Remaining items are fol
 
 - `AnchorOpt` (`intake-4252`, `D03-A7`): write-side controller evaluation on isolated copied stores with matched construction and held-out queries is tracked inside `P2 / AUTOPILOT-ANCHOROPT-BOUNDARY-GUARD-1` (`handoffs/active/autopilot-program.md`); episodic live-write isolation remains intact.
 - `ICSL` (`intake-4206`, `D03-A12`): advisory pruning remains offline/advisory; causal gate tracked in `P3 / SKILLBANK-ICSL-CAUSAL-PRUNE-GATE-1` (`handoffs/active/routing-program.md`).
+
+### Forensic Audit Recovery — 2026-12-18
+
+*Operator-approved 2026-12-18 via [research/deep-dives/audit-20261218/README.md](../../research/deep-dives/audit-20261218/README.md); 0 Colab G4-h added.*
+
+- [ ] **MEMRL-SADL-SIGREG-GEOMETRY-DIAG-1** [non-inference] J1: Run SADL variance-energy share, mean cosine, rank/collapse and SIGReg FP64-referenced geometry diagnostics on cached EmbeddingGemma-2 (:8090), MemRL/SkillBank and routing/selector heads; <=1 CPU-h, 0 G4-h.
+      · done when: Freeze 2,048–16,384 rows with sealed labels; synthetic Gaussian/constant/rank-half/rank-3/4 controls and paired A/B mean-centering/whitening. Report downstream retrieval/routing regret and invalid/abstention denominators; stop if no downstream regret. Only a verified defect and explicit operator sign-off unlock optional P1–P3 at <=4/<=2/<=2 G4-h, 0 reserved now.
+      · gate: none; cached/offline only
+      · inputs: intake-4268, intake-4158; research/deep-dives/audit-20261218/README.md
+
+- [ ] **MEMRL-EMBED-UPGRADE-CONTINUITY-SCREEN-1** [non-inference] J2: Screen closed-form embedding alignment (10..1,000 calibration pairs), rank-limited Procrustes and ridge against old/full-reembed/unaligned/mean-shift/shuffled on copied MemRL/REPL-EMB-2.x stores; <=2 CPU-h, 0 G4-h.
+      · done when: Freeze manifest, record per-query raw outputs and failures on 1,000 held-out queries. Paired 95% LB nDCG >= -0.01 vs full re-embed, adapter p95 <=1 ms on 4 cores, update cost >=2× cheaper; otherwise DROP.
+      · gate: copied stores only; no live-store mutation
+      · inputs: intake-4269, intake-4154; research/deep-dives/audit-20261218/README.md

@@ -230,6 +230,7 @@ framing (CPU RAM, TurboQuant) is wrong for a GPU-served model.
 - [ ] **QSA-LIGER-GROUPING-RECALL-SCREEN-1** [non-inference] Run an offline CPU screen (pinned taskset -c 20-23, zero champion contact) on captured Qwen4-35B-A3B 10-layer QSA idxk pooled keys at 256K and 1M measuring top-k recall of FP16 query-group and head-group prefill scoring vs exact baseline (GO >=99.5% recall at >=2x scoring FLOP reduction, else DROP). *(2026-12-14 S2 status — **`BLOCKED_MISSING_KV_DUMPS`**, kept `[ ]` OPEN: offline FP16/INT8 harness `scripts/analysis/qsa_liger_grouping_recall_screen.py` + `5/5` pytest + clean `ruff` + receipt `data/s2-dec14-intake-20261214/QSA-LIGER-GROUPING-RECALL-SCREEN-1.json` landed at `epyc-inference-research@197b063a9`; structural note: Qwen4 QSA has `indexer_n_heads=4` so head grouping is `G in {1,2,4}`; awaiting Qwen4 256K/1M `indexer_q`/`indexer_k` capture batched with `QSA-GVR-TOPK-1` in next pre-`v14` MI210 window.)*
       · done when: Offline CPU recall-vs-FLOP receipt on 10 QSA layers at 256K/1M files GO (>=99.5% recall, >=2x FLOP reduction) or DROP.
       · gate: none        · inputs: `research/deep-dives/intake-20261214-dec14/d03.md` `research/deep-dives/intake-20261214-dec14/w1a.md`
+      · *(2026-12-18 audit erratum)*: Missed own repo longcheng-nv/GVR_TopK_supplementaty_materials plus NVIDIA/TensorRT-LLM#12385; queued for Stage-2b recovery expansion.
 
 ## Track: attention-matching-kv-compaction
 
@@ -389,9 +390,19 @@ framing (CPU RAM, TurboQuant) is wrong for a GPU-served model.
       · done when: Zero-GPU offline replay receipt reports certified-step fraction at 32K/256K/704K and matched-budget Quest vs QSA/LSA recall/error tables with GO/DROP verdict.
       · gate: QSA-GVR-TOPK-1        · inputs: `research/deep-dives/intake-20261216-dec16/d06.md` `research/deep-dives/intake-20261216-dec16/w1b.md`
       · 2026-12-16 (S0 offline replay landed, box stays `[ ]` OPEN `PARTIAL_BLOCKED` pending raw tensor dumps; `EIR@9a36b7ad3`): built CPU Lease Lipschitz & Quest channel-extrema replay (`scripts/benchmark/qsa_lease_quest_replay.py`, `tests/test_qsa_lease_quest_replay.py` `4/4` PASS, `0` ruff) and filed honest coverage receipt (`data/intake-20261216/qsa_lease_quest_offline_screen_20261216.json`). Existing `/mnt/raid0/llm/tmp/qsa_topk_traces_20261212` dumps contain selected cell IDs only at 32K/128K (no raw `Q_ind`/`K_ind`/`w` or 256K/704K tensors); replay is ready to run immediately once raw tensor dumps are captured. [no-belief: build/landing]
+      · *(2026-12-18 audit erratum `G7`)*: mit-han-lab/Quest is MIT, CUDA-only; Support GQA models TODO unchecked. Reference code is NOT reusable for Qwen4/Qwen3.8 GQA; define GQA-aware page bound: max over query heads in group of sum max(q*min, q*max).
 
 - **Monitors (`2026-12-16`, zero checkboxes):** `M2` holds `intake-4149` LSA-CPU certified-fraction replay for the next `LSA-COVERAGE-PROXY-SCREEN-1` dump recapture, `intake-4150` (`Rebase`) pending `QSA-LEASE-AND-QUEST-OFFLINE-SCREEN-1` certified-fraction (`<30%` -> DROP), and `intake-4151` (`KV-Cheese`, `stage1-unverified`, HTML 404, no code; requires hybrid attention-only mid-range `seq_rm`).
 
 ### Dec 17, 2026 Morning Brief — Monitors (`intake-4063`, `intake-4176`, `intake-4212`, `intake-4213`, zero checkboxes)
 
 - `M2`: `qwen4-hyperopt` (`intake-4176`) compacted pooled-only QSA indexer ring + mmap cold-KV slab for `>1M` context; `BCA` (`intake-4212`/`4213`) pending trained weights; `Semantic Gravity Fields` (`intake-4063`, unchanged `v1`) stays `stage1-unverified` monitor.
+
+### Forensic Audit Recovery — 2026-12-18
+
+*Operator-approved 2026-12-18 via [research/deep-dives/audit-20261218/README.md](../../research/deep-dives/audit-20261218/README.md); 0 Colab G4-h added.*
+
+- [ ] **UNIPREFILL-QSA-INDEXER-RETENTION-SCREEN-1** [non-inference] G4-T1: From existing QSA-GVR-TOPK-1 index-score dumps compute per-block retained-token fraction at top-p 0.98/0.99 for each QSA layer, bounding skippable later GDN/MoE FLOPs; 0 G4-h.
+      · done when: Freeze score-dump manifest, record per-block outputs and all missing/invalid denominators on held-out requests. UniPrefill hybrid Qwen3-Next 3:1 is 1.68× TTFT@128K, not dense LLaMA’s 2.1×. Stop/DROP if median retention >=70%; otherwise report bound for a separately gated implementation.
+      · gate: QSA-GVR-TOPK-1
+      · inputs: intake-4094; QSA-GVR-TOPK-1 index-score dumps; research/deep-dives/audit-20261218/README.md

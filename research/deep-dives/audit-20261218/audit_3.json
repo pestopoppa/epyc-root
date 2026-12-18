@@ -1,0 +1,249 @@
+{
+ "audit": "audit_3",
+ "date": "2026-12-18",
+ "scope": "Dec15 morning+NeurIPS26, Dec16 (excl 4154..4160, 4073..4076)",
+ "counts": {
+  "CRITICAL": 0,
+  "HIGH": 1,
+  "MEDIUM": 6,
+  "LOW": 5
+ },
+ "verdict_changes": 0,
+ "gaps": [
+  {
+   "id": "G1",
+   "sev": "HIGH",
+   "intake": [
+    "intake-4153"
+   ],
+   "dive": "dec16/d07.md",
+   "omission": "Run guide under-extracted (3 claims from 22KB body): Qwen4 sampling table (think T1.0/0.95/20/pp0; non-think T0.7/0.8/20/pp1.5; <=IQ2 min_p0.01+pp1.5), reasoning efforts, arch (10x[3GDN+1QSA], 256E 8+1, FFN512, engram 10M n-grams @L2, 2B MTP), MTP head precision/depth data, --moe-cache-mib 2x decode prior, full 21-quant KLD/top1/acc table, BFCL+RULER(32-128K) quant CIs, vision CIs",
+   "verdict_change": false,
+   "missing_urls": [],
+   "tasks": [
+    "G1-T1 backfill 5-7 anchored claims",
+    "G1-T2 QWEN4-GEN-DEFAULTS-1",
+    "G1-T3 QWEN4-HBM-QUANT-FRONTIER-PRIOR-1 (prior only; gate in QUANT-ATOMICCHAT-AD-V2-KLD-1)",
+    "G1-T4 append moe-cache-mib prior to C24-MOE-CACHE/intake-4169"
+   ]
+  },
+  {
+   "id": "G2",
+   "sev": "MEDIUM",
+   "intake": [
+    "intake-4152",
+    "intake-4153"
+   ],
+   "dive": "dec16/d07.md + stage3-plan.md rows 27/177 + quantization-and-low-bit.md:529 title",
+   "omission": "Stale 'shard-3 4.9 GB PLE' text; GGUF header verified today: per_layer_token_embd IQ4_NL in shard 2 (10.73 GiB). Handoff S1 note already corrected; dive/plan/title/4153 claim_correction stale. Expected Q8 swap gain only -6% mean KLD (0.0375->0.0352) for +10.5 GiB RAM",
+   "verdict_change": false,
+   "missing_urls": [],
+   "tasks": [
+    "G2-T1 erratum + futility look at N/2 + expected-effect note in A/B spec"
+   ]
+  },
+  {
+   "id": "G3",
+   "sev": "MEDIUM",
+   "intake": [
+    "intake-4090"
+   ],
+   "dive": "neurips26/d02.md D02-A1",
+   "omission": "Per-expert AlphaQ allocation not expressible: GGUF merged ffn_*_exps = one type per layer; repo no LICENSE, supports Mixtral/DSV2-Lite/Qwen1.5-MoE only, GPTQ; FARMS default 128x128 vs dive 256x256; own project page stripped",
+   "verdict_change": false,
+   "missing_urls": [
+    "https://superone77.github.io/AlphaQ/",
+    "https://github.com/Superone77/AlphaQ"
+   ],
+   "tasks": [
+    "G3-T1 amend D02-A1 to per-layer alpha aggregation; clean-room port utils_alpha/FARMS"
+   ]
+  },
+  {
+   "id": "G4",
+   "sev": "MEDIUM",
+   "intake": [
+    "intake-4094",
+    "intake-4095"
+   ],
+   "dive": "neurips26/d03.md D03-A3",
+   "omission": "Headline 2.1x is LLaMA dense; hybrid Qwen3-Next (Qwen4-like 3:1) = 1.68x TTFT@128K. Missed synergy: Qwen4 attention layer is QSA; UniPrefill block top-p scoring could reuse QSA-GVR-TOPK-1 indexer dumps",
+   "verdict_change": false,
+   "missing_urls": [],
+   "tasks": [
+    "G4-T1 UNIPREFILL-QSA-INDEXER-RETENTION-SCREEN-1 (zero-GPU; stop if median retention >=70%)"
+   ]
+  },
+  {
+   "id": "G5",
+   "sev": "MEDIUM",
+   "intake": [
+    "intake-4064"
+   ],
+   "dive": "dec15/d06.md TD-ORDER-AUDIT-AND-REV-BENCH-1",
+   "omission": "Task assumes Rev-gen1-mini Q8_0 GGUF; only nano has official GGUF (10 Apache-2.0 repos nano..midi). Order invariance needs isolated per-option path-GDN; flat llama.cpp scoring = leaky joint mode",
+   "verdict_change": false,
+   "missing_urls": [
+    "https://huggingface.co/collections/delip/rev-gen1",
+    "https://huggingface.co/delip/Rev-gen1-nano-GGUF",
+    "https://huggingface.co/delip/Rev-gen1-mini"
+   ],
+   "tasks": [
+    "G5-T1 amend: self-convert mini (hash), per-option isolated requests, add nano-GGUF CPU arm"
+   ]
+  },
+  {
+   "id": "G6",
+   "sev": "MEDIUM",
+   "intake": [
+    "intake-4152",
+    "intake-4142",
+    "intake-4141",
+    "intake-4167",
+    "intake-4137"
+   ],
+   "dive": "dec16/d07,d04,w1b,d03 Stage-2b sections",
+   "omission": "Dec16 Stage-2b lists never executed beyond Wave-1",
+   "verdict_change": false,
+   "missing_urls": [
+    "https://github.com/ggml-org/llama.cpp/pull/31185",
+    "https://github.com/ggml-org/llama.cpp/pull/33626",
+    "https://arxiv.org/abs/2612.23755",
+    "https://github.com/SakanaAI/SakanaCode",
+    "https://github.com/mit-han-lab/Quest",
+    "https://wenbinwang12.github.io/KernelFuser/"
+   ],
+   "tasks": [
+    "G6-T1 mini Wave-2: #33626 diff vs qwen4exp, TraceGym appx A/B, Quest repo; #31185 fetched (merged; --ple alias of --shard) -> add override RSS/VRAM check to PLE A/B"
+   ]
+  },
+  {
+   "id": "G7",
+   "sev": "MEDIUM",
+   "intake": [
+    "intake-4167"
+   ],
+   "dive": "dec16/w1b.md / stage3 P7",
+   "omission": "Quest repo: MIT, CUDA-only, 'Support GQA models' TODO unchecked -> reference selector unusable for Qwen4/3.8 GQA",
+   "verdict_change": false,
+   "missing_urls": [
+    "https://github.com/mit-han-lab/Quest"
+   ],
+   "tasks": [
+    "G7-T1 define GQA-aware page bound in P7 screen"
+   ]
+  },
+  {
+   "id": "G8",
+   "sev": "LOW",
+   "intake": [
+    "intake-4047",
+    "intake-4051",
+    "intake-4058",
+    "intake-4059",
+    "intake-4060",
+    "intake-4061",
+    "intake-4062",
+    "intake-4066",
+    "intake-4068",
+    "intake-4069",
+    "intake-4070",
+    "intake-4071"
+   ],
+   "dive": "dec15/d02,d04,d05,d07",
+   "omission": "KB carries 1 key_claim each although dives are full-read and rich; no missed own repos",
+   "verdict_change": false,
+   "missing_urls": [],
+   "tasks": [
+    "G8-T1 backfill 2-3 anchored claims each"
+   ]
+  },
+  {
+   "id": "G9",
+   "sev": "LOW",
+   "intake": [
+    "intake-4151",
+    "intake-4118",
+    "intake-4063"
+   ],
+   "dive": "dec16/d06, neurips26/d09, dec15/d05",
+   "omission": "Still PDF-only v1, no code (fetched 2026-12-18)",
+   "verdict_change": false,
+   "missing_urls": [],
+   "tasks": [
+    "recheck HTML on next arXiv revision"
+   ]
+  },
+  {
+   "id": "G10",
+   "sev": "LOW",
+   "intake": [
+    "intake-4137"
+   ],
+   "dive": "dec16/d03.md",
+   "omission": "Own project page stripped; code button '#', not released",
+   "verdict_change": false,
+   "missing_urls": [
+    "https://wenbinwang12.github.io/KernelFuser/"
+   ],
+   "tasks": [
+    "monitor for code release"
+   ]
+  },
+  {
+   "id": "G11",
+   "sev": "LOW",
+   "intake": [
+    "intake-4065",
+    "intake-4066",
+    "intake-4064",
+    "intake-4080",
+    "intake-4079",
+    "intake-4113",
+    "intake-4107"
+   ],
+   "dive": "various",
+   "omission": "Stripped dataset/comparator links (codex_swebenchpro_traces, nebius trajectories, typed-decisions, bev-decision, bev-decider-0.4B, kev-4b, von, Tacit, d3-nano)",
+   "verdict_change": false,
+   "missing_urls": [
+    "https://huggingface.co/datasets/Inferact/codex_swebenchpro_traces",
+    "https://huggingface.co/datasets/nebius/SWE-rebench-openhands-trajectories",
+    "https://huggingface.co/datasets/LocalLLaMA/typed-decisions",
+    "https://huggingface.co/datasets/avbiswas/bev-decision-150K",
+    "https://huggingface.co/avbiswas/bev-decider-0.4B",
+    "https://huggingface.co/jaredpalmer/kev-4b",
+    "https://github.com/wfzyx/von"
+   ],
+   "tasks": [
+    "optional pointers"
+   ]
+  },
+  {
+   "id": "G12",
+   "sev": "LOW",
+   "intake": [
+    "intake-4153"
+   ],
+   "dive": "dec16/d07.md",
+   "omission": "Registry drift: model_registry.yaml says :8070 = Qwen3.6-35B-A3B MTP Q8 CPU; live ps = ggml-org Qwen4 Q4_K_M GPU 1M ctx np4 no MTP",
+   "verdict_change": false,
+   "missing_urls": [],
+   "tasks": [
+    "flag to stack owner; host for G1-T2"
+   ]
+  }
+ ],
+ "ok": [
+  "intake-4113/4114 interwhen",
+  "intake-4105/4106",
+  "intake-4107 CORVUS",
+  "intake-4118..4120",
+  "intake-4121..4124 TwinPrune/QViD",
+  "intake-4136 MEAKO",
+  "intake-4138/4139",
+  "intake-4045..4049",
+  "intake-4051,4058..4062",
+  "intake-4068..4071"
+ ],
+ "artifacts": "/mnt/raid0/llm/tmp/audit-20261218/a3/"
+}

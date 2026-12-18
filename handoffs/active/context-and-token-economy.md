@@ -421,5 +421,5 @@ All facts below are verified from `repos/epyc-inference-research/orchestration/m
 
 ### Dec 18, 2026 Morning Brief — Monitors (`intake-1260`, `intake-4154`, `intake-4155`, `intake-4268`, `intake-4269`, zero checkboxes)
 
-- `M4`: `DeepMind Recirculation` (`intake-1260`, `D07-A2`) — arXiv is now `2608.17981v3` (index anchors cite v1; re-read before citing). Remains unbuilt: zero local code/handoff refs, retired/frozen bases, serial prefill, adaptive variant requires MLP training; pair any future screen with `P6 / EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1`.
-- `M4`: JEPA cluster (`intake-4154` v1 + `intake-4269` Platonic Reasoning, `intake-4155` v3 + `intake-4268` LeJEPA/SIGReg) — zero serving levers; no retrieval/non-text modality trigger.
+- `M4`: `DeepMind Recirculation` (`intake-1260`, `D07-A2`) — arXiv is now `2608.17981v3` (index anchors cite v1; re-read before citing). Remains unbuilt: zero local code/handoff refs, retired/frozen bases, serial prefill, adaptive variant requires MLP training; pair any future screen with `P6 / EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1`. 2026-12-18 audit `A2-08`: v3 beta=1 (was 1-alpha), retuned layers; normal BOS-present PT PPL gain ~0.09–0.62%, headline large gain is IT/BOS-absent. Re-anchor before citing v3 numbers.
+- `M4`: JEPA cluster (`intake-4154/4155/4268/4269`) — 2026-12-18 audit overturns blanket not_applicable; live retrieval/multimodal seams exist. J1–J5 filed across memory-program.md, speech-and-multimodal.md and routing-program.md at 0 G4-h; transfer remains a gated hypothesis.

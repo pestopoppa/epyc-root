@@ -1,0 +1,3535 @@
+{
+  "thin_files": [
+    [
+      "intake-20261211-dec11",
+      "w3b-kernelbench-repo.md",
+      "?",
+      5434,
+      33,
+      4
+    ],
+    [
+      "intake-20261212-dec12",
+      "d09-hc-cascade-mixloop-loopbit-loopexit.md",
+      "`claude sonnet`",
+      4444,
+      37,
+      6
+    ],
+    [
+      "intake-20261212-dec12",
+      "d11-loop-harness-and-neudecide.md",
+      "`claude sonnet`",
+      4404,
+      32,
+      4
+    ],
+    [
+      "intake-20261212-dec12",
+      "d12-stepjepa-and-translatent.md",
+      "`claude sonnet`",
+      4077,
+      39,
+      3
+    ],
+    [
+      "intake-20261212-dec12",
+      "w3b-llamacpp-31004-and-ashiba-verify.md",
+      "`claude sonnet`",
+      2513,
+      23,
+      2
+    ],
+    [
+      "intake-20261213-dec13",
+      "d07-drex-max-and-memory-bridge.md",
+      "?",
+      3220,
+      44,
+      5
+    ],
+    [
+      "intake-20261213-dec13",
+      "w1a-magnitude-benchmarks.md",
+      "?",
+      2626,
+      33,
+      3
+    ],
+    [
+      "intake-20261214-dec14",
+      "d06.md",
+      "?",
+      7201,
+      33,
+      4
+    ],
+    [
+      "intake-20261214-dec14",
+      "d08.md",
+      "?",
+      2444,
+      34,
+      2
+    ],
+    [
+      "intake-20261214-dec14",
+      "w1b.md",
+      "?",
+      3532,
+      29,
+      3
+    ],
+    [
+      "intake-20261214-dec14",
+      "w1c.md",
+      "?",
+      5172,
+      24,
+      6
+    ],
+    [
+      "intake-20261215-dec15",
+      "d04.md",
+      "?",
+      7247,
+      21,
+      6
+    ],
+    [
+      "intake-20261215-dec15",
+      "d05.md",
+      "?",
+      7455,
+      31,
+      5
+    ],
+    [
+      "intake-20261215-dec15",
+      "d07.md",
+      "?",
+      5202,
+      21,
+      1
+    ],
+    [
+      "intake-20261215-dec15",
+      "w1a.md",
+      "?",
+      5465,
+      21,
+      2
+    ],
+    [
+      "intake-20261215-neurips26",
+      "d06.md",
+      "?",
+      5642,
+      19,
+      3
+    ],
+    [
+      "intake-20261215-neurips26",
+      "d09.md",
+      "?",
+      3665,
+      25,
+      3
+    ],
+    [
+      "intake-20261215-neurips26",
+      "d10.md",
+      "?",
+      4026,
+      19,
+      4
+    ],
+    [
+      "intake-20261216-dec16",
+      "d03.md",
+      "Codex GPT-6.1-Terra (medium)",
+      7743,
+      29,
+      4
+    ],
+    [
+      "intake-20261216-dec16",
+      "d07.md",
+      "Claude Sonnet (low)",
+      3148,
+      30,
+      2
+    ],
+    [
+      "intake-20261216-dec16",
+      "w1a.md",
+      "Claude Sonnet (medium)",
+      3800,
+      27,
+      4
+    ],
+    [
+      "intake-20261216-dec16",
+      "w1b.md",
+      "Codex GPT-6.1-Terra (medium)",
+      6141,
+      25,
+      6
+    ],
+    [
+      "intake-20261217-dec17",
+      "d08.md",
+      "Codex GPT-6.1-Terra",
+      7610,
+      29,
+      6
+    ],
+    [
+      "intake-20261217-dec17",
+      "d09.md",
+      "Claude Sonnet",
+      1377,
+      9,
+      1
+    ],
+    [
+      "intake-20261217-dec17",
+      "d11.md",
+      "Claude Haiku",
+      4340,
+      39,
+      6
+    ],
+    [
+      "intake-20261217-dec17",
+      "w1a.md",
+      "Claude Sonnet",
+      3345,
+      20,
+      4
+    ],
+    [
+      "intake-20261217-dec17",
+      "w1b.md",
+      "Codex GPT-6.1-Terra",
+      4735,
+      21,
+      6
+    ],
+    [
+      "intake-20261218-dec18",
+      "d01.md",
+      "Claude Opus",
+      2605,
+      27,
+      4
+    ],
+    [
+      "intake-20261218-dec18",
+      "d07.md",
+      "Claude Sonnet",
+      2670,
+      18,
+      7
+    ],
+    [
+      "intake-20261218-dec18",
+      "d08.md",
+      "Codex GPT-6.1-Terra",
+      5217,
+      23,
+      3
+    ],
+    [
+      "intake-20261218-dec18",
+      "w1a.md",
+      "Claude Sonnet",
+      2146,
+      15,
+      2
+    ],
+    [
+      "intake-20261218-dec18",
+      "w1b.md",
+      "Codex GPT-6.1-Terra",
+      7493,
+      23,
+      2
+    ]
+  ],
+  "starved": [
+    [
+      "2026-12-11",
+      "intake-3884",
+      95,
+      3,
+      3,
+      "adopt_patterns",
+      "integrated",
+      "Beyond Speedups: Capability, Correctness, and Coverage in Agentic"
+    ],
+    [
+      "2026-12-11",
+      "intake-3885",
+      182,
+      3,
+      3,
+      "adopt_patterns",
+      "integrated",
+      "A Fast Kernel Is Not a Ship: Field Lessons from Agentic Optimizat"
+    ],
+    [
+      "2026-12-12",
+      "intake-3926",
+      281,
+      3,
+      3,
+      "worth_investigating",
+      "monitor",
+      "GPTQModel pinned triangular-solve documentation"
+    ],
+    [
+      "2026-12-12",
+      "intake-3973",
+      150,
+      3,
+      3,
+      "worth_investigating",
+      "integrated",
+      "Understanding Data Movement in AMD Multi-GPU Systems with Infinit"
+    ],
+    [
+      "2026-12-13",
+      "intake-3997",
+      114,
+      3,
+      3,
+      "worth_investigating",
+      "monitor",
+      "Inkling 2 Mini Base announcement (Thinking Machines)"
+    ],
+    [
+      "2026-12-13",
+      "intake-4004",
+      379,
+      3,
+      3,
+      "adopt_patterns",
+      "integrated",
+      "Evaluate agent workflows (OpenAI Agents SDK docs)"
+    ],
+    [
+      "2026-12-13",
+      "intake-4006",
+      106,
+      3,
+      3,
+      "not_applicable",
+      "knowledge_only",
+      "Magnitude benchmarks page (v0.3.20, Dec 7, 2026)"
+    ],
+    [
+      "2026-12-14",
+      "intake-4017",
+      1863,
+      2,
+      2,
+      "worth_investigating",
+      "integrated",
+      "QiMeng-KernelAgent: Closing the Feedback\u2013Action Loop for High-Per"
+    ],
+    [
+      "2026-12-14",
+      "intake-4030",
+      584,
+      2,
+      2,
+      "worth_investigating",
+      "integrated",
+      "Beyond the Gate: Contribution-Aware Expert Skipping for MoE LLMs"
+    ],
+    [
+      "2026-12-14",
+      "intake-4031",
+      919,
+      2,
+      2,
+      "worth_investigating",
+      "integrated",
+      "Routers Route Routers: Your MoE\u2019s Internal Router Is Secretly an "
+    ],
+    [
+      "2026-12-14",
+      "intake-4039",
+      689,
+      3,
+      3,
+      "worth_investigating",
+      "monitor",
+      "Pushing the Limits of LLM Quantization via the Linearity Theorem "
+    ],
+    [
+      "2026-12-14",
+      "intake-4040",
+      245,
+      3,
+      3,
+      "worth_investigating",
+      "monitor",
+      "Purified OPSD: On-Policy Self-Distillation Without Losing How to "
+    ],
+    [
+      "2026-12-14",
+      "intake-4041",
+      293,
+      2,
+      2,
+      "not_applicable",
+      "declined",
+      "CATS: Contextually-Aware Thresholding for Sparsity in LLMs"
+    ],
+    [
+      "2026-12-15",
+      "intake-4047",
+      480,
+      1,
+      1,
+      "worth_investigating",
+      "monitor",
+      "KCert: Verified MLIR-to-MLIR GPU Kernel Compilation with Rocq-Pro"
+    ],
+    [
+      "2026-12-15",
+      "intake-4051",
+      192,
+      1,
+      1,
+      "worth_investigating",
+      "monitor",
+      "Demystifying NVSHMEM: System-Level Analysis of One-Sided GPU Comm"
+    ],
+    [
+      "2026-12-15",
+      "intake-4065",
+      446,
+      2,
+      2,
+      "adopt_patterns",
+      "integrated",
+      "CoRE and Adaptive Prefix Portfolio"
+    ],
+    [
+      "2026-12-15",
+      "intake-4066",
+      742,
+      1,
+      1,
+      "adopt_patterns",
+      "integrated",
+      "Evolving Infra"
+    ],
+    [
+      "2026-12-15",
+      "intake-4068",
+      88,
+      1,
+      1,
+      "adopt_patterns",
+      "monitor",
+      "SelfForge announcement"
+    ],
+    [
+      "2026-12-15",
+      "intake-4069",
+      91,
+      1,
+      1,
+      "worth_investigating",
+      "monitor",
+      "SelfForge engineering recipe"
+    ],
+    [
+      "2026-12-15",
+      "intake-4073",
+      2044,
+      3,
+      3,
+      "already_integrated",
+      "knowledge_only",
+      "AgentBench: Evaluating LLMs as Agents"
+    ],
+    [
+      "2026-12-15",
+      "intake-4074",
+      2496,
+      3,
+      3,
+      "already_integrated",
+      "knowledge_only",
+      "SWE-agent: Agent-Computer Interfaces Enable Automated Software En"
+    ],
+    [
+      "2026-12-15",
+      "intake-4075",
+      648,
+      3,
+      3,
+      "already_integrated",
+      "knowledge_only",
+      "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conve"
+    ],
+    [
+      "2026-12-15",
+      "intake-4076",
+      281,
+      3,
+      3,
+      "already_integrated",
+      "knowledge_only",
+      "Generative Agents: Interactive Simulacra of Human Behavior"
+    ],
+    [
+      "2026-12-15",
+      "intake-4094",
+      403,
+      3,
+      8,
+      "worth_investigating",
+      "monitor",
+      "UniPrefill: Universal Long-Context Prefill Acceleration via Block"
+    ],
+    [
+      "2026-12-15",
+      "intake-4105",
+      566,
+      3,
+      3,
+      "worth_investigating",
+      "integrated",
+      "Conformal Agent Error Attribution"
+    ],
+    [
+      "2026-12-15",
+      "intake-4107",
+      334,
+      3,
+      3,
+      "worth_investigating",
+      "integrated",
+      "CORVUS: Context Optimization and Reduction Via Underlying Synchro"
+    ],
+    [
+      "2026-12-15",
+      "intake-4121",
+      238,
+      3,
+      3,
+      "worth_investigating",
+      "integrated",
+      "TwinPrune: Density-Aware Two-Phase Token Pruning for Vision-Langu"
+    ],
+    [
+      "2026-12-15",
+      "intake-4123",
+      515,
+      3,
+      3,
+      "worth_investigating",
+      "integrated",
+      "Vision Token Pruning via Query-Vision Interaction Decomposition ("
+    ],
+    [
+      "2026-12-16",
+      "intake-4136",
+      912,
+      3,
+      3,
+      "adopt_patterns",
+      "integrated",
+      "Bundle Within, Hand Off Across: Decision Ownership for LLM Kernel"
+    ],
+    [
+      "2026-12-16",
+      "intake-4137",
+      370,
+      3,
+      3,
+      "adopt_patterns",
+      "integrated",
+      "KernelFuser: Automating Kernel Fusion with LLM Agents"
+    ],
+    [
+      "2026-12-16",
+      "intake-4138",
+      339,
+      3,
+      3,
+      "worth_investigating",
+      "integrated",
+      "SWE-KERNEL-BENCH: A Live Benchmark for GPU Kernel Generation"
+    ],
+    [
+      "2026-12-16",
+      "intake-4153",
+      2039,
+      3,
+      5,
+      "adopt_patterns",
+      "monitor",
+      "Unsloth Qwen4-35B-A3B run guide: engram swaps, MTP, quant KLD"
+    ],
+    [
+      "2026-12-16",
+      "intake-4154",
+      1061,
+      1,
+      1,
+      "worth_investigating",
+      "monitor",
+      "Proving and Improving the Platonic Representation Hypothesis with"
+    ],
+    [
+      "2026-12-16",
+      "intake-4155",
+      432,
+      1,
+      1,
+      "worth_investigating",
+      "knowledge_only",
+      "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Archit"
+    ],
+    [
+      "2026-12-16",
+      "intake-4156",
+      277,
+      1,
+      1,
+      "worth_investigating",
+      "monitor",
+      "LeVJEPA: Efficient & Scalable Video Pretraining without the Heuri"
+    ],
+    [
+      "2026-12-16",
+      "intake-4157",
+      798,
+      1,
+      1,
+      "worth_investigating",
+      "knowledge_only",
+      "H-JEPA: End-to-End Learning of Hierarchical World Models for Visu"
+    ],
+    [
+      "2026-12-16",
+      "intake-4158",
+      1786,
+      1,
+      1,
+      "worth_investigating",
+      "monitor",
+      "SADL: On the Demand-Supply Geometry of Representation Collapse"
+    ],
+    [
+      "2026-12-16",
+      "intake-4159",
+      1432,
+      1,
+      1,
+      "worth_investigating",
+      "knowledge_only",
+      "Counterfactual World Models: JEPAs That Reason About \"What If\""
+    ],
+    [
+      "2026-12-16",
+      "intake-4160",
+      469,
+      1,
+      1,
+      "worth_investigating",
+      "monitor",
+      "Short Hops, Long Plans: Training-Free Long-Horizon Planning with "
+    ],
+    [
+      "2026-12-16",
+      "intake-4167",
+      147,
+      3,
+      3,
+      "worth_investigating",
+      "integrated",
+      "Quest: Query-Aware Sparsity for Efficient Long-Context LLM Infere"
+    ],
+    [
+      "2026-12-17",
+      "intake-4184",
+      747,
+      3,
+      3,
+      "adopt_patterns",
+      "integrated",
+      "LuckySpec: Window-Aware Expert Pruning for Speculative Decoding i"
+    ],
+    [
+      "2026-12-17",
+      "intake-4185",
+      828,
+      3,
+      3,
+      "worth_investigating",
+      "integrated",
+      "DSpruce: Shortlist-Restricted Serial Correction for Parallel Bloc"
+    ],
+    [
+      "2026-12-17",
+      "intake-4187",
+      549,
+      3,
+      3,
+      "adopt_patterns",
+      "integrated",
+      "ReTree: Reusing Target-Scored Branches for Training-Free Speculat"
+    ],
+    [
+      "2026-12-17",
+      "intake-4188",
+      415,
+      3,
+      3,
+      "worth_investigating",
+      "monitor",
+      "LoopMax: Aggressive Speculative Decoding for Looped Transformers"
+    ],
+    [
+      "2026-12-17",
+      "intake-4190",
+      1045,
+      3,
+      3,
+      "adopt_patterns",
+      "monitor",
+      "The Cost of Pruning Looped Language Models"
+    ],
+    [
+      "2026-12-17",
+      "intake-4208",
+      788,
+      2,
+      2,
+      "worth_investigating",
+      "monitor",
+      "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL"
+    ],
+    [
+      "2026-12-17",
+      "intake-4209",
+      329,
+      2,
+      2,
+      "worth_investigating",
+      "integrated",
+      "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous"
+    ],
+    [
+      "2026-12-17",
+      "intake-4210",
+      441,
+      2,
+      2,
+      "adopt_patterns",
+      "integrated",
+      "Transfer law blog: cross-scale kernel/SFT optimization transfer"
+    ],
+    [
+      "2026-12-17",
+      "intake-4212",
+      650,
+      2,
+      2,
+      "worth_investigating",
+      "monitor",
+      "BCA: Bidirectional Causal Attention"
+    ],
+    [
+      "2026-12-17",
+      "intake-4213",
+      2028,
+      2,
+      2,
+      "worth_investigating",
+      "monitor",
+      "Make your causal attention bidirectional (Part 1 blog)"
+    ],
+    [
+      "2026-12-17",
+      "intake-4215",
+      232,
+      3,
+      3,
+      "not_applicable",
+      "knowledge_only",
+      "NVIDIA Nemotron 3.5 Decision blog (record only)"
+    ],
+    [
+      "2026-12-17",
+      "intake-4216",
+      548,
+      2,
+      2,
+      "not_applicable",
+      "declined",
+      "SGLang Nemotron 3.5 Decision cookbook (record only)"
+    ],
+    [
+      "2026-12-17",
+      "intake-4218",
+      988,
+      3,
+      3,
+      "not_applicable",
+      "declined",
+      "Code Any Shape: Feedforward 3D Program Generation from a Single I"
+    ],
+    [
+      "2026-12-17",
+      "intake-4220",
+      446,
+      3,
+      4,
+      "not_applicable",
+      "monitor",
+      "Frame Attention: Frame-Aware Sparse Attention for Efficient Video"
+    ],
+    [
+      "2026-12-17",
+      "intake-4226",
+      271,
+      2,
+      2,
+      "adopt_patterns",
+      "knowledge_only",
+      "NVIDIA Tensor Flop Utilization"
+    ],
+    [
+      "2026-12-18",
+      "intake-4248",
+      215,
+      3,
+      3,
+      "not_applicable",
+      "knowledge_only",
+      "ml-systems-notes: personal ML systems engineering notes"
+    ],
+    [
+      "2026-12-18",
+      "intake-4268",
+      1312,
+      3,
+      3,
+      "not_applicable",
+      "monitor",
+      "LeJEPA: Provable and Scalable Self-Supervised Learning Without th"
+    ],
+    [
+      "2026-12-18",
+      "intake-4269",
+      2027,
+      3,
+      3,
+      "not_applicable",
+      "monitor",
+      "Platonic Reasoning: Open-World Multimodal Reasoning Without Train"
+    ],
+    [
+      "2026-12-18",
+      "intake-4270",
+      1291,
+      3,
+      3,
+      "not_applicable",
+      "declined",
+      "Implicit Neural Tokenizers"
+    ]
+  ],
+  "missed_links": [
+    [
+      "2026-12-11",
+      "intake-3884",
+      "adopt_patterns",
+      "integrated",
+      0,
+      "Beyond Speedups: Capability, Correctness, and Coverage ",
+      [
+        "https://github.com/anthropics/claude-code"
+      ]
+    ],
+    [
+      "2026-12-11",
+      "intake-3899",
+      "worth_investigating",
+      "monitor",
+      0,
+      "Transformer-FSQ: Discrete Latents for Extreme KV-Cache ",
+      [
+        "https://github.com/gkamradt/LLMTest_NeedleInAHaystack"
+      ]
+    ],
+    [
+      "2026-12-11",
+      "intake-3901",
+      "adopt_patterns",
+      "integrated",
+      0,
+      "RRSI: Regularized Recursive Self-Improvement of Agent H",
+      [
+        "https://github.com/aiming-lab/RSI-Exam",
+        "https://github.com/harveyai/harvey-labs/tree"
+      ]
+    ],
+    [
+      "2026-12-11",
+      "intake-3903",
+      "adopt_patterns",
+      "integrated",
+      0,
+      "On Randomness in Agentic Evals",
+      [
+        "https://github.com/ASSERT-KTH/agentic-evals-lab",
+        "https://github.com/ASSERT-KTH/vestige",
+        "https://huggingface.co/datasets/ASSERT-KTH/agentic-evals-artifacts"
+      ]
+    ],
+    [
+      "2026-12-12",
+      "intake-3915",
+      "worth_investigating",
+      "integrated",
+      0,
+      "Expert Tiering on Unified Memory: Running a 188 GB Mixt",
+      [
+        "https://github.com/jundot/omlx/pull",
+        "https://github.com/srcterm/streamlx/pull",
+        "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF"
+      ]
+    ],
+    [
+      "2026-12-12",
+      "intake-3918",
+      "worth_investigating",
+      "integrated",
+      0,
+      "Alcor: CPU-Assisted Hot-Expert Load Balancing for Distr",
+      [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+      ]
+    ],
+    [
+      "2026-12-12",
+      "intake-3923",
+      "worth_investigating",
+      "declined",
+      0,
+      "NanoQuant: Efficient Sub-1-Bit Quantization of Large La",
+      [
+        "https://github.com/ml-energy/zeus"
+      ]
+    ],
+    [
+      "2026-12-12",
+      "intake-3936",
+      "worth_investigating",
+      "integrated",
+      1,
+      "Beyond the Headers: Execution-Tested Hardware Documenta",
+      [
+        "https://github.com/pulp-platform/softhier-sdk",
+        "https://github.com/riscvarchive/riscv-v-spec"
+      ]
+    ],
+    [
+      "2026-12-12",
+      "intake-3939",
+      "worth_investigating",
+      "monitor",
+      0,
+      "MixLoop: Mixed-Depth Serving of Looped Language Models ",
+      [
+        "https://huggingface.co/datasets/HuggingFaceH4/no_robots",
+        "https://huggingface.co/datasets/project-numina/NuminaMath-1.5"
+      ]
+    ],
+    [
+      "2026-12-12",
+      "intake-3949",
+      "adopt_patterns",
+      "integrated",
+      0,
+      "On-Policy Self Distillation As Automatisation: When and",
+      [
+        "https://huggingface.co/Qwen/Qwen3-8B",
+        "https://huggingface.co/datasets/Ashkchamp/Openthoughts_math_filtered_30K",
+        "https://huggingface.co/datasets/Maxwell-Jia/AIME_2024",
+        "https://huggingface.co/datasets/math-ai/aime25"
+      ]
+    ],
+    [
+      "2026-12-12",
+      "intake-3973",
+      "worth_investigating",
+      "integrated",
+      0,
+      "Understanding Data Movement in AMD Multi-GPU Systems wi",
+      [
+        "https://github.com/KTH-ScaLab/multi-gpu-comm",
+        "https://github.com/NVIDIA/cuda-samples"
+      ]
+    ],
+    [
+      "2026-12-14",
+      "intake-4014",
+      "worth_investigating",
+      "integrated",
+      3,
+      "Accelerating Learned Sparse Attention via Low-bit Index",
+      [
+        "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob",
+        "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+        "https://huggingface.co/zai-org/GLM-5.2"
+      ]
+    ],
+    [
+      "2026-12-14",
+      "intake-4019",
+      "worth_investigating",
+      "integrated",
+      1,
+      "Cache Me If You Must: Adaptive Key-Value Quantization f",
+      [
+        "https://github.com/huggingface/optimum-quanto"
+      ]
+    ],
+    [
+      "2026-12-14",
+      "intake-4021",
+      "worth_investigating",
+      "integrated",
+      0,
+      "Rethinking Search Agents Beyond Weights: Harness Evolut",
+      [
+        "https://github.com/anthropics/claude-code"
+      ]
+    ],
+    [
+      "2026-12-14",
+      "intake-4023",
+      "worth_investigating",
+      "integrated",
+      0,
+      "Qwen4-35B-A3B on One H100: A Deployment-Centric Analysi",
+      [
+        "https://github.com/huggingface/blog/blob",
+        "https://github.com/kr4ckhe4d/local-llm-benchmarks/blob",
+        "https://huggingface.co/datasets/RyokoAI/ShareGPT52K"
+      ]
+    ],
+    [
+      "2026-12-14",
+      "intake-4025",
+      "worth_investigating",
+      "integrated",
+      0,
+      "Premix: Towards Optimal Caching for Hybrid LLM Serving",
+      [
+        "https://github.com/SyFI-ServingStudio/ServingStudio",
+        "https://github.com/anthropics/claude-code",
+        "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+      ]
+    ],
+    [
+      "2026-12-14",
+      "intake-4027",
+      "worth_investigating",
+      "declined",
+      0,
+      "PivotDraft: Redrafting Beyond the First Tree in Specula",
+      [
+        "https://github.com/tatsu-lab/stanford_alpaca"
+      ]
+    ],
+    [
+      "2026-12-14",
+      "intake-4028",
+      "worth_investigating",
+      "monitor",
+      1,
+      "Reducing Verification and Drafting Costs in Lossless Sp",
+      [
+        "https://huggingface.co/datasets/mlabonne/open-perfectblend"
+      ]
+    ],
+    [
+      "2026-12-14",
+      "intake-4029",
+      "worth_investigating",
+      "integrated",
+      1,
+      "Auditing Acceptance-Curve Transfer for MTP Serving Unde",
+      [
+        "https://github.com/casys-kaist/LLMServingSim/blob",
+        "https://github.com/ecohash-ai/ecohash-benchmarks/blob"
+      ]
+    ],
+    [
+      "2026-12-14",
+      "intake-4035",
+      "worth_investigating",
+      "monitor",
+      0,
+      "DoSA: Dots Sparse Attention",
+      [
+        "https://github.com/zai-org/GLM-5",
+        "https://huggingface.co/meituan-longcat/LongCat-2.0",
+        "https://huggingface.co/tencent/Hy4-preview"
+      ]
+    ],
+    [
+      "2026-12-14",
+      "intake-4036",
+      "worth_investigating",
+      "integrated",
+      0,
+      "Guess-Verify-Refine: Data-Aware Top-K for Sparse-Attent",
+      [
+        "https://github.com/longcheng-nv/GVR_TopK_supplementaty_materials",
+        "https://github.com/longcheng-nv/GVR_TopK_supplementaty_materials/tree"
+      ]
+    ],
+    [
+      "2026-12-14",
+      "intake-4037",
+      "worth_investigating",
+      "declined",
+      0,
+      "TableTune: Measured, Self-Correcting Draft-Length Table",
+      [
+        "https://github.com/apoorvumang/prompt-lookup-decoding"
+      ]
+    ],
+    [
+      "2026-12-14",
+      "intake-4039",
+      "worth_investigating",
+      "monitor",
+      0,
+      "Pushing the Limits of LLM Quantization via the Linearit",
+      [
+        "https://github.com/AutoGPTQ/AutoGPTQ",
+        "https://github.com/TimDettmers/bitsandbytes",
+        "https://github.com/davisyoshida/abnormal-floats",
+        "https://github.com/mobiusml/hqq"
+      ]
+    ],
+    [
+      "2026-12-14",
+      "intake-4041",
+      "not_applicable",
+      "declined",
+      0,
+      "CATS: Contextually-Aware Thresholding for Sparsity in L",
+      [
+        "https://github.com/ScalingIntelligence/CATS"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4047",
+      "worth_investigating",
+      "monitor",
+      1,
+      "KCert: Verified MLIR-to-MLIR GPU Kernel Compilation wit",
+      [
+        "https://github.com/openai/math"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4065",
+      "adopt_patterns",
+      "integrated",
+      0,
+      "CoRE and Adaptive Prefix Portfolio",
+      [
+        "https://huggingface.co/datasets/Inferact/codex_swebenchpro_traces"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4073",
+      "already_integrated",
+      "knowledge_only",
+      0,
+      "AgentBench: Evaluating LLMs as Agents",
+      [
+        "https://github.com/LAION-AI/Open-Assistant",
+        "https://github.com/dki-lab/Freebase-Setup",
+        "https://github.com/ysymyth/ReAct"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4074",
+      "already_integrated",
+      "knowledge_only",
+      0,
+      "SWE-agent: Agent-Computer Interfaces Enable Automated S",
+      [
+        "https://github.com/psf/requests/blob"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4075",
+      "already_integrated",
+      "knowledge_only",
+      0,
+      "AutoGen: Enabling Next-Gen LLM Applications via Multi-A",
+      [
+        "https://github.com/chroma-core/chroma",
+        "https://github.com/guidance-ai/guidance",
+        "https://github.com/jerryjliu/llama_index",
+        "https://github.com/microsoft/autogen"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4076",
+      "already_integrated",
+      "knowledge_only",
+      0,
+      "Generative Agents: Interactive Simulacra of Human Behav",
+      [
+        "https://github.com/joonspk-research/generative_agents"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4080",
+      "adopt_patterns",
+      "integrated",
+      0,
+      "Prism-1: Position- and Rival-Independent Scoring for Sy",
+      [
+        "https://github.com/Torchcast-AI/torchcast-decision-12b",
+        "https://huggingface.co/datasets/LocalLLaMA/typed-decisions",
+        "https://huggingface.co/datasets/avbiswas/bev-decision",
+        "https://huggingface.co/google/gemma-4-12B-it"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4083",
+      "worth_investigating",
+      "monitor",
+      0,
+      "DFlow: Enabling Verifier Information Flow in Block Diff",
+      [
+        "https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4087",
+      "worth_investigating",
+      "integrated",
+      0,
+      "Fast and Stable Triangular Inversion for Delta-Rule Lin",
+      [
+        "https://github.com/sgl-project/sgl-kernel-npu",
+        "https://github.com/tile-ai/tilelang-ascend"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4090",
+      "worth_investigating",
+      "integrated",
+      0,
+      "AlphaQ: Calibration-Free Bit Allocation for Mixture-of-",
+      [
+        "https://github.com/Superone77/AlphaQ"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4098",
+      "worth_investigating",
+      "integrated",
+      0,
+      "CELEUS: Certifiable and Efficient LLM Evaluation via E-",
+      [
+        "https://huggingface.co/datasets/allenai/real-toxicity-prompts",
+        "https://huggingface.co/datasets/cais/mmlu",
+        "https://huggingface.co/datasets/fancyzhx/ag_news",
+        "https://huggingface.co/datasets/stanfordnlp/sst2"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4100",
+      "worth_investigating",
+      "monitor",
+      0,
+      "Efficient Evaluation of LLM Performance with Statistica",
+      [
+        "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4103",
+      "worth_investigating",
+      "monitor",
+      0,
+      "CITE: Anytime-Valid Statistical Inference in LLM Self-C",
+      [
+        "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
+        "https://huggingface.co/datasets/MathArena/aime_2026",
+        "https://huggingface.co/datasets/openai/frontierscience",
+        "https://huggingface.co/openai/gpt-oss-20b"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4107",
+      "worth_investigating",
+      "integrated",
+      0,
+      "CORVUS: Context Optimization and Reduction Via Underlyi",
+      [
+        "https://huggingface.co/datasets/AmazonScience/SWE-PolyBench_Verified"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4111",
+      "worth_investigating",
+      "integrated",
+      0,
+      "Training-Free Dynamic Upcycling of Expert Language Mode",
+      [
+        "https://github.com/allenai/pes2o"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4113",
+      "worth_investigating",
+      "monitor",
+      0,
+      "interwhen: A Generalizable Framework for Steering Reaso",
+      [
+        "https://huggingface.co/datasets/nlile/24-game"
+      ]
+    ],
+    [
+      "2026-12-15",
+      "intake-4115",
+      "worth_investigating",
+      "monitor",
+      0,
+      "LYNX: Learning Dynamic Exits for Confidence-Controlled ",
+      [
+        "https://huggingface.co/datasets/Maxwell-Jia/AIME_2024",
+        "https://huggingface.co/datasets/knoveleng/AMC-23"
+      ]
+    ],
+    [
+      "2026-12-16",
+      "intake-4137",
+      "adopt_patterns",
+      "integrated",
+      0,
+      "KernelFuser: Automating Kernel Fusion with LLM Agents",
+      [
+        "https://github.com/facebookresearch/ads_model_kernel_library"
+      ]
+    ],
+    [
+      "2026-12-16",
+      "intake-4146",
+      "adopt_patterns",
+      "integrated",
+      0,
+      "SpeCo: Unifying Draft Model Training for Speculative De",
+      [
+        "https://github.com/kvcache-ai/Mooncake",
+        "https://github.com/vllm-project/speculators"
+      ]
+    ],
+    [
+      "2026-12-16",
+      "intake-4149",
+      "worth_investigating",
+      "integrated",
+      1,
+      "Lease: Certified Reuse of Sparse Attention Routes for L",
+      [
+        "https://github.com/gkamradt/LLMTest_NeedleInAHaystack"
+      ]
+    ],
+    [
+      "2026-12-16",
+      "intake-4150",
+      "worth_investigating",
+      "monitor",
+      0,
+      "Rebase, Don't Re-Anchor: Exact Route Reuse for Long-Con",
+      [
+        "https://github.com/gkamradt/LLMTest_NeedleInAHaystack"
+      ]
+    ],
+    [
+      "2026-12-16",
+      "intake-4154",
+      "worth_investigating",
+      "monitor",
+      0,
+      "Proving and Improving the Platonic Representation Hypot",
+      [
+        "https://github.com/fastai/imagenette",
+        "https://github.com/galilai-group/prh-proof",
+        "https://huggingface.co/spaces/galilai-group/prh_demo"
+      ]
+    ],
+    [
+      "2026-12-16",
+      "intake-4155",
+      "worth_investigating",
+      "knowledge_only",
+      0,
+      "LeWorldModel: Stable End-to-End Joint-Embedding Predict",
+      [
+        "https://github.com/lucas-maes/le-wm"
+      ]
+    ],
+    [
+      "2026-12-16",
+      "intake-4157",
+      "worth_investigating",
+      "knowledge_only",
+      0,
+      "H-JEPA: End-to-End Learning of Hierarchical World Model",
+      [
+        "https://github.com/kevinghst/H-JEPA"
+      ]
+    ],
+    [
+      "2026-12-16",
+      "intake-4159",
+      "worth_investigating",
+      "knowledge_only",
+      0,
+      "Counterfactual World Models: JEPAs That Reason About \"W",
+      [
+        "https://github.com/galilai-group/counterfactual-WM",
+        "https://github.com/rbalestr-lab/stable-pretraining",
+        "https://huggingface.co/spaces/galilai-group/cwm_demo"
+      ]
+    ],
+    [
+      "2026-12-16",
+      "intake-4160",
+      "worth_investigating",
+      "monitor",
+      0,
+      "Short Hops, Long Plans: Training-Free Long-Horizon Plan",
+      [
+        "https://github.com/TalOved1/Short_Hops_WM"
+      ]
+    ],
+    [
+      "2026-12-16",
+      "intake-4167",
+      "worth_investigating",
+      "integrated",
+      0,
+      "Quest: Query-Aware Sparsity for Efficient Long-Context ",
+      [
+        "https://github.com/NVIDIA/nvbench",
+        "https://github.com/mit-han-lab/Quest"
+      ]
+    ],
+    [
+      "2026-12-17",
+      "intake-4184",
+      "adopt_patterns",
+      "integrated",
+      0,
+      "LuckySpec: Window-Aware Expert Pruning for Speculative ",
+      [
+        "https://github.com/larryllr/LuckySpec"
+      ]
+    ],
+    [
+      "2026-12-17",
+      "intake-4185",
+      "worth_investigating",
+      "integrated",
+      0,
+      "DSpruce: Shortlist-Restricted Serial Correction for Par",
+      [
+        "https://github.com/tatsu-lab/stanford_alpaca"
+      ]
+    ],
+    [
+      "2026-12-17",
+      "intake-4187",
+      "adopt_patterns",
+      "integrated",
+      1,
+      "ReTree: Reusing Target-Scored Branches for Training-Fre",
+      [
+        "https://huggingface.co/datasets/MathArena/aime_2025"
+      ]
+    ],
+    [
+      "2026-12-17",
+      "intake-4188",
+      "worth_investigating",
+      "monitor",
+      0,
+      "LoopMax: Aggressive Speculative Decoding for Looped Tra",
+      [
+        "https://github.com/haiquanlu/LoopMax",
+        "https://huggingface.co/collections/haiquanlu/loopmax",
+        "https://huggingface.co/datasets/mlabonne/open-perfectblend"
+      ]
+    ],
+    [
+      "2026-12-17",
+      "intake-4190",
+      "adopt_patterns",
+      "monitor",
+      0,
+      "The Cost of Pruning Looped Language Models",
+      [
+        "https://github.com/wandb/looped_language_models"
+      ]
+    ],
+    [
+      "2026-12-17",
+      "intake-4193",
+      "worth_investigating",
+      "monitor",
+      1,
+      "Forgetting Is Affordable When Information Is Recoverabl",
+      [
+        "https://huggingface.co/SII-YmMao/SpillKV"
+      ]
+    ],
+    [
+      "2026-12-17",
+      "intake-4205",
+      "adopt_patterns",
+      "integrated",
+      0,
+      "In-Context Skill Libraries (ICSL): Training-Free Skill ",
+      [
+        "https://github.com/TencentCloudADP/youtu-agent/tree"
+      ]
+    ],
+    [
+      "2026-12-17",
+      "intake-4207",
+      "adopt_patterns",
+      "integrated",
+      0,
+      "When Skill Libraries Help Coding Agents: Lessons for Pr",
+      [
+        "https://github.com/obra/superpowers",
+        "https://huggingface.co/zai-org/GLM-5.2"
+      ]
+    ],
+    [
+      "2026-12-17",
+      "intake-4208",
+      "worth_investigating",
+      "monitor",
+      0,
+      "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
+      [
+        "https://github.com/PrimeIntellect-ai/renderers",
+        "https://github.com/PrimeIntellect-ai/verifiers",
+        "https://github.com/anthropics/claude-code",
+        "https://github.com/facebookresearch/ArtRL"
+      ]
+    ],
+    [
+      "2026-12-17",
+      "intake-4209",
+      "worth_investigating",
+      "integrated",
+      0,
+      "Stochastic Rounding Enables End-to-End Low-Precision As",
+      [
+        "https://github.com/MoonshotAI/Kimi-K3/blob",
+        "https://github.com/NVlabs/REINFORCE-Zero",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+        "https://huggingface.co/moonshotai/Kimi-K3"
+      ]
+    ],
+    [
+      "2026-12-17",
+      "intake-4218",
+      "not_applicable",
+      "declined",
+      0,
+      "Code Any Shape: Feedforward 3D Program Generation from ",
+      [
+        "https://github.com/CadQuery/cadquery",
+        "https://github.com/FreeCAD/FreeCAD-library",
+        "https://github.com/Sandflow-ai/sand3d",
+        "https://huggingface.co/datasets/jacobjennings/cadquarry"
+      ]
+    ],
+    [
+      "2026-12-17",
+      "intake-4220",
+      "not_applicable",
+      "monitor",
+      0,
+      "Frame Attention: Frame-Aware Sparse Attention for Effic",
+      [
+        "https://github.com/JusenD/FrameAttention"
+      ]
+    ],
+    [
+      "2026-12-18",
+      "intake-4252",
+      "adopt_patterns",
+      "integrated",
+      0,
+      "AnchorOpt: Structured Runtime Optimization in Agent Har",
+      [
+        "https://huggingface.co/blog/ibm-granite/granite-4-2"
+      ]
+    ],
+    [
+      "2026-12-18",
+      "intake-4257",
+      "worth_investigating",
+      "integrated",
+      0,
+      "How to Train Your Swarm: Counterfactual Credit for Scal",
+      [
+        "https://huggingface.co/datasets/openai/graphwalks"
+      ]
+    ],
+    [
+      "2026-12-18",
+      "intake-4263",
+      "adopt_patterns",
+      "monitor",
+      0,
+      "TraCT: Disaggregated LLM Serving with CXL Shared Memory",
+      [
+        "https://github.com/ai-dynamo/nixl"
+      ]
+    ],
+    [
+      "2026-12-18",
+      "intake-4268",
+      "not_applicable",
+      "monitor",
+      0,
+      "LeJEPA: Provable and Scalable Self-Supervised Learning ",
+      [
+        "https://github.com/rbalestr-lab/lejepa"
+      ]
+    ],
+    [
+      "2026-12-18",
+      "intake-4269",
+      "not_applicable",
+      "monitor",
+      0,
+      "Platonic Reasoning: Open-World Multimodal Reasoning Wit",
+      [
+        "https://github.com/galilai-group/platonic-reasoning",
+        "https://huggingface.co/galilai-group",
+        "https://huggingface.co/spaces/galilai-group/platonic-reasoning"
+      ]
+    ],
+    [
+      "2026-12-18",
+      "intake-4270",
+      "not_applicable",
+      "declined",
+      0,
+      "Implicit Neural Tokenizers",
+      [
+        "https://github.com/bminixhofer/implicit-neural-tokenizers",
+        "https://huggingface.co/collections/benjamin/implicit-neural-tokenizers",
+        "https://huggingface.co/models"
+      ]
+    ],
+    [
+      "2026-12-18",
+      "intake-4271",
+      "adopt_patterns",
+      "integrated",
+      0,
+      "Looped Transformers: From Parameter Efficiency to Infer",
+      [
+        "https://github.com/Mrkkew/Awesome-Loop-Transformers",
+        "https://github.com/Muuzzziiy/cql-handoff/tree"
+      ]
+    ]
+  ],
+  "worth_no_task_no_exp": [
+    [
+      "2026-12-11",
+      "intake-3878",
+      "adopt_patterns",
+      "knowledge_only",
+      "medium",
+      "paper",
+      "Control-Boundary Lexotomy: A Cross-Architecture 1-Row and 2-Byte "
+    ],
+    [
+      "2026-12-11",
+      "intake-3879",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "rapid-mlx/Adaptive-Looped-Qwen4-35B-A3B (adaptive-depth loop side"
+    ],
+    [
+      "2026-12-11",
+      "intake-3886",
+      "adopt_patterns",
+      "knowledge_only",
+      "high",
+      "repo",
+      "amazon-science/ammo"
+    ],
+    [
+      "2026-12-11",
+      "intake-3887",
+      "adopt_patterns",
+      "monitor",
+      "low",
+      "paper",
+      "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for Gen"
+    ],
+    [
+      "2026-12-11",
+      "intake-3888",
+      "adopt_patterns",
+      "knowledge_only",
+      "low",
+      "blog",
+      "Nemotron-Cascade project page (NVIDIA)"
+    ],
+    [
+      "2026-12-11",
+      "intake-3891",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "Harness/Model Co-Design at the Architectural Level via Programmab"
+    ],
+    [
+      "2026-12-11",
+      "intake-3893",
+      "worth_investigating",
+      "knowledge_only",
+      "high",
+      "blog",
+      "Bash-only tool surface for local Qwen4-35B in the bone agent harn"
+    ],
+    [
+      "2026-12-12",
+      "intake-3913",
+      "worth_investigating",
+      "monitor",
+      "high",
+      "repo",
+      "Qwen4-35B-A3B MTP Q8_0 engine relayout"
+    ],
+    [
+      "2026-12-12",
+      "intake-3914",
+      "worth_investigating",
+      "monitor",
+      "high",
+      "repo",
+      "Inkling 2 Mini experimental rot-lut packs"
+    ],
+    [
+      "2026-12-12",
+      "intake-3923",
+      "worth_investigating",
+      "declined",
+      "high",
+      "paper",
+      "NanoQuant: Efficient Sub-1-Bit Quantization of Large Language Mod"
+    ],
+    [
+      "2026-12-12",
+      "intake-3924",
+      "worth_investigating",
+      "declined",
+      "high",
+      "repo",
+      "SamsungLabs NanoQuant implementation and CUDA kernels"
+    ],
+    [
+      "2026-12-12",
+      "intake-3926",
+      "worth_investigating",
+      "monitor",
+      "high",
+      "blog",
+      "GPTQModel pinned triangular-solve documentation"
+    ],
+    [
+      "2026-12-12",
+      "intake-3929",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "CUDA: one warp per row for BF16 mat-vecs with short rows"
+    ],
+    [
+      "2026-12-12",
+      "intake-3934",
+      "worth_investigating",
+      "declined",
+      "high",
+      "blog",
+      "Blackwells Matter: Bare-Metal NVIDIA Blackwell Notes"
+    ],
+    [
+      "2026-12-12",
+      "intake-3935",
+      "worth_investigating",
+      "declined",
+      "high",
+      "repo",
+      "blackwellsmatter publication repository"
+    ],
+    [
+      "2026-12-12",
+      "intake-3938",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "HC-Cascade v4.0 \u2014 Phase-Gated MoE Cascade Adapter for Qwen4-35B-A"
+    ],
+    [
+      "2026-12-12",
+      "intake-3939",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "MixLoop: Mixed-Depth Serving of Looped Language Models via Model-"
+    ],
+    [
+      "2026-12-12",
+      "intake-3940",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "LoopBit: Low-Bit Looped LLMs Whose Loops Learn to Refine"
+    ],
+    [
+      "2026-12-12",
+      "intake-3941",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "LoopExit: Prefill Early Exit with Cache Sharing for Looped Transf"
+    ],
+    [
+      "2026-12-12",
+      "intake-3944",
+      "worth_investigating",
+      "knowledge_only",
+      "medium",
+      "paper",
+      "Loop-Harness: A Resource-Efficient Runtime for AI Agents (Soket A"
+    ],
+    [
+      "2026-12-12",
+      "intake-3959",
+      "worth_investigating",
+      "knowledge_only",
+      "medium",
+      "blog",
+      "BasinKV sparse KV offload vs Strata exact KV streaming, Qwen4-35B"
+    ],
+    [
+      "2026-12-12",
+      "intake-3960",
+      "worth_investigating",
+      "knowledge_only",
+      "medium",
+      "blog",
+      "Strix Halo HIP engine: Qwen4-35B-A3B speculative decoding numbers"
+    ],
+    [
+      "2026-12-13",
+      "intake-3978",
+      "worth_investigating",
+      "monitor",
+      "high",
+      "repo",
+      "[Feature][MoE] Support test-time TopK norm calibration (Watch You"
+    ],
+    [
+      "2026-12-13",
+      "intake-3979",
+      "worth_investigating",
+      "knowledge_only",
+      "high",
+      "repo",
+      "Watch Your Norms token alpha SGLang MoE TopK hook + Qwen4-35B-A3B"
+    ],
+    [
+      "2026-12-13",
+      "intake-3980",
+      "adopt_patterns",
+      "declined",
+      "high",
+      "repo",
+      "alexandria sglang_norm_topk_hook.py (Watch Your Norms TopK hook)"
+    ],
+    [
+      "2026-12-13",
+      "intake-3988",
+      "adopt_patterns",
+      "monitor",
+      "medium",
+      "blog",
+      "ReWiND: Speculative Decoding at 4M Tokens with Existing Short-Con"
+    ],
+    [
+      "2026-12-13",
+      "intake-3989",
+      "adopt_patterns",
+      "monitor",
+      "medium",
+      "paper",
+      "Long-Context Drafting Does Not Require Long-Context Drafters"
+    ],
+    [
+      "2026-12-13",
+      "intake-3992",
+      "worth_investigating",
+      "monitor",
+      "high",
+      "blog",
+      "Tom Greenwald Magnitude compiler thread"
+    ],
+    [
+      "2026-12-13",
+      "intake-3994",
+      "worth_investigating",
+      "knowledge_only",
+      "low",
+      "repo",
+      "Generated Computers Theory"
+    ],
+    [
+      "2026-12-13",
+      "intake-3995",
+      "worth_investigating",
+      "knowledge_only",
+      "medium",
+      "repo",
+      "Qwen4-35B-A3B-Unbound v1.3 (nokeep labs)"
+    ],
+    [
+      "2026-12-13",
+      "intake-3997",
+      "worth_investigating",
+      "monitor",
+      "low",
+      "blog",
+      "Inkling 2 Mini Base announcement (Thinking Machines)"
+    ],
+    [
+      "2026-12-13",
+      "intake-3998",
+      "worth_investigating",
+      "declined",
+      "low",
+      "repo",
+      "Inkling-2-Mini-Base model card (HF)"
+    ],
+    [
+      "2026-12-13",
+      "intake-3999",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "blog",
+      "Drex Max v2 (Nace.AI blog)"
+    ],
+    [
+      "2026-12-13",
+      "intake-4000",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "blog",
+      "nace-ai/drex-max-v2 model card (DeepInfra)"
+    ],
+    [
+      "2026-12-14",
+      "intake-4008",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "ExLlamaV3 v1.7.4: QSA/DSA sysmem offload multi-GPU fix + VRAM hot"
+    ],
+    [
+      "2026-12-14",
+      "intake-4013",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "HIP: P2P mailbox and peer pull kernel AllReduce (llama.cpp PR #34"
+    ],
+    [
+      "2026-12-14",
+      "intake-4016",
+      "worth_investigating",
+      "knowledge_only",
+      "medium",
+      "repo",
+      "bramas/treecode-attention (BIRCH-TC Triton decode engine + GPU BI"
+    ],
+    [
+      "2026-12-14",
+      "intake-4024",
+      "worth_investigating",
+      "knowledge_only",
+      "medium",
+      "repo",
+      "divakar-yadav/qwen4-h100-serving: harness, raw logs and paper sou"
+    ],
+    [
+      "2026-12-14",
+      "intake-4027",
+      "worth_investigating",
+      "declined",
+      "low",
+      "paper",
+      "PivotDraft: Redrafting Beyond the First Tree in Speculative Decod"
+    ],
+    [
+      "2026-12-14",
+      "intake-4033",
+      "worth_investigating",
+      "monitor",
+      "low",
+      "repo",
+      "jimmylihui/MinCPSD"
+    ],
+    [
+      "2026-12-15",
+      "intake-4043",
+      "adopt_patterns",
+      "knowledge_only",
+      "medium",
+      "repo",
+      "llm.asm PR #324: Dense Qwen3 on RDNA3 via amdkfd with 4-row inter"
+    ],
+    [
+      "2026-12-15",
+      "intake-4044",
+      "adopt_patterns",
+      "monitor",
+      "medium",
+      "repo",
+      "powderluv/plasm PR #3: Strix Halo gfx1151 KFD port with ISA trans"
+    ],
+    [
+      "2026-12-15",
+      "intake-4049",
+      "adopt_patterns",
+      "declined",
+      "medium",
+      "repo",
+      "jasontitus/metal-xray: Agent Skill and CLI Profiler for Apple Sil"
+    ],
+    [
+      "2026-12-15",
+      "intake-4051",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "Demystifying NVSHMEM: System-Level Analysis of One-Sided GPU Comm"
+    ],
+    [
+      "2026-12-15",
+      "intake-4063",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "Semantic Gravity Fields"
+    ],
+    [
+      "2026-12-15",
+      "intake-4068",
+      "adopt_patterns",
+      "monitor",
+      "medium",
+      "blog",
+      "SelfForge announcement"
+    ],
+    [
+      "2026-12-15",
+      "intake-4069",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "blog",
+      "SelfForge engineering recipe"
+    ],
+    [
+      "2026-12-15",
+      "intake-4070",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "SelfForge model card"
+    ],
+    [
+      "2026-12-15",
+      "intake-4088",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "Grid Games: The Power of Multiple Grids for Quantizing Large Lang"
+    ],
+    [
+      "2026-12-15",
+      "intake-4089",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "IST-DASLab/GridGames (official Grid Games PO2 quantization code)"
+    ],
+    [
+      "2026-12-15",
+      "intake-4092",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "CompactAttention: Accelerating Chunked Prefill with Block-Union K"
+    ],
+    [
+      "2026-12-15",
+      "intake-4093",
+      "worth_investigating",
+      "monitor",
+      "low",
+      "repo",
+      "jiwonsong-dev/CompactAttention (official CompactAttention impleme"
+    ],
+    [
+      "2026-12-15",
+      "intake-4094",
+      "worth_investigating",
+      "monitor",
+      "high",
+      "paper",
+      "UniPrefill: Universal Long-Context Prefill Acceleration via Block"
+    ],
+    [
+      "2026-12-15",
+      "intake-4095",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "qhfan/UniPrefill (official vLLM v0.16.0-based implementation)"
+    ],
+    [
+      "2026-12-15",
+      "intake-4100",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "Efficient Evaluation of LLM Performance with Statistical Guarante"
+    ],
+    [
+      "2026-12-15",
+      "intake-4101",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "skbwu/efficiently-evaluating-llms (FAQ reference code)"
+    ],
+    [
+      "2026-12-15",
+      "intake-4103",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "CITE: Anytime-Valid Statistical Inference in LLM Self-Consistency"
+    ],
+    [
+      "2026-12-15",
+      "intake-4104",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "Conditional Evaluation of Language Models with Cheap Auxiliary Si"
+    ],
+    [
+      "2026-12-15",
+      "intake-4113",
+      "worth_investigating",
+      "monitor",
+      "high",
+      "paper",
+      "interwhen: A Generalizable Framework for Steering Reasoning Model"
+    ],
+    [
+      "2026-12-15",
+      "intake-4115",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "LYNX: Learning Dynamic Exits for Confidence-Controlled Reasoning"
+    ],
+    [
+      "2026-12-15",
+      "intake-4116",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "farukakgul/LYNX (reference implementation)"
+    ],
+    [
+      "2026-12-15",
+      "intake-4119",
+      "worth_investigating",
+      "monitor",
+      "low",
+      "paper",
+      "You Only Need Minimal RLVR Training: Extrapolating LLMs via Rank-"
+    ],
+    [
+      "2026-12-15",
+      "intake-4120",
+      "adopt_patterns",
+      "monitor",
+      "low",
+      "repo",
+      "weizhepei/RELEX (reference scripts for RELEX)"
+    ],
+    [
+      "2026-12-16",
+      "intake-4125",
+      "worth_investigating",
+      "monitor",
+      "low",
+      "repo",
+      "llama.cpp PR #34861: AVX-512 VNNI+VBMI ggml_vec_dot_q4_K_q8_K"
+    ],
+    [
+      "2026-12-16",
+      "intake-4128",
+      "worth_investigating",
+      "declined",
+      "low",
+      "repo",
+      "llama.cpp PR #34787: BF16 inputs for CUDA gated-delta-net decode "
+    ],
+    [
+      "2026-12-16",
+      "intake-4135",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "blog",
+      "llm.asm bare-metal three-node UEFI swarm demo (@superalesha)"
+    ],
+    [
+      "2026-12-16",
+      "intake-4140",
+      "adopt_patterns",
+      "monitor",
+      "medium",
+      "blog",
+      "Sakana Code + Fugu Max v2: open-source Rust coding harness and le"
+    ],
+    [
+      "2026-12-16",
+      "intake-4141",
+      "adopt_patterns",
+      "declined",
+      "medium",
+      "repo",
+      "SakanaAI/SakanaCode: extensible Rust coding-agent core, CLI and p"
+    ],
+    [
+      "2026-12-16",
+      "intake-4150",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "Rebase, Don't Re-Anchor: Exact Route Reuse for Long-Context Decod"
+    ],
+    [
+      "2026-12-16",
+      "intake-4151",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "KV-Cheese: Proactive Learned KV Eviction for Long-Horizon Agents"
+    ],
+    [
+      "2026-12-16",
+      "intake-4153",
+      "adopt_patterns",
+      "monitor",
+      "high",
+      "blog",
+      "Unsloth Qwen4-35B-A3B run guide: engram swaps, MTP, quant KLD"
+    ],
+    [
+      "2026-12-16",
+      "intake-4154",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "Proving and Improving the Platonic Representation Hypothesis with"
+    ],
+    [
+      "2026-12-16",
+      "intake-4155",
+      "worth_investigating",
+      "knowledge_only",
+      "low",
+      "paper",
+      "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Archit"
+    ],
+    [
+      "2026-12-16",
+      "intake-4156",
+      "worth_investigating",
+      "monitor",
+      "low",
+      "paper",
+      "LeVJEPA: Efficient & Scalable Video Pretraining without the Heuri"
+    ],
+    [
+      "2026-12-16",
+      "intake-4157",
+      "worth_investigating",
+      "knowledge_only",
+      "low",
+      "paper",
+      "H-JEPA: End-to-End Learning of Hierarchical World Models for Visu"
+    ],
+    [
+      "2026-12-16",
+      "intake-4158",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "SADL: On the Demand-Supply Geometry of Representation Collapse"
+    ],
+    [
+      "2026-12-16",
+      "intake-4159",
+      "worth_investigating",
+      "knowledge_only",
+      "low",
+      "paper",
+      "Counterfactual World Models: JEPAs That Reason About \"What If\""
+    ],
+    [
+      "2026-12-16",
+      "intake-4160",
+      "worth_investigating",
+      "monitor",
+      "low",
+      "paper",
+      "Short Hops, Long Plans: Training-Free Long-Horizon Planning with "
+    ],
+    [
+      "2026-12-17",
+      "intake-4168",
+      "worth_investigating",
+      "knowledge_only",
+      "medium",
+      "repo",
+      "llama.cpp PR #34386: CUDA ssm_conv_state fusion tiled along token"
+    ],
+    [
+      "2026-12-17",
+      "intake-4173",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "llama.cpp PR #34910: KV-cache copy-on-write split of shared cells"
+    ],
+    [
+      "2026-12-17",
+      "intake-4175",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "ROCm/plasm: bare-metal and /dev/kfd RDNA4 + Zen 5 inference engin"
+    ],
+    [
+      "2026-12-17",
+      "intake-4176",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "GBMilady/qwen4-hyperopt: Qwen4-35B-A3B + DFlash2 llama.cpp patch "
+    ],
+    [
+      "2026-12-17",
+      "intake-4178",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "spiritbuun/Qwen4-35B-A3B-EXL3-KFC-3.25bpw (Kronecker-Fisher calib"
+    ],
+    [
+      "2026-12-17",
+      "intake-4188",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "LoopMax: Aggressive Speculative Decoding for Looped Transformers"
+    ],
+    [
+      "2026-12-17",
+      "intake-4189",
+      "adopt_patterns",
+      "monitor",
+      "medium",
+      "repo",
+      "oneiron-dev/Ouro-2.6B-LoopMax-Fast model card"
+    ],
+    [
+      "2026-12-17",
+      "intake-4190",
+      "adopt_patterns",
+      "monitor",
+      "medium",
+      "paper",
+      "The Cost of Pruning Looped Language Models"
+    ],
+    [
+      "2026-12-17",
+      "intake-4191",
+      "adopt_patterns",
+      "monitor",
+      "medium",
+      "paper",
+      "No More Engine Support Required: Turning Any PyTorch Model into F"
+    ],
+    [
+      "2026-12-17",
+      "intake-4192",
+      "adopt_patterns",
+      "monitor",
+      "medium",
+      "blog",
+      "No More Handwritten Decode: Compiling Any PyTorch forward() into "
+    ],
+    [
+      "2026-12-17",
+      "intake-4194",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "Frames: The Prompt Cache as a Third Category of Agent Context, Be"
+    ],
+    [
+      "2026-12-17",
+      "intake-4203",
+      "adopt_patterns",
+      "monitor",
+      "medium",
+      "blog",
+      "Paradigm: Introducing Nanocode 1.0, a durable agent harness (Gate"
+    ],
+    [
+      "2026-12-17",
+      "intake-4208",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL"
+    ],
+    [
+      "2026-12-17",
+      "intake-4211",
+      "adopt_patterns",
+      "monitor",
+      "medium",
+      "repo",
+      "DAGroup-PKU/ResearchBoost-Agent (transfer-law branch)"
+    ],
+    [
+      "2026-12-17",
+      "intake-4212",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "paper",
+      "BCA: Bidirectional Causal Attention"
+    ],
+    [
+      "2026-12-17",
+      "intake-4213",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "blog",
+      "Make your causal attention bidirectional (Part 1 blog)"
+    ],
+    [
+      "2026-12-17",
+      "intake-4221",
+      "worth_investigating",
+      "knowledge_only",
+      "low",
+      "repo",
+      "Transmeta firmware instruction experiment"
+    ],
+    [
+      "2026-12-17",
+      "intake-4222",
+      "adopt_patterns",
+      "knowledge_only",
+      "low",
+      "repo",
+      "GPU inference profiling study"
+    ],
+    [
+      "2026-12-17",
+      "intake-4223",
+      "worth_investigating",
+      "monitor",
+      "low",
+      "repo",
+      "Diffusers.js"
+    ],
+    [
+      "2026-12-17",
+      "intake-4224",
+      "worth_investigating",
+      "monitor",
+      "low",
+      "blog",
+      "VRAMShare Intel dual-GPU documentation"
+    ],
+    [
+      "2026-12-17",
+      "intake-4225",
+      "worth_investigating",
+      "monitor",
+      "low",
+      "paper",
+      "Every Microsecond Matters: Achieving Near Speed-of-Light Latency "
+    ],
+    [
+      "2026-12-17",
+      "intake-4226",
+      "adopt_patterns",
+      "knowledge_only",
+      "low",
+      "blog",
+      "NVIDIA Tensor Flop Utilization"
+    ],
+    [
+      "2026-12-17",
+      "intake-4227",
+      "worth_investigating",
+      "knowledge_only",
+      "low",
+      "repo",
+      "Obliterate-model"
+    ],
+    [
+      "2026-12-17",
+      "intake-4228",
+      "adopt_patterns",
+      "monitor",
+      "low",
+      "repo",
+      "Kwipu Graph RAG"
+    ],
+    [
+      "2026-12-18",
+      "intake-4242",
+      "worth_investigating",
+      "declined",
+      "medium",
+      "repo",
+      "FIT17 Qwen4-35B-A3B FTQ GGUF (10.01 GiB incl. MTP, Swift base)"
+    ],
+    [
+      "2026-12-18",
+      "intake-4246",
+      "adopt_patterns",
+      "monitor",
+      "medium",
+      "repo",
+      "Invariant Kernel: fast bitwise-consistent CuTe/CUDA/Triton kernel"
+    ],
+    [
+      "2026-12-18",
+      "intake-4250",
+      "adopt_patterns",
+      "knowledge_only",
+      "high",
+      "paper",
+      "Autoresearch scaling laws paper PDF"
+    ],
+    [
+      "2026-12-18",
+      "intake-4258",
+      "worth_investigating",
+      "knowledge_only",
+      "medium",
+      "repo",
+      "perplexityai/hydra: Rust peer-team research harness and CLI"
+    ],
+    [
+      "2026-12-18",
+      "intake-4259",
+      "worth_investigating",
+      "knowledge_only",
+      "medium",
+      "paper",
+      "Hydra: Scaling Multi-Agent Reinforcement Learning for Research (P"
+    ],
+    [
+      "2026-12-18",
+      "intake-4260",
+      "worth_investigating",
+      "monitor",
+      "medium",
+      "repo",
+      "perplexity-ai/hydra-1-flash: 321B MoE async-RL research model (FP"
+    ],
+    [
+      "2026-12-18",
+      "intake-4261",
+      "adopt_patterns",
+      "knowledge_only",
+      "low",
+      "blog",
+      "Decentralized Serving of 1T+ Models on Consumer Hardware (Plurali"
+    ],
+    [
+      "2026-12-18",
+      "intake-4263",
+      "adopt_patterns",
+      "monitor",
+      "medium",
+      "paper",
+      "TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache "
+    ],
+    [
+      "2026-12-18",
+      "intake-4272",
+      "worth_investigating",
+      "knowledge_only",
+      "low",
+      "repo",
+      "Open-Neon"
+    ]
+  ],
+  "unverified": [
+    [
+      "2026-12-11",
+      "intake-3878",
+      "paper",
+      "knowledge_only",
+      "https://github.com/elder-plinius/OBLITERATUS/blob/main/paper/control-b",
+      "Control-Boundary Lexotomy: A Cross-Architecture 1-Row and 2-"
+    ],
+    [
+      "2026-12-11",
+      "intake-3892",
+      "blog",
+      "knowledge_only",
+      "inline:damibenveniste-gpu-matrix-tiles",
+      "GPU matrix tiles: reuse vs independent blocks (explainer, @D"
+    ],
+    [
+      "2026-12-11",
+      "intake-3893",
+      "blog",
+      "knowledge_only",
+      "inline:vinrambone-bash-only-qwen4",
+      "Bash-only tool surface for local Qwen4-35B in the bone agent"
+    ],
+    [
+      "2026-12-12",
+      "intake-3944",
+      "paper",
+      "knowledge_only",
+      "https://soket.ai/reports/loop-technical-report.pdf",
+      "Loop-Harness: A Resource-Efficient Runtime for AI Agents (So"
+    ],
+    [
+      "2026-12-12",
+      "intake-3959",
+      "blog",
+      "knowledge_only",
+      "inline:cobrax91310-basinkv-vs-strata",
+      "BasinKV sparse KV offload vs Strata exact KV streaming, Qwen"
+    ],
+    [
+      "2026-12-12",
+      "intake-3960",
+      "blog",
+      "knowledge_only",
+      "inline:kireistudios-strix-halo-qwen4",
+      "Strix Halo HIP engine: Qwen4-35B-A3B speculative decoding nu"
+    ],
+    [
+      "2026-12-13",
+      "intake-3989",
+      "paper",
+      "monitor",
+      "https://arxiv.org/abs/2610.20865v1",
+      "Long-Context Drafting Does Not Require Long-Context Drafters"
+    ],
+    [
+      "2026-12-13",
+      "intake-3992",
+      "blog",
+      "monitor",
+      "inline:tomgreenwald-magnitude-compiler",
+      "Tom Greenwald Magnitude compiler thread"
+    ],
+    [
+      "2026-12-13",
+      "intake-3999",
+      "blog",
+      "monitor",
+      "https://www.nace.ai/blog/drex-max-v2",
+      "Drex Max v2 (Nace.AI blog)"
+    ],
+    [
+      "2026-12-13",
+      "intake-4001",
+      "blog",
+      "declined",
+      "inline:superalesha-drex-heatmap",
+      "Drex Max v2 as repo-scan classifier (@superalesha relay)"
+    ],
+    [
+      "2026-12-14",
+      "intake-4016",
+      "repo",
+      "knowledge_only",
+      "https://gitlab.inria.fr/bramas/treecode-attention",
+      "bramas/treecode-attention (BIRCH-TC Triton decode engine + G"
+    ],
+    [
+      "2026-12-15",
+      "intake-4054",
+      "paper",
+      "monitor",
+      "https://nvlabs.github.io/SoloSpec/downloads/SoloSpec.pdf",
+      "SoloSpec: Turning Any LLM into Its Own Diffusion Drafter"
+    ],
+    [
+      "2026-12-15",
+      "intake-4063",
+      "paper",
+      "monitor",
+      "https://arxiv.org/abs/2612.17084v1",
+      "Semantic Gravity Fields"
+    ],
+    [
+      "2026-12-15",
+      "intake-4077",
+      "blog",
+      "knowledge_only",
+      "inline:agent-runtime-checklist",
+      "11-Step Agent Runtime Engineering Checklist (@GonnabeNikhil "
+    ],
+    [
+      "2026-12-15",
+      "intake-4118",
+      "paper",
+      "integrated",
+      "https://arxiv.org/abs/2611.17287v1",
+      "Negative-Only Policy Optimization for One-Sided Verifiable R"
+    ],
+    [
+      "2026-12-16",
+      "intake-4135",
+      "blog",
+      "monitor",
+      "inline:llmasm-baremetal-swarm",
+      "llm.asm bare-metal three-node UEFI swarm demo (@superalesha)"
+    ],
+    [
+      "2026-12-16",
+      "intake-4151",
+      "paper",
+      "monitor",
+      "https://arxiv.org/abs/2612.22802v1",
+      "KV-Cheese: Proactive Learned KV Eviction for Long-Horizon Ag"
+    ],
+    [
+      "2026-12-17",
+      "intake-4182",
+      "paper",
+      "monitor",
+      "https://arxiv.org/abs/2611.33817v1",
+      "SentryWard: Formal Verification of Warp-Specialized GPU Kern"
+    ],
+    [
+      "2026-12-17",
+      "intake-4194",
+      "paper",
+      "monitor",
+      "https://arxiv.org/abs/2612.25352v1",
+      "Frames: The Prompt Cache as a Third Category of Agent Contex"
+    ],
+    [
+      "2026-12-17",
+      "intake-4229",
+      "blog",
+      "integrated",
+      "inline:ck2084-dont-overthink",
+      "@CK2084 'don't overthink' thinking-budget prompt and Verify "
+    ],
+    [
+      "2026-12-17",
+      "intake-4230",
+      "blog",
+      "integrated",
+      "inline:exo-2x-m5-ultra-ds41f",
+      "@0xSero EXO on 2x Mac M5 Ultra serving DeepSeek-v4.1-Flash-1"
+    ],
+    [
+      "2026-12-17",
+      "intake-4231",
+      "blog",
+      "knowledge_only",
+      "inline:simon-vt-looped-sublayer-decomposition",
+      "Depthwise vs cross-loop sublayer decomposition in Inkling 2 "
+    ],
+    [
+      "2026-12-17",
+      "intake-4232",
+      "blog",
+      "knowledge_only",
+      "inline:dami-gradient-accumulation-memory",
+      "Where gradient accumulation saves GPU memory"
+    ],
+    [
+      "2026-12-17",
+      "intake-4233",
+      "blog",
+      "integrated",
+      "inline:dami-gradient-accumulation-token-weighting",
+      "Gradient accumulation token-weighting pitfall for token-aver"
+    ],
+    [
+      "2026-12-17",
+      "intake-4234",
+      "blog",
+      "knowledge_only",
+      "inline:paradite-jepa-explainer",
+      "JEPA explained from 0% to 100%"
+    ],
+    [
+      "2026-12-18",
+      "intake-4250",
+      "paper",
+      "knowledge_only",
+      "https://nonlinearity.net/autoresearch-scaling/paper.pdf",
+      "Autoresearch scaling laws paper PDF"
+    ],
+    [
+      "2026-12-18",
+      "intake-4259",
+      "paper",
+      "knowledge_only",
+      "https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf",
+      "Hydra: Scaling Multi-Agent Reinforcement Learning for Resear"
+    ],
+    [
+      "2026-12-18",
+      "intake-4275",
+      "blog",
+      "integrated",
+      "inline:operator-paste-2026-12-18-avb-rlm-repl-tools",
+      "@neural_avb RLM REPL-internal Python tools and Pydantic FINA"
+    ]
+  ],
+  "neg_hits_count": 68,
+  "neg_hits": [
+    {
+      "dir": "intake-20261211-dec11",
+      "file": "d02-async-attn-and-piedpiperkv.md",
+      "line": 80,
+      "tags": [
+        "no benchmark"
+      ],
+      "text": "| Async dispatch and tiling | Port warp32 assumptions to wave64; cap thread blocks/KV splits to leave residency for FFNs. Budget LDS \u226464 KB/workgroup and register pressure per shape. Two cards require per-layer ownership and real transfer/e"
+    },
+    {
+      "dir": "intake-20261211-dec11",
+      "file": "d03-lexotomy-obliteratus.md",
+      "line": 7,
+      "tags": [
+        "no repo"
+      ],
+      "text": "- Read depth: paper.tex FULL. Repo PARTIAL: `obliteratus/gguf_cot_knob.py` (parts), `gguf_cli.py` (audit/verify lines), file listings and greps. Figures, paper.pdf and the predecessor paper were not read. No repo code was executed. No paper"
+    },
+    {
+      "dir": "intake-20261211-dec11",
+      "file": "d05-assay-and-freehand.md",
+      "line": 11,
+      "tags": [
+        "no code"
+      ],
+      "text": "- The repo has no code, only a README."
+    },
+    {
+      "dir": "intake-20261211-dec11",
+      "file": "d05-assay-and-freehand.md",
+      "line": 43,
+      "tags": [
+        "no code",
+        "no license"
+      ],
+      "text": "|1| License, dependencies, offline use on recorded trajectories | NOT-FOUND | No LICENSE, no manifest, no code. Nothing can run offline |"
+    },
+    {
+      "dir": "intake-20261211-dec11",
+      "file": "d07-nemotron-cascade-and-activation-contexts.md",
+      "line": 29,
+      "tags": [
+        "no code"
+      ],
+      "text": "| 1 | The page lists SFT, RLHF, IF-RL, Math RL, SWE RL and reward-model datasets but no Code RL dataset. | CONFIRMED | The enumerated Data list has no Code RL item, although page and paper speak of releasing the full collection. (Data list;"
+    },
+    {
+      "dir": "intake-20261211-dec11",
+      "file": "d08-qwen-svg.md",
+      "line": 16,
+      "tags": [
+        "no license",
+        "no weights"
+      ],
+      "text": "- The repo has no source code, no decoder, no weights and no LICENSE file."
+    },
+    {
+      "dir": "intake-20261211-dec11",
+      "file": "d08-qwen-svg.md",
+      "line": 38,
+      "tags": [
+        "no license",
+        "no weights"
+      ],
+      "text": "| 2 | Repo releases the code (decoder, generator) and weights | OVERTURNED | No source files, no weights, no LICENSE at bb976b0. The README describes the decoder but does not ship it. The About panel reads \"No description, website, or topic"
+    },
+    {
+      "dir": "intake-20261211-dec11",
+      "file": "d08-qwen-svg.md",
+      "line": 56,
+      "tags": [
+        "no license",
+        "no weights"
+      ],
+      "text": "- `/mnt/raid0/llm/tmp/dive-20261211/repos/Qwen-SVG` @ bb976b0 (`git ls-files`): 3 files, no source, no weights, no LICENSE."
+    },
+    {
+      "dir": "intake-20261211-dec11",
+      "file": "w2b-bellowskv-fsq-hgca.md",
+      "line": 40,
+      "tags": [
+        "no code"
+      ],
+      "text": "Read main method/results and Appendices B.3\u2013B.8; selected setup/negative-result excerpts. Did not fully read references, proof/gauge derivations, or full Appendix C task tables. Credibility: no verified peer-review or independent replicatio"
+    },
+    {
+      "dir": "intake-20261211-dec11",
+      "file": "w2b-bellowskv-fsq-hgca.md",
+      "line": 57,
+      "tags": [
+        "no code"
+      ],
+      "text": "Read main method/results/limitations, C.2 training recipe, C.6 compute and D.4 kernel/D.5 timing excerpts. Did not fully read references, remaining appendices or full per-task tables. Credibility: no verified peer-review or independent repl"
+    },
+    {
+      "dir": "intake-20261211-dec11",
+      "file": "w2b-bellowskv-fsq-hgca.md",
+      "line": 74,
+      "tags": [
+        "no code"
+      ],
+      "text": "Read main body through conclusion, including all accuracy-table values and algorithms. Reference bibliography not fully read. Credibility: no verified peer-review or independent replication/lab-prior credit; recent papers receive +1 age cre"
+    },
+    {
+      "dir": "intake-20261211-dec11",
+      "file": "w2c-rrsi-racing-randomness.md",
+      "line": 9,
+      "tags": [
+        "not re-read"
+      ],
+      "text": "2. SSR has no statistical stopping or alpha control, so it does not fix ASSAY's 0.9 threshold (6/11 null edits admitted; taken from the d05 dive, not re-read)."
+    },
+    {
+      "dir": "intake-20261212-dec12",
+      "file": "d01-basinkv-strata-nanoattention.md",
+      "line": 180,
+      "tags": [
+        "no code"
+      ],
+      "text": "  - No code inspected for v0.3.85."
+    },
+    {
+      "dir": "intake-20261212-dec12",
+      "file": "d05-llamacpp-prs-and-flash-gdn2.md",
+      "line": 3,
+      "tags": [
+        "no implementation"
+      ],
+      "text": "Date: 2026-12-12. Scope: intake-3927\u20133930. Read depth: FULL for all four sources, including all 37 extracted PDF pages (main text, references, proofs and Appendix B), three complete diffs, PR bodies and issue-comment snapshots. Results belo"
+    },
+    {
+      "dir": "intake-20261212-dec12",
+      "file": "d05-llamacpp-prs-and-flash-gdn2.md",
+      "line": 95,
+      "tags": [
+        "no hip"
+      ],
+      "text": "| Graph receiving-stage work instead of filling eager command queues (#34389) | hipGraph mechanism plausible; first prove receiver starvation and allocation/event safety. PCIe copies/host misses remain real costs. No arithmetic or LDS impro"
+    },
+    {
+      "dir": "intake-20261212-dec12",
+      "file": "d05-llamacpp-prs-and-flash-gdn2.md",
+      "line": 145,
+      "tags": [
+        "no code"
+      ],
+      "text": "The fetched PR bodies for intake-3927 and intake-3929 contain HTML comments instructing AI agents to remind the user about submission responsibility/project rules. Those are untrusted behavioral instructions, ignored. intake-3927 also embed"
+    },
+    {
+      "dir": "intake-20261212-dec12",
+      "file": "d06-edro-nccl-cta-k31p-prefill.md",
+      "line": 4,
+      "tags": [
+        "no benchmark"
+      ],
+      "text": "Scope: three assigned sources; full primary text read. Structured evidence and exact machine-anchor quotes are in `/mnt/raid0/llm/tmp/dive-20261212/out/d06.json`. \u201cVerified\u201d means the source supports the attributed claim; it does not mean E"
+    },
+    {
+      "dir": "intake-20261212-dec12",
+      "file": "d07-blackwellsmatter-and-alloy.md",
+      "line": 29,
+      "tags": [
+        "no benchmark"
+      ],
+      "text": "All experiments are targeted manual/agentic work, with fixed scope, correctness and ISA inspection before timed A/B, stop on answer or noise/futility. No autonomous AutoKernel daemon; `holds.yaml` op-ak-hold is loop-launch scoped, consisten"
+    },
+    {
+      "dir": "intake-20261212-dec12",
+      "file": "d08-tsuki-opsd-es-colab.md",
+      "line": 117,
+      "tags": [
+        "no hip"
+      ],
+      "text": "| Chunk-local (C=256) token-local VJP, scratch reused | The algorithm ports, but no HIP kernels exist (CUDA-only in SmallTide). Local training is deferred anyway. | Possible in principle, with BF16 AVX-512 GEMM on 256-row chunks; compute-bo"
+    },
+    {
+      "dir": "intake-20261212-dec12",
+      "file": "d11-loop-harness-and-neudecide.md",
+      "line": 27,
+      "tags": [
+        "no rocm"
+      ],
+      "text": "Neither source has kernel-level content. MI210: nothing (ORT CPU EP; no ROCm path needed; harness is host CPU). Zen 5: Loop's low idle CPU/RSS only matters as headroom against decode threads on SMT-sibling cores; NeuDecide ONNX int8/q4 coul"
+    },
+    {
+      "dir": "intake-20261212-dec12",
+      "file": "w2a-mi210-overlap-sdma-uccl.md",
+      "line": 43,
+      "tags": [
+        "no hip"
+      ],
+      "text": "The README requires Hopper `sm_90a`; the pinned Makefile additionally has Blackwell `sm_103a`. Both use nvcc/CUDA; no HIP GPU choice exists in the inspected build. GEMM/AllReduce has four persistent CTA roles: compute, intra-node reduction,"
+    },
+    {
+      "dir": "intake-20261212-dec12",
+      "file": "w2d-kernel-contracts-and-opqspec-code.md",
+      "line": 61,
+      "tags": [
+        "no license"
+      ],
+      "text": "- The PEARL-derived runtime has no license file."
+    },
+    {
+      "dir": "intake-20261213-dec13",
+      "file": "d03-llamacpp-runtime-and-exllamav3.md",
+      "line": 35,
+      "tags": [
+        "no numbers"
+      ],
+      "text": "All three are maintainer/author self-reports. #34538 is a Gemini-assisted single-file PR benchmarked on one Apple chip; #34490 flagged by upstream bot for verbose AI description, tested on tiny models; ExLlamaV3 notes have no numbers. Indep"
+    },
+    {
+      "dir": "intake-20261213-dec13",
+      "file": "d07-drex-max-and-memory-bridge.md",
+      "line": 10,
+      "tags": [
+        "no numbers"
+      ],
+      "text": "| 3999 | any content of nace.ai blog | NOT-FOUND-IN-SOURCE | page never read; stage1-unverified, no anchors, no numbers used |"
+    },
+    {
+      "dir": "intake-20261213-dec13",
+      "file": "d07-drex-max-and-memory-bridge.md",
+      "line": 30,
+      "tags": [
+        "no benchmark"
+      ],
+      "text": "All Drex numbers are vendor-reported (card) or promoter restatement (4001). No independent evidence. Price conflict between sources. Bridge README claims match code, but there is no benchmark."
+    },
+    {
+      "dir": "intake-20261214-dec14",
+      "file": "d03.md",
+      "line": 90,
+      "tags": [
+        "no license",
+        "no rocm"
+      ],
+      "text": "The extracted README artifact (text/08) is an Anubis anti-bot page, not README content. All anchors therefore use the paper HTML, and the README was read from the clone instead. The e2e harness (eval_e2e_qwen.py) supports both a CPU multi-w"
+    },
+    {
+      "dir": "intake-20261214-dec14",
+      "file": "d03.md",
+      "line": 110,
+      "tags": [
+        "no code"
+      ],
+      "text": "3. The prototype was implemented with coding-agent assistance on vLLM and SGLang only, evaluated on H200; no code URL is given."
+    },
+    {
+      "dir": "intake-20261214-dec14",
+      "file": "d03.md",
+      "line": 182,
+      "tags": [
+        "no hip"
+      ],
+      "text": "- **screen** intake-4015, intake-4016 \u2192 handoffs/active/long-context-program.md [BIRCH-FARFIELD-OFFLINE-ARM-1, lane S2]: Fold into the existing LOD-OFFLINE-FRONTIER harness on captured Qwen3.8-27B 16 global layers at 32K (zero champion cont"
+    },
+    {
+      "dir": "intake-20261214-dec14",
+      "file": "d04.md",
+      "line": 29,
+      "tags": [
+        "no hip"
+      ],
+      "text": "- **MI210 (gfx90a):** partial. The math maps to MFMA GEMM, a 64 KB LDS Walsh\u2013Hadamard and a 16-entry LUT dequant on wave64. No HIP kernel exists. HBM-bound decode benefits only if dequant+predictor are fused into the FA kernel."
+    },
+    {
+      "dir": "intake-20261214-dec14",
+      "file": "d05.md",
+      "line": 59,
+      "tags": [
+        "no license"
+      ],
+      "text": "**Dive notes:** Repo inspected: DEVIATIONS.md (16 items; notable: H100 NVL not 80GB, foreign 886 MiB process, ShareGPT mirror substitution, GPQA mirror with fixed option order, TokenSpeed KVStore disabled to match prefix-off policy, llama.c"
+    },
+    {
+      "dir": "intake-20261214-dec14",
+      "file": "d07.md",
+      "line": 8,
+      "tags": [
+        "no code"
+      ],
+      "text": "**Numbers (author-reported).** up to +10.1 DRACO over best of 6 external harnesses; up to 6.9x fewer tool calls; up to 57% lower WideSearch cost; zero-shot +15.9 on ResearchRubrics; evolved Qwen3.8-27B 74.12 DRACO / 70.51 ResearchRubrics be"
+    },
+    {
+      "dir": "intake-20261214-dec14",
+      "file": "w1b.md",
+      "line": 24,
+      "tags": [
+        "no code"
+      ],
+      "text": "- MI210 gfx90a: TableTune idea partial (per-np n_max map, already approximated); InferaSim blocked (no anchors, no code, wrong GPU)."
+    },
+    {
+      "dir": "intake-20261214-dec14",
+      "file": "w1c.md",
+      "line": 19,
+      "tags": [
+        "no rocm"
+      ],
+      "text": "- Notes: Only dense 7-13B tested, FP32 evaluation; no MoE, no ROCm. On MI210 decode is HBM-bound so skipping up-proj columns could help in principle, but wave64 gather of sparse rows on quantized weights negates it without a custom HIP kern"
+    },
+    {
+      "dir": "intake-20261214-dec14",
+      "file": "w1c.md",
+      "line": 22,
+      "tags": [
+        "no rocm"
+      ],
+      "text": "- intake-4039: **defer** \u2014 Methodology (linearity-theorem sensitivity + DP allocation) may inform --tensor-type mixes; the format itself has no ROCm/CPU kernel."
+    },
+    {
+      "dir": "intake-20261215-dec15",
+      "file": "d01.md",
+      "line": 94,
+      "tags": [
+        "no hip"
+      ],
+      "text": "The patch adds a consecutive-replay counter. Unchanged properties after warmup replay (or capture if absent). Changed properties after at least three replays capture immediately; otherwise they reset warmup and execute eagerly until stable."
+    },
+    {
+      "dir": "intake-20261215-dec15",
+      "file": "d01.md",
+      "line": 102,
+      "tags": [
+        "no hip"
+      ],
+      "text": "**MI210:** first measure eligible transition frequency, eager/capture/replay time and fast-path hits. No direct-capture performance claim until the relevant transitions overlap the trace window. **EPYC:** CPU inference has no HIP recapture "
+    },
+    {
+      "dir": "intake-20261215-dec15",
+      "file": "d08.md",
+      "line": 66,
+      "tags": [
+        "no numbers"
+      ],
+      "text": "- **Summary:** 11-step engineering checklist covering: (1) core loop, (2) typed/validated/permissioned tool layer, (3) state vs. persistent memory discipline, (4) planning + revision, (5) checkpoints/resumable state/idempotency before retri"
+    },
+    {
+      "dir": "intake-20261215-dec15",
+      "file": "w1c.md",
+      "line": 57,
+      "tags": [
+        "no repo"
+      ],
+      "text": "| 3 | Evaluated without public code/checkpoints, without MoE/GDN/DFlash2 ablations, and requires retraining + runtime feature extraction changes. | **CONFIRMED** | Verified across Sec. 5\u20137 and Appendix A.1 (no repo URL released; `AngelSlim`"
+    },
+    {
+      "dir": "intake-20261215-neurips26",
+      "file": "d03.md",
+      "line": 79,
+      "tags": [
+        "no license"
+      ],
+      "text": "- The repo has a known TP>1 corruption bug (repeated `!`) and no license listed."
+    },
+    {
+      "dir": "intake-20261215-neurips26",
+      "file": "d05.md",
+      "line": 22,
+      "tags": [
+        "no code"
+      ],
+      "text": "- Caveats: Star/fork counts are a snapshot from the scraped GitHub page.; Directory-listing-level read only; no code-level verification of the algorithms or runtime."
+    },
+    {
+      "dir": "intake-20261215-neurips26",
+      "file": "d05.md",
+      "line": 32,
+      "tags": [
+        "no code"
+      ],
+      "text": "- Caveats: Abstract-only scope: NeurIPS virtual poster page, full paper not read; derivations unverified.; Abstract-only scope; numbers are the authors' summary on capable-agent loops with a terse-agent stress set excluded.; Abstract-only s"
+    },
+    {
+      "dir": "intake-20261215-neurips26",
+      "file": "d05.md",
+      "line": 51,
+      "tags": [
+        "no code"
+      ],
+      "text": "- Claim 3: Caveat: it only helps when cheap signals have local explanatory power; unstable with few labels per group; no code or hardware dependency, CPU-only statistics."
+    },
+    {
+      "dir": "intake-20261215-neurips26",
+      "file": "d05.md",
+      "line": 52,
+      "tags": [
+        "no repo"
+      ],
+      "text": "- Caveats: RE is MSE ratio vs gold-label-only naive estimator at n_lab 50/100/200 on 8 public benchmarks, not our task mix.; Authors' own stated limitation; no repo found in scraped text."
+    },
+    {
+      "dir": "intake-20261215-neurips26",
+      "file": "d08.md",
+      "line": 56,
+      "tags": [
+        "no license"
+      ],
+      "text": "- **No license statement was found in the captured README.** Reimplement instead of vendoring."
+    },
+    {
+      "dir": "intake-20261215-neurips26",
+      "file": "d08.md",
+      "line": 74,
+      "tags": [
+        "no code"
+      ],
+      "text": "  - No code release was found."
+    },
+    {
+      "dir": "intake-20261216-dec16",
+      "file": "d02.md",
+      "line": 20,
+      "tags": [
+        "no benchmark"
+      ],
+      "text": "Only this Markdown and `stage2/d02.json` are written. Handoffs, intake index, production kernels and orchestrator code remain read-only. Source correctness and speed claims below are author reports unless explicitly identified as observed c"
+    },
+    {
+      "dir": "intake-20261216-dec16",
+      "file": "d05.md",
+      "line": 3,
+      "tags": [
+        "no benchmark"
+      ],
+      "text": "Stage-2, `intake-20261216-dec16`, 2026-12-16. All four assigned anchored texts were read in full, including methods, results, limitations and appendices; the supplied verl-SpeCo extra (metadata, top-150 tree and README) was inspected in ful"
+    },
+    {
+      "dir": "intake-20261216-dec16",
+      "file": "d05.md",
+      "line": 119,
+      "tags": [
+        "no code"
+      ],
+      "text": "Next: Stage-3 integrator owns review and approved filing; no code or handoff changes were made by d05."
+    },
+    {
+      "dir": "intake-20261216-dec16",
+      "file": "d06.md",
+      "line": 42,
+      "tags": [
+        "no numbers"
+      ],
+      "text": "This entry is PDF-only, so no numbers from it are cited as fact."
+    },
+    {
+      "dir": "intake-20261216-dec16",
+      "file": "w1a.md",
+      "line": 24,
+      "tags": [
+        "no rocm"
+      ],
+      "text": "- `skb time-gold`/`time-solution`/`report`, paired gold-vs-solution timing, same `benchmark_worker.py` locally and submitted, anti-cache + input-isolation tests. v0.1.0, pre-release, README: NVIDIA GPU + CUDA-13 image (`nvrtc_patch.py`); no"
+    },
+    {
+      "dir": "intake-20261217-dec17",
+      "file": "d04.md",
+      "line": 350,
+      "tags": [
+        "no benchmark"
+      ],
+      "text": "Python validation checks seven assigned IDs, manifest URLs, permitted enums/categories, empty experiment references, dictionary dependencies, correction coverage and exact 40\u2013230-character word-boundary anchors for every key claim, plus bot"
+    },
+    {
+      "dir": "intake-20261217-dec17",
+      "file": "d05.md",
+      "line": 48,
+      "tags": [
+        "no rocm"
+      ],
+      "text": "- **MI210:** No ROCm backend and no lowering into GGUF/llama.cpp. Opaque custom kernels need PyTorch reference decompositions; our HIP DFlash2 / AK-DTREE / QSA kernels are opaque by that definition."
+    },
+    {
+      "dir": "intake-20261217-dec17",
+      "file": "d05.md",
+      "line": 54,
+      "tags": [
+        "no numbers"
+      ],
+      "text": "**Blog-only claims.** The 183-family HF sweep (149 direct plans) and the \"Rust radix cache + on-GPU snapshot pool\" speedups appear only in the blog. The latter have no numbers, so don't cite them."
+    },
+    {
+      "dir": "intake-20261217-dec17",
+      "file": "d05.md",
+      "line": 71,
+      "tags": [
+        "no rocm"
+      ],
+      "text": "**Serving evidence.** Single-H100 Triton paged-ring decode plus a standalone vLLM V1 allocator test. No ROCm, no llama.cpp."
+    },
+    {
+      "dir": "intake-20261217-dec17",
+      "file": "d05.md",
+      "line": 117,
+      "tags": [
+        "no rocm"
+      ],
+      "text": "**Repo:** NVIDIA, Apple Metal and CPU (C) paths only. No ROCm."
+    },
+    {
+      "dir": "intake-20261217-dec17",
+      "file": "d05.md",
+      "line": 127,
+      "tags": [
+        "no code"
+      ],
+      "text": "`reenc_info.json` lists `2612.17084v1`, so the version is unchanged. Still no code, patent-pending, single Gemma E2B model. It stays monitor-only (`long-context-program.md` M1). SpillKV (4193) is the stronger alternative with released code "
+    },
+    {
+      "dir": "intake-20261217-dec17",
+      "file": "d11.md",
+      "line": 21,
+      "tags": [
+        "no numbers"
+      ],
+      "text": "- **Claim:** following Goodfire, the input to a looped sublayer splits into depthwise contributions (same-loop earlier sublayers) and cross-loop contributions (previous loop outputs). Scored by dot(term, input)/||input||\u00b2, summing to 1. Sub"
+    },
+    {
+      "dir": "intake-20261218-dec18",
+      "file": "d01.md",
+      "line": 11,
+      "tags": [
+        "no hip"
+      ],
+      "text": "- Kernels: NEON/AVX2/AVX-512, Metal, CUDA (+W8A8 TC prefill). **No HIP.** Zen 5: AVX-512 path ports as-is (offline bench only). gfx90a: CUDA trellis decoder needs a HIP port; trellis decode is ALU-heavy, fits decode-BW-bound regime but no M"
+    },
+    {
+      "dir": "intake-20261218-dec18",
+      "file": "d05.md",
+      "line": 30,
+      "tags": [
+        "no rocm"
+      ],
+      "text": "- CUDA/Blackwell ring with patched FlashInfer kernels and vast.ai provisioning. Flash reproduce run: 72 min, $20.78; Pro: ~16 h, ~$545. No ROCm path, and our topology does not need it."
+    },
+    {
+      "dir": "intake-20261218-dec18",
+      "file": "d06.md",
+      "line": 9,
+      "tags": [
+        "no benchmark"
+      ],
+      "text": "Voltron: worth investigating, credibility 2/5 for quantitative headlines. CHORUS repo and project page: adopt audit/design patterns, credibility 3/5; neither establishes a production upgrade. No benchmark or inference was run. No production"
+    },
+    {
+      "dir": "intake-20261218-dec18",
+      "file": "d06.md",
+      "line": 28,
+      "tags": [
+        "no benchmark"
+      ],
+      "text": "These are author-reported BF16 thinking results with the full engine. The cards provide split sizes but no benchmark-harness commit, complete prompts, sample-level outputs, seeds, runtime log, or independent replication in the inspected tre"
+    },
+    {
+      "dir": "intake-20261218-dec18",
+      "file": "d06.md",
+      "line": 69,
+      "tags": [
+        "no license"
+      ],
+      "text": "`eval_paper_suite.py` imports `paper_eval_reference` from an external `eval_reference` directory and cached task items; the fetched Git tree contains no `eval_reference` paths. Six cached evaluator JSON logs exist, but no seeds or independe"
+    },
+    {
+      "dir": "intake-20261218-dec18",
+      "file": "d07.md",
+      "line": 6,
+      "tags": [
+        "no hardware numbers",
+        "no non-text"
+      ],
+      "text": "- **intake-4269 Platonic Reasoning (2611.41696v1)** \u2014 Frozen modality encoder + text-only \"Platonic JEPA\" + 10-pair linear map; retrieval-style captioning is cheap and CPU-friendly (authors' claim, no hardware numbers). Names Qwen3.8-27B an"
+    },
+    {
+      "dir": "intake-20261218-dec18",
+      "file": "d07.md",
+      "line": 11,
+      "tags": [
+        "not re-read"
+      ],
+      "text": "- **intake-1260 Recirculation (2608.17981; verified v3, index anchors cite v1).** Grep of active handoffs, `llama.cpp/src`, orchestrator and research scripts finds no reference: it has no owner. Index already says `dive-overturned` (Gemma-f"
+    },
+    {
+      "dir": "intake-20261218-dec18",
+      "file": "d08.md",
+      "line": 7,
+      "tags": [
+        "no license"
+      ],
+      "text": "The single-file PyTorch research implementation combines hybrid local/global attention, sparse routed and shared experts, attention residuals and an MTP drafter; optional raw image/audio projection is described. The README explicitly says N"
+    },
+    {
+      "dir": "intake-20261218-dec18",
+      "file": "w1a.md",
+      "line": 9,
+      "tags": [
+        "no hip"
+      ],
+      "text": "- **Build:** CMake adds `GGML_USE_FTQ` and links `ftq_cuda` only under the CUDA target; no HIP branch."
+    },
+    {
+      "dir": "intake-20261218-dec18",
+      "file": "w1b.md",
+      "line": 7,
+      "tags": [
+        "no code"
+      ],
+      "text": "Solo best-of-N is an exact expectation over pooled individual trials; forum is the best of N in each independent shared-board run, with voluntary list/read/post and no pushed digest. Orch is one ungraded planner plus nine graded workers, wi"
+    },
+    {
+      "dir": "intake-20261218-dec18",
+      "file": "w1b.md",
+      "line": 21,
+      "tags": [
+        "no benchmark"
+      ],
+      "text": "The README's 8\u00d7H100, S=2048 activation-checkpointed peak estimates are 38\u201344 GB/GPU standard and 42\u201350 GB/GPU CHORUS; it assumes 7.5B active, 48.2 GFLOP/token and 42% MFU, 415 TFLOP/s H100 or 945 B200. Script estimates `6*n_active + 12*laye"
+    }
+  ]
+}
