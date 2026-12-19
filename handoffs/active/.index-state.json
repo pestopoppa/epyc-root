@@ -110,7 +110,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -120,11 +120,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -193,15 +193,6 @@
             "kind": "ticked",
             "sha": "1b5eccc483140476a5bf676eb9f12a92719e851e",
             "text": "[non-inference] Add MOAT wave64 fault-pattern checks (uint32 ballot truncation, over-wide __shfl\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": "AKX-PRIMITIVE-CATALOG-CONTRACTS-1",
-            "kind": "ticked",
-            "sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
-            "text": "[non-inference] Inventory existing tested gfx90a (exl3.cu, fattn-gqa-verify.cu, wave64_s_memreal\u2026",
             "window_48h": false
           }
         ],
@@ -653,7 +644,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -663,11 +654,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 6,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -727,15 +718,6 @@
             "kind": "ticked",
             "sha": "a2b837dfd5233361d4226d079140c48012c6420d",
             "text": "[non-inference] Fold NVIDIA Model-Optimizer PR #3714's training hygiene (SWA from epoch 2, split\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": "CDOPD-OPSD-GATES-AND-ES-ARM-1",
-            "kind": "ticked",
-            "sha": "a846b726966b036bc121e172ba24d65dc9ea636c",
-            "text": "[non-inference] Update held COLAB-DISTILL-DWC-CDOPD-PILOT-1 specification (stays HOLD until serv\u2026",
             "window_48h": false
           }
         ],
@@ -1058,7 +1040,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1068,11 +1050,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -1097,15 +1079,6 @@
             "sha": "cfb2d99c6116d985979fd5de0755f8e402648465",
             "text": "[non-inference] Prepare matched local `DS41F-1214 AD-MXFP4+LoRA` benchmark inputs and scripts fo\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": "DS41F-PREFETCH-BYPASS-REPLAY-1",
-            "kind": "ticked",
-            "sha": "575fc587eeae6fa3fbd60ad05c8b0858bbcc0b11",
-            "text": "[non-inference] Extend DS41-VERIFY-1 offline cache replay on recorded DS41F 468B routing traces \u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1393,7 +1366,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 16,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1403,11 +1376,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 16,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -2366,7 +2339,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 7,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2376,11 +2349,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 7,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2431,24 +2404,6 @@
             "kind": "ticked",
             "sha": "782fef9af9432118aaae5e7d994fb93ccde3d0a0",
             "text": "EXL3-4 \u2014 Build the native gfx90a MFMA prefill path after EXL3-3 correctness. Create a standalone\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": "LAMQ-QWEN4-EXPERT-ALLOC-AUDIT-1",
-            "kind": "ticked",
-            "sha": "03d1a37cc0d66906d8e104817a63d7b700a02d8b",
-            "text": "[non-inference] Audit LookAtMyQuant v4 8-octile live-routing RCO allocation (intake-3919, 3920, \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": "ROTLUT-GFX90A-ZEN5-MATH-SCREEN-1",
-            "kind": "ticked",
-            "sha": "575fc587eeae6fa3fbd60ad05c8b0858bbcc0b11",
-            "text": "[non-inference] Run an offline CPU-first feasibility screen of rot-lut4+6 (intake-3910, 3911, 39\u2026",
             "window_48h": false
           }
         ],
@@ -2904,7 +2859,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2914,11 +2869,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2933,15 +2888,6 @@
             "kind": "ticked",
             "sha": "5bb7ede4fc3b50bf2b7f54bbf0be1b9900818f68",
             "text": "[non-inference] Screen NeuDecide (intake-3945; 55M / 43 MB Apache-2.0 streaming ONNX CPU speech-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": "SPEECH-GPU1-PLACEMENT-SLO-CHECK-1",
-            "kind": "ticked",
-            "sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
-            "text": "[non-inference] Before evaluating any Edro-style cooperative HIP memory-throttle or ROCm CU-mask\u2026",
             "window_48h": false
           }
         ],
