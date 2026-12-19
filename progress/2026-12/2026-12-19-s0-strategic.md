@@ -213,3 +213,12 @@
   - **CD-3 (`scripts/autopilot/species/numeric_swarm.py`, `config_applicator.py`):** Tightened `chat.long_context_threshold_chars` search ceiling `12000..80000 -> 12000..26000`, expanded DS41F budget surfaces, and exposed `delegation.ds41f_synthesis_budget_tokens` + `delegation.specialist_turn_n_tokens_default`.
   - **CD-4 (`src/api/routes/chat_pipeline/direct_stage.py`):** Bounded 1-shot `n_tokens=1024` (`enable_thinking=False`, `>= 25s` left) continuation on `completion_reason == "length"` truncated code/answers (`ORCHESTRATOR_DIRECT_LENGTH_CONTINUATION=1`).
 - Handed off **`e2716fe5`** to S3 for clean post-`T1767` inter-trial API-only `:8000` reload (110m watchdog armed; live `T1767` untouched).
+
+### 20:05Z–20:07Z — `T1767` Back-to-Back `rel=0.9850` (`fd=65.3%` ne) & Wave CD (`e2716fe5`) LIVE!
+- **`T1767` (`deep_eval`, Tier 2, Wave CC `168a7556` + `T1766` `monitor` params, `35.65m`, `look@200`):**
+  - Back-to-back **`rel = 0.9850`** (`ONLY 3 errs / 200`, `0` `frontdoor` errs), **`frontdoor` rebounded `+4.1 pp` to `98/150 = 65.3%` ne** (100% confirming `T1763`'s `37469` long-context threshold caused `T1764`'s dip!).
+  - Strict `:8074` (`27` calls): **`27/27` `cache_n == 0`** (**`1,403/1,403` cumulative since Wave BP!**), `24` real 2-slot overlaps, `0` `adm_timeout`, `0` HTTP `400`, `0` `coder_think_exh`.
+  - Pre-Wave-CD `architect_general` stayed at `7/22 (31.8% ne, 1 err)` and `coder_escalation` dipped under `T1766`'s `monitor` params (`9/24 = 37.5% ne`), triggering clean rollback `T1768`.
+- **Wave CD (`epyc-orchestrator@e2716fe5`) LIVE at `20:05Z` (S3 API-only `:8000` reload `PID 1417156`, `deployed_code_ref.json == e2716fe5`, all 6 warm `llama-server` PIDs untouched, watchdog `task-10058` disarmed):**
+  - Verified `/proc/1417156/environ`: `ORCHESTRATOR_ARCHITECT_PHASE_A_MIN_SECONDS=300`, `ORCHESTRATOR_DELEGATION_FAST_SYNTHESIS_FALLBACK=1`, `ORCHESTRATOR_DIRECT_LENGTH_CONTINUATION=1`, ZERO stale DS41F/long-context/monitor overrides.
+  - AutoPilot Supervisor `PID 1417462` / AP `PID 1417473` (`autopilot_authority_20261219T200523Z.log`) executing `T1768` rollback -> `T1769+` (first live Wave CD evals!).
