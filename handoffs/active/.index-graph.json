@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T12:10:58Z",
-  "head_sha": "e07402bf53eeae2c0cc8e1ad0bc6d73a0ff99f79",
+  "generated_at": "2026-12-19T12:32:11Z",
+  "head_sha": "599e177025b4d17611db7df102309bfd32653616",
   "inflow_summary": {
     "churn_48h": 29,
-    "churn_7d": 112,
+    "churn_7d": 111,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 107,
+      "ticked": 106,
       "transferred_folded": 0
     },
     "closed_48h": 29,
-    "closed_7d": 107,
+    "closed_7d": 106,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 46,
@@ -3476,7 +3476,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3486,11 +3486,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 0,
