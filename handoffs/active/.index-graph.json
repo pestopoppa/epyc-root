@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T22:45:03Z",
-  "head_sha": "11d17fa50da652ad485f01074d3b8143d9d67056",
+  "generated_at": "2026-12-19T22:54:49Z",
+  "head_sha": "38f99d388161fabb90f0aa779f4640782cfa3ff7",
   "inflow_summary": {
     "churn_48h": 20,
     "churn_7d": 103,
@@ -215,8 +215,8 @@
     "closed_7d": 98,
     "followup_48h": 1,
     "followup_7d": 5,
-    "intake_48h": 30,
-    "intake_7d": 121,
+    "intake_48h": 31,
+    "intake_7d": 122,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -2906,8 +2906,8 @@
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 4,
-        "intake_7d": 9,
+        "intake_48h": 5,
+        "intake_7d": 10,
         "open_followup_backed": 35,
         "open_intake_backed": 13,
         "recent_churns": [
@@ -2998,6 +2998,17 @@
         "recent_intakes": [
           {
             "date": "2026-12-19",
+            "id": "DM-PER-TRANSITION-LORA-1",
+            "intakes": [
+              "intake-4304"
+            ],
+            "title": "[non-inference] Design note, offline trajectory dataset extractor, and Colab Ultra rank-4/8 LoRA\u2026",
+            "ts": "2026-12-19T22:46:12+00:00",
+            "via": "chore(s0): log Wave CG (c4555d99) & file DM-PER-TRANSITI",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-19",
             "id": "ROUTE-VPTERNLOGD-MICROCLASSIFIER-PROTO-1",
             "intakes": [
               "intake-4336",
@@ -3042,17 +3053,6 @@
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-17",
-            "id": "SKILLBANK-ICSL-PRUNE-COUNTERS-1",
-            "intakes": [
-              "intake-4205"
-            ],
-            "title": "[non-inference] Add `ICSL`-style (`intake-4205`) `offered`, `picked`, and `reward` counters to `\u2026",
-            "ts": "2026-12-17T13:01:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": false
           }
         ]
       },
