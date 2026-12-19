@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T21:59:50Z",
-  "head_sha": "b06b549717257051ed1dfbd4f8a3fb2222a9e6d6",
+  "generated_at": "2026-12-19T22:28:32Z",
+  "head_sha": "af054886ab089365fa086802743471f20f255da1",
   "inflow_summary": {
     "churn_48h": 20,
-    "churn_7d": 104,
+    "churn_7d": 103,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 99,
+      "ticked": 98,
       "transferred_folded": 0
     },
     "closed_48h": 20,
-    "closed_7d": 99,
+    "closed_7d": 98,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 30,
@@ -1659,7 +1659,7 @@
       "id": "INF-79",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_7d": 0,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1669,28 +1669,18 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 1,
+        "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 4,
         "open_followup_backed": 27,
         "open_intake_backed": 14,
-        "recent_churns": [
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": "VOICE-NEUDECIDE-EN-FASTCMD-SCREEN-1",
-            "kind": "ticked",
-            "sha": "5bb7ede4fc3b50bf2b7f54bbf0be1b9900818f68",
-            "text": "[non-inference] Screen NeuDecide (intake-3945; 55M / 43 MB Apache-2.0 streaming ONNX CPU speech-\u2026",
-            "window_48h": false
-          }
-        ],
+        "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": [
           {
