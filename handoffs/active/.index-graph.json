@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T19:14:46Z",
-  "head_sha": "08d687630400ea066926bcb164e264b6359a2c1d",
+  "generated_at": "2026-12-19T19:18:44Z",
+  "head_sha": "2c900c09c9c306fe6580a508c563837c66d2ca08",
   "inflow_summary": {
-    "churn_48h": 21,
+    "churn_48h": 20,
     "churn_7d": 105,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 21,
+      "ticked": 20,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 100,
       "transferred_folded": 0
     },
-    "closed_48h": 21,
+    "closed_48h": 20,
     "closed_7d": 100,
     "followup_48h": 1,
     "followup_7d": 5,
@@ -2267,12 +2267,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2281,7 +2281,7 @@
           "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2306,7 +2306,7 @@
             "kind": "ticked",
             "sha": "730fcf5c3d21fee24928d7eb9c431e8929f0d624",
             "text": "[non-inference] Operator-approved exemption of Tsuki's closed-form Woodbury null-space ridge opt\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",

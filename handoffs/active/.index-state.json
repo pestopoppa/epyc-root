@@ -643,12 +643,12 @@
       "closed": 8,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -657,7 +657,7 @@
           "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -682,7 +682,7 @@
             "kind": "ticked",
             "sha": "730fcf5c3d21fee24928d7eb9c431e8929f0d624",
             "text": "[non-inference] Operator-approved exemption of Tsuki's closed-form Woodbury null-space ridge opt\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
