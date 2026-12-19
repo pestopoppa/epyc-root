@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T15:15:13Z",
-  "head_sha": "3ab3afe3dae288230755af9637a830047b3e12ab",
+  "generated_at": "2026-12-19T15:30:59Z",
+  "head_sha": "8ed883229b7c854b31841abe0248ba83a8a1dee3",
   "inflow_summary": {
     "churn_48h": 21,
-    "churn_7d": 109,
+    "churn_7d": 107,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 104,
+      "ticked": 102,
       "transferred_folded": 0
     },
     "closed_48h": 21,
-    "closed_7d": 104,
+    "closed_7d": 102,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 30,
@@ -3354,7 +3354,7 @@
       "id": "RTG-36",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3364,11 +3364,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 5,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3410,15 +3410,6 @@
             "kind": "ticked",
             "sha": "b50052ac3c5612bcac483b1b8139bac0f28bd1d6",
             "text": "SCG-SPEECH-OMP-PASSIVE \u2014 give the speech servers a passive OMP wait policy. (filed 2026-10-03,",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4e389a4df6aed08188eae96983bc3d1c5e772fde",
-            "text": "SCG-PRIORS-WARM \u2014 stack_priors must not classify WARM-tier roles as live_stack. (filed 2026-10-0\u2026",
             "window_48h": false
           }
         ],
@@ -3654,7 +3645,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 15,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3664,11 +3655,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,

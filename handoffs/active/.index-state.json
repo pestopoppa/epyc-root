@@ -1366,7 +1366,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 15,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1376,11 +1376,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2908,7 +2908,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2918,11 +2918,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 5,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2964,15 +2964,6 @@
             "kind": "ticked",
             "sha": "b50052ac3c5612bcac483b1b8139bac0f28bd1d6",
             "text": "SCG-SPEECH-OMP-PASSIVE \u2014 give the speech servers a passive OMP wait policy. (filed 2026-10-03,",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4e389a4df6aed08188eae96983bc3d1c5e772fde",
-            "text": "SCG-PRIORS-WARM \u2014 stack_priors must not classify WARM-tier roles as live_stack. (filed 2026-10-0\u2026",
             "window_48h": false
           }
         ],
