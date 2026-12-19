@@ -143,3 +143,18 @@
   - **CA-2 (`chat_delegation.py`):** Reserve `ORCHESTRATOR_DELEGATION_REPAIR_TAIL_S` (`15.0s`) below outer `request_deadline` when budget `> 60s` so fast GPU TD-21.4 repair (`:8083`/`:8070`) never fails immediately with `Deadline expired before acquiring` after DS41F finishes (fixes `T1755`'s lone `arch` error).
   - **CA-3 (`autopilot.py`, `state_store.py`):** Always substitute a non-blacklisted numeric fallback for blacklisted `numeric_trial` actions (eliminating `T1737/1740/1745/1748/1754` `memrl_retrieval` invalid-skip loop) and read legacy `recorded_at`/`timestamp`/`added_at` keys in `_blacklist_expires_at()`.
 - Handed off **`92fb9f0c`** to S3 for clean `T1756/T1757` inter-trial rollout (watchdog armed).
+
+### 15:13Z–15:52Z — Wave CA Live (`T1757` `arch=54.5%`!) & 6-Arm Production Concurrency Stress Sweep (`116/116`, `0` Errors)
+- **Wave CA (`92fb9f0c`) LIVE at `15:13Z` (S3 API-only `:8000` reload `PID 838208`, watchdog `task-9682` disarmed):**
+  - **`T1756` (first live BS-5 `prompt_mutation`, `frontdoor.md` `compress`, `15.20m`):** `q=1.8511` (`+0.35` vs `T1755`), **`fd=74.5%` ne (`+10.1 pp`)**, `arch=42.9%` ne, `tok/solved=933.7` (`-25.3%`), `14/14` `:8074` `cache_n==0` (`1,169/1,169`). Clean 3-line diff preserved at tag `autopilot/trial-1756` (`77eb2609`).
+  - **CA-3 verified live on `T1757`:** intercepted blacklisted `memrl_retrieval.semantic_k=15` and substituted `delegation.ds41f_architect_budget_tokens` with zero skip.
+  - **`T1757` (first Wave CA trial, `15.17m`):** **`41/65` (`66.1%` ne — highest solved count on Rotation 85!)**, `q=1.8511`, `fd=73.3%` ne, **`arch=54.5%` ne** (`20.0% T1753 -> 40.0% T1755 -> 42.9% T1756 -> 54.5% T1757`!), `16/16` `:8074` `cache_n==0` (`1,185/1,185`), `0` `adm_timeout`, `0` HTTP 400/500.
+- **Controlled 6-Arm Production Concurrency Sweep (zero `E23` pollution; AutoPilot cleanly paused at `T1757/T1758`, `x_request_source="probe"`, cold KV flushes between arms):**
+  - **Total: `116 / 116` succeeded (`0` errors, `100.0%` reliability), `11 / 11` `:8074` `cache_n == 0` (`1,196/1,196` cumulative since Wave BP).**
+  - **`dual_gpu_8x` (`16q`, `W=8`):** `138.0s`, `417.3 qph`, `health_p95=17.2ms`, `:8070` `3x` @ `56.7 t/s` (`~170 t/s` agg), `:8083` `3x` @ `40.7 t/s` (`~122 t/s` agg).
+  - **`mixed_w4` (`24q`, `W=4`):** `256.3s`, `337.1 qph`, `:8070` `4x` @ `80.0 t/s`, `:8083` `2x` @ `59.9 t/s`, `:8074` `1x` @ `14.0 t/s`.
+  - **`mixed_w6` (`24q`, `W=6`):** `253.3s`, `341.1 qph`, `health_p95=18.0ms`, `:8074` `2x` @ `11.3 t/s` (`28.6ms` max wait).
+  - **`mixed_w8` (`24q`, `W=8`):** `166.2s`, **`519.9 qph`**, `health_p95=22.3ms`, `:8070` `3x` @ `74.0 t/s`, `:8083` `2x` @ `80.9 t/s`.
+  - **`stress_8x_3llm` (`16q`, `W=8`):** `107.7s`, **`534.6 qph`**, `health_p95=31.4ms`, `:8070` **`4x` @ `61.4 t/s` (`~246 t/s` agg!)**, `:8083` `2x` @ `46.7 t/s`.
+  - **`all_3_saturated_w8` (`12q`: `4` arch + `4` coder + `4` fd, `W=8`):** `228.3s`, `12/12` `0` err, **`health_p95=17.9ms`**, **peak `7` simultaneous active LLM decodes across all 3 LLMs (`5x:27.6s, 6x:5.4s, 7x:7.1s`)**, `:8070` `3x` @ `78.6 t/s`, `:8083` `3x` @ `32.2 t/s`, `:8074` `2x` @ `10.7 t/s` (`~21.4 t/s` agg — zero GPU interference; `4/4` `cache_n==0`, `20.1s` max wait!).
+- Resuming AutoPilot immediately via S3 (`T1758`) and presenting empirical concurrency limits + Wave CB / `E24` plan to operator.
