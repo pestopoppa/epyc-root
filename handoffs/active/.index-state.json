@@ -127,7 +127,7 @@
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 7,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
@@ -220,7 +220,7 @@
             "title": "[non-inference] Upgrade `AKX` manual verification receipts with `Hyperloom` 3-arm stock/final/fi\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-16",
@@ -661,7 +661,7 @@
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 5,
         "open_intake_backed": 3,
@@ -755,7 +755,7 @@
             "title": "[non-inference] Audit SFT and distillation scripts for global supervised-token loss normalizatio\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -766,7 +766,7 @@
             "title": "[non-inference] Capped `5-15 G4-h` Colab Qwen4-35B-A3B `DSpruce` shortlist-restricted serial cor\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-16",
@@ -816,7 +816,7 @@
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 22,
         "open_intake_backed": 12,
@@ -851,7 +851,7 @@
             "title": "[inference] Evaluate `Verify Before Write` vs concise `don't overthink` vs baseline as `prompt_c\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -1057,7 +1057,7 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 6,
         "open_intake_backed": 7,
@@ -1114,7 +1114,7 @@
             "title": "[inference] On the next moe-cache rebase, bring in llama.cpp PR #34973 (`ggml_build_forward_orde\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -1126,7 +1126,7 @@
             "title": "[non-inference] Prepare matched local `DS41F-1214 AD-MXFP4+LoRA` benchmark inputs and scripts fo\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -1212,7 +1212,7 @@
         "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 12,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
@@ -1312,7 +1312,7 @@
             "title": "[non-inference] Keep the local 60-task T4 baseline (44/60 = 73.3%) intact and prepare a bounded \u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -1383,7 +1383,7 @@
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 5,
+        "intake_48h": 4,
         "intake_7d": 8,
         "open_followup_backed": 56,
         "open_intake_backed": 13,
@@ -1519,7 +1519,7 @@
             "title": "[non-inference] Fold `2612.26833` routing/adherence/scope (RAS) conditions into the zero-GPU `HA\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -1564,7 +1564,7 @@
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 5,
+        "intake_48h": 4,
         "intake_7d": 9,
         "open_followup_backed": 11,
         "open_intake_backed": 7,
@@ -1657,7 +1657,7 @@
             "title": "[inference] After inspecting ROCm `vllm` `csrc/rocm` RDNA attention source directly (`vllm#67445\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -1727,7 +1727,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1737,11 +1737,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -1810,15 +1810,6 @@
             "kind": "ticked",
             "sha": "e12630c26f9339f2cd7e71c27f885e1d4d30f8aa",
             "text": "[inference] Port PR #34480 bounded indexer re-pool after sequence remove/copy/restore onto v13.1\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "80a43c30ab860d2905d3540a5b7573b29b1cdabe",
-            "text": "HSF-5.P-NEXT \u2014 decide the host KV mirror's fate: investigate the +4.17% decode cost (which copy/\u2026",
             "window_48h": false
           }
         ],
@@ -2152,7 +2143,7 @@
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 19,
         "open_intake_backed": 10,
@@ -2220,7 +2211,7 @@
             "title": "[non-inference] Prepare an offline conversion/load/metadata parity checklist for three optional \u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2528,7 +2519,7 @@
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 5,
+        "intake_48h": 4,
         "intake_7d": 9,
         "open_followup_backed": 35,
         "open_intake_backed": 12,
@@ -2674,7 +2665,7 @@
             "title": "[non-inference] Add `ICSL`-style (`intake-4205`) `offered`, `picked`, and `reward` counters to `\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2715,7 +2706,7 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 5,
+        "intake_48h": 0,
         "intake_7d": 15,
         "open_followup_backed": 11,
         "open_intake_backed": 4,
@@ -2748,7 +2739,7 @@
             "title": "[inference] On the next v14 rebase, adopt upstream llama.cpp PR #34202 (`d316259`) child-schedul\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -2757,7 +2748,7 @@
             "title": "[inference] Prototype a device-resident compact DFlash2 draft-only vocabulary head (inspired by \u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -2768,7 +2759,7 @@
             "title": "[inference] Extend `common/speculative.cpp:1738` cost-aware SpecFit stopping (preserving sunk dr\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -2779,7 +2770,7 @@
             "title": "[non-inference] Build an offline evaluation comparing `ReTree` (`Adamlong3/ReTree`, `intake-4187\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -2790,7 +2781,7 @@
             "title": "[non-inference] Run an offline Qwen4/DS41F router-union replay (`LuckySpec`, `intake-4184`) comp\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
