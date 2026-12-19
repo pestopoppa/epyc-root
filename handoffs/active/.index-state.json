@@ -617,7 +617,7 @@
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "3a3c6bdc9db776251acf80ed2b3950baf9ad8dc7",
+            "sha": "c6d8d42efcbe6b3c838582686bc29bc2d768316b",
             "text": "1 half-cleaned worktree dir remains [non-inference]: /mnt/raid0/llm/worktrees/noninf-20260924/ (\u2026",
             "window_48h": true
           },
