@@ -2303,7 +2303,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 4,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2313,11 +2313,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2350,15 +2350,6 @@
             "kind": "ticked",
             "sha": "7b04635d00480e33780753c8bcb1c83b3b9fbce7",
             "text": "EXL3-X0b \u2014 settle the 27B's GGUF quant in the post-MI210-#2 topology. (filed 2026-10-03) Trigger\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "388c413ab8fd806e2101210738fb86beff345d4a",
-            "text": "EXL3-X0c \u2014 re-run the X0 production-shape comparison (Q8_0 vs UD-Q4_K_M) on the seed #1 build, i\u2026",
             "window_48h": false
           }
         ],
