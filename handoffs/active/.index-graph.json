@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T09:55:59Z",
-  "head_sha": "7ab8e6eeb532e93912bdb862f392f04bcbabd4f6",
+  "generated_at": "2026-12-19T10:03:53Z",
+  "head_sha": "56d98219072abc2ede164005e8b82e1b207eb5bf",
   "inflow_summary": {
-    "churn_48h": 27,
-    "churn_7d": 121,
+    "churn_48h": 28,
+    "churn_7d": 122,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 27,
+      "ticked": 28,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 116,
+      "ticked": 117,
       "transferred_folded": 0
     },
-    "closed_48h": 27,
-    "closed_7d": 116,
+    "closed_48h": 28,
+    "closed_7d": 117,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 46,
@@ -3232,56 +3232,66 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 11,
+      "age_days": 0,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
         "RTG-34"
       ],
-      "closed": 139,
-      "closed_in_file": 37,
-      "dispatchable": 9,
+      "closed": 140,
+      "closed_in_file": 38,
+      "dispatchable": 8,
       "domain": "routing-and-optimization",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 3,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 5
+        "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "churn-pipeline.md",
       "id": "RTG-100",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 1,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-19",
+            "dest": null,
+            "id": "PLACEMENT-DECLARE-ONLY-COST-BASED",
+            "kind": "ticked",
+            "sha": "56d98219072abc2ede164005e8b82e1b207eb5bf",
+            "text": "[non-inference] Declare-only placement contract plus cost-based placement (D9 approved earlier; \u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-19",
       "next_action": "Run TASKFLOW-STAGE1 comparison & apply AKPL-P1/P5/P6 + compute-guard/estimator after operator D9-ack",
-      "open": 9,
+      "open": 8,
       "priority": 0.6429,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): CODEX-BFCL-CJ3D-REPUBLISH [non-inference] Republish codex-bfcl-cj3d-supported-27b-v1-20261",

@@ -88,7 +88,6 @@ def ensure_imperative(text, line=DEFAULT_IMPERATIVE):
 FLAGS = bg.FLAGS_DEFAULT
 ROOT = "/workspace"
 USAGE_RX = re.compile(r"usage limit|rate[ _-]?limit|quota exceeded|too many requests|\b429\b|hit your limit|limit reached", re.I)
-ADV_RX = re.compile(r"^- \[(blocked|needs-launcher|needs-qualification)\] ", re.M)  # JEV-3 deferred: used only by work_state()
 PAUSE_S = 30 * 60
 RATIFY_DIR = tg.ratify_dir(FLAGS)  # operator gate: <flags>/operator-ratify/<slug>.json lifts a gate (tests: tg.ratify_dir(tmp))
 GATE_PARK_PREFIX = "operator-gate:"
@@ -1539,23 +1538,17 @@ def work_state(flags, slug, e, repo=None) -> tuple[str, str]:
         b = open(os.path.join(flags, f"BACKLOG-handoff-{slug}.md")).read()
     except OSError:
         b = ""
-    if is_generalist(e):  # codex-gen: its backlog is BACKLOG-codex-gen.md; never done, pauses only on an empty backlog
+    gen = is_generalist(e)  # codex-gen: its backlog is BACKLOG-codex-gen.md; never done, pauses only on an empty backlog
+    if gen:
         try:
             b = open(os.path.join(flags, f"BACKLOG-{GENERALIST}.md")).read()
         except OSError:
             b = ""
-        adv = ADV_RX.findall(b)
-        nf = re.findall(r"^- \[needs-filing\] ", b, re.M)
-        ni = (b.split("## Non-inference", 1)[1] if "## Non-inference" in b else "").split("\n## ", 1)[0]
-        ntasks = len([l for l in ni.splitlines() if l.startswith("- [")])
-        if adv or nf or ntasks:
-            return "continue", f"codex-gen backlog: {len(adv)} row fix(es), {len(nf)} filing(s), {ntasks} small task(s)"
-        return "pause", "codex-gen backlog empty (resumed when backlog_gen adds an eligible item or an event arrives)"
     # JEV-3 replace: typed judgment (worker_fast); the regex classifier answers only when typed is unavailable
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "churn"))
     import typed_classify as tc
-    d = tc.decide_work_state(b, open_tasks(e.get("handoff", ""), repo))
-    if d["source"] != "typed":   # regex fallback: the incumbent's own reason text, unchanged
+    d = tc.decide_work_state(b, 0 if gen else open_tasks(e.get("handoff", ""), repo), is_generalist=gen)
+    if d["source"] != "typed":   # offline fallback: the incumbent's own reason text, unchanged
         return d["label"].value, d["detail"]
     return d["label"].value, f"typed: {d['stop_reason'].value} [worker_fast]"
 

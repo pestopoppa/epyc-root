@@ -12,7 +12,7 @@ publish   LINT the spec, then rowflow.publish derives the rest. The lint rewrite
           under the SAME id (a spec change makes the keeper re-dry-run it; the keeper starts that run, not this tool).
           Known: (1) "no unit in <p>" / "before writing a unit to <p>" where <p> is a completion marker or a results file
           (RESULT.json|results.jsonl) was written in its run dir during the run; (2) a publish refusal naming a
-          lint-derivable field. Anything else: exit 3 `UNKNOWN-FAILURE-CLASS <reason>` and nothing changes.
+          lint-derivable field. Anything else: exit 3 `UNREPAIRED-FAILURE-CLASS <class> <reason>` and nothing changes.
 
 Ownership (operator 2026-11-02): handoff_task must name an existing handoffs/active/<file>.md (`file.md:ROW` or
 `file.md`); the row belongs to that HANDOFF and its PASS/FAIL/run-end events reach that handoff's session.
@@ -80,7 +80,6 @@ SMOKE_TIMEOUT_S = 300
 MIN_ESTIMATE_S = 300  # ws58 2026-11-02: a shorter job runs in the owner's turn, not as a row
 PUBLISH_REHEARSAL = 'warn'  # warn | enforce; static only, never executes the launcher or server
 DERIVABLE = ("lane", "scratch_root", "kind")
-_UNIT_RE = re.compile(r"(?:no unit in|before writing a unit to) (\S+) \(")
 
 
 HUB_VIEW = "/mnt/raid0/llm/views/epyc-root-main"
@@ -2200,18 +2199,17 @@ def repair(rid, flags):
     d = tc.decide_fail(fail)
     cls = d["label"]
     print(f"FAIL-CLASS {cls.value} source={d['source']}" + (f" (typed unavailable: {d['unavailable'][:200]})" if d["unavailable"] else ""), file=sys.stderr)
-    m = _UNIT_RE.search(reason)
-    rp = m.group(1) if m else None
+    rp = d["unit"]   # structured unit/target from typed_classify (never scraped here)
     if cls == tc.FailClass.result_dir_path and rp:
         found = results_written_during(fail, os.path.dirname(rp.split("*")[0]))
         if not found:
-            return 3, f"UNKNOWN-FAILURE-CLASS result_dir_path but nothing was written during the run: {reason}"
+            return 3, f"UNREPAIRED-FAILURE-CLASS result_dir_path but nothing was written during the run: {reason}"
         spec["result_path"], spec["result_format"] = found, rf.guess_format(found)
     elif cls == tc.FailClass.marker_result_path and rp:
         if spec.get("result_format") == "text-lines":
             spec.pop("result_format")  # the extension guess for a marker, not a declaration: lint refuses or rewrites
     elif cls != tc.FailClass.derivable_field_missing:
-        return 3, f"UNKNOWN-FAILURE-CLASS {reason}" if d["source"] != "typed" else f"UNKNOWN-FAILURE-CLASS (typed {cls.value}) {reason}"
+        return 3, f"UNREPAIRED-FAILURE-CLASS ({d['source']} {d['failure_class']}) {reason}"
     # no task re-lint here: --repair republishes a row that passed check_task_lint at publish and changes only
     # lint-derivable fields (result_path/result_format/lane/scratch_root/keep), never handoff_task
     for note in lint(spec):

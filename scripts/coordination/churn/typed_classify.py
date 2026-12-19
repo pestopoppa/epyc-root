@@ -12,8 +12,9 @@ Typed path (NATIVE mode, local llama-server worker_fast :8102, no orchestrator A
 
 Jev principle: asked-but-unavailable is its own state. classify_* returns ``source="unavailable"``, ``label=None`` (never
 a guess) when typed_decisions cannot be imported, the server does not answer, or the answer is out of enum. decide_*
-answers with the typed label when one was given (including ``unknown``) and falls back to the regex classifier ONLY
-when the typed side was unavailable, recording ``source="regex-fallback"`` and the unavailable detail.
+answers with the typed label when one was given (including ``unknown``) and falls back to the offline classifier ONLY
+when the typed side was unavailable, recording ``source="offline_fallback"`` and the unavailable detail.
+decide_fail also returns the structured ``failure_class`` (str; ``typed_unavailable`` when offline and unclassified) and ``unit``.
 
 CLI (read-only):
   typed_classify.py replay [--flags DIR]    typed answered vs unavailable over dryrun/*/FAIL-*.json
@@ -91,33 +92,58 @@ def _publish_row():
     return publish_row
 
 
+_REASON_UNIT_RE = re.compile(r"(?:no unit in|before writing a unit to) (\S+) \(")  # offline last resort only
+UNCLASSED = "typed_unavailable"   # failure_class when offline and no heuristic fits (never a raw regex fall-through marker)
+
+
+def extract_unit(fail: dict) -> str | None:
+    """Structured unit/target of a FAIL record: unit|service|target|result_path fields first, reason text last."""
+    for k in ("unit", "service", "target", "result_path"):
+        v = fail.get(k)
+        if v:
+            return str(v)
+    m = _REASON_UNIT_RE.search(str(fail.get("reason") or ""))
+    return m.group(1) if m else None
+
+
 def heuristic_fail(fail: dict) -> tuple[FailClass, str]:
-    """Exactly repair()'s class detection (publish_row.py), without touching the row or republishing."""
+    """Offline class detection equal to repair()'s, without touching the row or republishing."""
     pr = _publish_row()
     reason = str(fail.get("reason") or "")
-    m = pr._UNIT_RE.search(reason)
-    if m:
-        rp = m.group(1)
+    rp = extract_unit(fail)
+    if rp:
         found = pr.results_written_during(fail, os.path.dirname(rp.split("*")[0]))
         if found:
             return FailClass.result_dir_path, f"results written during the run at {found}"
         if pr.is_marker(rp):
             return FailClass.marker_result_path, f"{rp} is a completion marker"
-        return FailClass.unknown, "UNKNOWN-FAILURE-CLASS (no unit, path is a real results file, nothing written during the run)"
+        return FailClass.unknown, "no unit, path is a real results file, nothing written during the run"
     if re.search(r"spec\.(%s) missing" % "|".join(pr.DERIVABLE), reason):
         return FailClass.derivable_field_missing, "spec.<derivable> missing"
-    return FailClass.unknown, "UNKNOWN-FAILURE-CLASS (reason has no unit path)"
+    return FailClass.unknown, "reason has no unit path"
+
+
+_ADV_RX = re.compile(r"^- \[(blocked|needs-launcher|needs-qualification)\] ", re.M)
+_OWN_TASK_RX = re.compile(r"^- \S+ L\d+ \[(cpu|gpu)\] ", re.M)
+_NEEDS_FILING_RX = re.compile(r"^- \[needs-filing\] ", re.M)
 
 
 def _hs_regexes():
-    """handoff_sessions' own compiled regexes when importable, else byte-identical copies."""
-    try:
-        sys.path.insert(0, _COORD)
-        import handoff_sessions as hs  # noqa: E402
-        return hs.ADV_RX, hs.OWN_TASK_RX
-    except Exception:
-        return (re.compile(r"^- \[(blocked|needs-launcher|needs-qualification)\] ", re.M),
-                re.compile(r"^- \S+ L\d+ \[(cpu|gpu)\] ", re.M))
+    return _ADV_RX, _OWN_TASK_RX
+
+
+def heuristic_generalist(backlog_text: str) -> tuple[WorkState, StopReason, str]:
+    """codex-gen: never done; pauses only on an empty backlog."""
+    b = backlog_text or ""
+    adv = _ADV_RX.findall(b)
+    nf = _NEEDS_FILING_RX.findall(b)
+    ni = (b.split("## Non-inference", 1)[1] if "## Non-inference" in b else "").split("\n## ", 1)[0]
+    ntasks = len([l for l in ni.splitlines() if l.startswith("- [")])
+    if adv or nf or ntasks:
+        return (WorkState.continue_, StopReason.has_fix_tasks,
+                f"codex-gen backlog: {len(adv)} row fix(es), {len(nf)} filing(s), {ntasks} small task(s)")
+    return (WorkState.pause, StopReason.backlog_empty,
+            "codex-gen backlog empty (resumed when backlog_gen adds an eligible item or an event arrives)")
 
 
 _WAITING_RX = re.compile(r"^- \[(?:qualified-armed|running)\] \S+ rank=\S+ \*\*([^*]+)\*\*", re.M)
@@ -264,9 +290,9 @@ def classify_fail(fail_record: dict) -> dict:
                                                                      "confidence": ans["confidence"]}, default=str)}
 
 
-def classify_work_state(backlog_text: str, open_boxes: int) -> dict:
+def classify_work_state(backlog_text: str, open_boxes: int, is_generalist: bool = False) -> dict:
     """Typed continue|pause|done + StopReason. {"label": WorkState|None, "stop_reason": StopReason|None, "source", "detail"}."""
-    state = f"open checkboxes in the handoff: {int(open_boxes)}\nBACKLOG file:\n{(backlog_text or '')[:STATE_MAX_CHARS]}"
+    state = f"{'generalist session (never done; pauses only on an empty backlog)' + chr(10) if is_generalist else ''}open checkboxes in the handoff: {int(open_boxes)}\nBACKLOG file:\n{(backlog_text or '')[:STATE_MAX_CHARS]}"
     cat = [{"id": "work_state", "text": "Should the session continue working, pause until its rows end, or is it done?",
             "options": [e.value for e in WorkState],
             "descriptions": ["there is work it can advance now", "only queued/running rows remain", "nothing open at all"]},
@@ -285,21 +311,29 @@ def classify_work_state(backlog_text: str, open_boxes: int) -> dict:
 
 # ------------------------------------------------------------------ decisions (typed first; regex only when unavailable)
 def decide_fail(fail_record: dict) -> dict:
-    """{"label": FailClass, "source": "typed"|"regex-fallback", "detail", "unavailable": detail|None}."""
+    """{"label": FailClass, "failure_class": str, "unit": str|None, "source": "typed"|"offline_fallback", "detail", "unavailable"}."""
+    unit = extract_unit(fail_record)
     t = classify_fail(fail_record)
     if t["source"] == "typed":
-        return dict(t, unavailable=None)
+        return dict(t, failure_class=t["label"].value, unit=unit, unavailable=None)
     label, detail = heuristic_fail(fail_record)
-    return {"label": label, "source": "regex-fallback", "detail": detail, "unavailable": t["detail"]}
+    fc = UNCLASSED if label == FailClass.unknown else label.value
+    return {"label": label, "failure_class": fc, "unit": unit, "source": "offline_fallback", "detail": detail,
+            "unavailable": t["detail"]}
 
 
-def decide_work_state(backlog_text: str, open_boxes: int) -> dict:
-    """{"label": WorkState, "stop_reason": StopReason, "source": "typed"|"regex-fallback", "detail", "unavailable"}."""
-    t = classify_work_state(backlog_text, open_boxes)
+def decide_work_state(backlog_text: str, open_boxes: int, is_generalist: bool = False) -> dict:
+    """{"label", "stop_reason", "source": "typed"|"offline_fallback", "detail", "unavailable"}; generalist never yields done."""
+    t = classify_work_state(backlog_text, open_boxes, is_generalist)
     if t["source"] == "typed":
+        if is_generalist and t["label"] == WorkState.done:
+            t = dict(t, label=WorkState.pause, stop_reason=StopReason.backlog_empty)
         return dict(t, unavailable=None)
-    label, reason, detail = heuristic_work_state(backlog_text, open_boxes)
-    return {"label": label, "stop_reason": reason, "source": "regex-fallback", "detail": detail, "unavailable": t["detail"]}
+    if is_generalist:
+        label, reason, detail = heuristic_generalist(backlog_text)
+    else:
+        label, reason, detail = heuristic_work_state(backlog_text, open_boxes)
+    return {"label": label, "stop_reason": reason, "source": "offline_fallback", "detail": detail, "unavailable": t["detail"]}
 
 
 # ------------------------------------------------------------------ replay (regression check, read-only)
@@ -325,14 +359,14 @@ def replay(flags_dir: str = DEFAULT_FLAGS) -> list[dict]:
             rows.append({"row": row, "file": p, "label": None, "source": "unreadable", "detail": str(exc), "unavailable": None})
             continue
         d = decide_fail(rec)
-        rows.append({"row": row, "file": p, "label": d["label"].value, "source": d["source"], "detail": d["detail"],
+        rows.append({"row": row, "file": p, "label": d["label"].value, "failure_class": d["failure_class"], "unit": d["unit"], "source": d["source"], "detail": d["detail"],
                      "unavailable": d["unavailable"]})
     return rows
 
 
 def format_table(rows: list[dict]) -> str:
     answered = sum(1 for r in rows if r["source"] == "typed")
-    unavail = sum(1 for r in rows if r["source"] == "regex-fallback")
+    unavail = sum(1 for r in rows if r["source"] == "offline_fallback")
     lines = [f"{'row':<44} {'label':<24} source"]
     lines += [f"{r['row'][:44]:<44} {str(r['label']):<24} {r['source']}" for r in rows]
     lines.append(f"records={len(rows)} typed_answered={answered} typed_unavailable={unavail}")
@@ -359,6 +393,7 @@ def main(argv=None) -> int:
     w = sub.add_parser("work-state")
     w.add_argument("path")
     w.add_argument("--open-boxes", type=int, default=0)
+    w.add_argument("--generalist", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "replay":
         rows = replay(a.flags)
@@ -371,7 +406,7 @@ def main(argv=None) -> int:
         return 0
     with open(a.path) as fh:
         txt = fh.read()
-    print(json.dumps(decide_work_state(txt, a.open_boxes), indent=1, default=_json_default))
+    print(json.dumps(decide_work_state(txt, a.open_boxes, a.generalist), indent=1, default=_json_default))
     return 0
 
 

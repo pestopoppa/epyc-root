@@ -691,6 +691,7 @@ class Plan:
     hold: Hold | None = None
     skipped: dict = field(default_factory=dict)     # id -> reason
     idle: list = field(default_factory=list)        # (class, free_count, reason)
+    decisions: list = field(default_factory=list)   # cost-policy audit receipts
     basis: list = field(default_factory=list)       # the open grants (after reconcile) this plan was admitted against
 
 
@@ -760,7 +761,23 @@ def admission_hold(flags, paused_prev=False, free_gib=None, log=None, prev_reaso
     return why, paused
 
 
-def admit(pending, grants, now, ram_cap=RAM_BOOKABLE_GIB, disk_free=None, smoke_busy=False, gpu_quiet=True, quiet_n=None, hold=None):
+def admit(pending, grants, now, ram_cap=RAM_BOOKABLE_GIB, disk_free=None, smoke_busy=False, gpu_quiet=True, quiet_n=None, hold=None,
+          placement_policy="greedy"):
+    if placement_policy == "cost_based":
+        return admit_cost_based(pending, grants, now, ram_cap=ram_cap, disk_free=disk_free, smoke_busy=smoke_busy,
+                                gpu_quiet=gpu_quiet, quiet_n=quiet_n, hold=hold)
+    if placement_policy != "greedy":
+        raise ValueError(f"unknown placement policy {placement_policy!r}")
+    return _admit_greedy(pending, grants, now, ram_cap, disk_free, smoke_busy, gpu_quiet, quiet_n, hold)
+
+
+def admit_cost_based(pending, grants, now, **kwargs):
+    import cost_placement
+    return cost_placement.select_cost_based_admissions(pending, grants, now, **kwargs)
+
+
+def _admit_greedy(pending, grants, now, ram_cap=RAM_BOOKABLE_GIB, disk_free=None, smoke_busy=False, gpu_quiet=True,
+                  quiet_n=None, hold=None, _placement_order=None, _placement_pick=None):
     """Strict priority by rank (ties: publish time, id). Each row that fits the free tokens is granted. The FIRST row
     that does not fit holds the tokens it needs: a later (worse-ranked) row may take a held token only if its whole
     window ends by the held row's ETA (plain backfilling: no budget, no counter, the top row's
@@ -779,7 +796,7 @@ def admit(pending, grants, now, ram_cap=RAM_BOOKABLE_GIB, disk_free=None, smoke_
         return plan
     quiet_why = None if gpu_quiet else ("device not quiet: foreign KFD client" if not quiet_n else
                                         f"device quiet {quiet_n}/{IDLE_SAMPLES} samples")
-    order = _order(pending) if RANK_AT_GRANT_TIME else sorted(pending, key=lambda s: s["id"])   # False = legacy control
+    order = _placement_order if _placement_order is not None else (_order(pending) if RANK_AT_GRANT_TIME else sorted(pending, key=lambda s: s["id"]))   # False = legacy control
     busy = set().union(*[g.cores for g in grants]) if grants else set()
     free = set(ROW_CORES) - busy
     gx = any(g.gpu == "exclusive" or g.quiet for g in grants)
@@ -832,7 +849,7 @@ def admit(pending, grants, now, ram_cap=RAM_BOOKABLE_GIB, disk_free=None, smoke_
                 why = f"held-for {h.id} until {iso(h.eta)}"
             pick = frozenset(ROW_CORES) if not why else None
         elif not why:
-            pick = _pick(need, usable)
+            pick = (_placement_pick or _pick)(need, usable)
             if pick is None:
                 why = "cpus busy" if _pick(need, free) is None else f"cpus held-for {h.id} until {iso(h.eta)}"
         if why:

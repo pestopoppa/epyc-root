@@ -639,6 +639,7 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
       · section: Phase A — demonstrate on the 27B (production Qwen3.8-27B Q8_0, DFlash2, :8083)
 - [ ] **UFH14-B1.** [non-inference] Move the demonstrated client fixes (D1–D5) out of the C95 experiment drivers (`/mnt/raid0/llm/tmp/ds41-c95/run2.py`, `proxy2.py`) into shared, model-independent harness settings. Targets: · done when: results JSON plus a readout stating n, shape and the measured metric are filed under a dated path linked from this box [owner: S3]
   - 2026-12-15 checkpoint: epyc-orchestrator@ccb2bf19 fixes zero-budget compaction overflow (71 passed); the other client settings and dated results JSON/readout remain required.
+  - 2026-12-19 S2 checkpoint (`EIR@f993d403b`, `71 passed, 2 skipped`, `ruff` clean, `data/s2-dec19-ufh14-b1-20261219/UFH14-B1-ACTORS-RECEIPT.{json,md}`): AutoKernel `actors.py` + `actor_serving.py` D1–D5 opt-in helpers landed & unit-tested (`test_ufh14_b1_client_fixes.py`: Codex `codex_extra` argv + `codex_compaction_overrides` D1/D2, `pin_task_prompt_for_compaction`/`reinject_pinned_task_prompt` D3, backend-agnostic `seat_answer_prompt` D4, `compute_stagger_delays`/`launch_staggered` D5); box remains OPEN for planner hookup, external opencode/codex provider configs, and `epyc-orchestrator` `HS-4`.
   - the AutoKernel actor launch (`epyc-inference-research` actors.py);
   - the opencode and codex provider configs used with local models;
   - the orchestrator's own agent-loop compaction (HS-4).

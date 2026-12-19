@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 221
+      "open": 220
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -585,39 +585,49 @@
     "churn-pipeline.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 139,
-      "closed_in_file": 37,
+      "closed": 140,
+      "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 1,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-19",
+            "dest": null,
+            "id": "PLACEMENT-DECLARE-ONLY-COST-BASED",
+            "kind": "ticked",
+            "sha": "56d98219072abc2ede164005e8b82e1b207eb5bf",
+            "text": "[non-inference] Declare-only placement contract plus cost-based placement (D9 approved earlier; \u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-19",
       "needs_owner": 1,
-      "open": 9,
+      "open": 8,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

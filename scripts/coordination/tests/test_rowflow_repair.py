@@ -144,7 +144,8 @@ class RepairTests(unittest.TestCase):
         old_sha = rf.row_sha(fx.flags, rid)
         rc, out = run(["--repair", rid, "--flags", fx.flags])
         self.assertEqual(rc, 3, out)
-        self.assertTrue(out.startswith("UNKNOWN-FAILURE-CLASS job ended"), out)
+        self.assertTrue(out.startswith("UNREPAIRED-FAILURE-CLASS ("), out)
+        self.assertIn("job ended", out)
         self.assertEqual(rf.row_sha(fx.flags, rid), old_sha)
         self.assertEqual(rf.status(fx.flags, rid)["state"], "failed")
         # a row with no FAIL record is refused, not "repaired"

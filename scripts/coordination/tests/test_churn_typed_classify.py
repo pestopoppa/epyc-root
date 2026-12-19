@@ -64,7 +64,7 @@ class TypedTests(unittest.TestCase):
         mock.patch.stopall()
         with mock.patch.object(ts, "PORT", 1):
             r = ts.decide_fail(FAIL_MARKER)
-        self.assertEqual((r["source"], r["label"]), ("regex-fallback", ts.FailClass.marker_result_path))
+        self.assertEqual((r["source"], r["label"]), ("offline_fallback", ts.FailClass.marker_result_path))
         self.assertIn("not listening", r["unavailable"])
 
     def test_decide_typed_wins_including_unknown(self):
@@ -78,7 +78,7 @@ class TypedTests(unittest.TestCase):
     def test_decide_falls_back_only_when_unavailable(self):
         with mock.patch.object(ts, "_typed_answers", side_effect=RuntimeError("down")):
             w = ts.decide_work_state("- [blocked] r rank=1 **t**\n", 1)
-        self.assertEqual((w["source"], w["label"], w["stop_reason"]), ("regex-fallback", ts.WorkState.continue_, ts.StopReason.has_fix_tasks))
+        self.assertEqual((w["source"], w["label"], w["stop_reason"]), ("offline_fallback", ts.WorkState.continue_, ts.StopReason.has_fix_tasks))
         self.assertIn("down", w["unavailable"])
 
     def test_unavailable_import_gives_none_label(self):
@@ -190,6 +190,66 @@ class ReplayTests(unittest.TestCase):
                     ts.main(["fail", p])
             j = json.loads(out.getvalue())
             self.assertEqual((j["source"], j["label"]), ("typed", "job_rc"))
+
+
+class RoutingTests(unittest.TestCase):
+    _SCRIPTS = os.path.dirname(_TESTS)
+
+    def _src(self, *rel):
+        return open(os.path.join(self._SCRIPTS, *rel)).read()
+
+    def test_no_regex_leftovers(self):
+        pr = self._src("rowflow", "publish_row.py")
+        self.assertNotIn("_UNIT_RE", pr)
+        self.assertNotIn("UNKNOWN-FAILURE-CLASS", pr)
+        self.assertNotIn("ADV_RX", self._src("handoff_sessions.py"))
+
+    def test_decide_fail_structured(self):
+        with mock.patch.object(ts, "_typed_answers", side_effect=RuntimeError("down")):
+            r = ts.decide_fail(dict(FAIL_RC, unit="/x/u.jsonl"))
+            self.assertEqual((r["source"], r["failure_class"], r["unit"]), ("offline_fallback", "typed_unavailable", "/x/u.jsonl"))
+            self.assertEqual(ts.decide_fail(FAIL_MARKER)["failure_class"], "marker_result_path")
+        with mock.patch.object(ts, "_require_listening"), mock.patch.object(ts, "_typed_answers", mocked_answers({"fail_class": "job_rc"})):
+            r = ts.decide_fail(FAIL_RC)
+        self.assertEqual((r["source"], r["failure_class"]), ("typed", "job_rc"))
+
+    def _repair(self, decision):
+        sys.path.insert(0, os.path.join(self._SCRIPTS, "rowflow"))
+        import publish_row as pr
+        row = {"schema": pr.rf.SCHEMA, "launcher": {"path": "/l"}, "result_path": "/old", "id": "r1"}
+        with mock.patch.object(pr.rf, "ready_path", return_value="p"), mock.patch.object(pr.rf, "load_json", side_effect=[row, FAIL_RC]), \
+                mock.patch.object(pr.rf, "fail_paths", return_value=["f"]), \
+                mock.patch.object(ts, "decide_fail", return_value=decision) as df, contextlib.redirect_stderr(io.StringIO()):
+            return pr.repair("r1", "/flags"), df
+
+    def test_repair_routes_through_decide_fail(self):
+        for src in ("typed", "offline_fallback"):
+            d = {"label": ts.FailClass.job_rc, "failure_class": "job_rc", "unit": "/u/x.jsonl", "source": src, "detail": "", "unavailable": None}
+            (rc, msg), df = self._repair(d)
+            df.assert_called_once()
+            self.assertEqual(rc, 3)
+            self.assertIn(f"({src} job_rc)", msg)
+            self.assertNotIn("UNKNOWN-FAILURE-CLASS", msg)
+
+    def test_work_state_routes_through_decide(self):
+        import handoff_sessions as hs
+        for gen in (False, True):
+            for src in ("typed", "offline_fallback"):
+                d = {"label": ts.WorkState.pause, "stop_reason": ts.StopReason.backlog_empty, "source": src, "detail": "dd", "unavailable": None}
+                with tempfile.TemporaryDirectory() as fl, mock.patch.object(ts, "decide_work_state", return_value=d) as dw, \
+                        mock.patch.object(hs, "open_tasks", return_value=1):
+                    out = hs.work_state(fl, "s", {"handoff": "h", "generalist": gen}) if not gen else None
+                    if gen:
+                        with mock.patch.object(hs, "is_generalist", return_value=True):
+                            out = hs.work_state(fl, "s", {"generalist": True})
+                dw.assert_called_once()
+                self.assertEqual(dw.call_args.kwargs.get("is_generalist"), gen)
+                self.assertEqual(out, ("pause", "dd" if src != "typed" else "typed: backlog_empty [worker_fast]"))
+
+    def test_generalist_offline(self):
+        with mock.patch.object(ts, "_typed_answers", side_effect=RuntimeError("down")):
+            self.assertEqual(ts.decide_work_state("", 0, True)["label"], ts.WorkState.pause)
+            self.assertEqual(ts.decide_work_state("- [needs-filing] x\n", 0, True)["label"], ts.WorkState.continue_)
 
 
 if __name__ == "__main__":
