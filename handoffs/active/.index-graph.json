@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T13:04:29Z",
-  "head_sha": "604669934976321adf8fd2562a06be84d96ab4be",
+  "generated_at": "2026-12-19T13:21:32Z",
+  "head_sha": "48a61aaab4b70c8d325682183067fec5f4ceb108",
   "inflow_summary": {
-    "churn_48h": 29,
+    "churn_48h": 21,
     "churn_7d": 109,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 29,
+      "ticked": 21,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 104,
       "transferred_folded": 0
     },
-    "closed_48h": 29,
+    "closed_48h": 21,
     "closed_7d": 104,
     "followup_48h": 1,
     "followup_7d": 5,
@@ -236,12 +236,12 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -250,7 +250,7 @@
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -284,7 +284,7 @@
             "kind": "ticked",
             "sha": "9b3d4367f2021aaf5f850d93dbe510f7d7c42060",
             "text": "[non-inference] Prepare an offline conversion/load/metadata parity checklist for three optional \u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -602,12 +602,12 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -616,7 +616,7 @@
           "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -641,7 +641,7 @@
             "kind": "ticked",
             "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
             "text": "[non-inference] Keep the local 60-task T4 baseline (44/60 = 73.3%) intact and prepare a bounded \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -975,12 +975,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -989,7 +989,7 @@
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1005,7 +1005,7 @@
             "kind": "ticked",
             "sha": "9b3d4367f2021aaf5f850d93dbe510f7d7c42060",
             "text": "[non-inference] Build an offline evaluation comparing `ReTree` (`Adamlong3/ReTree`, `intake-4187\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -1534,12 +1534,12 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1548,7 +1548,7 @@
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1573,7 +1573,7 @@
             "kind": "ticked",
             "sha": "cfb2d99c6116d985979fd5de0755f8e402648465",
             "text": "[non-inference] Prepare matched local `DS41F-1214 AD-MXFP4+LoRA` benchmark inputs and scripts fo\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1946,12 +1946,12 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1960,7 +1960,7 @@
           "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1985,7 +1985,7 @@
             "kind": "ticked",
             "sha": "9b3d4367f2021aaf5f850d93dbe510f7d7c42060",
             "text": "[non-inference] Upgrade `AKX` manual verification receipts with `Hyperloom` 3-arm stock/final/fi\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-16",
@@ -2286,12 +2286,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2300,7 +2300,7 @@
           "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2334,7 +2334,7 @@
             "kind": "ticked",
             "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
             "text": "[non-inference] Audit SFT and distillation scripts for global supervised-token loss normalizatio\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-16",
@@ -2920,12 +2920,12 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2934,7 +2934,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -2977,7 +2977,7 @@
             "kind": "ticked",
             "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
             "text": "[non-inference] Add `ICSL`-style (`intake-4205`) `offered`, `picked`, and `reward` counters to `\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3653,12 +3653,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3667,7 +3667,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3710,7 +3710,7 @@
             "kind": "ticked",
             "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
             "text": "[non-inference] Fold `2612.26833` routing/adherence/scope (RAS) conditions into the zero-GPU `HA\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-16",
