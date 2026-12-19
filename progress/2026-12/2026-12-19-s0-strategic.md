@@ -76,3 +76,16 @@
     2. **BV-2 (`llama_server.py`):** `6` `coder_escalation` (`:8083`, `Qwen3.8-Flash-Next` + `DFlash2`) `(stream)` `thinking_exhausted` failures discarding captured `reasoning_content` and falling back to weaker non-think `frontdoor`. Added fail-open same-role thinking-off continuation rescue (`ORCHESTRATOR_THINKING_EXHAUSTED_SAME_ROLE_RESCUE=1`) on both stream and non-stream paths using up to `3,000` chars of the specialist's own reasoning tail.
     3. **BV-3 (`chat_delegation_decision.py`):** `parse_events.jsonl` showed `chat_delegation.architect_decision` repair turns truncating at `512/512` (`finish_reason=length`). Raised default repair/typed cap `512 -> 1536` (`ORCHESTRATOR_ARCHITECT_REPAIR_MAX_TOKENS`), ordered `_decision_repair_schema` control fields before `answer`, added `maxLength` (`400`/`3500`), and tightened prompt to emit concise final answer only.
 - **Deployment queued:** S3 armed for clean zero-waste `T1742/T1743` inter-trial API reload onto `6e552926` (all 6 warm `llama-server` PIDs untouched; watchdog armed for `~12:15Z`).
+
+### 12:10Z — Historic 5-Record All-Time T2 Sweep on `T1742` (`e06e567f`) & Wave BV (`6e552926`) Live Rollout
+- **`T1742` (`deep_eval`, Tier 2 `505q`, Triple-Wave `BS+BT+BU` `e06e567f`, `76.44m`) — SWEPT ALL 5 T2 RECORDS *BEFORE* WAVE BV:**
+  - **All-time T2 quality:** **`q=1.8064`** (`288/505` = `57.0%` raw | `288/475 = 60.6%` ne — first T2 ever over `q=1.80` / `60%` ne!), `auroc=0.8397`, `dm_cov=87.9%`, `rel=0.9400 (30 err)`.
+  - **All-time T2 wall time:** **`76.44m`** (`-13.10m` / `-14.6%` faster than prior record `T1703` `89.54m`).
+  - **All-time T2 goodput/QPH:** **`goodput=236.3 qph`** (`qph=392.5`, `+23.1%` over `T1703` `191.9`), `agg_s=66.51 t/s`.
+  - **All-time leanest T2 `tok/solved`:** **`1,126.8`** (`-5.5%` vs `T1728` `1,192.1`).
+  - **All-time T2 `architect_general` accuracy:** **`21/39 = 53.8% ne`** (`+15.8 pp` over `T1709` `38.0%`, up from `31.0%` raw in `T1728`!), `cd=34/63 (54.0% ne)`, `fd=232/372 (62.4% ne)`, `ingest=1/1`.
+  - **Beat EVERY prior T2 paired:** `+1` vs `T1728`, `+4` vs `T1709`, `+6` vs `T1703`, `+8` vs `T1715`, `+10` vs `T1724` (`gpqa_diamond +2..+4`, `tulving_episodic +2`, `physics +2`, `longbench +2`, `ruler +3`, `livecodebench +2`).
+  - **`:8074` `cache_n==0`:** `76/76` (**`1,026/1,026` cumulative since Wave BP!**); `:8074` calls reduced `-24%` (`100 -> 76`).
+  - **Telemetry live:** `uncertainty_shadow.jsonl` `1,554` rows (`548` `decision_model_telemetry`, `606` `request_id`); `parse_events.jsonl` only `6` structured_output failures across 505q.
+  - **Exact Wave BV headroom confirmed:** `27/30` errs were `architect_general` (`20` at `98-105s`, `98` `admission_99s` log hits) + `248` `thinking_exhausted` log hits — projecting `~302+/505` under Wave BV.
+- **Wave BV (`epyc-orchestrator@6e552926`) LIVE:** S3 completed API-only `:8000` reload at `T1742/T1743` (`:8000` `PID 435034`, supervisor `435288`, AP `435296`, log `autopilot_authority_20261219T120813Z.log`, all 6 warm `llama-server` PIDs unchanged, all Wave BR+BS+BT+BU+BV env vars verified live, `Code-ref prune` fired live, watchdog `task-9369` disarmed). `T1743` (`rollback` to `production_best`) running now.

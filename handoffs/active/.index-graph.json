@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T11:26:14Z",
-  "head_sha": "55fe7533dbaef127769ddbec76c460d00098f59e",
+  "generated_at": "2026-12-19T12:10:08Z",
+  "head_sha": "c5d1b668a8bb8ad636e27b625c10b49324803dd8",
   "inflow_summary": {
     "churn_48h": 29,
-    "churn_7d": 116,
+    "churn_7d": 112,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 111,
+      "ticked": 107,
       "transferred_folded": 0
     },
     "closed_48h": 29,
-    "closed_7d": 111,
+    "closed_7d": 107,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 46,
@@ -976,7 +976,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -986,11 +986,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -1014,15 +1014,6 @@
             "kind": "ticked",
             "sha": "1b033404dba39710ddc97925a485113720f4af8d",
             "text": "[inference] Screen ExLlamaV3 v1.7.3 DraftConfidenceCalibrator-style early draft truncation using\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": "DRAFTER-MIXED-QUANT-SENSITIVITY-AB-1",
-            "kind": "ticked",
-            "sha": "0e6fcc4f4149c663351a2d7861dc1a2fd1f87e1f",
-            "text": "[non-inference] Run a zero-training mixed-precision drafter quantization A/B via existing llama-\u2026",
             "window_48h": false
           }
         ],
@@ -1125,7 +1116,7 @@
       "id": "INF-59",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1135,11 +1126,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1154,15 +1145,6 @@
             "kind": "ticked",
             "sha": "144a68e05e19f745958e54b4456b5f0691414550",
             "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": "QSA-1M-CEILING-AND-CLOCK-REPLAY-1",
-            "kind": "ticked",
-            "sha": "04cea4ad47a20c56ebb25d114d65a3f907dd75f0",
-            "text": "[inference] Two-stage INF-59 long-context KV residency gate on post-v13 production quant Qwen4-3\u2026",
             "window_48h": false
           }
         ],
@@ -1261,7 +1243,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 3,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1271,11 +1253,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 5,
@@ -1290,24 +1272,6 @@
             "kind": "ticked",
             "sha": "71943540763edcc494db8a484e1d7bcbdf850e79",
             "text": "[inference] Port upstream PR #34534 packed table16 lookups to v13.1 ggml/src/ggml-cuda/convert.c\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": "HIP-AR-SDMA-AND-LAYOUT-PROXY-1",
-            "kind": "ticked",
-            "sha": "7730f8ef41c8a9204e236ddbe293532a5d7320aa",
-            "text": "[inference] Run a two-part 2x MI210 multi-GPU measurement gate on s1-v13-candidate (3443d45ce): \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": "HIP-MULTIGPU-RECEIVER-PROMPT-1",
-            "kind": "ticked",
-            "sha": "969d2b622d6447fbd5c6a6ad6ac49dab2cfb86b5",
-            "text": "[inference] Profile 2x MI210 -sm layer prompt micro-batch launch-queue starvation (rocprofv3) an\u2026",
             "window_48h": false
           }
         ],
