@@ -1892,7 +1892,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_7d": 0,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1902,28 +1902,18 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 1,
+        "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 26,
         "open_intake_backed": 6,
-        "recent_churns": [
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "144a68e05e19f745958e54b4456b5f0691414550",
-            "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": false
-          }
-        ],
+        "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": [
           {

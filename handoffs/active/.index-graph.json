@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T18:37:13Z",
-  "head_sha": "eeb1193a3ac08584c65ff5eb950a1af9477643ca",
+  "generated_at": "2026-12-19T19:14:46Z",
+  "head_sha": "08d687630400ea066926bcb164e264b6359a2c1d",
   "inflow_summary": {
     "churn_48h": 21,
-    "churn_7d": 106,
+    "churn_7d": 105,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 101,
+      "ticked": 100,
       "transferred_folded": 0
     },
     "closed_48h": 21,
-    "closed_7d": 101,
+    "closed_7d": 100,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 30,
@@ -1116,7 +1116,7 @@
       "id": "INF-59",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_7d": 0,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1126,28 +1126,18 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 1,
+        "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 26,
         "open_intake_backed": 6,
-        "recent_churns": [
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "144a68e05e19f745958e54b4456b5f0691414550",
-            "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": false
-          }
-        ],
+        "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": [
           {
