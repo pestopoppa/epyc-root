@@ -2312,7 +2312,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2322,11 +2322,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 5,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2368,15 +2368,6 @@
             "kind": "ticked",
             "sha": "388c413ab8fd806e2101210738fb86beff345d4a",
             "text": "EXL3-X0c \u2014 re-run the X0 production-shape comparison (Q8_0 vs UD-Q4_K_M) on the seed #1 build, i\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "782fef9af9432118aaae5e7d994fb93ccde3d0a0",
-            "text": "EXL3-4 \u2014 Build the native gfx90a MFMA prefill path after EXL3-3 correctness. Create a standalone\u2026",
             "window_48h": false
           }
         ],

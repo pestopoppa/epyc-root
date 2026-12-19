@@ -97,3 +97,9 @@
   - Proved from `a9333421a:src/llama-kv-cache-dsv4.cpp:1887-1904` that per-slot `clear_compressed(seq_id, true)` is 100% stream-isolated under `--cache-ram 0 --ctx-checkpoints 0` + `cache_prompt=false`, and live `:8074 /slots` already exposes 2 active slots (`[(0, 65536), (1, 65536)]`) that were serialized behind `slots: 1`.
   - Updated `orchestration/model_registry.yaml` (`architect_general` `slots: 1 -> 2`, `slots_by_shape.half: 1 -> 2`) & recompiled `orchestration/derived/stack_priors.yaml` (`8074: 1 -> 2`), added `architect_general` to default `ORCHESTRATOR_NATIVE_BATCH_SHARED_ROLES` (`src/llm_primitives/backend.py`), raised default `ORCHESTRATOR_INFERENCE_LOCK_TIMEOUT_S` `180 -> 240s` (`src/runtime/cpu_region_lock.py`), and broadened `_is_local_queue_timeout` (`src/llm_primitives/inference.py`) to catch `"queue admission timeout"` & `"cpu_region:"+"timeout"`.
 - **Deployment queued:** S3 armed for clean `T1747/T1748` API-only `:8000` reload onto `d4ecc8c0` (watchdog armed for `~13:00Z`).
+
+### 12:50Z — Wave BW (`epyc-orchestrator@d4ecc8c0`) Live Rollout Verified & Watchdog Disarmed
+- **`T1747` (`numeric_trial`, `thinking_headroom`, T1, Wave BV `6e552926`, `14.22m`):** `35/64` (`57.4%` ne, `3` err; `arch=3/10` with `2` errs at `241s/301s`, **`0` `99s` timeouts**), `:8074` `cache_n==0` **`11/11`** (**`1,053/1,053` cumulative since Wave BP!**).
+- **Wave BW (`d4ecc8c0`) LIVE on `:8000` (`PID 520669`) + AutoPilot (`PID 520993`, supervisor `520985`, log `autopilot_authority_20261219T124736Z.log`):**
+  - All 6 warm `llama-server` PIDs unchanged (`:8074` `2327711` with 2 live slots now receiving `shared=True, capacity=2` via `ORCHESTRATOR_NATIVE_BATCH_SHARED_ROLES` default + `ORCHESTRATOR_INFERENCE_LOCK_TIMEOUT_S=240`).
+  - `orchestration/prompts/` verified 0-dirty; `Code-ref prune` fired live for `d4ecc8c0`; watchdog `task-9427` disarmed; `T1749` (`numeric_trial`, `review_plane`) running live on `d4ecc8c0`.
