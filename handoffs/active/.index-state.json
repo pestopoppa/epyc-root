@@ -617,7 +617,7 @@
             "dest": null,
             "id": "PLACEMENT-DECLARE-ONLY-COST-BASED",
             "kind": "ticked",
-            "sha": "56d98219072abc2ede164005e8b82e1b207eb5bf",
+            "sha": "1014319c907d04552e092d99b6705d41bac4df3a",
             "text": "[non-inference] Declare-only placement contract plus cost-based placement (D9 approved earlier; \u2026",
             "window_48h": true
           }

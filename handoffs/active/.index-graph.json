@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T10:03:53Z",
-  "head_sha": "56d98219072abc2ede164005e8b82e1b207eb5bf",
+  "generated_at": "2026-12-19T10:08:03Z",
+  "head_sha": "1014319c907d04552e092d99b6705d41bac4df3a",
   "inflow_summary": {
     "churn_48h": 28,
     "churn_7d": 122,
@@ -3281,7 +3281,7 @@
             "dest": null,
             "id": "PLACEMENT-DECLARE-ONLY-COST-BASED",
             "kind": "ticked",
-            "sha": "56d98219072abc2ede164005e8b82e1b207eb5bf",
+            "sha": "1014319c907d04552e092d99b6705d41bac4df3a",
             "text": "[non-inference] Declare-only placement contract plus cost-based placement (D9 approved earlier; \u2026",
             "window_48h": true
           }
