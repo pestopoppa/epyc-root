@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T09:30:57Z",
-  "head_sha": "adc97b18474ebb603e256c03cc0eb5b8fe98c825",
+  "generated_at": "2026-12-19T09:37:45Z",
+  "head_sha": "0b08963dbeb37fd79fb11b293b2bb6c6ef0fdfae",
   "inflow_summary": {
     "churn_48h": 25,
     "churn_7d": 119,
@@ -209,8 +209,8 @@
     "closed_7d": 114,
     "followup_48h": 1,
     "followup_7d": 5,
-    "intake_48h": 39,
-    "intake_7d": 128,
+    "intake_48h": 46,
+    "intake_7d": 135,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -1278,8 +1278,8 @@
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 3,
-        "intake_7d": 9,
+        "intake_48h": 5,
+        "intake_7d": 11,
         "open_followup_backed": 11,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -1333,6 +1333,32 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-19",
+            "id": "HIP-E4M3FN-AND-GDP-SKINNY-PROBE-1",
+            "intakes": [
+              "intake-4338",
+              "intake-4331",
+              "intake-4318"
+            ],
+            "title": "[non-inference] On the experimental v14 branch, (1) implement and unit-test a bitwise E4M3FN dec\u2026",
+            "ts": "2026-12-19T09:31:21+00:00",
+            "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-19",
+            "id": "LLAMA-PRETOKENIZER-REGEX-UPLIFT-1",
+            "intakes": [
+              "intake-4339",
+              "intake-4334",
+              "intake-4333"
+            ],
+            "title": "[non-inference] On the v14 rebase track, forward-port the complete llama.cpp 3-PR bundle `#35021\u2026",
+            "ts": "2026-12-19T09:31:21+00:00",
+            "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-18",
             "id": "HIP-TOPK-MOE-BITPACK-SHUFFLE-1",
             "intakes": [
@@ -1364,24 +1390,6 @@
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-16",
-            "id": "HIP-VERIFY-DEDUP-AND-UNFUSED-GATE-1",
-            "intakes": [],
-            "title": "[inference] Audit live HIP paired/dense verify dispatch on MI210 for any remaining duplicated we\u2026",
-            "ts": "2026-12-16T09:34:22+00:00",
-            "via": "chore(intake): Stage-4 Dec 16 brief (intake-4125..4167, ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "GDN-MXR-PREFILL-INV-1",
-            "intakes": [],
-            "title": "[inference] Profile live v13.1 GDN prefill triangular-inversion dispatch on MI210, then compare \u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
           }
         ]
       },
@@ -1580,8 +1588,8 @@
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
-        "intake_7d": 4,
+        "intake_48h": 4,
+        "intake_7d": 5,
         "open_followup_backed": 6,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -1615,6 +1623,19 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-19",
+            "id": "MOE-CACHE-STRATA-HEAT-REPLAY-1",
+            "intakes": [
+              "intake-4341",
+              "intake-4340",
+              "intake-4335"
+            ],
+            "title": "[non-inference] Offline trace replay (zero GPU contact) comparing Strata's `nc_live_cache.hpp` p\u2026",
+            "ts": "2026-12-19T09:31:21+00:00",
+            "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "id": "DS41F-CONDMEM-AUDIT-PATTERNS-1",
@@ -1863,8 +1884,8 @@
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 9,
+        "intake_48h": 2,
+        "intake_7d": 10,
         "open_followup_backed": 6,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -1926,6 +1947,17 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-19",
+            "id": "QUANT-REMOTE-GGUF-HEADER-PROBE-1",
+            "intakes": [
+              "intake-4337"
+            ],
+            "title": "[non-inference] Write a tiny (under 2h) hardened Python script on our trusted `gguf-py` that ins\u2026",
+            "ts": "2026-12-19T09:31:21+00:00",
+            "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-18",
             "id": "QUANT-ATOMICCHAT-AD-V2-KLD-1",
             "intakes": [
@@ -1960,15 +1992,6 @@
             "id": "QUANT-ALPHAQ-MOE-MAP-1",
             "intakes": [],
             "title": "[inference] Emit a calibration-free llama-quantize --tensor-type override map (IQ2_XXS..IQ4_XS p\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "QUANT-LLVQ-SPHERICAL-GPTQ-1",
-            "intakes": [],
-            "title": "[non-inference] Isolate LLVQ's Spherical GPTQ norm-reset error feedback in an offline 2-BPW abla\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
             "window_48h": false
@@ -3028,8 +3051,8 @@
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 3,
-        "intake_7d": 7,
+        "intake_48h": 5,
+        "intake_7d": 9,
         "open_followup_backed": 35,
         "open_intake_backed": 13,
         "recent_churns": [
@@ -3110,6 +3133,30 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-19",
+            "id": "ROUTE-VPTERNLOGD-MICROCLASSIFIER-PROTO-1",
+            "intakes": [
+              "intake-4336",
+              "intake-4321",
+              "intake-4305"
+            ],
+            "title": "[non-inference] Build an offline Zen 5 AVX-512 `vpternlogd` compiled micro-classifier prototype \u2026",
+            "ts": "2026-12-19T09:31:21+00:00",
+            "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-19",
+            "id": "ROUTE-QWEN4-VS-Q38FN-REPAIR-INCLUSIVE-PROBE-1",
+            "intakes": [
+              "intake-4314"
+            ],
+            "title": "[inference] Run a pre-registered local A/B probe of live `:8070` Qwen4-35B-A3B failure-triggered\u2026",
+            "ts": "2026-12-19T09:31:21+00:00",
+            "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-18",
             "id": "ROUTING-EMBED-DIST-SATURATION-CHECK-1",
             "intakes": [
@@ -3142,24 +3189,6 @@
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-15",
-            "id": "HARNESS-KSTABLE-EARLY-STOP-1",
-            "intakes": [],
-            "title": "[non-inference] Implement an offline K-Stable answer early-stop rule (halting once the same extr\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "ROUTE-PANDORA-VOI-REPLAY-1",
-            "intakes": [],
-            "title": "[non-inference] Offline-replay Pandora's Router as a Value-of-Information (VoI) gate over our li\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
           }
         ]
       },
@@ -3736,8 +3765,8 @@
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
-        "intake_7d": 8,
+        "intake_48h": 5,
+        "intake_7d": 9,
         "open_followup_backed": 56,
         "open_intake_backed": 13,
         "recent_churns": [
@@ -3817,6 +3846,18 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-19",
+            "id": "HARNESS-REPL-PURE-STDLIB-ARM-1",
+            "intakes": [
+              "intake-4324",
+              "intake-4308"
+            ],
+            "title": "[non-inference] Add a default-OFF `pure_stdlib` tool-surface arm (hiding redundant predefined fi\u2026",
+            "ts": "2026-12-19T09:31:21+00:00",
+            "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-18",
             "id": "HARNESS-AUTOFA-RESIDUAL-TAGGER-1",
             "intakes": [
@@ -3861,15 +3902,6 @@
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-16",
-            "id": "HARNESS-FAILURE-CODE-TAGGER-1",
-            "intakes": [],
-            "title": "[non-inference] Build a zero-GPU offline trajectory tagger reusing `TraceGym`'s failure-code tax\u2026",
-            "ts": "2026-12-16T09:34:22+00:00",
-            "via": "chore(intake): Stage-4 Dec 16 brief (intake-4125..4167, ",
-            "window_48h": false
           }
         ]
       },
