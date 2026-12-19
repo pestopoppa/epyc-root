@@ -1,0 +1,387 @@
+{
+  "e03#8": {
+    "entry": "e03",
+    "claim_index": 8,
+    "claim": "For HummingIndexedExperts, the fallback _OverlapPolicy defaults side_all_reduce_max_tokens to 64 (via VLLM_MISTRAL_ROUTED_MOE_OVERLAP_SIDE_AR_MAX) and sets green_min_tokens and clc_min_tokens to 1,000,000.",
+    "quotes": [
+      "+ if experts_cls is HummingIndexedExperts: + side_ar = int(os.getenv(\"VLLM_MISTRAL_ROUTED_MOE_OVERLAP_SIDE_AR_MAX\", \"64\")) + return _OverlapPolicy( + side_all_reduce_max_tokens=side_ar, + green_min_tokens=1_000_000, + clc_min_tokens=1_000_000, + green_sm_count=None, + )"
+    ]
+  },
+  "e03#10": {
+    "entry": "e03",
+    "claim_index": 10,
+    "claim": "Online projection MXFP8 quantization (MistralOnlineMxfp8LinearMethod) is opt-in (VLLM_MISTRAL_GDP_ONLINE_MXFP8=1), uses block-32 E4M3 + UE8M0, and is explicitly labelled a lossy trade.",
+    "quotes": [
+      "+class MistralOnlineMxfp8LinearMethod(UnquantizedLinearMethod): + \"\"\"Opt-in online MXFP8 (block-32 E4M3 + UE8M0) quantization for BF16 GDP projections. + + Activated only when VLLM_MISTRAL_GDP_ONLINE_MXFP8=1 (labelled lossy trade). + \"\"\""
+    ]
+  },
+  "e10#2": {
+    "entry": "e10",
+    "claim_index": 2,
+    "claim": "For 8-bit vectors the vertical block is decomposed every 4 dimensions so that VPDPBUSD dot-product instructions can compute L2 or IP kernels while keeping the PDX benefit.",
+    "quotes": [
+      "For `8 bits`, the vertical block is decomposed every 4 dimensions. This allows us to use dot-product instructions (`VPDPBUSD`",
+      "to calculate L2 or IP kernels while still benefiting from PDX."
+    ]
+  },
+  "e11#4": {
+    "entry": "e11",
+    "claim_index": 4,
+    "claim": "SuperKMeans supports 8-bit scalar quantization, taking float32 vectors as input.",
+    "quotes": [
+      "We support 8-bit scalar quantization",
+      "You give us `float32` vectors and we handle the rest"
+    ]
+  },
+  "e11#5": {
+    "entry": "e11",
+    "claim_index": 5,
+    "claim": "In the authors' benchmarks Eigen is on par with OpenBLAS and BLIS and 5-10% slower than Intel MKL end to end, and any substituted BLAS must be single-threaded and thread-safe.",
+    "quotes": [
+      "In our benchmarks, Eigen is on par with OpenBLAS and BLIS, and 5\u201310% slower than Intel MKL end to end.",
+      "**must be single-threaded and thread-safe**"
+    ]
+  },
+  "e12#1": {
+    "entry": "e12",
+    "claim_index": 1,
+    "claim": "SuperKMeans runs GEMM only on the front d' dimensions of X and Y (Algorithm 1 Line 11), with d' initially set to 12.5% of d and step Delta-d set to 64.",
+    "quotes": [
+      "We do GEMM only with the front d \u200b \u2019 d\\textquoteright dimensions of X X and Y Y (Algorithm 1 Line 11).",
+      "Per our experiments, d \u2032 d^{\\prime} is initially set to 12.5% of d d and \u0394 \u200b d \\Delta d is set to 64."
+    ]
+  },
+  "e12#3": {
+    "entry": "e12",
+    "claim_index": 3,
+    "claim": "The initial pruning threshold discards more than 95% of centroids based solely on the GEMM-phase output.",
+    "quotes": [
+      "This initial threshold is crucial, as it leads to discarding more than 95% of the y y centroids based solely on the GEMM phase output."
+    ]
+  },
+  "e12#8": {
+    "entry": "e12",
+    "claim_index": 8,
+    "claim": "SuperKMeans is reported as 4x faster than FAISS at 2 threads and 3.2x faster at 32 threads.",
+    "quotes": [
+      "With 2 threads, SuperKMeans is 4x faster than FAISS, while with 32 threads, it is only 3.2x faster."
+    ]
+  },
+  "e12#12": {
+    "entry": "e12",
+    "claim_index": 12,
+    "claim": "Increasing batch sizes to 40960 and 10240 improved FAISS by 10-30% across datasets at the cost of a 1.56 GB intermediate buffer, while SuperKMeans does not benefit from larger batches.",
+    "quotes": [
+      "By increasing the batch sizes to 40960 and 10240, FAISS achieved performance improvements of 10-30% across datasets, at the expense of a larger intermediate buffer (1.56 GB).",
+      "Conversely, SuperKMeans does not benefit from larger batches."
+    ]
+  },
+  "e13#2": {
+    "entry": "e13",
+    "claim_index": 2,
+    "claim": "On the Cohere dataset (N=10M, d=1024, k=12649), RabitQ-coded clustering took 73.3 s (8.7x) and 36.5 s with SuperKMeans (17.5x), with Recall@100@1% of 0.877 and cluster-size standard deviation 348.",
+    "quotes": [
+      "RabitQ 73.3 (8.7x) 36.5 (17.5x) 0.877 107.31 0.930 319.11 5.289 348",
+      "Quant. Build Time (s) Build Time (s) w/ SKM Recall @100 @1% Vectors explored @1% ( \u00d7 10 3 \\times 10^{3} ) Recall @100 @3% Vectors explored @3% ( \u00d7 10 3 \\times 10^{3} ) WCSS ( \u00d7 10 6 \\times 10^{6} ) Cluster Size Std. Dev. Cohere ( N = 10 \u200b M N=10M , d = 1024 d=1024 , k = 12649 k=12649 )"
+    ]
+  },
+  "e13#11": {
+    "entry": "e13",
+    "claim_index": 11,
+    "claim": "On Cohere (N=10M, d=1024, k=12649), PCA to 128 dims (0.60 preserved variance) gives Recall@100@1% of 0.876 Recomputed versus 0.864 Projected, and at 32 dims (0.30 preserved variance) 0.836 versus 0.718.",
+    "quotes": [
+      "128 0.60 0.876 0.864 0.864 64 0.43 0.865 0.826 0.826 32 0.30 0.836 0.718 0.718",
+      "Recall@100@1% Dim. Preserved Variance Recomputed Unprojected Projected Cohere ( N = 10 \u200b M N=10M , d = 1024 d=1024 , k = 12649 k=12649 )"
+    ]
+  },
+  "e15#3": {
+    "entry": "e15",
+    "claim_index": 3,
+    "claim": "The README documents an opt-in labelled lossy toggle VLLM_MISTRAL_GDP_ONLINE_MXFP8=1, defaulting to 0 (100% lossless).",
+    "quotes": [
+      "Opt-in labelled lossy toggle `VLLM_MISTRAL_GDP_ONLINE_MXFP8=1` (default `0` = 100% lossless)"
+    ]
+  },
+  "e16#5": {
+    "entry": "e16",
+    "claim_index": 5,
+    "claim": "The full-model serving comment (b788075 + this PR on NemoChonk-Nano-95B-A7B-Preview) reports 73,748 MiB VRAM.",
+    "quotes": [
+      "Full-model serving ( b788075 + this PR, NemoChonk-Nano-95B-A7B-Preview ): median B=1 decode 106.32 tok/s , ITL p50 9.42 ms , TTFT 92.43 ms , 73,748 MiB VRAM."
+    ]
+  },
+  "e17#1": {
+    "entry": "e17",
+    "claim_index": 1,
+    "claim": "The provenance describes 72 sublayers, 512 routed experts (top-10) plus a shared expert, shortcut MoE, multi-token prediction trained from scratch, and a GDP linear-attention hybrid.",
+    "quotes": [
+      "Mixture-of-experts architecture with 72 sublayers, 512 routed experts (top-10) plus a shared expert, shortcut MoE, multi-token prediction trained from scratch, and a GDP linear-attention hybrid."
+    ]
+  },
+  "e17#5": {
+    "entry": "e17",
+    "claim_index": 5,
+    "claim": "The Coding Agent Index total is Nano 31.1 versus GLM-5.3-Flash 36.8.",
+    "quotes": [
+      "| **Coding Agent Index total** | 31.1 | **36.8** | \u2013 | \u2013 | \u2013 |",
+      "| Benchmark | Mistral 5 Nano Preview (Max)<br>95.2B total, 6.7B active<br>Mistral Vibe | GLM-5.3-Flash (Max)<br>320B total, 18B active<br>Mistral Vibe | Inkling 2 Small<br>594B total, 17B active | Qwen4 35B A3B (xhigh)<br>35B total, 3B active | Qwen3.8-Flash-Next<br>125B total, 6B active |"
+    ]
+  },
+  "d05#3": {
+    "entry": "d05",
+    "claim_index": 3,
+    "claim": "The live generation report measures Adapter A attachment (5,838 remaps) at 54.963 ms and an in-place A-to-B hot-switch (4,606 remaps) at 38.244 ms.",
+    "quotes": [
+      "- Live attach Adapter A (`5,838` remaps): **`54.963 ms`**. - Live in-place hot-switch A -> B (`4,606` remaps): **`38.244 ms`**. "
+    ]
+  },
+  "e22#6": {
+    "entry": "e22",
+    "claim_index": 6,
+    "claim": "The static logit lens normalizes direction columns (clamped at 1e-12) and multiplies w_lm by dirs.",
+    "quotes": [
+      "scores = (w_lm.astype(np.float32) @ dirs).astype(np.float32)",
+      "dirs = dirs / np.maximum(np.linalg.norm(dirs, axis=0, keepdims=True), 1e-12)"
+    ]
+  },
+  "e23#6": {
+    "entry": "e23",
+    "claim_index": 6,
+    "claim": "On the longer prompt0, the baseline b788075-alone arm was nondeterministic across identical requests.",
+    "quotes": [
+      "On the longer prompt0 , b788075 alone was nondeterministic across identical requests ( ' (' at -3.071554 in two reps vs ' CUDA' at -2.922741 in one rep; a later request produced ' include' at -3.058251 )"
+    ]
+  },
+  "d11#4": {
+    "entry": "d11",
+    "claim_index": 4,
+    "claim": "In single-threaded experiments, the authors measured up to 60% lower throughput than the global baseline on 1M-vector datasets.",
+    "quotes": [
+      "In single-threaded experiments, we measured up to 60% lower throughput than the global baseline on 1M-vector datasets"
+    ]
+  },
+  "d11#14": {
+    "entry": "d11",
+    "claim_index": 14,
+    "claim": "On filtered searches with range predicates in Cohere1M (Figure 6), DuckDB's query planner overhead (parser, binder, and query optimizer) imposes a cap of around 2000 QPS.",
+    "quotes": [
+      "Figure 6 shows how each system spends its query time on filtered searches with range predicates in the Cohere1M dataset. Notably, DuckDB\u2019s query planner overhead (i.e., parser, binder, and query optimizer) imposes a cap of around 2000 QPS."
+    ]
+  },
+  "d11#20": {
+    "entry": "d11",
+    "claim_index": 20,
+    "claim": "Below 0.95 recall RaBitQ leads because SAQ's preprocessing is more expensive, while at higher recall levels SAQ-PDX wins on data size, quality, and speed.",
+    "quotes": [
+      "At recall < < 0.95, RaBitQ takes the upper hand. This is because SAQ\u2019s preprocessing is more expensive than RaBitQ\u2019s, which is proportionally more costly when scanning less data. However, at higher recall levels, SAQ-PDX wins the data size, quality, and speed tradeoff, achieving higher recall than RaBitQ."
+    ]
+  },
+  "d11#21": {
+    "entry": "d11",
+    "claim_index": 21,
+    "claim": "Table 3 (Cohere113M): unfiltered search latency is 28 ms uncapped and 348 ms at an 8 GiB budget, while disabling 1-bit RaBitQ sketches increases uncapped latency to 628 ms (22.2x slowdown).",
+    "quotes": [
+      "Table 3 . Ablation study of DuckIR on Cohere113M under different memory budgets. DuckIR index build degrades gracefully as memory budget decreases. 1-bit RaBitQ sketches contribute the most to high performance. \u2193 \\downarrow indicates slowdown relative to the search with all optimizations enabled. No cap 32 GiB 16 GiB 8 GiB SQ8 PDX Index Build (s) 1052 1068 1133 1721 Unfiltered Search (ms) 28 30 145 348 - NO storage order 29 31 (1.02x \u2193 \\downarrow ) 160 (1.1x \u2193 \\downarrow ) 368 (1.06x \u2193 \\downarrow ) - NO tiered cache 28 40 (1.3x \u2193 \\downarrow ) 289 (2.0x \u2193 \\downarrow ) 625 (1.8x \u2193 \\downarrow ) - NO sketches 628 (22.2x \u2193 \\downarrow ) 917 (30.2x \u2193 \\downarrow ) 1408 (9.7x \u2193 \\downarrow ) 1790 (5.1x"
+    ]
+  },
+  "d13#9": {
+    "entry": "d13",
+    "claim_index": 9,
+    "claim": "In Theorem 10's SADL example, at every minimum H = H(A) and Z = Z(A), the supply penalty is strictly positive, and for either representation every readout of B' has squared risk at least 1.",
+    "quotes": [
+      "At every minimum, v , w > 0 , k = k \u2217 \u200b ( w ) < q , H = H \u2061 ( A ) , Z = Z \u2061 ( A ) . v,w>0,\\qquad k=k_{*}(w)<q,\\qquad H=H(A),\\quad Z=Z(A). The supply penalty is strictly positive. For either representation every readout of B \u2032 B^{\\prime} has squared risk at least 1 1 , an excess of at least \u03b2 2 \\beta^{2} over the full input."
+    ]
+  },
+  "d15#6": {
+    "entry": "d15",
+    "claim_index": 6,
+    "claim": "The fixed v49B P5/P6 shield reports 77.1% under lying reviewers on noisy long code, a 22.9 pp gap.",
+    "quotes": [
+      "Fixed-Shield Saturation on Noisy Long Code ( v49B P5/P6 , 77.1% Lying / 22.9 pp gap)"
+    ]
+  },
+  "e12#16": {
+    "entry": "e12",
+    "claim_index": 16,
+    "claim": "Table 8: Hierarchical SuperKMeans builds Cohere in 24.95 s versus 297.66 s for vanilla, at recall@100 0.854 versus 0.884.",
+    "quotes": [
+      "Cohere Vanilla 12649 297.66 0.884 1.05 51.10 790.6 353.6 Hierarchical 24.95 0.854",
+      "Table 8 . Quality of the generated centroids for VSS tasks between Vanilla and Hierarchical SuperKMeans. The quality of the centroids produced by Hierarchical SuperKMeans is slightly inferior in terms of recall. However, it results in more balanced clusters. PPC stands for Points per Cluster. Dataset Algorithm k k Build Recall Vectors WCSS PPC PPC Time (s) @100"
+    ]
+  },
+  "e13#1": {
+    "entry": "e13",
+    "claim_index": 1,
+    "claim": "On the Cohere dataset, SQ8 clustering took 259.3 s (2.5x) or 82.5 s with SuperKMeans (7.8x) versus 640.3 s for raw vectors, with recall@100@1% of 0.883 versus 0.884.",
+    "quotes": [
+      "Raw 640.3 (1.0x) 186.2 (3.4x) 0.884 105.43 0.934 313.32 5.103 354 SQ8 259.3 (2.5x) 82.5 (7.8x) 0.883 105.45 0.933 313.23 5.106 352",
+      "Quant. Build Time (s) Build Time (s) w/ SKM Recall @100 @1% Vectors explored @1% ( \u00d7 10 3 \\times 10^{3} ) Recall @100 @3% Vectors explored @3% ( \u00d7 10 3 \\times 10^{3} ) WCSS ( \u00d7 10 6 \\times 10^{6} ) Cluster Size Std. Dev. Cohere ( N = 10 \u200b M N=10M , d = 1024 d=1024 , k = 12649 k=12649 )"
+    ]
+  },
+  "e13#6": {
+    "entry": "e13",
+    "claim_index": 6,
+    "claim": "In the Cohere profiling breakdown, encoding costs 0.6/0.5/0.3/0.4 s for SQ8/SQ4/LVQ4/RabitQ but 26.3 s for PQ4 and 59.3 s for PQ8.",
+    "quotes": [
+      "Encoding - - 0.6 0.5 0.3 0.4 26.3 59.3",
+      "Table 4 . Profiling of clustering in the Cohere dataset. The additional work of quantization methods (encoding and precomputing terms) is negligible, except on PQ4 and PQ8. The phases of SuperKMeans (SKM) are broken down. Stage Raw +SKM SQ8 SQ4 LVQ4 RabitQ PQ4 PQ8"
+    ]
+  },
+  "e13#8": {
+    "entry": "e13",
+    "claim_index": 8,
+    "claim": "This computation uses in-register 4-bit lookup tables with the PSHUFB instruction (allowing 32 lookups at a time), known as FastScan.",
+    "quotes": [
+      "This computation can be done efficiently using in-register 4-bit lookup tables with the PSHUFB ( F\u00e9lix Cloutier, n.d.a ) instruction, which allows for 32 lookups at a time. This method is known as FastScan"
+    ]
+  },
+  "e13#12": {
+    "entry": "e13",
+    "claim_index": 12,
+    "claim": "Hierarchical k-means on RabitQ codes builds the Cohere centroids in 7.0 s (91.5x) with recall@100@1% of 0.844.",
+    "quotes": [
+      "Hierarchical (RabitQ) 7.0 (91.5x) 0.844 87.7 0.905 261.7 5.43 339",
+      "Table 7 . Quality of the generated centroids for VSS using hierarchical k k -means. Hierarchical k k -means achieves remarkable speedups while producing more balanced clusters. Accelerator Build Time (s) Recall @100 @1% Vectors explored @1% ( \u00d7 10 3 \\times 10^{3} ) Recall @100 @3% Vectors explored @3% ( \u00d7 10 3 \\times 10^{3} ) WCSS ( \u00d7 10 6 \\times 10^{6} ) Cluster Size Std.Dev. Cohere ( N = 10 \u200b M N=10M , d = 1024 d=1024 , k = 12649 k=12649 ) Vanilla k k -means (Raw) 640.3 (1.0x) 0.884 105.4 0.934 313.3 5.10 354 Hierarchical (Raw) 13.6 (47.1x) 0.854 88.1 0.914 262.8 5.26 343 Hierarchical (SQ8) 9.4 (68.1x) 0.853 87.9 0.913 261.6 5.26 348 Hierarchical (LVQ4) 8.2 (78.1x) 0.853 88.4 0.913 263.8 5.26 358"
+    ]
+  },
+  "e13#13": {
+    "entry": "e13",
+    "claim_index": 13,
+    "claim": "HNSW graph-based assignment with efs=16 on Cohere takes 59.2 s (10.8x) with recall@100@1% of 0.881 and cluster-size standard deviation 362.",
+    "quotes": [
+      "Graph-based (efs=16) 59.2 (10.8x) 0.881 107.5 0.932 319.1 5.13 362",
+      "Table 8 . Quality of the generated centroids for VSS tasks when using hierarchical k k -means and graph-based assignments with HNSW. Accelerator Build Time (s) Build Time (s) w/ SKM Recall @100 @1% Vectors explored @1% ( \u00d7 10 3 \\times 10^{3} ) Recall @100 @3% Vectors explored @3% ( \u00d7 10 3 \\times 10^{3} ) WCSS ( \u00d7 10 6 \\times 10^{6} ) Cluster Size Std.Dev. Cohere ( N = 10 \u200b M N=10M , d = 1024 d=1024 , k = 12649 k=12649 ) Raw 640.3 (1.0x) 186.2 (3.4x) 0.884 105.4 0.934 313.3 5.10 354 Hierarchical 13.6 (47.1x) 13.4 (47.9x) 0.854 88.1 0.914 262.8 5.26 343 Hierarchical + Refine 28.8 (22.2x) 26.4 (24.2x) 0.866 91.8 0.921 274.4 5.19 331 Graph-based (efs=4) 24.3 (26.4x) 0.861 119.2 0.920 352.7 5.29 453 Graph-based (efs=8) 35.6 (18.0x) 0.875 111.7 0.930 331.0 5.17 371"
+    ]
+  },
+  "e16#3": {
+    "entry": "e16",
+    "claim_index": 3,
+    "claim": "The reported effective bandwidth uses byte-model / median latency rather than ncu DRAM hardware counters.",
+    "quotes": [
+      "effective BW is byte-model / median latency, not ncu DRAM hardware counters"
+    ]
+  },
+  "e16#4": {
+    "entry": "e16",
+    "claim_index": 4,
+    "claim": "The 3x repeated serving sweep table (b788075 alone vs b788075 + PR #15) reports B=1 throughput medians of 94.68 and 106.45 tok/s, with 1.12x median speedup.",
+    "quotes": [
+      "B=1 ( tok/s ) 94.68 (94.68\u201394.69) 106.45 (106.40\u2013106.47) 1.12x",
+      "3x repeated serving sweeps ( b788075 alone vs b788075 + this PR): Batch b788075 median (range) b788075 + PR #15 median (range) Median speedup"
+    ]
+  },
+  "e17#4": {
+    "entry": "e17",
+    "claim_index": 4,
+    "claim": "The Intelligence Index totals are Nano 35.7, Inkling 30.7, Qwen4 24.7 and Qwen3.8-Flash-Next 28.2.",
+    "quotes": [
+      "| **Intelligence Index total** | **35.7** | 30.7 | 24.7 | 28.2 |",
+      "| Benchmark | Mistral 5 Nano Preview (Max)<br>95.2B total, 6.7B active | Inkling 2 Small<br>594B total, 17B active | Qwen4 35B A3B (xhigh)<br>35B total, 3B active | Qwen3.8-Flash-Next<br>125B total, 6B active |"
+    ]
+  },
+  "d10#5": {
+    "entry": "d10",
+    "claim_index": 5,
+    "claim": "OpenCode + GPT-6.2 Sol: REPL Mode (pure) cut cost 11.7% ($0.985 to $0.870) while the score dropped from 60.95% to 59.68%.",
+    "quotes": [
+      "| OpenCode | Sol | 60.95% / $0.985 | 59.68% / **$0.870** | **-11.7%** |",
+      "| Harness | GPT-6.2 | Baseline (Score / Cost) | REPL Mode (pure) | Cost vs. Baseline |"
+    ]
+  },
+  "d11#7": {
+    "entry": "d11",
+    "claim_index": 7,
+    "claim": "Table 1 lists Cohere113M with 113,522,427 vectors of 1024 dimensions totalling 432.97 GiB.",
+    "quotes": [
+      "Table 1 . Vector embedding datasets used for evaluation Name Embeddings Model # Vectors Dim. Size (GiB) \u2191 \\uparrow Cohere113M ( Cohere Labs, 2024 ) Text EmbedV3 ( Cohere Labs, 2024 ) 113,522,427 1024 432.97"
+    ]
+  },
+  "d11#19": {
+    "entry": "d11",
+    "claim_index": 19,
+    "claim": "SAQ-PDX is as fast as PDX's optimized SQ8 distance kernels while using 2x less data.",
+    "quotes": [
+      "Remarkably, SAQ-PDX is as fast as PDX\u2019s optimized SQ8 distance kernels, while using 2 \u00d7 \\times less data"
+    ]
+  },
+  "d12#2": {
+    "entry": "d12",
+    "claim_index": 2,
+    "claim": "DuckIR versus duckdb-vss: Search at recall@10 = 0.95 is 434 QPS versus 254 QPS (1.7x faster).",
+    "quotes": [
+      "| Search \u00b2 (recall@10 = 0.95) | 254 QPS | 434 QPS | **1.7\u00d7 faster** |",
+      "| | **duckdb-vss** | **DuckIR** | **Improvement** |"
+    ]
+  },
+  "e14#6": {
+    "entry": "e14",
+    "claim_index": 6,
+    "claim": "The guided tour states that the CPU verifier verifies all v1-v26 receipt hashes, thresholds, and SDK unit tests offline on a normal CPU.",
+    "quotes": [
+      "verifies all `v1\u2013v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU"
+    ]
+  },
+  "d02#3": {
+    "entry": "d02",
+    "claim_index": 3,
+    "claim": "The README says Q4_H64 dense weights were rejected after 2K teacher-forced KL divergence jumped to 0.0224 against a 0.008 ceiling.",
+    "quotes": [
+      "**Why Q4 dense was rejected:** We also tested `Q4_H64` low-bit dense weights for extra decode bandwidth, but 2K teacher-forced KL divergence jumped to `0.0224` (nearly 3\u00d7 above our `0.008` ceiling)."
+    ]
+  },
+  "e12#7": {
+    "entry": "e12",
+    "claim_index": 7,
+    "claim": "Table 4: on Yahoo (k=3291) SuperKMeans takes 10.22 s versus 20.30 s for FAISS, and on GloVe (k=4351) 26.21 s versus 26.98 s, with matching recall.",
+    "quotes": [
+      "Yahoo SuperKMeans 3291 10.22 0.886 0.931 6861 40.62 FAISS 20.30 0.885 0.929",
+      "GloVe SuperKMeans 4351 26.21 0.722 0.813 13031 112.60 FAISS 26.98 0.721 0.813",
+      "Table 4 . Quality of the generated centroids for VSS tasks. To measure recall, we do top-10 and top-100 IVF index search and explore 1% of the total centroids ( k k ). The quality of the centroids produced by SuperKMeans is on-par to the ones produced by FAISS, both in terms of recall and clusters\u2019 balance, while providing up to 4x faster build times. Dataset Algorithm k k Build Recall Recall Vectors WCSS Time (s) @1"
+    ]
+  },
+  "e12#11": {
+    "entry": "e12",
+    "claim_index": 11,
+    "claim": "Table 6 ablation on OpenAI/1536: vanilla k-means takes 125.1 s versus 29.5 s for SuperKMeans; removing progressive pruning gives 66.4 s (2.25x slower), removing the initial threshold 54.1 s (1.83x), removing PDXification 30.9 s (1.05x) and removing d' adjustment 33.6 s (1.14x).",
+    "quotes": [
+      "Baseline (vanilla k k -means) 125.1 - - 125.1 SuperKMeans 16.4 7.5 5.6 29.5 - NO Initial threshold 41.6 (2.5x \u2193 \\downarrow ) 8.3 (1.1x \u2193 \\downarrow ) 4.2 54.1 (1.83x \u2193 \\downarrow ) SuperKMeans 16.4 7.5 5.6 29.5 - NO PDXification 16.4 8.8 (1.2x \u2193 \\downarrow ) 5.7 30.9 (1.05x \u2193 \\downarrow ) - NO Progressive pruning 16.4 44.5 (6.0x \u2193 \\downarrow ) 5.5 66.4 (2.25x \u2193 \\downarrow ) SuperKMeans 16.4 7.5 5.6 29.5 - NO Adjustment of d \u2032 d^{\\prime} 22.5 (1.4x \u2193 \\downarrow ) 5.8 (1.3x \u2191 \\uparrow ) 5.3 33.6 (1.14x",
+      "Table 6 . Ablation study of SuperKMeans key optimizations in the OpenAI/1536 dataset. Progressive pruning and a tighter initial threshold for the PRUNING phase contribute most to SuperKMeans\u2019s high performance. \u2193 \\downarrow indicates slowdown. Variant GEMM (s) PRUNING (s) Other (s) Total (s)"
+    ]
+  },
+  "e13#15": {
+    "entry": "e13",
+    "claim_index": 15,
+    "claim": "On OpenAI embeddings, PCA to 128 dims clusters in 60.2 s (4.7x) or 45.1 s with SuperKMeans (6.3x) after 6.4 s of preprocessing, with recall@100@1% of 0.949.",
+    "quotes": [
+      "Table 5 . Quality of the generated centroids for VSS tasks as vector dimensionality is reduced. PCA projections achieve the highest quality. Only the datasets with Matryoshka embeddings are shown. Tech. Build Time (s) Build Time (s) w/ SKM Prep. Time (s) Recall @100 @1% Vectors explored @1% ( \u00d7 10 3 \\times 10^{3} ) Recall @100 @3% WCSS ( \u00d7 10 6 \\times 10^{6} ) Cluster Size Std. Dev. OpenAI ( N = 5 \u200b M N=5M , d = 1536",
+      "OpenAI ( N = 5 \u200b M N=5M , d = 1536 d=1536 , k = 8944 k=8944 ) Raw 284.8 (1.0x) 89.0 (3.2x) - 0.952 51.86 0.982 0.993 216 PCA 512 129.1 (2.2x) 64.9 (4.4x) 8.6 0.951 51.65 0.982 0.993 210 PCA 256 77.3 (3.7x) 53.2 (5.3x) 7.1 0.951 50.86 0.982 0.994 204 PCA 128 60.2 (4.7x) 45.1 (6.3x) 6.4 0.949 49.34 0.981 0.999 197"
+    ]
+  },
+  "d10#3": {
+    "entry": "d10",
+    "claim_index": 3,
+    "claim": "Pi + GPT-6.2 Sol: REPL Mode (pure) cut cost per trial 19.2% ($0.978 to $0.790) while the score dropped from 63.17% to 61.59%.",
+    "quotes": [
+      "| Pi | Sol | 63.17% / $0.978 | 61.59% / **$0.790** | **-19.2%** |",
+      "| Harness | GPT-6.2 | Baseline (Score / Cost) | REPL Mode (pure) | Cost vs. Baseline |"
+    ]
+  },
+  "d10#4": {
+    "entry": "d10",
+    "claim_index": 4,
+    "claim": "Pi + GPT-6.2 Astra: REPL Mode (pure) raised the score from 60.95% to 63.49% and cut cost 13.0% ($3.444 to $2.998).",
+    "quotes": [
+      "| Pi | Astra | 60.95% / $3.444 | 63.49% / **$2.998** | **-13.0%** |",
+      "| Harness | GPT-6.2 | Baseline (Score / Cost) | REPL Mode (pure) | Cost vs. Baseline |"
+    ]
+  },
+  "d10#6": {
+    "entry": "d10",
+    "claim_index": 6,
+    "claim": "OpenCode + GPT-6.2 Astra: REPL Mode (pure) cut cost 6.6% ($3.467 to $3.238) with score 61.27% to 61.59%.",
+    "quotes": [
+      "| OpenCode | Astra | 61.27% / $3.467 | 61.59% / **$3.238** | **-6.6%** |",
+      "| Harness | GPT-6.2 | Baseline (Score / Cost) | REPL Mode (pure) | Cost vs. Baseline |"
+    ]
+  }
+}

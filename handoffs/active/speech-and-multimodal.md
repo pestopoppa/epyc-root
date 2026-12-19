@@ -440,6 +440,7 @@
   - ⏳ 2026-12-18 S3 offline prep DONE — box stays `[ ]` OPEN awaiting operator macOS 14+ dry-run (`epyc-inference-research@587f85874`, `docs/design/speech-macos-desktop-agent-dryrun-20261218.md`, `scripts/analysis/speech_macos_dryrun_preflight.py`, `tests/test_speech_macos_dryrun_preflight.py` `4/4` PASS, `0` ruff, `data/c26-campaign-20261218/SPEECH-MACOS-DESKTOP-AGENT-DRYRUN-1.json` `status=OFFLINE_PREFLIGHT_READY_AWAITING_MAC_OPERATOR_DRYRUN`): 4-task zero-action manifest, `Freefall` SSH local-forward spec (`:8000/v1` + literal loopback `:8178` `/v1/audio/transcriptions`), `OpenSkydive` `OpenRouter.swift:164` extraction note, read-only `:8000/v1/models` + `:9000/health` verified OK.
       · done when: Dry-run-only paired screen+speech compatibility receipt covering image/streaming/STT/cancellation/permissions with zero unintended actions.
       · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d08.md`
+      · *(2026-12-19 intake fold, `intake-4315`, quarantined stage1-unverified)*: once real macOS 14+ recordings arrive, optionally add a comparison arm of serial turn-taking vs newest-frame coalescing over a persistent connection with cancellation-aware streamed short-command parsing. Unverified hypothesis; no external latency numbers are evidence. No new box.
 
 - **Monitors (`2026-12-18`, zero checkboxes):** `M4` retains Platonic Representation (`intake-4154`) + Platonic Reasoning (`intake-4269`); live seams are covered by J3/J4 below (2026-12-18 audit); generic encoder replacement remains unproven.
 

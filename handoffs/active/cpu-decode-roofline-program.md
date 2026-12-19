@@ -612,3 +612,4 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
 ### Dec 17, 2026 Morning Brief — Monitor (`intake-3982`, zero checkboxes)
 
 - `M1` (`llama.cpp#34472` re-encounter): still open, no `tiled-kernel.cpp` in fork, no Linux GCC gain reported.
+- *(2026-12-19 intake monitor M3, no box)*: `02-pte-tuning` (`intake-4304`, `intake-4320`) 4 KiB `MAP_SHARED` page-pair swaps work only on immutable BF16 weights; quantized GGUF/repack breaks row alignment, so DECLINED for quantized production. Re-check only if a multi-tenant immutable-BF16 CPU serving workload is adopted.

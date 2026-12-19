@@ -52,12 +52,12 @@ Regenerate with `python3 scripts/handoffs/index_state.py`. Per-handoff detail li
 <!-- BEGIN GENERATED index_state -->
 | Domain | Handoffs | Open | Blocked | Oldest advance |
 |--------|----------|------|---------|----------------|
-| inference-research | 13 | 190 | 2 | 2026-12-03 |
+| inference-research | 13 | 194 | 2 | 2026-12-03 |
 | pipeline-integration | 1 | 2 | 0 | 2026-11-30 |
 | research-evaluation | 3 | 76 | 1 | 2026-12-16 |
 | reviewer-control-plane | 1 | 15 | 0 | 2026-12-15 |
-| routing-and-optimization | 9 | 220 | 1 | 2026-12-08 |
-| user-facing-harness | 2 | 71 | 1 | 2026-12-01 |
+| routing-and-optimization | 9 | 222 | 1 | 2026-12-08 |
+| user-facing-harness | 2 | 72 | 1 | 2026-12-01 |
 <!-- END GENERATED index_state -->
 
 ## Reporting
