@@ -763,6 +763,10 @@ def admission_hold(flags, paused_prev=False, free_gib=None, log=None, prev_reaso
 
 def admit(pending, grants, now, ram_cap=RAM_BOOKABLE_GIB, disk_free=None, smoke_busy=False, gpu_quiet=True, quiet_n=None, hold=None,
           placement_policy="greedy"):
+    if placement_policy == "subquarter_packed":
+        import cost_placement
+        return cost_placement.admit_subquarter_packed(pending, grants, now, ram_cap=ram_cap, disk_free=disk_free,
+                                                      smoke_busy=smoke_busy, gpu_quiet=gpu_quiet, quiet_n=quiet_n, hold=hold)
     if placement_policy == "cost_based":
         return admit_cost_based(pending, grants, now, ram_cap=ram_cap, disk_free=disk_free, smoke_busy=smoke_busy,
                                 gpu_quiet=gpu_quiet, quiet_n=quiet_n, hold=hold)
@@ -851,7 +855,7 @@ def _admit_greedy(pending, grants, now, ram_cap=RAM_BOOKABLE_GIB, disk_free=None
         elif not why:
             pick = (_placement_pick or _pick)(need, usable)
             if pick is None:
-                why = "cpus busy" if _pick(need, free) is None else f"cpus held-for {h.id} until {iso(h.eta)}"
+                why = "cpus busy" if h is None or _pick(need, free) is None else f"cpus held-for {h.id} until {iso(h.eta)}"
         if why:
             plan.skipped[rid] = why
             if plan.hold is None and not hold_tried:   # only the FIRST non-fitting row may reserve (it may reserve nothing)

@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T10:08:03Z",
-  "head_sha": "1014319c907d04552e092d99b6705d41bac4df3a",
+  "generated_at": "2026-12-19T10:12:43Z",
+  "head_sha": "3a3c6bdc9db776251acf80ed2b3950baf9ad8dc7",
   "inflow_summary": {
-    "churn_48h": 28,
-    "churn_7d": 122,
+    "churn_48h": 29,
+    "churn_7d": 123,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 28,
+      "ticked": 29,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 117,
+      "ticked": 118,
       "transferred_folded": 0
     },
-    "closed_48h": 28,
-    "closed_7d": 117,
+    "closed_48h": 29,
+    "closed_7d": 118,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 46,
@@ -3231,20 +3231,20 @@
       "track": "decision aware routing"
     },
     {
-      "actionable_open": 3,
+      "actionable_open": 2,
       "age_days": 0,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
         "RTG-34"
       ],
-      "closed": 140,
-      "closed_in_file": 38,
-      "dispatchable": 8,
+      "closed": 141,
+      "closed_in_file": 39,
+      "dispatchable": 7,
       "domain": "routing-and-optimization",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 3,
+        "actionable": 2,
         "dep_blocked": 1,
         "inference_gated": 0,
         "operator_gated": 4
@@ -3253,29 +3253,38 @@
       "handoff": "churn-pipeline.md",
       "id": "RTG-100",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 1,
+        "churn_48h": 2,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 1,
+        "closed_48h": 2,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-19",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "3a3c6bdc9db776251acf80ed2b3950baf9ad8dc7",
+            "text": "1 half-cleaned worktree dir remains [non-inference]: /mnt/raid0/llm/worktrees/noninf-20260924/ (\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-19",
             "dest": null,
@@ -3291,7 +3300,7 @@
       },
       "last_advanced": "2026-12-19",
       "next_action": "Run TASKFLOW-STAGE1 comparison & apply AKPL-P1/P5/P6 + compute-guard/estimator after operator D9-ack",
-      "open": 8,
+      "open": 7,
       "priority": 0.6429,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): CODEX-BFCL-CJ3D-REPUBLISH [non-inference] Republish codex-bfcl-cj3d-supported-27b-v1-20261",

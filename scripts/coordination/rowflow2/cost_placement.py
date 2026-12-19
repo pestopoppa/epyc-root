@@ -189,3 +189,9 @@ def select_cost_based_admissions(pending, grants, now, **kwargs):
                                                 tuple(sorted({c // 24 for c in cores})),
                                                 'admitted' if grant else plan.skipped.get(row['id'], 'not admitted')))
     return plan
+
+
+def admit_subquarter_packed(pending, grants, now, **kwargs):
+    """Compose sub-quarter packing with the standard admission engine."""
+    from subquarter_packing import admit_subquarter_packed as admit_packed
+    return admit_packed(pending, grants, now, **kwargs)
