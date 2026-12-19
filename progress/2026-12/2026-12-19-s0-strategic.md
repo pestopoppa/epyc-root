@@ -168,3 +168,14 @@
   - **CB-2 (`cpu_region_lock.py`, `health.py`, `chat_pipeline/routing.py`):** Per-lease cross-process `get_role_queue_depth()` + `GET /health/queue-depth` + opt-in `apply_architect_queue_backpressure()` (`ORCHESTRATOR_ARCHITECT_QUEUE_SHED_DEPTH=0` observe-only default).
   - **CB-3 (`orchestration/prompts/frontdoor.md`):** Promoted AutoPilot's clean `T1756` (`77eb2609`) 3-line wording compression (`+10.1 pp` `fd`, `-25.3%` `tok/solved`).
 - Handed off **`5e641cc2`** to S3 for clean inter-trial rollout (watchdog armed).
+
+### 16:46Z–18:24Z — Wave CB Live (`5e641cc2`) & Historic Tier 2 `T1761` All-Time Record (`q=1.8371`, `61.24%` ne, Unanimous Double-Digit Sweep!)
+- **Wave CB (`5e641cc2`) LIVE at `16:46Z` (S3 API-only `:8000` reload `PID 1030913`, `GET /health/queue-depth` HTTP 200 live, watchdog `task-9806` disarmed):**
+  - **`T1760` (final Wave CA T1, `13.79m`):** `rel=0.9800` (`1` err/65), `arch=50.0%` ne, `proactive_delegation=0` (3rd straight), `tok/solved=1,000.0`, `12/12` `:8074` `cache_n==0` (`1,231/1,231`), CA-3 decayed stale `T1583` blacklist.
+- **`T1761` (`deep_eval`, Tier 2 `505q`, full Waves `BS..CB` on `5e641cc2`, `93.58m`) — SHATTERED ALL-TIME TIER 2 QUALITY RECORD & SWEPT ALL 6 PRIOR T2s BY DOUBLE DIGITS:**
+  - **Quality:** **`q = 1.8371`** (`+0.0307` vs prior all-time record `T1742` `1.8064`), **`297/500 = 59.4%` raw | `297/485 = 61.24%` ne** (FIRST T2 EVER > `61%` ne; `302/505 = 59.8%` raw / `61.6%` ne incl. `5/5` tool sentinels!).
+  - **Reliability:** **`0.9700`** (errors HALVED vs `T1742`: `30 -> 15`!).
+  - **Unanimous paired sweep across ALL 6 prior T2s (505 common qids):** `+14` raw / `+10` both-ne vs `T1742`; `+13/+9` vs `T1728`; `+12/+11` vs `T1709`; `+17/+15` vs `T1715`; `+21/+13` vs `T1703`; `+21/+17` vs `T1724`.
+  - **Every single role improved simultaneously vs `T1742`:** `frontdoor` `61.9% -> 64.5%` ne (`+7` solved, CB-1+CB-3); `coder_escalation` `54.0% -> 56.9%` ne (`+3` solved, `proactive_delegation=0`, CA-1); `architect_general` `31.8% -> 38.2%` raw / `45.6%` ne (`+5` solved, errors cut `-59.3%`, `27 -> 11`).
+  - **Strict `:8074` (`92` calls):** **`92/92` `cache_n == 0`** (**`1,323/1,323` cumulative since Wave BP!**), **`92` real 2-slot overlaps**, `p50=60.1s` / `p90=121.4s` / `max=191.1s`, `0` `adm_timeout`, `0` HTTP `400`, `0` HTTP `500` in T1761 window (`L321090..326028`), CB-1 `long_doc_frontdoor` fired live, CB-2 `GET /health/queue-depth` live (`active:2, waiting:2, total:4`).
+- **Remaining 15 T1761 errors triaged for Wave CC:** `6/11` `arch` errors hit exact `240.0s` Phase-A cap on `phase=A turn=2` (even while outer `360s` budget had `120s` left!) + `3/3` `coder_escalation` `REL-1` `answer_without_generation` (`tok=0`). AutoPilot continuing cleanly on `T1763` (`chat_long_context`).
