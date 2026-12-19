@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T09:37:45Z",
-  "head_sha": "0b08963dbeb37fd79fb11b293b2bb6c6ef0fdfae",
+  "generated_at": "2026-12-19T09:43:13Z",
+  "head_sha": "56aeea84fd37880b21dd345f7625bb79cf87d7be",
   "inflow_summary": {
-    "churn_48h": 25,
-    "churn_7d": 119,
+    "churn_48h": 27,
+    "churn_7d": 121,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 25,
+      "ticked": 27,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 114,
+      "ticked": 116,
       "transferred_folded": 0
     },
-    "closed_48h": 25,
-    "closed_7d": 114,
+    "closed_48h": 27,
+    "closed_7d": 116,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 46,
@@ -1847,18 +1847,18 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 4,
+      "age_days": 0,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 134,
-      "closed_in_file": 62,
-      "dispatchable": 13,
+      "closed": 135,
+      "closed_in_file": 63,
+      "dispatchable": 12,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
-        "dep_blocked": 6,
+        "dep_blocked": 5,
         "inference_gated": 5,
         "operator_gated": 1
       },
@@ -1866,29 +1866,38 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 6,
+        "churn_48h": 1,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 6,
+        "closed_48h": 1,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 10,
         "open_followup_backed": 6,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-19",
+            "dest": null,
+            "id": "QUANT-REMOTE-GGUF-HEADER-PROBE-1",
+            "kind": "ticked",
+            "sha": "56aeea84fd37880b21dd345f7625bb79cf87d7be",
+            "text": "[non-inference] Write a tiny (under 2h) hardened Python script on our trusted `gguf-py` that ins\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -1998,9 +2007,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-15",
+      "last_advanced": "2026-12-19",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 13,
+      "open": 12,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -3014,18 +3023,18 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 214,
-      "closed_in_file": 29,
-      "dispatchable": 48,
+      "closed": 215,
+      "closed_in_file": 30,
+      "dispatchable": 47,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 2,
-        "dep_blocked": 10,
+        "dep_blocked": 9,
         "inference_gated": 24,
         "operator_gated": 12
       },
@@ -3033,29 +3042,38 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_48h": 4,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 7,
+        "closed_48h": 4,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 5,
         "intake_7d": 9,
         "open_followup_backed": 35,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-19",
+            "dest": null,
+            "id": "ROUTE-VPTERNLOGD-MICROCLASSIFIER-PROTO-1",
+            "kind": "ticked",
+            "sha": "56aeea84fd37880b21dd345f7625bb79cf87d7be",
+            "text": "[non-inference] Build an offline Zen 5 AVX-512 `vpternlogd` compiled micro-classifier prototype \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "dest": null,
@@ -3192,9 +3210,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-18",
+      "last_advanced": "2026-12-19",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 48,
+      "open": 47,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
