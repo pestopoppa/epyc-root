@@ -132,3 +132,14 @@
   - **BZ-3 (`chat_delegation_decision.py`):** Salvages direct/investigate answer-brief swaps on TD-21.4 repair, emits explicit `semantic_reject:*` reasons instead of `reason=''`, and forbids verbatim derivation copying into `answer`.
   - **BZ-4 (`chat_delegation.py`):** Reserves `PHASE_A_CPU_MIN_SECONDS + _min_synthesis_remaining_s` (`240 + 120 = 360s`, clamped to request deadline) on DS41F outer delegation budget so Turn-2 synthesis stops getting killed with `13.5s`/`30.5s` remaining.
 - Handed off **`4b3897c5`** to S3 for clean `T1753/T1754` inter-trial API-only `:8000` reload (restart watchdog armed).
+
+### 14:38Z–15:00Z — Wave BZ Live (`T1755` 2x `arch`), First Live `prompt_mutation` (`T1756`) & Wave CA (`92fb9f0c`)
+- **`T1753` (final pre-BZ Wave BX+BY T1, `13.44m`):** `rel=0.9800` (`1` err/65), `auroc=0.8967`, **HV `438.53 -> 443.63`**, `12/12` `:8074` `cache_n==0` (`1,140/1,140`), `10` real 2-slot overlaps, `5/12` calls `19–35 ms` wait.
+- **Wave BZ (`4b3897c5`) LIVE at `14:36Z` (S3 API-only `:8000` reload `PID 763205`, watchdog `task-9639` disarmed):**
+  - **`T1755` (first Wave BZ trial, `delegation.architect_synthesis_min_tokens`, `16.89m`):** **`arch` doubled on Rotation 85 (`20.0% -> 40.0%` ne, `4/10` non-err)**, `cd` `42.9% -> 60.0%` ne, `tok/solved` `-27%` (`1,711.6 -> 1,250.7`), `15/15` `:8074` `cache_n==0` (`1,155/1,155` cumulative since Wave BP), `13` real 2-slot overlaps, `max` wait `147.3s` (`0` waits `>=200s`), `0` `adm_timeout`, `0` HTTP 400/500, `0` empty-reason repairs, `frontdoor_seed` (`320` tok) `259/320 stop` + clean fail-open on `320/320 length`.
+  - **`T1756` (`prompt_mutation`, `frontdoor.md`, `compress`):** First live BS-5 prompt mutation cleared dirty-tree fence cleanly (`14:56:36Z`) and evaluating live.
+- **Wave CA (`epyc-orchestrator@92fb9f0c`, `5` files, `187/187` targeted pytest PASS, `ruff` 0 errors):**
+  - **CA-1 (`proactive_stage.py`):** Skip proactive decomposition when `initial_role == "coder_escalation"` (unless explicit `force_role == "proactive_delegation"`); stops `proactive_delegation` from hijacking Decision-Model-routed coding tasks (`1/7 = 14.3%` at `3.1k–4.8k` tokens vs `coder_escalation`'s `~60–63%` in `~1.3k` tokens).
+  - **CA-2 (`chat_delegation.py`):** Reserve `ORCHESTRATOR_DELEGATION_REPAIR_TAIL_S` (`15.0s`) below outer `request_deadline` when budget `> 60s` so fast GPU TD-21.4 repair (`:8083`/`:8070`) never fails immediately with `Deadline expired before acquiring` after DS41F finishes (fixes `T1755`'s lone `arch` error).
+  - **CA-3 (`autopilot.py`, `state_store.py`):** Always substitute a non-blacklisted numeric fallback for blacklisted `numeric_trial` actions (eliminating `T1737/1740/1745/1748/1754` `memrl_retrieval` invalid-skip loop) and read legacy `recorded_at`/`timestamp`/`added_at` keys in `_blacklist_expires_at()`.
+- Handed off **`92fb9f0c`** to S3 for clean `T1756/T1757` inter-trial rollout (watchdog armed).
