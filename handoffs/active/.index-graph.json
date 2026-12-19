@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-19T20:25:36Z",
-  "head_sha": "4028df59ab7aac2543515712ed6f1606f72b1a61",
+  "generated_at": "2026-12-19T20:44:30Z",
+  "head_sha": "536f1652b710599a26fe41baa168780e3b275917",
   "inflow_summary": {
     "churn_48h": 20,
     "churn_7d": 105,
