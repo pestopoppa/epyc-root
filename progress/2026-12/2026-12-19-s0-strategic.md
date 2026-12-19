@@ -234,3 +234,9 @@
   - **CE-2 (`src/routing/uncertainty_gate.py`):** Adds `ORCHESTRATOR_UNCERTAINTY_GATE_MAX_TOKENS=200` (`accept`/`long_output_skip` above 200 tokens, excluding long prose where `T1761` empirical AUROC is `0.4609` vs `0.7610` on `41–200` tok).
   - **CE-3 (`src/api/routes/chat_pipeline/direct_stage.py`):** Escalates leaked `"[Attempt N:"` and short unsolicited `frontdoor` abstentions (`"I don't know"` / `"I need to research..."`, skipped when prompt invites abstention) via fast GPU `:8083` (`architect_critic`) (`ORCHESTRATOR_DIRECT_ABSTENTION_ESCALATE=1`).
 - Handed off **`61474889`** to S3 for clean `T1773/T1774` inter-trial API-only `:8000` reload (30m watchdog armed; live `T1773` untouched).
+
+### 21:56Z–21:59Z — Wave CE (`61474889`) LIVE at Clean `T1773/T1774` Boundary (`1,474/1,474` `:8074` `cache_n==0`)
+- **`T1773` (`numeric_trial`, `monitor`, `14.40m`, final Wave CD `e2716fe5` T1):** `rel=0.9800` (`1` err / `50`), `q=1.7143`, `arch=3/6 (50.0% ne)`, `fd=24/38 (63.2% ne, 0 err)`, `tok/solved=927.2`, strict `:8074` `11/11` `cache_n==0` (**`1,474/1,474` cumulative since Wave BP!**), `wait_p50=24.6ms`, `0` timeouts / `0` failures across all ports.
+- **Wave CE (`epyc-orchestrator@61474889`) LIVE at `21:56Z` (S3 API-only `:8000` reload `PID 1626494`, `deployed_code_ref.json == 61474889`, all 6 warm `llama-server` PIDs untouched, watchdog `task-10109` disarmed):**
+  - Verified `/proc/1626494/environ`: `DS41F` `effort=20` default (ZERO stale overrides) + Wave CD `2048/1280` budgets & `3072/2048` caps, `ORCHESTRATOR_ARCHITECT_PHASE_A_MIN_SECONDS=300`, `ORCHESTRATOR_DELEGATION_FAST_SYNTHESIS_FALLBACK=1`, `ORCHESTRATOR_DIRECT_LENGTH_CONTINUATION=1`, `ORCHESTRATOR_DIRECT_ABSTENTION_ESCALATE=1`, `ORCHESTRATOR_UNCERTAINTY_GATE_MODE=shadow`, `ORCHESTRATOR_UNCERTAINTY_GATE_MAX_TOKENS=200`.
+  - AutoPilot Supervisor `PID 1626739` / AP `PID 1626750` (`autopilot_authority_20261219T215649Z.log`) dispatching `T1774+` cleanly on Wave CE (`61474889`).
