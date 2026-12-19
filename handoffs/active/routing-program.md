@@ -34,6 +34,12 @@
       · model: Qwen3.6-35B-A3B-MTP Q8_0 (sidecar / frontdoor) · build: production v11 candidate · metric: typed-decision latency ms (lower is better) and agreement % (higher is better) · rule: promote canary if >= 3.0x faster and >= 98% agreement · region: MI210 GPU or CPU 48T half · est: 30 min
       · inputs: `repos/epyc-orchestrator/src/typed_decisions/tool_args_integration.py` `handoffs/active/routing-program.md`
       · pointer: `handoffs/active/routing-program.md` (RTG-09; crisp activation task for `TD-29.K2`)
+- [ ] **DM-PER-TRANSITION-LORA-1** [non-inference] Design note, offline trajectory dataset extractor, and Colab Ultra rank-4/8 LoRA training package for per-routing-transition specialization of `:8198` `KnowLine-4B-Gen5.5.Q8_0` via native GPU `llama-server --lora` concurrent per-slot multi-LoRA adapters (`ingress`, `post_frontdoor`, `phase_a`, `post_specialist`, incl. 1-token `thinking_tier` in `{none, concise, deep}`), replacing CPU-only BF16 PTE tuning (`intake-4304`, blocked on `Q8_0` 34B block alignment & `38.2 ms` `mmap`/TLB shootdown) and gating promotion on a paired offline/live A/B against a single multi-task prefix-cached LoRA baseline.
+      · done when: offline extractor yields >= 500–2,000 labeled transition rows per edge from post-Wave-CE/CF/CG `autopilot_journal_1.jsonl` + `logs/progress/` with held-out splits, Colab training script + GGUF LoRA export recipe passes dry-run validation, and paired evaluation harness compares per-transition adapters vs single multi-task prefix-cached LoRA on routing accuracy, `thinking_tier` calibration, and p95 latency
+      · gate: none (design + offline trajectory extraction + Colab package prep are zero-inference; Colab ~0.5–1.0 G4-h training waits for >= 500 labeled rows/edge post-Wave-CG)
+      · stop rule: stop-on-futility (prefer single multi-task LoRA) if per-transition adapters fail to beat the single prefix-cached multi-task LoRA baseline by >= +2.0 pp macro F1 or add > +5 ms p95 per-request latency
+      · inputs: `repos/epyc-orchestrator/src/typed_decisions/predispatch_classifier.py` `repos/epyc-orchestrator/src/typed_decisions/native.py` `handoffs/active/colab-training-program.md`
+      · pointer: `handoffs/active/routing-program.md` (RTG-09; operator-approved 2026-12-19 native GPU multi-LoRA alternative to `intake-4304` PTE tuning)
 
 ## 2026-11-09 audit refresh
 

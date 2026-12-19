@@ -45,6 +45,8 @@
 | **HOLD (stack)** | `COLAB-DISTILL-DWC-CDOPD-PILOT-1` | **`1.7B–4B` specialist** (`INF-50` / `RTG-09`) | Hold: post-stack + autopilot | 12–24 h | Deferred | — |
 | **PARKED** | `COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1` | `Qwen4-35B-A3B` MTP (`INF-50` `EIR@756478c66`) | Parked (`+1.05 pp` vs SVD, `-0.8 pp` multi) | 2–6 h | Shelved (`EIR@4a68da0db`) | — |
 
+- **Cross-ref (2026-12-19, operator-approved):** `DM-PER-TRANSITION-LORA-1` (canonical `[non-inference]` box in [`routing-program.md`](routing-program.md)) will package a lightweight `~0.5–1.0 G4-h` Colab Ultra rank-4/8 LoRA training run for `KnowLine-4B-Gen5.5` (per-transition `llama-server --lora` adapters vs single multi-task prefix-cached LoRA baseline) once post-Wave-CG trajectories yield `>= 500–2,000` labeled rows per routing edge.
+
 ---
 
 ## Track: colab-immediate-month1
