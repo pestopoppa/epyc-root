@@ -27,3 +27,14 @@ Session: `s0-strategic` (`e1122313-ff6f-41d5-9346-8f92c608aa58`) | Host: `Beelze
   - Caught that ALL `7/7` `coder_escalation` errors on `T1782` (`web_research` x4, `usaco`, `agentic`, `cruxeval`) were `[FAILED: repeated no-progress nudges]` because CH-4's `_salvage_on_repeated_nudges()` bailed out when `state.last_output == ''` and turn `artifacts` held only `_nudge`.
   - Wave CJ gathers `state.last_code`, merged non-internal `state`/`repl`/`turn` artifacts, unprinted `repl._tool_outputs`, and `history_turns` tail, and still executes direct no-tools salvage on `state.prompt` even when stdout is empty. Queued with S3 for next clean inter-trial bounce (`45m` watchdog armed).
 - **`DM-PER-TRANSITION-LORA-1` post-Wave-CG/CH trajectory audit (`min-ts 2026-12-19T22:55:30`):** `2,191` clean rows (`ingress=1,066` READY, `post_frontdoor=824` READY, `phase_a=151`, `post_specialist=150`).
+
+### 03:48Z–04:50Z — Back-to-Back Perfect `rel=1.0000` (`T1784`/`T1785` `HV=373.74`) & NEW ALL-TIME TIER 3 RECORD `T1786` (`q=1.9742`, `10/10` Sweep!)
+- **`T1784` (Wave CI #1, `13.79m`):** **PERFECT `rel=1.0000` (`0/50` err)**, `34/50 = 68.0%`, `q=2.0400`, `auroc=0.9081`, `HV=358.86 (+25.1 HV)`, `:8074 wait_p50=9.1s`, `1,765/1,765` `:8074` `cache_n==0`.
+- **Wave CJ (`b72640c5`) LIVE at `03:48Z`** (`:8000` `PID 2374048`, AP `PID 2374348`, all 6 warm `llama-server` PIDs untouched, `task-10463` watchdog cancelled).
+- **`T1785` (Wave CJ #1):** **BACK-TO-BACK PERFECT `rel=1.0000` (`0/50` err)**, `q=2.0400`, **`auroc=0.9136`**, **`tok/solved=903.0`**, **`HV=373.74` (+14.9 HV)**.
+- **NEW ALL-TIME TIER 3 RECORD `T1786` (First Full `160q` Tier 3 on Waves CH..CJ `b72640c5` + `UNCERTAINTY_GATE_MODE=enforce`, `47.00m`):**
+  - **`q = 1.9742`** (**NEW ALL-TIME T3 QUALITY RECORD**, beats `T1776` `1.9608` & `T1712` `1.9548`), **`102/160 = 63.75%` raw | `102/155 = 65.81%` ne**, **`rel = 0.9688`** (`+1.25 pp` vs `T1776`), `s=46.33 t/s`, `auroc=0.9025`, **`rescue/8074s = 0.00217` (`+71%` vs `T1776`)**.
+  - **UNANIMOUS `10/10` RAW PAIRED SWEEP OVER EVERY PRIOR T3 IN HISTORY:** `+2` vs `T1776` (`physreason +2/-0`, `physics +2/-0`, `gpqa +1/-0`, `gpqa_diamond +1/-0`), `+1` vs `T1712`, `+11` vs `T1774`, `+7` vs `T1771`, `+7` vs `T1752`, `+5` vs `T1739`, `+8` vs `T1735`, `+9` vs `T1733`, `+14` vs `T1726`, `+6` vs `T1707`.
+  - **ZERO errors on `frontdoor` (`67/95 = 70.5%`, `+7.2 pp` vs `T1776`), `coder_escalation` (`14/23 = 60.9%`, Wave CJ fixed ALL coder nudge errors!), & `proactive_delegation` (`1/1 = 100%`)**; `architect_general = 20/36 (55.6% ne, +13 more solved vs T1776)`.
+  - **Strict `:8074` (`51` calls):** `51/51` `cache_n==0` (**`1,828/1,828` cumulative since Wave BP!**), `wait_p90` cut `-65s` (`194.4s -> 129.5s`), `0` `:8083` failures, `0` HTTP `400`.
+- **`DM-PER-TRANSITION-LORA-1` post-Wave-CG/CH audit:** `2,772` clean rows (`ingress=1,349`, `post_frontdoor=1,016`, `phase_a=214`, `post_specialist=193`).
