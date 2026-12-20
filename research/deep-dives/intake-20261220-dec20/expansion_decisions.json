@@ -1,0 +1,43 @@
+{
+  "decisions": [
+    {
+      "from_entry": "d01",
+      "candidate": "https://raw.githubusercontent.com/alesha-pro/Strata/muse-glimmer15-sm86/engine/src/glimmer15",
+      "normalized_id": "https://raw.githubusercontent.com/alesha-pro/Strata/muse-glimmer15-sm86/engine/src/glimmer15",
+      "relationship": "own",
+      "discovered_wave": 0,
+      "decision": "skip",
+      "skip_reason": "duplicate_alias",
+      "predicate": "raw.githubusercontent.com directory URL returns 404 and is an exact alias of github.com/.../tree/muse-glimmer15-sm86/engine/src/glimmer15 (expanded as e09).",
+      "expected": "Covered completely by e09 plus extras/e09__glimmer_runner.cu.",
+      "recheck_condition": "None; e09 already tracks the canonical GitHub tree URL.",
+      "evidence_locator": "fetch_sources.py Wave-1 miss e01 vs ok e09"
+    },
+    {
+      "from_entry": "d04",
+      "candidate": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-Code/tree/mg15-engine-patches/patches",
+      "normalized_id": "hf:model:meta-models/Muse-Glimmer-1.5-Code",
+      "relationship": "own",
+      "discovered_wave": 0,
+      "decision": "skip",
+      "skip_reason": "unavailable",
+      "predicate": "Hugging Face API and fetch returned HTTP 401 Unauthorized (private/gated repository).",
+      "expected": "Cannot inspect patches without Meta HF access grant; runtime contract covered by d04, d05, d07, d08, e03, e04, e11.",
+      "recheck_condition": "Re-fetch if meta-models/Muse-Glimmer-1.5-Code becomes public or operator grants HF access.",
+      "evidence_locator": "HTTP Error 401 Unauthorized on HF API tree probe 2026-12-20"
+    },
+    {
+      "from_entry": "d13",
+      "candidate": "https://raw.githubusercontent.com/anthropics/rattle/HEAD/skills",
+      "normalized_id": "https://raw.githubusercontent.com/anthropics/rattle/HEAD/skills",
+      "relationship": "own",
+      "discovered_wave": 0,
+      "decision": "skip",
+      "skip_reason": "unavailable",
+      "predicate": "raw.githubusercontent.com directory path returns 404 (contains antt/ and rattle/ subdirectories only, no root file).",
+      "expected": "Core rattle/antt/x86-model/threat-model/zlib docs expanded directly as e27..e30, e32..e34.",
+      "recheck_condition": "Expand specific skill files only if Rattle graduates from low-priority reference.",
+      "evidence_locator": "fetch_sources.py Wave-1 miss e31; GitHub contents API lists subdirs antt, rattle"
+    }
+  ]
+}

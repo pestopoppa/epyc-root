@@ -1,0 +1,374 @@
+{
+ "d01#4": {
+  "entry": "d01",
+  "claim_index": 4,
+  "claim": "Context defaults to 12288 and accepts up to 65536; 16 slots are reserved beyond the prompt and output budget, and output is limited to 16384 tokens including reasoning.",
+  "quotes": [
+   "- `--max-context` (alias `--capacity`) defaults to 12288 and accepts up to 65536. Reserve 16 slots beyond the prompt and output budget. Output is limited to 16384 tokens including reasoning. If generation ends during reasoning, `finish_reason` is `length` and visible content can be empty. Larger capacities need more VRAM and host RAM. See the [memory notes](engine/src/glimmer15/runner/README.md#resident-mode)."
+  ]
+ },
+ "e02#3": {
+  "entry": "e02",
+  "claim_index": 3,
+  "claim": "Positive values through 2 switch to serial target decoding, and the host samples from the complete soft-capped vocabulary across ranks.",
+  "quotes": [
+   "Positive values through 2 switch to serial target decoding. The host samples from the complete soft-capped vocabulary across ranks."
+  ]
+ },
+ "e10#4": {
+  "entry": "e10",
+  "claim_index": 4,
+  "claim": "quantization.kv_fake_quant (4-bit, groups of 32, global layers) round-trips the global layers' K/V in the eager model and in-graph KV caches, whereas off-graph exports write raw K/V and the runtime cache's storage format is their only rounding.",
+  "quotes": [
+   "`quantization.kv_fake_quant` (4-bit fractional, groups of 32, global layers) round-trips the global layers' K/V in the eager model and in-graph KV caches; TurboQuant caches refuse it. Off-graph exports write raw K/V; the runtime cache's storage format is their only rounding."
+  ]
+ },
+ "e08#2": {
+  "entry": "e08",
+  "claim_index": 2,
+  "claim": "The draft-proposals-per-step setting when DFlash is on has 15 as the most the CUDA 16-row DFlash verify block takes.",
+  "quotes": [
+   "Draft proposals per step when DFlash is on: 15 is the most the CUDA 16-row # DFlash verify block takes."
+  ]
+ },
+ "e16#3": {
+  "entry": "e16",
+  "claim_index": 3,
+  "claim": "test-mtmd-impl passed 932 assertions; the CPU projector tests used the repository's tiny random-weight fixtures.",
+  "quotes": [
+   "test-mtmd-impl passed 932 assertions. The CPU projector tests used the repository's tiny random-weight fixtures, including Muse Glimmer, Muse Glimmer 1.5, Qwen3VL and LFM3VL. No full model weights were used."
+  ]
+ },
+ "e18#6": {
+  "entry": "e18",
+  "claim_index": 6,
+  "claim": "The fallback config call becomes ggml_cuda_mmq_config(GGML_TYPE_COUNT, 256, 1, 64, 64, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_0, 256, false, true).",
+  "quotes": [
+   "+ return ggml_cuda_mmq_config(GGML_TYPE_COUNT, 256, 1, 64, 64, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_0, 256, false, true);"
+  ]
+ },
+ "e19#0": {
+  "entry": "e19",
+  "claim_index": 0,
+  "claim": "The patch adds a condition returning true for type == GGML_TYPE_IQ4_NL.",
+  "quotes": [
+   "+ type == GGML_TYPE_IQ4_NL) { return true; }"
+  ]
+ },
+ "e21#1": {
+  "entry": "e21",
+  "claim_index": 1,
+  "claim": "A comment states GGML_TYPE_COUNT means \"inherit the GPU type\", so behavior is unchanged when -ctk-cpu/-ctv-cpu are not set.",
+  "quotes": [
+   "// Resolve CPU-layer KV type sentinel: GGML_TYPE_COUNT means \"inherit the + // GPU type\", so behavior is unchanged when -ctk-cpu/-ctv-cpu are not set."
+  ]
+ },
+ "e21#4": {
+  "entry": "e21",
+  "claim_index": 4,
+  "claim": "The hybrid memory passes GGML_TYPE_COUNT for type_k_cpu, with the comment 'hybrid inherits attn type (no per-layer split)'.",
+  "quotes": [
+   "GGML_TYPE_COUNT, // type_k_cpu: hybrid inherits attn type (no per-layer split)"
+  ]
+ },
+ "e21#5": {
+  "entry": "e21",
+  "claim_index": 5,
+  "claim": "The kv_mla (DSA) and kv_swa (iSWA) llama_kv_cache constructions also pass GGML_TYPE_COUNT, GGML_TYPE_COUNT after type_k, type_v.",
+  "quotes": [
+   "kv_mla = std::make_unique<llama_kv_cache>( - model, model.hparams, type_k, type_v, + model, model.hparams, type_k, type_v, GGML_TYPE_COUNT, GGML_TYPE_COUNT,",
+   "kv_swa = std::make_unique<llama_kv_cache>( - model, hparams, type_k, type_v, + model, hparams, type_k, type_v, GGML_TYPE_COUNT, GGML_TYPE_COUNT,"
+  ]
+ },
+ "e22#2": {
+  "entry": "e22",
+  "claim_index": 2,
+  "claim": "The listing includes a file named patch_ssm_scan_wave64.py.",
+  "quotes": [
+   "patch_ssm_scan_wave64.py patch_ssm_scan_wave64.py View all files"
+  ]
+ },
+ "e23#0": {
+  "entry": "e23",
+  "claim_index": 0,
+  "claim": "bf16 KV holds 902,160 tokens (cannot fit 1M), while turboquant_4bit_nc holds 2,790,992 tokens (3.09x), fitting a 1M context.",
+  "quotes": [
+   "| KV dtype | GPU KV cache | Longest single context | |---|---:|---| | `bf16` (today) | **902,160 tokens** | fits 256K comfortably; **cannot fit 1M** | | `turboquant_4bit_nc` | **2,790,992 tokens** | 3.09× — fits a 1M context with room to spare |"
+  ]
+ },
+ "e23#1": {
+  "entry": "e23",
+  "claim_index": 1,
+  "claim": "k8v4 compresses 2.6x and 4bit_nc compresses 3.8x; they move different amounts of KV yet perform identically, 119.45 vs 119.16 tok/s, 0.2% apart.",
+  "quotes": [
+   "`k8v4` compresses 2.6×. `4bit_nc` compresses 3.8×. They move **different amounts of KV** and they perform **identically** — 119.45 vs 119.16 tok/s, 0.2% apart"
+  ]
+ },
+ "e23#4": {
+  "entry": "e23",
+  "claim_index": 4,
+  "claim": "The probe prompt is about twenty tokens with n_predict 96, so the -3.8% was measured against an essentially empty KV cache.",
+  "quotes": [
+   "The actual probe prompt is about twenty tokens with `n_predict 96`. So that −3.8% was measured against an essentially **empty KV cache**."
+  ]
+ },
+ "e23#7": {
+  "entry": "e23",
+  "claim_index": 7,
+  "claim": "q8_0/q4_1 and q4_0/q4_1 differ only in K precision, and the 4-bit-K arm is slightly faster (39.88 vs 35.07).",
+  "quotes": [
+   "`q8_0`/`q4_1` and `q4_0`/`q4_1` differ *only* in K precision, and the 4-bit-K arm is slightly **faster** (39.88 vs 35.07)."
+  ]
+ },
+ "e23#9": {
+  "entry": "e23",
+  "claim_index": 9,
+  "claim": "In the KV config table, q8_0/q8_0 (production) uses 49,063 MiB total VRAM, saving 509 MiB (1.0%) vs f16/f16 (49,572 MiB), with a decode cost at 130K of -36%.",
+  "quotes": [
+   "| KV config | total VRAM | saved vs f16 | decode cost at 130K | |---|---:|---:|---:| | `f16`/`f16` | 49,572 MiB | — | — | | `q8_0`/`q8_0` (production) | 49,063 MiB | **509 MiB (1.0%)** | **−36%** |"
+  ]
+ },
+ "e23#10": {
+  "entry": "e23",
+  "claim_index": 10,
+  "claim": "On llama.cpp with the production Coder-Next 80B Q4_K_M (131,040 MiB total, both cards summed), a 1,048,576-token context uses 80,267 MiB total VRAM with 50 GB free.",
+  "quotes": [
+   "Direct VRAM measurement on llama.cpp with the production Coder-Next 80B Q4_K_M, both cards summed, of 131,040 MiB total: | context | total VRAM | free | |---:|---:|---:| | 65,536 | 49,572 MiB | 78 GB | | 196,608 | 53,664 MiB | 77 GB | | 262,144 | 55,710 MiB | 75 GB | | **1,048,576** | **80,267 MiB** | **50 GB** |"
+  ]
+ },
+ "e23#11": {
+  "entry": "e23",
+  "claim_index": 11,
+  "claim": "At depth 1,000,000 decode reaches 27.47 tok/s, 0.360x of the d=8,192 rate (76.41 tok/s).",
+  "quotes": [
+   "| depth | tok/s | vs d=8,192 | round | |---:|---:|---:|---| | 8,192 | 76.41 | 1.000× | 70 | | 32,768 | 71.95 | 0.942× | 70 | | 65,536 | 69.16 | 0.905× | 70 | | 98,304 | 64.99 | 0.851× | 70 | | 130,000 | 62.89 | 0.823× | 70 | | 262,144 | 52.72 | 0.690× | 72 | | 524,288 | 40.55 | 0.531× | 71 | | **1,000,000** | **27.47** | **0.360×** | 71 |"
+  ]
+ },
+ "e24#4": {
+  "entry": "e24",
+  "claim_index": 4,
+  "claim": "Measured 113 GB/s of 1170 (10%) and VALU 15.5/cyc of ~104 (15%): neither bandwidth- nor compute-bound.",
+  "quotes": [
+   "113 GB/s of 1170 (10%), VALU 15.5/cyc of ~104 (15%). Neither bandwidth- nor compute-bound"
+  ]
+ },
+ "e24#5": {
+  "entry": "e24",
+  "claim_index": 5,
+  "claim": "Across rounds 69/71/76 roughly half of long-depth runs faulted or returned degraded numbers, flagged as an unquantified production risk.",
+  "quotes": [
+   "UNQUANTIFIED PRODUCTION RISK. Across rounds 69/71/76 roughly half of long-depth runs faulted or returned degraded numbers, recurring from an idle card"
+  ]
+ },
+ "e24#9": {
+  "entry": "e24",
+  "claim_index": 9,
+  "claim": "Every block_size > 64 was wrong by order 1 on gfx90a (128 -> 1.13, 256 -> 1.56, 512 -> 2.82, 784 -> 3.45, 1024 -> 5.02 max rel vs float32).",
+  "quotes": [
+   "Every block_size > 64 was wrong by order 1 on gfx90a: 128 -> 1.13, 256 -> 1.56, 512 -> 2.82, 784 -> 3.45, 1024 -> 5.02 max rel vs float32"
+  ]
+ },
+ "e33#2": {
+  "entry": "e33",
+  "claim_index": 2,
+  "claim": "In a sample of 104 million Ubuntu-package instructions, each taken alone in 64-bit mode, more than one result was found for 9% under manual and at most 0.011% on a named family; the sample leaves out system, far, I/O and segment-prefixed forms, and up to 1.4% of it never completed or was stuck.",
+  "quotes": [
+   "In a sample of 104 million instructions from Ubuntu packages, each taken alone in 64-bit mode, we found more than one result for 9% under `manual` and for at most 0.011% on a named family. The sample leaves out system, far, I/O and segment-prefixed forms, and up to 1.4% of it never completed or was stuck."
+  ]
+ },
+ "d10#0": {
+  "entry": "d10",
+  "claim_index": 0,
+  "claim": "The paper reports a model with cross-validated R^2 = 0.373 using the Intelligence Index and 0.413 using the task-grounded Agentic Capability Index (ACI).",
+  "quotes": [
+   "Using the Intelligence Index as the capability metric, the model achieves R train 2 = 0.463 R^{2}_{\\text{train}}=0.463 , R CV 2 = 0.373 R^{2}_{\\text{CV}}=0.373 ( ± 0.170 \\pm 0.170 SD). Replacing the Intelligence Index with the task-grounded Agentic Capability Index (ACI), defined as each model’s mean single-agent performance across all six benchmarks (correlation with Intelligence Index: r = 0.45 r=0.45 ), improves model fit to R train 2 = 0.481 R^{2}_{\\text{train}}=0.481 , R CV 2 = 0.413 R^{2}_{\\text{CV}}=0.413 ( ± 0.130 \\pm 0.130 SD), AIC = − 244.8"
+  ]
+ },
+ "d10#1": {
+  "entry": "d10",
+  "claim_index": 1,
+  "claim": "A capability ceiling (beta = -0.236, p = 0.004): tasks where single-agent performance exceeds 45% accuracy see negative returns from more agents; the decision boundary is 0.170 standardized, about 0.45 raw.",
+  "quotes": [
+   "Second, a capability ceiling ( β = − 0.236 \\beta{=}{-}0.236 , p = 0.004 p{=}0.004 ): tasks where single-agent performance already exceeds 45% accuracy experience negative returns from additional agents, as coordination costs exceed diminishing improvement potential.",
+   "Quantitatively, the decision boundary between single-agent and multi-agent is: P SA ∗ = − β ^ 4 β ^ 17 ≈ 0.040 0.236 = 0.170 (in standardized units) , P_{\\text{SA}}^{*}=-\\frac{\\hat{\\beta}_{4}}{\\hat{\\beta}_{17}}\\approx\\frac{0.040}{0.236}=0.170\\quad\\text{(in standardized units)}, corresponding to raw performance ≈ 0.45 \\approx 0.45 after denormalization."
+  ]
+ },
+ "d10#2": {
+  "entry": "d10",
+  "claim_index": 2,
+  "claim": "Table 14 shows baseline_x_agents with naive p 0.004 and cluster-robust p 0.105 (status Inflated), while single_agent_baseline (naive 0.001, robust 0.004) survives.",
+  "quotes": [
+   "Table 14: Naive vs. cluster-robust p p -values for key predictors (6-benchmark model, N = 260 N=260 , G = 6 G=6 clusters). Predictors varying at the dataset level show substantial SE inflation under cluster-robust inference. Predictor Naive p p Robust p p Status single_agent_baseline 0.001 0.004 Survives error_x_baseline 0.022 0.030 Survives log_tools < < 0.001 0.172 Inflated intelligence_centered 0.008 0.059 Inflated efficiency_x_tools 0.002 0.205 Inflated baseline_x_agents 0.004 0.105 Inflated"
+  ]
+ },
+ "d10#3": {
+  "entry": "d10",
+  "claim_index": 3,
+  "claim": "Error amplification: Independent architectures propagate errors to 17.2x baseline (95% CI [14.3, 20.1]); Centralized contains it to 4.4x ([3.8, 5.0]).",
+  "quotes": [
+   "Error amplification analysis confirms: Independent architectures propagate errors to 17.2 × \\times baseline ( 95 % 95\\% CI: [ 14.3 , 20.1 ] [14.3,20.1] ; no correction mechanisms), while Centralized contains to 4.4 × \\times ( [ 3.8 , 5.0 ] [3.8,5.0] ) through supervised aggregation."
+  ]
+ },
+ "d10#4": {
+  "entry": "d10",
+  "claim_index": 4,
+  "claim": "The two error metrics differ in absolute magnitude: A_e^task ~ 1.1-1.3 versus A_e^trace ~ 4-17.",
+  "quotes": [
+   "Both metrics consistently show that architectures with verification mechanisms contain errors more effectively than independent coordination, though they differ in absolute magnitude ( A e task ≈ 1.1 A_{e}^{\\text{task}}\\approx 1.1 – 1.3 1.3 vs. A e trace ≈ 4 A_{e}^{\\text{trace}}\\approx 4 – 17 17 ) because they capture complementary aspects of error dynamics."
+  ]
+ },
+ "d10#6": {
+  "entry": "d10",
+  "claim_index": 6,
+  "claim": "PlanCraft shows universal degradation across multi-agent architectures vs SAS 0.568: Hybrid -39.1%, Decentralized -41.5%, Centralized -50.3%, Independent -70.0%.",
+  "quotes": [
+   "Critically, PlanCraft exhibits universal performance degradation across all multi-agent architectures. Centralized declines to − 50.3 -50.3 % (0.282 vs. SAS 0.568), Decentralized to − 41.5 -41.5 % (0.332), Hybrid to − 39.1 -39.1 % (0.346), and Independent to − 70.0 -70.0 % (0.170)."
+  ]
+ },
+ "d10#7": {
+  "entry": "d10",
+  "claim_index": 7,
+  "claim": "The fitted turn power law is T = 2.72 x (n+0.5)^1.724 (R^2 = 0.974); the paper states that under fixed computational budgets per-agent reasoning becomes prohibitively thin beyond 3-4 agents, a hard resource ceiling.",
+  "quotes": [
+   "T = 2.72 × ( n + 0.5 ) 1.724 , R 2 = 0.974 , 95 % ​ CI on exponent : [ 1.685 , 1.763 ] , p < 0.001 .",
+   "The implication is clear: under fixed computational budgets, per-agent reasoning capacity becomes prohibitively thin beyond 3–4 agents, creating a hard resource ceiling where communication cost dominates reasoning capability."
+  ]
+ },
+ "d10#10": {
+  "entry": "d10",
+  "claim_index": 10,
+  "claim": "Coordination overhead is defined as O = (T_MAS - T_SAS)/T_SAS x 100%, capturing computational cost.",
+  "quotes": [
+   "Coordination overhead O = ( T MAS − T SAS ) / T SAS × 100 % O=(T_{\\text{MAS}}-T_{\\text{SAS}})/T_{\\text{SAS}}\\times 100\\% : captures computational cost"
+  ]
+ },
+ "d10#12": {
+  "entry": "d10",
+  "claim_index": 12,
+  "claim": "Aggregated across all six benchmarks and architectures, the mean MAS improvement is -0.3% (95% CI -58.7% to +77.2%, sigma 37.5%).",
+  "quotes": [
+   "Aggregating across all six benchmarks and architectures, the overall mean MAS improvement is − 0.3 -0.3 % (95% CI: [ − 58.7 -58.7 %, + 77.2 +77.2 %]), reflecting substantial performance heterogeneity with high variance ( σ = 37.5 \\sigma=37.5 %)."
+  ]
+ },
+ "d10#15": {
+  "entry": "d10",
+  "claim_index": 15,
+  "claim": "The equation systematically over-predicts Hybrid performance (mean error +37.0%), with calibration reasonable for Centralized (+3.0%) and Decentralized (+8.8%).",
+  "quotes": [
+   "The equation systematically over-predicts Hybrid performance (mean error + 37.0 % +37.0\\% ) while achieving reasonable calibration for Centralized (mean error + 3.0 % +3.0\\% ) and Decentralized (signed mean error + 8.8 % +8.8\\% )."
+  ]
+ },
+ "d10#16": {
+  "entry": "d10",
+  "claim_index": 16,
+  "claim": "Three LLM families are evaluated, spanning Intelligence Index 42 to 71: OpenAI GPT-5-nano/mini/GPT-5; Google Gemini-2.0 Flash, 2.5 Flash, 2.5 Pro; Anthropic Claude Sonnet 3.7, 4, 4.5.",
+  "quotes": [
+   "We evaluate three LLM families across multiple model sizes, spanning externally standardized Intelligence Index values from 42 to 71 (a composite capability score integrating reasoning, coding, and knowledge benchmarks; see Appendix A ): • OpenAI: GPT-5-nano, GPT-5-mini, GPT-5 • Google: Gemini-2.0 Flash, Gemini-2.5 Flash, Gemini-2.5 Pro • Anthropic: Claude Sonnet 3.7, Claude Sonnet 4, Claude Sonnet 4.5"
+  ]
+ },
+ "d10#17": {
+  "entry": "d10",
+  "claim_index": 17,
+  "claim": "Bootstrap 95% CIs have typical widths of about +/-20 percentage points per cell, and individual pairwise comparisons are underpowered at n = 20.",
+  "quotes": [
+   "Bootstrap 95% confidence intervals (10,000 resamples) yield typical widths of ± \\pm 20 percentage points per cell; while individual pairwise comparisons are underpowered at n = 20 n=20"
+  ]
+ },
+ "d12#0": {
+  "entry": "d12",
+  "claim_index": 0,
+  "claim": "MAST-Data comprises 1642 annotated traces from seven popular MAS frameworks.",
+  "quotes": [
+   "Leveraging our validated MAST and LLM annotator, we expand data collection to construct MAST-Data , comprising 1642 annotated traces from seven popular MAS frameworks"
+  ]
+ },
+ "d12#1": {
+  "entry": "d12",
+  "claim_index": 1,
+  "claim": "Three rounds of inter-annotator agreement (about 10 hours resolving disagreements) achieved an average Cohen's kappa of 0.88 in the final rounds.",
+  "quotes": [
+   "We conduct three such rounds of IAA, requiring about 10 hours in total solely for resolving disagreements, not including the annotation time itself. We measure agreement using Cohen’s Kappa score, achieving a strong average of κ = 0.88 \\kappa=0.88{} in the final rounds."
+  ]
+ },
+ "d12#3": {
+  "entry": "d12",
+  "claim_index": 3,
+  "claim": "An additional human IAA round on out-of-domain traces using the finalized MAST yields Cohen's kappa of 0.79.",
+  "quotes": [
+   "An additional human IAA round on these out-of-domain traces using the finalized MAST yields a strong Cohen’s Kappa score of 0.79"
+  ]
+ },
+ "d12#6": {
+  "entry": "d12",
+  "claim_index": 6,
+  "claim": "Adding a high-level task objective verification step to ChatDev yields a +15.6% improvement in task success on ProgramDev.",
+  "quotes": [
+   "We demonstrate this in an intervention study where adding a high-level task objective verification step to ChatDev yields a +15.6% improvement in task success on ProgramDev (details in Appendix H )."
+  ]
+ },
+ "d12#7": {
+  "entry": "d12",
+  "claim_index": 7,
+  "claim": "A Wilcoxon test returned p = 0.4, indicating the small gain is not statistically significant.",
+  "quotes": [
+   "A Wilcoxon test returned a p-value of 0.4, indicating the small gain is not statistically significant."
+  ]
+ },
+ "d12#9": {
+  "entry": "d12",
+  "claim_index": 9,
+  "claim": "Failure modes 1.5 (Unaware of Termination Conditions) and 2.4 (Information Withholding) appear almost exclusively in failed runs.",
+  "quotes": [
+   "Certain failures, such as 1.5 Unaware of Termination Conditions and 2.4 Information Withholding, appear almost exclusively in failed runs, suggesting they are critical bugs that are highly likely to derail the task."
+  ]
+ },
+ "d12#10": {
+  "entry": "d12",
+  "claim_index": 10,
+  "claim": "In Table 6 (400 traces, open-source models), Qwen ChatDev shows FM-1.3 in 96 and FM-1.5 in 94 traces; Qwen MetaGPT shows 35 and 3.",
+  "quotes": [
+   "Table 6: Failure Mode Occurrences in 400 Traces with Open-Source Models. Results are grouped by model family (Qwen vs. CodeLlama) and development framework (ChatDev vs. MetaGPT). Failure Mode Qwen CodeLlama ChatDev MetaGPT ChatDev MetaGPT 1.1 35 12 76 94 1.2 4 1 45 12 1.3 96 35 97 99 1.4 1 0 46 23 1.5 94 3 97 76"
+  ]
+ },
+ "d12#11": {
+  "entry": "d12",
+  "claim_index": 11,
+  "claim": "In Table 6, for the Qwen columns, MetaGPT shows FM-3.1 47, FM-3.2 51, FM-3.3 32, versus ChatDev 1, 16, 12.",
+  "quotes": [
+   "3.1 1 47 25 26 3.2 16 51 67 55 3.3 12 32 69 56",
+   "Table 6: Failure Mode Occurrences in 400 Traces with Open-Source Models. Results are grouped by model family (Qwen vs. CodeLlama) and development framework (ChatDev vs. MetaGPT). Failure Mode Qwen CodeLlama ChatDev MetaGPT ChatDev MetaGPT"
+  ]
+ },
+ "d12#13": {
+  "entry": "d12",
+  "claim_index": 13,
+  "claim": "MAST-Data failure frequencies include step repetitions (FM-1.3) 15.7%, not recognizing task completion (FM-1.5) 12.4%, and failing to follow task requirements (FM-1.1) 11.8%.",
+  "quotes": [
+   "These include failing to follow task requirements (FM-1.1, 11.8%) or agent roles (FM-1.2, 1.5%), step repetitions (FM-1.3, 15.7%), context loss (FM-1.4, 2.80%), or not recognizing task completion (FM-1.5, 12.4%)."
+  ]
+ },
+ "d09#0": {
+  "entry": "d09",
+  "claim_index": 0,
+  "claim": "Morphik estimates that finetuning and routing brought inference cost down from 11.85¢ to 3.77¢ per invoice, a ~68% reduction.",
+  "quotes": [
+   "we estimate that finetuning and routing brought our inference cost down from 11.85¢ to 3.77¢ per invoice , a ~68% reduction ."
+  ]
+ },
+ "d09#3": {
+  "entry": "d09",
+  "claim_index": 3,
+  "claim": "Approval rose from 74.3% (411/553) for Qwen3.5-4B Base to 85.4% (472/553) Finetuned, versus Sonnet 4.6 single run 88.2% (488/553) and Qwen3.8-Max best of 5 87.9% (486/553).",
+  "quotes": [
+   "Qwen3.5-4B Base model 74.3% 411/553 Qwen3.5-4B Finetuned 85.4% 472/553 Sonnet 4.6 Single run 88.2% 488/553 Qwen3.8-Max Best of 5 87.9% 486/553"
+  ]
+ },
+ "d09#7": {
+  "entry": "d09",
+  "claim_index": 7,
+  "claim": "513 votes were used to train a gradient-boosted tree classifier with 24 inputs (including lowest confidence across line items and how often the customer used the selected accounts for the vendor) that predicts the vote from the invoice, vendor history and first answer; the 4B model is now run once.",
+  "quotes": [
+   "So we used 513 of these votes to train a gradient-boosted tree classifier. It predicts the vote from the invoice, the vendor’s history and the first answer. 4 We now run the 4B model once. 4 We trained the classifier on votes from November 25–December 2. Two of its 24 inputs are the lowest confidence across line items and how often the customer has used the selected accounts for this vendor."
+  ]
+ }
+}

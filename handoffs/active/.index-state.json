@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 193
+      "open": 194
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,25 +16,25 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-16",
-      "open": 76
+      "open": 77
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
       "handoffs": 1,
       "oldest_advance": "2026-12-15",
-      "open": 15
+      "open": 16
     },
     "routing-and-optimization-index.md": {
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 220
+      "open": 221
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 72
+      "open": 73
     }
   },
   "duplicates": {},
@@ -109,12 +109,12 @@
       "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -123,11 +123,11 @@
           "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 7,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
@@ -139,7 +139,7 @@
             "kind": "ticked",
             "sha": "81d46af6bc5185f4fc0d1badb5499699dac6a13e",
             "text": "[non-inference] Fold the noisy-incumbent warning (`intake-4249`) into bounded manual kernel rece\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -207,7 +207,7 @@
             "title": "[non-inference] Fold the noisy-incumbent warning (`intake-4249`) into bounded manual kernel rece\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -344,12 +344,12 @@
       "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 0,
         "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -358,11 +358,11 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 0,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 5,
         "open_followup_backed": 42,
         "open_intake_backed": 10,
@@ -374,7 +374,7 @@
             "kind": "ticked",
             "sha": "1e599e6f337caf9520fe9432911b797c39be875f",
             "text": "[non-inference] Extend existing AutoPilot trial/journal analysis (`intake-4249`, `intake-4251`) \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -383,7 +383,7 @@
             "kind": "ticked",
             "sha": "1e599e6f337caf9520fe9432911b797c39be875f",
             "text": "[non-inference] Map one residual failure onto an existing Wave BI/BJ or `MemRL` boundary (`Ancho\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-16",
@@ -453,7 +453,7 @@
             "title": "[non-inference] Extend existing AutoPilot trial/journal analysis (`intake-4249`, `intake-4251`) \u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -464,7 +464,7 @@
             "title": "[non-inference] Map one residual failure onto an existing Wave BI/BJ or `MemRL` boundary (`Ancho\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -643,12 +643,12 @@
       "closed": 8,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -657,11 +657,11 @@
           "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 7,
         "open_followup_backed": 5,
         "open_intake_backed": 3,
@@ -673,7 +673,7 @@
             "kind": "ticked",
             "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
             "text": "[non-inference] Before implementing any RL or distillation comparator (`intake-4256`), reconcile\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -733,7 +733,7 @@
             "title": "[non-inference] Run a bounded closed-form centered orthogonal Procrustes factual-recall screen (\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -744,7 +744,7 @@
             "title": "[non-inference] Before implementing any RL or distillation comparator (`intake-4256`), reconcile\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -1039,12 +1039,12 @@
       "closed_in_file": 119,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1053,11 +1053,11 @@
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 6,
         "open_intake_backed": 7,
@@ -1069,7 +1069,7 @@
             "kind": "ticked",
             "sha": "a78642d5a081466ed7dec3cb1e984732b2925e27",
             "text": "[non-inference] Adopt conditional-memory audit patterns from `CHORUS` (`intake-4266`, reusing ex\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -1105,7 +1105,7 @@
             "title": "[non-inference] Adopt conditional-memory audit patterns from `CHORUS` (`intake-4266`, reusing ex\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -1194,12 +1194,12 @@
       "closed_in_file": 49,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1208,11 +1208,11 @@
           "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 12,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
@@ -1224,7 +1224,7 @@
             "kind": "ticked",
             "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
             "text": "[non-inference] Add a refinement-versus-composition task-type split to the existing TTC adoption\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -1301,7 +1301,7 @@
             "title": "[non-inference] Add a refinement-versus-composition task-type split to the existing TTC adoption\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -1365,12 +1365,12 @@
       "closed_in_file": 91,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 0,
         "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1379,14 +1379,14 @@
           "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 0,
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 56,
-        "open_intake_backed": 13,
+        "open_intake_backed": 14,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -1395,7 +1395,7 @@
             "kind": "ticked",
             "sha": "1e599e6f337caf9520fe9432911b797c39be875f",
             "text": "[non-inference] Reuse existing in-REPL stubs, `CALL`, `search_tools`/`describe_tool`, and `REPL-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -1404,7 +1404,7 @@
             "kind": "ticked",
             "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
             "text": "[non-inference] Add residual-cohort discovery and cited-event primary model-versus-harness label\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -1413,7 +1413,7 @@
             "kind": "ticked",
             "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
             "text": "[non-inference] Run a zero-training evidence-first worker-message audit reusing existing `worker\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -1484,7 +1484,7 @@
             "title": "[non-inference] Add residual-cohort discovery and cited-event primary model-versus-harness label\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -1496,7 +1496,7 @@
             "title": "[non-inference] Reuse existing in-REPL stubs, `CALL`, `search_tools`/`describe_tool`, and `REPL-\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -1507,7 +1507,7 @@
             "title": "[non-inference] Run a zero-training evidence-first worker-message audit reusing existing `worker\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -1525,7 +1525,7 @@
       },
       "last_advanced": "2026-12-18",
       "needs_owner": 1,
-      "open": 68,
+      "open": 69,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1537,7 +1537,7 @@
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 440
+      "total": 441
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
@@ -1564,10 +1564,10 @@
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 9,
         "open_followup_backed": 11,
-        "open_intake_backed": 7,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-13",
@@ -1635,7 +1635,7 @@
             "title": "[inference] When next touching `ggml-cuda/topk-moe.cu:201-204` on the experimental v14 branch, p\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -1646,7 +1646,7 @@
             "title": "[inference] Plan an experimental `lfm3` architecture forward-port (required upstream `b12128+`; \u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -1662,7 +1662,7 @@
         ]
       },
       "last_advanced": "2026-12-13",
-      "open": 18,
+      "open": 19,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1671,7 +1671,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 398
+      "total": 399
     },
     "knowledge-pipelines.md": {
       "archived_closed": 149,
@@ -1747,7 +1747,7 @@
         "intake_48h": 0,
         "intake_7d": 5,
         "open_followup_backed": 15,
-        "open_intake_backed": 5,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -1873,7 +1873,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 20,
+      "open": 21,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1882,7 +1882,7 @@
       },
       "row_id": "RTG-58",
       "state": "active",
-      "total": 584
+      "total": 585
     },
     "long-context-program.md": {
       "archived_closed": 138,
@@ -2115,12 +2115,12 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2129,14 +2129,14 @@
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 19,
-        "open_intake_backed": 10,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -2154,7 +2154,7 @@
             "kind": "ticked",
             "sha": "a78642d5a081466ed7dec3cb1e984732b2925e27",
             "text": "[non-inference] Preserve the **PRIMARY `graphene-root` `LFM3-1.7B` upgrade carryover** (`intake-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -2188,7 +2188,7 @@
             "title": "[non-inference] Preserve the **PRIMARY `graphene-root` `LFM3-1.7B` upgrade carryover** (`intake-\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -2206,7 +2206,7 @@
         ]
       },
       "last_advanced": "2026-12-18",
-      "open": 28,
+      "open": 29,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2218,7 +2218,7 @@
       },
       "row_id": "EVL-02",
       "state": "active",
-      "total": 195
+      "total": 196
     },
     "numa-placement-and-contention.md": {
       "archived_closed": 248,
@@ -2310,7 +2310,7 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 6,
         "open_intake_backed": 6,
@@ -2357,7 +2357,7 @@
             "title": "[inference] Run our own KLD comparator (vs BF16 with alternating A/A floor) for the **MTP-capabl\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-16",
@@ -2428,7 +2428,7 @@
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 12,
-        "open_intake_backed": 3,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -2455,7 +2455,7 @@
       },
       "last_advanced": "2026-12-15",
       "needs_owner": 15,
-      "open": 15,
+      "open": 16,
       "owner_index": "reviewer-control-plane-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2464,7 +2464,7 @@
       },
       "row_id": "REV-02",
       "state": "active",
-      "total": 132
+      "total": 133
     },
     "routing-program.md": {
       "archived_closed": 185,
@@ -2473,12 +2473,12 @@
       "closed_in_file": 30,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2487,11 +2487,11 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 5,
+        "intake_48h": 4,
         "intake_7d": 10,
         "open_followup_backed": 35,
         "open_intake_backed": 13,
@@ -2521,7 +2521,7 @@
             "kind": "ticked",
             "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
             "text": "[non-inference] Building on landed `SKILLBANK-ICSL-PRUNE-COUNTERS-1` (`intake-4205`, `intake-420\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -2637,7 +2637,7 @@
             "title": "[non-inference] Building on landed `SKILLBANK-ICSL-PRUNE-COUNTERS-1` (`intake-4205`, `intake-420\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2794,7 +2794,7 @@
         "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 27,
         "open_intake_backed": 14,
@@ -2833,7 +2833,7 @@
             "title": "[non-inference] Run a dry-run-only paired macOS voice+screen probe wiring **`Freefall`** (MIT, p\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",

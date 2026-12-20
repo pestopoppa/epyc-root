@@ -1,0 +1,23 @@
+{
+  "waivers": [
+    {
+      "issue_id": "PARTIAL_ASSIGNED_FULL:d18",
+      "rule_id": "PARTIAL_ASSIGNED_FULL",
+      "entry_id": "d18",
+      "source_sha256": "1e7c34c5a4d69bd1cf0b669c156dd61af5a85e94d4fa3cb3184aa6e8eb97fb5e",
+      "scope": "inline quarantined X-thread distillation (stage1-unverified); no external full artifact exists",
+      "reason_code": "approved_narrow_partial",
+      "evidence": [
+        {
+          "path": "text/d18.txt",
+          "sha256": "1e7c34c5a4d69bd1cf0b669c156dd61af5a85e94d4fa3cb3184aa6e8eb97fb5e",
+          "locator": "lines 1-3",
+          "expected": "Locator: inline:operator-paste-2026-12-20-buzz-orchestration"
+        }
+      ],
+      "excluded_claim_indices": [],
+      "resolution_predicate": "d18 remains strictly stage1-unverified with zero unverified numbers promoted as local evidence",
+      "recheck_condition": "Re-read in FULL if @writesdavid publishes an external archival article URL"
+    }
+  ]
+}
