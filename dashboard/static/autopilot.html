@@ -316,13 +316,14 @@
     <div id="pareto-policy" class="policy"><span class="muted">loading objective policy…</span></div>
     <div class="grid">
       <div>
-        <p class="chart-title" id="scatter-title">frontier scatter</p>
+        <p class="chart-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span id="scatter-title">frontier scatter</span><span id="scatter-solo-switch" class="tier-switch" style="margin-left:0" role="tablist" aria-label="solo model reference lines"></span></p>
         <svg class="chart" id="chart-scatter" viewBox="0 0 640 340" role="img" aria-label="quality versus speed scatter"></svg>
         <div class="legend">
           <span><i style="background:var(--frontier)"></i>active frontier</span>
           <span><i style="background:none;border:1.5px dashed #8b949e;width:12px;height:0;vertical-align:middle"></i>prior / tier ref frontier</span>
           <span><i style="background:#7d8590;opacity:.72"></i>prior cohort</span>
           <span><i style="background:var(--dominated);opacity:.32"></i>observational (excl.)</span>
+          <span title="Dashed solo-model quality (official HF card est.) and live 1x speed reference lines"><i style="background:none;border:1.5px dashed #f87171;width:12px;height:0;vertical-align:middle"></i>solo model refs (est.)</span>
           <span id="scatter-note" class="muted"></span>
         </div>
       </div>
@@ -1031,10 +1032,15 @@ function tickFmt(v){
 
 const TIER_COLORS = {'1':'#60a5fa', '2':'#f59e0b', '3':'#a78bfa'};
 const TIER_NAMES = {'1':'T1 (Fast)', '2':'T2 (Deep)', '3':'T3 (Full)'};
-let paretoLast = null, paretoTier = null, paretoScope = 'current', hvT1Mode = 'off';
+let paretoLast = null, paretoTier = null, paretoScope = 'current', hvT1Mode = 'off', soloRefsOn = true;
 try {
   const _m = localStorage.getItem('autopilot_hv_t1_mode');
   if (_m === 'off' || _m === 'pct' || _m === 'raw') hvT1Mode = _m;
+} catch(e){}
+try {
+  const _sr = localStorage.getItem('autopilot_solo_refs');
+  if (_sr === 'off') soloRefsOn = false;
+  else if (_sr === 'on') soloRefsOn = true;
 } catch(e){}
 try { paretoTier = localStorage.getItem('autopilot_pareto_tier'); } catch(e){}
 try {
@@ -1110,6 +1116,18 @@ function renderScopeSwitch(){
   box.innerHTML = opts.map(o => '<button type="button" data-scope="' + o[0] + '"' +
     (o[0] === paretoScope ? ' class="on" aria-selected="true"' : '') + '>' + o[1] + '</button>').join('');
   box.querySelectorAll('button').forEach(b => b.onclick = () => setParetoScope(b.dataset.scope));
+}
+function renderSoloSwitch(){
+  const box = $('#scatter-solo-switch'); if (!box) return;
+  const opts = [['on', 'Solo refs: ON'], ['off', 'OFF']];
+  const cur = soloRefsOn ? 'on' : 'off';
+  box.innerHTML = opts.map(o => '<button type="button" data-solo="' + o[0] + '"' +
+    (o[0] === cur ? ' class="on" aria-selected="true"' : '') + '>' + o[1] + '</button>').join('');
+  box.querySelectorAll('button').forEach(b => b.onclick = () => {
+    soloRefsOn = b.dataset.solo === 'on';
+    try { localStorage.setItem('autopilot_solo_refs', soloRefsOn ? 'on' : 'off'); } catch(e){}
+    if (paretoLast) renderPareto(paretoLast);
+  });
 }
 function renderHvT1Switch(d){
   const box = $('#hv-t1-switch'); if (!box) return;
@@ -1298,12 +1316,35 @@ function buildCohortOverlay(pareto, sel){
   return {segments, boundaries, refFrontiers, curRot};
 }
 
+// Solo-model reference thresholds (declarative; swap est. -> measured when UFH-13 solo receipts land).
+// Quality anchored to official HF model cards (6 shared benchmarks: DeepSWE 1.1, NL2Repo, TB-4.1,
+// APEX Agents 1.1, AutomationBench-AA, GPQA Diamond) + live stack slice weighting on 0..3.0 scale;
+// speed = empirical 1x live-stack per-route latency across T1798/T1801/T1804/T1810.
+const SOLO_MODEL_REFS = [
+  {
+    id: 'ds41f', label: 'DS41F', role: 'architect (:8074)',
+    q: 2.35, qph: 15, color: '#f87171', qDy: -4,
+    basis: 'est. (~78%): HF 1214/1017 6-bench mean >=71.6% (+15 pp vs Qwen; TB-4.1 61.1, SimpleQA 42.3%); speed = live 1x ~245s/q'
+  },
+  {
+    id: 'q38fn', label: 'Q38FN', role: 'specialist (:8083)',
+    q: 1.92, qph: 110, color: '#2dd4bf', qDy: -4,
+    basis: 'est. (~64%): HF 6-bench mean 56.6% (GPQA 91.7%, FrontierCode 27.1%, DeepSWE 58.7%); speed = live 1x ~33s/q'
+  },
+  {
+    id: 'qwen4', label: 'Qwen4-35B', role: 'worker (:8070)',
+    q: 1.85, qph: 450, color: '#facc15', qDy: 10,
+    basis: 'est. (~62%): HF 6-bench mean 56.4% (DeepSWE 61.8%, NL2Repo 51.7%, GPQA 86.9%) + live slice mix; speed = live 1x ~8s/q (4x parallel ~1200+ q/h)'
+  }
+];
+
 function drawScatter(svg, pareto){
   svg.innerHTML = '';
   const W = 640, H = 340, pad = {l:52, r:14, t:12, b:46};
   const axes = Array.isArray(pareto.objective_axes) ? pareto.objective_axes : [];
   const axQ = axes.find(a => a.key === 'quality') || {index:0, label:'quality'};
   const axR = axes.find(a => a.key === 'rate' || a.key === 'speed') || {index:1, label:'speed'};
+  const isQph = (axR.key === 'rate') || /hour|q\/h/i.test(axR.label || '');
   const sel = tierSel(pareto);
   const front = tierFronts(pareto, sel);
   const dom = tierDom(pareto, sel);
@@ -1316,9 +1357,18 @@ function drawScatter(svg, pareto){
 
   let x0 = Math.min(...good.map(p => p.x)), x1 = Math.max(...good.map(p => p.x));
   let y0 = Math.min(...good.map(p => p.y)), y1 = Math.max(...good.map(p => p.y));
+  if (soloRefsOn){
+    y1 = Math.max(y1, 2.38);
+    y0 = Math.min(y0, 1.75);
+    if (isQph){
+      x0 = Math.min(x0, 10);
+      x1 = Math.max(x1, 465);
+    }
+  }
   const padX = (x1 - x0) * 0.08 || Math.abs(x0 * 0.08) || 1;
   const padY = (y1 - y0) * 0.10 || Math.abs(y0 * 0.10) || 0.1;
-  x0 -= padX; x1 += padX; y0 -= padY; y1 += padY;
+  x0 = (soloRefsOn && isQph) ? Math.max(0, x0 - padX * 0.5) : (x0 - padX);
+  x1 += padX; y0 -= padY; y1 += padY;
   const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
   const X = v => pad.l + iw * (v - x0) / (x1 - x0);
   const Y = v => pad.t + ih - ih * (v - y0) / (y1 - y0);
@@ -1339,6 +1389,58 @@ function drawScatter(svg, pareto){
   const yl = svText(svg, 13, pad.t + ih / 2, axQ.label || 'quality',
     {'text-anchor':'middle', 'font-size':10.5, fill:'#c9d1d9'});
   yl.setAttribute('transform', 'rotate(-90 13 ' + (pad.t + ih / 2) + ')');
+
+  // Solo-model quality & speed reference thresholds (drawn behind frontier/points)
+  if (soloRefsOn){
+    for (const m of SOLO_MODEL_REFS){
+      if (m.q >= y0 && m.q <= y1){
+        const y = Y(m.q);
+        svg.appendChild(sv('line', {x1:pad.l, y1:y.toFixed(1), x2:W - pad.r, y2:y.toFixed(1),
+          stroke:m.color, 'stroke-width':1.1, 'stroke-dasharray':'4 4', opacity:.52}));
+        const ql = svText(svg, pad.l + 5, y + m.qDy, m.label + ' ~' + m.q.toFixed(2) + ' (est.)',
+          {'text-anchor':'start', 'font-size':8.2, fill:m.color, opacity:.88});
+        const qt = sv('title'); qt.textContent = m.label + ' · ' + m.role + '\n' + m.basis;
+        ql.appendChild(qt);
+      }
+      if (isQph && m.qph >= x0 && m.qph <= x1){
+        const x = X(m.qph);
+        svg.appendChild(sv('line', {x1:x.toFixed(1), y1:pad.t, x2:x.toFixed(1), y2:pad.t + ih,
+          stroke:m.color, 'stroke-width':1.0, 'stroke-dasharray':'2 4', opacity:.45}));
+        const onRight = x > pad.l + iw * 0.72;
+        const sl = svText(svg, onRight ? (x - 4) : (x + 4), pad.t + ih - 5, m.label + ' ~' + m.qph + ' q/h',
+          {'text-anchor': onRight ? 'end' : 'start', 'font-size':8, fill:m.color, opacity:.82});
+        const st = sv('title'); st.textContent = m.label + ' · ' + m.role + '\n' + m.basis;
+        sl.appendChild(st);
+        if (m.q >= y0 && m.q <= y1){
+          const y = Y(m.q), d = 4.2;
+          const dm = sv('polygon', {
+            points: x.toFixed(1) + ',' + (y - d).toFixed(1) + ' ' + (x + d).toFixed(1) + ',' + y.toFixed(1) + ' ' +
+                    x.toFixed(1) + ',' + (y + d).toFixed(1) + ' ' + (x - d).toFixed(1) + ',' + y.toFixed(1),
+            fill:'#0d1117', stroke:m.color, 'stroke-width':1.4, opacity:.9
+          });
+          const dt = sv('title');
+          dt.textContent = 'SOLO REF · ' + m.label + ' (' + m.role + ')\nquality ~' + m.q.toFixed(2) +
+            ' (est.)\nspeed ~' + m.qph + ' q/h (1x live)\n' + m.basis;
+          dm.appendChild(dt);
+          svg.appendChild(dm);
+        }
+      }
+    }
+    // North Star target crosshair: architect quality @ worker 1x speed
+    const arch = SOLO_MODEL_REFS[0], work = SOLO_MODEL_REFS[2];
+    if (isQph && work.qph >= x0 && work.qph <= x1 && arch.q >= y0 && arch.q <= y1){
+      const tx = X(work.qph), ty = Y(arch.q);
+      const g = sv('g', {opacity:.78});
+      g.appendChild(sv('circle', {cx:tx.toFixed(1), cy:ty.toFixed(1), r:5.5, fill:'none', stroke:'#e6edf3', 'stroke-width':1.1, 'stroke-dasharray':'2 2'}));
+      g.appendChild(sv('line', {x1:(tx - 8).toFixed(1), y1:ty.toFixed(1), x2:(tx + 8).toFixed(1), y2:ty.toFixed(1), stroke:'#e6edf3', 'stroke-width':1}));
+      g.appendChild(sv('line', {x1:tx.toFixed(1), y1:(ty - 8).toFixed(1), x2:tx.toFixed(1), y2:(ty + 8).toFixed(1), stroke:'#e6edf3', 'stroke-width':1}));
+      const tt = sv('title');
+      tt.textContent = 'Target corner: ' + arch.label + ' quality (~' + arch.q.toFixed(2) + ' est.) @ ' +
+        work.label + ' 1x speed (~' + work.qph + ' q/h)';
+      g.appendChild(tt);
+      svg.appendChild(g);
+    }
+  }
 
   // frontier staircases (prior/tier ref frontiers dashed first, active frontier solid above)
   const tcol = k => sel === 'all' ? (TIER_COLORS[k] || 'var(--frontier)') : 'var(--frontier)';
@@ -1695,6 +1797,7 @@ function renderPareto(d){
   } else {
     $('#hv-note').textContent = activeSummary;
   }
+  renderSoloSwitch();
   drawScatter($('#chart-scatter'), d);
   drawHV($('#chart-hv'), d);
 
