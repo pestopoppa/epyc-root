@@ -2421,22 +2421,22 @@
       "closed_in_file": 31,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 8,
+        "churn_48h": 2,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 8,
+        "closed_48h": 2,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 3,
@@ -2444,6 +2444,15 @@
         "open_followup_backed": 35,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-20",
+            "dest": null,
+            "id": "DM-PER-TRANSITION-LORA-1",
+            "kind": "ticked",
+            "sha": "51bc5e89eef4121e5ccd2aade1797e6a91956747",
+            "text": "[non-inference] Design note, offline trajectory dataset extractor, and Colab Ultra rank-4/8 LoRA\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-19",
             "dest": null,
@@ -2505,15 +2514,6 @@
             "kind": "ticked",
             "sha": "6c20a6878d6de227be2e668d6f9077a92cf42cdc",
             "text": "TD-30e \u2014 ONE ratification package for the coherence instrument eras (operator signs; agents prep\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "TD-35",
-            "kind": "ticked",
-            "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
-            "text": "**OPERATOR DECISION (frozen gate \u2014 human-amendment-only, not an agent edit):** does fable5-02's \u2026",
             "window_48h": false
           }
         ],
@@ -2589,7 +2589,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-19",
+      "last_advanced": "2026-12-20",
       "open": 47,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
