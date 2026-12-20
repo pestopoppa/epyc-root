@@ -22,7 +22,7 @@
       "blocked": 0,
       "handoffs": 1,
       "oldest_advance": "2026-12-15",
-      "open": 16
+      "open": 15
     },
     "routing-and-optimization-index.md": {
       "blocked": 1,
@@ -1383,8 +1383,8 @@
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 8,
+        "intake_48h": 2,
+        "intake_7d": 9,
         "open_followup_backed": 56,
         "open_intake_backed": 14,
         "recent_churns": [
@@ -1464,6 +1464,17 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-20",
+            "id": "HARNESS-EXPLICIT-GIVEUP-TOOL-1",
+            "intakes": [
+              "intake-4350"
+            ],
+            "title": "[non-inference] Add a default-OFF explicit give_up / structured-abstention tool (from Morphik 4B\u2026",
+            "ts": "2026-12-20T11:20:53+00:00",
+            "via": "research(intake): Dec 20 intake (intake-4342..4388 + 110",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-19",
             "id": "HARNESS-REPL-PURE-STDLIB-ARM-1",
             "intakes": [
@@ -1507,18 +1518,6 @@
             "title": "[non-inference] Run a zero-training evidence-first worker-message audit reusing existing `worker\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "id": "HARNESS-DIAG-RAS-AND-NANOCODE-CI-1",
-            "intakes": [
-              "intake-4204",
-              "intake-3599"
-            ],
-            "title": "[non-inference] Fold `2612.26833` routing/adherence/scope (RAS) conditions into the zero-GPU `HA\u2026",
-            "ts": "2026-12-17T13:01:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
             "window_48h": false
           }
         ]
@@ -1564,8 +1563,8 @@
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 2,
-        "intake_7d": 9,
+        "intake_48h": 3,
+        "intake_7d": 10,
         "open_followup_backed": 11,
         "open_intake_backed": 8,
         "recent_churns": [
@@ -1600,6 +1599,19 @@
           }
         ],
         "recent_intakes": [
+          {
+            "date": "2026-12-20",
+            "id": "HIP-CDNA2-MMQ-STREAMK-AND-IQ4NL-1",
+            "intakes": [
+              "intake-4374",
+              "intake-4373",
+              "intake-4372"
+            ],
+            "title": "[non-inference] On the experimental v14 branch, port two default-off arms from davetha/llama.cpp\u2026",
+            "ts": "2026-12-20T11:20:53+00:00",
+            "via": "research(intake): Dec 20 intake (intake-4342..4388 + 110",
+            "window_48h": true
+          },
           {
             "date": "2026-12-19",
             "id": "HIP-E4M3FN-AND-GDP-SKINNY-PROBE-1",
@@ -1646,17 +1658,6 @@
             "title": "[inference] Plan an experimental `lfm3` architecture forward-port (required upstream `b12128+`; \u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "id": "HIP-FA-SPLITKV-MERGE-AND-LAYOUT-1",
-            "intakes": [
-              "intake-4210"
-            ],
-            "title": "[inference] After inspecting ROCm `vllm` `csrc/rocm` RDNA attention source directly (`vllm#67445\u2026",
-            "ts": "2026-12-17T13:01:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
             "window_48h": false
           }
         ]
@@ -1744,8 +1745,8 @@
         "closed_7d": 7,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 0,
-        "intake_7d": 5,
+        "intake_48h": 1,
+        "intake_7d": 6,
         "open_followup_backed": 15,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -1826,6 +1827,19 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-20",
+            "id": "MI210-KV-F16-VS-Q8-DEPTH-CURVE-1",
+            "intakes": [
+              "intake-4379",
+              "intake-4378",
+              "intake-4355"
+            ],
+            "title": "[non-inference] Build an isolated single-process-per-cell MI210 KV depth-curve A/B harness (`int\u2026",
+            "ts": "2026-12-20T11:20:53+00:00",
+            "via": "research(intake): Dec 20 intake (intake-4342..4388 + 110",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-15",
             "id": "KPF-LIFECYCLE-EVICT-REPLAY-1",
             "intakes": [],
@@ -1857,15 +1871,6 @@
             "id": "KPF-FIRSTUSER-CKPT-REPLAY-1",
             "intakes": [],
             "title": "[inference] Replay an np=8 shared-system-prompt two-wave workload on v13.1 server-context.cpp co\u2026",
-            "ts": "2026-12-13T14:21:31+00:00",
-            "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-13",
-            "id": "QSA-BOUNDED-REPOOL-1",
-            "intakes": [],
-            "title": "[inference] Port PR #34480 bounded indexer re-pool after sequence remove/copy/restore onto v13.1\u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
             "window_48h": false
@@ -1984,12 +1989,12 @@
       "closed_in_file": 25,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1998,7 +2003,7 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -2032,7 +2037,7 @@
             "kind": "ticked",
             "sha": "df8f68ef51cf9d1d836419fc03dcafe4c551d22a",
             "text": "[inference] Collect ~150-200 additional strictly-disjoint unseen non-VL non-504 rows onto /mnt/r\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -2133,8 +2138,8 @@
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 3,
+        "intake_48h": 2,
+        "intake_7d": 4,
         "open_followup_backed": 19,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -2168,6 +2173,19 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-20",
+            "id": "MODEL-GLIMMER15-30B-V14-PORT-AND-EVAL-1",
+            "intakes": [
+              "intake-4371",
+              "intake-4358",
+              "intake-4349"
+            ],
+            "title": "[non-inference] Phase A: forward-port llama.cpp #26841 (muse_glimmer text, target NORM vs drafte\u2026",
+            "ts": "2026-12-20T11:20:53+00:00",
+            "via": "research(intake): Dec 20 intake (intake-4342..4388 + 110",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "id": "QWEN4-GEN-DEFAULTS-1",
@@ -2403,8 +2421,8 @@
     "reviewer-control-plane.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 117,
-      "closed_in_file": 15,
+      "closed": 118,
+      "closed_in_file": 16,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -2425,10 +2443,10 @@
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_48h": 1,
+        "intake_7d": 2,
         "open_followup_backed": 12,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -2443,6 +2461,19 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-20",
+            "id": "ORCH-KSTAR-DIVERSITY-TELEMETRY-1",
+            "intakes": [
+              "intake-4381",
+              "intake-4380",
+              "intake-4357"
+            ],
+            "title": "[non-inference] Implement offline label-free K* effective-channel diversity telemetry (N* = exp(\u2026",
+            "ts": "2026-12-20T11:20:53+00:00",
+            "via": "research(intake): Dec 20 intake (intake-4342..4388 + 110",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-15",
             "id": "RCP-CONFORMAL-ERROR-SPAN-1",
             "intakes": [],
@@ -2455,7 +2486,7 @@
       },
       "last_advanced": "2026-12-15",
       "needs_owner": 15,
-      "open": 16,
+      "open": 15,
       "owner_index": "reviewer-control-plane-index.md",
       "prune": {
         "blocker": "open-tasks",
