@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-20T11:34:55Z",
-  "head_sha": "e6aaf93417a7460a3d1b975e6b93434ed00ddc88",
+  "generated_at": "2026-12-20T12:27:25Z",
+  "head_sha": "e94dc887f007fe25b532295065bf74bcfd53e2d6",
   "inflow_summary": {
-    "churn_48h": 8,
-    "churn_7d": 103,
+    "churn_48h": 10,
+    "churn_7d": 105,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 8,
+      "ticked": 10,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 98,
+      "ticked": 100,
       "transferred_folded": 0
     },
-    "closed_48h": 8,
-    "closed_7d": 98,
+    "closed_48h": 10,
+    "closed_7d": 100,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 20,
@@ -2249,19 +2249,19 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
         "INF-59"
       ],
-      "closed": 8,
-      "dispatchable": 8,
+      "closed": 9,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 5,
+        "dep_blocked": 4,
         "inference_gated": 0,
         "operator_gated": 3
       },
@@ -2269,29 +2269,38 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 6,
+        "churn_48h": 1,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 5,
+        "closed_48h": 1,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 7,
         "open_followup_backed": 5,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-20",
+            "dest": null,
+            "id": "COLAB-PLATONIC-RECALL-SCREEN-1",
+            "kind": "ticked",
+            "sha": "e94dc887f007fe25b532295065bf74bcfd53e2d6",
+            "text": "[non-inference] Run a bounded closed-form centered orthogonal Procrustes factual-recall screen (\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "dest": null,
@@ -2405,9 +2414,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-18",
+      "last_advanced": "2026-12-20",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 8,
+      "open": 7,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -2496,7 +2505,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 5,
+      "age_days": 0,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -2517,22 +2526,22 @@
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_48h": 1,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 0,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 2,
+          "transferred_folded": 0
+        },
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2540,6 +2549,15 @@
         "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-20",
+            "dest": null,
+            "id": "ORCH-KSTAR-DIVERSITY-TELEMETRY-1",
+            "kind": "ticked",
+            "sha": "17b5fcc830a3b9d7f32983822dec379a8410f043",
+            "text": "[non-inference] Implement offline label-free K* effective-channel diversity telemetry (N* = exp(\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -2576,7 +2594,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-15",
+      "last_advanced": "2026-12-20",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
       "open": 15,
       "priority": 0.0714,

@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 194
+      "open": 193
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -21,7 +21,7 @@
     "reviewer-control-plane-index.md": {
       "blocked": 0,
       "handoffs": 1,
-      "oldest_advance": "2026-12-15",
+      "oldest_advance": "2026-12-20",
       "open": 15
     },
     "routing-and-optimization-index.md": {
@@ -640,32 +640,41 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 8,
+      "closed": 9,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 6,
+        "churn_48h": 1,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 5,
+        "closed_48h": 1,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 7,
         "open_followup_backed": 5,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-20",
+            "dest": null,
+            "id": "COLAB-PLATONIC-RECALL-SCREEN-1",
+            "kind": "ticked",
+            "sha": "e94dc887f007fe25b532295065bf74bcfd53e2d6",
+            "text": "[non-inference] Run a bounded closed-form centered orthogonal Procrustes factual-recall screen (\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "dest": null,
@@ -779,8 +788,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-18",
-      "open": 8,
+      "last_advanced": "2026-12-20",
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2425,22 +2434,22 @@
       "closed_in_file": 16,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_48h": 1,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 0,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 2,
+          "transferred_folded": 0
+        },
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2448,6 +2457,15 @@
         "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-20",
+            "dest": null,
+            "id": "ORCH-KSTAR-DIVERSITY-TELEMETRY-1",
+            "kind": "ticked",
+            "sha": "17b5fcc830a3b9d7f32983822dec379a8410f043",
+            "text": "[non-inference] Implement offline label-free K* effective-channel diversity telemetry (N* = exp(\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -2484,7 +2502,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-15",
+      "last_advanced": "2026-12-20",
       "needs_owner": 15,
       "open": 15,
       "owner_index": "reviewer-control-plane-index.md",
