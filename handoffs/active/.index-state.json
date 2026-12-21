@@ -1498,7 +1498,7 @@
         "closed_48h": 0,
         "closed_7d": 0,
         "followup_48h": 0,
-        "followup_7d": 2,
+        "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 11,
@@ -1512,15 +1512,6 @@
             "title": "[non-inference] Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214@a9333421a (upstream a1\u2026",
             "ts": "2026-12-15T09:46:12+00:00",
             "via": "docs(wrapup): final session close-out \u2014 v13.1.1 sealed, ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-14",
-            "id": "V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1",
-            "intakes": [],
-            "title": "[non-inference] Opening hygiene pass for the `v14` kernel sprint (operator-approved 2026-12-14; \u2026",
-            "ts": "2026-12-14T12:36:07+00:00",
-            "via": "docs(v14): track V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1 an",
             "window_48h": false
           }
         ],
