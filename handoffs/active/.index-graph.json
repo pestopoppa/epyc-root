@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T11:17:54Z",
-  "head_sha": "3535b9a1f43522f4537a169e5c9cf9d5e09cd1a1",
+  "generated_at": "2026-12-21T11:34:56Z",
+  "head_sha": "f5d45dceb3e9997abfd3983e7423ecb04c4a9e5c",
   "inflow_summary": {
     "churn_48h": 6,
     "churn_7d": 86,
@@ -2155,13 +2155,13 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 9,
-      "dispatchable": 7,
+      "closed": 10,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 4,
+        "dep_blocked": 3,
         "inference_gated": 0,
         "operator_gated": 3
       },
@@ -2189,7 +2189,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 7,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -2316,7 +2316,7 @@
       },
       "last_advanced": "2026-12-20",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 7,
+      "open": 6,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
