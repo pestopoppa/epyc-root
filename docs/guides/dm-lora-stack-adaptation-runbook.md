@@ -1,8 +1,8 @@
-# DM LoRA / Gates / AutoPilot Baseline — Stack Adaptation Runbook
+# Stack Adaptation Runbook — DM-LoRA, Gates, AutoPilot Baselines & Per-Model Artifact Rebuilds
 
 > **On-demand reference — NOT a mandatory pre-read or hook.**
 
-Scope: adapting the Decision-Model (DM) multitask LoRA (`:8198` `KnowLine-4B-Gen5.5`), the calibrated pre-sampler transition gates, and AutoPilot `staged-multitier-v1` baselines when **(A)** weights swap in an existing role, **(B)** hardware shifts, or **(C)** a new model role is added.
+Scope: (§1–5) adapting the Decision-Model (DM) multitask LoRA (`:8198` `KnowLine-4B-Gen5.5`), the calibrated pre-sampler transition gates, and AutoPilot `staged-multitier-v1` baselines when **(A)** weights swap in an existing role, **(B)** hardware shifts, or **(C)** a new model role is added.
 
 - Live adapter: `/mnt/raid0/llm/models/lora/KnowLine-4B-Gen5.5-dm-multitask-r8-f16.gguf` (`llama-server :8198 --lora <path>`)
 - Training/extract repo (`epyc-inference-research`): `scripts/colab_prep/{extract_dm_transition_trajectories.py,colab_dm_transition_lora.py,eval_dm_transition_lora_ab.py,colab_public_api.py}`
@@ -67,3 +67,25 @@ The LoRA is hardware-agnostic; only the latency/cost surface shifts. All key kno
 - [ ] `16/16` (`100%`) BF16-vs-GGUF parity on `:8198 --lora`; Tier 3 strictly held out from train/val/`T*`.
 - [ ] `:8074` strict `cache_n == 0` verified; zero `instrument drift` alarms on AutoPilot startup (`ready=True`).
 - [ ] **Rollback:** restart `:8198` with the prior `.gguf` and restore the prior `artifacts/operator/multitier_incumbent_*.json` bundle. Both gates fail open cleanly (`ORCHESTRATOR_DM_LORA_ENABLED=0` reverts to rule/embedding routing without breaking serving).
+
+## 6. Per-Model Non-Transferable Artifacts Rebuild Checklist
+
+On **any** model swap or add, walk this table and rebuild every row whose trigger applies (all script paths verified in `epyc-inference-research@origin/main`):
+
+| # | Artifact | Rebuild trigger | Verified script / gate (`epyc-inference-research`) | Est. CU | Kernel work |
+|---|---|---|---|---:|---|
+| 1 | **DM-LoRA routing adapter** (`KnowLine-4B-Gen5.5`, `:8198`) | Any routing-tier model swap | Playbook A: `scripts/colab_prep/{extract_dm_transition_trajectories.py,colab_dm_transition_lora.py,eval_dm_transition_lora_ab.py}`; `16/16` parity; drop-in `--lora` GGUF | `~16` | `0` |
+| 2 | **DFlash2 drafter realignment (`DF2-FT1`)** | Any model served with `--spec-type draft-dflash` (e.g. `:8070` Qwen4, `:8083` Q38FN) | `scripts/colab_prep/{colab_df2_ft1_qwen4_realign.py,df2_colab_trainer.py}` (hard-label CE on local E23 hidden-state shards — trains only `~0.8 GB` drafter so even 180B targets fit G4); gate via `scripts/kernel_rnd/dist_gate/trident_free_running_gates.py` (T1–T6); drop-in GGUF swap | `~2–3` | `0` |
+| 3 | **`CD-OPD` distillation LoRA** | Frontdoor or teacher swap (`<=35B` frontdoor) | `scripts/colab_prep/{colab_distill_dwc_cdopd.py,distill_dwc_cdopd_trainer.py}`; MUST clear `G1–G6` on **100% external stronger-tier specialist traces** (`median_nll_bits >= 0.50`, `0%` self-rollouts) + `dpo_beta_lambda_guard`; drop-in `--lora` GGUF on `:8070` | `~5` | `0` |
+| 4 | **`FlashHead` `lm_head` cluster centroids** (`int8`) | Large-vocab model (`248K` Qwen4/Q38FN; `129K` CPU DS41F) | `scripts/colab_prep/colab_flashhead_qwen4_cluster_fit.py` using extracted `lm_head` weight matrix + local final hidden states (no full trunk on G4) | `~0.5` | C++ two-stage `lm_head` kernel |
+| 5 | **`PHOTON-KV` global-layer compressor** | Hybrid/GQA VRAM-constrained GPU models only (N/A for MLA e.g. DS41F) | `scripts/colab_prep/{colab_photon_kv_compressor_27b.py,photon_qkv_capture/}`; MUST clear full-model next-token KLD **`<= 0.02 nats`** (logit-KL distillation + PMA fallback) before C++ | `~1–2` | C++ cache rewrite |
+| 6 | **Stateless hot-swap `worker_fast`** (`:8102`, e.g. `LFM2.5-1.2B-Instruct` or `Qwen3.5-2B`) | Mechanical `llm_batch`, `worker_summarize`, tool-stdout compaction only | **0 CU / 0 DM-LoRA rebuild** — drop-in GGUF swap; verify JSON/compaction smoke + KV slot footprint only | `0` | `0` |
+
+Rules:
+- Rows 1–3 & 6 are drop-in (`0` kernel work); rows 4–5 gate on C++ kernels — never ship an artifact without its verified gate receipt (parity, TRIDENT T1–T6, G1–G6, or `<= 0.02 nats` KLD).
+- Rebuild only rows whose trigger matches; log skipped rows with concrete architectural reason (e.g. `DS41F` uses MLA → skip row 5).
+
+### Offline Non-Inference vs Kernel-Sprint Hold Rule
+- Offline C++ implementation, builds, unit tests, and Colab fits are **NEVER** blocked by the kernel-sprint hold.
+- Only continuous GPU/CPU ABBA inference sweeps wait for a clean hardware window.
+- Rule of thumb: if a task does not hold live MI210/EPYC inference compute for measurement, dispatch it immediately.
