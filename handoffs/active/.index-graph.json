@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T14:33:50Z",
-  "head_sha": "ca770244ebd175becb71758aee821cdfb66aa222",
+  "generated_at": "2026-12-21T14:40:22Z",
+  "head_sha": "9c140c750536fad35fe6636563c22ec7c05a45b6",
   "inflow_summary": {
     "churn_48h": 7,
     "churn_7d": 87,
@@ -215,8 +215,8 @@
     "closed_7d": 82,
     "followup_48h": 0,
     "followup_7d": 4,
-    "intake_48h": 9,
-    "intake_7d": 102,
+    "intake_48h": 11,
+    "intake_7d": 104,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -583,18 +583,18 @@
       "track": "episodic memory integrity"
     },
     {
-      "actionable_open": 8,
+      "actionable_open": 7,
       "age_days": 3,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 289,
-      "closed_in_file": 49,
-      "dispatchable": 23,
+      "closed": 290,
+      "closed_in_file": 50,
+      "dispatchable": 22,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 8,
+        "actionable": 7,
         "dep_blocked": 7,
         "inference_gated": 4,
         "operator_gated": 5
@@ -621,10 +621,10 @@
         "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 9,
+        "intake_48h": 1,
+        "intake_7d": 10,
         "open_followup_backed": 17,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -702,6 +702,18 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-21",
+            "id": "EVAL-PASS-POW-K-REPORTING-1",
+            "intakes": [
+              "intake-4431",
+              "intake-4399"
+            ],
+            "title": "[non-inference] (Dec 21 follow-up, Stanford Local AI Lab `intake-4399`/`intake-4431`): Extend `e\u2026",
+            "ts": "2026-12-21T14:34:12+00:00",
+            "via": "research(intake): file Dec 21 operator-approved [non-inf",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-18",
             "id": "EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1",
             "intakes": [
@@ -740,21 +752,12 @@
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "EV-CELEUS-FINITE-POOL-SHADOW-1",
-            "intakes": [],
-            "title": "[non-inference] Implement an isolated binary finite-pool CELEUS shadow evaluator (repairing zyec\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-18",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 24,
+      "open": 23,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -773,18 +776,18 @@
       "track": "eval tower verification"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 8,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 1335,
-      "closed_in_file": 66,
-      "dispatchable": 4,
+      "closed": 1336,
+      "closed_in_file": 67,
+      "dispatchable": 3,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 3,
         "inference_gated": 0,
         "operator_gated": 0
@@ -811,13 +814,25 @@
         "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_48h": 1,
+        "intake_7d": 2,
         "open_followup_backed": 1,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-21",
+            "id": "AK-ADVERSARIAL-BOUNDARY-ORACLE-1",
+            "intakes": [
+              "intake-4410",
+              "intake-4391"
+            ],
+            "title": "[non-inference] (Dec 21 follow-up, F1 Lanyon forensic audit `intake-4391..4397`, `intake-4410..4\u2026",
+            "ts": "2026-12-21T14:34:12+00:00",
+            "via": "research(intake): file Dec 21 operator-approved [non-inf",
+            "window_48h": true
+          },
           {
             "date": "2026-12-16",
             "id": "HIP-GATED-RMSNORM-SIGMOID-VIEW-1",
@@ -831,7 +846,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "Rebase AK-GAP-1-STOCH-ACCEPT onto champion & run AK-Q38FN-SERVED-CENSUS whole-host",
-      "open": 4,
+      "open": 3,
       "priority": 0.5,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AK-GAP-1-STOCH-ACCEPT [inference] Build a default-off device stochastic accept for tempera",
