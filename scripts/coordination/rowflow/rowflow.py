@@ -3219,9 +3219,43 @@ def gpu_q1_guard(c):
 gpu_q3_guard = gpu_q1_guard   # backward-compat alias
 
 
+def lane_conflict_enabled(env=None):
+    """HITL-R12-LANE-CONFLICT: opt-in via ROWFLOW_LANE_CONFLICT_REQUEUE=1; default off keeps legacy behaviour."""
+    return str((os.environ if env is None else env).get("ROWFLOW_LANE_CONFLICT_REQUEUE", "0")).strip().lower() in ("1", "true", "yes", "on")
+
+
+def lane_conflict(running, waiter):
+    """PURE. Two rows contend on one grant: keep the running step-resumable row (it is NEVER preempted, never stopped) and
+    requeue the waiter at its SAME rank. Exempt: a champion correctness gate waiter (admission_class correctness /
+    block-correctness or explicit champion_correctness_gate flag) waits on its own rank rules.
+    Returns {action: keep|requeue|exempt, rank, line}."""
+    rank = float(waiter.get("rank", 100))
+    if not (set().union(*running.get("options", [])) & set().union(*waiter.get("options", []))) \
+            if running.get("options") and waiter.get("options") else True:
+        return {"action": "keep", "rank": rank, "line": ""}
+    if waiter.get("admission_class") in ("correctness", "block-correctness") or bool(waiter.get("champion_correctness_gate")):
+        return {"action": "exempt", "rank": rank, "line": ""}
+    if not running.get("resumable"):
+        return {"action": "keep", "rank": rank, "line": ""}
+    return {"action": "requeue", "rank": rank,
+            "line": f"LANE-CONFLICT keep={running['id']} (running, step-resumable, not preempted) requeue={waiter['id']} rank={rank:g}"}
+
+
+def _running_from_grants(grants, allrows):
+    out = []
+    for gid, g in (grants or {}).items():
+        if not isinstance(g, dict):
+            continue
+        row = allrows.get(gid) or {} if isinstance(allrows, dict) else {}
+        regs = g.get("regions") or ()
+        out.append({"id": gid, "resumable": bool(g.get("resumable") or row.get("resumable")),
+                    "options": [frozenset(regs)] if regs else []})
+    return out
+
+
 def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), quiet_ok=True, held_ports=(), drain_prev=None,
          region_ends=None, region_holders=None, gpu_queued=False, build_waiting=False, build_policy=None, stopping=(), gap_rows=None,
-         reserve=False):
+         reserve=False, running=()):
     """PURE. One snapshot -> assignments. free: free regions; cands: [{id, kind: grant|dryrun, lane, rank, lane_count, gib,
     bench, options: [frozenset], shape?, since? (epoch the row became runnable), window_s? (how long it would hold)}];
     ram_gib: MemAvailable now; grant_ends: end epochs of the running grants; quiet_ok: quiet-host rows allowed now (window knob).
@@ -3290,6 +3324,7 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
     dfr_r, dfr_T = set(), None   # D9 2026-11-18 "only admit rows that end within 2 h": a deferred target's regions take
     # only rows ending by now + DRAIN_RESERVE_HORIZON_S (capped there, or refused) - so its earliest start never moves later
     plan.rank_holds = []   # [(lower row, better row, T)]: the lower row was kept off the better row's regions
+    plan.lane_conflicts = []   # HITL-R12-LANE-CONFLICT (opt-in): [(running row, waiter, LANE-CONFLICT line)]
     plan.rank_skips = []   # [(lower row, better row, reason)]: a lower row took regions a better row wants (own block)
     plan.caps = []         # [(row id, regions, T)]: admitted by estimate ahead of T on these regions -> grant end capped at T
     plan.hard_end = {}     # {row id: T}: the placed row's grant must end by T (DRAIN-BY-ESTIMATE safety)
@@ -3492,6 +3527,13 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
                 for x in sorted(want, key=lambda x: (float(x["rank"]), x["id"])) if x is not c] + hw
         plan.idle_entries[r] = (head, rest)
         idle[r] = idle_why_line(head, rest)
+    if lane_conflict_enabled():
+        for w in pending:
+            for run in running:
+                d = lane_conflict(run, w)
+                if d["action"] == "requeue":
+                    plan.lane_conflicts.append((run, w, d["line"]))
+                    print(d["line"], file=sys.stderr)
     return out, idle, pending
 
 
@@ -11631,7 +11673,8 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
                                         drain_prev=drain_prev, region_ends=dict(r_ends, **res_extra) if rmode == "enforce" else r_ends,
                                         region_holders=holders, gpu_queued=gpu_queued, build_waiting=bool(bw), build_policy=bpol,
                                         stopping=stopping_tokens(flags, grants, allrows), gap_rows=gap_rows,
-                                        reserve=rmode == "enforce")
+                                        reserve=rmode == "enforce",
+                                        running=_running_from_grants(grants, allrows) if lane_conflict_enabled() else ())
         if rmode == "enforce" and _pass == 0:
             if not dry:
                 try:

@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 217
+      "open": 216
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -543,8 +543,8 @@
     "churn-pipeline.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 141,
-      "closed_in_file": 39,
+      "closed": 142,
+      "closed_in_file": 40,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -567,7 +567,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -594,7 +594,7 @@
       },
       "last_advanced": "2026-12-19",
       "needs_owner": 1,
-      "open": 7,
+      "open": 6,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1508,29 +1508,39 @@
       "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 10,
         "open_intake_backed": 8,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1",
+            "kind": "ticked",
+            "sha": "bc4fae2faf575b5026b4f35296f8324f9b3b81b2",
+            "text": "[non-inference] Opening hygiene pass for the `v14` kernel sprint (operator-approved 2026-12-14; \u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [
           {
             "date": "2026-12-15",
@@ -1606,7 +1616,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-13",
+      "last_advanced": "2026-12-21",
       "open": 18,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2395,22 +2405,22 @@
       "closed_in_file": 32,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 9,
+        "churn_48h": 2,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 9,
+        "closed_48h": 2,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -2418,6 +2428,15 @@
         "open_followup_backed": 34,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "TD-SERVER-PRETEMP-GRAMMAR-PROBS-1",
+            "kind": "ticked",
+            "sha": "bc4fae2faf575b5026b4f35296f8324f9b3b81b2",
+            "text": "[non-inference] Add a pre-temperature grammar-masked logit copy + T=1 softmax snapshot in llama.\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-20",
             "dest": null,
@@ -2479,15 +2498,6 @@
             "kind": "ticked",
             "sha": "1ad52cbbd414e4089b9d578cd0e06693e5df75ea",
             "text": "[non-inference] Implement an offline K-Stable answer early-stop rule (halting once the same extr\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "6c20a6878d6de227be2e668d6f9077a92cf42cdc",
-            "text": "TD-30e \u2014 ONE ratification package for the coherence instrument eras (operator signs; agents prep\u2026",
             "window_48h": false
           }
         ],
@@ -2563,7 +2573,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-20",
+      "last_advanced": "2026-12-21",
       "open": 46,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {

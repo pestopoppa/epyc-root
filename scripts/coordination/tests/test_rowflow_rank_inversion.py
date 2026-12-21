@@ -69,5 +69,55 @@ class RankInversion(unittest.TestCase):
             self.assertIn("busy regions", rf.plan.rank_skips[0][2])
 
 
+class LaneConflict(unittest.TestCase):
+    def setUp(self):
+        self.run = cand("running", NOISE_OPT, 5, 300, resumable=True)
+        self.wait = cand("waiter", NOISE_OPT, 7, 300)
+        self.free = incident_free() - {rf.GPU}
+
+    def _plan(self, flag):
+        old = os.environ.get("ROWFLOW_LANE_CONFLICT_REQUEUE")
+        os.environ["ROWFLOW_LANE_CONFLICT_REQUEUE"] = flag
+        try:
+            import contextlib
+            import io
+            buf = io.StringIO()
+            with contextlib.redirect_stderr(buf):
+                res = rf.plan(self.free, [self.wait], 1000, now=NOW, running=[self.run])
+            return res, buf.getvalue()
+        finally:
+            if old is None: os.environ.pop("ROWFLOW_LANE_CONFLICT_REQUEUE", None)
+            else: os.environ["ROWFLOW_LANE_CONFLICT_REQUEUE"] = old
+
+    def test_flag_off_legacy(self):
+        (_out, _, pend), err = self._plan("0")
+        self.assertEqual(rf.plan.lane_conflicts, [])
+        self.assertNotIn("LANE-CONFLICT", err)
+        self.assertEqual([c["id"] for c in pend], ["waiter"])
+
+    def test_flag_on_keeps_running_requeues_same_rank(self):
+        (_out, _, pend), err = self._plan("1")
+        self.assertIn("LANE-CONFLICT keep=running", err)
+        self.assertIn("requeue=waiter rank=7", err)
+        self.assertEqual(len(rf.plan.lane_conflicts), 1)
+        self.assertEqual(pend[0]["rank"], 7.0)
+
+    def test_champion_correctness_waiter_exempt(self):
+        for extra in ({"admission_class": "correctness"}, {"admission_class": "block-correctness"}, {"champion_correctness_gate": True}):
+            w = dict(self.wait, **extra)
+            self.wait = w
+            self._plan("1")
+            self.assertEqual(rf.plan.lane_conflicts, [])
+            self.assertEqual(rf.lane_conflict(self.run, w)["action"], "exempt")
+
+    def test_running_never_preempted(self):
+        before = dict(self.run)
+        d = rf.lane_conflict(self.run, self.wait)
+        self.assertEqual(d["action"], "requeue")
+        self.assertEqual(self.run, before)
+        self.assertNotIn("preempt", d)
+        self.assertEqual(rf.lane_conflict(dict(self.run, resumable=False), self.wait)["action"], "keep")
+
+
 if __name__ == "__main__":
     unittest.main()

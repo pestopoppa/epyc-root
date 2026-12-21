@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T16:41:16Z",
-  "head_sha": "27312930816cbfe2e34fc309b996a08a9d972a84",
+  "generated_at": "2026-12-21T16:42:25Z",
+  "head_sha": "c1d04829d5a411fd7c8a34c7fea6de16f06f3a3c",
   "inflow_summary": {
-    "churn_48h": 11,
-    "churn_7d": 91,
+    "churn_48h": 13,
+    "churn_7d": 93,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 10,
+      "ticked": 12,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 6,
-      "ticked": 85,
+      "ticked": 87,
       "transferred_folded": 0
     },
-    "closed_48h": 10,
-    "closed_7d": 85,
+    "closed_48h": 12,
+    "closed_7d": 87,
     "followup_48h": 0,
     "followup_7d": 4,
     "intake_48h": 12,
@@ -1212,7 +1212,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 8,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1231,29 +1231,39 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 10,
         "open_intake_backed": 8,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1",
+            "kind": "ticked",
+            "sha": "bc4fae2faf575b5026b4f35296f8324f9b3b81b2",
+            "text": "[non-inference] Opening hygiene pass for the `v14` kernel sprint (operator-approved 2026-12-14; \u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [
           {
             "date": "2026-12-15",
@@ -1329,7 +1339,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-13",
+      "last_advanced": "2026-12-21",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
       "open": 18,
       "priority": 1.0,
@@ -2824,7 +2834,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -2843,22 +2853,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 9,
+        "churn_48h": 2,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 9,
+        "closed_48h": 2,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -2866,6 +2876,15 @@
         "open_followup_backed": 34,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "TD-SERVER-PRETEMP-GRAMMAR-PROBS-1",
+            "kind": "ticked",
+            "sha": "bc4fae2faf575b5026b4f35296f8324f9b3b81b2",
+            "text": "[non-inference] Add a pre-temperature grammar-masked logit copy + T=1 softmax snapshot in llama.\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-20",
             "dest": null,
@@ -2927,15 +2946,6 @@
             "kind": "ticked",
             "sha": "1ad52cbbd414e4089b9d578cd0e06693e5df75ea",
             "text": "[non-inference] Implement an offline K-Stable answer early-stop rule (halting once the same extr\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "6c20a6878d6de227be2e668d6f9077a92cf42cdc",
-            "text": "TD-30e \u2014 ONE ratification package for the coherence instrument eras (operator signs; agents prep\u2026",
             "window_48h": false
           }
         ],
@@ -3011,7 +3021,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-20",
+      "last_advanced": "2026-12-21",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
       "open": 46,
       "priority": 0.5714,
@@ -3039,14 +3049,14 @@
       "blocked_by": [
         "RTG-34"
       ],
-      "closed": 141,
-      "closed_in_file": 39,
-      "dispatchable": 7,
+      "closed": 142,
+      "closed_in_file": 40,
+      "dispatchable": 6,
       "domain": "routing-and-optimization",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 2,
-        "dep_blocked": 1,
+        "dep_blocked": 0,
         "inference_gated": 0,
         "operator_gated": 4
       },
@@ -3074,7 +3084,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3101,7 +3111,7 @@
       },
       "last_advanced": "2026-12-19",
       "next_action": "Run TASKFLOW-STAGE1 comparison & apply AKPL-P1/P5/P6 + compute-guard/estimator after operator D9-ack",
-      "open": 7,
+      "open": 6,
       "priority": 0.6429,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): CODEX-BFCL-CJ3D-REPUBLISH [non-inference] Republish codex-bfcl-cj3d-supported-27b-v1-20261",
