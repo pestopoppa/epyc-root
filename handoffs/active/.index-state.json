@@ -1582,22 +1582,22 @@
       "closed_in_file": 46,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 1,
+        "churn_48h": 2,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 1,
+        "closed_48h": 2,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1605,6 +1605,15 @@
         "open_followup_backed": 10,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "LLAMA-PRETOKENIZER-REGEX-UPLIFT-1",
+            "kind": "ticked",
+            "sha": "f826edad9f52bb2957c289f871721623c385bb29",
+            "text": "[non-inference] On the v14 rebase track, forward-port the complete llama.cpp 3-PR bundle `#35021\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
