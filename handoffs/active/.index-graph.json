@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T17:24:53Z",
-  "head_sha": "2aecdf30c9a5fa0c4ace5c07a609b346a70265b7",
+  "generated_at": "2026-12-21T17:49:28Z",
+  "head_sha": "2bceb4d49a102391e376fd04029ad198237ec7ea",
   "inflow_summary": {
     "churn_48h": 15,
     "churn_7d": 95,
@@ -3497,18 +3497,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 2,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
       "closed": 372,
       "closed_in_file": 92,
-      "dispatchable": 68,
+      "dispatchable": 69,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 2,
         "dep_blocked": 8,
         "inference_gated": 46,
         "operator_gated": 14
@@ -3537,7 +3537,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 8,
-        "open_followup_backed": 55,
+        "open_followup_backed": 56,
         "open_intake_backed": 14,
         "recent_churns": [
           {
@@ -3676,7 +3676,7 @@
       },
       "last_advanced": "2026-12-21",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 69,
+      "open": 70,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

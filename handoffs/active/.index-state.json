@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 72
+      "open": 73
     }
   },
   "duplicates": {},
@@ -1357,7 +1357,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 8,
-        "open_followup_backed": 55,
+        "open_followup_backed": 56,
         "open_intake_backed": 14,
         "recent_churns": [
           {
@@ -1496,7 +1496,7 @@
       },
       "last_advanced": "2026-12-21",
       "needs_owner": 1,
-      "open": 68,
+      "open": 69,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1508,7 +1508,7 @@
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 441
+      "total": 442
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
