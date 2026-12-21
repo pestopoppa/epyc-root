@@ -26,3 +26,8 @@ Session: `s0-strategic` (`e1122313-ff6f-41d5-9346-8f92c608aa58`) | Host: `Beelze
 - **Efficiency:** faster and leaner than T1838 (147.75m vs 148.63m; 26.70 t/s; tok/solved 1,734 vs 1,767). 7 suites at 100% incl. gpqa 13/13.
 - **Gate execution 100% on both edges:** `dm_post_frontdoor` 95/95=100% GPU-first `:8083` rescuing 45/95=47.4%; `dm_post_specialist` 22/22=100% applied to `:8074`, 0 skipped, 5 rescued, 0 err.
 - **Cumulative:** 126/126 `:8074` clean -> 3,249/3,249 `cache_n==0` (0 non-200 HTTP across 1,027 calls).
+
+### 2026-12-21 — Stage 4 Group A completions (epyc-inference-research@5448bee37)
+- **SPEC-TRIDENT-FREE-RUNNING-GATES-1 — DONE.** `scripts/kernel_rnd/dist_gate/trident_free_running_gates.py` (T1-T6 + `dpo_beta_lambda_guard` + CLI); `tests/test_trident_free_running_gates.py` 15/15 pytest PASS, 0 ruff, 0 GPU, 0 G4-h. S4-Colab notified for DF2-FT1 & DWC-CDOPD.
+- **QSA-GLOBAL-LRU-WARMUP-REPLAY-1 — DONE, STOP verdict.** `qsa_clock_replay.py --pool-scope global_shared --prefill-warmup-tail 512`; `tests/test_qsa_clock_replay.py` 9/9 pytest PASS, 0 ruff, 0 GPU, 0 G4-h. Receipt `data/intake-20261221/QSA-GLOBAL-LRU-WARMUP-REPLAY-1.json` (32K/130K raw traces): unanimous STOP across 24/24 feasible comparisons; global_shared hurts at C=1024, max +3.10% aggregate / +15.03% worst-layer at C=2048 32K (<0.0016 ms/tok PCIe Gen4), below gates. Keep per-layer pools in deferred QSA-HOTPOOL-OFFLOAD-DESIGN-1.
+- **SPEC-ZE-TREE-PROTO-1** remains unchecked, parked in Group B under the no-kernel-sprint hold.
