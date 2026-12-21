@@ -1450,11 +1450,14 @@ def spec_from_legacy(manifest, flags=FLAGS, rewrite_engine=True):
         lp = np_
     regs = str(m.get("regions") or "")
     lane = "gpu" if "mi210" in regs else "cpu"
+    # LOOP-58: no placeholder substitution - a null/empty/blank result_path or decision_rule is refused (matches rowflow2 a8c70c483)
     rp = m.get("result_path")
-    if not isinstance(rp, str) or not rp:
-        rp = os.path.join(str(m.get("scratch_root") or os.path.dirname(lp)), "RESULT-NEEDS-SPEC.jsonl")
+    need(isinstance(rp, str) and rp.strip(), "legacy manifest has a null or empty result_path; publish a complete spec (LOOP-58)")
+    dr = m.get("decision_rule")
+    need(isinstance(dr, str) and dr.strip(), "legacy manifest has a null or empty decision_rule; publish a complete spec (LOOP-58)")
+    need(not dr.lstrip().startswith("MIGRATED:"), "legacy manifest decision_rule is a MIGRATED: placeholder; write the real rule (LOOP-58)")
     spec = {"id": m.get("id"), "owner": m.get("owner"), "launcher": lp, "lane": lane, "regions": regs or None,
-            "result_path": rp, "decision_rule": m.get("decision_rule") or "MIGRATED: decision_rule missing in legacy manifest; owner to fill",
+            "result_path": rp, "decision_rule": dr,
             "estimate_s": int(m.get("estimate_s") or m.get("window_s") or 3600), "handoff_task": legacy_handoff_task(m),
             "priority_rank": m.get("priority_rank", 100), "ram_gib": m.get("ram_gib") or m.get("gib"), "scratch_root": m.get("scratch_root"),
             "min_window_s": o["min_window"]}
