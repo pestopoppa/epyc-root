@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T09:34:44Z",
-  "head_sha": "0532d8e5e914c832093a2200ee55a19e555f68b9",
+  "generated_at": "2026-12-21T09:38:16Z",
+  "head_sha": "0ab99e910a7447f6506d8a6b1803c0efe7bc89b0",
   "inflow_summary": {
-    "churn_48h": 8,
-    "churn_7d": 91,
+    "churn_48h": 10,
+    "churn_7d": 93,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 8,
+      "ticked": 10,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 86,
+      "ticked": 88,
       "transferred_folded": 0
     },
-    "closed_48h": 8,
-    "closed_7d": 86,
+    "closed_48h": 10,
+    "closed_7d": 88,
     "followup_48h": 0,
     "followup_7d": 5,
     "intake_48h": 9,
@@ -938,7 +938,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 4,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -957,22 +957,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_48h": 1,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 0,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 2,
+          "transferred_folded": 0
+        },
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -980,6 +980,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "SPEC-TRIDENT-FREE-RUNNING-GATES-1",
+            "kind": "ticked",
+            "sha": "0ab99e910a7447f6506d8a6b1803c0efe7bc89b0",
+            "text": "[non-inference] (P2, intake-4404 / arXiv:2612.19754v2): Build reusable TRIDENT free-running draf\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "dest": null,
@@ -1045,7 +1054,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-17",
+      "last_advanced": "2026-12-21",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
       "open": 16,
       "priority": 0.9286,
@@ -1069,7 +1078,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1088,29 +1097,39 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 26,
         "open_intake_backed": 6,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "QSA-GLOBAL-LRU-WARMUP-REPLAY-1",
+            "kind": "ticked",
+            "sha": "0ab99e910a7447f6506d8a6b1803c0efe7bc89b0",
+            "text": "[non-inference] (P3, intake-4398 / arXiv:2612.09588v1): Extend epyc-inference-research scripts/b\u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -1164,7 +1183,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-18",
+      "last_advanced": "2026-12-21",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
       "open": 32,
       "priority": 0.4643,

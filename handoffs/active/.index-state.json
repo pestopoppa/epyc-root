@@ -1831,29 +1831,39 @@
       "closed_in_file": 24,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 26,
         "open_intake_backed": 6,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "QSA-GLOBAL-LRU-WARMUP-REPLAY-1",
+            "kind": "ticked",
+            "sha": "0ab99e910a7447f6506d8a6b1803c0efe7bc89b0",
+            "text": "[non-inference] (P3, intake-4398 / arXiv:2612.09588v1): Extend epyc-inference-research scripts/b\u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -1907,7 +1917,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-18",
+      "last_advanced": "2026-12-21",
       "open": 32,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2619,22 +2629,22 @@
       "closed_in_file": 65,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_48h": 1,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 0,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 2,
+          "transferred_folded": 0
+        },
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2642,6 +2652,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "SPEC-TRIDENT-FREE-RUNNING-GATES-1",
+            "kind": "ticked",
+            "sha": "0ab99e910a7447f6506d8a6b1803c0efe7bc89b0",
+            "text": "[non-inference] (P2, intake-4404 / arXiv:2612.19754v2): Build reusable TRIDENT free-running draf\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "dest": null,
@@ -2707,7 +2726,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-17",
+      "last_advanced": "2026-12-21",
       "open": 16,
       "owner_index": "inference-research-index.md",
       "prune": {
