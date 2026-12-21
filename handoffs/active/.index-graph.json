@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T20:46:55Z",
-  "head_sha": "5750915df34324d7ef88102fb52a5e7060ff3ca8",
+  "generated_at": "2026-12-21T20:54:27Z",
+  "head_sha": "b834ce02e4a8ce0b41d2404945d50e98d0f42897",
   "inflow_summary": {
-    "churn_48h": 16,
-    "churn_7d": 96,
+    "churn_48h": 22,
+    "churn_7d": 102,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 1,
-      "ticked": 15,
+      "removed_declined": 6,
+      "ticked": 16,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 6,
-      "ticked": 90,
+      "removed_declined": 11,
+      "ticked": 91,
       "transferred_folded": 0
     },
-    "closed_48h": 15,
-    "closed_7d": 90,
+    "closed_48h": 16,
+    "closed_7d": 91,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 12,
@@ -1211,18 +1211,18 @@
       "track": "yarn context extension research"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 381,
-      "closed_in_file": 45,
-      "dispatchable": 18,
+      "closed": 382,
+      "closed_in_file": 46,
+      "dispatchable": 17,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 7,
         "inference_gated": 5,
         "operator_gated": 4
@@ -1252,7 +1252,7 @@
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 10,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-21",
@@ -1341,7 +1341,7 @@
       },
       "last_advanced": "2026-12-21",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 18,
+      "open": 17,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
@@ -2088,7 +2088,7 @@
     },
     {
       "actionable_open": 12,
-      "age_days": 5,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -2107,17 +2107,17 @@
       "handoff": "amd-upstream-contribution.md",
       "id": "INF-88",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_48h": 5,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 5,
           "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 6,
           "ticked": 0,
           "transferred_folded": 0
         },
@@ -2130,6 +2130,51 @@
         "open_followup_backed": 21,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "b834ce02e4a8ce0b41d2404945d50e98d0f42897",
+            "text": "Draft one-page proposal: existing v11 CPU/GPU lineages and reproducible results, open-source obj\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "b834ce02e4a8ce0b41d2404945d50e98d0f42897",
+            "text": "Select one initial topic using evidence completeness, AMD audience fit, reproducibility and nove\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "b834ce02e4a8ce0b41d2404945d50e98d0f42897",
+            "text": "Draft technical article: abstract, why problem matters, system/config, baseline, mechanism and m\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "b834ce02e4a8ce0b41d2404945d50e98d0f42897",
+            "text": "Shared candidate register covers llama.cpp and AITER with evidence-backed disposition; the other\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "b834ce02e4a8ce0b41d2404945d50e98d0f42897",
+            "text": "One publication outline/claim ledger, canonical submission route verified, plus ranked backlog o\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-16",
             "dest": null,
@@ -2153,7 +2198,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-16",
+      "last_advanced": "2026-12-21",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
       "open": 21,
       "priority": 0.6786,
@@ -3527,22 +3572,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 11,
+        "churn_48h": 2,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 11,
+        "closed_48h": 2,
+        "closed_7d": 12,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -3550,6 +3595,15 @@
         "open_followup_backed": 55,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "UFH-CDOPD-MODE-AND-VERBOSITY-SLIDER-1",
+            "kind": "ticked",
+            "sha": "b834ce02e4a8ce0b41d2404945d50e98d0f42897",
+            "text": "[non-inference] Expose a two-control operator UX on the User-Facing Harness for `:8070` (`Qwen4-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -3611,15 +3665,6 @@
             "kind": "ticked",
             "sha": "6d7d78e83252611aabc0814ce9b5136c918f1675",
             "text": "[non-inference] Build a zero-GPU offline trajectory tagger reusing `TraceGym`'s failure-code tax\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "HARNESS-INTERWHEN-VERIFY-MONITOR-1",
-            "kind": "ticked",
-            "sha": "bd2ffd9be235a466a1168bcde8ddf573321d179e",
-            "text": "[non-inference] Port microsoft/interwhen's VerifyMonitor pattern (step_extractor / verify / fix)\u2026",
             "window_48h": false
           }
         ],
