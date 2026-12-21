@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T22:44:45Z",
-  "head_sha": "db8bb1c804a96ae3e2551f01f470cdf472e09da0",
+  "generated_at": "2026-12-21T22:49:05Z",
+  "head_sha": "329f8cc8027acadaf4ef8b44dd10f59082eb7662",
   "inflow_summary": {
     "churn_48h": 58,
     "churn_7d": 138,
@@ -215,7 +215,7 @@
     "closed_7d": 109,
     "followup_48h": 1,
     "followup_7d": 5,
-    "intake_48h": 12,
+    "intake_48h": 11,
     "intake_7d": 105,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -3096,7 +3096,7 @@
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 9,
         "open_followup_backed": 33,
         "open_intake_backed": 12,
@@ -3195,7 +3195,7 @@
             "title": "[non-inference] Design note, offline trajectory dataset extractor, and Colab Ultra rank-4/8 LoRA\u2026",
             "ts": "2026-12-19T22:46:12+00:00",
             "via": "chore(s0): log Wave CG (c4555d99) & file DM-PER-TRANSITI",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-19",

@@ -2694,7 +2694,7 @@
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 9,
         "open_followup_backed": 33,
         "open_intake_backed": 12,
@@ -2793,7 +2793,7 @@
             "title": "[non-inference] Design note, offline trajectory dataset extractor, and Colab Ultra rank-4/8 LoRA\u2026",
             "ts": "2026-12-19T22:46:12+00:00",
             "via": "chore(s0): log Wave CG (c4555d99) & file DM-PER-TRANSITI",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-19",

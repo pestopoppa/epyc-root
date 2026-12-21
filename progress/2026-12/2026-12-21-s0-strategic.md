@@ -91,3 +91,44 @@ Session: `s0-strategic` (`e1122313-ff6f-41d5-9346-8f92c608aa58`) | Host: `Beelze
   2. `src/repl_environment/_repl_child_main.py`: JSON-serialize `dict`/`list` in `_final_stub` before IPC (closes sandboxed child-lane bypass of `447299d22`).
   3. `src/api/routes/worker_fast_routing.py` + `src/graph/helpers.py`: `rescue_truncated_format` cap `384 -> 1024`; `>12K` & `length`-stop fail-open; executable REPL code required before bypassing Wave AZ-2 retry.
 - **Staged:** S3 clean reload at the armed post-`T1854` pause boundary, alongside `df2-ft1-w5-dfusion-H-Q8_0.gguf`. No live-state change in this entry; unchecked `[ ]` items untouched.
+
+## End-of-Session Strategic Wrap-Up (2026-12-21T22:47Z)
+
+Single cohesive ledger of today's verified work. Entries above remain the detailed per-wave record; this section does not re-flip any `[ ]` handoff checkbox.
+
+### Wave CM — Stack-Wide `worker_fast` Co-Processor (`epyc-orchestrator@22a861811`, `339/339` pytest PASS)
+- `:8102` `worker_fast` (`LFM2.5-1.2B-Instruct-Q8_0`, `-np 16`) wired across all 7 fail-open levers, plus 4 AutoPilot `HOT_SWAP_FEATURES` (`worker_fast_repl_batch`, `worker_fast_escalation_brief`, `worker_fast_format_rescue`, `worker_fast_tool_compress`).
+
+### Dec 21 `[non-inference]` closures (`epyc-inference-research@7f563d6aa`, `338/338` PASS)
+- `AK-ADVERSARIAL-BOUNDARY-ORACLE-1` `[x]` and `EVAL-PASS-POW-K-REPORTING-1` `[x]` (details in the Wave `[non-inference]` entry above).
+
+### Wave CN — First-Class Tier-4 AutoPilot + Hermetic Sandbox (`epyc-inference-research@8e9864523`, `epyc-orchestrator@8d96fab7a`)
+- `t4.live_work.v1` registered as a first-class AutoPilot tier; sandbox pinned to `nice -n 19 taskset -c 20-23` with `HIP_VISIBLE_DEVICES=-1`; stratified `dev` (`118`) / `holdout` (`60`) split.
+
+### Six live production bug fixes + UFH mode/verbosity (`f247deff8`, `7d940d4a5`, `447299d22`, `c9f9be45c`, `a4a908a81`, `a3e24d1ec` `35/35` PASS)
+- DFlash2 false `mtp-acceptance` abort (`f247deff8`); `proactive_delegation` 200-char context drop (`7d940d4a5`, `1/1 = 100%` on `178q`); `FINAL(dict)` JSON serialization (`447299d22`); `:8102` `ROCm0` `contention_gate` (`46,759 -> 0` warnings); `Qwen4` `reasoning_effort` `"medium" -> "high"`; discrete `0/1` LoRA mode plus independent verbosity slider (`UFH-CDOPD-MODE-AND-VERBOSITY-SLIDER-1`).
+
+### Sealed `T4-v1.1` dataset and first sealed 178q baseline
+- Dataset (`epyc-inference-research@23afc7f0c`): `178` tasks, `118` dev / `60` holdout, `0` hidden hunks/symbols, `100%` `3/3` gold PASS.
+- Baseline `artifacts/operator/t4v11_baseline_178q_20261221.json` (SHA-256 `83d69f90...`): `51/178 = 28.65%` raw (`29.14%` ne, `q=0.8743`, `118.82 qph`, `HV=51.07`, `AUROC=0.9350`, `rel=0.9831`); holdout `30.00%` > dev `27.97%`; `3,745/3,745` `:8074` clean.
+- Forensics that followed (Wave CO) are in the entry above.
+
+### Live serving promotions (coordinated with S3 and S4-Colab)
+- `:8070` promoted live: `df2-ft1-w4-scaleup-H-Q8_0.gguf` (`n_max=7`) + Wave-5 `#1` `cdopd-qwen4-w5-pure-e23-r32-seed44-f16.gguf` (`scale=1.0`): `-73.5%` tokens, `-44.0%` wall, `B=4 slot_tps=113.96 t/s`, `0/60` hygiene, `5.16 GB` VRAM free.
+- `T1853` hit instant frontier (`q=2.160`, `rel=1.000`, `AUROC=0.9722`, frontdoor `18/21 = 85.7%`, `3,760/3,760` `:8074` clean); promoted to `T1854` (505q T2) with `autopilot.py pause` armed at the exact post-`T1854` boundary.
+- S4-Colab Wave-5 `#2` (`EIR@54d89245d`): `df2-ft1-w5-dfusion-H-Q8_0.gguf` (`B16=7.2085 tok/round`, `+5.24%`, pure 81-tensor drop-in, zero C++ changes), SHA-256 verified and staged for post-`T1854` TRIDENT.
+- S4-Colab Wave-5 `#3` (`EIR@232770fe7`): `COLAB-PHOTON-V3-LONGCTX-QWEN4-1` fail-closed `DROP_KLD_GATE` at 16K–32K (native QSA `0.0142/0.0279` nats vs PHOTON `0.0223/0.0781`); post-T4 C++ KV-rewrite detour avoided, parked for dense `Qwen4-27B` only. Wave-6 (`CAP-A/B/C`) running on warm G4.
+
+### Wave CO — Zero-inference forensics fixes (`epyc-orchestrator@29af18b4a`, `131/131` PASS, `ruff` `0`)
+- `direct_stage.py` bounded thinking + `3072/3584` `n_tokens` gates + `split_orphan_think` + keep-primary guard: fixes `43` `frontdoor -> coder_escalation` `768`/`1536` hard-wall truncations.
+- `_repl_child_main.py:670` sandboxed `_final_stub` JSON IPC bypass closed.
+- `worker_fast_format_rescue`: `1024` cap, `>12K` / length fail-open, executable-code gate.
+
+### Wave CP — First-class T4 (Live Work) tracking (`epyc-orchestrator` + `epyc-root` `dashboard/static/autopilot.html`, `68/68` + `3/3` pytest PASS, `node --check` PASS, `ruff` `0`)
+- `TIER_SPECS[4]`, fail-open `t4_sealed_baseline` carrying the exact 4D `HV=51.07`; emerald `#34d399` Pareto frontier, sealed-baseline diamond, and fixed-pool standardized HV curve with reference line on the AutoPilot Pareto/hypervolume plots (`e415550ac`).
+
+### Operator commitments and next queue
+1. Post-`T1854` clean boundary reload: `df2-ft1-w5-dfusion-H` TRIDENT + `:8000` sync to Wave CO + CP.
+2. `:8083` specialist swap candidate `Qwen4-27B` when released.
+3. Post-T4 kernel sprint war chest: `FlashHead`, `SPEC-ZE-TREE-PROTO-1` live ABBA leg, `v14-consolidated` / `davetha-mmq` / `glimmer15`, optional offline `CD-OPD r=32` merge.
+4. Then `epyc-web` model card matrix updates.
