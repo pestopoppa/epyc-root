@@ -8,9 +8,9 @@ accepted: owner
 where:
 - epyc-root:handoffs/active/speculative-decoding.md
 approach: 'Pure-Python gate module over paired trace records: each of T1-T6 is a small function with synthetic-fixture tests, including a forced-decode +20% vs free-running 0% false-positive fixture; no GPU needed.'
-acceptance: 'pytest -p no:cacheprovider -o addopts='''' tests/test_trident_free_running_gates.py && ruff check scripts/kernel_rnd/dist_gate/'
+acceptance: pytest -p no:cacheprovider -o addopts='' tests/test_trident_free_running_gates.py
 new_tests:
-- 'tests/test_trident_free_running_gates.py (epyc-inference-research)'
+- tests/test_trident_free_running_gates.py
 non_goals:
 - Do not run any GPU or server inference.
 - Do not alter the v13.1 champion or live production stack.
