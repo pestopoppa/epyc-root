@@ -194,28 +194,28 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T09:29:56Z",
-  "head_sha": "bac2cf231441a4cde6eadca1a52e8a21eb5c37fb",
+  "generated_at": "2026-12-21T09:33:28Z",
+  "head_sha": "21a05b4dd8833ad9b97bbbd22d4849b824055579",
   "inflow_summary": {
-    "churn_48h": 7,
-    "churn_7d": 90,
+    "churn_48h": 8,
+    "churn_7d": 91,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 7,
+      "ticked": 8,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 85,
+      "ticked": 86,
       "transferred_folded": 0
     },
-    "closed_48h": 7,
-    "closed_7d": 85,
+    "closed_48h": 8,
+    "closed_7d": 86,
     "followup_48h": 0,
     "followup_7d": 5,
-    "intake_48h": 16,
+    "intake_48h": 9,
     "intake_7d": 116,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -1225,7 +1225,7 @@
         "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 3,
+        "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 11,
         "open_intake_backed": 8,
@@ -1275,7 +1275,7 @@
             "title": "[non-inference] On the experimental v14 branch, (1) implement and unit-test a bitwise E4M3FN dec\u2026",
             "ts": "2026-12-19T09:31:21+00:00",
             "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-19",
@@ -1288,7 +1288,7 @@
             "title": "[non-inference] On the v14 rebase track, forward-port the complete llama.cpp 3-PR bundle `#35021\u2026",
             "ts": "2026-12-19T09:31:21+00:00",
             "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -1491,7 +1491,7 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 4,
         "open_followup_backed": 6,
         "open_intake_backed": 7,
@@ -1528,7 +1528,7 @@
             "title": "[non-inference] Offline trace replay (zero GPU contact) comparing Strata's `nc_live_cache.hpp` p\u2026",
             "ts": "2026-12-19T09:31:21+00:00",
             "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -1736,7 +1736,7 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 8,
         "open_followup_backed": 6,
         "open_intake_backed": 6,
@@ -1771,7 +1771,7 @@
             "title": "[non-inference] Write a tiny (under 2h) hardened Python script on our trusted `gguf-py` that ins\u2026",
             "ts": "2026-12-19T09:31:21+00:00",
             "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -2871,7 +2871,7 @@
         "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 3,
+        "intake_48h": 1,
         "intake_7d": 10,
         "open_followup_backed": 35,
         "open_intake_backed": 12,
@@ -2983,7 +2983,7 @@
             "title": "[non-inference] Build an offline Zen 5 AVX-512 `vpternlogd` compiled micro-classifier prototype \u2026",
             "ts": "2026-12-19T09:31:21+00:00",
             "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-19",
@@ -2994,7 +2994,7 @@
             "title": "[inference] Run a pre-registered local A/B probe of live `:8070` Qwen4-35B-A3B failure-triggered\u2026",
             "ts": "2026-12-19T09:31:21+00:00",
             "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -3334,7 +3334,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 6,
+      "age_days": 0,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -3353,22 +3353,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 5,
+        "churn_48h": 1,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 5,
+        "closed_48h": 1,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -3376,6 +3376,15 @@
         "open_followup_backed": 14,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "AQUAKV-HYBRID-PREDICT-PROBE-1",
+            "kind": "ticked",
+            "sha": "21a05b4dd8833ad9b97bbbd22d4849b824055579",
+            "text": "[non-inference] Using existing offline photon-capture K/V tensors for Qwen4-35B-A3B's 10 global-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -3476,7 +3485,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-15",
+      "last_advanced": "2026-12-21",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
       "open": 20,
       "priority": 0.9643,
@@ -3535,7 +3544,7 @@
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 56,
         "open_intake_backed": 14,
@@ -3636,7 +3645,7 @@
             "title": "[non-inference] Add a default-OFF `pure_stdlib` tool-surface arm (hiding redundant predefined fi\u2026",
             "ts": "2026-12-19T09:31:21+00:00",
             "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
