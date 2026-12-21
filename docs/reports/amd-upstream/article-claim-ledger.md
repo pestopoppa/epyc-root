@@ -1,5 +1,35 @@
 # Claim ledger: "Optimizing Low-Batch LLM Decoding on an AMD Instinct MI210 (CDNA2)"
 
+Upgraded 2026-12-21. Part 0 below is the sentence-to-receipt map used by `first-mi210-article-draft.md`. Parts A-E (retained verbatim from the 2026-12-04 audit) hold the detail it points to. No `[PENDING LINK]` placeholders remain in this file; items needing external action are marked `EXTERNAL-OPEN`.
+
+Verification scope (honest): receipts below were read from the v11-era JSON/manifests on 2026-12-04. The v13.1 lineage (`production-consolidated-v13.1@b50185a54`, `llama.cpp-experimental`; runbook `docs/guides/kernel-performance-runbook.md` L5, L12) post-dates them; **no v13.1 MI210 receipt for these claims was re-opened in this pass** and the SHA is not resolvable inside this worktree. v13.1 numbers therefore appear nowhere as evidence; they are a re-measurement gate (row R1).
+
+Path roots (under `/workspace`): W3435 = `repos/epyc-inference-research/data/c26-campaign-20261130/WAVES34-35AB-C27R20-MI210.json`; BWPROBE = `repos/epyc-inference-research/data/mi210-achievable-bandwidth/20260803T124401Z/receipt.json`; W21 = `.../c26-campaign-20261130/S1-WAVE21-GPU-BW-ABBA-MI210.json`; GATE = `.../V11-UNIFIED-32A68F07A-PROMOTION-GATE.json`; EIR = `repos/epyc-inference-research`.
+
+## Part 0. Sentence / figure to receipt map
+Columns: claim -> receipt -> model + recipe + SHA -> protocol ID and reps -> units and uncertainty -> caveats. Protocol ID is `none` for every row: no source receipt carries one, so each is an OBSERVATION under the claim rule.
+
+| # | Claim (article sentence / figure) | Receipt path | Model, recipe, SHA | Protocol, reps | Units, uncertainty | Caveats |
+|---|---|---|---|---|---|---|
+| C-1 | Sustained MI210 copy bandwidth is 1433 GB/s, 87.5% of datasheet (Fig 1) | BWPROBE (+`SHA256SUMS`) | STREAM-style probe, 2^26 doubles/array, ROCm 6.2.0-66, gfx90a | none (grade OBSERVATION); 10 warmup + 50 timed | GB/s; best 1433.34, median 1412.52, p20 1404.54, p80 1420.06 | Probe, not a model kernel; dated 2026-08-03 |
+| C-2 | Per-head KV layout lifts 27B decode at 128k depth from 18.83 to 30.455 t/s (Fig 2) | W3435 `wave34_kv_head_major.bench_27b_128k` | Qwen3.8-27B Q8_0, `LLAMA_KV_HEAD_MAJOR=1`, `48b191b4c` | none; ABBA n=2/arm | t/s, tg32@d131072; arms 18.95/18.71 vs 30.09/30.82; +61.7% (no CI possible at n=2) | Opt-in; slower at d32768 (35.33/35.06 vs 37.65/35.48); 64k default arm unstable; ngl/ub/fa unrecorded |
+| C-3 | Layout change is numerically neutral | RKA handoff `handoffs/active/rocm-kernel-authoring.md` ~L272 | same as C-2 | none; 16 chunks | mean KLD 0.000000, same-top-p 100.000% | Quality read from handoff narrative, not a stored JSON |
+| C-4 | Attention kernel reaches 1215.3 GB/s at d128k, nq=1 (Fig 3) | W3435 `wave35ab_gate.stage0_verify_bench.lines[]` | 27B head geometry, Q8_0 K/V, `48b191b4c` | none; reps unrecorded | us and GB/s physical; 234.7 us; 74.2% of 1638, 84.8% of 1433.34 | Op level only; end-to-end ABBA for the related waves moved +0.62% at d64k |
+| C-5 | Wave 10-21 package vs C27-r6: 27B tg64 30.3 to 34.9 | W21 `b27_bench_abba.summary` | `339922d77` vs `dad79160d`, Q8_0 | none; ABBA 4 samples | t/s, per-arm std 0.42-0.53; +15.18% | Fork-to-fork, not upstream |
+| C-6 | K=Q8_0/V=Q4_0 PPL 7.4592 to 7.4719, KLD 0.001482 | W3435 `stage1_kld`; RATPKG `artifacts/operator/v11-ratification-package-20261203-32a68f07a.json` | 27B, `-ctk q8_0 -ctv q4_0`, `48b191b4c` | none; 16-chunk WikiText-2 | PPL, KLD, same-top-p 98.064% | Not bit-exact; no end-to-end t/s receipt; VRAM -23.5% is handoff-only (do not state) |
+| C-7 | v10 to v11 27B d0: pp512 842.54 to 1253.59, tg64 32.84 to 36.57 | GATE `gpu.v10_27b_d0.rows`, `gpu.v11_27b_d0_default.rows` | `ffc1bac82` vs `32a68f07a` | none; n unrecorded (likely 1) | t/s | **Not usable as a headline**: no reps; v11 tg64 below ancestors (38.45/38.97) |
+| C-8 | No unmodified-upstream baseline exists on this MI210 | Part B search log | n/a | n/a | n/a | Re-measurement R2 closes it |
+| R1 | v13.1 re-run of C-2, C-4 under `P-GPU-1` with n>=5 | **none yet** | `b50185a54` | to be assigned | to be measured | Required before any v13.1 claim; `EXTERNAL-OPEN` = none (internal work) |
+| R2 | Upstream llama.cpp (pinned b-number) same cells, n>=5 | **none yet** | upstream build, ROCm 6.2 limits builds (needs >=6.3 for clean HIP) | `P-GPU-1` | to be measured | Blocked by ROCm 6.3 on a non-production host |
+| X-1 | Independent technical review | none | n/a | n/a | n/a | `EXTERNAL-OPEN`: not requested |
+| X-2 | AMD legal clearance for performance claims (ROCm Blogs) | none | n/a | n/a | n/a | `EXTERNAL-OPEN`: needs AMD-side sponsor; without it relative claims are dropped |
+| X-3 | Public repo/branch for code listing and licence check | none | n/a | n/a | n/a | `EXTERNAL-OPEN`: operator action |
+
+Rules for the article: any row with `none` protocol is written as "observation, ABBA n=2/arm". Rows C-7, R1, R2 may not be quoted as results. Denominator named for every percentage. Everything in Part E remains forbidden.
+
+---
+## Retained detail (2026-12-04 audit)
+
 Built 2026-12-04, read-only audit. Evidence only, no prose. Production = `production-consolidated-v11`
 `32a68f07a` (b10944), GPU lineage `C27-r20-GPU` `48b191b4c` (b10902). Host: EPYC 9655 + MI210 gfx90a, ROCm 6.2.
 
