@@ -55,3 +55,20 @@ Plan: `research/deep-dives/intake-20261221-dec21/stage3-plan.md`.
   - **Tier 1B Retired Inkling-2-Mini / Declined Inkblot-2-mini (6):** `INK2-PORT-2c`, `INK2-MEAS-2`, `INK2-PORT-SCHEMA-AND-PARSERS-1`, `INK2-INKBLOT-PAIR`, `INK2-INKBLOT-SLOTS`, `INK2-NVFP4-PI-DSPARK-EVAL-1` (`model-evaluation-queue.md`).
   - **Tier 1C Retired Qwen3.6 / Qwen3.8-27B / Qwen3.5-122B & Obsolete v10/v11 Shapes (24):** `AP-POSTREBOOT-LH-RUN`, `CJ-22`, `TOC-CMP-6`, `LINEUP-CTX-DEPTH-CURVE`, `EV-4b`, `REPL-EMB-A7`, `UFH14-A5`, `UFH14-A3A-F2`, `DF2-BLOCK16`, `M4-SRPF-ENABLE`, `AK-Q38FN-SERVED-CENSUS`, `V11-FA-4`, `KVU-16i-v11`, `JETLONG-GPU27B-WINDOWS`, `AM-PORT-4`, `LSA-YARN-512K`, `LSA-MOE-1`, `Phase 2: M.3 KV-Extension`, `P6b`, `Phase B RustEvo2 bench`, `P3-5`, `AEI-REV-A1-LOCATE-PROBE`, `V11-MI210-PREFILL-RUNBOOK`, `CH-18`.
   - **Recommended Tier 2 Operator Calls (5):** `MOE-CACHE-STRATA-HEAT-REPLAY-1` (`STOP_DS41F` 0/36 + absent Q38FN shards), `ROWFLOW-IDLE-GRACE-FIELD` (declined by `rowflow2` design), `V11-POST-PADDLE` (pointer transferred to `PIP02-PADDLE-STACK-ENTRY`; `v11-promotion-checklist.md` now **0/3 open**), `UFH-12-PROD-ADOPT` (EG2@256 live on `:8090`; `R1`/`R2` stay open separately), `TD29-NATIVE-CANARY-ACTIVATE` (superseded by `:8197`/`:8198`).
+
+## End-of-Session Final Wrap-Up Ledger (2026-12-21T22:43Z)
+- **Total handoff boxes closed by this session today:** **49** (`5` Batch A/B wave + `8` Multi-Batch Offline Blitz + `36` Operator-Approved `v10`/`v11` & Retired-Model Sweep). Live `:8100` open count dropped **`583 -> 532`** (**`-51`** net; `v11-promotion-checklist.md` now **`0/3` open**, ready to archive).
+- **Verified code & branch artifacts (frozen `v13.1@b50185a54` untouched; ZERO GPU/MI210 or live-server interference):**
+  - `epyc-orchestrator@a3e24d1ec`: `UFH-CDOPD-MODE-AND-VERBOSITY-SLIDER-1` (`35/35` pytest, already live in AutoPilot `T1852`/`T1853`).
+  - `llama.cpp` experimental branches (all atop `b50185a54` / `aa4f5884e`, `lint_lever_sprawl rc=0`, `0` new HIP spills):
+    - `experimental/v14-lever-registry-sprawl-20261221@aa4f5884e` (`EIR@a6f277c91`)
+    - `experimental/td-pretemp-grammar-probs-20261221@edbba6a76` (`EIR@5641ea81d`)
+    - `experimental/v14-consolidated-20261221@398afd226` (`EIR@9ea2d4af8`, `LLAMA_LLGUIDANCE=ON`, GCC 15 `-Werror`, `21/21` ctest)
+    - `experimental/v14-davetha-mmq-20261221@fecf7b799` (`EIR@c4ce4dfae`, wave64 ballot lint `0` violations / `363` files)
+    - `experimental/v14-glimmer15-20261221@4ad48b4e1` (`EIR@c7264afc8`, Phase A `33` files, `3/3` ctest, `4/4` mutants)
+  - `epyc-inference-research`: `MI210-KV-F16-VS-Q8-DEPTH-CURVE-1` Part 1 harness (`EIR@f75d121f0`, `19/19` pytest); `MOE-CACHE` Q38FN audit (`EIR@25c72db30`).
+  - `epyc-root`: `LOOP-58` fix (`2f3cb9f6a`, `23/23` pytest), `CORE-BARE` root-cause audit, 6 `docs/reports/amd-upstream/` docs (`b834ce02e`), 8-file `HS-STAGE-C` cleanup, and 36-box retirement sweep (`d06498f7d`).
+- **Active Cross-Session Pickup for Next Session (`S4-Colab` / `S0`):**
+  - `S4-Colab` Wave-5 #1 (`cdopd-r32`, `EIR@e20ac562c`) promoted live on `:8070` by `S3` (`113.96 t/s B=4`, `-73.5%` tok); Wave-5 #2 (`df2-ft1-w5-dfusion-H-Q8_0.gguf`, `B16=7.2085`, `EIR@54d89245d`) queued with `S3` for `:8070` TRIDENT A/B.
+  - `S4-Colab` still running Wave-5 #3 (`COLAB-PHOTON-V3-LONGCTX-QWEN4-1`) + queued **Wave-6** (`CAP-A`/`CAP-B`/`CAP-C`). When Wave-6 captures land on disk, run the 6 offline CPU screens on idle Node 1 `24-45` (`qsa_liger_grouping_recall_screen.py`, `uniprefill_qsa_retention_screen.py`, `qsa_lease_quest_replay.py`, `birch_farfield_lod_arm.py`, `lsa_coverage_proxy_screen.py`, `quant_alphaq_htsr_prior.py`) to close up to 6 more stalled boxes `[x]`.
+- **Clean-exit verification:** `0` running background tasks, `0` active subagents, `0` lingering session worktrees across all 4 repos, `:8100` refreshed & current.
