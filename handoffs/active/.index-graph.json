@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T17:00:12Z",
-  "head_sha": "eecaa454fbfa10eb0dc171b025590fda4adc633f",
+  "generated_at": "2026-12-21T17:24:53Z",
+  "head_sha": "2aecdf30c9a5fa0c4ace5c07a609b346a70265b7",
   "inflow_summary": {
-    "churn_48h": 14,
-    "churn_7d": 94,
+    "churn_48h": 15,
+    "churn_7d": 95,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 13,
+      "ticked": 14,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 6,
-      "ticked": 88,
+      "ticked": 89,
       "transferred_folded": 0
     },
-    "closed_48h": 13,
-    "closed_7d": 88,
+    "closed_48h": 14,
+    "closed_7d": 89,
     "followup_48h": 0,
     "followup_7d": 4,
     "intake_48h": 12,
@@ -2195,22 +2195,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 8,
+        "churn_48h": 3,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 7,
+        "closed_48h": 3,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2218,6 +2218,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "COLAB-QSA-SOFTMAX-POOL-INDEXER-1",
+            "kind": "ticked",
+            "sha": "2aecdf30c9a5fa0c4ace5c07a609b346a70265b7",
+            "text": "[non-inference] (operator-approved 2026-12-21, `intake-4398` / MFlashKV `arXiv:2612.09588v1`, ca\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -2279,15 +2288,6 @@
             "kind": "removed_declined",
             "sha": "b9adb0ed45f6f6b3f4261abb82c5f613a37a87c9",
             "text": "[non-inference] Update the `COLAB-DF2-BLOCK16-SWEEP-1` Phase-1 spec to add one capped `+1 G4-h` \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "COLAB-SELECTOR-LITETREE-HYGIENE-1",
-            "kind": "ticked",
-            "sha": "a2b837dfd5233361d4226d079140c48012c6420d",
-            "text": "[non-inference] Fold NVIDIA Model-Optimizer PR #3714's training hygiene (SWA from epoch 2, split\u2026",
             "window_48h": false
           }
         ],
