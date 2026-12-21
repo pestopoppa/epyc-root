@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 193
+      "open": 194
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-16",
-      "open": 77
+      "open": 78
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -273,7 +273,7 @@
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 1,
-        "open_intake_backed": 2,
+        "open_intake_backed": 3,
         "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": [
@@ -289,7 +289,7 @@
         ]
       },
       "last_advanced": "2026-12-13",
-      "open": 3,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -298,7 +298,7 @@
       },
       "row_id": "INF-06",
       "state": "active",
-      "total": 1338
+      "total": 1339
     },
     "autopilot-program.md": {
       "archived_closed": 314,
@@ -1151,7 +1151,7 @@
         "intake_48h": 0,
         "intake_7d": 9,
         "open_followup_backed": 17,
-        "open_intake_backed": 6,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -1280,7 +1280,7 @@
         ]
       },
       "last_advanced": "2026-12-18",
-      "open": 22,
+      "open": 23,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1292,7 +1292,7 @@
       },
       "row_id": "EVL-14",
       "state": "active",
-      "total": 312
+      "total": 313
     },
     "harness-program.md": {
       "archived_closed": 280,

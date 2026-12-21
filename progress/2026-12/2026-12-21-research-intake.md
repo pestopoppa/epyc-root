@@ -9,3 +9,4 @@ Plan: `research/deep-dives/intake-20261221-dec21/stage3-plan.md`.
 - **Monitors:** M1 MZE relaxed speculative decoding (+12.1% tokens); M2 MFlashKV trained lookahead / FP4 Softmax Pool; M3 PTE-tuning cached GateViews (CPU BF16 only); M4 Laminar PMA pooling + pass^k reporting.
 - **Declines:** Lazarus CRC cryptanalysis, Laminar biology weights (CC BY-NC 4.0), TRIDENT zero-writeback refiner.
 - **Colab:** 0.0 G4-h added; 2,235.76 CU preserved.
+- **Operator-approved follow-up `[non-inference]` tasks (2026-12-21):** `AK-ADVERSARIAL-BOUNDARY-ORACLE-1` (Lanyon F1 boundary fixtures) and `EVAL-PASS-POW-K-REPORTING-1` (Stanford `d44` unbiased `pass^k` repeatability in `eval_tower_summary_validator.py`).

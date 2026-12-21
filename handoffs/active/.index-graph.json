@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T13:41:29Z",
-  "head_sha": "5637e55ddbc30c6e3433ec653d3b13042ad9add1",
+  "generated_at": "2026-12-21T14:33:50Z",
+  "head_sha": "ca770244ebd175becb71758aee821cdfb66aa222",
   "inflow_summary": {
     "churn_48h": 7,
     "churn_7d": 87,
@@ -583,18 +583,18 @@
       "track": "episodic memory integrity"
     },
     {
-      "actionable_open": 7,
+      "actionable_open": 8,
       "age_days": 3,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
       "closed": 289,
       "closed_in_file": 49,
-      "dispatchable": 22,
+      "dispatchable": 23,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 7,
+        "actionable": 8,
         "dep_blocked": 7,
         "inference_gated": 4,
         "operator_gated": 5
@@ -624,7 +624,7 @@
         "intake_48h": 0,
         "intake_7d": 9,
         "open_followup_backed": 17,
-        "open_intake_backed": 6,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -754,7 +754,7 @@
       },
       "last_advanced": "2026-12-18",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 23,
+      "open": 24,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -773,18 +773,18 @@
       "track": "eval tower verification"
     },
     {
-      "actionable_open": 0,
+      "actionable_open": 1,
       "age_days": 8,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
       "closed": 1335,
       "closed_in_file": 66,
-      "dispatchable": 3,
+      "dispatchable": 4,
       "domain": "inference-research",
-      "effective_readiness": "blocked",
+      "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 0,
+        "actionable": 1,
         "dep_blocked": 3,
         "inference_gated": 0,
         "operator_gated": 0
@@ -814,7 +814,7 @@
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 1,
-        "open_intake_backed": 2,
+        "open_intake_backed": 3,
         "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": [
@@ -831,7 +831,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "Rebase AK-GAP-1-STOCH-ACCEPT onto champion & run AK-Q38FN-SERVED-CENSUS whole-host",
-      "open": 3,
+      "open": 4,
       "priority": 0.5,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AK-GAP-1-STOCH-ACCEPT [inference] Build a default-off device stochastic accept for tempera",

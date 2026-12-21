@@ -526,3 +526,9 @@
   - ✅ 2026-12-18 DONE (`epyc-orchestrator@a6be9fb1`, `src/analysis/ttc_adoption_receipt.py`, `docs/templates/ttc-adoption-receipt.template.json`, `tests/unit/test_ttc_receipt_split.py`; `13/13` pytest PASS, `0` ruff): added explicit `refinement_only` vs `unseen_depth_composition` task-bucket split and fail-closed validator rejecting longer-chain generalization claims when the unseen-depth composition bucket is missing, empty, or below delta threshold.
       · done when: Updated TTC adoption receipt schema/template separating refinement-only vs unseen-depth composition task buckets.
       · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d07.md`
+
+### Dec 21, 2026 Morning Brief — Repeatability Metric (`intake-4399`, `intake-4430`, `intake-4431`)
+
+- [ ] **EVAL-PASS-POW-K-REPORTING-1** [non-inference] (Dec 21 follow-up, Stanford Local AI Lab `intake-4399`/`intake-4431`): Extend `epyc-inference-research` `scripts/benchmark/eval_tower_summary_validator.py` and `tests/test_eval_tower_summary_validator.py` to compute, validate, and unit-cross-check unbiased `pass^k` (`pass_pow_k` = C(c,k)/C(n,k) all-k repeatability) alongside `pass@k` and `maj@k` inside `maj_vs_pass_at_k` (enforcing `0 <= pass_pow_k <= pass_at_1 <= pass_at_k <= 1` and exact raw-unit cross-check in `validate_summary_against_units`; `0` GPU, `0` G4-h).
+      · done when: targeted pytest + ruff 100% green on `tests/test_eval_tower_summary_validator.py` verifying exact unbiased `pass^k` math, monotonicity bounds, and raw-unit cross-check rejection of fabricated values.
+      · inputs: research/deep-dives/intake-20261221-dec21/stage3-plan.md; scripts/benchmark/eval_tower_summary_validator.py; tests/test_eval_tower_summary_validator.py
