@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T16:38:20Z",
-  "head_sha": "d46c0c76bd4d3569e3c0bdc2eb62ec00a1552c98",
+  "generated_at": "2026-12-21T16:41:16Z",
+  "head_sha": "27312930816cbfe2e34fc309b996a08a9d972a84",
   "inflow_summary": {
-    "churn_48h": 9,
-    "churn_7d": 89,
+    "churn_48h": 11,
+    "churn_7d": 91,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 0,
-      "ticked": 9,
+      "removed_declined": 1,
+      "ticked": 10,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 5,
-      "ticked": 84,
+      "removed_declined": 6,
+      "ticked": 85,
       "transferred_folded": 0
     },
-    "closed_48h": 9,
-    "closed_7d": 84,
+    "closed_48h": 10,
+    "closed_7d": 85,
     "followup_48h": 0,
     "followup_7d": 4,
     "intake_48h": 12,
@@ -1216,14 +1216,14 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 380,
-      "closed_in_file": 44,
-      "dispatchable": 19,
+      "closed": 381,
+      "closed_in_file": 45,
+      "dispatchable": 18,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 2,
-        "dep_blocked": 8,
+        "dep_blocked": 7,
         "inference_gated": 5,
         "operator_gated": 4
       },
@@ -1251,7 +1251,7 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 8,
-        "open_followup_backed": 11,
+        "open_followup_backed": 10,
         "open_intake_backed": 8,
         "recent_churns": [],
         "recent_followups": [
@@ -1331,7 +1331,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 19,
+      "open": 18,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
@@ -2823,18 +2823,18 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 1,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 216,
-      "closed_in_file": 31,
-      "dispatchable": 47,
+      "closed": 217,
+      "closed_in_file": 32,
+      "dispatchable": 46,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 9,
         "inference_gated": 24,
         "operator_gated": 12
@@ -2863,7 +2863,7 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 9,
-        "open_followup_backed": 35,
+        "open_followup_backed": 34,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -3013,7 +3013,7 @@
       },
       "last_advanced": "2026-12-20",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 47,
+      "open": 46,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -3343,17 +3343,17 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 5,
+        "churn_48h": 2,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 5,
           "transferred_folded": 0
         },
@@ -3366,6 +3366,15 @@
         "open_followup_backed": 13,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "27312930816cbfe2e34fc309b996a08a9d972a84",
+            "text": "KVU-16a \u2014 replace the derived vram_non_kv_gib with the measured one. [non-inference] (filed 2026\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -3470,7 +3479,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -3489,22 +3498,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_48h": 1,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 10,
+        "closed_48h": 1,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3512,6 +3521,15 @@
         "open_followup_backed": 55,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "UFH14-LB1.1",
+            "kind": "ticked",
+            "sha": "27312930816cbfe2e34fc309b996a08a9d972a84",
+            "text": "[non-inference] UFH14-LB1.1 \u2014 fold `0daa3ca8d` (with `452887155`) into the next champion through\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "dest": null,
@@ -3573,15 +3591,6 @@
             "kind": "ticked",
             "sha": "bd2ffd9be235a466a1168bcde8ddf573321d179e",
             "text": "[non-inference] Port microsoft/interwhen's VerifyMonitor pattern (step_extractor / verify / fix)\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4f42b488892c68170598bcdcd93cc84838d12342",
-            "text": "RTE-LOG-1 \u2014 Prompt-structure and chunk logging, and the B7 offline reader (privacy: hashes and l\u2026",
             "window_48h": false
           }
         ],
@@ -3646,7 +3655,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-18",
+      "last_advanced": "2026-12-21",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
       "open": 69,
       "priority": 0.8214,
