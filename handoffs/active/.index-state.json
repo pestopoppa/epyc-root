@@ -2239,12 +2239,12 @@
       "closed_in_file": 63,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2253,7 +2253,7 @@
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2269,7 +2269,7 @@
             "kind": "ticked",
             "sha": "864382df7efe4a8f252be3ea889191ad083c3092",
             "text": "[non-inference] Write a tiny (under 2h) hardened Python script on our trusted `gguf-py` that ins\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -2442,12 +2442,12 @@
       "closed_in_file": 31,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2456,7 +2456,7 @@
           "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -2481,7 +2481,7 @@
             "kind": "ticked",
             "sha": "864382df7efe4a8f252be3ea889191ad083c3092",
             "text": "[non-inference] Build an offline Zen 5 AVX-512 `vpternlogd` compiled micro-classifier prototype \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
