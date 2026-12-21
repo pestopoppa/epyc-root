@@ -215,7 +215,7 @@
 ## Track: reviewer-model-ablations
 
 ### Backlog
-- [ ] **AEI-REV-A1-LOCATE-PROBE** [inference] Run one bounded diagnostic on the 48-row A1 slice with the incumbent A1 reviewer: arm L gives the gold defect location, arm P uses a comprehensive single-pass review prompt; report FA, FR and AUC per arm against the A1 baseline, then close A1 as a negative control unless arm L lifts (intake-2940#record claims, intake-2937#record). [owner: S3]
+- [x] **AEI-REV-A1-LOCATE-PROBE** [inference] Run one bounded diagnostic on the 48-row A1 slice with the incumbent A1 reviewer: arm L gives the gold defect location, arm P uses a comprehensive single-pass review prompt; report FA, FR and AUC per arm against the A1 baseline, then close A1 as a negative control unless arm L lifts (intake-2940#record claims, intake-2937#record). [owner: S3] ✅ 2026-12-21 RETIRED (operator-approved sweep: pinned to retired Qwen3.5-122B on superseded production-consolidated-v10) [no-belief: operator-decision]
       · NEEDS-OWNER: brief is missing and sidecar creation is outside this audit lane
       · done when: verdict tick records FA/FR/AUC for arms L and P on the 48 rows with the pass/close decision under the stop rule
       · gate: AEI-REV-A1-PRECHECK

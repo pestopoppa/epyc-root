@@ -571,7 +571,7 @@ Spec sentence moved from the CJ-16 box: Record the resolved local model identity
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The dataset and checkpoints are acquired and the TB-2.0 transfer-gap re-evaluation is reported.
-- [ ] **CJ-22** AW-8: Qwen3.6-35B-A3B-MTP-Q8_0-as-filter reproduction of Endless-Terminals Stages I-IV (~50-100 wall-hr) (re-scoped 2026-11-03 from gemma4-26B-A4B: deleted 2026-09-23)
+- [x] **CJ-22** AW-8: Qwen3.6-35B-A3B-MTP-Q8_0-as-filter reproduction of Endless-Terminals Stages I-IV (~50-100 wall-hr) (re-scoped 2026-11-03 from gemma4-26B-A4B: deleted 2026-09-23) ✅ 2026-12-21 RETIRED (operator-approved sweep: pinned exclusively to retired Qwen3.6-35B-A3B-MTP-Q8_0) [no-belief: operator-decision]
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The four-stage reproduction is performed with the stated filter and its results are reported.

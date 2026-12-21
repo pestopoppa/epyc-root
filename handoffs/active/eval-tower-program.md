@@ -21,7 +21,7 @@
 ## Implementation Phases
 
 ### EV-4: Calibration baseline (needs inference)
-- [ ] **EV-4b — rerun the calibration axes on the Option-A scorer** (chained to execute when EV-11c frees the window): real code-domain ECE/AUROC/Top-1/Bottom-1/ρ/MAE on HE-R+; supersedes the marginal run's calibration axes via ledger append. Absorbs EV-4 and the calibration-violation question: with the Option-A scorer on HE-R+ (ECE/AUROC/Top-1/Bottom-1/rho/MAE), report which question types are miscalibrated; this run is the comparison point for later verification changes. Era: current v10 stack, not v7.
+- [x] **EV-4b — rerun the calibration axes on the Option-A scorer** (chained to execute when EV-11c frees the window): real code-domain ECE/AUROC/Top-1/Bottom-1/ρ/MAE on HE-R+; supersedes the marginal run's calibration axes via ledger append. Absorbs EV-4 and the calibration-violation question: with the Option-A scorer on HE-R+ (ECE/AUROC/Top-1/Bottom-1/rho/MAE), report which question types are miscalibrated; this run is the comparison point for later verification changes. Era: current v10 stack, not v7. ✅ 2026-12-21 SUPERSEDED (operator-approved sweep: calibration explicitly pinned to superseded v10 stack; live kernel v13.1@b50185a54) [no-belief: operator-decision]
 - **[declined: ws58 2026-11-03 content-review: merged into EV-4b (needs its data; same run)]** Identify calibration violations — which question types produce miscalibrated confidence? *(needs EV-4b + EV-11c data)*
 - **[declined: ws58 2026-11-03 content-review: a statement, not a task; now carried inside EV-4b]** This baseline is the comparison point for all subsequent verification improvements
 
