@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T14:40:22Z",
-  "head_sha": "9c140c750536fad35fe6636563c22ec7c05a45b6",
+  "generated_at": "2026-12-21T14:45:46Z",
+  "head_sha": "7ab857e357e8f065563bf948ca2dc851b0dbd501",
   "inflow_summary": {
-    "churn_48h": 7,
-    "churn_7d": 87,
+    "churn_48h": 9,
+    "churn_7d": 89,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 7,
+      "ticked": 9,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 82,
+      "ticked": 84,
       "transferred_folded": 0
     },
-    "closed_48h": 7,
-    "closed_7d": 82,
+    "closed_48h": 9,
+    "closed_7d": 84,
     "followup_48h": 0,
     "followup_7d": 4,
     "intake_48h": 11,
@@ -584,7 +584,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -603,22 +603,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_48h": 1,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_48h": 1,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -626,6 +626,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "EVAL-PASS-POW-K-REPORTING-1",
+            "kind": "ticked",
+            "sha": "7ab857e357e8f065563bf948ca2dc851b0dbd501",
+            "text": "[non-inference] (Dec 21 follow-up, Stanford Local AI Lab `intake-4399`/`intake-4431`): Extend `e\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "dest": null,
@@ -688,15 +697,6 @@
             "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
             "text": "[non-inference] Adopt one-sided-verifiability framing in AP-27 rlvr_tiers (treating verifier-neg\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "EVL14-JUDGE-REPEAT-AND-KSHIFT-1",
-            "kind": "ticked",
-            "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
-            "text": "[non-inference] Upgrade scripts/eval/judge_validity_gate.py with mandatory identical-repeat (AA)\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -755,7 +755,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-18",
+      "last_advanced": "2026-12-21",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 23,
       "priority": 0.2143,
@@ -777,7 +777,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 8,
+      "age_days": 0,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -796,29 +796,39 @@
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 1,
         "open_intake_backed": 2,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "AK-ADVERSARIAL-BOUNDARY-ORACLE-1",
+            "kind": "ticked",
+            "sha": "7ab857e357e8f065563bf948ca2dc851b0dbd501",
+            "text": "[non-inference] (Dec 21 follow-up, F1 Lanyon forensic audit `intake-4391..4397`, `intake-4410..4\u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -844,7 +854,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-13",
+      "last_advanced": "2026-12-21",
       "next_action": "Rebase AK-GAP-1-STOCH-ACCEPT onto champion & run AK-Q38FN-SERVED-CENSUS whole-host",
       "open": 3,
       "priority": 0.5,
