@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T09:22:42Z",
-  "head_sha": "5abb4d23bfc6db36ee97cb68ef9a73e65c3564cd",
+  "generated_at": "2026-12-21T09:29:56Z",
+  "head_sha": "bac2cf231441a4cde6eadca1a52e8a21eb5c37fb",
   "inflow_summary": {
     "churn_48h": 7,
     "churn_7d": 90,
@@ -215,8 +215,8 @@
     "closed_7d": 85,
     "followup_48h": 0,
     "followup_7d": 5,
-    "intake_48h": 13,
-    "intake_7d": 113,
+    "intake_48h": 16,
+    "intake_7d": 116,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -975,8 +975,8 @@
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 14,
+        "intake_48h": 2,
+        "intake_7d": 16,
         "open_followup_backed": 11,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -992,6 +992,28 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-21",
+            "id": "SPEC-ZE-TREE-PROTO-1",
+            "intakes": [
+              "intake-4403"
+            ],
+            "title": "[inference] (P1, intake-4403 / arXiv:2612.25280v1): Implement default-OFF exact Zero Entropy (ZE\u2026",
+            "ts": "2026-12-21T09:23:05+00:00",
+            "via": "research(intake): Dec 21 intake (intake-4389..4431 + 430",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-21",
+            "id": "SPEC-TRIDENT-FREE-RUNNING-GATES-1",
+            "intakes": [
+              "intake-4404"
+            ],
+            "title": "[non-inference] (P2, intake-4404 / arXiv:2612.19754v2): Build reusable TRIDENT free-running draf\u2026",
+            "ts": "2026-12-21T09:23:05+00:00",
+            "via": "research(intake): Dec 21 intake (intake-4389..4431 + 430",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "id": "DF2-DRAFT-SHARED-COMPUTE-BUF-1",
@@ -1017,28 +1039,6 @@
               "intake-4053"
             ],
             "title": "[inference] Extend `common/speculative.cpp:1738` cost-aware SpecFit stopping (preserving sunk dr\u2026",
-            "ts": "2026-12-17T13:01:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "id": "SPEC-RETREE-AND-OCYROE-PROBE-1",
-            "intakes": [
-              "intake-4187"
-            ],
-            "title": "[non-inference] Build an offline evaluation comparing `ReTree` (`Adamlong3/ReTree`, `intake-4187\u2026",
-            "ts": "2026-12-17T13:01:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "id": "SPEC-LUCKYSPEC-COPRUNE-REPLAY-1",
-            "intakes": [
-              "intake-4184"
-            ],
-            "title": "[non-inference] Run an offline Qwen4/DS41F router-union replay (`LuckySpec`, `intake-4184`) comp\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
             "window_48h": false
@@ -1106,13 +1106,24 @@
         "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 7,
+        "intake_48h": 1,
+        "intake_7d": 8,
         "open_followup_backed": 26,
         "open_intake_backed": 7,
         "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-21",
+            "id": "QSA-GLOBAL-LRU-WARMUP-REPLAY-1",
+            "intakes": [
+              "intake-4398"
+            ],
+            "title": "[non-inference] (P3, intake-4398 / arXiv:2612.09588v1): Extend epyc-inference-research scripts/b\u2026",
+            "ts": "2026-12-21T09:23:05+00:00",
+            "via": "research(intake): Dec 21 intake (intake-4389..4431 + 430",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "id": "UNIPREFILL-QSA-INDEXER-RETENTION-SCREEN-1",
@@ -1149,15 +1160,6 @@
             "title": "[inference] If LSA-COVERAGE-PROXY-SCREEN-1 clears GO, add a default-OFF per-head coverage gate t\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-14",
-            "id": "QSA-GVR-TOPK-1",
-            "intakes": [],
-            "title": "[inference] Dump QSA indexer scores alongside indices on Qwen4-35B-A3B at 32K/256K/704K (extendi\u2026",
-            "ts": "2026-12-14T10:23:13+00:00",
-            "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": false
           }
         ]
@@ -3336,16 +3338,16 @@
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 564,
-      "closed_in_file": 114,
-      "dispatchable": 21,
+      "closed": 565,
+      "closed_in_file": 115,
+      "dispatchable": 20,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 5,
         "inference_gated": 10,
-        "operator_gated": 5
+        "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "kv-cache-program.md",
@@ -3371,7 +3373,7 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 4,
-        "open_followup_backed": 15,
+        "open_followup_backed": 14,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -3476,7 +3478,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 21,
+      "open": 20,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
