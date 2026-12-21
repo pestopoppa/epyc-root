@@ -8,3 +8,65 @@ def test_pareto_tier_switcher_wiring():
                    "hv_history_by_tier", "All Tiers", "T1 (Fast)", "T2 (Deep)", "T3 (Full)",
                    "paretoLast", "renderTierSwitch", "data-tier"):
         assert needle in HTML, needle
+
+
+def test_t4_chart_wiring():
+    for needle in (
+        "'4':'T4 (Live Work)'",
+        "'4':'#34d399'",
+        "d.t4_sealed_baseline != null",
+        "Number(a) - Number(b)",
+        "sel === '2' || sel === '3' || sel === '4'",
+        "s.tier === '3' || s.tier === '4'",
+        "T4-v1.1 base",
+        "sealed T4 baseline — awaiting live AutoPilot T4 trials",
+        "T4 base ",
+    ):
+        assert needle in HTML, needle
+
+
+def test_t4_charts_render_live_and_sealed_data():
+    import subprocess
+
+    script = HTML[HTML.index('const TIER_COLORS'):HTML.index('function renderGepa')]
+    harness = r"""
+const assert = require('assert');
+const localStorage = {getItem: () => null};
+const isNum = x => typeof x === 'number' && Number.isFinite(x);
+const num = (x, n) => isNum(x) ? x.toFixed(n) : '—';
+const niceTicks = (a, b) => [a, b];
+const tickFmt = x => String(x);
+function sv(tag, attrs = {}) { return {tag, attrs, children: [], textContent: '',
+  appendChild(c) { this.children.push(c); }, setAttribute(k,v) { this.attrs[k] = v; }}; }
+function svText(svg, x, y, text, attrs) { const e = sv('text', {...attrs, x, y});
+  e.textContent = text; svg.appendChild(e); return e; }
+""" + script + r"""
+const base = {quality: 3, task_rate_qph: 900, hypervolume: 100, n_questions: 178,
+  pass_rate: .8, dev_pass_rate: .7, holdout_pass_rate: .9, auroc: .8, reliability: .9};
+const d = {canonical_tier: 1, frontiers_by_tier: {}, hv_history_by_tier: {},
+  t4_sealed_baseline: base, frontier_hygiene: {enabled:true}, objective_axes: [
+  {key:'quality', index:0}, {key:'rate', index:1}]};
+assert.deepStrictEqual(tierKeys({...d, frontiers_by_tier:{'10':[], '2':[]}}), ['2','4','10']);
+paretoTier = '4'; soloRefsOn = false;
+let scatter = sv('svg'); drawScatter(scatter, d);
+assert(scatter.children.some(e => e.tag === 'polygon' && e.children[0].textContent.includes('holdout')));
+let hv = sv('svg'); drawHV(hv, d);
+assert(hv.children.some(e => e.textContent.includes('T4 base 100.00 (sealed 178q)')));
+assert(hv.children.some(e => e.tag === 'line' && e.attrs['stroke-dasharray'] === '4 4'));
+d.frontiers_by_tier['4'] = [{trial_id:1, objectives:[1, 10]}, {trial_id:2, objectives:[2, 20]}];
+d.hv_history_by_tier['4'] = [[1, 2], [2, 3]];
+paretoTier = 'all'; scatter = sv('svg'); drawScatter(scatter, d);
+assert(scatter.children.some(e => e.tag === 'polyline' && e.attrs.stroke === '#34d399' && e.attrs['stroke-dasharray']));
+hv = sv('svg'); drawHV(hv, d);
+assert(hv.children.some(e => e.textContent.includes('T4 2.0 → 3.0 (+1.0)')));
+paretoTier = '4'; scatter = sv('svg'); drawScatter(scatter, d);
+assert(scatter.children.some(e => e.tag === 'polyline' && e.attrs.stroke === '#34d399' && !e.attrs['stroke-dasharray']));
+d.frontier_hygiene.enabled = false; hv = sv('svg'); drawHV(hv, d);
+assert(hv.children.some(e => e.tag === 'line' && e.attrs['stroke-dasharray'] === '4 4'));
+"""
+    subprocess.run(
+        ["nice", "-n", "19", "taskset", "-c", "22-23", "node", "-e", harness],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
