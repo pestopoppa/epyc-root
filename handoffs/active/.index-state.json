@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 193
+      "open": 194
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -631,7 +631,7 @@
         "intake_48h": 0,
         "intake_7d": 7,
         "open_followup_backed": 4,
-        "open_intake_backed": 2,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-21",
@@ -765,7 +765,7 @@
         ]
       },
       "last_advanced": "2026-12-21",
-      "open": 6,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -774,7 +774,7 @@
       },
       "row_id": "INF-89",
       "state": "active",
-      "total": 16
+      "total": 17
     },
     "context-and-token-economy.md": {
       "archived_closed": 213,
