@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T16:42:25Z",
-  "head_sha": "c1d04829d5a411fd7c8a34c7fea6de16f06f3a3c",
+  "generated_at": "2026-12-21T16:43:20Z",
+  "head_sha": "2efd97142c916cdf39712c67836da2ad3e3cd0ff",
   "inflow_summary": {
-    "churn_48h": 13,
-    "churn_7d": 93,
+    "churn_48h": 14,
+    "churn_7d": 94,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 12,
+      "ticked": 13,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 6,
-      "ticked": 87,
+      "ticked": 88,
       "transferred_folded": 0
     },
-    "closed_48h": 12,
-    "closed_7d": 87,
+    "closed_48h": 13,
+    "closed_7d": 88,
     "followup_48h": 0,
     "followup_7d": 4,
     "intake_48h": 12,
@@ -3043,7 +3043,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3064,22 +3064,22 @@
       "handoff": "churn-pipeline.md",
       "id": "RTG-100",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3087,6 +3087,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "HITL-R12-LANE-CONFLICT",
+            "kind": "ticked",
+            "sha": "2efd97142c916cdf39712c67836da2ad3e3cd0ff",
+            "text": "[non-inference] REPORT.md R12: when two rows block on one grant, keep the running step-resumable\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-19",
             "dest": null,
@@ -3109,7 +3118,7 @@
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-19",
+      "last_advanced": "2026-12-21",
       "next_action": "Run TASKFLOW-STAGE1 comparison & apply AKPL-P1/P5/P6 + compute-guard/estimator after operator D9-ack",
       "open": 6,
       "priority": 0.6429,

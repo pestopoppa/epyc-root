@@ -547,22 +547,22 @@
       "closed_in_file": 40,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -570,6 +570,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "HITL-R12-LANE-CONFLICT",
+            "kind": "ticked",
+            "sha": "2efd97142c916cdf39712c67836da2ad3e3cd0ff",
+            "text": "[non-inference] REPORT.md R12: when two rows block on one grant, keep the running step-resumable\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-19",
             "dest": null,
@@ -592,7 +601,7 @@
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-19",
+      "last_advanced": "2026-12-21",
       "needs_owner": 1,
       "open": 6,
       "owner_index": "routing-and-optimization-index.md",
