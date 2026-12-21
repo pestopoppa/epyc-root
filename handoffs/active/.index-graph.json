@@ -142,7 +142,7 @@
       "from": "INF-89",
       "kind": "ref",
       "to": "RTG-09",
-      "weight": 3
+      "weight": 4
     },
     {
       "from": "PIP-04",
@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T19:14:48Z",
-  "head_sha": "1d84fe81201acf685fdf7e828382ea85f48beb14",
+  "generated_at": "2026-12-21T20:30:31Z",
+  "head_sha": "a2015fb58a01e1c32b0c70bdc565ff9009c178f2",
   "inflow_summary": {
     "churn_48h": 15,
     "churn_7d": 95,
