@@ -52,6 +52,7 @@
 - [ ] **CS-7 — verify the second MI210 on arrival and place its host lane.** BLOCKED until the second MI210 is physically installed (an external event, expected about 2026-10).
   - Confirm with `rocminfo` / `rocm-smi` (two gfx90a agents), the NUMA node of each card, the PCIe link, and **measured H2D/D2H bandwidth** (the gap from fable5 F3).
   - Choose a second GPU host-thread lane, feeding and consuming INF-22 P2-5j. Today's 184-191 lane is already cross-node for card 1. Record the CPU-floor impact.
+  - _(2026-12-21 audit note: stale hardware-arrival block cleared — both `gfx90a` MI210 agents are physically installed and live in `/sys/class/kfd`; box stays `[ ]` OPEN pending formal NUMA/PCIe/measured H2D+D2H bandwidth receipt and second-GPU host-thread lane placement.)_
 - [ ] **CS-10 — probe latency hiding on the stock models (no training), on the reference harness.**
   - (a) Step: native spoken-preamble → `<tool_call>`. Measure how often the preamble is emitted and how natural it is, and the dispatch time relative to playback.
   - (b) Step: *untrained* mid-generation injection. Append orchestrator text as a segment at a TA4 group boundary and continue. Measure coherence, the rate at which the injected content is used, and exact-value retention.

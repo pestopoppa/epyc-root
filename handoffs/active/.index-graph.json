@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T16:27:02Z",
-  "head_sha": "416b89bc1cdcddb94f5a56e522ab79e2eaae898f",
+  "generated_at": "2026-12-21T16:38:20Z",
+  "head_sha": "d46c0c76bd4d3569e3c0bdc2eb62ec00a1552c98",
   "inflow_summary": {
     "churn_48h": 9,
     "churn_7d": 89,
@@ -215,8 +215,8 @@
     "closed_7d": 84,
     "followup_48h": 0,
     "followup_7d": 4,
-    "intake_48h": 11,
-    "intake_7d": 104,
+    "intake_48h": 12,
+    "intake_7d": 105,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -2203,8 +2203,8 @@
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 7,
+        "intake_48h": 1,
+        "intake_7d": 8,
         "open_followup_backed": 4,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2284,6 +2284,17 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-21",
+            "id": "COLAB-QSA-SOFTMAX-POOL-INDEXER-1",
+            "intakes": [
+              "intake-4398"
+            ],
+            "title": "[non-inference] (operator-approved 2026-12-21, `intake-4398` / MFlashKV `arXiv:2612.09588v1`, ca\u2026",
+            "ts": "2026-12-21T16:27:24+00:00",
+            "via": "research(intake): file operator-approved COLAB-QSA-SOFTM",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-18",
             "id": "COLAB-PLATONIC-RECALL-SCREEN-1",
             "intakes": [
@@ -2326,15 +2337,6 @@
             "title": "[non-inference] Capped `5-15 G4-h` Colab Qwen4-35B-A3B `DSpruce` shortlist-restricted serial cor\u2026",
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-16",
-            "id": "DF2-QWEN4-VOCAB-EXPORT-FIX-1",
-            "intakes": [],
-            "title": "[non-inference] Port llama.cpp PR #34791's shared BPE vocab writer fix (eliminating cross-class \u2026",
-            "ts": "2026-12-16T09:34:22+00:00",
-            "via": "chore(intake): Stage-4 Dec 16 brief (intake-4125..4167, ",
             "window_48h": false
           }
         ]
@@ -3326,16 +3328,16 @@
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 565,
-      "closed_in_file": 115,
-      "dispatchable": 20,
+      "closed": 566,
+      "closed_in_file": 116,
+      "dispatchable": 19,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 5,
         "inference_gated": 10,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "kv-cache-program.md",
@@ -3361,7 +3363,7 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 14,
+        "open_followup_backed": 13,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -3448,7 +3450,7 @@
       },
       "last_advanced": "2026-12-21",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 20,
+      "open": 19,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
@@ -3472,14 +3474,14 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 371,
-      "closed_in_file": 91,
-      "dispatchable": 69,
+      "closed": 372,
+      "closed_in_file": 92,
+      "dispatchable": 68,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
-        "dep_blocked": 9,
+        "dep_blocked": 8,
         "inference_gated": 46,
         "operator_gated": 14
       },
@@ -3507,7 +3509,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 8,
-        "open_followup_backed": 56,
+        "open_followup_backed": 55,
         "open_intake_backed": 14,
         "recent_churns": [
           {
@@ -3646,7 +3648,7 @@
       },
       "last_advanced": "2026-12-18",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 70,
+      "open": 69,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

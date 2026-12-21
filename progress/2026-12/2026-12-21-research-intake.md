@@ -10,3 +10,11 @@ Plan: `research/deep-dives/intake-20261221-dec21/stage3-plan.md`.
 - **Declines:** Lazarus CRC cryptanalysis, Laminar biology weights (CC BY-NC 4.0), TRIDENT zero-writeback refiner.
 - **Colab:** 0.0 G4-h added; 2,235.76 CU preserved.
 - **Operator-approved follow-up `[non-inference]` tasks (2026-12-21):** `AK-ADVERSARIAL-BOUNDARY-ORACLE-1` (Lanyon F1 boundary fixtures) and `EVAL-PASS-POW-K-REPORTING-1` (Stanford `d44` unbiased `pass^k` repeatability in `eval_tower_summary_validator.py`).
+
+### Batch A/B Wave 1 Audits & Closures — 2026-12-21T16:37Z
+- **Receipts (`epyc-inference-research@25c72db30`, `13/13` targeted pytest PASS):** Filed `data/2026-12-21/{KVU-15B-CACHE-CREDIT-MISS-AUDIT-20261221,KVU-16A-V13-RECONCILIATION-AUDIT-20261221,MOE-CACHE-STRATA-HEAT-REPLAY-1-Q38FN-AUDIT}.{json,md}`.
+- **Closed `[x]` (2 boxes):**
+  - `KVU-16a` (`kv-cache-program.md`): **CLOSED SUPERSEDED** — live `:8083` (`PID 1577347`) serves `Qwen3.8-Flash-Next-EXL3-3.05bpw + DFlash2 Q8_0`; zero live servers run retired v10 `Qwen3.8-27B-Q8_0` (`EIR@25c72db30`).
+  - `UFH14-LB1.1` (`harness-program.md`): **CLOSED DONE** — verified `62d712ed2` (`0daa3ca8d` cherry-pick, `common/sampling.cpp:351-358`) is an ancestor of promoted `v13.1@b50185a54` and `452887155` (`<initializer_list>`) is present at `tests/test-gdn-state-guard.cpp:13`.
+- **Updated progress / stale notes (3 boxes):** `KVU-15b` (`:8083` at `130/200` credited calls, `80.0%` misses in both windows; `:8070` `fp_history` disabled by Wave AU), `MOE-CACHE-STRATA-HEAT-REPLAY-1` (exhaustive search confirmed 27 raw `INF-72-RT1` Q38FN shards absent on disk; DS41F `STOP_DS41F` `0/36`), and `CS-7` (cleared stale pre-arrival block; both `gfx90a` MI210s live in `/sys/class/kfd`, pending NUMA/PCIe/H2D receipt).
+- **Batch B strict zero-speculative-closure audit summary:** Audited `100` open boxes (`41` `speech-and-multimodal.md`, `26` `amd-upstream-contribution.md`, `33` `harness-program.md` `UFH14-*`/pre-Dec): `1` verified closure (`UFH14-LB1.1`), `1` stale blocker note fixed (`CS-7`), remaining boxes genuinely open/blocked or requiring fresh evidence.
