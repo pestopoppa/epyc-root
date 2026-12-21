@@ -1,0 +1,86 @@
+[
+  {
+    "entry": "d28",
+    "claim_index": 6,
+    "old_claim": "The C consistency checks compare each component against an absolute tolerance of 1.0e-8.",
+    "new_claim": "The quoted C consistency check compares fabs(rho_wave1) against an absolute tolerance of 1.0e-8."
+  },
+  {
+    "entry": "d29",
+    "claim_index": 2,
+    "old_claim": "xHyperbolicity asserts that some real r1 equals lambda1 (and likewise for the other eigenvalues), and the proof supplies lambda1 itself with rfl.",
+    "new_claim": "xHyperbolicity asserts that some real r1 equals (xFluxJacobianEigenExprs C P U).lambda1, and the quoted proof supplies lambda1 itself with rfl."
+  },
+  {
+    "entry": "d29",
+    "claim_index": 8,
+    "old_claim": "For a constant modal state, the x volume integral's rho_1 component is stated equal to 4 times the x flux of rho.",
+    "new_claim": "The quoted x volume integral identity equates (xVolumeIntegralExprs C P U_DG).dg_volume_integral_rho_1 to 4 * (xFluxExprs C P U).flux_rho."
+  },
+  {
+    "entry": "d30",
+    "claim_index": 3,
+    "old_claim": "Rocq xWaveStability states Rabs lambda1 <= Rabs mu1, and its proof branches try reflexivity, field or nra.",
+    "new_claim": "The quoted Rocq inequality states Rabs lambda1 <= Rabs mu1, and the quoted tactic expression tries reflexivity, simpl; field, or simpl; nra."
+  },
+  {
+    "entry": "d30",
+    "claim_index": 7,
+    "old_claim": "For a constant modal state, the Rocq x volume integral's rho_1 component is stated equal to 4 times the x flux of rho.",
+    "new_claim": "The quoted Rocq x volume integral identity equates dg_volume_integral_rho_1 to 4 * (xFluxExprs C P U).(Flux.flux_rho)."
+  },
+  {
+    "entry": "d37",
+    "claim_index": 2,
+    "old_claim": "xHyperbolicity witnesses real values equal to the lambda fields and proves them by choosing those fields with rfl.",
+    "new_claim": "xHyperbolicity witnesses real values equal to lambda1 and lambda2 and proves both conjuncts by supplying those fields with rfl."
+  },
+  {
+    "entry": "d37",
+    "claim_index": 5,
+    "old_claim": "xLeftReconstructionExprs subtracts a half times the sum of clipped minimum and maximum neighbor differences from each state component.",
+    "new_claim": "xLeftReconstructionExprs subtracts half of the clipped neighbor-difference min/max sum to form reconstruction_f and reconstruction_Ex."
+  },
+  {
+    "entry": "d38",
+    "claim_index": 5,
+    "old_claim": "The x_waves_consistent function calls the wave family with identical endpoints and compares all wave magnitudes against 1.0e-8.",
+    "new_claim": "es_vlasov_1x1v_lax_friedrichs_x_waves_consistent calls es_vlasov_1x1v_lax_friedrichs_x_wave_family with identical endpoints and compares the f and Ex wave magnitudes against 1.0e-8."
+  },
+  {
+    "entry": "d39",
+    "claim_index": 7,
+    "old_claim": "xLeftReconstructionExprs subtracts a half times clipped neighbor differences from every state component, including alpha and the beta components.",
+    "new_claim": "xLeftReconstructionExprs subtracts half of the clipped neighbor differences to form the reconstruction fields from Dx through beta_z, including alpha and beta_x/beta_y/beta_z."
+  },
+  {
+    "entry": "d34",
+    "claim_index": 2,
+    "old_claim": "xWaveConsistency states that both waves vanish for equal states and coordinates.",
+    "new_claim": "xWaveConsistency states that (xWaveFamilyExprs C C U U P).wave1.wave_f = 0 and (xWaveFamilyExprs C C U U P).wave2.wave_f = 0 for equal coordinates C and equal states U."
+  },
+  {
+    "entry": "d27",
+    "claim_index": 8,
+    "old_claim": "Stage-consistency checks compare a stage value to the base value with the test fabs(rho_stage1 - rho) < 1.0e-8.",
+    "new_claim": "The quoted stage-consistency predicate tests fabs(rho_stage1 - rho) < 1.0e-8."
+  },
+  {
+    "entry": "d10",
+    "claim_index": 0,
+    "old_claim": "The README describes formally verified solvers with proofs transpiled into Lean and Rocq for linear, isotropic, and full/anisotropic advection-diffusion.",
+    "new_claim": "The README describes end-to-end formally verified solvers with proofs transpiled into both Lean and Rocq for the linear advection, isotropic advection-diffusion, and full/anisotropic advection-diffusion equations."
+  },
+  {
+    "entry": "d17",
+    "claim_index": 3,
+    "old_claim": "Across K=5 boots on one H200, Trident-2G cuts holdout wall time by 4.2% (568.0 to 543.9 s) via 4.2% shorter outputs and 19.2% fewer unclosed <think> (78 to 63).",
+    "new_claim": "Across K=5 boots on 1x H200 (concurrency 16), Trident-2G cuts overall holdout wall time by 4.2% (568.0 to 543.9 s), with 4.2% shorter overall holdout outputs and 19.2% fewer unclosed <think> traces (78 to 63)."
+  },
+  {
+    "entry": "d44",
+    "claim_index": 2,
+    "old_claim": "A course project constructs a Terminal-Bench-style evaluation task and measures a local agent with pass@k and pass^k.",
+    "new_claim": "This project constructs a Terminal-Bench-style evaluation task, validates its verifier against agents with known scores, and measures a local agent with pass@k and pass^k."
+  }
+]

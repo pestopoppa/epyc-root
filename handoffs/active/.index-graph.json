@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T09:15:49Z",
-  "head_sha": "4ab865f460eda76a43b9376f770f4e59572158ab",
+  "generated_at": "2026-12-21T09:22:42Z",
+  "head_sha": "5abb4d23bfc6db36ee97cb68ef9a73e65c3564cd",
   "inflow_summary": {
     "churn_48h": 7,
     "churn_7d": 90,
@@ -944,14 +944,14 @@
       "blocked_by": [],
       "closed": 400,
       "closed_in_file": 64,
-      "dispatchable": 15,
+      "dispatchable": 17,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 2,
-        "inference_gated": 10,
-        "operator_gated": 2
+        "inference_gated": 11,
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -978,7 +978,7 @@
         "intake_48h": 0,
         "intake_7d": 14,
         "open_followup_backed": 11,
-        "open_intake_backed": 4,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-17",
@@ -1047,7 +1047,7 @@
       },
       "last_advanced": "2026-12-17",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 15,
+      "open": 17,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -1075,14 +1075,14 @@
       "blocked_by": [],
       "closed": 161,
       "closed_in_file": 23,
-      "dispatchable": 32,
+      "dispatchable": 33,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 3,
         "dep_blocked": 16,
         "inference_gated": 9,
-        "operator_gated": 4
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "long-context-program.md",
@@ -1109,7 +1109,7 @@
         "intake_48h": 0,
         "intake_7d": 7,
         "open_followup_backed": 26,
-        "open_intake_backed": 6,
+        "open_intake_backed": 7,
         "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": [
@@ -1164,7 +1164,7 @@
       },
       "last_advanced": "2026-12-18",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 32,
+      "open": 33,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
