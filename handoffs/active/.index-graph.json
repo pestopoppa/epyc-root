@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T17:49:28Z",
-  "head_sha": "2bceb4d49a102391e376fd04029ad198237ec7ea",
+  "generated_at": "2026-12-21T19:14:48Z",
+  "head_sha": "1d84fe81201acf685fdf7e828382ea85f48beb14",
   "inflow_summary": {
     "churn_48h": 15,
     "churn_7d": 95,
@@ -213,8 +213,8 @@
     },
     "closed_48h": 14,
     "closed_7d": 89,
-    "followup_48h": 0,
-    "followup_7d": 4,
+    "followup_48h": 1,
+    "followup_7d": 5,
     "intake_48h": 12,
     "intake_7d": 105,
     "retired_churn_48h": [],
@@ -3533,8 +3533,8 @@
         },
         "closed_48h": 1,
         "closed_7d": 11,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 56,
@@ -3613,7 +3613,17 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2026-12-21",
+            "id": "UFH-CDOPD-MODE-AND-VERBOSITY-SLIDER-1",
+            "intakes": [],
+            "title": "[non-inference] Expose a two-control operator UX on the User-Facing Harness for `:8070` (`Qwen4-\u2026",
+            "ts": "2026-12-21T17:49:49+00:00",
+            "via": "docs(handoffs): file UFH-CDOPD-MODE-AND-VERBOSITY-SLIDER",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-20",

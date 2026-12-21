@@ -1353,8 +1353,8 @@
         },
         "closed_48h": 1,
         "closed_7d": 11,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 56,
@@ -1433,7 +1433,17 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2026-12-21",
+            "id": "UFH-CDOPD-MODE-AND-VERBOSITY-SLIDER-1",
+            "intakes": [],
+            "title": "[non-inference] Expose a two-control operator UX on the User-Facing Harness for `:8070` (`Qwen4-\u2026",
+            "ts": "2026-12-21T17:49:49+00:00",
+            "via": "docs(handoffs): file UFH-CDOPD-MODE-AND-VERBOSITY-SLIDER",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-20",
