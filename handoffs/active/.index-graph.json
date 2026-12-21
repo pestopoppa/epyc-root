@@ -194,29 +194,29 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T09:57:45Z",
-  "head_sha": "cf584d3f25714dfd52e78031da30ba7c7e9b5477",
+  "generated_at": "2026-12-21T11:17:54Z",
+  "head_sha": "3535b9a1f43522f4537a169e5c9cf9d5e09cd1a1",
   "inflow_summary": {
-    "churn_48h": 8,
-    "churn_7d": 93,
+    "churn_48h": 6,
+    "churn_7d": 86,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 8,
+      "ticked": 6,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 88,
+      "ticked": 81,
       "transferred_folded": 0
     },
-    "closed_48h": 8,
-    "closed_7d": 88,
+    "closed_48h": 6,
+    "closed_7d": 81,
     "followup_48h": 0,
     "followup_7d": 5,
     "intake_48h": 9,
-    "intake_7d": 116,
+    "intake_7d": 102,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -604,7 +604,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 11,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -614,15 +614,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 11,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 11,
+        "intake_7d": 9,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -871,7 +871,7 @@
       "id": "INF-45",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_7d": 0,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -881,40 +881,20 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 1,
+        "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_7d": 0,
         "open_followup_backed": 7,
         "open_intake_backed": 0,
-        "recent_churns": [
-          {
-            "date": "2026-12-14",
-            "dest": null,
-            "id": "TPOOL-NSEQ-GUARD-1",
-            "kind": "ticked",
-            "sha": "9556f8739dfd7c63fd6ceff4d03574f6ebf01ada",
-            "text": "[inference] Backport upstream PR #34649's 6-line needs_batch_threads() decode-threadpool selecto\u2026",
-            "window_48h": false
-          }
-        ],
+        "recent_churns": [],
         "recent_followups": [],
-        "recent_intakes": [
-          {
-            "date": "2026-12-14",
-            "id": "TPOOL-NSEQ-GUARD-1",
-            "intakes": [],
-            "title": "[inference] Backport upstream PR #34649's 6-line needs_batch_threads() decode-threadpool selecto\u2026",
-            "ts": "2026-12-14T10:23:13+00:00",
-            "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-12-14",
       "next_action": "Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml",
@@ -976,7 +956,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 16,
+        "intake_7d": 15,
         "open_followup_backed": 11,
         "open_intake_backed": 5,
         "recent_churns": [
@@ -1116,7 +1096,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 8,
+        "intake_7d": 5,
         "open_followup_backed": 26,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -1395,7 +1375,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 8,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -1436,15 +1416,6 @@
             "title": "[inference] Audit effective MoE expert (-ncmoe) and MTP drafter device placement across epyc-orc\u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-14",
-            "id": "MOE-CASE-ALPHA-1",
-            "intakes": [],
-            "title": "[inference] Add an equal-budget k in {4, 6} CASE contribution-aware expert ranking arm (combinin\u2026",
-            "ts": "2026-12-14T10:23:13+00:00",
-            "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": false
           }
         ]
@@ -1877,7 +1848,7 @@
       "id": "INF-82",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 6,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1887,15 +1858,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 6,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 6,
+        "intake_7d": 5,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -1942,15 +1913,6 @@
             "kind": "ticked",
             "sha": "a2b837dfd5233361d4226d079140c48012c6420d",
             "text": "[non-inference] Audit Kernel Performance Runbook v1.1 and AutoKernel preflight against cuda-xray\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-14",
-            "dest": null,
-            "id": "AKX-FPA-GFX90A-1",
-            "kind": "ticked",
-            "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
-            "text": "[non-inference] Build an offline deterministic gfx90a (CDNA2: 104 CU, wave64, 64 KiB LDS, 1.6 TB\u2026",
             "window_48h": false
           }
         ],
@@ -2574,7 +2536,7 @@
       "id": "RTG-02",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 20,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2584,15 +2546,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 18,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 18,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 5,
+        "intake_7d": 3,
         "open_followup_backed": 42,
         "open_intake_backed": 10,
         "recent_churns": [
@@ -2702,24 +2664,6 @@
             "title": "[non-inference] Upgrade E23 scripts/autopilot/failure_forensics.py with 5 zero-LLM traj-analyser\u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-14",
-            "id": "AP-PREDECLARE-EFFECT-1",
-            "intakes": [],
-            "title": "[non-inference] Add a required pre-run expected_signal and expected_delta schema field to AutoPi\u2026",
-            "ts": "2026-12-14T10:23:13+00:00",
-            "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-14",
-            "id": "AP-PROPOSER-GENWISE-EVAL-1",
-            "intakes": [],
-            "title": "[non-inference] Build an offline replay-only generation-wise proposer/controller evaluation scri\u2026",
-            "ts": "2026-12-14T10:23:13+00:00",
-            "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": false
           }
         ]
@@ -2891,7 +2835,7 @@
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
-        "intake_7d": 10,
+        "intake_7d": 9,
         "open_followup_backed": 35,
         "open_intake_backed": 12,
         "recent_churns": [
@@ -3083,12 +3027,12 @@
       "handoff": "churn-pipeline.md",
       "id": "RTG-100",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 0,
         "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3097,7 +3041,7 @@
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 0,
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3113,7 +3057,7 @@
             "kind": "ticked",
             "sha": "c6d8d42efcbe6b3c838582686bc29bc2d768316b",
             "text": "1 half-cleaned worktree dir remains [non-inference]: /mnt/raid0/llm/worktrees/noninf-20260924/ (\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-19",
@@ -3122,7 +3066,7 @@
             "kind": "ticked",
             "sha": "1014319c907d04552e092d99b6705d41bac4df3a",
             "text": "[non-inference] Declare-only placement contract plus cost-based placement (D9 approved earlier; \u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3373,7 +3317,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 6,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3383,15 +3327,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 6,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
-        "intake_7d": 4,
+        "intake_7d": 2,
         "open_followup_backed": 14,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -3439,15 +3383,6 @@
             "sha": "a7cd2bc6dcee3c454624c46882898422c3ab3085",
             "text": "[non-inference] Run an offline replay on saved multi-turn, CM-COMPACT, and sub-agent prompt trac\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-14",
-            "dest": null,
-            "id": "KPF-CKPT-GEOMETRIC-RETENTION-1",
-            "kind": "ticked",
-            "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
-            "text": "[non-inference] Run an offline replay screen on saved multi-turn agentic prompt traces comparing\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3482,24 +3417,6 @@
             "title": "[non-inference] Run an offline replay on saved multi-turn, CM-COMPACT, and sub-agent prompt trac\u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-14",
-            "id": "KPF-CKPT-GEOMETRIC-RETENTION-1",
-            "intakes": [],
-            "title": "[non-inference] Run an offline replay screen on saved multi-turn agentic prompt traces comparing\u2026",
-            "ts": "2026-12-14T10:23:13+00:00",
-            "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-14",
-            "id": "AQUAKV-HYBRID-PREDICT-PROBE-1",
-            "intakes": [],
-            "title": "[non-inference] Using existing offline photon-capture K/V tensors for Qwen4-35B-A3B's 10 global-\u2026",
-            "ts": "2026-12-14T10:23:13+00:00",
-            "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": false
           }
         ]
