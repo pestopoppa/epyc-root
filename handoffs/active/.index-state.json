@@ -588,22 +588,22 @@
       "closed": 10,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 7,
+        "churn_48h": 2,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 6,
+        "closed_48h": 2,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -611,6 +611,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-21",
+            "dest": null,
+            "id": "COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1",
+            "kind": "ticked",
+            "sha": "676aa63df1a841ede64781a4a3a44a594b839230",
+            "text": "[non-inference] Colab Ultra 20x Rank #2: Fit FlashHead-style cluster centroids for the Qwen4-35B\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-20",
             "dest": null,
@@ -733,7 +742,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-20",
+      "last_advanced": "2026-12-21",
       "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
