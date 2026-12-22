@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-22T11:42:45Z",
-  "head_sha": "e3b0ae990f48001d531669801df4e99644c71b41",
+  "generated_at": "2026-12-22T11:44:17Z",
+  "head_sha": "891a9d1f92992fc41dcb40de29b42d4df14f64dc",
   "inflow_summary": {
-    "churn_48h": 65,
-    "churn_7d": 121,
+    "churn_48h": 67,
+    "churn_7d": 123,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 25,
-      "ticked": 40,
+      "ticked": 42,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 93,
+      "ticked": 95,
       "transferred_folded": 0
     },
-    "closed_48h": 40,
-    "closed_7d": 93,
+    "closed_48h": 42,
+    "closed_7d": 95,
     "followup_48h": 2,
     "followup_7d": 3,
     "intake_48h": 19,
@@ -424,7 +424,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -443,22 +443,22 @@
       "handoff": "benchmark-suites.md",
       "id": "EVL-08",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 2,
+        "churn_48h": 2,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 1,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 3,
+          "transferred_folded": 0
+        },
+        "closed_48h": 2,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -466,6 +466,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-22",
+            "dest": null,
+            "id": "EVAL-OSW2-AUTOBENCH-MUTANT-GATES-1",
+            "kind": "ticked",
+            "sha": "891a9d1f92992fc41dcb40de29b42d4df14f64dc",
+            "text": "[non-inference] Land four zero-inference verifier-soundness gates in epyc-orchestrator (intake-4\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -511,7 +520,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-21",
+      "last_advanced": "2026-12-22",
       "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-DTAP-2-CRM-PAIR (TU-MH-1 & TU-LED-1 closed)",
       "open": 25,
       "priority": 0.4286,
@@ -3047,7 +3056,7 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 6,
+      "actionable_open": 5,
       "age_days": 1,
       "archived_closed": 185,
       "blocked": 0,
@@ -3058,9 +3067,9 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 6,
+        "actionable": 5,
         "dep_blocked": 6,
-        "inference_gated": 22,
+        "inference_gated": 23,
         "operator_gated": 12
       },
       "guarded": 0,
@@ -3758,22 +3767,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 16,
+        "churn_48h": 8,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 15,
+        "closed_48h": 7,
+        "closed_7d": 16,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -3781,6 +3790,15 @@
         "open_followup_backed": 52,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-22",
+            "dest": null,
+            "id": "HARNESS-NOCA-CONTAIN-AND-TXN-1",
+            "kind": "ticked",
+            "sha": "891a9d1f92992fc41dcb40de29b42d4df14f64dc",
+            "text": "[non-inference] Adopt NOCA, OpenShell, and jillclimb containment and transaction hardening in ep\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-22",
             "dest": null,
@@ -3843,15 +3861,6 @@
             "sha": "27312930816cbfe2e34fc309b996a08a9d972a84",
             "text": "[non-inference] UFH14-LB1.1 \u2014 fold `0daa3ca8d` (with `452887155`) into the next champion through\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "HARNESS-REPL-TOOL-AND-FINAL-RETRY-1",
-            "kind": "ticked",
-            "sha": "1e599e6f337caf9520fe9432911b797c39be875f",
-            "text": "[non-inference] Reuse existing in-REPL stubs, `CALL`, `search_tools`/`describe_tool`, and `REPL-\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [

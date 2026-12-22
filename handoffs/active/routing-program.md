@@ -269,6 +269,7 @@ Historical notes for RTG-RETRAIN-1:
       · done when: Offline 0-GPU receipt files pre-gen stacking AUROC vs :8198 KnowLine-4B and :8090 EG2, mid-turn per-tool-output dead-end AUROC & turns saved vs generation_monitor entropy, TransLatent cross-model rotated probe AUROC vs EG2, shuffled negative controls, and launch-only LLAMA_SERVER_PROBE_LAYERS design spec with explicit GO/DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261222-dec22/path3_activation_escalation_probe.md` `research/deep-dives/intake-20261222-dec22/stage3-plan.md`
       · tier: opus
+  - 2026-12-22 (Wave CT-2B partial — box stays `[ ]` OPEN, verdict `BLOCKED_MISSING_RESIDUAL_CAPTURES`; `epyc-inference-research@478a77892`, `scripts/analysis/act_probe_deadend_screen.py`, `tests/test_act_probe_deadend_screen.py` `9/9` pytest PASS under `epyc-inference-research/.venv`, `ruff` `0`, receipt `data/wave6-offline-screens-20261221/ROUTE-ACT-PROBE-DEADEND-SCREEN-1.json`): complete ridge-probe + TransLatent Procrustes + shuffled-label/matched-norm control harness ready for `--captures DIR`; audited `/mnt/raid0/llm/tmp/` and verified zero paired residual+outcome `.npz` captures exist on disk (refused synthetic AUROC claims; awaits launch-only `LLAMA_SERVER_PROBE_LAYERS` spec & capture window).
 
 ### Learned Routing Controller: MLP Distillation from Episodic Memory
 - [ ] **EP-5** EP-5 — **Re-run the probe only after the `outcome` label defects below are fixed.** The current
