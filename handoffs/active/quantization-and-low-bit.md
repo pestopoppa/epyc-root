@@ -479,6 +479,7 @@
       · done when: Experimental v14 branch builds cleanly with explicit-post signed Hadamard metadata/graph, 1024-pt GPU FWHT arm, and experimental gfx90a TQ1_0 matvec/dequant path, passes golden-logit parity on CPU/gfx90a, and files packed 6.16 GB GGUF vs BF16-expanded KLD and IFEval/IFBench/tau2 provenance receipt.
       · gate: none        · inputs: `research/deep-dives/intake-20261222-dec22/w0_2_quant_ternary.md` `research/deep-dives/intake-20261222-dec22/stage3-plan.md`
       · tier: opus
+  - 2026-12-22 (Wave CT-2B offline FWHT-1024 + CPU parity leg DONE — box stays `[ ]` OPEN for staged explicit-post graph port, HIP `TQ1_0` dispatch & post-T4 MI210 KLD/IFEval leg; `llama.cpp` branch `experimental/v14-loyal-tq1-fwht-20261222@84b67fe54` off `v14-glimmer15`, frozen `v13.1@b50185a54` untouched): added `case 1024:` (`fwht_cuda<1024>`, `el_w=16` on wave64 `gfx90a`, `hipcc -c --offload-arch=gfx90a` rc=0), 2 `test_mul_mat_hadamard` n=1024 cases in `tests/test-backend-ops.cpp`, and CPU `tests/test-tq1-fwht-parity.cpp` (`ctest` PASS: FWHT `rel_err=0`, `H·H=I`, packed `TQ1_0` vs dequant F32 `rel_err=8.0e-3`, negative controls wrong sign order `1.73` & no transform `1.60` caught). `prism.hadamard`/`signs_after` prerequisites and HIP `TQ1_0` `mmvq`/`mmq` dispatch remain for staged post-T4 kernel sprint.
 
 ### Dec 1, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
 
