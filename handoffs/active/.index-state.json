@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 211
+      "open": 210
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -805,8 +805,8 @@
     "context-and-token-economy.md": {
       "archived_closed": 213,
       "blocked": 0,
-      "closed": 234,
-      "closed_in_file": 21,
+      "closed": 235,
+      "closed_in_file": 22,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -829,7 +829,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 4,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -903,7 +903,7 @@
         ]
       },
       "last_advanced": "2026-12-21",
-      "open": 35,
+      "open": 34,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

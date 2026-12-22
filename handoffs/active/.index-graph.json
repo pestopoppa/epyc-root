@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-22T11:44:17Z",
-  "head_sha": "891a9d1f92992fc41dcb40de29b42d4df14f64dc",
+  "generated_at": "2026-12-22T11:47:43Z",
+  "head_sha": "dabf58972423826ef680fbff9129b0c3e82cbe41",
   "inflow_summary": {
     "churn_48h": 67,
     "churn_7d": 123,
@@ -2922,18 +2922,18 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "actionable_open": 4,
+      "actionable_open": 3,
       "age_days": 1,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 234,
-      "closed_in_file": 21,
-      "dispatchable": 35,
+      "closed": 235,
+      "closed_in_file": 22,
+      "dispatchable": 34,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 4,
+        "actionable": 3,
         "dep_blocked": 12,
         "inference_gated": 17,
         "operator_gated": 2
@@ -2962,7 +2962,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 4,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -3037,7 +3037,7 @@
       },
       "last_advanced": "2026-12-21",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
-      "open": 35,
+      "open": 34,
       "priority": 0.0,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): DCP-6 \u2014 Eval. Measure on a delegation-heavy workload: prefill tokens, end-to-end latency, ",
