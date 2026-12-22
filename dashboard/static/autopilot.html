@@ -1340,6 +1340,11 @@ const SOLO_MODEL_REFS = [
     id: 'qwen4', label: 'Qwen4-35B', role: 'worker (:8070)',
     q: 1.85, qph: 450, color: '#facc15', qDy: 10,
     basis: 'est. (~62%): HF 6-bench mean 56.4% (DeepSWE 61.8%, NL2Repo 51.7%, GPQA 86.9%) + live slice mix; speed = live 1x ~8s/q (4x parallel ~1200+ q/h)'
+  },
+  {
+    id: 'lfm25', label: 'LFM2.5-1.2B', role: 'fast worker (:8102)',
+    q: 1.25, qph: 2400, color: '#fb923c', qDy: -4, expandX: false,
+    basis: 'T1/T2 est. (~42%): official Liquid AI GPQA 38.9%, MMLU-Pro 44.4%, MATH-500 63.2%, IFEval 86.2% weighted to T1/T2 mix; speed = live :8102 1x ~1.5s/q (433-520 t/s B=1; 2,449 t/s B=8)'
   }
 ];
 
@@ -1351,6 +1356,7 @@ function drawScatter(svg, pareto){
   const axR = axes.find(a => a.key === 'rate' || a.key === 'speed') || {index:1, label:'speed'};
   const isQph = (axR.key === 'rate') || /hour|q\/h/i.test(axR.label || '');
   const sel = tierSel(pareto);
+  const showSoloRefs = soloRefsOn && sel !== '4';
   const front = tierFronts(pareto, sel);
   const dom = tierDom(pareto, sel);
   const get = (t, ax) => { const o = t.objectives; return Array.isArray(o) ? o[ax.index] : undefined; };
@@ -1366,9 +1372,9 @@ function drawScatter(svg, pareto){
   const domain = hasBase ? good.concat([{x:bx, y:by}]) : good;
   let x0 = Math.min(...domain.map(p => p.x)), x1 = Math.max(...domain.map(p => p.x));
   let y0 = Math.min(...domain.map(p => p.y)), y1 = Math.max(...domain.map(p => p.y));
-  if (soloRefsOn){
+  if (showSoloRefs){
     y1 = Math.max(y1, 2.38);
-    y0 = Math.min(y0, 1.75);
+    y0 = Math.min(y0, 1.20);
     if (isQph){
       x0 = Math.min(x0, 10);
       x1 = Math.max(x1, 465);
@@ -1376,7 +1382,7 @@ function drawScatter(svg, pareto){
   }
   const padX = (x1 - x0) * 0.08 || Math.abs(x0 * 0.08) || 1;
   const padY = (y1 - y0) * 0.10 || Math.abs(y0 * 0.10) || 0.1;
-  x0 = (soloRefsOn && isQph) ? Math.max(0, x0 - padX * 0.5) : (x0 - padX);
+  x0 = (showSoloRefs && isQph) ? Math.max(0, x0 - padX * 0.5) : (x0 - padX);
   x1 += padX; y0 -= padY; y1 += padY;
   const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
   const X = v => pad.l + iw * (v - x0) / (x1 - x0);
@@ -1400,16 +1406,22 @@ function drawScatter(svg, pareto){
   yl.setAttribute('transform', 'rotate(-90 13 ' + (pad.t + ih / 2) + ')');
 
   // Solo-model quality & speed reference thresholds (drawn behind frontier/points)
-  if (soloRefsOn){
+  if (showSoloRefs){
     for (const m of SOLO_MODEL_REFS){
       if (m.q >= y0 && m.q <= y1){
         const y = Y(m.q);
         svg.appendChild(sv('line', {x1:pad.l, y1:y.toFixed(1), x2:W - pad.r, y2:y.toFixed(1),
           stroke:m.color, 'stroke-width':1.1, 'stroke-dasharray':'4 4', opacity:.52}));
-        const ql = svText(svg, pad.l + 5, y + m.qDy, m.label + ' ~' + m.q.toFixed(2) + ' (est.)',
+        const ql = svText(svg, pad.l + 5, y + m.qDy, m.label + ' ~' + m.q.toFixed(2) + ' (T1/T2 est.)',
           {'text-anchor':'start', 'font-size':8.2, fill:m.color, opacity:.88});
-        const qt = sv('title'); qt.textContent = m.label + ' · ' + m.role + '\n' + m.basis;
+        const qt = sv('title'); qt.textContent = m.label + ' · ' + m.role + ' (T1/T2 est.)\n' + m.basis;
         ql.appendChild(qt);
+      }
+      if (isQph && m.qph > x1 && m.q >= y0 && m.q <= y1){
+        const sl = svText(svg, W - pad.r - 4, Y(m.q) + m.qDy, m.label + ' ~' + m.qph + ' q/h →',
+          {'text-anchor':'end', 'font-size':8, fill:m.color, opacity:.82});
+        const st = sv('title'); st.textContent = m.label + ' · ' + m.role + ' (T1/T2 est.)\n' + m.basis;
+        sl.appendChild(st);
       }
       if (isQph && m.qph >= x0 && m.qph <= x1){
         const x = X(m.qph);
@@ -1418,7 +1430,7 @@ function drawScatter(svg, pareto){
         const onRight = x > pad.l + iw * 0.72;
         const sl = svText(svg, onRight ? (x - 4) : (x + 4), pad.t + ih - 5, m.label + ' ~' + m.qph + ' q/h',
           {'text-anchor': onRight ? 'end' : 'start', 'font-size':8, fill:m.color, opacity:.82});
-        const st = sv('title'); st.textContent = m.label + ' · ' + m.role + '\n' + m.basis;
+        const st = sv('title'); st.textContent = m.label + ' · ' + m.role + ' (T1/T2 est.)\n' + m.basis;
         sl.appendChild(st);
         if (m.q >= y0 && m.q <= y1){
           const y = Y(m.q), d = 4.2;
@@ -1429,7 +1441,7 @@ function drawScatter(svg, pareto){
           });
           const dt = sv('title');
           dt.textContent = 'SOLO REF · ' + m.label + ' (' + m.role + ')\nquality ~' + m.q.toFixed(2) +
-            ' (est.)\nspeed ~' + m.qph + ' q/h (1x live)\n' + m.basis;
+            ' (T1/T2 est.)\nspeed ~' + m.qph + ' q/h (1x live)\n' + m.basis;
           dm.appendChild(dt);
           svg.appendChild(dm);
         }

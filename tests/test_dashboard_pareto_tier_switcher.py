@@ -47,14 +47,30 @@ const d = {canonical_tier: 1, frontiers_by_tier: {}, hv_history_by_tier: {},
   t4_sealed_baseline: base, frontier_hygiene: {enabled:true}, objective_axes: [
   {key:'quality', index:0}, {key:'rate', index:1}]};
 assert.deepStrictEqual(tierKeys({...d, frontiers_by_tier:{'10':[], '2':[]}}), ['2','4','10']);
-paretoTier = '4'; soloRefsOn = false;
+paretoTier = '4'; soloRefsOn = true;
 let scatter = sv('svg'); drawScatter(scatter, d);
 assert(scatter.children.some(e => e.tag === 'polygon' && e.children[0].textContent.includes('holdout')));
+assert(!scatter.children.some(e => /LFM2.5-1.2B|DS41F/.test(e.textContent)));
+const t4Ticks = scatter.children.filter(e => e.tag === 'text' && e.attrs['text-anchor'] === 'end')
+  .map(e => Number(e.textContent)).filter(Number.isFinite);
+assert(Math.min(...t4Ticks) > 2.3);
 let hv = sv('svg'); drawHV(hv, d);
 assert(hv.children.some(e => e.textContent.includes('T4 base 100.00 (sealed 178q)')));
 assert(hv.children.some(e => e.tag === 'line' && e.attrs['stroke-dasharray'] === '4 4'));
 d.frontiers_by_tier['4'] = [{trial_id:1, objectives:[1, 10]}, {trial_id:2, objectives:[2, 20]}];
 d.hv_history_by_tier['4'] = [[1, 2], [2, 3]];
+d.frontiers_by_tier['2'] = [{trial_id:3, objectives:[2, 20]}];
+for (const tier of ['all', '2']) {
+  paretoTier = tier; scatter = sv('svg'); drawScatter(scatter, d);
+  const quality = scatter.children.find(e => e.textContent === 'LFM2.5-1.2B ~1.25 (T1/T2 est.)');
+  const speed = scatter.children.find(e => e.textContent === 'LFM2.5-1.2B ~2400 q/h →');
+  assert(quality && quality.attrs.fill === '#fb923c' && quality.children[0].textContent.includes('T1/T2 est.'));
+  assert(speed && speed.attrs.x === 622 && speed.attrs['text-anchor'] === 'end');
+  assert(speed.children[0].textContent.includes('2,449 t/s B=8'));
+  const xTicks = scatter.children.filter(e => e.tag === 'text' && e.attrs['text-anchor'] === 'middle')
+    .map(e => Number(e.textContent)).filter(Number.isFinite);
+  assert(Math.max(...xTicks) < 2400);
+}
 paretoTier = 'all'; scatter = sv('svg'); drawScatter(scatter, d);
 assert(scatter.children.some(e => e.tag === 'polyline' && e.attrs.stroke === '#34d399' && e.attrs['stroke-dasharray']));
 hv = sv('svg'); drawHV(hv, d);
@@ -65,7 +81,7 @@ d.frontier_hygiene.enabled = false; hv = sv('svg'); drawHV(hv, d);
 assert(hv.children.some(e => e.tag === 'line' && e.attrs['stroke-dasharray'] === '4 4'));
 """
     subprocess.run(
-        ["nice", "-n", "19", "taskset", "-c", "22-23", "node", "-e", harness],
+        ["nice", "-n", "19", "taskset", "-c", "20-23", "node", "-e", harness],
         check=True,
         capture_output=True,
         text=True,
