@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 207
+      "open": 208
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1119,7 +1119,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 14,
+        "open_followup_backed": 15,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1154,7 +1154,7 @@
         "recent_intakes": []
       },
       "last_advanced": "2026-12-21",
-      "open": 14,
+      "open": 15,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1163,7 +1163,7 @@
       },
       "row_id": "RTG-22",
       "state": "active",
-      "total": 396
+      "total": 397
     },
     "eval-tower-program.md": {
       "archived_closed": 240,
