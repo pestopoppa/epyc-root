@@ -194,20 +194,20 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-22T11:38:54Z",
-  "head_sha": "c0cc92b769e2eeb5414f9fbf6d7292d4d6047771",
+  "generated_at": "2026-12-22T11:40:54Z",
+  "head_sha": "489658b3cf880e1ac657c856576458c298248fb9",
   "inflow_summary": {
-    "churn_48h": 64,
-    "churn_7d": 120,
+    "churn_48h": 65,
+    "churn_7d": 121,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 24,
+      "removed_declined": 25,
       "ticked": 40,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 27,
+      "removed_declined": 28,
       "ticked": 93,
       "transferred_folded": 0
     },
@@ -533,7 +533,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -552,17 +552,17 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 4,
+        "churn_48h": 2,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 4,
           "transferred_folded": 0
         },
@@ -575,6 +575,15 @@
         "open_followup_backed": 18,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-22",
+            "dest": null,
+            "id": "MEM-SWM-LITE-AND-RETRO-FLAG-1",
+            "kind": "removed_declined",
+            "sha": "489658b3cf880e1ac657c856576458c298248fb9",
+            "text": "[non-inference] Prototype SWM-lite beside SkillBank (intake-4438, intake-4451, intake-4454, inta\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -653,7 +662,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-21",
+      "last_advanced": "2026-12-22",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
       "open": 24,
       "priority": 0.3214,
@@ -2904,7 +2913,7 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "actionable_open": 5,
+      "actionable_open": 4,
       "age_days": 1,
       "archived_closed": 213,
       "blocked": 0,
@@ -2915,8 +2924,8 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 5,
-        "dep_blocked": 11,
+        "actionable": 4,
+        "dep_blocked": 12,
         "inference_gated": 17,
         "operator_gated": 2
       },
