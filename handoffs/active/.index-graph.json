@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-22T11:47:43Z",
-  "head_sha": "dabf58972423826ef680fbff9129b0c3e82cbe41",
+  "generated_at": "2026-12-22T12:00:36Z",
+  "head_sha": "5150e34c60bf40fb8ec3b3407ed54de705a3d0bd",
   "inflow_summary": {
-    "churn_48h": 67,
-    "churn_7d": 123,
+    "churn_48h": 68,
+    "churn_7d": 124,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 25,
-      "ticked": 42,
+      "ticked": 43,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 95,
+      "ticked": 96,
       "transferred_folded": 0
     },
-    "closed_48h": 42,
-    "closed_7d": 95,
+    "closed_48h": 43,
+    "closed_7d": 96,
     "followup_48h": 2,
     "followup_7d": 3,
     "intake_48h": 19,
@@ -2923,7 +2923,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -2942,22 +2942,22 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_48h": 2,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2965,6 +2965,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-22",
+            "dest": null,
+            "id": "ESC-UNIFIED-CONTROL-EVAL-1",
+            "kind": "ticked",
+            "sha": "5150e34c60bf40fb8ec3b3407ed54de705a3d0bd",
+            "text": "[non-inference] Build the unified 5-arm fleet escalation/delegation benchmark harness and strict\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -3035,7 +3044,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-21",
+      "last_advanced": "2026-12-22",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
       "open": 34,
       "priority": 0.0,
