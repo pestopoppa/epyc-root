@@ -185,11 +185,6 @@
       "kind": "ref",
       "to": "RTG-02",
       "weight": 3
-    },
-    {
-      "from": "EVL-14",
-      "kind": "box_gate",
-      "to": "EVL-10"
     }
   ],
   "effective_readiness_values": {
@@ -199,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-22T11:37:49Z",
-  "head_sha": "0f876165361ffe6f4329c2ab549dabe3cb0e880f",
+  "generated_at": "2026-12-22T11:38:54Z",
+  "head_sha": "c0cc92b769e2eeb5414f9fbf6d7292d4d6047771",
   "inflow_summary": {
-    "churn_48h": 62,
-    "churn_7d": 118,
+    "churn_48h": 64,
+    "churn_7d": 120,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 24,
-      "ticked": 38,
+      "ticked": 40,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 91,
+      "ticked": 93,
       "transferred_folded": 0
     },
-    "closed_48h": 38,
-    "closed_7d": 91,
+    "closed_48h": 40,
+    "closed_7d": 93,
     "followup_48h": 2,
     "followup_7d": 3,
     "intake_48h": 19,
@@ -537,18 +532,18 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 165,
-      "closed_in_file": 26,
-      "dispatchable": 24,
+      "closed": 166,
+      "closed_in_file": 27,
+      "dispatchable": 23,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 2,
         "inference_gated": 14,
         "operator_gated": 7
@@ -578,7 +573,7 @@
         "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 18,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-21",
@@ -660,7 +655,7 @@
       },
       "last_advanced": "2026-12-21",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 25,
+      "open": 24,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -691,8 +686,8 @@
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 7,
-        "dep_blocked": 7,
-        "inference_gated": 4,
+        "dep_blocked": 6,
+        "inference_gated": 5,
         "operator_gated": 5
       },
       "guarded": 1,
@@ -2385,7 +2380,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -2405,22 +2400,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 8,
+        "churn_48h": 4,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 7,
+        "closed_48h": 4,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2428,6 +2423,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-22",
+            "dest": null,
+            "id": "COLAB-MOONSHINER-SIDECAR-AND-TOS-1",
+            "kind": "ticked",
+            "sha": "c0cc92b769e2eeb5414f9fbf6d7292d4d6047771",
+            "text": "[non-inference] Adopt Moonshiner fail-closed top-K teacher logprob Parquet sidecar contract (int\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -2489,15 +2493,6 @@
             "kind": "ticked",
             "sha": "6d7d78e83252611aabc0814ce9b5136c918f1675",
             "text": "[non-inference] Port llama.cpp PR #34791's shared BPE vocab writer fix (eliminating cross-class \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-16",
-            "dest": null,
-            "id": "COLAB-DF2-DFUSION-AND-SPECO-HYGIENE-1",
-            "kind": "removed_declined",
-            "sha": "b9adb0ed45f6f6b3f4261abb82c5f613a37a87c9",
-            "text": "[non-inference] Update the `COLAB-DF2-BLOCK16-SWEEP-1` Phase-1 spec to add one capped `+1 G4-h` \u2026",
             "window_48h": false
           }
         ],
@@ -2563,7 +2558,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-21",
+      "last_advanced": "2026-12-22",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
       "open": 7,
       "priority": 0.1071,
@@ -3735,7 +3730,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -3754,22 +3749,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 15,
+        "churn_48h": 7,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 14,
+        "closed_48h": 6,
+        "closed_7d": 15,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -3777,6 +3772,15 @@
         "open_followup_backed": 52,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-22",
+            "dest": null,
+            "id": "HARNESS-LICENSE-ADMISSION-FIX-1",
+            "kind": "ticked",
+            "sha": "c0cc92b769e2eeb5414f9fbf6d7292d4d6047771",
+            "text": "[non-inference] Fix live license-admission gap in epyc-orchestrator src/autopilot_core/data_admi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -3838,15 +3842,6 @@
             "kind": "ticked",
             "sha": "1e599e6f337caf9520fe9432911b797c39be875f",
             "text": "[non-inference] Reuse existing in-REPL stubs, `CALL`, `search_tools`/`describe_tool`, and `REPL-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "HARNESS-AUTOFA-RESIDUAL-TAGGER-1",
-            "kind": "ticked",
-            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
-            "text": "[non-inference] Add residual-cohort discovery and cited-event primary model-versus-harness label\u2026",
             "window_48h": false
           }
         ],
@@ -3922,7 +3917,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-21",
+      "last_advanced": "2026-12-22",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
       "open": 66,
       "priority": 0.8214,

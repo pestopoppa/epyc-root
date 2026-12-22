@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 212
+      "open": 211
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -623,22 +623,22 @@
       "closed": 12,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 8,
+        "churn_48h": 4,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 7,
+        "closed_48h": 4,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -646,6 +646,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-22",
+            "dest": null,
+            "id": "COLAB-MOONSHINER-SIDECAR-AND-TOS-1",
+            "kind": "ticked",
+            "sha": "c0cc92b769e2eeb5414f9fbf6d7292d4d6047771",
+            "text": "[non-inference] Adopt Moonshiner fail-closed top-K teacher logprob Parquet sidecar contract (int\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -707,15 +716,6 @@
             "kind": "ticked",
             "sha": "6d7d78e83252611aabc0814ce9b5136c918f1675",
             "text": "[non-inference] Port llama.cpp PR #34791's shared BPE vocab writer fix (eliminating cross-class \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-16",
-            "dest": null,
-            "id": "COLAB-DF2-DFUSION-AND-SPECO-HYGIENE-1",
-            "kind": "removed_declined",
-            "sha": "b9adb0ed45f6f6b3f4261abb82c5f613a37a87c9",
-            "text": "[non-inference] Update the `COLAB-DF2-BLOCK16-SWEEP-1` Phase-1 spec to add one capped `+1 G4-h` \u2026",
             "window_48h": false
           }
         ],
@@ -781,7 +781,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-21",
+      "last_advanced": "2026-12-22",
       "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -1392,22 +1392,22 @@
       "closed_in_file": 98,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 15,
+        "churn_48h": 7,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 14,
+        "closed_48h": 6,
+        "closed_7d": 15,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -1415,6 +1415,15 @@
         "open_followup_backed": 52,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-22",
+            "dest": null,
+            "id": "HARNESS-LICENSE-ADMISSION-FIX-1",
+            "kind": "ticked",
+            "sha": "c0cc92b769e2eeb5414f9fbf6d7292d4d6047771",
+            "text": "[non-inference] Fix live license-admission gap in epyc-orchestrator src/autopilot_core/data_admi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -1476,15 +1485,6 @@
             "kind": "ticked",
             "sha": "1e599e6f337caf9520fe9432911b797c39be875f",
             "text": "[non-inference] Reuse existing in-REPL stubs, `CALL`, `search_tools`/`describe_tool`, and `REPL-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "HARNESS-AUTOFA-RESIDUAL-TAGGER-1",
-            "kind": "ticked",
-            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
-            "text": "[non-inference] Add residual-cohort discovery and cited-event primary model-versus-harness label\u2026",
             "window_48h": false
           }
         ],
@@ -1560,7 +1560,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-21",
+      "last_advanced": "2026-12-22",
       "needs_owner": 1,
       "open": 65,
       "owner_index": "user-facing-harness-index.md",
@@ -2070,8 +2070,8 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 165,
-      "closed_in_file": 26,
+      "closed": 166,
+      "closed_in_file": 27,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -2095,7 +2095,7 @@
         "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 18,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-21",
@@ -2177,7 +2177,7 @@
       },
       "last_advanced": "2026-12-21",
       "needs_owner": 24,
-      "open": 24,
+      "open": 23,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
