@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-21",
-      "open": 69
+      "open": 68
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 69
+      "open": 68
     }
   },
   "duplicates": {},
@@ -459,8 +459,8 @@
     "benchmark-suites.md": {
       "archived_closed": 75,
       "blocked": 0,
-      "closed": 84,
-      "closed_in_file": 9,
+      "closed": 85,
+      "closed_in_file": 10,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -484,7 +484,7 @@
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 21,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-21",
@@ -533,7 +533,7 @@
       },
       "last_advanced": "2026-12-21",
       "needs_owner": 25,
-      "open": 26,
+      "open": 25,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1388,8 +1388,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 378,
-      "closed_in_file": 98,
+      "closed": 379,
+      "closed_in_file": 99,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -1413,7 +1413,7 @@
         "intake_48h": 2,
         "intake_7d": 10,
         "open_followup_backed": 52,
-        "open_intake_backed": 14,
+        "open_intake_backed": 13,
         "recent_churns": [
           {
             "date": "2026-12-22",
@@ -1562,7 +1562,7 @@
       },
       "last_advanced": "2026-12-22",
       "needs_owner": 1,
-      "open": 65,
+      "open": 64,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
