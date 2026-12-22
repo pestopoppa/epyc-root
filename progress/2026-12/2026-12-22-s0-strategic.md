@@ -1,0 +1,25 @@
+# 2026-12-22 S0 Strategic Log
+
+## Wave-6 offline CPU screens (`epyc-inference-research@91a30e125`)
+
+Receipts: `data/wave6-offline-screens-20261221/<ID>.{json,md}` (present in that commit).
+
+- Closed `[x]` (4):
+  - `UNIPREFILL-QSA-INDEXER-RETENTION-SCREEN-1` — `BOUND_REPORTED_FOR_GATED_IMPL`; 32K median retention `9.38%`/`10.55%`, 256K `0.391%`.
+  - `LSA-COVERAGE-PROXY-SCREEN-1` — `DROP`; CAP-B AUROC `0.9723`/`0.9757` passes, but overhead `3.9865%` > `2.0%` gate.
+  - `QUANT-ALPHAQ-HTSR-PRIOR-1` — `DROP`; real Spearman `rho=+0.2981`, `p=0.2295`, `n=18`.
+  - `BIRCH-FARFIELD-OFFLINE-ARM-1` — `birch_hp` `8.47x` KL reduction at `9.97%` bytes (candidate `GO`); top-level script verdict `DROP` due to control arms outside the `8-12%` band.
+- Kept `[ ]` OPEN with receipts (2):
+  - `QSA-LIGER-GROUPING-RECALL-SCREEN-1` — `PARTIAL` / measured `DROP` at 256K (recall `0.9544-0.9900` < `0.995`; FLOPs `1.579-1.876x` < `2.0x`); awaits operator waiver of uncaptured 1M depth.
+  - `QSA-LEASE-AND-QUEST-OFFLINE-SCREEN-1` — `BLOCKED_MISSING_TENSORS`; per-step indexer Q + weights `w` and V/full K not captured; no fabricated `w=1`.
+
+## T1854 completion
+
+- Full Tier 2 run: `AUROC=0.9818` (new all-time T2 record), `5/5` tool sentinels, `3,915/3,915` `:8074` clean.
+- `:8102` produced `128` completions at `73.9ms / 431.9 t/s`.
+
+## Post-T1854 serving updates
+
+- `W5-dfusion-H` TRIDENT gate: not promoted. Faster live champion `W4-scaleup-H n_max=7` (`B=4 113.96 t/s`) and `W5-r32` retained.
+- `:8000` reloaded to `epyc-orchestrator@02127f1c7` (Wave CO + Wave CP). `.t4_sealed_baseline` `HV=51.07` live on `:8100/autopilot`.
+- `36q` `T4-v1.1` Wave CO dev verification running.

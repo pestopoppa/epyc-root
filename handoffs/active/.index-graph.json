@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-21T23:34:00Z",
-  "head_sha": "46af71de6882e71c4ef3f914616d246b8ec939b4",
+  "generated_at": "2026-12-22T00:58:14Z",
+  "head_sha": "b70607b881739b2d02cc217c9e7a5f53c8e3c951",
   "inflow_summary": {
     "churn_48h": 58,
-    "churn_7d": 138,
+    "churn_7d": 126,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 24,
@@ -207,12 +207,12 @@
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 29,
-      "ticked": 109,
+      "removed_declined": 28,
+      "ticked": 98,
       "transferred_folded": 0
     },
     "closed_48h": 34,
-    "closed_7d": 109,
+    "closed_7d": 98,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 11,
@@ -223,7 +223,7 @@
   "nodes": [
     {
       "actionable_open": 7,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
@@ -412,7 +412,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -508,7 +508,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -647,7 +647,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -840,7 +840,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -948,7 +948,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 7,
+      "age_days": 8,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -1015,7 +1015,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1154,21 +1154,21 @@
       "track": "speculative decoding mtp refresh"
     },
     {
-      "actionable_open": 3,
-      "age_days": 0,
+      "actionable_open": 0,
+      "age_days": 1,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 166,
-      "closed_in_file": 28,
-      "dispatchable": 28,
+      "closed": 169,
+      "closed_in_file": 31,
+      "dispatchable": 25,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 3,
-        "dep_blocked": 14,
-        "inference_gated": 7,
-        "operator_gated": 4
+        "actionable": 0,
+        "dep_blocked": 12,
+        "inference_gated": 8,
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "long-context-program.md",
@@ -1194,8 +1194,8 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 5,
-        "open_followup_backed": 22,
-        "open_intake_backed": 6,
+        "open_followup_backed": 20,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-21",
@@ -1298,7 +1298,7 @@
       },
       "last_advanced": "2026-12-21",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 28,
+      "open": 25,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -1320,7 +1320,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1498,7 +1498,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 6,
+      "age_days": 7,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -1605,7 +1605,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -1748,7 +1748,7 @@
     },
     {
       "actionable_open": 19,
-      "age_days": 9,
+      "age_days": 10,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -1858,20 +1858,20 @@
       "track": "conversation stack (speech)"
     },
     {
-      "actionable_open": 1,
-      "age_days": 2,
+      "actionable_open": 0,
+      "age_days": 3,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 135,
-      "closed_in_file": 63,
-      "dispatchable": 12,
+      "closed": 136,
+      "closed_in_file": 64,
+      "dispatchable": 11,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
-        "dep_blocked": 5,
-        "inference_gated": 5,
+        "actionable": 0,
+        "dep_blocked": 4,
+        "inference_gated": 6,
         "operator_gated": 1
       },
       "guarded": 0,
@@ -1898,7 +1898,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 8,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -1976,7 +1976,7 @@
       },
       "last_advanced": "2026-12-19",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 12,
+      "open": 11,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -1996,7 +1996,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2163,7 +2163,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [],
@@ -2252,7 +2252,7 @@
     },
     {
       "actionable_open": 12,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -2384,7 +2384,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -2582,7 +2582,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 21,
+      "age_days": 22,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [],
@@ -2649,7 +2649,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -2769,7 +2769,7 @@
     },
     {
       "actionable_open": 13,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -2789,7 +2789,7 @@
       "id": "RTG-02",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 19,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -2798,12 +2798,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
-          "ticked": 16,
+          "removed_declined": 2,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 16,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2943,7 +2943,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -3059,7 +3059,7 @@
     },
     {
       "actionable_open": 5,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -3079,7 +3079,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -3089,11 +3089,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 10,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -3268,7 +3268,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3365,7 +3365,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -3460,7 +3460,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 13,
+      "age_days": 14,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -3529,7 +3529,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 8,
+      "age_days": 9,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -3596,7 +3596,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -3769,7 +3769,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -3789,7 +3789,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 16,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -3799,11 +3799,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -3977,7 +3977,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 20,
+      "age_days": 21,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
