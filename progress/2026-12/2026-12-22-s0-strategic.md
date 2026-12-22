@@ -23,3 +23,4 @@ Receipts: `data/wave6-offline-screens-20261221/<ID>.{json,md}` (present in that 
 - `W5-dfusion-H` TRIDENT gate: not promoted. Faster live champion `W4-scaleup-H n_max=7` (`B=4 113.96 t/s`) and `W5-r32` retained.
 - `:8000` reloaded to `epyc-orchestrator@02127f1c7` (Wave CO + Wave CP). `.t4_sealed_baseline` `HV=51.07` live on `:8100/autopilot`.
 - `36q` `T4-v1.1` Wave CO dev verification running.
+- **2026-12-22T08:51Z — Closed `[x]` `QSA-LIGER-GROUPING-RECALL-SCREEN-1` as `DROP`** (operator waived uncaptured 1M depth after 256K failed both `<0.995` recall and `<2.0x` FLOP gates across all layers/groups; `epyc-inference-research@91a30e125`).
