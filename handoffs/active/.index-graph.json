@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-22T12:05:01Z",
-  "head_sha": "12a96f66ff1eca97edf7dfb78251d3e1c0487f2d",
+  "generated_at": "2026-12-22T13:00:09Z",
+  "head_sha": "20de7d5a853d60664ec28d020a9d25127bccf5a9",
   "inflow_summary": {
-    "churn_48h": 68,
+    "churn_48h": 67,
     "churn_7d": 124,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 25,
-      "ticked": 43,
+      "ticked": 42,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 96,
       "transferred_folded": 0
     },
-    "closed_48h": 43,
+    "closed_48h": 42,
     "closed_7d": 96,
     "followup_48h": 2,
     "followup_7d": 3,
@@ -2404,26 +2404,26 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 12,
-      "dispatchable": 7,
+      "closed": 13,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2432,14 +2432,14 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 9,
         "open_followup_backed": 4,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-22",
@@ -2475,7 +2475,7 @@
             "kind": "ticked",
             "sha": "e26cb04f71c450e69c79379a1a71b6840b8ce249",
             "text": "[non-inference] Run a bounded closed-form centered orthogonal Procrustes factual-recall screen (\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -2578,7 +2578,7 @@
       },
       "last_advanced": "2026-12-22",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 7,
+      "open": 6,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
