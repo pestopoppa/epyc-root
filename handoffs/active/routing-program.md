@@ -264,6 +264,12 @@ Historical notes for RTG-RETRAIN-1:
 
 ## Track: learned-routing-controller
 
+### Backlog
+- [ ] **ROUTE-ACT-PROBE-DEADEND-SCREEN-1** [non-inference] Run Path 3 composable pre-gen and mid-turn activation escalation/dead-end probe offline screen unblocked by TD-35 (steering#13, intake-3950 TransLatent): design launch-only LLAMA_SERVER_PROBE_LAYERS (~1 us read of the existing 8 KB DFlash2 llama_get_embeddings_layer_inp residual tap on :8070/:8083 at server-context.cpp:7505-7521 with zero per-request toggling, zero cb_eval, zero HIP-graph/DFlash2 overhead; :8074 via deepseek41.cpp:1756) and benchmark linear/ridge probes offline on pre-gen escalation (GO: >=+0.02 AUROC stacked with :8198 KnowLine-4B AND >=+0.03 over :8090 EG2 text), mid-turn per-tool-output dead-end detection (GO: >=+0.05 AUROC over generation_monitor entropy, >=30% caught by turn 2, <=5% false aborts, >=2 turns saved), and TransLatent cross-model rotated probe portability (GO: >=+0.02 over EG2 text), with shuffled controls (0 G4-h).
+      · done when: Offline 0-GPU receipt files pre-gen stacking AUROC vs :8198 KnowLine-4B and :8090 EG2, mid-turn per-tool-output dead-end AUROC & turns saved vs generation_monitor entropy, TransLatent cross-model rotated probe AUROC vs EG2, shuffled negative controls, and launch-only LLAMA_SERVER_PROBE_LAYERS design spec with explicit GO/DROP verdict.
+      · gate: none        · inputs: `research/deep-dives/intake-20261222-dec22/path3_activation_escalation_probe.md` `research/deep-dives/intake-20261222-dec22/stage3-plan.md`
+      · tier: opus
+
 ### Learned Routing Controller: MLP Distillation from Episodic Memory
 - [ ] **EP-5** EP-5 — **Re-run the probe only after the `outcome` label defects below are fixed.** The current
   - 2026-11-09 audit: SV + UNDERSPECIFIED. The EPD-1 fix landed forward-only (orch `24b43990`, 2026-09-23). State the input: either rows written after that commit, or the post-EPD-1b backfill. Post-v11 the store is re-embedded (EPD-3 fold), so run the probe on EG2@256 vectors after the re-embed, not on BGE now. Zero inference once the input is chosen.

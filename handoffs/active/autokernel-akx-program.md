@@ -560,3 +560,8 @@
       · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d03.md`
 
 - **Knowledge Notes (`2026-12-18`, zero checkboxes):** `K1` records `Invariant-kernel` (`intake-4246`, `D02-A2`) fixed-order split-KV/no-split-K/GDN-C64 reduction rules (spec decode incompatible; AutoKernel remains hard-held).
+
+### Dec 22, 2026 Intake — Monitor (`M2`) & Clean Closures (`K2`, no boxes)
+
+- *(2026-12-22 intake monitor M2, `dive-overturned`, no box — `intake-4444`)*: FerroTorch@3e59d7f advertised `82.87x`/`102.06x` fused ratios and `6.20 us` mutable-graph claims are unsubstantiated in pinned source, its cache-hit path bypasses the zero-spill JIT gate, and its persistent descriptor queue lacks capacity backpressure with an unsafe `atomicMax` tail (`NAO-COPYLEFT-1.3`). Retain mutable HIP graph node params and `wave64`/64 KB LDS fused 2-layer MLP epilogue strictly as clean-room monitors if a paired dynamic-shape profile shows launch overhead on `gfx90a`.
+- *(2026-12-22 intake closure K2, no box — `intake-4434`, `intake-4435`, `intake-4441`, `intake-4446`)*: Closed without new boxes: OpenAI Voyager (`intake-4441`, partner-only; external Spike-oracle pattern already covered by `AKX-EVALRATE-LINEAGE-1` & `MMASIM-CDNA2-MI210-EQUIV-1`), NeuralSplice launch post (`intake-4434`, superseded by `4432`/`4433`), uncensored AtomicChat (`intake-4435`, excluded per steering; stock `4450` used in `QUANT-GLIMMER15-RCO-ARM-1`), and Zip-NeRF (`intake-4446`, ICCV 2023 3D NeRF, zero LLM/inference transfer). Ref: `research/deep-dives/intake-20261222-dec22/stage3-plan.md`.
