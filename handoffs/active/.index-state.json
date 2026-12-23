@@ -607,12 +607,12 @@
       "closed": 16,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -621,7 +621,7 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -682,7 +682,7 @@
             "kind": "ticked",
             "sha": "2aecdf30c9a5fa0c4ace5c07a609b346a70265b7",
             "text": "[non-inference] (operator-approved 2026-12-21, `intake-4398` / MFlashKV `arXiv:2612.09588v1`, ca\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
