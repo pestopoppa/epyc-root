@@ -203,7 +203,9 @@ is_timestamp_or_log_line() {
   # (a parameter count) and blocked every bench-result commit outside the path-scoped
   # is_benchmark_timing_line directory. Same rule: the key asserts its own semantics, and the
   # account/card/customer guard below still wins on a line that names one.
-  echo "$line" | grep -E '"[a-z0-9_]*(bytes(_[a-z0-9_]+)?|tokens|size|n_params|_ns|_us|_ms|elapsed|duration)"[[:space:]]*:[[:space:]]*[0-9]{12,19}\b' >/dev/null \
+  # `seed` ADDED 2026-12-23: 64-bit random/audit seeds such as `"seed": 834850350388190061`
+  # assert their own semantics; the account/card/customer guard below still blocks a line naming one.
+  echo "$line" | grep -E '"[a-z0-9_]*(bytes(_[a-z0-9_]+)?|tokens|size|n_params|seed|_ns|_us|_ms|elapsed|duration)"[[:space:]]*:[[:space:]]*[0-9]{12,19}\b' >/dev/null \
     && ! echo "$line" | grep -iE '(^|[^a-z])(account|card|customer|iban|routing|ssn)([^a-z]|$)' >/dev/null && return 0
   echo "$line" | grep -E '\b[0-9]{12,19}[[:space:]]+bytes([[:space:]]+(free|used|total))?\b' >/dev/null && return 0
   return 1
