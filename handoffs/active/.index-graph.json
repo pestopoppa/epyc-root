@@ -194,28 +194,28 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-23T16:22:50Z",
-  "head_sha": "95e915d0a607daabdecb34a2815ee55ff400b758",
+  "generated_at": "2026-12-23T16:59:06Z",
+  "head_sha": "3aa8574bf0732cd66151cfcd5b1b6fe329db2421",
   "inflow_summary": {
-    "churn_48h": 79,
-    "churn_7d": 117,
+    "churn_48h": 76,
+    "churn_7d": 119,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 27,
-      "ticked": 52,
+      "removed_declined": 26,
+      "ticked": 50,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 90,
+      "ticked": 92,
       "transferred_folded": 0
     },
-    "closed_48h": 52,
-    "closed_7d": 90,
+    "closed_48h": 50,
+    "closed_7d": 92,
     "followup_48h": 2,
     "followup_7d": 3,
-    "intake_48h": 33,
+    "intake_48h": 32,
     "intake_7d": 90,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -1391,12 +1391,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1405,7 +1405,7 @@
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1448,7 +1448,7 @@
             "kind": "ticked",
             "sha": "bc4fae2faf575b5026b4f35296f8324f9b3b81b2",
             "text": "[non-inference] Opening hygiene pass for the `v14` kernel sprint (operator-approved 2026-12-14; \u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2345,7 +2345,7 @@
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 5,
+        "intake_48h": 4,
         "intake_7d": 9,
         "open_followup_backed": 4,
         "open_intake_backed": 1,
@@ -2479,7 +2479,7 @@
             "title": "[non-inference] (operator-approved 2026-12-21, `intake-4398` / MFlashKV `arXiv:2612.09588v1`, ca\u2026",
             "ts": "2026-12-21T16:27:24+00:00",
             "via": "research(intake): file operator-approved COLAB-QSA-SOFTM",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2995,12 +2995,12 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3009,7 +3009,7 @@
           "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3043,7 +3043,7 @@
             "kind": "ticked",
             "sha": "bc4fae2faf575b5026b4f35296f8324f9b3b81b2",
             "text": "[non-inference] Add a pre-temperature grammar-masked logit copy + T=1 softmax snapshot in llama.\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-20",
@@ -3193,12 +3193,12 @@
       "handoff": "churn-pipeline.md",
       "id": "RTG-100",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3207,7 +3207,7 @@
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3232,7 +3232,7 @@
             "kind": "ticked",
             "sha": "2efd97142c916cdf39712c67836da2ad3e3cd0ff",
             "text": "[non-inference] REPORT.md R12: when two rows block on one grant, keep the running step-resumable\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-19",
@@ -3595,11 +3595,11 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 3,
+          "removed_declined": 2,
           "ticked": 0,
           "transferred_folded": 0
         },
@@ -3643,7 +3643,7 @@
             "kind": "removed_declined",
             "sha": "27312930816cbfe2e34fc309b996a08a9d972a84",
             "text": "KVU-16a \u2014 replace the derived vram_non_kv_gib with the measured one. [non-inference] (filed 2026\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
@@ -3723,22 +3723,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 13,
+        "churn_48h": 10,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 12,
+        "closed_48h": 9,
+        "closed_7d": 14,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 6,
@@ -3746,6 +3746,24 @@
         "open_followup_backed": 52,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-23",
+            "dest": null,
+            "id": "UFH-ANTHROPIC-MESSAGES-INGRESS-1",
+            "kind": "ticked",
+            "sha": "6cc8b3e820c52690372aca58ca9efccd63c0c184",
+            "text": "[non-inference] Add a default-OFF Anthropic Messages ingress (POST /v1/messages and POST /v1/mes\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-23",
+            "dest": null,
+            "id": "UFH-T3CODE-HARDENING-AND-EVIDENCE-WIRE-1",
+            "kind": "ticked",
+            "sha": "6cc8b3e820c52690372aca58ca9efccd63c0c184",
+            "text": "[non-inference] Harden scripts/harness/t3code_opencode_probe.py and wire src/reviewer/t3code_evi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -3798,24 +3816,6 @@
             "kind": "ticked",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "[non-inference] Phase A verdict: which fixes measurably change P(keep), wall time and prefill se\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "UFH14-A3A-F2 \u2014 decode-stall comparison, alternated. [inference] (filed 2026-10-29) The original \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "UFH-CDOPD-MODE-AND-VERBOSITY-SLIDER-1",
-            "kind": "ticked",
-            "sha": "b834ce02e4a8ce0b41d2404945d50e98d0f42897",
-            "text": "[non-inference] Expose a two-control operator UX on the User-Facing Harness for `:8070` (`Qwen4-\u2026",
             "window_48h": true
           }
         ],
