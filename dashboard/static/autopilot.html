@@ -1368,6 +1368,18 @@ function soloRefsForTier(pareto, sel){
   return sel === '4' ? null : {refs: SOLO_MODEL_REFS, tierKey: 'T1/T2', dynamic: false};
 }
 
+function pareto2dEnvelope(points){
+  const tid = p => { const v = Number(p && p.t && p.t.trial_id); return Number.isFinite(v) ? v : -Infinity; };
+  const sorted = (points || []).slice().sort((a, b) => (b.x - a.x) || (b.y - a.y) || (tid(b) - tid(a)));
+  const envelope = [], demoted4d = [];
+  let maxY = -Infinity;
+  for (const p of sorted){
+    if (p.y > maxY + 1e-9){ envelope.push(p); maxY = p.y; } else demoted4d.push(p);
+  }
+  envelope.sort((a, b) => a.x - b.x);
+  return {envelope, demoted4d};
+}
+
 function drawScatter(svg, pareto){
   svg.innerHTML = '';
   const W = 640, H = 340, pad = {l:52, r:14, t:12, b:46};
@@ -1388,6 +1400,15 @@ function drawScatter(svg, pareto){
   for (const f of front) pts.push({t:f.t, tier:f.tier, x:get(f.t, axR), y:get(f.t, axQ), f:true});
   for (const t of dom)   pts.push({t, x:get(t, axR), y:get(t, axQ), f:false});
   const good = pts.filter(p => isNum(p.x) && isNum(p.y));
+  {
+    const byTier = new Map();
+    for (const p of good) if (p.f){ const k = String(p.tier); if (!byTier.has(k)) byTier.set(k, []); byTier.get(k).push(p); }
+    for (const arr of byTier.values()){
+      const {envelope, demoted4d} = pareto2dEnvelope(arr);
+      const keep = new Set(envelope);
+      for (const p of arr) if (!keep.has(p)){ p.f = false; p.demoted4d = true; }
+    }
+  }
   const base = (sel === 'all' || sel === '4') && pareto.t4_sealed_baseline;
   const bx = base && (base.task_rate_qph || base.speed), by = base && base.quality;
   const hasBase = base && isNum(bx) && isNum(by);
@@ -1502,7 +1523,7 @@ function drawScatter(svg, pareto){
   const refIds = new Map();
   if (overlay){
     for (const rf of overlay.refFrontiers){
-      const rpts = rf.front.map(t => ({t, x: get(t, axR), y: get(t, axQ)})).filter(p => isNum(p.x) && isNum(p.y)).sort((a, b) => a.x - b.x);
+      const rpts = pareto2dEnvelope(rf.front.map(t => ({t, x: get(t, axR), y: get(t, axQ)})).filter(p => isNum(p.x) && isNum(p.y))).envelope;
       const col = TIER_COLORS[rf.tier] || '#8b949e';
       if (rpts.length > 1) svg.appendChild(sv('polyline', {
         points: rpts.map(p => X(p.x).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' '),
@@ -1527,6 +1548,7 @@ function drawScatter(svg, pareto){
   const tierFrontierCounts = {};
   for (const p of good) if (p.f) tierFrontierCounts[p.tier] = (tierFrontierCounts[p.tier] || 0) + 1;
   const ordered = good.filter(p => !p.f).concat(good.filter(p => p.f));
+  const placed = [], frontLabels = [];
   for (const p of ordered){
     const st = p.t.pareto_status;
     const isObs = st === 'observational', isPrior = st === 'prior_cohort';
@@ -1537,10 +1559,10 @@ function drawScatter(svg, pareto){
         r:10.5, fill:'none', stroke:tcol(p.tier), 'stroke-width':1.5, opacity:.6}));
     }
     const c = sv('circle', {cx:X(p.x).toFixed(1), cy:Y(p.y).toFixed(1),
-      r: p.f ? 6.2 : (refInfo ? 4.1 : (isObs ? 2.4 : (isPrior ? 3.2 : 3.5))),
-      fill: p.f ? tcol(p.tier) : (refInfo ? '#0d1117' : (isPrior ? '#7d8590' : 'var(--dominated)')),
+      r: p.f ? 6.2 : (p.demoted4d ? 3.2 : refInfo ? 4.1 : (isObs ? 2.4 : (isPrior ? 3.2 : 3.5))),
+      fill: p.f ? tcol(p.tier) : (p.demoted4d ? '#4b5563' : refInfo ? '#0d1117' : (isPrior ? '#7d8590' : 'var(--dominated)')),
       stroke: p.f ? '#0d1117' : (refInfo ? refInfo.col : 'none'), 'stroke-width': p.f ? 1.4 : (refInfo ? 1.5 : 0),
-      opacity: p.f ? 1 : (refInfo ? .85 : (isObs ? .3 : (isPrior ? .62 : .8)))});
+      opacity: p.f ? 1 : (p.demoted4d ? .45 : refInfo ? .85 : (isObs ? .3 : (isPrior ? .62 : .8)))});
     const o = p.t.objectives || [];
     const tt = sv('title');
     tt.textContent = 'trial ' + p.t.trial_id + ' · ' + (p.t.species || '?') +
@@ -1550,14 +1572,30 @@ function drawScatter(svg, pareto){
       (isNum(p.t.goodput_qph) ? '\ngoodput ' + p.t.goodput_qph.toFixed(1) + ' q/h' : '') +
       (isNum(o[2]) ? '\ncost ' + (-o[2]).toFixed(3) : '') +
       (isNum(o[3]) ? '\nreliability ' + o[3].toFixed(3) : '') +
-      '\n' + (p.f ? 'ACTIVE FRONTIER' : (refInfo ? ('REF FRONTIER (' + refInfo.label + ')') : (p.t.pareto_status || 'dominated'))) +
+      '\n' + (p.f ? 'ACTIVE FRONTIER' : (p.demoted4d ? '4D frontier (reliability/cost) · dominated on 2D quality × speed' : refInfo ? ('REF FRONTIER (' + refInfo.label + ')') : (p.t.pareto_status || 'dominated'))) +
       (p.t.task_rate_status ? ' · rate ' + p.t.task_rate_status : '') +
       (era.eval_quality ? '\nquality era ' + era.eval_quality : '') +
       (era.autopilot_speed ? '\nspeed era ' + era.autopilot_speed : '');
     c.appendChild(tt);
     svg.appendChild(c);
-    if (p.f) svText(svg, X(p.x), Y(p.y) - 9, String(p.t.trial_id),
-      {'text-anchor':'middle', 'font-size':8.5, fill:'#34d399'});
+    if (p.f) frontLabels.push(p);
+  }
+  for (const p of frontLabels){
+    const cx = X(p.x), cy = Y(p.y), id = String(p.t.trial_id);
+    const offs = [[0,-8],[0,15],[18,-6],[-18,-6],[0,-19],[18,13],[-18,13]];
+    let pick = null;
+    for (const [dx, dy] of offs){
+      const lx = Math.min(W - pad.r - 14, Math.max(pad.l + 14, cx + dx));
+      const ly = Math.min(pad.t + ih - 4, Math.max(pad.t + 10, cy + dy));
+      const bb = {x0: lx - 14, x1: lx + 14, y0: ly - 9, y1: ly + 2};
+      if (!placed.some(q => bb.x0 < q.x1 && bb.x1 > q.x0 && bb.y0 < q.y1 && bb.y1 > q.y0)){ pick = {lx, ly, bb}; break; }
+    }
+    if (!pick){
+      const lx = Math.min(W - pad.r - 14, Math.max(pad.l + 14, cx)), ly = Math.min(pad.t + ih - 4, Math.max(pad.t + 10, cy - 8));
+      pick = {lx, ly, bb: {x0: lx - 14, x1: lx + 14, y0: ly - 9, y1: ly + 2}};
+    }
+    placed.push(pick.bb);
+    svText(svg, pick.lx, pick.ly, id, {'text-anchor':'middle', 'font-size':8.5, fill:'#34d399'});
   }
   if (hasBase){
     const x = X(bx), y = Y(by), r = 6;

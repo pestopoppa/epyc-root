@@ -57,7 +57,7 @@ assert(Math.min(...t4Ticks) > 2.3);
 let hv = sv('svg'); drawHV(hv, d);
 assert(hv.children.some(e => e.textContent.includes('T4-v1.2 base 100.00 (sealed 178q)')));
 assert(hv.children.some(e => e.tag === 'line' && e.attrs['stroke-dasharray'] === '4 4'));
-d.frontiers_by_tier['4'] = [{trial_id:1, objectives:[1, 10]}, {trial_id:2, objectives:[2, 20]}];
+d.frontiers_by_tier['4'] = [{trial_id:1, objectives:[2, 10]}, {trial_id:2, objectives:[1, 20]}];
 d.hv_history_by_tier['4'] = [[1, 2], [2, 3]];
 d.frontiers_by_tier['2'] = [{trial_id:3, objectives:[2, 20]}];
 for (const tier of ['all', '2']) {
@@ -149,3 +149,55 @@ assert(texts(s).some(x => x.includes('(T2 measured)')));
     r = subprocess.run(["nice", "-n", "19", "taskset", "-c", "20-23", "node", "-e", harness],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
+
+
+def _db1_harness(body):
+    import subprocess
+    script = HTML[HTML.index('function t4Label'):HTML.index('function renderGepa')]
+    harness = r"""
+const assert = require('assert');
+const localStorage = {getItem: () => null};
+const isNum = x => typeof x === 'number' && Number.isFinite(x);
+const num = (x, n) => isNum(x) ? x.toFixed(n) : '—';
+const niceTicks = (a, b) => [a, b];
+const tickFmt = x => String(x);
+function sv(tag, attrs = {}) { return {tag, attrs, children: [], textContent: '',
+  appendChild(c) { this.children.push(c); }, setAttribute(k,v) { this.attrs[k] = v; }}; }
+function svText(svg, x, y, text, attrs) { const e = sv('text', {...attrs, x, y});
+  e.textContent = text; svg.appendChild(e); return e; }
+""" + script + body
+    r = subprocess.run(["nice", "-n", "19", "taskset", "-c", "20-23", "node", "-e", harness],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+
+
+def test_pareto2d_envelope_drops_2d_dominated_4d_points():
+    _db1_harness(r"""
+const P = (id, x, y) => ({t:{trial_id:id}, tier:'2', x, y});
+const pts = [P(1889,266,1.97), P(1662,266,1.86), P(1632,360,1.58), P(1628,389,1.48), P(1742,396,1.82)];
+const {envelope, demoted4d} = pareto2dEnvelope(pts);
+assert.deepStrictEqual(envelope.map(p => p.t.trial_id), [1889, 1742]);
+assert.deepStrictEqual(demoted4d.map(p => p.t.trial_id).sort(), [1628, 1632, 1662]);
+for (let i = 1; i < envelope.length; i++) assert(envelope[i].x > envelope[i-1].x && envelope[i].y < envelope[i-1].y);
+const dup = pareto2dEnvelope([P(5,10,1), P(9,10,1)]);
+assert.deepStrictEqual(dup.envelope.map(p => p.t.trial_id), [9]);
+""")
+
+
+def test_scatter_labels_only_on_2d_envelope_all_tiers():
+    _db1_harness(r"""
+const mk = (id, q, r) => ({trial_id:id, objectives:[q, r]});
+const d = {canonical_tier: 2, hv_history_by_tier: {}, frontier_hygiene: {enabled:true},
+  objective_axes: [{key:'quality', index:0}, {key:'rate', index:1}],
+  frontiers_by_tier: {'2': [mk(1889,1.97,266), mk(1662,1.86,266), mk(1632,1.58,360), mk(1628,1.48,389), mk(1742,1.82,396)],
+                      '1': [mk(11,1.5,100), mk(12,1.2,200)]},
+  dominated: [mk(777,1.0,50)]};
+soloRefsOn = false;
+for (const tier of ['all', '2', '1']) {
+  paretoTier = tier; const s = sv('svg'); drawScatter(s, d);
+  const labels = s.children.filter(e => e.tag === 'text' && e.attrs.fill === '#34d399' && /^\d+$/.test(e.textContent)).map(e => e.textContent);
+  for (const bad of ['1662', '1632', '1628', '777']) assert(!labels.includes(bad), tier + bad);
+  if (tier !== '1') { assert(labels.includes('1889') && labels.includes('1742'), tier); }
+  assert(s.children.some(e => e.tag === 'circle' && e.attrs.r === 3.2 && e.children[0].textContent.includes('dominated on 2D')) || tier === '1');
+}
+""")
