@@ -218,7 +218,7 @@ Historical notes for M-20:
       · done when: EG2 contract check passes, CPU head-only adapter smoke logs RSS/latency at 0 VRAM, concept-persistence Jaccard/matching receipt is filed, and frozen-manifest SkillBank/cluster A/B receipt records explicit GO/DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0g.md` `research/deep-dives/intake-20261223-dec23/w0h.md` `research/deep-dives/intake-20261223-dec23/w1c.md`
       · tier: sonnet
-- [ ] **MEM-MUSE-ENGRAM-CMD-RECALL-COMPARATOR-1** [non-inference] Implement a default-OFF verified-command event adapter and bounded fresh-session recall interface beside SkillBank / MEM-SWM-LITE-AND-RETRO-FLAG-1, and run an offline frozen-trace 4-arm comparison (no memory, exact last-success command lookup, incumbent SkillBank, Muse-Engram verified command catalogue).
+- [x] **MEM-MUSE-ENGRAM-CMD-RECALL-COMPARATOR-1** [non-inference] Implement a default-OFF verified-command event adapter and bounded fresh-session recall interface beside SkillBank / MEM-SWM-LITE-AND-RETRO-FLAG-1, and run an offline frozen-trace 4-arm comparison (no memory, exact last-success command lookup, incumbent SkillBank, Muse-Engram verified command catalogue). (DONE 2026-12-23 Wave DC-4: epyc-orchestrator@08addb327; orchestration/repl_memory/muse_engram_cmd_recall.py default-OFF + 4-arm comparator; 4/4 test_muse_engram_cmd_comparator.py PASS, ruff 0)
       · done when: Default-OFF adapter + 4-arm offline frozen-trace comparator pass targeted pytest/ruff and file recall/precision/token-overhead receipt against incumbent SkillBank.
       · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0k.md`
       · tier: sonnet

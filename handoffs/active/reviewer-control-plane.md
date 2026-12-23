@@ -200,7 +200,7 @@
 ## Track: reviewer-typed-artifacts
 
 ### Backlog
-- [ ] **REV-T3CODE-EVIDENCE-BOUNDARY-1** [non-inference] Specify and test the trial evidence boundary for t3code-driven sessions: export raw provider/tool traces and artifact SHA-256 hashes before T3 step retention/compaction, and verify remote approval enforcement and denied-action logging on recorded traces.
+- [x] **REV-T3CODE-EVIDENCE-BOUNDARY-1** [non-inference] Specify and test the trial evidence boundary for t3code-driven sessions: export raw provider/tool traces and artifact SHA-256 hashes before T3 step retention/compaction, and verify remote approval enforcement and denied-action logging on recorded traces. (DONE 2026-12-23 Wave DC-3: epyc-orchestrator@2301d4368; src/reviewer/t3code_evidence_boundary.py; 11/11 test_t3code_evidence_boundary.py PASS, ruff 0)
       · done when: Evidence-boundary spec + offline trace-replay test verifying raw trace export integrity and denied-action enforcement pass pytest and ruff.
       · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0j.md`
       · tier: sonnet

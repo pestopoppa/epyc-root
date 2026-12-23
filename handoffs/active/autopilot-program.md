@@ -662,7 +662,7 @@ Historical notes for AP-55-ARM:
 ## Track: objective-task-rate-goodput
 
 ### Backlog
-- [ ] **AP-GOODPUT-WALLCLOCK-EVIDENCE-LEDGER-1** [non-inference] Add an observe-only AutoPilot wall-clock goodput/availability ledger joining measurement_disposition and task_rate replay to anomaly/recovery intervals (intake-4468), and extend evaluation receipts with a score/meter/trajectory evidence matrix plus deterministic missing/empty/partial/hash-mismatch/identity-mismatch fixtures (intake-3599).
+- [x] **AP-GOODPUT-WALLCLOCK-EVIDENCE-LEDGER-1** [non-inference] Add an observe-only AutoPilot wall-clock goodput/availability ledger joining measurement_disposition and task_rate replay to anomaly/recovery intervals (intake-4468), and extend evaluation receipts with a score/meter/trajectory evidence matrix plus deterministic missing/empty/partial/hash-mismatch/identity-mismatch fixtures (intake-3599). (DONE 2026-12-23 Wave DC-3: epyc-orchestrator@2301d4368; observe-only autopilot_goodput_evidence_ledger.py + harness_failure_code_tagger.py completeness matrix; 23/23 PASS, ruff 0)
       · done when: Observe-only goodput ledger + eval receipt evidence-matrix validator pass targeted pytest/ruff against historical autopilot_journal replays with zero mutation of live AutoPilot behavior.
       · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0e.md` `research/deep-dives/intake-20261223-dec23/w0f.md`
       · tier: sonnet

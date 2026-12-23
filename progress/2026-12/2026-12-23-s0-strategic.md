@@ -41,3 +41,9 @@
   - Multi-file code-impact caller audit routing to `coder_escalation` with tests/ completeness and schema directive (20/20 dev recall; 0 FP).
   - Added `src/classifiers/code_prompt_intent.py` and 36 unit tests in `tests/unit/test_wave_db2_prod_hygiene.py`.
 - **Handoff to S3**: queued b9a2df9f6 for the exact Step B → Step C (AutoPilot resume) paused boundary, with zero extra pause.
+
+## Wave DC (2026-12-23T10:12Z)
+
+- Stage-4 Group A sweep across epyc-root, epyc-orchestrator, EIR, and epyc-web: closed 11 boxes with verified receipts (MITNC first-party licensing, third-party notices, SSE byte budgets, shell timeout/edit hygiene, T3Code evidence boundary, Muse-Engram comparator, Path 3 verifier schema, transport mutants, AutoPilot goodput ledger, frozen-manifest contamination audit, and speech AX clocks/taxonomy). Receipts record exact repository SHAs and test counts.
+- Two boxes remain open with offline legs landed: UCE-Gemma CPU adapter/tests at epyc-orchestrator@08addb327 (8/8 PASS), pending live :8090 EG2 probe and real 62,311-row weights; managed OpenCode fake-upstream probe at epyc-orchestrator@05e47f511 (6/6 PASS), pending live :8000 paired spike during a non-contending window.
+- S3 Step B → Step C reload SHA updated to epyc-orchestrator@13ad7516c.
