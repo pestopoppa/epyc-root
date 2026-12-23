@@ -321,9 +321,9 @@
         <div class="legend">
           <span><i style="background:var(--frontier)"></i>active frontier</span>
           <span><i style="background:none;border:1.5px dashed #8b949e;width:12px;height:0;vertical-align:middle"></i>prior / tier ref frontier</span>
-          <span><i style="background:#7d8590;opacity:.72"></i>prior cohort</span>
-          <span><i style="background:var(--dominated);opacity:.32"></i>observational (excl.)</span>
-          <span title="Dashed solo-model quality (official HF card est.) and live 1x speed reference lines"><i style="background:none;border:1.5px dashed #f87171;width:12px;height:0;vertical-align:middle"></i>solo model refs (est.)</span>
+          <span><i style="background:var(--frontier);opacity:.22"></i>prior cohort</span>
+          <span><i style="background:var(--frontier);opacity:.14"></i>observational (excl.)</span>
+          <span title="Dashed solo-model quality and 1x speed reference lines"><i style="background:none;border:1.5px dashed #f87171;width:12px;height:0;vertical-align:middle"></i>solo model refs</span>
           <span id="scatter-note" class="muted"></span>
         </div>
       </div>
@@ -1036,7 +1036,7 @@ function t4Label(b){
   const m = l.match(/(T4-v\d+\.\d+)/i);
   return m ? m[1] + ' base' : 'T4 base';
 }
-const TIER_COLORS = {'1':'#60a5fa', '2':'#f59e0b', '3':'#a78bfa', '4':'#34d399'};
+const TIER_COLORS = {'1':'#60a5fa', '2':'#f59e0b', '3':'#a78bfa', '4':'#fb7185'};
 const TIER_NAMES = {'1':'T1 (Fast)', '2':'T2 (Deep)', '3':'T3 (Full)', '4':'T4 (Live Work)'};
 let paretoLast = null, paretoTier = null, paretoScope = 'current', hvT1Mode = 'off', soloRefsOn = true;
 try {
@@ -1357,15 +1357,13 @@ const SOLO_MODEL_REFS = [
 function soloRefsForTier(pareto, sel){
   const bt = pareto && pareto.solo_model_refs && pareto.solo_model_refs.by_tier;
   if (bt && typeof bt === 'object'){
-    let k = null;
-    if (sel === '1' || sel === '2' || sel === '3' || sel === '4') k = sel;
-    else if (sel === 'all'){
-      const d = String(pareto.solo_model_refs.default_tier || '2');
-      k = (Array.isArray(bt[d]) && bt[d].length) ? d : Object.keys(bt).find(x => Array.isArray(bt[x]) && bt[x].length);
-    }
-    if (k && Array.isArray(bt[k]) && bt[k].length) return {refs: bt[k], tierKey: k, dynamic: true};
+    const k = sel === 'all'
+      ? (Object.hasOwn(bt, '2') ? '2' : String(pareto.solo_model_refs.default_tier || '2'))
+      : sel;
+    if (Array.isArray(bt[k])) return {refs: bt[k], tierKey: k, dynamic: true};
+    return null;
   }
-  return sel === '4' ? null : {refs: SOLO_MODEL_REFS, tierKey: 'T1/T2', dynamic: false};
+  return ['all', '1', '2'].includes(sel) ? {refs: SOLO_MODEL_REFS, tierKey: 'T1/T2', dynamic: false} : null;
 }
 
 function pareto2dEnvelope(points){
@@ -1393,12 +1391,16 @@ function drawScatter(svg, pareto){
   const refs = showSoloRefs ? resolved.refs : [];
   const dyn = showSoloRefs && resolved.dynamic;
   const tagOf = r => dyn ? (r.measured === true ? ' (T' + resolved.tierKey + ' measured)' : ' (T' + resolved.tierKey + ' est.)') : ' (T1/T2 est.)';
+  const era = pareto.active_instrument_eras || {};
+  const eraBits = [];
+  if (era.eval_quality) eraBits.push('quality era ' + era.eval_quality);
+  if (era.autopilot_speed) eraBits.push('speed era ' + era.autopilot_speed);
   const front = tierFronts(pareto, sel);
   const dom = tierDom(pareto, sel);
   const get = (t, ax) => { const o = t.objectives; return Array.isArray(o) ? o[ax.index] : undefined; };
   const pts = [];
   for (const f of front) pts.push({t:f.t, tier:f.tier, x:get(f.t, axR), y:get(f.t, axQ), f:true});
-  for (const t of dom)   pts.push({t, x:get(t, axR), y:get(t, axQ), f:false});
+  for (const t of dom)   pts.push({t, tier:String(t.eval_tier != null ? t.eval_tier : '1'), x:get(t, axR), y:get(t, axQ), f:false});
   const good = pts.filter(p => isNum(p.x) && isNum(p.y));
   {
     const byTier = new Map();
@@ -1459,6 +1461,8 @@ function drawScatter(svg, pareto){
 
   // Solo-model quality & speed reference thresholds (drawn behind frontier/points)
   if (showSoloRefs){
+    svText(svg, pad.l + 5, pad.t + 10, 'solo refs: ' + (dyn ? 'T' : '') + resolved.tierKey,
+      {'font-size':8, fill:'#8b949e'});
     for (const m of refs){
       const meas = dyn && m.measured === true, role = m.role || '';
       const qs = m.qph == null ? '' : (dyn ? String(Math.round(m.qph)) : String(m.qph));
@@ -1472,7 +1476,8 @@ function drawScatter(svg, pareto){
         ql.appendChild(qt);
       }
       if (isQph && m.qph > x1 && m.q >= y0 && m.q <= y1){
-        const sl = svText(svg, W - pad.r - 4, Y(m.q) + (m.qDy || -4), m.label + ' ' + (meas ? '' : '~') + qs + ' q/h →',
+        const badgeY = Math.max(Y(m.q) + (m.qDy || -4), pad.t + 11 + eraBits.length * 12);
+        const sl = svText(svg, W - pad.r - 4, badgeY, m.label + ' ' + (meas ? '' : '~') + qs + ' q/h →',
           {'text-anchor':'end', 'font-size':8, fill:m.color, opacity:.82});
         const st = sv('title'); st.textContent = m.label + ' · ' + m.role + tagOf(m) + '\n' + (m.basis || '') + ' [' + (meas ? 'measured' : 'anchored') + ']';
         sl.appendChild(st);
@@ -1494,7 +1499,7 @@ function drawScatter(svg, pareto){
             fill:meas ? m.color : '#0d1117', stroke:m.color, 'stroke-width':1.4, opacity:.9
           });
           const dt = sv('title');
-          dt.textContent = 'SOLO REF · ' + m.label + ' (' + m.role + ')\nquality ~' + m.q.toFixed(2) +
+          dt.textContent = 'SOLO REF · ' + m.label + ' (' + m.role + ')\nquality ' + (meas ? '' : '~') + m.q.toFixed(2) +
             tagOf(m) + '\nspeed ' + (meas ? '' : '~') + qs + ' q/h' + (dyn ? '' : ' (1x live)') + '\n' + (m.basis || '');
           dm.appendChild(dt);
           svg.appendChild(dm);
@@ -1518,7 +1523,7 @@ function drawScatter(svg, pareto){
   }
 
   // frontier staircases (prior/tier ref frontiers dashed first, active frontier solid above)
-  const tcol = k => sel === 'all' || k === '4' ? (TIER_COLORS[k] || 'var(--frontier)') : 'var(--frontier)';
+  const tcol = k => TIER_COLORS[sel === 'all' ? k : sel] || 'var(--frontier)';
   const overlay = buildCohortOverlay(pareto, sel);
   const refIds = new Map();
   if (overlay){
@@ -1544,35 +1549,33 @@ function drawScatter(svg, pareto){
       ...(k === '4' && sel === 'all' ? {'stroke-dasharray':'4 3'} : {})}));
     if (k === '4' && sel === 'all' && fp.length) svText(svg, X(fp[fp.length - 1].x), Y(fp[fp.length - 1].y) - 16, 'T4 ref', {'font-size':8, fill:TIER_COLORS['4']});
   }
-  const era = (pareto.active_instrument_eras || {});
   const tierFrontierCounts = {};
   for (const p of good) if (p.f) tierFrontierCounts[p.tier] = (tierFrontierCounts[p.tier] || 0) + 1;
   const ordered = good.filter(p => !p.f).concat(good.filter(p => p.f));
   const placed = [], frontLabels = [];
   for (const p of ordered){
-    const st = p.t.pareto_status;
-    const isObs = st === 'observational', isPrior = st === 'prior_cohort';
-    const tk = String(p.tier != null ? p.tier : (p.t.eval_tier != null ? p.t.eval_tier : '1'));
+    const isObs = p.t.pareto_status === 'observational';
+    const tk = p.tier;
     const refInfo = !p.f ? refIds.get(p.t.trial_id + ':' + tk) : null;
     if (p.f && tierFrontierCounts[p.tier] === 1){
       svg.appendChild(sv('circle', {cx:X(p.x).toFixed(1), cy:Y(p.y).toFixed(1),
         r:10.5, fill:'none', stroke:tcol(p.tier), 'stroke-width':1.5, opacity:.6}));
     }
     const c = sv('circle', {cx:X(p.x).toFixed(1), cy:Y(p.y).toFixed(1),
-      r: p.f ? 6.2 : (p.demoted4d ? 3.2 : refInfo ? 4.1 : (isObs ? 2.4 : (isPrior ? 3.2 : 3.5))),
-      fill: p.f ? tcol(p.tier) : (p.demoted4d ? '#4b5563' : refInfo ? '#0d1117' : (isPrior ? '#7d8590' : 'var(--dominated)')),
+      r: p.f ? 6.2 : (refInfo ? 3.8 : p.demoted4d ? 3.0 : isObs ? 2.2 : 2.8),
+      fill: refInfo ? '#0d1117' : tcol(tk),
       stroke: p.f ? '#0d1117' : (refInfo ? refInfo.col : 'none'), 'stroke-width': p.f ? 1.4 : (refInfo ? 1.5 : 0),
-      opacity: p.f ? 1 : (p.demoted4d ? .45 : refInfo ? .85 : (isObs ? .3 : (isPrior ? .62 : .8)))});
+      opacity: p.f ? 1 : (refInfo ? .55 : p.demoted4d ? .26 : isObs ? .14 : .22)});
     const o = p.t.objectives || [];
     const tt = sv('title');
     tt.textContent = 'trial ' + p.t.trial_id + ' · ' + (p.t.species || '?') +
-      ' · tier ' + (p.tier != null ? p.tier : (p.t.eval_tier != null ? p.t.eval_tier : '?')) +
+      ' · tier ' + tk +
       '\n' + (axQ.label || 'quality') + ' ' + num(o[axQ.index], 3) +
       '\n' + (axR.label || 'speed') + ' ' + num(o[axR.index], 2) +
       (isNum(p.t.goodput_qph) ? '\ngoodput ' + p.t.goodput_qph.toFixed(1) + ' q/h' : '') +
       (isNum(o[2]) ? '\ncost ' + (-o[2]).toFixed(3) : '') +
       (isNum(o[3]) ? '\nreliability ' + o[3].toFixed(3) : '') +
-      '\n' + (p.f ? 'ACTIVE FRONTIER' : (p.demoted4d ? '4D frontier (reliability/cost) · dominated on 2D quality × speed' : refInfo ? ('REF FRONTIER (' + refInfo.label + ')') : (p.t.pareto_status || 'dominated'))) +
+      '\n' + (p.f ? 'ACTIVE FRONTIER' : (refInfo ? ('REF FRONTIER (' + refInfo.label + ')') : p.demoted4d ? '4D frontier (reliability/cost) · dominated on 2D quality × speed' : (p.t.pareto_status || 'dominated'))) +
       (p.t.task_rate_status ? ' · rate ' + p.t.task_rate_status : '') +
       (era.eval_quality ? '\nquality era ' + era.eval_quality : '') +
       (era.autopilot_speed ? '\nspeed era ' + era.autopilot_speed : '');
@@ -1608,10 +1611,6 @@ function drawScatter(svg, pareto){
     diamond.appendChild(title); svg.appendChild(diamond);
     svText(svg, x + 8, y - 8, t4Label(base), {'font-size':9, fill:TIER_COLORS['4']});
   }
-  // era label block, bottom-right inside the plot
-  const eraBits = [];
-  if (era.eval_quality) eraBits.push('quality era ' + era.eval_quality);
-  if (era.autopilot_speed) eraBits.push('speed era ' + era.autopilot_speed);
   eraBits.forEach((t, i) => svText(svg, W - pad.r, pad.t + 11 + i * 12, t,
     {'text-anchor':'end', 'font-size':8.5, fill:'#6e7681'}));
 }
