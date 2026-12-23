@@ -412,6 +412,10 @@
       · *(2026-12-15 S1 status — **OFFLINE EVAL HARNESS & TESTS READY**, kept `[ ]` OPEN for live VLM run; `EIR@2b3603a06`)*: clean-room paired full-sequence harness `/mnt/raid0/llm/tmp/vlm_twinprune_qvid_harness.py` (`23/23` pytest PASS: `zero_visual_kv` confound detector, first-token vs full-sequence OCR divergence detector, Qwen mRoPE `(t,h,w)` preservation, short-query SVD rank clamp, verified HF BF16 KV geometry for `LightOnOCR-2-1B` 28L×8H & `Qwen3-VL-30B` 48L×4H); 36-case synthetic CPU selection medians `24.40 ms` TwinPrune vs `21.48 ms` QViD.
       · done when: Paired full-sequence VLM KV-eviction eval harness passes targeted pytest + ruff clean and isolated QViD vs density-merge vs uncompressed benchmark logs OCR/free-form accuracy, TTFT/decode timing, and KV bytes with GO/DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261215-neurips26/d10.md`
+- [ ] **SPEECH-AX-CASCADE-CLOCKS-AND-TAXONOMY-1** [non-inference] Add a zero-action deterministic grammar/accessibility-tree fast-path arm, a route/decline/ask split-accounting fixture (separating rule-resolved vs learned decisions), and common stage clocks (speech-end, AX acquisition, rule match, model load/prefill, grounding, approval/ack; cold vs cached) beside SPEECH-MACOS-DESKTOP-AGENT-DRYRUN-1.
+      · done when: Zero-action AX fast-path fixture, route/decline/ask taxonomy validator, and unified stage-clock schema pass targeted pytest/ruff without requiring live macOS actions.
+      · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0j.md` `research/deep-dives/intake-20261223-dec23/w1e.md`
+      · tier: luna
 
 ### Dec 5 and Dec 6, 2026 Morning Briefs — Dormant Monitors & Knowledge-Only Closures
 

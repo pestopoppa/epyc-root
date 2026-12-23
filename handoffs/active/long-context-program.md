@@ -233,6 +233,10 @@ framing (CPU RAM, TurboQuant) is wrong for a GPU-served model.
       · gate: none        · inputs: `research/deep-dives/intake-20261214-dec14/d03.md` `research/deep-dives/intake-20261214-dec14/w1a.md`
       · *(2026-12-18 audit erratum)*: Missed own repo longcheng-nv/GVR_TopK_supplementaty_materials plus NVIDIA/TensorRT-LLM#12385; queued for Stage-2b recovery expansion.
   - ✅ 2026-12-22 DONE **`DROP`** (operator waived uncaptured 1M depth; `epyc-inference-research@91a30e125`, `7/7` pytest PASS, `0` ruff, added `--allow-missing-1m`): 32K FP recall `1.000` (`0.985-0.996x` FLOPs); 256K FP recall `0.9544-0.9900` (fails `0.995` gate across all groups/layers) & `1.579-1.876x` FLOPs (fails `2.0x` gate); 1M depth waived after 256K failed both gates (wall-clock bound in `cap_a_manifest.json`). Receipts: `data/wave6-offline-screens-20261221/QSA-LIGER-GROUPING-RECALL-SCREEN-1.{json,md}`. [belief: cc]
+- [ ] **QSA-NKV-BOUNDARY-PARITY-SWEEP-1** [inference] Add and execute a Qwen4 QSA n_kv block-boundary parity sweep across n_kv in {2047, 2048, 2050, 2051, 2052, 2053, 2054, 2055, 4099, 8195, 12288, 12291} (decode + chunked prefill, np=1 and np=4) comparing MI210 gfx90a fused QSA against Zen 5 EPYC CPU reference sparse attention (max logit diff, KLD, greedy token identity).
+      · done when: Parity receipt files max logit diff, KLD, and greedy token identity across all 12 n_kv lengths for np=1 and np=4 on MI210 vs CPU reference with zero unexplained divergence at block/chunk boundaries.
+      · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0a.md`
+      · tier: sonnet
 
 ## Track: attention-matching-kv-compaction
 
@@ -422,3 +426,7 @@ framing (CPU RAM, TurboQuant) is wrong for a GPU-served model.
       · inputs: research/deep-dives/intake-20261221-dec21/stage3-plan.md; scripts/benchmark/qsa_clock_replay.py; retained 32K/130K QSA indexer_top_k traces
 - *(2026-12-21 intake monitor M2, no box)*: MFlashKV trained 2-layer lookahead and FP4 Softmax Pool require model co-training (training-free loses 11.6-28.6 MK pts); GPU-driven RDMA/NVMe does not transfer to the host DDR5 cold tier.
 - *(2026-12-21 operator update, cross-ref `colab-training-program.md`)*: Full 420B-token MFlashKV pretraining confirmed non-viable (~8,400 G4-h); 2-layer lookahead stays monitor (1M/2M QSA fits resident on MI210); frozen-base 10-layer 4x Softmax-Pool QSA indexer distillation promoted to `COLAB-QSA-SOFTMAX-POOL-INDEXER-1` (2-6 G4-h, `Q8_0`/`FP16` keys).
+
+### Dec 23, 2026 Intake — Knowledge-Only Closure (`K2`, no boxes)
+
+- *(2026-12-23 intake closure K2, no box — `intake-4459`, `intake-4463`)*: Inline Source I1 (`intake-4459`, External Content Quarantine) and retained PDF (`intake-4463`, `retained_pdf_unanchored`) stay strictly at `stage1-unverified` with zero unanchored metrics promoted into plans; `QSA-NKV-BOUNDARY-PARITY-SWEEP-1` is grounded in our own QSA `width=2051` dense-to-sparse gap, and `P3` PRL/JOLT+ tasks are grounded in anchored companions `intake-4476` + `intake-4482`. Ref: `research/deep-dives/intake-20261223-dec23/w0a.md`, `w0b.md`.

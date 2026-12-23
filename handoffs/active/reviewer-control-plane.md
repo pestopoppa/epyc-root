@@ -199,6 +199,12 @@
 
 ## Track: reviewer-typed-artifacts
 
+### Backlog
+- [ ] **REV-T3CODE-EVIDENCE-BOUNDARY-1** [non-inference] Specify and test the trial evidence boundary for t3code-driven sessions: export raw provider/tool traces and artifact SHA-256 hashes before T3 step retention/compaction, and verify remote approval enforcement and denied-action logging on recorded traces.
+      · done when: Evidence-boundary spec + offline trace-replay test verifying raw trace export integrity and denied-action enforcement pass pytest and ruff.
+      · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0j.md`
+      · tier: sonnet
+
 ### Reviewer Control Plane — Typed Artifact Schemas (H2)
 - [ ] **RA-13a — blind read-back pilot.** [inference] HARNESS BUILT 2026-09-07 (`scripts/reviewer/blind_readback.py`, 48 tests, 9/9 mutants killed); **the N=20 pilot itself is NOT run** — it needs live model calls and is operator-gated. Row stays open for the pilot. Structural notes: the field whitelist is POSITIVE (a key is refused because it is not named, not because it was recognised as intent), `AuditorBrief` is a frozen 2-field dataclass so there is no attribute to smuggle intent through, and three independent routes to adding a verdict field each fail a test. **Known limit, not fixable structurally:** the whitelist is over field NAMES, so a caller who pastes the task statement into the artifact text still contaminates the brief — the artifact hash makes that visible after the fact, but does not prevent it. The reviewer sub-agent receives the artifact ONLY (a diff, [owner: S3]
       · class: inference

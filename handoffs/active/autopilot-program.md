@@ -661,6 +661,12 @@ Historical notes for AP-55-ARM:
 
 ## Track: objective-task-rate-goodput
 
+### Backlog
+- [ ] **AP-GOODPUT-WALLCLOCK-EVIDENCE-LEDGER-1** [non-inference] Add an observe-only AutoPilot wall-clock goodput/availability ledger joining measurement_disposition and task_rate replay to anomaly/recovery intervals (intake-4468), and extend evaluation receipts with a score/meter/trajectory evidence matrix plus deterministic missing/empty/partial/hash-mismatch/identity-mismatch fixtures (intake-3599).
+      · done when: Observe-only goodput ledger + eval receipt evidence-matrix validator pass targeted pytest/ruff against historical autopilot_journal replays with zero mutation of live AutoPilot behavior.
+      · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0e.md` `research/deep-dives/intake-20261223-dec23/w0f.md`
+      · tier: sonnet
+
 ### Objective: task_rate Axis + Goodput Frontier Rebuild
   - [x] **OPERATOR DECISION — goodput vs raw rate on axis 1.** **Decided 2026-12-15: Option (b) Keep raw rate on axis 1 + add a quality-floor admission gate (closes dominance hole, no era reset).** Not mine to take, and it is bigger
     than a scoring tweak: per the 2026-08-11 rider, a metric change is structurally an **ERA

@@ -416,6 +416,10 @@ Historical notes for EV-31:
       · done when: fingerprint('banking_l1') matches pinned ServeLearnBench@57aa919 hash, Banking L1 Blind/Oracle/RAG/SkillBank-SWM-lite receipt is filed on :8070 (4 windows, 84 Hidden + 94 Fully Specified reported separately, Oracle >= 90 Hidden, <= 5% infra error), and T4-v1.1 EESD / smart-novice 4-arm protocol is documented.
       · gate: MEM-SWM-LITE-AND-RETRO-FLAG-1        · inputs: `research/deep-dives/intake-20261222-dec22/w1_3_servelearnbench.md` `research/deep-dives/intake-20261222-dec22/w2_2_servelearnbench_repo.md`
       · tier: sonnet
+- [ ] **EVAL-FROZEN-MANIFEST-CONTAMINATION-AUDIT-1** [non-inference] Add a contamination-audit extension for frozen benchmark manifests recording scored byte spans, provenance dates, exact/partial overlap, and unknown exposure while preserving same-byte scoring and repository-cluster intervals for BPB comparisons (intake-4468).
+      · done when: Contamination-audit CLI + manifest schema extension pass targeted pytest/ruff on frozen EPYC eval manifests and emit deterministic overlap/exposure JSON reports.
+      · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0f.md`
+      · tier: sonnet
 
 ### Scoring Infrastructure Standardization + Tool-Use Eval Harness
 - [x] **1c-fix (PRODUCTION-TOUCHING, GATED — scoped by the audit).** (a) Vendor the canonical `answer_scoring`

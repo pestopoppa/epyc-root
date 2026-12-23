@@ -214,6 +214,14 @@ Historical notes for M-20:
       · done when: Targeted pytest and ruff pass for default-OFF executable skill_type, compressive byte-budgeted consolidation with supersession lineage, retroactive episodic flagging (2-observation confirmation), counterfactual + copyable-vs-induced probes, ServeLearnBench Method adapter, and offline AULC_10/AUC_E/AUC_KA/learn-vs-drop analyzer reproducing website/data/figures.json curves.
       · gate: none        · inputs: `research/deep-dives/intake-20261222-dec22/w0_3_swm_memory.md` `research/deep-dives/intake-20261222-dec22/w1_3_servelearnbench.md` `research/deep-dives/intake-20261222-dec22/w2_2_servelearnbench_repo.md`
       · tier: sonnet
+- [ ] **MEM-UCE-GEMMA-CPU-CONTRACT-AND-INDEX-1** [non-inference] Verify the :8090 EmbeddingGemma-2 input contract (768-dim vs 256-dim Matryoshka, pooling, task prompt) against klpeng/uce-gemma (Apache 2.0 weights; kennylpeng/UCE code MIT), implement a default-OFF CPU-only (device=cpu, HIP_VISIBLE_DEVICES=-1) head adapter with bounded parity/RSS smoke and concept-persistence validation across disjoint EPYC trace splits, and run an offline frozen-manifest SkillBank sparse side-index and trajectory-cluster comparison against dense MiniBatchKMeans.
+      · done when: EG2 contract check passes, CPU head-only adapter smoke logs RSS/latency at 0 VRAM, concept-persistence Jaccard/matching receipt is filed, and frozen-manifest SkillBank/cluster A/B receipt records explicit GO/DROP verdict.
+      · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0g.md` `research/deep-dives/intake-20261223-dec23/w0h.md` `research/deep-dives/intake-20261223-dec23/w1c.md`
+      · tier: sonnet
+- [ ] **MEM-MUSE-ENGRAM-CMD-RECALL-COMPARATOR-1** [non-inference] Implement a default-OFF verified-command event adapter and bounded fresh-session recall interface beside SkillBank / MEM-SWM-LITE-AND-RETRO-FLAG-1, and run an offline frozen-trace 4-arm comparison (no memory, exact last-success command lookup, incumbent SkillBank, Muse-Engram verified command catalogue).
+      · done when: Default-OFF adapter + 4-arm offline frozen-trace comparator pass targeted pytest/ruff and file recall/precision/token-overhead receipt against incumbent SkillBank.
+      · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0k.md`
+      · tier: sonnet
 
 ## Track: repl-session-memory-maturity
 

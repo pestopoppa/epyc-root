@@ -270,6 +270,10 @@ Historical notes for RTG-RETRAIN-1:
       · gate: none        · inputs: `research/deep-dives/intake-20261222-dec22/path3_activation_escalation_probe.md` `research/deep-dives/intake-20261222-dec22/stage3-plan.md`
       · tier: opus
   - 2026-12-22 (Wave CT-2B partial — box stays `[ ]` OPEN, verdict `BLOCKED_MISSING_RESIDUAL_CAPTURES`; `epyc-inference-research@478a77892`, `scripts/analysis/act_probe_deadend_screen.py`, `tests/test_act_probe_deadend_screen.py` `9/9` pytest PASS under `epyc-inference-research/.venv`, `ruff` `0`, receipt `data/wave6-offline-screens-20261221/ROUTE-ACT-PROBE-DEADEND-SCREEN-1.json`): complete ridge-probe + TransLatent Procrustes + shuffled-label/matched-norm control harness ready for `--captures DIR`; audited `/mnt/raid0/llm/tmp/` and verified zero paired residual+outcome `.npz` captures exist on disk (refused synthetic AUROC claims; awaits launch-only `LLAMA_SERVER_PROBE_LAYERS` spec & capture window).
+- [ ] **ROUTE-PATH3-VERIFIER-OUTCOME-SCHEMA-1** [non-inference] Extend the Path 3 ROUTE-ACT-PROBE-DEADEND-SCREEN-1 label schema and pre-screen fixture suite with explicit verifier outcome predicates (success, failure, infra_error, timeout) separating infrastructure/timeout aborts from genuine model dead-ends.
+      · done when: act_probe_deadend_screen.py schema + unit tests enforce the 4-state verifier outcome taxonomy with zero synthetic AUROC claims and pass pytest/ruff.
+      · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0k.md`
+      · tier: luna
 
 ### Learned Routing Controller: MLP Distillation from Episodic Memory
 - [ ] **EP-5** EP-5 — **Re-run the probe only after the `outcome` label defects below are fixed.** The current
@@ -776,3 +780,7 @@ stays at all; this task only makes it cheaper while it does.
       · gate: none        · inputs: `research/deep-dives/intake-20261219-dec19/stage3-plan.md`
   - 2026-12-19 OFFLINE HARNESS READY (`epyc-orchestrator@3d35a2af`, `7/7` pytest PASS, `0` ruff, `live_endpoints_queried=false`, `manifest_sha256=569a11456d13e4719c5209556c5cc1cffb0a6eec352c8aeef19ef0f4cc7af27f`, zero quarantined external numbers cited): landed pre-registered paired A/B harness (`scripts/benchmark/route_qwen4_vs_q38fn_probe.py`), design spec (`docs/design/route-qwen4-vs-q38fn-repair-inclusive-probe-20261219.md`), and tests (`tests/test_route_qwen4_vs_q38fn_probe.py`) with 12 `coding_security` + 6 separate `dataset_prep_throughput` tasks and exact McNemar + sign-flip permutation GO/STOP gate; stays `[ ]` OPEN awaiting clean post-Wave-39 `:8070`/`:8083` inference window.
 - *(2026-12-21 intake monitor M3, no box; `intake-4304` re-encounter, `intake-4390` PR #8, `intake-4405`..`intake-4409`)*: PTE-tuning cached GateViews remain monitor-only for a future CPU BF16 consumer (live :8198 KnowLine-4B-Gen5.5 already closed DM-PER-TRANSITION-LORA-1 on GPU --lora Q8_0 --no-mmap; Q8_0 34B blocks misalign 4 KiB pages; PR #8 cut serial switch 99.43->0.98 ms only with flat 116.82->117.28 s 2-tok cycle at +20,092 VMAs; MITNC-1.0 vs MIT reconciled on `intake-4304`).
+
+### Dec 23, 2026 Intake — Monitors (`M3`, no boxes)
+
+- *(2026-12-23 intake monitor M3, no box — `intake-4472`, `intake-4483`, `intake-4484`)*: Keep UCE companion backbones (`uce-gemini`, `llama-nemotron-uce`) and `LRC-1` sparse-concept router features dormant until `MEM-UCE-GEMMA-CPU-CONTRACT-AND-INDEX-1` clears `:8090` EmbeddingGemma-2 parity/persistence and an owner-frozen current-stack routing manifest with `detect_writer_path_leakage` and difference-in-means controls exists. Ref: `research/deep-dives/intake-20261223-dec23/w0g.md`, `w1c.md`.

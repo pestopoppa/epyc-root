@@ -348,6 +348,14 @@
   - 2026-12-04 S3 (`epyc-orchestrator@8a65bfb2`): extracted `scripts/server/launch_argv.py` & `src/feature_waves.py` + 7 layering tests (129/129 PASS); Wave 2 finishing remaining A5-10/A5-16/A5-19 items.
 - [ ] **LOOP-93** Re-enable the AutoKernel guards workflow in GitHub after K4 lands (operator click)
       · section: Deferred, each with its blocker
+- [ ] **GOV-MITNC-THIRD-PARTY-NOTICES-1** [non-inference] Author per-repo THIRD_PARTY_NOTICES.md across epyc-root, epyc-orchestrator, and epyc-inference-research enumerating every vendored/upstream-licensed path retaining its original license (including root vendored LICENSE files + ggml-sycl.h, orchestrator hermes_trajectory Apache-2.0 fixture, and inference-research eagle-official/oolong/sushi_mit/slipstream plus upstream license lookup for vendored FR-Spec and SpecMQuant) and verify data_admission_guard first-party compatibility.
+      · done when: THIRD_PARTY_NOTICES.md is committed in epyc-root, epyc-orchestrator, and epyc-inference-research covering 100% of vendored third-party trees (including FR-Spec and SpecMQuant upstream terms), referenced in pyproject.toml license-files, and data_admission_guard regression test passes.
+      · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0d.md`
+      · tier: sonnet
+- [ ] **HYG-SSE-COMPOSITIONAL-TCP-BYTE-BUDGET-1** [non-inference] Add a model-free real-TCP early-refusal (413 drain-before-close) and passthrough SSE terminal-event vs transport-EOF fixture on epyc-orchestrator (passthrough.py, openai_compat.py, streaming_bridge.py), enforce a cumulative encoded-byte admission budget plus byte-bounded cancellation-aware worker-to-ASGI handoff, and extend test_cs14_token_streaming.py with compositional chat/voice SSE trace replay.
+      · done when: Real-TCP 413 early-refusal, byte-bounded passthrough/bridge admission, terminal-event vs EOF separation, and extended CS14 compositional trace replay pass targeted pytest and ruff.
+      · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0i.md` `research/deep-dives/intake-20261223-dec23/w1d.md` `research/deep-dives/intake-20261223-dec23/w2b.md` `research/deep-dives/intake-20261223-dec23/w3a.md`
+      · tier: sonnet
 
 ## Track: repo-readiness-scorer
 
