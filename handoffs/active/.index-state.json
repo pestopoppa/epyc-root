@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 175
+      "open": 174
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -22,13 +22,13 @@
       "blocked": 0,
       "handoffs": 1,
       "oldest_advance": "2026-12-23",
-      "open": 14
+      "open": 12
     },
     "routing-and-optimization-index.md": {
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 211
+      "open": 210
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -224,12 +224,12 @@
       "closed_in_file": 68,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -238,11 +238,11 @@
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 0,
         "open_intake_backed": 2,
@@ -263,7 +263,7 @@
             "kind": "ticked",
             "sha": "7ab857e357e8f065563bf948ca2dc851b0dbd501",
             "text": "[non-inference] (Dec 21 follow-up, F1 Lanyon forensic audit `intake-4391..4397`, `intake-4410..4\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -278,7 +278,7 @@
             "title": "[non-inference] (Dec 21 follow-up, F1 Lanyon forensic audit `intake-4391..4397`, `intake-4410..4\u2026",
             "ts": "2026-12-21T14:34:12+00:00",
             "via": "research(intake): file Dec 21 operator-approved [non-inf",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -302,7 +302,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 6,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -312,11 +312,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 5,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -358,24 +358,6 @@
             "kind": "ticked",
             "sha": "1e599e6f337caf9520fe9432911b797c39be875f",
             "text": "[non-inference] Map one residual failure onto an existing Wave BI/BJ or `MemRL` boundary (`Ancho\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-16",
-            "dest": null,
-            "id": "W-30",
-            "kind": "ticked",
-            "sha": "33cee940bc31e86a41e6e29b83a80271c9c33ca8",
-            "text": "**[C1 fix #2] Manifest writer intent-not-realized gap** \u2014 writer lives in",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-16",
-            "dest": null,
-            "id": "W-31",
-            "kind": "ticked",
-            "sha": "33cee940bc31e86a41e6e29b83a80271c9c33ca8",
-            "text": "**[C1 fix #3] One env / one SoT across the `--workers 6` pool** \u2014 process/launch",
             "window_48h": false
           }
         ],
@@ -531,21 +513,21 @@
     "churn-pipeline.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 142,
-      "closed_in_file": 40,
+      "closed": 143,
+      "closed_in_file": 41,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_48h": 2,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 3,
           "transferred_folded": 0
         },
@@ -555,9 +537,18 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-23",
+            "dest": null,
+            "id": "RTG100-OWNER-ROLES",
+            "kind": "removed_declined",
+            "sha": "df031bb98be4426c4e1af0df7dcc611206a12678",
+            "text": "[non-inference] [operator-decision] Operator decides the owner-roles proposal (coordinator, pipe\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -589,9 +580,9 @@
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-21",
+      "last_advanced": "2026-12-23",
       "needs_owner": 1,
-      "open": 6,
+      "open": 5,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -604,32 +595,41 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 14,
+      "closed": 15,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 9,
+        "churn_48h": 5,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 9,
+        "closed_48h": 5,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 9,
         "open_followup_backed": 4,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-23",
+            "dest": null,
+            "id": "COLAB-DISTILL-DWC-CDOPD-PILOT-1",
+            "kind": "ticked",
+            "sha": "df031bb98be4426c4e1af0df7dcc611206a12678",
+            "text": "[non-inference] Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -691,15 +691,6 @@
             "kind": "ticked",
             "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
             "text": "[non-inference] Before implementing any RL or distillation comparator (`intake-4256`), reconcile\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "dest": null,
-            "id": "COLAB-TSUKI-QWEN4-REPLICATION-SMOKE-1",
-            "kind": "ticked",
-            "sha": "730fcf5c3d21fee24928d7eb9c431e8929f0d624",
-            "text": "[non-inference] Operator-approved exemption of Tsuki's closed-form Woodbury null-space ridge opt\u2026",
             "window_48h": false
           }
         ],
@@ -764,7 +755,7 @@
         ]
       },
       "last_advanced": "2026-12-23",
-      "open": 7,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1206,12 +1197,12 @@
       "closed_in_file": 52,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1220,11 +1211,11 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 16,
         "open_intake_backed": 7,
@@ -1254,7 +1245,7 @@
             "kind": "ticked",
             "sha": "7ab857e357e8f065563bf948ca2dc851b0dbd501",
             "text": "[non-inference] (Dec 21 follow-up, Stanford Local AI Lab `intake-4399`/`intake-4431`): Extend `e\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -1310,7 +1301,7 @@
             "title": "[non-inference] (Dec 21 follow-up, Stanford Local AI Lab `intake-4399`/`intake-4431`): Extend `e\u2026",
             "ts": "2026-12-21T14:34:12+00:00",
             "via": "research(intake): file Dec 21 operator-approved [non-inf",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -1359,7 +1350,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 14,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1369,11 +1360,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 8,
-        "closed_7d": 13,
+        "closed_7d": 12,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -2472,33 +2463,51 @@
     "reviewer-control-plane.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 120,
-      "closed_in_file": 18,
+      "closed": 122,
+      "closed_in_file": 20,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 3,
+        "churn_48h": 4,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "closed_48h": 3,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 12,
+        "open_followup_backed": 10,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-23",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "df031bb98be4426c4e1af0df7dcc611206a12678",
+            "text": "HG-4 \u2014 Escalation-precision human-audit protocol [non-inference]: sampling rate + operator caden\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-23",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "df031bb98be4426c4e1af0df7dcc611206a12678",
+            "text": "LB-6 \u2014 THE BUDGET GATE [non-inference] \u2014 \u23f3 metric + decision procedure DRAFTED \u2705 2026-07-17 (see\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -2554,8 +2563,8 @@
         ]
       },
       "last_advanced": "2026-12-23",
-      "needs_owner": 14,
-      "open": 14,
+      "needs_owner": 12,
+      "open": 12,
       "owner_index": "reviewer-control-plane-index.md",
       "prune": {
         "blocker": "open-tasks",

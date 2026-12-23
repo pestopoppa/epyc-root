@@ -56,3 +56,17 @@
   - Protected frontdoor-pinned routes (`bounded_direct_tool`, `strict_budget_compaction`, `:long_doc_frontdoor`, `:frontdoor_non_code_demotion`) from `dm_post_frontdoor` / `uncertainty_gate` bounce-back to `coder_escalation` in `direct_stage.py`; left `architect_general` (DS41F) pre-routing 100% untouched.
   - Added 47 unit tests in `tests/unit/test_wave_dd_q38fn_overrouting.py`.
 - **Handoff**: queued c9ecc8e7d with S3 for clean reload at the post-T1892 boundary; relayed operator approval (Option G1-A + D-1) to S4 for `COLAB-PRL-HARD-CODE-PILOT-1`.
+
+## Wave DE (2026-12-23T15:08Z)
+
+## Operator Decisions & Colab Audit (2026-12-23T15:46Z)
+
+- **Operator decisions** (decision tool, coordinator `s0-strategic`): HG-4 Option B (Balanced 10% weekly); LB-6 T-conservative; W-28 Option C (abort only when first K=10 rows are all infra-failed); RTG100-OWNER-ROLES retired as superseded by active Antigravity S0–S4 hybrid-fanout topology.
+- **Colab S4 queue audit:** closed COLAB-DISTILL-DWC-CDOPD-PILOT-1; Colab Waves 2–5 completed and promoted live on :8070 (EIR@e20ac562c, epyc-root@726020297, 113.96 t/s, -73.5% tokens). `#1 COLAB-PRL-HARD-CODE-PILOT-1` is the sole remaining unexecuted Colab GPU task.
+
+- **Wave DE** (`epyc-orchestrator@ee4e74797`; 61/61 pytest PASS, ruff 0, zero benchmark names in `src/`/`scripts/`): enabled strict solo evaluation of `worker_fast` (`LFM2.5-1.2B` `:8102`) while preserving zero behavior change to normal production routing (`normalize_ingress_role("worker_fast") == Role.WORKER_GENERAL` outside strict solo).
+  - Added `STRICT_SOLO_LITERAL_ROLES` + `resolve_strict_solo_role()` in `src/solo_isolation.py`, wired in `chat.py` and `routing_decision.py` (`select_initial_route`, `fence_nonserving_route`).
+  - Isolated `worker_fast` strict solo from contention gate, content cache, CPU region lock, depth overrides, and warm-worker semaphore in `src/llm_primitives/{inference,primitives}.py` (independent 4-slot semaphore).
+  - Added dedicated `worker-fast-isolated` 4x lane + `:8102` drain verification in `scripts/autopilot/eval_tower.py` and strict literal leak checking in `scripts/autopilot/run_solo_model_battery.py`.
+  - Added `_overlay_lfm25_solo_refs()` in `src/api/routes/dashboard_autopilot.py` to overlay measured `lfm25_solo_t1_t4_baseline_*.json` per tier onto `/dashboard/api/pareto` (`measured: True`, `expandX: False`).
+- **Handoffs**: queued `ee4e74797` + `LFM2.5-1.2B` solo `T1–T4` battery with S3 for the `T1896 -> T1897` paused boundary (~15:20Z); dispatched all 7 unblocked Colab backlog items (`colab-training-program.md`) in priority order to S4 per operator standing policy.

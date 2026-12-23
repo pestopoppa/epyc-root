@@ -121,7 +121,7 @@
       · done when: the protected-action list is aligned with the existing SafetyGate
       · NEEDS-OWNER: brief narrows the published task and disputes its SafetyGate premise
   - 2026-12-01 (Checkpoint #29 CLOSED — `epyc-orchestrator` `3c1b390e`, `epyc-inference-research` `8bcf6755d`, `repos/epyc-inference-research/data/c26-campaign-20261130/HG2-HG3-REVIEWER-POLICY.json`): Created canonical single-source-of-truth 5-class protected-action registry (`src/autopilot_core/protected_actions.py`, `v1.0.0`, digest `sha256:c8f93be3...`: `deploy`, `baseline_change`, `measurement_adjacent_edits`, `protected_branch_merges`, `db_migrations`) bound identically by object identity & digest across `SafetyGate` (`scripts/autopilot/safety_gate.py`), `policy_reducer`, and `ArchitectReviewService` (`18/18` parity matrix, mandatory `PROTECTED_ACTION_GATE` escalation / fail-closed hold without human approval); `612/612` pytest + `ruff` PASS.
-- [ ] **HG-4 — Escalation-precision human-audit protocol** [non-inference]: sampling rate + operator cadence (operator decision, OP bundle — escalation precision is undefined without it). [owner: S3]
+- [x] **HG-4 — Escalation-precision human-audit protocol** [non-inference]: sampling rate + operator cadence (operator decision, OP bundle — escalation precision is undefined without it). [owner: S3] ✅ 2026-12-23 OPERATOR DECISION (decision tool, s0-strategic): **Option B — Balanced 10% weekly** (n=20/wk, ±10.72 pp rolling 4-wk Clopper-Pearson CI, 60 min/wk, 91.2% 4-wk breaker power at p=0.03; packet EIR@3250f8cbb).
       · class: operator-decision
       · done when: the operator records the audit sampling rate and cadence for escalation precision
       · NEEDS-OWNER: brief is missing and the audit sampling and cadence require operator decision
@@ -168,7 +168,7 @@
       · class: inference
       · done when: paired task-rate A/B results and the e-process verdict are recorded per policy
       · NEEDS-OWNER: owner must specify a measurement stopping criteria
-- [ ] **LB-6 — THE BUDGET GATE** [non-inference] — ⏳ metric + decision procedure DRAFTED ✅ 2026-07-17 (see "LB-6 Budget-gate metric + decision procedure"); **checkbox stays OPEN — threshold VALUE is an operator decision (OP-5b), not yet picked**: define the (quality gain per throughput cost) threshold that `review_decision_enforce` and H7 policies must satisfy. Threshold VALUE is an operator decision (OP bundle); this task defines the metric and decision procedure. [owner: S3]
+- [x] **LB-6 — THE BUDGET GATE** [non-inference] — ⏳ metric + decision procedure DRAFTED ✅ 2026-07-17 (see "LB-6 Budget-gate metric + decision procedure"); **checkbox stays OPEN — threshold VALUE is an operator decision (OP-5b), not yet picked**: define the (quality gain per throughput cost) threshold that `review_decision_enforce` and H7 policies must satisfy. Threshold VALUE is an operator decision (OP bundle); this task defines the metric and decision procedure. [owner: S3] ✅ 2026-12-23 OPERATOR DECISION (OP-5b, decision tool, s0-strategic): **T-conservative** (G >= 0.5 pp ΔP(success) per 10% throughput reduction, net ΔP(success) >= +2 pp, max throughput reduction <= 25%; paired with RC-5 calibration gate & LB-7 floor).
       · class: operator-decision
       · done when: the operator records the quality-gain-per-throughput-cost threshold and decision for the budget gate
       · NEEDS-OWNER: brief is missing and OP-5b must select the threshold
