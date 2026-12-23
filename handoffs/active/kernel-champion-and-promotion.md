@@ -324,6 +324,11 @@
       · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0a.md` `research/deep-dives/intake-20261223-dec23/w1a.md` `research/deep-dives/intake-20261223-dec23/w2a.md`
       · tier: opus
 
+- [ ] **DS41F-HYBRID-SWAP-ROOFLINE-1** [inference] Kernel Sprint Gate #1 (operator-approved 2026-12-23, strictly cooling-safe — NO 96T arm until cooling issues are resolved): Benchmark `DeepSeek-V4.1-Flash-1214-AD-MXFP4` (`404 GiB`) decode (`tg`) and prefill (`pp`) across `d1k / d8k / d32k` comparing strictly (1) `48T` cool Nodes 2+3 pure CPU (incumbent `:8074`), (2) `48T + 1x MI210 (GPU[1], 64 GiB)` (`static_hot_moepic` hot routed experts + GPU attention/MLA/shared experts/KV, leaving `GPU[0]` `frontdoor`/`LFM2.5`/`DM` 100% warm), and (3) `48T + 2x MI210 (128 GiB)` (`static_hot_moepic` + GPU attention/KV for coalesced `effort=quality/max` architect bursts), PLUS measure exact RAM page-cache (`~478 GiB` free RAM) `GPU[1]` (`Q38FN` unload / `DS41F` load / restore) and `2x MI210` swap wall times and break-even burst size alongside `LLAMA-DSV4-CACHE-CLEAR-COMPRESSED-1`.
+      · done when: Paired `48T` vs `48T+1x MI210` vs `48T+2x MI210` roofline receipt (with exact page-cache swap wall-time measurements and GO/DROP break-even verdict) is archived in EIR.
+      · gate: LLAMA-DSV4-CACHE-CLEAR-COMPRESSED-1        · inputs: `data/c26-campaign-20261130/DS41-VERIFY-3-HYBRID-STATIC-SCORER.json` `data/c26-campaign-20261130/DS41-VERIFY-0-LIVE-COST-CALIB-1-MI210-HYBRID.json`
+      · tier: opus
+
 ## Track: cpu-fused-decoder-blocks
 
 ### CPU Fused Decoder Blocks (batch-1 decode megakernel)
