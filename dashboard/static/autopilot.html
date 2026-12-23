@@ -1354,6 +1354,20 @@ const SOLO_MODEL_REFS = [
   }
 ];
 
+function soloRefsForTier(pareto, sel){
+  const bt = pareto && pareto.solo_model_refs && pareto.solo_model_refs.by_tier;
+  if (bt && typeof bt === 'object'){
+    let k = null;
+    if (sel === '1' || sel === '2' || sel === '3' || sel === '4') k = sel;
+    else if (sel === 'all'){
+      const d = String(pareto.solo_model_refs.default_tier || '2');
+      k = (Array.isArray(bt[d]) && bt[d].length) ? d : Object.keys(bt).find(x => Array.isArray(bt[x]) && bt[x].length);
+    }
+    if (k && Array.isArray(bt[k]) && bt[k].length) return {refs: bt[k], tierKey: k, dynamic: true};
+  }
+  return sel === '4' ? null : {refs: SOLO_MODEL_REFS, tierKey: 'T1/T2', dynamic: false};
+}
+
 function drawScatter(svg, pareto){
   svg.innerHTML = '';
   const W = 640, H = 340, pad = {l:52, r:14, t:12, b:46};
@@ -1362,7 +1376,11 @@ function drawScatter(svg, pareto){
   const axR = axes.find(a => a.key === 'rate' || a.key === 'speed') || {index:1, label:'speed'};
   const isQph = (axR.key === 'rate') || /hour|q\/h/i.test(axR.label || '');
   const sel = tierSel(pareto);
-  const showSoloRefs = soloRefsOn && sel !== '4';
+  const resolved = soloRefsOn ? soloRefsForTier(pareto, sel) : null;
+  const showSoloRefs = !!(resolved && resolved.refs.length);
+  const refs = showSoloRefs ? resolved.refs : [];
+  const dyn = showSoloRefs && resolved.dynamic;
+  const tagOf = r => dyn ? (r.measured === true ? ' (T' + resolved.tierKey + ' measured)' : ' (T' + resolved.tierKey + ' est.)') : ' (T1/T2 est.)';
   const front = tierFronts(pareto, sel);
   const dom = tierDom(pareto, sel);
   const get = (t, ax) => { const o = t.objectives; return Array.isArray(o) ? o[ax.index] : undefined; };
@@ -1379,11 +1397,18 @@ function drawScatter(svg, pareto){
   let x0 = Math.min(...domain.map(p => p.x)), x1 = Math.max(...domain.map(p => p.x));
   let y0 = Math.min(...domain.map(p => p.y)), y1 = Math.max(...domain.map(p => p.y));
   if (showSoloRefs){
-    y1 = Math.max(y1, 2.38);
-    y0 = Math.min(y0, 1.20);
-    if (isQph){
-      x0 = Math.min(x0, 10);
-      x1 = Math.max(x1, 465);
+    if (dyn){
+      y1 = Math.max(y1, ...refs.map(r => r.q));
+      y0 = Math.min(y0, ...refs.map(r => r.q));
+      const ex = refs.filter(r => r.expandX !== false).map(r => r.qph);
+      if (isQph && ex.length){ x0 = Math.min(x0, ...ex); x1 = Math.max(x1, ...ex); }
+    } else {
+      y1 = Math.max(y1, 2.38);
+      y0 = Math.min(y0, 1.20);
+      if (isQph){
+        x0 = Math.min(x0, 10);
+        x1 = Math.max(x1, 465);
+      }
     }
   }
   const padX = (x1 - x0) * 0.08 || Math.abs(x0 * 0.08) || 1;
@@ -1413,20 +1438,22 @@ function drawScatter(svg, pareto){
 
   // Solo-model quality & speed reference thresholds (drawn behind frontier/points)
   if (showSoloRefs){
-    for (const m of SOLO_MODEL_REFS){
+    for (const m of refs){
+      const meas = dyn && m.measured === true, role = m.role || '';
+      const qs = m.qph == null ? '' : (dyn ? String(Math.round(m.qph)) : String(m.qph));
       if (m.q >= y0 && m.q <= y1){
         const y = Y(m.q);
         svg.appendChild(sv('line', {x1:pad.l, y1:y.toFixed(1), x2:W - pad.r, y2:y.toFixed(1),
-          stroke:m.color, 'stroke-width':1.1, 'stroke-dasharray':'4 4', opacity:.52}));
-        const ql = svText(svg, pad.l + 5, y + m.qDy, m.label + ' ~' + m.q.toFixed(2) + ' (T1/T2 est.)',
+          stroke:m.color, 'stroke-width':meas ? 1.8 : 1.1, 'stroke-dasharray':meas ? '8 3' : '4 4', opacity:meas ? .85 : .52}));
+        const ql = svText(svg, pad.l + 5, y + (m.qDy || -4), m.label + ' ' + (meas ? '' : '~') + m.q.toFixed(2) + tagOf(m),
           {'text-anchor':'start', 'font-size':8.2, fill:m.color, opacity:.88});
-        const qt = sv('title'); qt.textContent = m.label + ' · ' + m.role + ' (T1/T2 est.)\n' + m.basis;
+        const qt = sv('title'); qt.textContent = m.label + ' · ' + m.role + tagOf(m) + '\n' + (m.basis || '') + ' [' + (meas ? 'measured' : 'anchored') + ']';
         ql.appendChild(qt);
       }
       if (isQph && m.qph > x1 && m.q >= y0 && m.q <= y1){
-        const sl = svText(svg, W - pad.r - 4, Y(m.q) + m.qDy, m.label + ' ~' + m.qph + ' q/h →',
+        const sl = svText(svg, W - pad.r - 4, Y(m.q) + (m.qDy || -4), m.label + ' ' + (meas ? '' : '~') + qs + ' q/h →',
           {'text-anchor':'end', 'font-size':8, fill:m.color, opacity:.82});
-        const st = sv('title'); st.textContent = m.label + ' · ' + m.role + ' (T1/T2 est.)\n' + m.basis;
+        const st = sv('title'); st.textContent = m.label + ' · ' + m.role + tagOf(m) + '\n' + (m.basis || '') + ' [' + (meas ? 'measured' : 'anchored') + ']';
         sl.appendChild(st);
       }
       if (isQph && m.qph >= x0 && m.qph <= x1){
@@ -1434,28 +1461,28 @@ function drawScatter(svg, pareto){
         svg.appendChild(sv('line', {x1:x.toFixed(1), y1:pad.t, x2:x.toFixed(1), y2:pad.t + ih,
           stroke:m.color, 'stroke-width':1.0, 'stroke-dasharray':'2 4', opacity:.45}));
         const onRight = x > pad.l + iw * 0.72;
-        const sl = svText(svg, onRight ? (x - 4) : (x + 4), pad.t + ih - 5, m.label + ' ~' + m.qph + ' q/h',
+        const sl = svText(svg, onRight ? (x - 4) : (x + 4), pad.t + ih - 5, m.label + ' ' + (meas ? '' : '~') + qs + ' q/h',
           {'text-anchor': onRight ? 'end' : 'start', 'font-size':8, fill:m.color, opacity:.82});
-        const st = sv('title'); st.textContent = m.label + ' · ' + m.role + ' (T1/T2 est.)\n' + m.basis;
+        const st = sv('title'); st.textContent = m.label + ' · ' + m.role + tagOf(m) + '\n' + (m.basis || '') + ' [' + (meas ? 'measured' : 'anchored') + ']';
         sl.appendChild(st);
         if (m.q >= y0 && m.q <= y1){
           const y = Y(m.q), d = 4.2;
           const dm = sv('polygon', {
             points: x.toFixed(1) + ',' + (y - d).toFixed(1) + ' ' + (x + d).toFixed(1) + ',' + y.toFixed(1) + ' ' +
                     x.toFixed(1) + ',' + (y + d).toFixed(1) + ' ' + (x - d).toFixed(1) + ',' + y.toFixed(1),
-            fill:'#0d1117', stroke:m.color, 'stroke-width':1.4, opacity:.9
+            fill:meas ? m.color : '#0d1117', stroke:m.color, 'stroke-width':1.4, opacity:.9
           });
           const dt = sv('title');
           dt.textContent = 'SOLO REF · ' + m.label + ' (' + m.role + ')\nquality ~' + m.q.toFixed(2) +
-            ' (T1/T2 est.)\nspeed ~' + m.qph + ' q/h (1x live)\n' + m.basis;
+            tagOf(m) + '\nspeed ' + (meas ? '' : '~') + qs + ' q/h' + (dyn ? '' : ' (1x live)') + '\n' + (m.basis || '');
           dm.appendChild(dt);
           svg.appendChild(dm);
         }
       }
     }
     // North Star target crosshair: architect quality @ worker 1x speed
-    const arch = SOLO_MODEL_REFS[0], work = SOLO_MODEL_REFS[2];
-    if (isQph && work.qph >= x0 && work.qph <= x1 && arch.q >= y0 && arch.q <= y1){
+    const arch = refs.find(r => r.id === 'ds41f') || refs[0], work = refs.find(r => r.id === 'qwen4') || refs[2];
+    if (arch && work && isQph && work.qph >= x0 && work.qph <= x1 && arch.q >= y0 && arch.q <= y1){
       const tx = X(work.qph), ty = Y(arch.q);
       const g = sv('g', {opacity:.78});
       g.appendChild(sv('circle', {cx:tx.toFixed(1), cy:ty.toFixed(1), r:5.5, fill:'none', stroke:'#e6edf3', 'stroke-width':1.1, 'stroke-dasharray':'2 2'}));

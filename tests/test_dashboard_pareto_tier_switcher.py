@@ -100,3 +100,52 @@ a.strictEqual(t4Label({}),'T4 base');"""], capture_output=True, text=True)
     assert "|| 178" not in HTML and "T4-v1.1" not in HTML
     assert "const FETCH_MS = 10000" in HTML
     assert "if (!paretoLast) renderPareto(null)" in HTML
+
+
+def test_solo_refs_per_tier_dynamic_and_legacy():
+    import subprocess
+    script = HTML[HTML.index('function t4Label'):HTML.index('function renderGepa')]
+    harness = r"""
+const assert = require('assert');
+const localStorage = {getItem: () => null};
+const isNum = x => typeof x === 'number' && Number.isFinite(x);
+const num = (x, n) => isNum(x) ? x.toFixed(n) : '—';
+const niceTicks = (a, b) => [a, b];
+const tickFmt = x => String(x);
+function sv(tag, attrs = {}) { return {tag, attrs, children: [], textContent: '',
+  appendChild(c) { this.children.push(c); }, setAttribute(k,v) { this.attrs[k] = v; }}; }
+function svText(svg, x, y, text, attrs) { const e = sv('text', {...attrs, x, y});
+  e.textContent = text; svg.appendChild(e); return e; }
+""" + script + r"""
+const d = {canonical_tier: 1, frontiers_by_tier: {'1':[{trial_id:1, objectives:[1.5, 100]}],
+  '2':[{trial_id:2, objectives:[1.5, 100]}], '3':[{trial_id:3, objectives:[1.5, 100]}],
+  '4':[{trial_id:4, objectives:[1.5, 100]}]}, hv_history_by_tier: {}, frontier_hygiene: {enabled:true},
+  objective_axes: [{key:'quality', index:0}, {key:'rate', index:1}]};
+const texts = s => s.children.filter(e => e.tag === 'text').map(e => e.textContent);
+soloRefsOn = true;
+for (const t of ['1','2','3']) { paretoTier = t; const s = sv('svg'); drawScatter(s, d);
+  assert(texts(s).includes('LFM2.5-1.2B ~1.25 (T1/T2 est.)'), t); }
+paretoTier = '4'; let s = sv('svg'); drawScatter(s, d);
+assert(!texts(s).some(x => /DS41F|LFM2.5/.test(x)));
+const mk = (t, k) => [
+  {id:'ds41f', label:'DS41F', q:2.3+k, qph:15, color:'#f87171', measured:false, basis:'b'},
+  {id:'q38fn', label:'Q38FN', q:1.9+k, qph:110, color:'#2dd4bf', measured:false, basis:'b'},
+  {id:'qwen4', label:'Qwen4-35B', q:1.8+k, qph:450, color:'#facc15', measured:true, basis:'b'},
+  {id:'lfm25', label:'LFM2.5-1.2B', q:1.2+k, qph:2400, color:'#fb923c', measured:false, expandX:false, basis:'b'}];
+d.solo_model_refs = {default_tier:'2', by_tier:{'1':mk(1,0),'2':mk(2,.01),'3':mk(3,.02),'4':mk(4,.03)}};
+for (const t of ['1','2','3','4']) { paretoTier = t; s = sv('svg'); drawScatter(s, d);
+  const k = (+t-1)*.01 + (t==='1'?0:0), tx = texts(s);
+  assert(tx.some(x => x === 'Qwen4-35B ' + (1.8+(+t-1)*.01).toFixed(2) + ' (T'+t+' measured)'), t + tx);
+  assert(tx.includes('Qwen4-35B 450 q/h'), t);
+  assert(tx.some(x => x.startsWith('DS41F ~') && x.endsWith('(T'+t+' est.)')), t);
+  assert(tx.includes('DS41F ~15 q/h') && tx.includes('Q38FN ~110 q/h'), t);
+  assert(tx.includes('LFM2.5-1.2B ~2400 q/h →'), t);
+  assert(!tx.includes('LFM2.5-1.2B ~2400 q/h'), t);
+  assert(s.children.some(e => e.tag === 'polygon' && e.attrs.fill === '#facc15'), t);
+}
+paretoTier = 'all'; s = sv('svg'); drawScatter(s, d);
+assert(texts(s).some(x => x.includes('(T2 measured)')));
+"""
+    r = subprocess.run(["nice", "-n", "19", "taskset", "-c", "20-23", "node", "-e", harness],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
