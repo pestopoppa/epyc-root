@@ -1463,6 +1463,7 @@ function drawScatter(svg, pareto){
   if (showSoloRefs){
     svText(svg, pad.l + 5, pad.t + 10, 'solo refs: ' + (dyn ? 'T' : '') + resolved.tierKey,
       {'font-size':8, fill:'#8b949e'});
+    const placedRefY = [];
     for (const m of refs){
       const meas = dyn && m.measured === true, role = m.role || '';
       const qs = m.qph == null ? '' : (dyn ? String(Math.round(m.qph)) : String(m.qph));
@@ -1470,7 +1471,14 @@ function drawScatter(svg, pareto){
         const y = Y(m.q);
         svg.appendChild(sv('line', {x1:pad.l, y1:y.toFixed(1), x2:W - pad.r, y2:y.toFixed(1),
           stroke:m.color, 'stroke-width':meas ? 1.8 : 1.1, 'stroke-dasharray':meas ? '8 3' : '4 4', opacity:meas ? .85 : .52}));
-        const ql = svText(svg, pad.l + 5, y + (m.qDy || -4), m.label + ' ' + (meas ? '' : '~') + m.q.toFixed(2) + tagOf(m),
+        let labelY = Math.max(pad.t + 18, Math.min(pad.t + ih - 4, y + (m.qDy || -4)));
+        while (placedRefY.some(py => Math.abs(labelY - py) < 11)){
+          const nearest = Math.max(...placedRefY.filter(py => Math.abs(labelY - py) < 11));
+          labelY = Math.min(pad.t + ih - 4, Math.max(labelY, nearest + 11, y + 10));
+          if (placedRefY.some(py => Math.abs(labelY - py) < 11)) break;
+        }
+        placedRefY.push(labelY);
+        const ql = svText(svg, pad.l + 5, labelY, m.label + ' ' + (meas ? '' : '~') + m.q.toFixed(2) + tagOf(m),
           {'text-anchor':'start', 'font-size':8.2, fill:m.color, opacity:.88});
         const qt = sv('title'); qt.textContent = m.label + ' · ' + m.role + tagOf(m) + '\n' + (m.basis || '') + ' [' + (meas ? 'measured' : 'anchored') + ']';
         ql.appendChild(qt);

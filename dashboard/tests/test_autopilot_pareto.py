@@ -98,6 +98,23 @@ assert.equal(soloRefsForTier(pareto, 'all').refs, by_tier['3']);
 """)
 
 
+def test_close_solo_quality_labels_do_not_overlap(run_scatter):
+    run_scatter(r"""
+const pareto = {
+  solo_model_refs: {by_tier: {'3': [
+    {id:'ds41f', label:'DS41F', q:2.275, qph:100, color:'#f87171'},
+    {id:'q38fn', label:'Q38FN', q:2.264, qph:200, color:'#34d399'},
+  ]}},
+  objective_axes: [{key:'rate', index:1}],
+  frontiers_by_tier: {'3': [trial(3, '3', [1, 50])]},
+};
+const labels = render(pareto, '3').filter(n => n.tag === 'text' &&
+  (n.textContent.startsWith('DS41F ~2.27') || n.textContent.startsWith('Q38FN ~2.26')));
+assert.equal(labels.length, 2);
+assert(Math.abs(Number(labels[0].attrs.y) - Number(labels[1].attrs.y)) >= 10);
+""")
+
+
 def test_scatter_tints_non_frontier_points_by_tier(run_scatter):
     run_scatter(r"""
 const pareto = {
