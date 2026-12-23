@@ -1558,8 +1558,8 @@
         },
         "closed_48h": 0,
         "closed_7d": 3,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 7,
         "open_followup_backed": 11,
@@ -1602,7 +1602,17 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2026-12-23",
+            "id": "DS41F-HYBRID-SWAP-ROOFLINE-1",
+            "intakes": [],
+            "title": "[inference] Kernel Sprint Gate #1 (operator-approved 2026-12-23, strictly cooling-safe \u2014 NO 96T \u2026",
+            "ts": "2026-12-23T22:59:52+00:00",
+            "via": "chore(handoffs): file cooling-safe DS41F-HYBRID-SWAP-ROO",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-23",
