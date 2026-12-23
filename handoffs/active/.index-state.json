@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 174
+      "open": 173
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -545,7 +545,7 @@
             "dest": null,
             "id": "RTG100-OWNER-ROLES",
             "kind": "removed_declined",
-            "sha": "df031bb98be4426c4e1af0df7dcc611206a12678",
+            "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "[non-inference] [operator-decision] Operator decides the owner-roles proposal (coordinator, pipe\u2026",
             "window_48h": true
           },
@@ -595,7 +595,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 15,
+      "closed": 16,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -619,14 +619,14 @@
         "intake_48h": 5,
         "intake_7d": 9,
         "open_followup_backed": 4,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-23",
             "dest": null,
             "id": "COLAB-DISTILL-DWC-CDOPD-PILOT-1",
             "kind": "ticked",
-            "sha": "df031bb98be4426c4e1af0df7dcc611206a12678",
+            "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "[non-inference] Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation \u2026",
             "window_48h": true
           },
@@ -755,7 +755,7 @@
         ]
       },
       "last_advanced": "2026-12-23",
-      "open": 6,
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2495,7 +2495,7 @@
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "df031bb98be4426c4e1af0df7dcc611206a12678",
+            "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "HG-4 \u2014 Escalation-precision human-audit protocol [non-inference]: sampling rate + operator caden\u2026",
             "window_48h": true
           },
@@ -2504,7 +2504,7 @@
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "df031bb98be4426c4e1af0df7dcc611206a12678",
+            "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "LB-6 \u2014 THE BUDGET GATE [non-inference] \u2014 \u23f3 metric + decision procedure DRAFTED \u2705 2026-07-17 (see\u2026",
             "window_48h": true
           },

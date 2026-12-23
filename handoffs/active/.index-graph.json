@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-23T15:49:43Z",
-  "head_sha": "df031bb98be4426c4e1af0df7dcc611206a12678",
+  "generated_at": "2026-12-23T15:56:03Z",
+  "head_sha": "1d8439cb95bbba811dce7cfa5e8d5f43c08a08bc",
   "inflow_summary": {
     "churn_48h": 77,
     "churn_7d": 115,
@@ -2313,13 +2313,13 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 15,
-      "dispatchable": 6,
+      "closed": 16,
+      "dispatchable": 5,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 3,
+        "dep_blocked": 2,
         "inference_gated": 0,
         "operator_gated": 3
       },
@@ -2348,14 +2348,14 @@
         "intake_48h": 5,
         "intake_7d": 9,
         "open_followup_backed": 4,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-23",
             "dest": null,
             "id": "COLAB-DISTILL-DWC-CDOPD-PILOT-1",
             "kind": "ticked",
-            "sha": "df031bb98be4426c4e1af0df7dcc611206a12678",
+            "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "[non-inference] Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation \u2026",
             "window_48h": true
           },
@@ -2485,7 +2485,7 @@
       },
       "last_advanced": "2026-12-23",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 6,
+      "open": 5,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -2621,7 +2621,7 @@
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "df031bb98be4426c4e1af0df7dcc611206a12678",
+            "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "HG-4 \u2014 Escalation-precision human-audit protocol [non-inference]: sampling rate + operator caden\u2026",
             "window_48h": true
           },
@@ -2630,7 +2630,7 @@
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "df031bb98be4426c4e1af0df7dcc611206a12678",
+            "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "LB-6 \u2014 THE BUDGET GATE [non-inference] \u2014 \u23f3 metric + decision procedure DRAFTED \u2705 2026-07-17 (see\u2026",
             "window_48h": true
           },
@@ -3212,7 +3212,7 @@
             "dest": null,
             "id": "RTG100-OWNER-ROLES",
             "kind": "removed_declined",
-            "sha": "df031bb98be4426c4e1af0df7dcc611206a12678",
+            "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "[non-inference] [operator-decision] Operator decides the owner-roles proposal (coordinator, pipe\u2026",
             "window_48h": true
           },
