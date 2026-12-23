@@ -70,3 +70,10 @@
   - Added dedicated `worker-fast-isolated` 4x lane + `:8102` drain verification in `scripts/autopilot/eval_tower.py` and strict literal leak checking in `scripts/autopilot/run_solo_model_battery.py`.
   - Added `_overlay_lfm25_solo_refs()` in `src/api/routes/dashboard_autopilot.py` to overlay measured `lfm25_solo_t1_t4_baseline_*.json` per tier onto `/dashboard/api/pareto` (`measured: True`, `expandX: False`).
 - **Handoffs**: queued `ee4e74797` + `LFM2.5-1.2B` solo `T1–T4` battery with S3 for the `T1896 -> T1897` paused boundary (~15:20Z); dispatched all 7 unblocked Colab backlog items (`colab-training-program.md`) in priority order to S4 per operator standing policy.
+
+## Wave DF, Pareto Polish & LFM2.5 Solo Seal (2026-12-23T16:04Z)
+
+- **Wave DF-UI** (`epyc-root@d7c2f924e`, `2/2` pytest, `node --check` 0): per-tier solo reference lines (`T1`–`T4` toggle, `T2` default on `All Tiers`, clean measured markers without `~`), tier-tinted transparent (`14–26%`) non-frontier Pareto dots.
+- **Sealed `LFM2.5-1.2B` solo `T1–T4` receipt** (`epyc-root@ce7f3a536`, `pii_precommit.sh` `|seed` fix `cb2afb627`, `25/25` pytest): `959/959` hermetic `worker_fast` (`:8102`, `leak_count=0`, `14.4m`): T1 `0.988 @ 2,824 q/h`, T2 `1.003 @ 3,878 q/h`, T3 `0.900 @ 3,022 q/h`, T4 `0.353 @ 8,935 q/h`. Verified live on `:8000/dashboard/api/pareto` (`measured: True` across all 4 tiers).
+- **Wave DF** (`epyc-orchestrator@e0be28e1d`, `113/113` pytest, `ruff` 0, zero benchmark names in `src/`/`scripts/`): implemented operator-approved `W-28 Option C` (`AUTOPILOT_EVAL_STARTUP_ABORT_K=10`), bounded `_is_code_impact_audit_prompt()` directive window + code-artifact check (`20/20` T4-dev audit, `0/500` T2 FP — fixed all `10` long-doc FPs!), and added `_is_read_only_analysis_prompt()` post-frontdoor guard (`60/60` T4-dev recall, preserving T2 `+14` rescues). Queued with S3 for next clean trial boundary.
+- **S4 Colab closeout** (`COLAB-PRL-HARD-CODE-PILOT-1` `[x]`): closed fail-closed `DROP` (`EIR@ef9e17e62`, `epyc-root@b02a63840`, `47.16 CU` spent, `2,032.77 CU` left, `0.00 CU/hr`, 0 unexecuted Colab boxes remaining).

@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-23T15:56:03Z",
-  "head_sha": "1d8439cb95bbba811dce7cfa5e8d5f43c08a08bc",
+  "generated_at": "2026-12-23T16:05:38Z",
+  "head_sha": "ce7f3a5362aa0f8381b50b5b45defad0152612e9",
   "inflow_summary": {
-    "churn_48h": 77,
-    "churn_7d": 115,
+    "churn_48h": 78,
+    "churn_7d": 116,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 50,
+      "ticked": 51,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 88,
+      "ticked": 89,
       "transferred_folded": 0
     },
-    "closed_48h": 50,
-    "closed_7d": 88,
+    "closed_48h": 51,
+    "closed_7d": 89,
     "followup_48h": 2,
     "followup_7d": 3,
     "intake_48h": 31,
@@ -2327,22 +2327,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 10,
+        "churn_48h": 6,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 10,
+        "closed_48h": 6,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -2350,6 +2350,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-23",
+            "dest": null,
+            "id": "COLAB-PRL-HARD-CODE-PILOT-1",
+            "kind": "ticked",
+            "sha": "b02a6384036fe9a5a71badbaa2461e5b06bd5664",
+            "text": "[non-inference] Execute a 6-10 G4-h two-arm Colab Blackwell G4 pilot on >=200 all-fail single-tu\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -2411,15 +2420,6 @@
             "kind": "ticked",
             "sha": "e26cb04f71c450e69c79379a1a71b6840b8ce249",
             "text": "[non-inference] Run a bounded closed-form centered orthogonal Procrustes factual-recall screen (\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "COLAB-EIR-CHECKOUT-RECONCILE-1",
-            "kind": "ticked",
-            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
-            "text": "[non-inference] Before implementing any RL or distillation comparator (`intake-4256`), reconcile\u2026",
             "window_48h": false
           }
         ],
@@ -2714,16 +2714,16 @@
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 361,
-      "closed_in_file": 47,
-      "dispatchable": 51,
+      "closed": 362,
+      "closed_in_file": 48,
+      "dispatchable": 50,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 13,
         "dep_blocked": 6,
         "inference_gated": 10,
-        "operator_gated": 22
+        "operator_gated": 21
       },
       "guarded": 0,
       "handoff": "autopilot-program.md",
@@ -2749,7 +2749,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 41,
+        "open_followup_backed": 40,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -2831,7 +2831,7 @@
       },
       "last_advanced": "2026-12-23",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 51,
+      "open": 50,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",

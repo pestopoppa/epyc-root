@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 210
+      "open": 209
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -297,8 +297,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 361,
-      "closed_in_file": 47,
+      "closed": 362,
+      "closed_in_file": 48,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -321,7 +321,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 41,
+        "open_followup_backed": 40,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -402,7 +402,7 @@
         ]
       },
       "last_advanced": "2026-12-23",
-      "open": 51,
+      "open": 50,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -598,22 +598,22 @@
       "closed": 16,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 10,
+        "churn_48h": 6,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 10,
+        "closed_48h": 6,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -621,6 +621,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-23",
+            "dest": null,
+            "id": "COLAB-PRL-HARD-CODE-PILOT-1",
+            "kind": "ticked",
+            "sha": "b02a6384036fe9a5a71badbaa2461e5b06bd5664",
+            "text": "[non-inference] Execute a 6-10 G4-h two-arm Colab Blackwell G4 pilot on >=200 all-fail single-tu\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -682,15 +691,6 @@
             "kind": "ticked",
             "sha": "e26cb04f71c450e69c79379a1a71b6840b8ce249",
             "text": "[non-inference] Run a bounded closed-form centered orthogonal Procrustes factual-recall screen (\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "COLAB-EIR-CHECKOUT-RECONCILE-1",
-            "kind": "ticked",
-            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
-            "text": "[non-inference] Before implementing any RL or distillation comparator (`intake-4256`), reconcile\u2026",
             "window_48h": false
           }
         ],
