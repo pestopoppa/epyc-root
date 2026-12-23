@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 71
+      "open": 69
     }
   },
   "duplicates": {},
@@ -1354,8 +1354,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 380,
-      "closed_in_file": 100,
+      "closed": 382,
+      "closed_in_file": 102,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -1376,9 +1376,9 @@
         "closed_7d": 12,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 4,
-        "intake_7d": 10,
-        "open_followup_backed": 54,
+        "intake_48h": 6,
+        "intake_7d": 12,
+        "open_followup_backed": 52,
         "open_intake_backed": 14,
         "recent_churns": [
           {
@@ -1468,6 +1468,24 @@
         "recent_intakes": [
           {
             "date": "2026-12-23",
+            "id": "UFH-ANTHROPIC-MESSAGES-INGRESS-1",
+            "intakes": [],
+            "title": "[non-inference] Add a default-OFF Anthropic Messages ingress (POST /v1/messages and POST /v1/mes\u2026",
+            "ts": "2026-12-23T16:15:29+00:00",
+            "via": "research(intake): Stage 4 peer T3+Tailscale mesh bluepri",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-23",
+            "id": "UFH-T3CODE-HARDENING-AND-EVIDENCE-WIRE-1",
+            "intakes": [],
+            "title": "[non-inference] Harden scripts/harness/t3code_opencode_probe.py and wire src/reviewer/t3code_evi\u2026",
+            "ts": "2026-12-23T16:15:29+00:00",
+            "via": "research(intake): Stage 4 peer T3+Tailscale mesh bluepri",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-23",
             "id": "UFH-T3CODE-MANAGED-OPENCODE-SPIKE-1",
             "intakes": [
               "intake-2650"
@@ -1498,34 +1516,12 @@
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-22",
-            "id": "HARNESS-LICENSE-ADMISSION-FIX-1",
-            "intakes": [
-              "intake-4443"
-            ],
-            "title": "[non-inference] Fix live license-admission gap in epyc-orchestrator src/autopilot_core/data_admi\u2026",
-            "ts": "2026-12-22T11:26:34+00:00",
-            "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-20",
-            "id": "HARNESS-EXPLICIT-GIVEUP-TOOL-1",
-            "intakes": [
-              "intake-4350"
-            ],
-            "title": "[non-inference] Add a default-OFF explicit give_up / structured-abstention tool (from Morphik 4B\u2026",
-            "ts": "2026-12-20T11:20:53+00:00",
-            "via": "research(intake): Dec 20 intake (intake-4342..4388 + 110",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-23",
       "needs_owner": 1,
-      "open": 67,
+      "open": 65,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",

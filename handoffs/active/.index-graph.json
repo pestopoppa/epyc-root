@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-23T16:14:44Z",
-  "head_sha": "d7ef6890d740ce90105f7327f60d76ec1e768652",
+  "generated_at": "2026-12-23T16:22:50Z",
+  "head_sha": "95e915d0a607daabdecb34a2815ee55ff400b758",
   "inflow_summary": {
     "churn_48h": 79,
     "churn_7d": 117,
@@ -215,8 +215,8 @@
     "closed_7d": 90,
     "followup_48h": 2,
     "followup_7d": 3,
-    "intake_48h": 31,
-    "intake_7d": 88,
+    "intake_48h": 33,
+    "intake_7d": 90,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -3703,18 +3703,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 6,
+      "actionable_open": 4,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 380,
-      "closed_in_file": 100,
-      "dispatchable": 67,
+      "closed": 382,
+      "closed_in_file": 102,
+      "dispatchable": 65,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 6,
+        "actionable": 4,
         "dep_blocked": 7,
         "inference_gated": 42,
         "operator_gated": 13
@@ -3741,9 +3741,9 @@
         "closed_7d": 12,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 4,
-        "intake_7d": 10,
-        "open_followup_backed": 54,
+        "intake_48h": 6,
+        "intake_7d": 12,
+        "open_followup_backed": 52,
         "open_intake_backed": 14,
         "recent_churns": [
           {
@@ -3833,6 +3833,24 @@
         "recent_intakes": [
           {
             "date": "2026-12-23",
+            "id": "UFH-ANTHROPIC-MESSAGES-INGRESS-1",
+            "intakes": [],
+            "title": "[non-inference] Add a default-OFF Anthropic Messages ingress (POST /v1/messages and POST /v1/mes\u2026",
+            "ts": "2026-12-23T16:15:29+00:00",
+            "via": "research(intake): Stage 4 peer T3+Tailscale mesh bluepri",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-23",
+            "id": "UFH-T3CODE-HARDENING-AND-EVIDENCE-WIRE-1",
+            "intakes": [],
+            "title": "[non-inference] Harden scripts/harness/t3code_opencode_probe.py and wire src/reviewer/t3code_evi\u2026",
+            "ts": "2026-12-23T16:15:29+00:00",
+            "via": "research(intake): Stage 4 peer T3+Tailscale mesh bluepri",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-23",
             "id": "UFH-T3CODE-MANAGED-OPENCODE-SPIKE-1",
             "intakes": [
               "intake-2650"
@@ -3863,34 +3881,12 @@
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-22",
-            "id": "HARNESS-LICENSE-ADMISSION-FIX-1",
-            "intakes": [
-              "intake-4443"
-            ],
-            "title": "[non-inference] Fix live license-admission gap in epyc-orchestrator src/autopilot_core/data_admi\u2026",
-            "ts": "2026-12-22T11:26:34+00:00",
-            "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-20",
-            "id": "HARNESS-EXPLICIT-GIVEUP-TOOL-1",
-            "intakes": [
-              "intake-4350"
-            ],
-            "title": "[non-inference] Add a default-OFF explicit give_up / structured-abstention tool (from Morphik 4B\u2026",
-            "ts": "2026-12-20T11:20:53+00:00",
-            "via": "research(intake): Dec 20 intake (intake-4342..4388 + 110",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-23",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 68,
+      "open": 66,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
