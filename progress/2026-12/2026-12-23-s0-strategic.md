@@ -25,3 +25,9 @@
   - Step B: hermetic Qwen4-35B solo T1-T4 battery.
   - Step C: dashboard Qwen4-anchored reference update + over-escalation diff.
   - Then AutoPilot resume with Tier-4 probing (`AUTOPILOT_HIGHER_TIER_PROBE_TIERS=2,3,4`).
+
+## Wave DA (2026-12-23T07:25Z)
+
+- **Wave DA-1** (epyc-orchestrator@cbb8bc0d9; 15/15 pytest PASS; ruff 0; zero benchmark names in src/): added dynamic `_load_solo_model_refs()` in `src/api/routes/dashboard_autopilot.py`, scanning `artifacts/operator/qwen4_solo_t1_t4_baseline_*.json` and serving measured Qwen4-35B anchors per tier (T1-T4), IRT logit-shifted quality (DS41F +0.67/+0.58, Q38FN +0.20/+0.65/-0.13, LFM2.5 -1.15/-1.80/-2.10), and concurrency-matched live throughput ratios (0.036x, 0.22x, 1.00x, 2.51x). Fixed missing-journal `len(None)` fallback; added 4 unit tests in `tests/unit/test_wave_da1_solo_model_refs.py`.
+- **Wave DA-2** (epyc-root@db6e9be42; 5/5 pytest PASS; `node --check` exit 0; LIVE on :8100): updated `dashboard/static/autopilot.html` with `soloRefsForTier` and dynamic bounds, labels, tooltips, and North Star crosshair. All four tiers automatically show measured Qwen4-35B and Qwen4-anchored refs when the solo battery receipt lands, with graceful legacy fallback when absent.
+- **S3 post-T1889 reload target** updated to epyc-orchestrator@cbb8bc0d9 (one reload covers Wave CY-1 + CZ + DA-1).
