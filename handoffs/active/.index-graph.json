@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-22T13:00:09Z",
-  "head_sha": "20de7d5a853d60664ec28d020a9d25127bccf5a9",
+  "generated_at": "2026-12-23T07:05:13Z",
+  "head_sha": "de8c951a90ac42ac10c11b5314f32fde2b1fc058",
   "inflow_summary": {
     "churn_48h": 67,
-    "churn_7d": 124,
+    "churn_7d": 108,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 25,
@@ -207,23 +207,23 @@
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 28,
-      "ticked": 96,
+      "removed_declined": 27,
+      "ticked": 81,
       "transferred_folded": 0
     },
     "closed_48h": 42,
-    "closed_7d": 96,
+    "closed_7d": 81,
     "followup_48h": 2,
     "followup_7d": 3,
     "intake_48h": 19,
-    "intake_7d": 104,
+    "intake_7d": 83,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
   "nodes": [
     {
       "actionable_open": 7,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
@@ -424,7 +424,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -542,7 +542,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -693,7 +693,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -713,7 +713,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 9,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -723,15 +723,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 8,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 9,
+        "intake_7d": 4,
         "open_followup_backed": 16,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -769,42 +769,6 @@
             "kind": "ticked",
             "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
             "text": "[non-inference] Keep the local 60-task T4 baseline (44/60 = 73.3%) intact and prepare a bounded \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "GDN-INV-REGRESSION-CORPUS-1",
-            "kind": "ticked",
-            "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
-            "text": "[non-inference] Build an offline GDN triangular-inversion and recurrent-state numerical regressi\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "EV-BREGMAN-REF-CALIB-SCREEN-1",
-            "kind": "ticked",
-            "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
-            "text": "[non-inference] Port only the sparse CPU Bregman projection and quantized-exact-or-identity depl\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "EV-CELEUS-FINITE-POOL-SHADOW-1",
-            "kind": "ticked",
-            "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
-            "text": "[non-inference] Implement an isolated binary finite-pool CELEUS shadow evaluator (repairing zyec\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "EV-JUDGE-YOUDEN-PPI-GATE-1",
-            "kind": "ticked",
-            "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
-            "text": "[non-inference] Add a Youden-J gate diagnostic (reporting K=1 and J alongside reported pass rate\u2026",
             "window_48h": false
           }
         ],
@@ -855,15 +819,6 @@
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "GDN-INV-REGRESSION-CORPUS-1",
-            "intakes": [],
-            "title": "[non-inference] Build an offline GDN triangular-inversion and recurrent-state numerical regressi\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
           }
         ]
       },
@@ -889,7 +844,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -997,7 +952,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 8,
+      "age_days": 9,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -1064,7 +1019,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1102,7 +1057,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
-        "intake_7d": 11,
+        "intake_7d": 9,
         "open_followup_backed": 11,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -1205,7 +1160,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1243,7 +1198,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 5,
+        "intake_7d": 3,
         "open_followup_backed": 19,
         "open_intake_backed": 5,
         "recent_churns": [
@@ -1352,24 +1307,6 @@
             "ts": "2026-12-16T09:34:22+00:00",
             "via": "chore(intake): Stage-4 Dec 16 brief (intake-4125..4167, ",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "LSA-COVERAGE-PROXY-SCREEN-1",
-            "intakes": [],
-            "title": "[non-inference] Run an offline CPU screen on captured LSA-CPU (Qwen3.8-27B, 32K/64K) and QSA ind\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "LSA-CPU-COVERAGE-GATE-1",
-            "intakes": [],
-            "title": "[inference] If LSA-COVERAGE-PROXY-SCREEN-1 clears GO, add a default-OFF per-head coverage gate t\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
           }
         ]
       },
@@ -1397,7 +1334,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1435,7 +1372,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 8,
+        "intake_7d": 7,
         "open_followup_backed": 9,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -1565,7 +1502,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 7,
+      "age_days": 8,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -1644,7 +1581,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -1787,7 +1724,7 @@
     },
     {
       "actionable_open": 19,
-      "age_days": 10,
+      "age_days": 11,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -1825,7 +1762,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 4,
+        "intake_7d": 3,
         "open_followup_backed": 27,
         "open_intake_backed": 14,
         "recent_churns": [],
@@ -1864,15 +1801,6 @@
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "VLM-TWINPRUNE-EVAL-AND-QVID-1",
-            "intakes": [],
-            "title": "[inference] Land TwinPrune's paired full-sequence VLM KV-eviction evaluation protocol (no-evicti\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
           }
         ]
       },
@@ -1898,7 +1826,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -1918,7 +1846,7 @@
       "id": "INF-80",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1928,15 +1856,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 9,
+        "intake_7d": 4,
         "open_followup_backed": 5,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -1956,15 +1884,6 @@
             "kind": "ticked",
             "sha": "864382df7efe4a8f252be3ea889191ad083c3092",
             "text": "[non-inference] Write a tiny (under 2h) hardened Python script on our trusted `gguf-py` that ins\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "QUANT-LLVQ-SPHERICAL-GPTQ-1",
-            "kind": "ticked",
-            "sha": "8a7773929ecdb3c1450aac543b3cefad5eb8ffb8",
-            "text": "[non-inference] Isolate LLVQ's Spherical GPTQ norm-reset error feedback in an offline 2-BPW abla\u2026",
             "window_48h": false
           }
         ],
@@ -2012,15 +1931,6 @@
             "ts": "2026-12-16T09:34:22+00:00",
             "via": "chore(intake): Stage-4 Dec 16 brief (intake-4125..4167, ",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "QUANT-ALPHAQ-HTSR-PRIOR-1",
-            "intakes": [],
-            "title": "[non-inference] Compute offline HT-SR PL_Alpha_Hill (FARMS 256x256 SVD on EPYC CPU) over Qwen3.6\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
           }
         ]
       },
@@ -2046,7 +1956,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2177,7 +2087,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [],
@@ -2266,7 +2176,7 @@
     },
     {
       "actionable_open": 12,
-      "age_days": 1,
+      "age_days": 2,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -2398,7 +2308,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -2418,22 +2328,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 9,
+        "churn_48h": 4,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 8,
+        "closed_48h": 4,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2441,6 +2351,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-22",
+            "dest": null,
+            "id": "COLAB-LATENT-ROTATION-STEER-SCREEN-1",
+            "kind": "ticked",
+            "sha": "7d69f5a44ccaf3b02387b95f6ea696648c886706",
+            "text": "[non-inference] Run Path 1 falsifiable two-phase gate for hybrid host-side Procrustes rotation t\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-22",
             "dest": null,
@@ -2502,15 +2421,6 @@
             "kind": "ticked",
             "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
             "text": "[non-inference] Audit SFT and distillation scripts for global supervised-token loss normalizatio\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-16",
-            "dest": null,
-            "id": "DF2-QWEN4-VOCAB-EXPORT-FIX-1",
-            "kind": "ticked",
-            "sha": "6d7d78e83252611aabc0814ce9b5136c918f1675",
-            "text": "[non-inference] Port llama.cpp PR #34791's shared BPE vocab writer fix (eliminating cross-class \u2026",
             "window_48h": false
           }
         ],
@@ -2598,7 +2508,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 22,
+      "age_days": 23,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [],
@@ -2665,7 +2575,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -2687,7 +2597,7 @@
       "id": "REV-02",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -2697,15 +2607,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 12,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -2726,15 +2636,6 @@
             "sha": "17b5fcc830a3b9d7f32983822dec379a8410f043",
             "text": "[non-inference] Implement offline label-free K* effective-channel diversity telemetry (N* = exp(\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "RCP-CONFORMAL-ERROR-SPAN-1",
-            "kind": "ticked",
-            "sha": "cf1e3be878334987386c11e12058c2e9b663ab8b",
-            "text": "[non-inference] Offline calibrate and evaluate the MIT-licensed conformal-agent-error-attributio\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2750,15 +2651,6 @@
             "title": "[non-inference] Implement offline label-free K* effective-channel diversity telemetry (N* = exp(\u2026",
             "ts": "2026-12-20T11:20:53+00:00",
             "via": "research(intake): Dec 20 intake (intake-4342..4388 + 110",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "RCP-CONFORMAL-ERROR-SPAN-1",
-            "intakes": [],
-            "title": "[non-inference] Offline calibrate and evaluate the MIT-licensed conformal-agent-error-attributio\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
             "window_48h": false
           }
         ]
@@ -2785,7 +2677,7 @@
     },
     {
       "actionable_open": 13,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -2923,7 +2815,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -2943,7 +2835,7 @@
       "id": "RTG-08",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 4,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -2952,16 +2844,16 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 2,
+          "removed_declined": 1,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 2,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 4,
+        "intake_7d": 3,
         "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -2982,24 +2874,6 @@
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "**First-party A/B: verbatim-append trajectory log + grep/Python read, vs current summarize-and-c\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "CTX-CORVUS-FILE-REGISTRY-1",
-            "kind": "ticked",
-            "sha": "1ad52cbbd414e4089b9d578cd0e06693e5df75ea",
-            "text": "[non-inference] Prototype an opt-in CORVUS synchronized live-file registry for the coding harnes\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "TOC-SUPERSEDE-REPL-LOG",
-            "kind": "removed_declined",
-            "sha": "cdee65c595d00f5ebb799c9052c4f491306aa9d6",
-            "text": "[non-inference] Make the orchestrator REPL loop record per-turn tool calls and tool-output text \u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3032,15 +2906,6 @@
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "CTX-CORVUS-FILE-REGISTRY-1",
-            "intakes": [],
-            "title": "[non-inference] Prototype an opt-in CORVUS synchronized live-file registry for the coding harnes\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
           }
         ]
       },
@@ -3066,7 +2931,7 @@
     },
     {
       "actionable_open": 5,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -3085,26 +2950,26 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 9,
+        "churn_48h": 2,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 8,
+        "closed_48h": 1,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 9,
+        "intake_7d": 7,
         "open_followup_backed": 33,
         "open_intake_backed": 13,
         "recent_churns": [
@@ -3133,7 +2998,7 @@
             "kind": "ticked",
             "sha": "51bc5e89eef4121e5ccd2aade1797e6a91956747",
             "text": "[non-inference] Design note, offline trajectory dataset extractor, and Colab Ultra rank-4/8 LoRA\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-19",
@@ -3169,15 +3034,6 @@
             "kind": "ticked",
             "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
             "text": "[non-inference] Add `ICSL`-style (`intake-4205`) `offered`, `picked`, and `reward` counters to `\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "ROUTE-PANDORA-VOI-REPLAY-1",
-            "kind": "ticked",
-            "sha": "cf1e3be878334987386c11e12058c2e9b663ab8b",
-            "text": "[non-inference] Offline-replay Pandora's Router as a Value-of-Information (VoI) gate over our li\u2026",
             "window_48h": false
           }
         ],
@@ -3264,7 +3120,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3361,7 +3217,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -3466,7 +3322,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 14,
+      "age_days": 15,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -3535,7 +3391,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 9,
+      "age_days": 10,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -3602,7 +3458,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -3622,7 +3478,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 7,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3632,11 +3488,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 4,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -3679,33 +3535,6 @@
             "sha": "21a05b4dd8833ad9b97bbbd22d4849b824055579",
             "text": "[non-inference] Using existing offline photon-capture K/V tensors for Qwen4-35B-A3B's 10 global-\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "e7d941b1e55c5ad9d044b6183c1056683b6af109",
-            "text": "M-3b \u2014 resolve depth 4 vs 8 at production context. [non-inference] Let organic depth-4 traffic a\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "8955d541055511f1660f052bc59285e8fae75640",
-            "text": "HSF-3 \u2014 Measure the per-session inter-call gap distribution from existing logs (zero inference).\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "041d3bd467e9566e839edb396a33f6f25a1f5b38",
-            "text": "HSF-4 \u2014 Reload-vs-re-prefill crossover per lineup model (intake-2119#record, intake-2214#record,\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3757,7 +3586,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -3777,7 +3606,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 17,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -3787,15 +3616,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 16,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 16,
+        "closed_7d": 13,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
-        "intake_7d": 10,
+        "intake_7d": 9,
         "open_followup_backed": 52,
         "open_intake_backed": 13,
         "recent_churns": [
@@ -3966,7 +3795,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 21,
+      "age_days": 22,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
