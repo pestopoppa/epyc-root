@@ -18,9 +18,9 @@ def test_t4_chart_wiring():
         "Number(a) - Number(b)",
         "sel === '2' || sel === '3' || sel === '4'",
         "s.tier === '3' || s.tier === '4'",
-        "T4-v1.1 base",
+        "T4-v1.2",
+        "function t4Label",
         "sealed T4 baseline — awaiting live AutoPilot T4 trials",
-        "T4 base ",
     ):
         assert needle in HTML, needle
 
@@ -28,7 +28,7 @@ def test_t4_chart_wiring():
 def test_t4_charts_render_live_and_sealed_data():
     import subprocess
 
-    script = HTML[HTML.index('const TIER_COLORS'):HTML.index('function renderGepa')]
+    script = HTML[HTML.index('function t4Label'):HTML.index('function renderGepa')]
     harness = r"""
 const assert = require('assert');
 const localStorage = {getItem: () => null};
@@ -41,7 +41,7 @@ function sv(tag, attrs = {}) { return {tag, attrs, children: [], textContent: ''
 function svText(svg, x, y, text, attrs) { const e = sv('text', {...attrs, x, y});
   e.textContent = text; svg.appendChild(e); return e; }
 """ + script + r"""
-const base = {quality: 3, task_rate_qph: 900, hypervolume: 100, n_questions: 178,
+const base = {quality: 3, task_rate_qph: 900, hypervolume: 100, n_questions: 178, label: 'T4-v1.2 sealed',
   pass_rate: .8, dev_pass_rate: .7, holdout_pass_rate: .9, auroc: .8, reliability: .9};
 const d = {canonical_tier: 1, frontiers_by_tier: {}, hv_history_by_tier: {},
   t4_sealed_baseline: base, frontier_hygiene: {enabled:true}, objective_axes: [
@@ -55,7 +55,7 @@ const t4Ticks = scatter.children.filter(e => e.tag === 'text' && e.attrs['text-a
   .map(e => Number(e.textContent)).filter(Number.isFinite);
 assert(Math.min(...t4Ticks) > 2.3);
 let hv = sv('svg'); drawHV(hv, d);
-assert(hv.children.some(e => e.textContent.includes('T4 base 100.00 (sealed 178q)')));
+assert(hv.children.some(e => e.textContent.includes('T4-v1.2 base 100.00 (sealed 178q)')));
 assert(hv.children.some(e => e.tag === 'line' && e.attrs['stroke-dasharray'] === '4 4'));
 d.frontiers_by_tier['4'] = [{trial_id:1, objectives:[1, 10]}, {trial_id:2, objectives:[2, 20]}];
 d.hv_history_by_tier['4'] = [[1, 2], [2, 3]];
@@ -86,3 +86,17 @@ assert(hv.children.some(e => e.tag === 'line' && e.attrs['stroke-dasharray'] ===
         capture_output=True,
         text=True,
     )
+
+
+def test_t4_label_dynamic_and_stale_plot_preserved():
+    import subprocess
+    fn = HTML[HTML.index("function t4Label"):HTML.index("const TIER_COLORS")]
+    out = subprocess.run(["node", "-e", fn + """
+const a=require('assert');
+a.strictEqual(t4Label({label:'T4-v1.2 sealed'}),'T4-v1.2 base');
+a.strictEqual(t4Label({label:'x T4-v2.0 y'}),'T4-v2.0 base');
+a.strictEqual(t4Label({}),'T4 base');"""], capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    assert "|| 178" not in HTML and "T4-v1.1" not in HTML
+    assert "const FETCH_MS = 10000" in HTML
+    assert "if (!paretoLast) renderPareto(null)" in HTML

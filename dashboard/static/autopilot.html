@@ -376,7 +376,7 @@
    own dead state; absence is loud, never a clean empty.
    ========================================================================== */
 const API = location.protocol + '//' + location.hostname + ':8000';
-const FETCH_MS = 4000;          // AbortController budget per request
+const FETCH_MS = 10000;          // AbortController budget per request
 const STALE_MS = 15000;         // panel goes dim past this without a success
 const LOG_CAP  = 128 * 1024;    // rolling stream buffer cap (chars)
 const MAX_RENDER_LINES = 1400;  // repaint ceiling, protects the main thread
@@ -1030,6 +1030,12 @@ function tickFmt(v){
   return v.toFixed(2);
 }
 
+function t4Label(b){
+  const l = String((b && b.label) || '');
+  if (l.indexOf('T4-v1.2') === 0) return 'T4-v1.2 base';
+  const m = l.match(/(T4-v\d+\.\d+)/i);
+  return m ? m[1] + ' base' : 'T4 base';
+}
 const TIER_COLORS = {'1':'#60a5fa', '2':'#f59e0b', '3':'#a78bfa', '4':'#34d399'};
 const TIER_NAMES = {'1':'T1 (Fast)', '2':'T2 (Deep)', '3':'T3 (Full)', '4':'T4 (Live Work)'};
 let paretoLast = null, paretoTier = null, paretoScope = 'current', hvT1Mode = 'off', soloRefsOn = true;
@@ -1531,11 +1537,11 @@ function drawScatter(svg, pareto){
     const diamond = sv('polygon', {points: x + ',' + (y-r) + ' ' + (x+r) + ',' + y + ' ' + x + ',' + (y+r) + ' ' + (x-r) + ',' + y,
       fill:TIER_COLORS['4'], stroke:'#0d1117', 'stroke-width':1.4});
     const title = sv('title');
-    title.textContent = 'T4-v1.1 base · sealed baseline\nquality ' + num(by, 3) +
+    title.textContent = t4Label(base) + ' · sealed baseline\nquality ' + num(by, 3) +
       '\npass rate ' + num(base.pass_rate, 3) + '\ndev / holdout pass rate ' + num(base.dev_pass_rate, 3) + ' / ' + num(base.holdout_pass_rate, 3) +
       '\ntask rate ' + num(bx, 2) + ' q/h\nAUROC ' + num(base.auroc, 3) + '\nreliability ' + num(base.reliability, 3);
     diamond.appendChild(title); svg.appendChild(diamond);
-    svText(svg, x + 8, y - 8, 'T4-v1.1 base', {'font-size':9, fill:TIER_COLORS['4']});
+    svText(svg, x + 8, y - 8, t4Label(base), {'font-size':9, fill:TIER_COLORS['4']});
   }
   // era label block, bottom-right inside the plot
   const eraBits = [];
@@ -1688,7 +1694,7 @@ function drawHV(svg, pareto){
       if (t4){
         const f = t4.pts[0][1], l = t4.pts[t4.pts.length - 1][1], dl = l - f;
         lines.push({txt:'T4 ' + f.toFixed(1) + ' → ' + l.toFixed(1) + ' (' + (dl >= 0 ? '+' : '') + dl.toFixed(1) + ')', col:TIER_COLORS['4'], op:1});
-      } else if (baseHv) lines.push({txt:'T4 base ' + baseHv.toFixed(2) + ' (sealed ' + (pareto.t4_sealed_baseline.n_questions || 178) + 'q)', col:TIER_COLORS['4'], op:.8});
+      } else if (baseHv) lines.push({txt:t4Label(pareto.t4_sealed_baseline) + ' ' + baseHv.toFixed(2) + ' (sealed ' + (pareto.t4_sealed_baseline.n_questions || '?') + 'q)', col:TIER_COLORS['4'], op:.8});
       const t1Active = overlay.segments.find(s => s.tier === '1' && s.isActive);
       if (t1Active){
         const l = t1Active.pts[t1Active.pts.length - 1];
@@ -1745,7 +1751,7 @@ function drawHV(svg, pareto){
     const f = s.pts[0], l = s.pts[s.pts.length - 1], dl = l[1] - f[1];
     return {tier:s.tier, f, l, dl, n:s.pts.length};
   });
-  if (baseHv && !sm.some(m => m.tier === '4')) svText(svg, W - pad.r, pad.t + 11 + sm.length * 12, 'T4 base ' + baseHv.toFixed(2) + ' (sealed ' + (pareto.t4_sealed_baseline.n_questions || 178) + 'q)', {'text-anchor':'end', 'font-size':9, fill:TIER_COLORS['4']});
+  if (baseHv && !sm.some(m => m.tier === '4')) svText(svg, W - pad.r, pad.t + 11 + sm.length * 12, t4Label(pareto.t4_sealed_baseline) + ' ' + baseHv.toFixed(2) + ' (sealed ' + (pareto.t4_sealed_baseline.n_questions || '?') + 'q)', {'text-anchor':'end', 'font-size':9, fill:TIER_COLORS['4']});
   if (sel === 'all'){
     sm.forEach((m, i) => svText(svg, W - pad.r, pad.t + 11 + i * 12, 'T' + m.tier + ' ' + (m.tier === '4' ? m.f[1].toFixed(2) + ' → ' + m.l[1].toFixed(2) + ' (' + (m.dl >= 0 ? '+' : '') + m.dl.toFixed(2) + ')' : m.l[1].toFixed(2)),
       {'text-anchor':'end', 'font-size':9, fill:TIER_COLORS[m.tier] || '#60a5fa'}));
@@ -2189,7 +2195,7 @@ function pollPareto(){
   const scope = paretoScope;
   return getJSON('/dashboard/api/pareto?scope=' + encodeURIComponent(scope))
     .then(d => { if (scope === paretoScope){ panelOk('pareto'); renderPareto(d); } })
-    .catch(e => { if (scope === paretoScope){ panelFail('pareto', e); renderPareto(null); } });
+    .catch(e => { if (scope === paretoScope){ panelFail('pareto', e); if (!paretoLast) renderPareto(null); } });
 }
 async function pollSlow(){
   await Promise.all([
