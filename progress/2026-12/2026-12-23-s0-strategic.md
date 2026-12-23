@@ -13,3 +13,15 @@
   - Dynamic `t4Label(b)`.
   - `FETCH_MS` 4000 -> 10000.
   - Loaded Pareto/HV plots preserved on transient poll errors.
+
+## Wave CZ (2026-12-23T07:19Z)
+
+- **Wave CZ** (epyc-orchestrator@e44822e8f; 32/32 new unit tests PASS; 43/43 Wave CY-1+CZ PASS; ruff 0; zero benchmark names in src/):
+  - Added `src/solo_isolation.py` (`is_strict_solo_forced`, `get_strict_solo_role`, `strict_solo_scope`, `strict_solo_stream`). Strict ContextVar isolation activates ONLY when `force_role` is set AND `allow_delegation` is explicitly `False`; normal AutoPilot is unchanged.
+  - Closed cross-role leak paths in strict solo mode across `chat.py`, `chat_vision.py`, `worker_fast_routing.py`, `chat_pipeline/{direct_stage,repl_executor,routing,stream_adapter,vision_stage}.py`, `graph/decision_gates.py`, `llm_primitives/{inference,primitives}.py`, and `repl_environment/{combined_ops,context,routing}.py`.
+  - EvalTower (`eval_t1`/`t2`/`t3`/`t4`/`evaluate`) forwards optional `force_role` and `allow_delegation`. Added `scripts/autopilot/run_solo_model_battery.py` (`--dry-run` verified: T1=100 rot 88, T2=500, T3=160, T4=179; automatic per-tier `leak_count` check; sidecar persistence). Added `tests/unit/test_wave_cz_solo_isolation.py` (32 tests).
+- **Handoff to S3**: final sync SHA e44822e8f for the approved post-T1889 pause window:
+  - Step A: seal T4-v1.2 (179q) stack baseline.
+  - Step B: hermetic Qwen4-35B solo T1-T4 battery.
+  - Step C: dashboard Qwen4-anchored reference update + over-escalation diff.
+  - Then AutoPilot resume with Tier-4 probing (`AUTOPILOT_HIGHER_TIER_PROBE_TIERS=2,3,4`).
