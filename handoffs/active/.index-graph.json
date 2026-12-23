@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-23T16:05:38Z",
-  "head_sha": "ce7f3a5362aa0f8381b50b5b45defad0152612e9",
+  "generated_at": "2026-12-23T16:14:44Z",
+  "head_sha": "d7ef6890d740ce90105f7327f60d76ec1e768652",
   "inflow_summary": {
-    "churn_48h": 78,
-    "churn_7d": 116,
+    "churn_48h": 79,
+    "churn_7d": 117,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 51,
+      "ticked": 52,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 89,
+      "ticked": 90,
       "transferred_folded": 0
     },
-    "closed_48h": 51,
-    "closed_7d": 89,
+    "closed_48h": 52,
+    "closed_7d": 90,
     "followup_48h": 2,
     "followup_7d": 3,
     "intake_48h": 31,
@@ -2729,22 +2729,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 4,
+        "churn_48h": 3,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 3,
+        "closed_48h": 2,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2752,6 +2752,15 @@
         "open_followup_backed": 40,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-23",
+            "dest": null,
+            "id": "W-28",
+            "kind": "ticked",
+            "sha": "d4cd8fbb2562c9e030b1c489a5a526f7b2bf7142",
+            "text": "**OPERATOR DECISION, deliberately not taken by the subagent:** `:1960` also says reliability",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -3694,18 +3703,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 4,
+      "actionable_open": 6,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
       "closed": 380,
       "closed_in_file": 100,
-      "dispatchable": 65,
+      "dispatchable": 67,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 4,
+        "actionable": 6,
         "dep_blocked": 7,
         "inference_gated": 42,
         "operator_gated": 13
@@ -3734,7 +3743,7 @@
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 10,
-        "open_followup_backed": 52,
+        "open_followup_backed": 54,
         "open_intake_backed": 14,
         "recent_churns": [
           {
@@ -3881,7 +3890,7 @@
       },
       "last_advanced": "2026-12-23",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 66,
+      "open": 68,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

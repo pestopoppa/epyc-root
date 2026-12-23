@@ -784,3 +784,7 @@ stays at all; this task only makes it cheaper while it does.
 ### Dec 23, 2026 Intake — Monitors (`M3`, no boxes)
 
 - *(2026-12-23 intake monitor M3, no box — `intake-4472`, `intake-4483`, `intake-4484`)*: Keep UCE companion backbones (`uce-gemini`, `llama-nemotron-uce`) and `LRC-1` sparse-concept router features dormant until `MEM-UCE-GEMMA-CPU-CONTRACT-AND-INDEX-1` clears `:8090` EmbeddingGemma-2 parity/persistence and an owner-frozen current-stack routing manifest with `detect_writer_path_leakage` and difference-in-means controls exists. Ref: `research/deep-dives/intake-20261223-dec23/w0g.md`, `w1c.md`.
+
+### Dec 23, 2026 Intake (Peer T3 Mesh Blueprint) — Monitor (`M1`, no boxes)
+
+- *(2026-12-23 intake monitor M1, no box — `intake-4499`)*: In the next scheduled quiet-window GPU benchmark, attach a `2 s` heartbeat probe of `:8000` (`n`, `p50`/`p95`/`max` plus queue delay and first useful token alongside `_evaluate_v1_backpressure` and `passthrough.py::gate`) to quantify single-host `API_LANE_CPUSET` isolation under GPU load. Keep any 1-vs-2 local retry shadow ablation against `EscalationPolicy` (`src/orchestration/escalation.py`) and `_should_escalate` (`src/graph/decision_gates.py:123`) strictly local with **explicit veto on automatic cloud egress** on flaky test strikes. Ref: `research/deep-dives/intake-20261223-friend-t3-mesh/w0a.md`, `adversarial_codex_review.md`.

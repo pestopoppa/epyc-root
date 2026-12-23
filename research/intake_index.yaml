@@ -754555,3 +754555,209 @@
   integration_disposition: integrated
   disposition_evidence:
   - 'P6 HYG-SSE-COMPOSITIONAL-TCP-BYTE-BUDGET-1: rattle-cat lib.rt cumulative encoded-byte admission & terminal-vs-EOF contract.'
+
+- id: intake-4499
+  arxiv_id: null
+  url: inline:friend-t3-tailscale-mesh-2026-12-23
+  source_type: blog
+  title: Distributed 5-Node T3 Code + Tailscale Mesh & Hybrid Local/Cloud AI Architecture (inline blueprint)
+  authors:
+  - Operator Peer (Sanitized Blueprint)
+  ingested_date: '2026-12-23'
+  discovered_via: input
+  locator_note: inline:operator-paste-2026-12-23-friend-t3-tailscale-mesh (sanitized 5-node T3 Code + Tailscale Mesh & Hybrid Local/Cloud AI Architecture blueprint from operator's friend, 2026-12-23; author-reported architecture and benchmarks under External Content Quarantine)
+  categories:
+  - agent_architecture
+  - inference_serving
+  - tool_implementation
+  - routing_intelligence
+  verdict: adopt_patterns
+  novelty: medium
+  relevance: high
+  credibility_score: 2
+  read_depth: FULL
+  verification: stage1-unverified
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/harness-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P1 UFH-ANTHROPIC-MESSAGES-INGRESS-1 + P2 UFH-T3CODE-HARDENING-AND-EVIDENCE-WIRE-1 (plus M1 routing heartbeat monitor and K1 security/measurement vetoes); inline paste kept strictly stage1-unverified under External Content Quarantine.
+  notes: 'Inline operator paste under External Content Quarantine; 21,524 chars consumed in full (1/1 chunk, receipts/w0a_reads.json). Arithmetic recomputed; operational numbers are author-reported single runs. Highest-value finding: EPYC :8000 lacks /v1/messages ingress while the llama.cpp fork already serves it natively. Headline 1,672.8 tok/s combined decode is a summed-span artifact (wall 777.7). T3 itself cited from intake-2650 (w0j.md), not re-dived.'
+  key_claims:
+  - Five nodes form a 20/20 K5 full-access T3 mesh over Tailscale MagicDNS with zero public cloud relay.
+  - T3 rejects plain-HTTP raw IPv4 link URLs; MagicDNS http://<node>.ts.net:3773 passes.
+  - 'Two connection planes: scoped bearer env-link tokens vs DPoP Desktop routes; CLI link updates do not replace Desktop routes.'
+  - app-t3code-agents.slice with MemoryHigh/MemoryMax and OOMPolicy=continue reaps only the OOMing child.
+  - 'T3 control-plane saturation: c=250 completes 250/250 in 467.4 ms (535 req/s), p50 15.2 ms.'
+  - '20 simultaneous agents across Claude/Codex/claude-local/agy on 3 Linux hosts: 20/20 OK in 9.83 s, zero rate limits.'
+  - workhorse scales to 438.1 tok/s aggregate at c=32 (20.5 tok/s/user).
+  - 'qwen4 KV-overflow test: 16 x ~62K = 996,007 prompt tokens > 934K KV passes 16/16 with zero OOM at 5,033 prefill tok/s.'
+  - Dual-Spark 80-request storm (651,159 tokens) passes 80/80 in 117.60 s; embed stays 70 ms p50 and dev-server core-api stays 1.6 ms p50.
+  - Combined 4-pool decode reaches 1,672.8 tok/s peak concurrent (777.7 tok/s wall).
+  - Local-only $0 tier delivers 630.3 decode tok/s and supports 100+ employees.
+  - Full 5-host fan-out sustains ~2,200-3,500 decode tok/s with 5,000-8,000+ tok/s bursts.
+  - Co-locating workhorse and qwen4 on one GB10 drops combined decode to ~297 tok/s vs 630.3 with dedicated placement.
+  - Sparks keep ~8.5 GiB free and lightweight CLI turns (100-300 MB) run there effortlessly.
+  - Deterministic 2-strike verification escalation sends only failing slices to Tier-3 cloud agents.
+  - claude-local runs $0/tok Claude Code against native /v1/messages on HyperFlare qwen4 with loopback->fabric->tailnet fallback.
+  - ssh -n and < /dev/null prevent headless codex exec / claude -p from hanging on stdin.
+  - Environment links expire after 30 days; t3-mesh-health alerts under 5 days remaining.
+  - Linux nodes currently run --lan (0.0.0.0:3773); loopback-only plus tailscale serve is a recommended next step.
+  claim_anchors: []
+  claim_reviews:
+  - claim_index: 0
+    status: PARTIAL
+    evidence: Relay is off, but the bootstrap's --lan binds 0.0.0.0:3773 (author's own hardening item 1), and all nodes run cloud agents that send code off-tailnet; 'strictly over Tailscale' holds for inter-node links but the listener is LAN/Docker exposed.
+  - claim_index: 1
+    status: PARTIAL
+    evidence: 'Author-reported and consistent with intake-2650''s direct-pairing vs T3 Connect distinction; the guard is a hostname heuristic: the MagicDNS URL is still application-layer HTTP whose confidentiality comes from WireGuard alone.'
+  - claim_index: 2
+    status: PARTIAL
+    evidence: Consistent with intake-2650 (scoped tokens, device revocation); DPoP specifics are author-reported and need a spike receipt.
+  - claim_index: 3
+    status: PARTIAL
+    evidence: OOMPolicy= is a systemd service/scope directive, so on a slice it has no effect as described; MemoryMax 120.95 GiB on a 124 GiB host leaves ~3 GiB; no slice is listed for the Sparks; reaping a single child depends on kernel OOM victim choice.
+  - claim_index: 4
+    status: PARTIAL
+    evidence: Arithmetic consistent (250/0.4674 = 534.9 req/s); endpoint, payload and auth state unspecified; single run; measures HTTP reachability, not agent work.
+  - claim_index: 5
+    status: PARTIAL
+    evidence: 6+6+4+4=20 adds up; c=6 per cloud provider with unspecified trivial prompts cannot probe 5-hour/weekly quotas, so 'zero rate limits' is weak evidence.
+  - claim_index: 6
+    status: PARTIAL
+    evidence: Knee at c=16 (427.2 -> 438.1, +2.6%); per-user x c exceeds aggregate at every point (20.5x32=656 > 438.1), so per-user excludes queueing/prefill without disclosure; output length unstated.
+  - claim_index: 7
+    status: PARTIAL
+    evidence: 996,007/197.88 = 5,033 tok/s checks; completion spread 98.4-197.9 s shows admission/queueing, so it demonstrates graceful admission, not simultaneous residency beyond KV capacity.
+  - claim_index: 8
+    status: PARTIAL
+    evidence: 651,159/117.60 = 5,537 checks; 285/5 = 57 heartbeats consistent with 2 s cadence; '~7,476 peak overlap' undefined; dev-server isolation is trivially a different machine; single run.
+  - claim_index: 9
+    status: OVERTURNED
+    evidence: 1,672.8 = 496.7+133.6+609.0+348.2+85.2, each over its own span (12.37 s .. 86.73 s); spans do not overlap after ~15.33 s, so no instant reached that rate. True wall = 67,484/86.77 = 777.7 tok/s.
+  - claim_index: 10
+    status: PARTIAL
+    evidence: 630.3 = 496.7+133.6 arithmetic holds, but from 256-token bursts of two different models in a mixed run; '100+ employees' has no workload/concurrency model.
+  - claim_index: 11
+    status: NOT-FOUND
+    evidence: No measured row supports 2,200-3,500 sustained or 5,000-8,000+ burst decode; contradicts the section's 'zero synthetic extrapolations' assertion.
+  - claim_index: 12
+    status: PARTIAL
+    evidence: Direction plausible for bandwidth-bound decode, but the comparison changes the model pair (qwen4 vs supervisor) and concurrency, so placement effect is confounded.
+  - claim_index: 13
+    status: PARTIAL
+    evidence: 121 - ~112.5 = 8.5 GiB holds; Tier 1 routes unit tests/lint/typecheck to local slices, CLI RSS is commonly larger, KV grows on unified memory, and no agent slice exists on Sparks, so OOM could hit the inference server.
+  - claim_index: 14
+    status: NOT-FOUND
+    evidence: Policy described without any escalation rate, first-pass verification rate, retry cost, or correctness comparison; verification commands can be weakened by the agent under test.
+  - claim_index: 15
+    status: PARTIAL
+    evidence: HyperFlare is not inspectable; native /v1/messages in llama-server is real (pestopoppa/llama.cpp b50185a54 tools/server/server.cpp:261,278). claude-local p50 9.5 s at c=4 with no quality data.
+  - claim_index: 16
+    status: CONFIRMED
+    evidence: ssh -n redirects stdin from /dev/null; non-tty CLIs that read stdin to EOF otherwise block; self-consistent field fix.
+  - claim_index: 17
+    status: PARTIAL
+    evidence: 30-day expiry is author-reported; the t3-mesh-health script is described but not included.
+  - claim_index: 18
+    status: CONFIRMED
+    evidence: The document itself states --lan binds 0.0.0.0:3773 and lists loopback-only/tailscale serve as unimplemented hardening, contradicting pillar 1.
+  table_reviews:
+  - table_id: T1_endpoint_routes
+    conclusion: Routes are coherent (T3 :3773 on MagicDNS, router :9000, native Anthropic :8002 with loopback->fabric->tailnet fallback, inter-Spark :8001). All model ports are reachable tailnet-wide with no ACL segmentation (author's hardening item 2), and the dev-server app plane is loopback plus tailscale serve, the only route already least-exposure.
+  - table_id: T2_node_inventory
+    conclusion: Every Linux node shows 'LAN ON' and all four provider credentials, i.e. credential sprawl plus 0.0.0.0 listeners; Sparks at ~112-113/121 GiB resident leave ~8.5 GiB with no agent cgroup slice, which is the main OOM risk for co-located coding turns.
+  - table_id: T3_routing_tiers
+    conclusion: 'Tiering by task size/risk with a 2-strike verification gate is sound in shape but unvalidated: no escalation rate, pass rate, or quality comparison. EPYC already has EscalationPolicy retry->think-harder->escalate, so the policy is covered, not new.'
+  - table_id: T4_k5_mesh_saturation
+    conclusion: Arithmetic consistent (535 req/s; 36 = 3x3x4 RPCs), but it measures HTTP/RPC reachability of unspecified endpoints in single runs; it says nothing about agent-task throughput or security of 20 full-access edges.
+  - table_id: T5_four_pool_decode
+    conclusion: Per-pool rates check (6,144/12.37 = 496.7 etc.) but the 'Combined 1,672.8 peak concurrent' row sums rates over non-overlapping spans; the correct combined figure is the printed 777.7 tok/s wall. Local streams were 256 tokens vs ~7,174 (agy), ~1,476 (Claude), ~1,232 (Codex), so per-stream rates are not comparable; reasoning-token accounting differs by provider.
+  figure_reviews:
+  - figure_id: F1_k5_mesh_mermaid
+    conclusion: 'Depicts 10 undirected (20 directed) full-access WireGuard edges plus SSH/fabric side channels; visually confirms the transitive blast radius: any single node, including a browsing Mac, holds operate/settings/source-control authority over all others. A hub-and-spoke from one operator node with read-only/approval-required spokes would cut this to 4 edges.'
+  mechanism_outcomes:
+  - mechanism: Anthropic /v1/messages ingress adapter on orchestrator :8000 (claude-local equivalent with EPYC routing/evidence)
+    outcome: adopt
+    target_consumer: epyc-orchestrator API / UFH harness (Claude Code, T3 Claude driver)
+    evidence:
+      path: /mnt/raid0/llm/views/epyc-orchestrator-main/src/api/routes/openai_compat.py
+      symbol: openai_chat_completions
+      revision: ee4e747
+      mapping: Only /v1/chat/completions, /v1/models and passthrough chat/responses routes exist; no /v1/messages in src/api. src/backends/anthropic.py AnthropicBackend is outbound-only. llama.cpp fork b50185a54 tools/server/server.cpp:261,278 already serves POST /v1/messages and /v1/messages/count_tokens, so a client can bypass EPYC routing today.
+  - mechanism: T3 --no-connect --no-lan loopback bind, per-run T3CODE_HOME, 0700 secrets, stdin=DEVNULL headless CLI launch
+    outcome: adopt
+    target_consumer: UFH-T3CODE-MANAGED-OPENCODE-SPIKE-1 probe
+    evidence:
+      path: /mnt/raid0/llm/views/epyc-orchestrator-main/scripts/harness/t3code_opencode_probe.py
+      symbol: isolated_environment
+      revision: ee4e747
+      mapping: Already isolates HOME/XDG, enforces loopback fake upstream (validate_upstream) and refuses managed Codex; lacks T3CODE_HOME, listener-bind assertion, --lan refusal, permission-mode assertions and stdin=DEVNULL on subprocess.run.
+  - mechanism: Two-plane DPoP/bearer distinction, least-privilege link scopes, 30-day link expiry check
+    outcome: adopt
+    target_consumer: T3 spike receipt + reviewer evidence boundary
+    evidence:
+      path: /mnt/raid0/llm/views/epyc-orchestrator-main/src/reviewer/t3code_evidence_boundary.py
+      symbol: authorize_action
+      revision: ee4e747
+      mapping: Approval is server-state scoped to exact session/intent/action; full-access env links would bypass this, so the spike must record link scopes/expiry and refuse full-access.
+  - mechanism: Agent cgroup slice blast-radius containment (MemoryHigh/MemoryMax/OOM isolation)
+    outcome: covered
+    target_consumer: REPL child lanes / broker v6
+    evidence:
+      path: /mnt/raid0/llm/views/epyc-orchestrator-main/src/repl_environment/child_lane.py
+      symbol: _Cgroup.create
+      revision: ee4e747
+      mapping: 'Per-child cgroup writes memory.max, memory.swap.max=0, memory.oom.group=1, pids.max; broker_v6.BrokerV6Cgroup reaps via cgroup.kill. Gap: externally spawned T3/OpenCode in the UFH spike is outside these cgroups (folded into ledger A2).'
+  - mechanism: Deterministic 2-strike verification escalation
+    outcome: covered
+    target_consumer: orchestration escalation policy
+    evidence:
+      path: /mnt/raid0/llm/views/epyc-orchestrator-main/src/orchestration/escalation.py
+      symbol: EscalationPolicy
+      revision: ee4e747
+      mapping: Retries up to max_retries, think-harder on penultimate/first (high-risk) failure, then escalates; src/graph/task_ir_helpers.py flags consecutive_failures >= 2.
+  - mechanism: Physical control-plane vs GPU-storm isolation with live heartbeat during load
+    outcome: monitor
+    target_consumer: quiet-window GPU benchmarks
+    evidence:
+      path: /mnt/raid0/llm/views/epyc-orchestrator-main/scripts/server/orchestrator_stack.py
+      symbol: API_LANE_CPUSET
+      revision: ee4e747
+      mapping: 'Single-host analogue: uvicorn API pinned to API_LANE_CPUSET and bound 127.0.0.1:8000; a heartbeat-during-load probe would quantify it.'
+  - mechanism: Loopback-first endpoint binding and fallback ordering
+    outcome: covered
+    target_consumer: orchestrator stack servers
+    evidence:
+      path: /mnt/raid0/llm/views/epyc-orchestrator-main/scripts/server/orchestrator_stack.py
+      symbol: --host 127.0.0.1 (uvicorn src.api:app and llama-server launches)
+      revision: ee4e747
+      mapping: All launched servers bind loopback; single-node EPYC has no fabric/tailnet fallback need.
+  - mechanism: K5 full-mesh --access full-access links across all hosts
+    outcome: decline
+    target_consumer: none (security posture)
+    evidence:
+      path: /mnt/raid0/llm/views/epyc-orchestrator-main/src/reviewer/t3code_evidence_boundary.py
+      symbol: authorize_action
+      revision: ee4e747
+      mapping: Transitive full-authority edges conflict with exact-action server-scoped approval; declined on security grounds, not build cost.
+  - mechanism: Summed per-pool peak-concurrent decode as fleet capacity metric
+    outcome: decline
+    target_consumer: benchmark reporting
+    evidence:
+      path: /mnt/raid0/llm/views/epyc-orchestrator-main/src/api/routes/openai_compat.py
+      symbol: _client_usage
+      revision: ee4e747
+      mapping: EPYC reports exact per-request usage; throughput must be total tokens over common wall span with shape stated, never a sum of rates over disjoint spans.
+  hardware_lens: Transport/control-plane mechanisms are CPU-side and touch no kernels. MI210 (gfx90a, CDNA2, wave64, 64 KB LDS, no FP8) is unaffected; Zen 5 EPYC 9655 (AVX-512, NPS4, 96C/192T) hosts an Anthropic adapter and any T3 server on the API cpuset away from decode lanes. GB10 unified-memory headroom risk maps to EPYC as DDR5/API protection, already handled by child_lane/broker_v6 cgroups for REPL children. Existing vision (Qwen3-VL routes), LightOnOCR, speech STT/TTS, macOS desktop-agent dry run and experimental 2x MI210 + CPU layer-split consumers remain; the Anthropic adapter must map image content blocks into the existing vision path.
+  source_artifact:
+    entry_url: inline:friend-t3-tailscale-mesh-2026-12-23
+    requested_url: inline:friend-t3-tailscale-mesh-2026-12-23
+    effective_url: inline:friend-t3-tailscale-mesh-2026-12-23
+    media_type: text/markdown
+    path: /mnt/raid0/llm/tmp/ri-20261223-t3mesh-run/text/intake-4499.txt
+  source_text_sha256: 82f005cef9cb837ec8457f84282f3de2533af3791a2db0783d3a3e39d201a751
+  scope: Complete inline text reviewed; author-reported topology and single-run benchmarks are attributed, not reproduced. Arithmetic recomputed. T3 Code itself cited from intake-2650.
+  related_intakes:
+  - intake-2650
