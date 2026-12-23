@@ -47,3 +47,12 @@
 - Stage-4 Group A sweep across epyc-root, epyc-orchestrator, EIR, and epyc-web: closed 11 boxes with verified receipts (MITNC first-party licensing, third-party notices, SSE byte budgets, shell timeout/edit hygiene, T3Code evidence boundary, Muse-Engram comparator, Path 3 verifier schema, transport mutants, AutoPilot goodput ledger, frozen-manifest contamination audit, and speech AX clocks/taxonomy). Receipts record exact repository SHAs and test counts.
 - Two boxes remain open with offline legs landed: UCE-Gemma CPU adapter/tests at epyc-orchestrator@08addb327 (8/8 PASS), pending live :8090 EG2 probe and real 62,311-row weights; managed OpenCode fake-upstream probe at epyc-orchestrator@05e47f511 (6/6 PASS), pending live :8000 paired spike during a non-contending window.
 - S3 Step B → Step C reload SHA updated to epyc-orchestrator@13ad7516c.
+
+## Wave DD (2026-12-23T11:53Z)
+
+- **Wave DD** (epyc-orchestrator@c9ecc8e7d; 186/186 pytest PASS across 9 files; ruff 0; zero benchmark/suite names in `src/`): surgical zero-loss `coder_escalation` over-routing cleanup, motivated by the hermetic `959q` Qwen4-35B solo vs stack 2x2 diff.
+  - Added `_should_keep_on_frontdoor_over_coder()` in `src/classifiers/code_prompt_intent.py`, wired in `routing_decision.py` and enabled by `ORCHESTRATOR_FRONTDOOR_OVER_CODER_GUARD=1`. Read-only log/diff/dispatch analysis and non-code prose/factual QA now demote from `coder_escalation` to `frontdoor`; coding/patch/audit/STEM workloads are protected. T4-dev precision and recall: 20/20 diff review, 20/20 dispatch scoping, and 20/20 log forensics demoted; 0/20 codebase audit and 0/19 pinned bugfix cases touched. Also demoted 88q / 68.1 slot-min T2 non-coding over-routes.
+  - Gated hardcoded `"```" + debug` `debug_specialist` promotion behind `ORCHESTRATOR_DEBUG_SPECIALIST_PROMOTION` (default 0); Qwen4 already solves 11/12 in 7s.
+  - Protected frontdoor-pinned routes (`bounded_direct_tool`, `strict_budget_compaction`, `:long_doc_frontdoor`, `:frontdoor_non_code_demotion`) from `dm_post_frontdoor` / `uncertainty_gate` bounce-back to `coder_escalation` in `direct_stage.py`; left `architect_general` (DS41F) pre-routing 100% untouched.
+  - Added 47 unit tests in `tests/unit/test_wave_dd_q38fn_overrouting.py`.
+- **Handoff**: queued c9ecc8e7d with S3 for clean reload at the post-T1892 boundary; relayed operator approval (Option G1-A + D-1) to S4 for `COLAB-PRL-HARD-CODE-PILOT-1`.

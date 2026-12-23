@@ -608,7 +608,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 8,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -618,11 +618,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 8,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -630,6 +630,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-23",
+            "dest": null,
+            "id": "COLAB-PRL-JOLT-ZERO-CU-AUDIT-1",
+            "kind": "ticked",
+            "sha": "3b9bd4f13df04dae7e6376be426410090cba9a23",
+            "text": "[non-inference] Run a 0-CU offline audit over all autopilot_journal shards and existing CDOPD ex\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-22",
             "dest": null,
@@ -664,7 +673,7 @@
             "kind": "ticked",
             "sha": "676aa63df1a841ede64781a4a3a44a594b839230",
             "text": "[non-inference] Colab Ultra 20x Rank #2: Fit FlashHead-style cluster centroids for the Qwen4-35B\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-20",
@@ -691,15 +700,6 @@
             "kind": "ticked",
             "sha": "730fcf5c3d21fee24928d7eb9c431e8929f0d624",
             "text": "[non-inference] Operator-approved exemption of Tsuki's closed-form Woodbury null-space ridge opt\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "dest": null,
-            "id": "COLAB-GRAD-ACCUM-TOKEN-NORM-AUDIT-1",
-            "kind": "ticked",
-            "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
-            "text": "[non-inference] Audit SFT and distillation scripts for global supervised-token loss normalizatio\u2026",
             "window_48h": false
           }
         ],
@@ -763,7 +763,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-22",
+      "last_advanced": "2026-12-23",
       "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
