@@ -109,3 +109,9 @@
     - `fast_worker_gate`: `acc 70.4% -> 78.3% (+7.8pp)`, `AUROC 0.588 -> 0.765 (+0.177)`, `NLL 0.628 -> 0.467` (`T=1.267`; kept in `shadow` pending higher-precision enforce threshold).
     - `post_specialist` (`n=69`): `ECE 0.151 -> 0.082 (-0.069)`, `AUROC 0.771 -> 0.713` (`T=1.736`).
   - Promoted live on `T1900+`: `:8198` hot-swapped in `2.5s` onto `/mnt/raid0/llm/models/lora/KnowLine-4B-Gen5.5-dm-counterfactual-v2-r16-f16.gguf` (`scale=1.0`, all other 6 warm servers untouched); `:8000` + `SUP` reloaded to Wave DI+DJ (`413dc437f`) with all 6 `ORCHESTRATOR_DM_*` per-edge v2 env vars + `AUTOPILOT_HIGHER_TIER_PROBE_MIN_GAP_TRIALS=6` running autonomously toward live `T1 R89` + `T2` + modern `T3` + `T4:dev` validation.
+
+
+- **T1901 (`deep_eval` Tier 3, `160q`, `epyc-orchestrator@413dc437f` + `DM-LoRA v2`) — `#1` ALL-TIME CLEAN T3 (`#2` RAW): `106/160 = 66.25%` (`q=2.0000`, `rel=0.9938`, `AUROC=0.9051`, `ECE=0.0885`):**
+  - Paired vs `Qwen4-35B` solo T3 (`98/160 = 61.25%`, `q=1.8491`): **`+8` solved (`+5.0 pp` raw / `+5.4 pp` ne / `+0.151 q`)**.
+  - Paired vs `T1877` (`101/160`, `q=1.8937`): **`+5` net (`17W-12L`)**; vs `T1871` (`102/160`, `q=1.9245`): **`+4` net (`17W-13L`)**.
+  - `8` perfect `5/5 (100%)` suites (`aime25`, `gpqa_diamond`, `math`, `debugbench`, `agentic`, `long_context`, `needle_parameterized`, `real_suite_v1`); `frontdoor 63/80 (78.8%, 702s)`, `architect_general 34/56 (60.7%, 12,630s = 87% of wall)`, `coder_escalation 9/20 (45.0%, 1,134s)`, `wall=63.12m`, `task_rate=152.09 q/h`, `goodput=101.39 qph`, `tok/solved=1515`.
