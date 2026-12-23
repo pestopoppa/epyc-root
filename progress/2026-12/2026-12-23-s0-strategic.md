@@ -31,3 +31,13 @@
 - **Wave DA-1** (epyc-orchestrator@cbb8bc0d9; 15/15 pytest PASS; ruff 0; zero benchmark names in src/): added dynamic `_load_solo_model_refs()` in `src/api/routes/dashboard_autopilot.py`, scanning `artifacts/operator/qwen4_solo_t1_t4_baseline_*.json` and serving measured Qwen4-35B anchors per tier (T1-T4), IRT logit-shifted quality (DS41F +0.67/+0.58, Q38FN +0.20/+0.65/-0.13, LFM2.5 -1.15/-1.80/-2.10), and concurrency-matched live throughput ratios (0.036x, 0.22x, 1.00x, 2.51x). Fixed missing-journal `len(None)` fallback; added 4 unit tests in `tests/unit/test_wave_da1_solo_model_refs.py`.
 - **Wave DA-2** (epyc-root@db6e9be42; 5/5 pytest PASS; `node --check` exit 0; LIVE on :8100): updated `dashboard/static/autopilot.html` with `soloRefsForTier` and dynamic bounds, labels, tooltips, and North Star crosshair. All four tiers automatically show measured Qwen4-35B and Qwen4-anchored refs when the solo battery receipt lands, with graceful legacy fallback when absent.
 - **S3 post-T1889 reload target** updated to epyc-orchestrator@cbb8bc0d9 (one reload covers Wave CY-1 + CZ + DA-1).
+
+## Wave DB (2026-12-23T10:01Z)
+
+- **Wave DB-1** (epyc-root@31cc97524; 7/7 pytest PASS; `node --check` exit 0; LIVE on :8100): updated `dashboard/static/autopilot.html` with `pareto2dEnvelope()` so all tiers (T1-T4, All Tiers, and prior-rot refs) project only the strictly monotone 2D (quality × task_rate) Pareto frontier. 4D-only 2D-dominated points are muted unlabeled dots; frontier-only trial IDs are de-overlapped.
+- **Wave DB-2** (epyc-orchestrator@b9a2df9f6; 298/298 pytest PASS across 8 files; ruff 0; zero benchmark names in `src/`): implemented three general production fixes from T4-v1.2 dev-only forensics:
+  - Deterministic `normalize_unified_diff()` hunk line-count and fence normalizer in `src/graph/helpers.py` plus `chat._finalize` and `direct_stage.py` 6144-token / 2560-think budget with one same-role narration/truncation retry (repaired 11/12 broken dev diffs; 17/19 inline patch recall; 0 FP).
+  - Strict-budget compaction steering onto the direct frontdoor with verbatim-path, exit-status, and char-budget directive (20/20 dev recall; 0 FP).
+  - Multi-file code-impact caller audit routing to `coder_escalation` with tests/ completeness and schema directive (20/20 dev recall; 0 FP).
+  - Added `src/classifiers/code_prompt_intent.py` and 36 unit tests in `tests/unit/test_wave_db2_prod_hygiene.py`.
+- **Handoff to S3**: queued b9a2df9f6 for the exact Step B → Step C (AutoPilot resume) paused boundary, with zero extra pause.
