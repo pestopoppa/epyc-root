@@ -527,9 +527,10 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       · gate: none        · inputs: `research/deep-dives/intake-20261209-dec9/d04-spec-sass-and-cpu-fa-ckpt-prs.md` `research/deep-dives/intake-20261209-dec9/w2b-llamacpp-prs-and-issues.md`
       · tier: terra
       · stop rule: Stop-on-answer after 3 ABBA pairs at pp512@d4096 across q8_0, q4_0, and q8_0/q4_0 KV if speedup >= 1.15x with 0 TBO/KLD regressions; stop-on-futility if gain < 1.05x or decode regresses > 1%.
-- [ ] **CPU-IQ2-VNNI-CODEGEN-SCREEN-1** [inference] Inspect Linux GCC/Clang disassembly of v13.1 ggml/src/ggml-cpu/arch/x86/quants.c AVX512-VNNI IQ2_XXS/IQ2_XS/IQ1_M microkernels against PR #34472 memory-source broadcasts and hoisted activation addressing, and run a paired Zen 5 pp512 ABBA screen (GO >=3% pp512 with bit-exact PPL, else DROP as MSVC-only).
+- [x] **CPU-IQ2-VNNI-CODEGEN-SCREEN-1** ❌ 2026-12-24 DROP (disassembly audit + Zen 5 roofline; `EIR@26b1f81a0`) [no-belief: audit-drop] [inference] Inspect Linux GCC/Clang disassembly of v13.1 ggml/src/ggml-cpu/arch/x86/quants.c AVX512-VNNI IQ2_XXS/IQ2_XS/IQ1_M microkernels against PR #34472 memory-source broadcasts and hoisted activation addressing, and run a paired Zen 5 pp512 ABBA screen (GO >=3% pp512 with bit-exact PPL, else DROP as MSVC-only).
       · done when: Disassembly audit + paired Zen 5 pp512 ABBA receipt for IQ2_XXS/IQ2_XS/IQ1_M files GO (>=3% gain, bit-exact) or DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261213-dec13/d02-llamacpp-kernel-prs.md`
+      · 2026-12-24 S2 **DROP (`EIR@26b1f81a0` `data/s2-dec24-iq2-vnni-20261224/CPU-IQ2-VNNI-CODEGEN-SCREEN-1.{json,md}`)**: `objdump` of GCC `libggml-cpu.so` shows **0 `vpdpbusd` and 0 `zmm`** across all 5 `IQ2_XXS`/`IQ2_XS`/`IQ2_S`/`IQ1_S`/`IQ1_M` kernels (all emit AVX2 `vpmaddubsw`+`vpmaddwd`; `iqk/` has no IQ2/IQ1 dot kernels), so PR #34472 VNNI codegen refactor has no matching target in `v13.1`. Standalone Zen 5 microkernel (EXACT parity) shows cache-resident `vpdpbusd` `1.352x` (`~25 GB/s` IQ2_XXS-eq) vs DRAM-stream `1.056x` (`52.47 GB/s` over 4 cores = `~13.1 GB/s`/core), proving grid lookup/sign decode — not dot codegen — is the bottleneck (and no IQ1/large IQ2 GGUF exists on disk).
 
 ## Track: moe-routing-tap-and-locality-measurement
 
