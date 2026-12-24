@@ -341,11 +341,12 @@
       - Recipe §5 is exhausted. The next hypothesis has to lie outside those linears, for example the VAE decode
         or the attention/FA path at the larger sequence length. It needs a new build plus prep, not a re-run.
     - **Belief kernel.** No write hook; covered by VB-GPU-RUNNER.
-  - [ ] **ERNIE-ROCM-NEXT — prepare the next ≥1024² white-output hypothesis outside the DiT linears** [operator-decision] (VAE
+  - [x] **ERNIE-ROCM-NEXT — **RETIRED 2026-12-24 (operator decision)** [no-belief: retired-superseded] — prepare the next ≥1024² white-output hypothesis outside the DiT linears** [operator-decision] (VAE
         decode, or the attention/FA path at the larger sequence length): a new sd.cpp build and a
         pre-registered A/B, zero-inference prep first. The run waits for the operator to lift the 2026-09-17
         GPU hold. Filed 2026-09-17 from recipe §5 being exhausted (`2026-09-16-sub-s5-topup.md`).
       - 2026-12-24: Zero-inference prep DONE (`epyc-inference-research@3a45bba8d`; `data/ernie-rocm-next-20261224/{ERNIE_ROCM_NEXT_HYPOTHESIS_AND_AB.md,ERNIE_ROCM_NEXT_PLAN.json}`, 4/4 pytest PASS, ruff 0): H1 VAE `--vae-on-cpu`, H2 FA `--diffusion-fa`, H3 `--vae-tiling`, pinned sd.cpp `f3a7fe95`; GPU hold intact. Re-tagged `[operator-decision]` to retire vs lift the 2026-09-17 GPU hold, given Qwen-Image-2.1 replaced ERNIE in production on 2026-09-24.
+      - 2026-12-24 RETIRED (operator decision): Superseded in production by Qwen-Image-2.1; zero-inference ROCm diagnostic prep archived at epyc-inference-research@3a45bba8d. Box closed [x] as retired.
 - **[declined: operator 2026-11-03 model-audit: superseded by the production image backend Qwen-Image-2.1 (bilingual, cut over 2026-09-24)]** Re-litigate FLUX.1-schnell alternative if bilingual long-form in-image text not needed by product
 
 ## Track: minddr-deep-research-mode

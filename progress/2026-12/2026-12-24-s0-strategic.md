@@ -123,3 +123,10 @@
 - **772q Paired Counterfactual + Solo-Enriched `DM-LoRA v3` Dataset (`/mnt/raid0/llm/tmp/wave_dk_784q_counterfactual/dm_v3_labels_784q_with_solos.jsonl`, verified `119/119` T4:dev exact, `0` holdout leak):**
   - Combined 784q (`T2+T3+T4:dev`): `quality` `507/784` (`64.7%`, `15,745s`, `115.9 qph`, `186` arch calls `67.2%` share) vs `balanced` `485/784` (`61.9%`, `10,874s`, `160.6 qph`, McNemar `p=0.0399`) vs **`fast` (fallback-rescue)** `490/784` (`62.5%`, `9,850s` `-37.4%`, **`179.1 qph` `+54.5%`**, `64` arch calls, McNemar `p=0.1293`).
   - Solo-enriched Oracle (`772` paired incl. `Qwen4-35B` + `LFM2.5-1.2B` solo runs): **`578/772` (`74.9%`, `+71` over `quality`) at `1.61×` speedup ceiling** — min-cost role distribution: `worker_fast: 175` (`22.7%`!), `frontdoor: 313`, `coder_escalation: 72`, `architect_general: 18` (`-90.3%` vs `quality` `186`!), `unsolved: 194`. On `T4:dev` (`119q`): `frontdoor: 61`, `coder_escalation: 18`, `worker_fast: 8`, `architect_general: 0` (`87/119` oracle vs `66/119` current, `+21` GPU-routing headroom).
+
+## Post-Sweep Operator Approvals (2026-12-24 16:25Z)
+
+- **A1 — routing_effort split:** 4-tier routing_effort split (`quality` / `balanced` / `fast` [fallback-rescue] / `ultra_fast` [zero-architect]); reload `:8000` after the current AutoPilot trial finishes.
+- **A2 — S4 Colab DM-LoRA v3:** dispatch (~17m / ~2.6 CU, immediate teardown) on the 772q solo-enriched minimum-cost labels (0 holdout leak) + Platt calibration.
+- **A3 — Kernel Sprint sequencing:** pause AutoPilot after the current trial → 4s zero-CU `:8198` sweep + `:8000` reload → validate DM-LoRA v3 on 1 quick T2+T3+T4:dev triad → immediately enter Cooling-Safe Kernel Sprint (48T vs 48T+1xMI210 vs 48T+2xMI210; HARD NO 96T).
+- **A4 — Retirements & deferrals:** retire ERNIE-ROCM-NEXT (superseded by Qwen-Image-2.1); defer Wave-9B operator-decision packets (AMD-UP D1-D7, YARN-E2, HS-STAGE-C) until post-Kernel-Sprint.
