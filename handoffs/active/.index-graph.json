@@ -199,15 +199,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T08:35:20Z",
-  "head_sha": "4b2667c497203d7ba968069ec65077899fe072bb",
+  "generated_at": "2026-12-24T09:18:56Z",
+  "head_sha": "c7b8545f61dc2d5b1c994061179190da63951ec0",
   "inflow_summary": {
-    "churn_48h": 28,
+    "churn_48h": 27,
     "churn_7d": 119,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 25,
+      "ticked": 24,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -216,7 +216,7 @@
       "ticked": 92,
       "transferred_folded": 0
     },
-    "closed_48h": 25,
+    "closed_48h": 24,
     "closed_7d": 92,
     "followup_48h": 2,
     "followup_7d": 4,
@@ -1222,12 +1222,12 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1236,7 +1236,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1252,7 +1252,7 @@
             "kind": "ticked",
             "sha": "d1a172b888cc94a81058f6efca94c5d2a2de1fdd",
             "text": "[non-inference] Run an offline CPU screen (pinned taskset -c 20-23, zero champion contact) on ca\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
