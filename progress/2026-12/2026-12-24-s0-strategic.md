@@ -100,3 +100,9 @@
 ## Wave 9 + dashboard/telemetry (2026-12-24)
 
 - ERNIE-ROCM-NEXT prep (`epyc-inference-research@3a45bba8d`), CS22-ALIGNMENT missing-input audit (`@5cce19070`), and LOOP-91 C6-06/C6-11/C6-15 (`@6a633d62d`) recorded; boxes remain open. Dashboard/telemetry: `epyc-orchestrator@c2eea2cb5` `--tau-sweep`, `@7f8c84b1e` per-question `p_architect_consult`/`dm_probs` passthrough, and `@529fa6c73` `frontier_hygiene` T2/T3/T4 deep_eval active-cohort fix. Eight completed/blocked offline boxes were honestly re-tagged for their remaining inference, operator-decision, or external gates; no checkbox closures.
+
+## Wave 10 (2026-12-24)
+
+- EXL3-6c7 closed `[x]` at `llama.cpp@f154bd71a` (fork/experimental/exl3-cpu-6c7-20261224; prep-barrier skip, opt-in `--merge-gate-up` with per-segment `suh`, opt-in `--indexer` K3 Q/K split; test-exl3 + test_exl3np ALL PASS; verifier 9/9 re-emitted). No pinned synthetic speedup yet; real-model speed/KLD stays in EXL3-6c5/EXL3-7 [inference].
+- LOOP-91 advanced in `epyc-inference-research@3ba86106a` (C4-15, C4-07, C3-07) and `@2e9c9f2de` (C2-11, C3-M2); LOOP-91 remains `[ ]`.
+- Research-intake Wave-9B (non-inference partition: 8 closed, 5 operator-decision, 2 inference) landed at `epyc-root@4900512b1`.

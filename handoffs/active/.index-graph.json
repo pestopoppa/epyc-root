@@ -199,27 +199,27 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T15:30:59Z",
-  "head_sha": "a9cd01419fa835ea4fd052b8c6f290b81da33399",
+  "generated_at": "2026-12-24T15:42:15Z",
+  "head_sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
   "inflow_summary": {
-    "churn_48h": 134,
-    "churn_7d": 225,
+    "churn_48h": 146,
+    "churn_7d": 237,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 64,
-      "ticked": 70,
+      "removed_declined": 68,
+      "ticked": 78,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 89,
-      "ticked": 136,
+      "removed_declined": 93,
+      "ticked": 144,
       "transferred_folded": 0
     },
-    "closed_48h": 70,
-    "closed_7d": 136,
-    "followup_48h": 55,
-    "followup_7d": 58,
+    "closed_48h": 78,
+    "closed_7d": 144,
+    "followup_48h": 59,
+    "followup_7d": 62,
     "intake_48h": 42,
     "intake_7d": 97,
     "retired_churn_48h": [],
@@ -2184,22 +2184,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 5,
+        "churn_48h": 6,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 1,
+        "closed_48h": 2,
+        "closed_7d": 2,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -2207,6 +2207,15 @@
         "open_followup_backed": 25,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
+            "text": "CS-8.STT5-DEVICE-DECLARE \u2014 declare the GPU device on the STT5 baseline rows. [non-inference] The\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2354,15 +2363,15 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 139,
-      "closed_in_file": 67,
-      "dispatchable": 12,
+      "closed": 140,
+      "closed_in_file": 68,
+      "dispatchable": 11,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
-        "inference_gated": 6,
+        "inference_gated": 5,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -2389,7 +2398,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -2494,7 +2503,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 12,
+      "open": 11,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -2738,24 +2747,24 @@
       "handoff": "amd-upstream-contribution.md",
       "id": "INF-88",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 16,
+        "churn_48h": 22,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 10,
-          "ticked": 1,
+          "removed_declined": 14,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 15,
-          "ticked": 1,
+          "removed_declined": 19,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 1,
-        "followup_48h": 10,
-        "followup_7d": 10,
+        "closed_48h": 8,
+        "closed_7d": 8,
+        "followup_48h": 14,
+        "followup_7d": 14,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 13,
@@ -2765,9 +2774,45 @@
             "date": "2026-12-24",
             "dest": null,
             "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Establish first two evidence packages and portable scripts. Derive requested GPU-hours bottom-up\u2026",
+            "kind": "ticked",
+            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
+            "text": "AMD-UP-0 \u2014 coordinator: [non-inference] establish current source refs, check existing handoff ov\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
+            "text": "AMD-UP-3 \u2014 library / runtime / compiler scout: [non-inference] inspect current CK, hipBLASLt, RO\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
+            "text": "AMD-UP-4 \u2014 measurement and license reviewer: [non-inference] review candidate provenance and mea\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
+            "text": "A1 \u2014 support census. [non-inference] Pin source, ROCm, Python, torch and compiler versions; find\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
+            "text": "A2 \u2014 semantic translation. [non-inference] Map ggml op, quant format (including block size, scal\u2026",
             "window_48h": true
           },
           {
@@ -2775,8 +2820,8 @@
             "dest": null,
             "id": null,
             "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "If physical hardware is offered, evaluate host compatibility separately: PCIe generation/lane al\u2026",
+            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
+            "text": "[non-inference] Establish first two evidence packages and portable scripts. Derive requested GPU\u2026",
             "window_48h": true
           },
           {
@@ -2784,8 +2829,8 @@
             "dest": null,
             "id": null,
             "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Stage scripts and inputs in isolated, license-compliant environments without credentials or prop\u2026",
+            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
+            "text": "[non-inference] Stage scripts and inputs in isolated, license-compliant environments without cre\u2026",
             "window_48h": true
           },
           {
@@ -2793,44 +2838,8 @@
             "dest": null,
             "id": null,
             "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Return a hardware validation packet: actual measured architectures, operator tests, speedups/unc\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Create claim ledger: sentence/figure \u2192 exact receipt \u2192 model+recipe+SHA \u2192 protocol and reps \u2192 un\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Independent technical and editorial review. Ensure every public-facing claim and file is cleared\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "One selected patch or correctness fix prepared against actual upstream HEAD in a separate branch\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "One AITER issue drafted with semantic mapping, architecture support census and MI210 evidence, n\u2026",
+            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
+            "text": "[non-inference] Independent technical and editorial review. Ensure every public-facing claim and\u2026",
             "window_48h": true
           }
         ],
@@ -2839,43 +2848,43 @@
             "date": "2026-12-24",
             "id": null,
             "intakes": [],
+            "title": "[inference] Establish first two evidence packages and portable scripts. Derive requested GPU-hou\u2026",
+            "ts": "2026-12-24T15:31:20+00:00",
+            "via": "chore(backlog): land Wave-9B non-inference partition (8 ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "id": null,
+            "intakes": [],
+            "title": "[inference] Stage scripts and inputs in isolated, license-compliant environments without credent\u2026",
+            "ts": "2026-12-24T15:31:20+00:00",
+            "via": "chore(backlog): land Wave-9B non-inference partition (8 ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "id": null,
+            "intakes": [],
+            "title": "[operator-decision] Independent technical and editorial review. Ensure every public-facing claim\u2026",
+            "ts": "2026-12-24T15:31:20+00:00",
+            "via": "chore(backlog): land Wave-9B non-inference partition (8 ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "id": null,
+            "intakes": [],
+            "title": "[operator-decision] Reusable evidence package and independent review complete, including product\u2026",
+            "ts": "2026-12-24T15:31:20+00:00",
+            "via": "chore(backlog): land Wave-9B non-inference partition (8 ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "id": null,
+            "intakes": [],
             "title": "[non-inference] Establish first two evidence packages and portable scripts. Derive requested GPU\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[blocked-external] If physical hardware is offered, evaluate host compatibility separately: PCIe\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[non-inference] Stage scripts and inputs in isolated, license-compliant environments without cre\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[blocked-external] Return a hardware validation packet: actual measured architectures, operator \u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[inference] Create claim ledger: sentence/figure \u2192 exact receipt \u2192 model+recipe+SHA \u2192 protocol a\u2026",
             "ts": "2026-12-24T12:26:08+00:00",
             "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
             "window_48h": true
