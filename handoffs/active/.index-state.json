@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 152
+      "open": 151
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1273,22 +1273,22 @@
       "closed_in_file": 59,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 3,
+        "churn_48h": 4,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 1,
+        "closed_48h": 2,
+        "closed_7d": 2,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1296,6 +1296,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "CPU-TINYBLAS-N67-TAIL-1",
+            "kind": "ticked",
+            "sha": "c86f5d98ea9b08a8db798ae723a8d74bcd7051ba",
+            "text": "[inference] Generalize the fork's `n==5` single-pass `gemm4xN` (`0d270f99b` in `ggml/src/ggml-cp\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2416,8 +2425,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 174,
-      "closed_in_file": 36,
+      "closed": 175,
+      "closed_in_file": 37,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -2440,7 +2449,7 @@
         "followup_7d": 1,
         "intake_48h": 5,
         "intake_7d": 7,
-        "open_followup_backed": 18,
+        "open_followup_backed": 17,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -2591,7 +2600,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 25,
+      "open": 24,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

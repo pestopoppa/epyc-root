@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T23:45:07Z",
-  "head_sha": "397ff9a60900b8a8b4e63cbfbe9b5104a410c130",
+  "generated_at": "2026-12-24T23:49:01Z",
+  "head_sha": "c86f5d98ea9b08a8db798ae723a8d74bcd7051ba",
   "inflow_summary": {
-    "churn_48h": 167,
-    "churn_7d": 257,
+    "churn_48h": 168,
+    "churn_7d": 258,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 96,
+      "ticked": 97,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 161,
+      "ticked": 162,
       "transferred_folded": 0
     },
-    "closed_48h": 96,
-    "closed_7d": 161,
+    "closed_48h": 97,
+    "closed_7d": 162,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1510,15 +1510,15 @@
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 174,
-      "closed_in_file": 36,
-      "dispatchable": 25,
+      "closed": 175,
+      "closed_in_file": 37,
+      "dispatchable": 24,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 11,
-        "inference_gated": 10,
+        "inference_gated": 9,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -1545,7 +1545,7 @@
         "followup_7d": 1,
         "intake_48h": 5,
         "intake_7d": 7,
-        "open_followup_backed": 18,
+        "open_followup_backed": 17,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -1697,7 +1697,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 25,
+      "open": 24,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -1959,22 +1959,22 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 3,
+        "churn_48h": 4,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 1,
+        "closed_48h": 2,
+        "closed_7d": 2,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1982,6 +1982,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "CPU-TINYBLAS-N67-TAIL-1",
+            "kind": "ticked",
+            "sha": "c86f5d98ea9b08a8db798ae723a8d74bcd7051ba",
+            "text": "[inference] Generalize the fork's `n==5` single-pass `gemm4xN` (`0d270f99b` in `ggml/src/ggml-cp\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
