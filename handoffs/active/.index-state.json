@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 149
+      "open": 148
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1269,33 +1269,42 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 222,
-      "closed_in_file": 61,
+      "closed": 223,
+      "closed_in_file": 62,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 5,
+        "churn_48h": 6,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 3,
+        "closed_48h": 4,
+        "closed_7d": 4,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "MOE-TOKEN-ALPHA-CPU-SCREEN-1",
+            "kind": "ticked",
+            "sha": "b8fa24205240e3de9438ae8a763aa1ed3a62d147",
+            "text": "[inference] Implement env-gated LLAMA_MOE_TOKEN_ALPHA_KTRAIN token-level routing mass rescale (a\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1368,7 +1377,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 4,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

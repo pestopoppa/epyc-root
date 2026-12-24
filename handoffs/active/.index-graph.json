@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T23:54:25Z",
-  "head_sha": "e5d852d0ebba1539f7682367e8a18254d4237417",
+  "generated_at": "2026-12-24T23:55:56Z",
+  "head_sha": "b8fa24205240e3de9438ae8a763aa1ed3a62d147",
   "inflow_summary": {
-    "churn_48h": 170,
-    "churn_7d": 260,
+    "churn_48h": 171,
+    "churn_7d": 261,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 99,
+      "ticked": 100,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 164,
+      "ticked": 165,
       "transferred_folded": 0
     },
-    "closed_48h": 99,
-    "closed_7d": 164,
+    "closed_48h": 100,
+    "closed_7d": 165,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1944,44 +1944,53 @@
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 222,
-      "closed_in_file": 61,
-      "dispatchable": 4,
+      "closed": 223,
+      "closed_in_file": 62,
+      "dispatchable": 3,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 5,
+        "churn_48h": 6,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 3,
+        "closed_48h": 4,
+        "closed_7d": 4,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "MOE-TOKEN-ALPHA-CPU-SCREEN-1",
+            "kind": "ticked",
+            "sha": "b8fa24205240e3de9438ae8a763aa1ed3a62d147",
+            "text": "[inference] Implement env-gated LLAMA_MOE_TOKEN_ALPHA_KTRAIN token-level routing mass rescale (a\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2055,7 +2064,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 4,
+      "open": 3,
       "priority": 0.5357,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor (this is what remains of OP-37)",
