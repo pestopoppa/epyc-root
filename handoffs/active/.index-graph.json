@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T23:44:11Z",
-  "head_sha": "72943ba364390bdf4fe91a741e377ac8f9ae2094",
+  "generated_at": "2026-12-24T23:45:07Z",
+  "head_sha": "397ff9a60900b8a8b4e63cbfbe9b5104a410c130",
   "inflow_summary": {
-    "churn_48h": 166,
-    "churn_7d": 256,
+    "churn_48h": 167,
+    "churn_7d": 257,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 95,
+      "ticked": 96,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 160,
+      "ticked": 161,
       "transferred_folded": 0
     },
-    "closed_48h": 95,
-    "closed_7d": 160,
+    "closed_48h": 96,
+    "closed_7d": 161,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1738,22 +1738,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 12,
+        "churn_48h": 9,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 8,
+        "closed_48h": 6,
+        "closed_7d": 9,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -1761,6 +1761,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "HIP-E4M3FN-AND-GDP-SKINNY-PROBE-1",
+            "kind": "ticked",
+            "sha": "397ff9a60900b8a8b4e63cbfbe9b5104a410c130",
+            "text": "[inference] On the experimental v14 branch, (1) implement and unit-test a bitwise E4M3FN decode/\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1822,15 +1831,6 @@
             "kind": "ticked",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "CH-30b - after CH-30 folds, remove leak-only workarounds [too-big: v10 harness still needs guard\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CH-36 \u2014 Decision-endpoint fold group: /v1/systemone (#29818, a4cb4c61fd, +2139/-15, 35 files, ne\u2026",
             "window_48h": true
           }
         ],
@@ -1944,15 +1944,15 @@
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 219,
-      "closed_in_file": 58,
-      "dispatchable": 7,
+      "closed": 220,
+      "closed_in_file": 59,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 5,
+        "inference_gated": 4,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -1979,7 +1979,7 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -2037,7 +2037,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 7,
+      "open": 6,
       "priority": 0.5357,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor (this is what remains of OP-37)",
