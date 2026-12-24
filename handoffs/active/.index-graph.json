@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T18:23:13Z",
-  "head_sha": "4bfd920359d586316d924e788e1d082ef120b79a",
+  "generated_at": "2026-12-24T19:03:25Z",
+  "head_sha": "60f0a25e9bb99e371bde9db80ed1fa913f0bf174",
   "inflow_summary": {
-    "churn_48h": 148,
-    "churn_7d": 239,
+    "churn_48h": 149,
+    "churn_7d": 240,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 69,
-      "ticked": 79,
+      "ticked": 80,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 94,
-      "ticked": 145,
+      "ticked": 146,
       "transferred_folded": 0
     },
-    "closed_48h": 79,
-    "closed_7d": 145,
+    "closed_48h": 80,
+    "closed_7d": 146,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -2378,22 +2378,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 5,
+        "churn_48h": 4,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 5,
+        "closed_48h": 4,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2401,6 +2401,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "QUANT-ATOMICCHAT-AD-V2-KLD-1",
+            "kind": "ticked",
+            "sha": "558297f8eaaba258f91e6a0e398f4b093d8d96a1",
+            "text": "[inference] Run our own KLD comparator (vs BF16 with alternating A/A floor) for the **MTP-capabl\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -3734,15 +3743,15 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 224,
-      "closed_in_file": 39,
-      "dispatchable": 43,
+      "closed": 225,
+      "closed_in_file": 40,
+      "dispatchable": 42,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
-        "inference_gated": 13,
+        "inference_gated": 12,
         "operator_gated": 23
       },
       "guarded": 0,
@@ -3769,7 +3778,7 @@
         "followup_7d": 2,
         "intake_48h": 3,
         "intake_7d": 9,
-        "open_followup_backed": 31,
+        "open_followup_backed": 30,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -3926,7 +3935,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 43,
+      "open": 42,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
