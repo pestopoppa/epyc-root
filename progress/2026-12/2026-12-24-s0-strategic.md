@@ -70,3 +70,8 @@
 - HSF-1 closed `[x]` (`epyc-orchestrator@49273ce1c`, 7/7 pytest); intake-537 RLM OS-hardened prompt arm closed `[x]` (`epyc-orchestrator@4d61be0cd`, 74/74 pytest).
 - embeddinggemma-2 `model_registry` pooling cls→mean fix (`epyc-orchestrator@1f2690b68`, 33/33 pytest, `topology_hash=e98d3fcf`).
 - UFH14-C1 holistic audit (`epyc-inference-research@a97491ff1`, 3/3 pytest); LOOP-91 D10 C3-16/C3-21 slice (`epyc-inference-research@d7a147077`, 521 passed, 0 regrowth violations).
+
+## Wave 5 wrap-up (4/4 verified and pushed, 2026-12-24)
+
+- WRAP-9 closed `[x]` (`epyc-inference-research@b6e534a57`, within-arm re-derivation inconclusive; archive replay included, 3/3 pytest PASS, ruff 0); TOC-CMP-8 closed `[x]` as DEFER and P3 disposition audited (`@4b53ddfbb`, both 6/6 pytest PASS, ruff 0).
+- AMD-UP-0/3/4 ledger, scout and provenance/license audit (`@35962408d`, 3/3 pytest PASS, ruff 0); LOOP-91 C4-14/C4-17 evaluator/statistics slice (`@c4440a512`, 189/189 pytest PASS, 0 regrowth violations, 4/4 suite floors PASS, ruff 0).

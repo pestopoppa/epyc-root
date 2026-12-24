@@ -199,29 +199,29 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T12:55:44Z",
-  "head_sha": "503772298aac866a0d4f688a4be18d61291dcc07",
+  "generated_at": "2026-12-24T13:03:42Z",
+  "head_sha": "0741721fee598fde407d9f8fe1236aab6526cc13",
   "inflow_summary": {
-    "churn_48h": 120,
-    "churn_7d": 218,
+    "churn_48h": 121,
+    "churn_7d": 220,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 61,
-      "ticked": 59,
+      "ticked": 60,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 86,
-      "ticked": 132,
+      "ticked": 134,
       "transferred_folded": 0
     },
-    "closed_48h": 59,
-    "closed_7d": 132,
+    "closed_48h": 60,
+    "closed_7d": 134,
     "followup_48h": 55,
     "followup_7d": 58,
     "intake_48h": 42,
-    "intake_7d": 113,
+    "intake_7d": 97,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -247,29 +247,38 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 26,
+        "churn_48h": 15,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 9,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 12,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 14,
+        "closed_48h": 6,
+        "closed_7d": 15,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 11,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0741721fee598fde407d9f8fe1236aab6526cc13",
+            "text": "[non-inference] Add the intake-537 open-source-hardened RLM system prompt (tuned on Minimax-M2.7\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -331,15 +340,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "Gate 3 magnitude: wider LoCoMo eval (25-50 samples) - GPU-realistic",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Phase 3: full delta-mem GGML op + cross-session persistent bank (gated on Phase 2)",
             "window_48h": true
           }
         ],
@@ -916,7 +916,7 @@
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
-        "intake_7d": 5,
+        "intake_7d": 4,
         "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -1040,17 +1040,6 @@
             "title": "[non-inference] Add a refinement-versus-composition task-type split to the existing TTC adoption\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "id": "EVAL-FACTORIO-T5-VERIFIER-PILOT-1",
-            "intakes": [
-              "intake-4202"
-            ],
-            "title": "[non-inference] Keep the local 60-task T4 baseline (44/60 = 73.3%) intact and prepare a bounded \u2026",
-            "ts": "2026-12-17T13:01:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
             "window_48h": false
           }
         ]
@@ -1386,7 +1375,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 10,
+        "intake_7d": 5,
         "open_followup_backed": 11,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -1755,7 +1744,7 @@
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 1,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 10,
         "open_intake_backed": 5,
         "recent_churns": [
@@ -1928,18 +1917,18 @@
       "track": "autokernel aggregate candidate (champion)"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 9,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 217,
-      "closed_in_file": 56,
-      "dispatchable": 9,
+      "closed": 218,
+      "closed_in_file": 57,
+      "dispatchable": 8,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 0,
         "inference_gated": 6,
         "operator_gated": 2
@@ -1968,7 +1957,7 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -2008,7 +1997,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 9,
+      "open": 8,
       "priority": 0.5357,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor (this is what remains of OP-37)",
@@ -2068,7 +2057,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 6,
+        "intake_7d": 4,
         "open_followup_backed": 4,
         "open_intake_backed": 8,
         "recent_churns": [
@@ -2166,15 +2155,6 @@
             "title": "[non-inference] Adopt conditional-memory audit patterns from `CHORUS` (`intake-4266`, reusing ex\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "id": "MOE-CACHE-HOST-SWIGLU-KLD-FIX-1",
-            "intakes": [],
-            "title": "[inference] On the next moe-cache rebase, bring in llama.cpp PR #34973 (`ggml_build_forward_orde\u2026",
-            "ts": "2026-12-17T13:01:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
             "window_48h": false
           }
         ]
@@ -2592,7 +2572,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 4,
+        "intake_7d": 3,
         "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2651,19 +2631,6 @@
             "title": "[non-inference] Fold the noisy-incumbent warning (`intake-4249`) into bounded manual kernel rece\u2026",
             "ts": "2026-12-18T10:27:01+00:00",
             "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "id": "AKX-LACHESIS-LITMUS-AND-SENTRYWARD-1",
-            "intakes": [
-              "intake-4237",
-              "intake-4181",
-              "intake-4180"
-            ],
-            "title": "[non-inference] Upgrade `AKX` manual verification receipts with `Hyperloom` 3-arm stock/final/fi\u2026",
-            "ts": "2026-12-17T13:01:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
             "window_48h": false
           }
         ]
@@ -2985,12 +2952,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2999,12 +2966,12 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
-        "intake_7d": 11,
+        "intake_7d": 9,
         "open_followup_backed": 4,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -3060,7 +3027,7 @@
             "kind": "ticked",
             "sha": "7d69f5a44ccaf3b02387b95f6ea696648c886706",
             "text": "[non-inference] Run Path 1 falsifiable two-phase gate for hybrid host-side Procrustes rotation t\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
@@ -3584,18 +3551,18 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 2,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 235,
-      "closed_in_file": 22,
-      "dispatchable": 34,
+      "closed": 236,
+      "closed_in_file": 23,
+      "dispatchable": 33,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 15,
         "inference_gated": 13,
         "operator_gated": 5
@@ -3623,8 +3590,8 @@
         "followup_48h": 4,
         "followup_7d": 4,
         "intake_48h": 0,
-        "intake_7d": 3,
-        "open_followup_backed": 23,
+        "intake_7d": 2,
+        "open_followup_backed": 22,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -3738,23 +3705,12 @@
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "id": "PROMPT-VERIFY-BEFORE-WRITE-AB-1",
-            "intakes": [
-              "intake-4229"
-            ],
-            "title": "[inference] Evaluate `Verify Before Write` vs concise `don't overthink` vs baseline as `prompt_c\u2026",
-            "ts": "2026-12-17T13:01:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-22",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
-      "open": 34,
+      "open": 33,
       "priority": 0.0,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): DCP-6 \u2014 Eval. Measure on a delegation-heavy workload: prefill tokens, end-to-end latency, ",
@@ -3812,7 +3768,7 @@
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 3,
-        "intake_7d": 10,
+        "intake_7d": 9,
         "open_followup_backed": 31,
         "open_intake_backed": 13,
         "recent_churns": [
@@ -4532,22 +4488,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 5,
+        "churn_48h": 2,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 0,
@@ -4555,6 +4511,15 @@
         "open_followup_backed": 10,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0741721fee598fde407d9f8fe1236aab6526cc13",
+            "text": "[non-inference] HSF-1 \u2014 Write a launch-phase receipt on every production GPU launch; it is the m\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -4697,7 +4662,7 @@
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 5,
-        "intake_7d": 13,
+        "intake_7d": 12,
         "open_followup_backed": 51,
         "open_intake_backed": 14,
         "recent_churns": [
