@@ -168,3 +168,11 @@
 ## Kernel Sprint Wave A — Gate #0 LIVE PASS (`LLAMA-DSV4-CACHE-CLEAR-COMPRESSED-1`, 2026-12-24 21:55Z)
 
 - **`KS-G0` PASS (`llama.cpp@ac15ee6c3`, `epyc-inference-research@ad46ec4bf`):** Live 403 GiB `DS41F-1214-AD-MXFP4` + `Uncensored-LoRA` (`48T` Nodes 2+3, `-np 2`, `--cache-ram 8192 --ctx-checkpoints 8`, `-ctk q8_0 -ctv q8_0`, `ds41f_1214_candidate_v2.jinja`): cold load `130.42s`, v2 template live chat PASS (`391`), 6/6 2-slot interleaved calls coherent & exact (`0` errors, `18.27 t/s` 1-slot), `cache_prompt=false` gate clean, and post-interleave Slot 0 repeat hit RAM checkpoint with **`119.5×` prefill speedup (`18,078 -> 151.3 ms`, `10.1×` wall `20.82 -> 2.07s`) and bit-exact greedy match**. Box flips `[x]` on post-sprint `:8074` cutover.
+
+## Kernel Sprint Wave A — Gate #1 CLOSED `DS41F-HYBRID-SWAP-ROOFLINE-1` (`NO_GO_ON_DEMAND_SWAP`, 2026-12-24 22:33Z)
+
+- **Closed `[x]` (`epyc-inference-research@61d094be0`, strictly `48T` Nodes 2+3 `48-95`, NO `96T`, `GPU 38–45°C`):**
+  - `arm_cpu48`: `tg128 12.32/12.15/12.00 t/s`, `pp512 207.7/201.8/193.7 t/s` (`d=0/4k/16k`), `0s` swap (resident).
+  - `arm_hybrid48_1gpu` (`7/40` exp `54.2 GiB`): `tg128 15.24/14.95/14.82` (`+23.0%`), `pp512 99.2/100.2/80.7` (`-50.3%`), load `190.5s` -> `4K+1K` is `4.8s` SLOWER than CPU; `4K+2K` needs `N*=18`.
+  - `arm_hybrid48_2gpu` (balanced `7+7=14/40` exp `~108 GiB`): `tg128 16.61/16.59/16.38` (`+36.5%`), `pp512 119.1/92.4` (`-41%/-52%`), load `232.9s` -> `4K+1K` needs `N*=28`, `4K+2K` needs `N*=8`, cache-hit `2K` needs `N*=6`.
+  - **Verdict:** `NO_GO_ON_DEMAND_SWAP` — keep resident `48T` CPU `:8074` + `KS-G0` `--cache-ram 8192` (`119.5×` prefill speedup, `0s` swap).
