@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 160
+      "open": 159
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2371,8 +2371,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 173,
-      "closed_in_file": 35,
+      "closed": 174,
+      "closed_in_file": 36,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -2395,7 +2395,7 @@
         "followup_7d": 1,
         "intake_48h": 5,
         "intake_7d": 7,
-        "open_followup_backed": 19,
+        "open_followup_backed": 18,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -2546,7 +2546,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 26,
+      "open": 25,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3115,22 +3115,22 @@
       "closed_in_file": 71,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 7,
+        "churn_48h": 6,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 7,
+        "closed_48h": 6,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3138,6 +3138,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "QWEN4-PLE-OFFLOAD-AND-Q8-AB-1",
+            "kind": "ticked",
+            "sha": "359cd4074fc548c169e90126e0fd27d3b85bec0d",
+            "text": "[inference] Audit live `:8070` Qwen4-35B-A3B `Q4_K_M` launch (shard-2 `per_layer_token_embd` `IQ\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -3593,22 +3602,22 @@
       "closed_in_file": 68,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 2,
+        "churn_48h": 3,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "closed_48h": 3,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3616,6 +3625,24 @@
         "open_followup_backed": 9,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "DF2-GRAPH-DIRECT-CAPTURE-1",
+            "kind": "ticked",
+            "sha": "359cd4074fc548c169e90126e0fd27d3b85bec0d",
+            "text": "[inference] Port upstream PR #34702's replay-threshold direct graph capture (skip eager run when\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "DF2-SKIP-ANCHOR-LMHEAD-1",
+            "kind": "ticked",
+            "sha": "359cd4074fc548c169e90126e0fd27d3b85bec0d",
+            "text": "[inference] Cherry-pick PR #34734 skipping the unused anchor token lm_head projection in v13.1 D\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,

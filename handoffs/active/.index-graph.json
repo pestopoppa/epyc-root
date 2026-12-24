@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T23:02:07Z",
-  "head_sha": "ba151b46e9c0dca51e8eba7f4df939f72a911f17",
+  "generated_at": "2026-12-24T23:05:17Z",
+  "head_sha": "359cd4074fc548c169e90126e0fd27d3b85bec0d",
   "inflow_summary": {
-    "churn_48h": 152,
-    "churn_7d": 242,
+    "churn_48h": 155,
+    "churn_7d": 245,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 69,
-      "ticked": 83,
+      "ticked": 86,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 94,
-      "ticked": 148,
+      "ticked": 151,
       "transferred_folded": 0
     },
-    "closed_48h": 83,
-    "closed_7d": 148,
+    "closed_48h": 86,
+    "closed_7d": 151,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1342,22 +1342,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 2,
+        "churn_48h": 3,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "closed_48h": 3,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1365,6 +1365,24 @@
         "open_followup_backed": 9,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "DF2-GRAPH-DIRECT-CAPTURE-1",
+            "kind": "ticked",
+            "sha": "359cd4074fc548c169e90126e0fd27d3b85bec0d",
+            "text": "[inference] Port upstream PR #34702's replay-threshold direct graph capture (skip eager run when\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "DF2-SKIP-ANCHOR-LMHEAD-1",
+            "kind": "ticked",
+            "sha": "359cd4074fc548c169e90126e0fd27d3b85bec0d",
+            "text": "[inference] Cherry-pick PR #34734 skipping the unused anchor token lm_head projection in v13.1 D\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1474,15 +1492,15 @@
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 173,
-      "closed_in_file": 35,
-      "dispatchable": 26,
+      "closed": 174,
+      "closed_in_file": 36,
+      "dispatchable": 25,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 11,
-        "inference_gated": 11,
+        "inference_gated": 10,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -1509,7 +1527,7 @@
         "followup_7d": 1,
         "intake_48h": 5,
         "intake_7d": 7,
-        "open_followup_backed": 19,
+        "open_followup_backed": 18,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -1661,7 +1679,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 26,
+      "open": 25,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -2382,22 +2400,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 7,
+        "churn_48h": 6,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 7,
+        "closed_48h": 6,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2405,6 +2423,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "QWEN4-PLE-OFFLOAD-AND-Q8-AB-1",
+            "kind": "ticked",
+            "sha": "359cd4074fc548c169e90126e0fd27d3b85bec0d",
+            "text": "[inference] Audit live `:8070` Qwen4-35B-A3B `Q4_K_M` launch (shard-2 `per_layer_token_embd` `IQ\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
