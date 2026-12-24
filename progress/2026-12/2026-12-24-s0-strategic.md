@@ -106,3 +106,20 @@
 - EXL3-6c7 closed `[x]` at `llama.cpp@f154bd71a` (fork/experimental/exl3-cpu-6c7-20261224; prep-barrier skip, opt-in `--merge-gate-up` with per-segment `suh`, opt-in `--indexer` K3 Q/K split; test-exl3 + test_exl3np ALL PASS; verifier 9/9 re-emitted). No pinned synthetic speedup yet; real-model speed/KLD stays in EXL3-6c5/EXL3-7 [inference].
 - LOOP-91 advanced in `epyc-inference-research@3ba86106a` (C4-15, C4-07, C3-07) and `@2e9c9f2de` (C2-11, C3-M2); LOOP-91 remains `[ ]`.
 - Research-intake Wave-9B (non-inference partition: 8 closed, 5 operator-decision, 2 inference) landed at `epyc-root@4900512b1`.
+
+## Wave DK Queue #7 FINAL — T1928 & 7-of-7 Pareto Sweep Completion (2026-12-24)
+
+- **T1928 (`T2 fast`, 505q, `epyc-orchestrator@04c0e3e7b` + `DM-LoRA v2`):** 321/505 = 63.56% (`q=1.9113`, `rel=0.9920`), wall **87.61m** (first sub-90m full T2), task rate 342.41 q/h, goodput **218.15 qph** (all-time T2 goodput record), speed **90.82 t/s** (first >90 t/s T2), AUROC 0.8658, ECE 0.1321.
+- **Dominance:** T1928 strictly dominates T1927 (`T2 balanced`) on quality (+8 solved, 321 vs 313) and speed (-3.8m wall, +15.2 qph). Fast semantics block architect pre-routing but keep post-frontdoor fallback rescue (37 calls, 56.8% precision, -4,561 s coder thrash).
+- **Compact 3x3 (solved / q / wall):**
+
+| Tier | quality | balanced | fast |
+|---|---|---|---|
+| T4:dev (119q) | 66 / 1.678 / 45.7m (`T1922`) | 66 / 1.664 / 46.0m (`T1923`) | 66 / 1.664 / 45.5m (`T1925`) |
+| T3 (160q) | 106 / 2.000 / 63.1m (`T1901`) | 106 / 2.000 / 43.9m (`T1924`) | 103 / 1.931 / 31.1m (`T1926`) |
+| T2 (505q) | 335 / 2.000 / 153.6m (`T1907`) | 313 / 1.855 / 91.4m (`T1927`) | 321 / 1.911 / 87.6m (`T1928`) |
+
+- All 7/7 Wave DK Pareto trials (`T1922`..`T1928`) are complete. Operator probe queue is empty; AutoPilot resumes autonomous operation from `T1929`.
+- **772q Paired Counterfactual + Solo-Enriched `DM-LoRA v3` Dataset (`/mnt/raid0/llm/tmp/wave_dk_784q_counterfactual/dm_v3_labels_784q_with_solos.jsonl`, verified `119/119` T4:dev exact, `0` holdout leak):**
+  - Combined 784q (`T2+T3+T4:dev`): `quality` `507/784` (`64.7%`, `15,745s`, `115.9 qph`, `186` arch calls `67.2%` share) vs `balanced` `485/784` (`61.9%`, `10,874s`, `160.6 qph`, McNemar `p=0.0399`) vs **`fast` (fallback-rescue)** `490/784` (`62.5%`, `9,850s` `-37.4%`, **`179.1 qph` `+54.5%`**, `64` arch calls, McNemar `p=0.1293`).
+  - Solo-enriched Oracle (`772` paired incl. `Qwen4-35B` + `LFM2.5-1.2B` solo runs): **`578/772` (`74.9%`, `+71` over `quality`) at `1.61×` speedup ceiling** — min-cost role distribution: `worker_fast: 175` (`22.7%`!), `frontdoor: 313`, `coder_escalation: 72`, `architect_general: 18` (`-90.3%` vs `quality` `186`!), `unsolved: 194`. On `T4:dev` (`119q`): `frontdoor: 61`, `coder_escalation: 18`, `worker_fast: 8`, `architect_general: 0` (`87/119` oracle vs `66/119` current, `+21` GPU-routing headroom).

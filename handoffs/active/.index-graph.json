@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T15:42:15Z",
-  "head_sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
+  "generated_at": "2026-12-24T15:54:15Z",
+  "head_sha": "b554d614705599f7d79f9af0a6dacc5e349b30d2",
   "inflow_summary": {
-    "churn_48h": 146,
-    "churn_7d": 237,
+    "churn_48h": 147,
+    "churn_7d": 238,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 68,
-      "ticked": 78,
+      "ticked": 79,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 93,
-      "ticked": 144,
+      "ticked": 145,
       "transferred_folded": 0
     },
-    "closed_48h": 78,
-    "closed_7d": 144,
+    "closed_48h": 79,
+    "closed_7d": 145,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -2378,22 +2378,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 4,
+        "churn_48h": 3,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 4,
+        "closed_48h": 3,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2401,6 +2401,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "02bee8b59d5ac98a2ce2412bcf064035c667259f",
+            "text": "EXL3-6c7 \u2014 executor performance items [non-inference] (before or driven by the c5 profile): fold\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,

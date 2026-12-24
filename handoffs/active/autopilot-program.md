@@ -873,3 +873,10 @@ Historical notes for AP-55-ARM:
       · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d03.md`
 
 - **Monitors (`2026-12-18`, zero checkboxes):** `M3` monitors `autoresearch-scaling` 10×10 code-relay topology (`intake-4249`, `D03-A2`) and `junlinw/autoresearch-solo-vs-forum` HF dataset (`intake-4277`, Wave-1: `1,521` runs / `13,081` graded rows across 12 tasks vs `14,325` cited; batch-drift & ungraded-planner confounds, `W1B-A1`) — trigger only on diagnosed idea-floor case + compute slot; `Hydra 1 Flash` (`intake-4260`, `D05-A4`) critical-path latency + tool-cost shaping tracked as multi-peer metric only (321B FP8-GPTQ weights not pulled).
+
+## Wave DK Pareto sweep — T1928 closure (2026-12-24)
+
+- **T1928 (`T2 fast`, 505q, `epyc-orchestrator@04c0e3e7b` + `DM-LoRA v2`; Queue #7 FINAL):** 321/505 = 63.56% (`q=1.9113`, `rel=0.9920`, 4/500 err); wall 87.61m (first sub-90m full T2, -66.0m / -43.0% vs `T1907`); task rate 342.41 q/h (+75.3%); goodput **218.15 qph** (all-time T2 goodput record, +26.4% vs `T1889` 172.6, +67.5% vs `T1907`); agg speed 90.82 t/s (first >90 t/s T2); AUROC 0.8658; ECE 0.1321; tok/solved 1615; dm_cov 75.6%.
+- Routes: frontdoor 225/308 (73.1%, 2.8k s); coder_escalation 73/157 (46.5%, 12.8k s); architect_general 21/37 (56.8%, 4.9k s); architect_critic 0/1; proactive_delegation 1/1 (8/8 on Wave DJ); worker_fast 1/1 (7/7 on Wave DG).
+- **T1928 strictly dominates T1927 (T2 balanced)** on quality (+8 solved, +26/-18, 321 vs 313) and speed (-3.8m wall, 87.61m vs 91.41m; +15.2 qph goodput). The `04c0e3e7b` fast semantics block architect pre-routing while keeping post-frontdoor/post-specialist fallback rescue (37 targeted calls at 56.8% precision, -4,561 s coder thrash). This validates keeping fallback-rescue fast separate from zero-architect `ultra_fast` (`bc184cd07`).
+- **Wave DK 7-of-7 Pareto sweep (`T1922`..`T1928`) COMPLETE** across T2/T3/T4:dev x quality/balanced/fast. Per-trial records for `T1922`..`T1927` live in `progress/2026-12/2026-12-24-s3-orch.md` (this handoff did not previously carry them).
