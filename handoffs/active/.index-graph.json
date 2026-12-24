@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T23:05:17Z",
-  "head_sha": "359cd4074fc548c169e90126e0fd27d3b85bec0d",
+  "generated_at": "2026-12-24T23:09:57Z",
+  "head_sha": "da75775aa3bd4c420ad2dab648a29506617c7a08",
   "inflow_summary": {
-    "churn_48h": 155,
-    "churn_7d": 245,
+    "churn_48h": 156,
+    "churn_7d": 246,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 69,
-      "ticked": 86,
+      "ticked": 87,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 94,
-      "ticked": 151,
+      "ticked": 152,
       "transferred_folded": 0
     },
-    "closed_48h": 86,
-    "closed_7d": 151,
+    "closed_48h": 87,
+    "closed_7d": 152,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1507,22 +1507,22 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 13,
+        "churn_48h": 5,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 11,
+        "closed_48h": 4,
+        "closed_7d": 12,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 5,
@@ -1530,6 +1530,15 @@
         "open_followup_backed": 18,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "QSA-NKV-BOUNDARY-PARITY-SWEEP-1",
+            "kind": "ticked",
+            "sha": "da75775aa3bd4c420ad2dab648a29506617c7a08",
+            "text": "[inference] Add and execute a Qwen4 QSA n_kv block-boundary parity sweep across n_kv in {2047, 2\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1591,15 +1600,6 @@
             "kind": "ticked",
             "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
             "text": "[non-inference] Run an offline CPU screen on captured LSA-CPU (Qwen3.8-27B, 32K/64K) and QSA ind\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-22",
-            "dest": null,
-            "id": "UNIPREFILL-QSA-INDEXER-RETENTION-SCREEN-1",
-            "kind": "ticked",
-            "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
-            "text": "[non-inference] G4-T1: From existing QSA-GVR-TOPK-1 index-score dumps compute per-block retained\u2026",
             "window_48h": false
           }
         ],
@@ -1705,16 +1705,16 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 387,
-      "closed_in_file": 51,
-      "dispatchable": 14,
+      "closed": 389,
+      "closed_in_file": 53,
+      "dispatchable": 12,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 5,
-        "inference_gated": 6,
-        "operator_gated": 3
+        "inference_gated": 5,
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
@@ -1740,8 +1740,8 @@
         "followup_7d": 2,
         "intake_48h": 1,
         "intake_7d": 6,
-        "open_followup_backed": 9,
-        "open_intake_backed": 5,
+        "open_followup_backed": 8,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -1900,7 +1900,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 14,
+      "open": 12,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",

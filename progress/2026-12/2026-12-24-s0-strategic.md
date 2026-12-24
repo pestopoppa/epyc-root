@@ -1,5 +1,11 @@
 # 2026-12-24 — S0 Strategic Coordinator
 
+## KS-G4, KS-G5 & KS-G7 wrap-up (EIR@fd4d6f47b, EIR@bb3db6e81)
+
+- **KS-G7 (KERN-V14-HIP-FP8-LDEXPF-AB-1) → `[x]` (`EIR@bb3db6e81`, `llama.cpp@9dd6e3db3`):** Ported PR `#33149` CDNA UE4M3 `v_ldexp_f32` into `common.cuh:894` (`0/256` bit mismatches, `8,503`-kernel diff `0` changes/`0` spills); inside WPR `vec_dot_nvfp4_q8_1_cdna2_half/_half_g4`, `v_ldexp_f32` saves 1–4 VGPRs at `0` occ gain (already max `Occ=8`) but regresses MI210 `n=1` decode by **`-7.50%`** (`36.15 -> 38.86 us`, `116/116` NVFP4 TBO PASS both arms). Verdict: keep `common.cuh` port + **keep WPR `cdna2_fast`**; archived `#33359` in `data/2026-12-24/gh_issue_33359*.json`.
+- **KS-G5 (HIP-CDNA2-MMQ-STREAMK-AND-IQ4NL-1) → `[x]`, both arms DROP for default promotion (levers stay default-OFF):** `test-backend-ops` 0 failures (`1087/1087` + `16/16`); Arm 1 `GGML_HIP_MMQ_CDNA_NO_STREAMK` Qwen4 pp512 `+0.14%`, d4096 pp `+0.66%` (<`+3%` gate); Arm 2 `GGML_HIP_MMQ_IQ4_NL` IQ4_NL MUL_MAT n=512 `+6.71%`, n=4 `-6.09%`, flat on Qwen4-Q4_K_M. Data: `data/2026-12-24/HIP-CDNA2-MMQ-STREAMK-AND-IQ4NL-1.json`.
+- **KS-G4 (SPEC-NS-ROLLBACK-AND-PADBLOCK-DET-1) → stays `[ ]` OPEN:** MI210 Qwen4-35B-A3B `--ns-selftest` OK; `rollback_seq_rm_np4` exact (diff=0); `--mutate-skip-snapshot` negative control caught (diff=0.409); `test-recurrent-state-rollback` `160/160` W=1..8. Fork/partial-restore GDN diff=1.22 attributed to hardcoded `cp.kv_unified=true` on Qwen4 QSA. Open only for `:8070`/`:8074` c_W headroom receipt after production restore. Data: `data/2026-12-24/SPEC-NS-ROLLBACK-AND-PADBLOCK-DET-1-MI210.json`.
+
 - **T1907 (`numeric_trial`, `think_harder`, Tier 2, `505q`, `epyc-orchestrator@413dc437f` + `DM-LoRA v2`) — TIES ALL-TIME T2 CHAMPION (`335/505 = 66.34%`, `AUROC=0.9284`, `ECE=0.0603`):**
   - `q=2.0000`, `rel=0.9900` (`5/500` err), `wall=153.57m`, `task_rate=195.36 q/h`, `goodput=130.24 qph`, `agg_speed=51.49 t/s`, `tok/solved=1463`, `dm_cov=79.8%`.
   - Paired `505/505`: ties all-time T2 raw champion `T1880` (`335/505`, `+28/-28`), beats `T1896` (`+2`), `T1889` (`+4`), and confounded `T1904` (`+11`).
