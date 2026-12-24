@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T10:23:54Z",
-  "head_sha": "551370b57e47561333bc6e6a7a4cf74fe2354844",
+  "generated_at": "2026-12-24T10:27:30Z",
+  "head_sha": "4875985ef8dc924a5e8161b5e7d4541c08af1aab",
   "inflow_summary": {
-    "churn_48h": 31,
-    "churn_7d": 123,
+    "churn_48h": 36,
+    "churn_7d": 128,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 28,
+      "ticked": 33,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 96,
+      "ticked": 101,
       "transferred_folded": 0
     },
-    "closed_48h": 28,
-    "closed_7d": 96,
+    "closed_48h": 33,
+    "closed_7d": 101,
     "followup_48h": 1,
     "followup_7d": 4,
     "intake_48h": 52,
@@ -546,18 +546,18 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "actionable_open": 3,
-      "age_days": 1,
+      "actionable_open": 2,
+      "age_days": 0,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 167,
-      "closed_in_file": 28,
-      "dispatchable": 25,
+      "closed": 168,
+      "closed_in_file": 29,
+      "dispatchable": 24,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 3,
+        "actionable": 2,
         "dep_blocked": 2,
         "inference_gated": 14,
         "operator_gated": 7
@@ -566,29 +566,38 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 6,
+        "churn_48h": 3,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 5,
+        "closed_48h": 2,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 6,
         "open_followup_backed": 19,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "MEM-MEMAP-NSI-EXEC-SELECTOR-1",
+            "kind": "ticked",
+            "sha": "4875985ef8dc924a5e8161b5e7d4541c08af1aab",
+            "text": "[non-inference] Extend swm_lite.py, SkillBank, and muse_engram_cmd_recall.py with a default-OFF \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -703,9 +712,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-23",
+      "last_advanced": "2026-12-24",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 26,
+      "open": 25,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -1122,7 +1131,7 @@
             "dest": null,
             "id": "SPEC-GDN-NEUMANN-SIM-AND-SPECULATORS-1",
             "kind": "ticked",
-            "sha": "551370b57e47561333bc6e6a7a4cf74fe2354844",
+            "sha": "324e43e8b34889ab0cd1c1fc943275e065b04654",
             "text": "[non-inference] Implement an FP32 CPU reference simulator comparing PASTree's inverse-free depth\u2026",
             "window_48h": true
           },
@@ -1235,50 +1244,59 @@
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 171,
-      "closed_in_file": 33,
-      "dispatchable": 28,
+      "closed": 172,
+      "closed_in_file": 34,
+      "dispatchable": 27,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 12,
         "inference_gated": 11,
-        "operator_gated": 5
+        "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_48h": 2,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 9,
+        "closed_48h": 2,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 7,
         "open_followup_backed": 20,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "QSA-FAKV-XLAYER-AND-MLI-SCREEN-1",
+            "kind": "ticked",
+            "sha": "4875985ef8dc924a5e8161b5e7d4541c08af1aab",
+            "text": "[non-inference] Run two 0-CU offline screens on already-retained captures before any Colab train\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
             "id": "KV-ATP-REF-CONTROLLER-AND-PROTOCOL-1",
             "kind": "ticked",
-            "sha": "551370b57e47561333bc6e6a7a4cf74fe2354844",
+            "sha": "324e43e8b34889ab0cd1c1fc943275e065b04654",
             "text": "[non-inference] Implement a faithful CPU reference Adaptive Top-p (ATP) KV eviction controller (\u2026",
             "window_48h": true
           },
@@ -1334,15 +1352,6 @@
             "kind": "removed_declined",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "[inference] (GPU) decisive AM vs EA (the original AM-DECISIVE-1 measurement, now with real AM). \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "LSA-YARN-512K",
-            "kind": "ticked",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "[inference] [non-inference then inference] model: Qwen3.8-27B Q8_0 under YaRN x2 (524,288 tokens\u2026",
             "window_48h": false
           }
         ],
@@ -1412,7 +1421,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 28,
+      "open": 27,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -1966,18 +1975,18 @@
       "track": "conversation stack (speech)"
     },
     {
-      "actionable_open": 2,
-      "age_days": 2,
+      "actionable_open": 1,
+      "age_days": 0,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 136,
-      "closed_in_file": 64,
-      "dispatchable": 14,
+      "closed": 137,
+      "closed_in_file": 65,
+      "dispatchable": 13,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 4,
         "inference_gated": 7,
         "operator_gated": 1
@@ -1986,29 +1995,38 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 5,
         "open_followup_backed": 5,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "KVQ-KEEPL0-FUNCAL-AND-KVTUNER-1",
+            "kind": "ticked",
+            "sha": "4875985ef8dc924a5e8161b5e7d4541c08af1aab",
+            "text": "[non-inference] Run an offline CPU functional-calibration sweep on LLAMA_DUMP_POST_ROPE_KQ_DIR c\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-22",
             "dest": null,
@@ -2091,9 +2109,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-22",
+      "last_advanced": "2026-12-24",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 14,
+      "open": 13,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -3120,18 +3138,18 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 6,
+      "actionable_open": 5,
       "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 220,
-      "closed_in_file": 35,
-      "dispatchable": 47,
+      "closed": 221,
+      "closed_in_file": 36,
+      "dispatchable": 46,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 6,
+        "actionable": 5,
         "dep_blocked": 6,
         "inference_gated": 23,
         "operator_gated": 12
@@ -3140,35 +3158,44 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 9,
+        "churn_48h": 3,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 8,
+        "closed_48h": 3,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 10,
         "open_followup_backed": 33,
-        "open_intake_backed": 14,
+        "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "ORCH-CARTA-PLAN-AND-AISIM-MATRIX-1",
+            "kind": "ticked",
+            "sha": "4875985ef8dc924a5e8161b5e7d4541c08af1aab",
+            "text": "[non-inference] Prototype CARTA's pending token-span compaction plan (token ranges, first edited\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
             "id": "ORCH-RAMPMETER-SALT-SESSION-GATE-1",
             "kind": "ticked",
-            "sha": "551370b57e47561333bc6e6a7a4cf74fe2354844",
+            "sha": "324e43e8b34889ab0cd1c1fc943275e065b04654",
             "text": "[non-inference] Build a default-OFF session-boundary admission controller and offline burst-repl\u2026",
             "window_48h": true
           },
@@ -3224,15 +3251,6 @@
             "kind": "ticked",
             "sha": "a96c6f5e2fd4c1eba868cc6959e2f67b4304d5e0",
             "text": "[non-inference] J5: Step 0 only: audit whether any live MemRL/SkillBank/AutoPilot component uses\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "SKILLBANK-ICSL-CAUSAL-PRUNE-GATE-1",
-            "kind": "ticked",
-            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
-            "text": "[non-inference] Building on landed `SKILLBANK-ICSL-PRUNE-COUNTERS-1` (`intake-4205`, `intake-420\u2026",
             "window_48h": false
           }
         ],
@@ -3298,7 +3316,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 47,
+      "open": 46,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -3849,18 +3867,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 5,
-      "age_days": 1,
+      "actionable_open": 4,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 382,
-      "closed_in_file": 102,
-      "dispatchable": 66,
+      "closed": 383,
+      "closed_in_file": 103,
+      "dispatchable": 65,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 5,
+        "actionable": 4,
         "dep_blocked": 7,
         "inference_gated": 42,
         "operator_gated": 13
@@ -3869,29 +3887,38 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 15,
+        "churn_48h": 6,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 14,
+        "closed_48h": 6,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 7,
         "intake_7d": 13,
         "open_followup_backed": 52,
-        "open_intake_backed": 15,
+        "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "HARN-DS41F-1214-RENDER-AND-INKLING-GRAMMAR-1",
+            "kind": "ticked",
+            "sha": "4875985ef8dc924a5e8161b5e7d4541c08af1aab",
+            "text": "[non-inference] Add a 20-conversation golden prompt-render diff comparing DeepSeek-V4.1-Flash-12\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -3953,15 +3980,6 @@
             "kind": "ticked",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "UFH-12-PROD-ADOPT (filed 2026-10-27, ws58; operator/owner decision, not run): [non-inference] de\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "UFH14-A5.",
-            "kind": "ticked",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "[non-inference] Phase A verdict: which fixes measurably change P(keep), wall time and prefill se\u2026",
             "window_48h": false
           }
         ],
@@ -4030,9 +4048,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-23",
+      "last_advanced": "2026-12-24",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 67,
+      "open": 66,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
