@@ -36,7 +36,7 @@ Bulk-First entry:
 - Every run starts in Regime A (`B0 -> B4`) via `bulk_planner.py`, with hard rung preemption.
 - Waves run through the Wave-33 batched-stack protocol (`bulk_wave_driver.py`).
 - `M5` marginal polish stays locked until `macro_exit_satisfied` and an operator opt-in.
-- Guide: [`bulk-kernel-optimization-runbook.md`](../../../docs/guides/bulk-kernel-optimization-runbook.md).
+- Guide: [`kernel-performance-runbook.md` §3](../../../docs/guides/kernel-performance-runbook.md#3-regime-a-bulk-macro-blitz-playbook-mandatory-entry) (Regime A Bulk Macro-Blitz).
 - Gates: `runbook_gates.yaml` `bulk_regime` (schema 1.2).
 
 ## Status (v1.1, 2026-12-14)

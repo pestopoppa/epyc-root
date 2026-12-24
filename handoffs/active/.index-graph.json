@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T11:58:52Z",
-  "head_sha": "67890abef26be781fdf865851712b5b4387a66df",
+  "generated_at": "2026-12-24T12:23:09Z",
+  "head_sha": "d8db44bb6cc91f06082316d7407145cbc8d62a66",
   "inflow_summary": {
-    "churn_48h": 30,
-    "churn_7d": 128,
+    "churn_48h": 31,
+    "churn_7d": 129,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 28,
+      "ticked": 29,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 101,
+      "ticked": 102,
       "transferred_folded": 0
     },
-    "closed_48h": 28,
-    "closed_7d": 101,
+    "closed_48h": 29,
+    "closed_7d": 102,
     "followup_48h": 1,
     "followup_7d": 4,
     "intake_48h": 39,
@@ -2491,22 +2491,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 12,
+        "churn_48h": 6,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 12,
+        "closed_48h": 6,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2514,6 +2514,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "COLAB-DRAFTPORT-QWEN4-PILOT-1",
+            "kind": "ticked",
+            "sha": "6a8bd6a88af9de7f772776c618e70afd8ca36d44",
+            "text": "[non-inference] Execute a bounded 0.5-2 G4-h (~7-30 CU, <1.5% of 2,032.77 CU balance) Colab Blac\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2575,15 +2584,6 @@
             "kind": "ticked",
             "sha": "2aecdf30c9a5fa0c4ace5c07a609b346a70265b7",
             "text": "[non-inference] (operator-approved 2026-12-21, `intake-4398` / MFlashKV `arXiv:2612.09588v1`, ca\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1",
-            "kind": "ticked",
-            "sha": "676aa63df1a841ede64781a4a3a44a594b839230",
-            "text": "[non-inference] Colab Ultra 20x Rank #2: Fit FlashHead-style cluster centroids for the Qwen4-35B\u2026",
             "window_48h": false
           }
         ],

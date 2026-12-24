@@ -17,3 +17,4 @@
   - Verification is zero-GPU / offline only.
   - The live Stage 5 unattended run under Bulk-First v1.2 awaits the next incoming model.
   - Frozen production stores remain untouched.
+- **Same-day consolidation (2026-12-24):** the standalone Bulk-First runbook was folded into the single canonical `docs/guides/kernel-performance-runbook.md` v1.2 (Regime A = §3) and removed; skill files, `runbook_gates.yaml` and the AKX Dec 24 note now point there.

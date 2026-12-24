@@ -1,43 +1,53 @@
-# Kernel performance runbook for a new model (v1.2)
+# Kernel performance runbook for a new model (v1.2, consolidated)
 
-> **Status: v1.2 UPDATED 2026-12-24.** The front door is now **Regime A (Bulk-First Macro-Blitz)** in
-> [`bulk-kernel-optimization-runbook.md`](./bulk-kernel-optimization-runbook.md). It is mandatory: run `B0 -> B4`
-> before any marginal iteration (`M5`). `M5` stays locked until the Macro-to-Micro Exit Gate passes and the operator
-> opts in.
+> **Status: v1.2 UPDATED 2026-12-24 — single canonical SSOT.** The former standalone Bulk-First runbook
+> (Regime A v1.0, adopted 2026-12-24) is folded into §3 of this file; there is no second runbook. Every run enters
+> **Regime A (Bulk-First Macro-Blitz, `B0 -> B4`, §3)** first. It is mandatory before any marginal iteration
+> (`M5`). `M5` stays locked until the Macro-to-Micro Exit Gate (§3.3) passes **and** the operator opts in.
 >
-> Builds on:
-> - `V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1`: llama `aa4f5884e`, `339` levers.
-> - The Dec 14–24 `AKX` gate suite: `gfx90a_hazard_gate`, `noisy_incumbent_receipt_check`,
->   `runbook_canary_abba_audit`, `megaverify_hip_contracts`, `evaluator/correctness`.
->
-> No benchmarks were run for this revision. Historical v1.1 and v1.0 status follows unchanged.
+> **Governance:**
+> - Frozen production stores (`/mnt/raid0/llm/kernels/production/`) are never touched. Freeze and promotion
+>   belong to `kernel-promotion`; production is frozen per
+>   [`kernel-freeze-runbook.md`](../reference/kernel-freeze-runbook.md).
+> - `op-ak-hold` on the retired continuous search loop (`autokernel/loop/`) stays intact. Bulk campaigns are
+>   **bounded**, granted windows. They use region-lock and slim rowflow for compute mutual exclusion and
+>   `loop.autonomous_loop_enabled: false`. This runbook does not release the hold.
+> - Builds on / integrates with:
+>   - `v14` lever registry `V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1` (llama `aa4f5884e`, `339` levers; EIR
+>     `a6f277c91`). Experimental fold: llama `398afd226`.
+>   - `epyc-inference-research/scripts/kernel_rnd/runbook/` (v1.1 Stage 3 CLIs `ccc60c5ba`: `check-capabilities`,
+>     fail-closed `attest-fold`).
+>   - The Dec 14–24 `AKX` gate suite (§3.2 Stage 1): `gfx90a_hazard_gate`, `noisy_incumbent_receipt_check`,
+>     `runbook_canary_abba_audit`, `megaverify_hip_contracts`, `evaluator/correctness`.
+> - Tool status: **Wave 2 LIVE** at `epyc-inference-research` `origin/main` @ `8a6645d54`:
+>   `scripts/kernel_rnd/runbook/bulk_planner.py`, `scripts/kernel_rnd/runbook/bulk_wave_driver.py`, and
+>   `tests/test_runbook_bulk_planner_and_driver.py` (69 new tests; `179 passed, 1 skipped`; `ruff` clean).
+>   A missing tool is still `BLOCKED`; never substitute a hand-made verdict.
+> - No benchmarks were run for the v1.2 revision or this consolidation.
 >
 > **v1.1 status: UPDATED 2026-12-14** — distils the Dec 7–14 sprints (blueprint: 4 read-only cross-family audits;
 > no benchmarks run for this revision). Host is now **dual MI210** (§2.1). Standing champion:
 > `production-consolidated-v13.1@b50185a54`. The Dec 7 Stage 4a branch (`1c5e60a4d`) was never folded into v13.1
 > (merge base `7c367be77`); Stage 4a is being forward-ported onto `experimental/s4a-v13p1-lever-registry-20261214`.
-> Until that branch passes the G0 branch capability preflight (§4), registry/witness/ddmin steps are `BLOCKED` on
+> Until that branch passes the G0 branch capability preflight (§5), registry/witness/ddmin steps are `BLOCKED` on
 > any v13.1-derived branch. Stage 5 (prospective Iteration 1 run) is still next. New v1.1 lever families and rules
 > are `ADVISORY_ONLY` Iteration-1 priors unless marked hard. Landed: Wave 1 `epyc-root` runbook/skill/gates
-> (this tree); Wave 2 `epyc-inference-research` `origin/main` @ `8a6645d54` LIVE (`bulk_planner.py`, `bulk_wave_driver.py`,
-> `179 passed, 1 skipped`, `ruff` clean; builds on v1.1 Stage 3 CLIs `ccc60c5ba`: `check-capabilities`,
-> fail-closed `attest-fold`); Wave 3 `llama.cpp-experimental` local branch
-> `experimental/s4a-v13p1-lever-registry-20261214` @ `f5fc9294f` off `production-consolidated-v13.1@b50185a54`
-> (static gates only; no live GPU/CPU smoke yet). Historical v1.0 status follows unchanged.
+> (this tree); Wave 2 `epyc-inference-research` `origin/main` @ `8a6645d54` LIVE (see above); Wave 3
+> `llama.cpp-experimental` local branch `experimental/s4a-v13p1-lever-registry-20261214` @ `f5fc9294f` off
+> `production-consolidated-v13.1@b50185a54` (static gates only; no live GPU/CPU smoke yet).
 >
-> **v1.0 status: CALIBRATED 2026-12-06; Stage 3 Tier-2 + Stage 4b live-hardware validation DONE 2026-12-07.** Stage 1–2 replay done; Stage 3 Tier-1 (zero-GPU real-data validation,
-> `epyc-inference-research` `e985656c9`), Stage 4a (generic matcher, geometry-keyed motifs, 14-lever wiring,
-> `llama.cpp-experimental` `1c5e60a4d`), and Stage 3 Tier-2 + Stage 4b (live MI210 + EPYC 48T validation, `epyc-inference-research`
-> `origin/main` `25dbc41c9`) are DONE. Stage 5 (Iteration 1 live unattended run on the next new model) is next.
-> Production is frozen per
-> [`kernel-freeze-runbook.md`](../reference/kernel-freeze-runbook.md); `op-ak-hold` is intact.
+> **v1.0 status: CALIBRATED 2026-12-06; Stage 3 Tier-2 + Stage 4b live-hardware validation DONE 2026-12-07.**
+> Stage 1–2 replay done; Stage 3 Tier-1 (zero-GPU real-data validation, `epyc-inference-research` `e985656c9`),
+> Stage 4a (generic matcher, geometry-keyed motifs, 14-lever wiring, `llama.cpp-experimental` `1c5e60a4d`), and
+> Stage 3 Tier-2 + Stage 4b (live MI210 + EPYC 48T validation, `epyc-inference-research` `origin/main`
+> `25dbc41c9`) are DONE. Stage 5 (Iteration 1 live unattended run on the next new model) is next.
 > Calibration receipt: `repos/epyc-inference-research/data/kernel-runbook-calibration-20261206/stage2_calibration_receipt_20261206.json`
 > (ledger: 6,998 rows, 2,931 evaluated local optimisations, SHA-256 `830863d5702e...` in receipt).
 >
 > "Calibrated" means replayed against history. No predictor has been tested prospectively: no historical
 > row recorded a `target_effect` (n=0).
 
-## 1. Purpose and two-iteration architecture
+## 1. Purpose, two-regime architecture, and empirical Pareto basis
 
 Bring a model entering the rotation close to the best speed this host can give it, in a fixed budget,
 by measuring first and building only what the profile supports.
@@ -50,15 +60,50 @@ by measuring first and building only what the profile supports.
 Decision telemetry per candidate: lever class, profile evidence, `target_effect`, gate reached, verdict,
 measured effect, wall time, model tier used.
 
-**Two-regime entry (v1.2):**
-- Every run enters **Regime A** (`B0 -> B4`) in
-  [`bulk-kernel-optimization-runbook.md`](./bulk-kernel-optimization-runbook.md) §2–§3, with hard rung preemption.
-- This runbook's phases and gates are the per-candidate machinery inside each bulk wave.
-- **Regime B** (`M5` marginal polish) is opt-in only, after the exit gate passes.
+### 1.1 Two regimes
 
-## 2. Roofline, active bytes and gap budget
+| Regime | Rungs | Entry | Exit |
+|---|---|---|---|
+| **A — Bulk Macro-Blitz** | `B0 -> B4` | **Mandatory** for every new or under-tuned model or quant | Macro-to-Micro Exit Gate (§3.3) passes |
+| **B — Marginal Polish** | `M5` | **Hard-locked** until `macro_exit_satisfied == true` **and** an explicit operator opt-in | `M5` breaker (§3.3), or fold |
 
-### 2.1 Ceilings (single-MI210 unless stated)
+Flow:
+1. Phase 0: capability, GGUF, topology and baseline X-ray (30 min, no authoring).
+2. Run `B0`, repeating until `B0` is clean.
+3. Run `B1`.
+4. Run the highest-`BPS` wave in `B2`, `B3` or `B4`.
+5. Re-profile (§3.2 Stage 4), then evaluate the exit gate. If it is not satisfied, go back to step 4.
+6. Once the exit gate passes, either fold (`attest-fold`) or, with operator opt-in, run `M5` and then fold.
+
+The gates and phases in §5–§6 are the per-candidate machinery inside each bulk wave.
+
+### 1.2 Empirical Pareto basis
+
+Source: the `6,998`-row ledger `kernel_attempt_ledger_v1.jsonl`, which has `2,826` evaluated `LOCAL_OPT` rows,
+`176` numeric KEEPs and `895` numeric DROPs, plus the Dec 4–24 campaigns.
+
+| Tier (`measured_pct`) | Numeric KEEPs | Share of cum. log-gain | Numeric DROPs | Keep rate |
+|---|---:|---:|---:|---:|
+| T1 step-function `>= +25%` | 41 | 90.6% | 0 | 100% |
+| T2 major bulk `+10..+24.9%` | 14 | 4.0% | 0 | 100% |
+| T3 medium `+3..+9.9%` | 38 | 3.4% | 6 | 86.4% |
+| T4 marginal `< +3%` | 83 | **2.0%** | **889 (99.3%)** | 8.5% |
+
+- **`>= +10%` moves drove 94.6% of cumulative log-gain** across the 176 numeric KEEPs.
+- **`< +3%` tweaks drove 2.0% of gain and 99.3% of numeric DROPs (`889/895`).** `G1` and `G3` together
+  produced about 63% of the drop volume.
+
+**Caveats:**
+- Only `176/832` KEEPs carry a numeric effect.
+- `74` Dec 4 git rows include `10×+` outliers that inflate the T1 share.
+- Failed big hypotheses mostly drop before E2E (`HYPOTHESIS_REJECTED`, `SPILL_BUILD`) or measure `<= 0%`, so
+  they are under-represented in the numeric DROP column.
+
+These are retrospective priors, not prospective measurements. The qualitative split survives outlier removal.
+
+## 2. Roofline, active bytes, and gap budget
+
+### 2.1 Ceilings and dual-MI210 / Cool-48T topology (single-MI210 unless stated)
 
 | Ceiling | Single MI210 | Use |
 |---|---|---|
@@ -92,7 +137,7 @@ and keep rates do not transfer.
 DIMMs 9–22 °C cooler than Nodes 0/1, `41d98b57a`); keep light services on `0-47`; log per-cell DIMM temps.
 Never compare the legacy Node-1 crown (`--interleave=1,2,3`) with cool-48T numbers.
 
-### 2.2 Active bytes
+### 2.2 Per-resource and real-text (`C8`) active bytes
 
 `M_step(T, C)` = bytes actually read in one decode step with `T` concurrent sequences at context depth `C`:
 touched weights (shared across `T`; for MoE, the union of selected experts) plus KV read per sequence at
@@ -107,7 +152,7 @@ MCT2 (`--moe-cache-mib`) banks at their padded size (`ggml_backend_buft_get_allo
   20.97 GB for synthetic `llama-bench` prompts. Calibrate MoE `M_step` on real text only.
 - **Speculative decode:** state bytes per *emitted* token (accepted + bonus), not per verify step.
 
-### 2.3 Non-overlapping gap budget
+### 2.3 Critical-path non-overlapping gap budget (`rocprofv3` / `pathrow`)
 
 Each microsecond of a step is assigned to exactly one bucket: kernel at bandwidth, kernel below bandwidth,
 launch overhead, host bubble (GPU idle), copies, synchronisation.
@@ -119,6 +164,9 @@ launch overhead, host bubble (GPU idle), copies, synchronisation.
 - **CPU:** `pathrow` attribution must reconcile to measured step time within 3%.
 - **Intra-kernel stalls:** the zero-LDS `s_memrealtime` probe (`f4c6f663e`) is compile-only so far; keep
   `AKX_WAVE64_PROBE_ENABLE=0` in release and timing builds.
+
+The gap budget also feeds the bulk machinery: `gap_budget.detect_fallback_kernels` and `check_graph_reuse`
+drive `B0` triggers (§3.1), and the `BPS` gain cap (§3.3) uses its critical-path shares.
 
 ### 2.4 Two-tier target
 
@@ -136,13 +184,192 @@ launch overhead, host bubble (GPU idle), copies, synchronisation.
 The CUDA bands behind `alpha` (dense 70–80%, MoE 60–72%, long FA 75–85%) are assumptions, not local
 measurements, and n is 1–3. Treat `alpha` as a rough prior.
 
-## 3. Lever catalogue and skip rules
+## 3. Regime A: Bulk Macro-Blitz playbook (mandatory entry)
+
+Agents and AutoKernel controllers start here. Lever IDs (`G*`, `C*`, `H*`) refer to §4.
+
+### 3.1 Five-rung bulk ROI ladder (B0–B4) and hard rung preemption
+
+**Hard Rung Preemption (machine-enforced):** never schedule rung `k+1` while rung `k` has an open candidate
+with `expected_e2e_gain >= 5%` (for `B0`/`B1`) or `>= 10%` (for `B2`/`B3`). `B0` blocks everything. Each
+trigger is a machine-detectable signature that takes 60 s or less to check.
+
+#### B0 — Build flags, topology and silent-fallback elimination (`2×–16×`, 15–90 min)
+
+| Trigger | Check | Action |
+|---|---|---|
+| Kernel matching `oracle\|generic\|fallback\|dense_fallback` above 1.0% GPU share | `gap_budget.detect_fallback_kernels(rocprofv3_csv)` | Fix dispatch predicate or add the missing quant/shape case first (EXL3 K=5 oracle `16.2×`) |
+| FA unique KV BW below 15% of `B_sust`, or `k->type != v->type` refusal counter above 0 | `rocprofv3 --stats` + dispatch witness | Fix ladder ordering and the asymmetric KV predicate (`gv7_rows` `2.02×`, `48822efca`) |
+| Missing canonical flags (`ROCWMMA_FATTN`, `CK_FMHA_HD256`, `IQK`, `LLGUIDANCE`) or registry capability | `phase_runner.py check-capabilities --repo TREE` (exit 2 = blocked) + `CMakeCache` diff | Clean rebuild with canonical flags before any measurement |
+| Requested transport differs from executed transport, or the NUMA/multi-GPU placement is suboptimal | Topology preflight + AR backend witness | Lock topology (`DP2`/layer/tensor, Cool-48T Nodes 2+3, verified AR) before benchmarking |
+| HIP graph disabled or unused, or a non-incremental host copy on unified KV | `rocprofv3` + `check_graph_reuse` | Fix graph capture or the config envelope before authoring kernels |
+
+#### B1 — Geometry-keyed family inheritance (`1.3×–3×`, 1 stacked wave)
+
+- **Trigger:** `g0_classifier.py --gguf MODEL` + a `ggml-canonical-match` dump show an existing `v14` family
+  whose shape/type guard misses the incoming `(D, K, H_k, H_v, E, quant, T)`, or a per-quant lag above 1.5×
+  vs `Q8_0`.
+- **Families:** `moe-norm-wsum`, `hc-mix-batched`, `gdn-sublayer`, `Q4_MF`, `Q4W40`, EXL3 wave64/MFMA,
+  `HIP-TABLE16`, `iqk` ZMM/VNNI, `C5` QSA.
+- **Action:**
+  1. Run one worker per disjoint family file and generalize the guards behind `ggml-lever-registry.def`.
+  2. Compile **once** and witness-screen all levers in one batch (§3.2 Stage 2).
+  3. Stack all winners in one compound ABBA (§3.2 Stage 3).
+
+#### B2 — Execution-model and algorithmic step-functions (`1.5×–4.5×`, 1–2 parallel waves)
+
+| Trigger (`m_step.py` + `gap_budget.py`) | Playbook |
+|---|---|
+| `agg_tp(np=4) / (4 × tp(np=1)) < 0.65`, or unbatched `T=2..8` ops above 10% share | Batched `T=2..8` blitz (`G4`) |
+| More than 400 launches per token, or launch + sync + gap above 12% of step | Sublayer mega-fusion (`G1-mega`, `C3`, `G11`) |
+| `M >= 3` reaches less than 35% of the 80 TF MFMA ceiling, or compressed quant runs below 50% of `Q8_0` | Transform folding and streaming MFMA (`G8`, `G12`, `C1`) |
+| Trig, LUT or `lm_head` hotspot above 8% share | Precision path and two-stage blitz (`G10`, `flashhead`) |
+
+#### B3 — Residency, KV and lifecycle (`1.2×–60×` serving, `2×–16×` capacity)
+
+| Trigger | Playbook |
+|---|---|
+| Host bubble plus dead copies above 10% of critical-path wall time | Zero-copy and host-stall blitz (`G5`, `C2`): `GRAPH_FAST_REUSE`, in-place cache reads, barrier elision |
+| VRAM above 85% of 64 GiB, or PCIe paging above 0 | Residency and bank-budget blitz (`G13`, `H4`): `LLAMA_PLE_PINNED`, `-ub 256` envelope, `MCT2` |
+| `returning_reuse == 0`, or KV BW below 30% at `d >= 64k` | KV-layout and lifecycle blitz (`G7`, `C5`, `H3`): head-major KV, `KPF-64`, `P15` |
+
+#### B4 — Novel-primitive 4-lane parallel blitz (only when `g0_classifier` flags unknown primitives)
+
+Each lane owns its files exclusively. A manifest that assigns the same path to two lanes is rejected.
+
+| Lane | Exclusive file ownership | Deliverable |
+|---|---|---|
+| **A** Attention / KV / sparse | `ggml-cuda/fattn*.cu`, `qsa-*.cu`, `ggml-cpu/ops.cpp` (FA block) | FA/QSA/MLA decode, gathered prefill, multi-seq isolation test |
+| **B** MoE / GEMV / GEMM / quant | `ggml-cuda/mmq*.cu`, `mmvq*.cu`, `exl3*.cu`, `ggml-cpu/iqk/*.cpp` | Batched MoE, streaming MFMA / folded quant, tile-boundary test |
+| **C** Recurrent / HC / norm / RoPE | `ggml-cuda/gdn-*.cu`, `*-hc-*.cu`, `norm.cu`, `rope.cu`, `ggml-cpu/hc-fuse-cpu.cpp` | Sublayer mega-fusion, `T=2..8` mix, FP32 state invariant |
+| **D** Host / graph / collectives / lifecycle | `ggml-cuda.cu` (graph/dispatch), `llama-graph.cpp`, `llama-kv-cache*.cpp`, `server-context.cpp` | Graph reuse, zero-copy residency, AR transport, KPF/P15 |
+
+### 3.2 Wave-33 four-stage bulk execution engine (every `B1`–`B4` wave)
+
+In Regime A, the §5 gates run as this batched-stack protocol rather than one candidate at a time.
+
+#### Stage 1 — Parallel disjoint authoring and the 7-gate offline pack (0 bench minutes)
+
+Each lane works in its own worktree off the candidate base, and every toggle is registered in
+`ggml/src/ggml-lever-registry.def`. All 7 gates must pass before the lane touches shared hardware.
+
+| # | Gate | Pass | Provenance |
+|---|---|---|---|
+| 1 | `phase_runner.py check-capabilities` + `lint_lever_sprawl.py` (`--diff` and `--whole-tree --baseline-json`) | `READY`, `rc=0` | `ccc60c5ba`, `aa4f5884e` |
+| 2 | `check_hip_kernel_resources.py`, fanned out over **every includer TU** of each edited `.cuh`/`.h` | 0 new spills, 0 scratch, 0 dynamic stack | `a7c6140b4` |
+| 3 | EIR `scripts/analysis/gfx90a_hazard_gate.py` (`audit(disassembly)`) | 0 MFMA/SDWA/wait-counter hazards | `51c3902f1` |
+| 4 | Root `scripts/autokernel/reciprocal_source_preflight.py --wave64` (CUDA ports) | clean | `1b5eccc48` |
+| 5 | Root `scripts/autokernel/megaverify_hip_contracts.py` (`verify(Kernel)`) + EIR `scripts/analysis/akx_lachesis_litmus_and_sentryward.py` (`verify_litmus` where applicable) | all fixtures pass | `ea7916f34`; EIR `d5d6a6bdc` |
+| 6 | Root `scripts/autokernel/runbook_canary_abba_audit.py`: poisoned `M ∈ {bm-1, bm, bm+1, 2·bm-1}`, NaN/`0xa5` | `validate_poison` + `validate_canaries` pass | `a2b837dfd` |
+| 7 | EIR `scripts/kernel_rnd/autokernel/evaluator/correctness.py` (`evaluate_t0`, NaN/Inf/scale-aware) | fail-closed on any mismatch | `7ab857e35` |
+
+#### Stage 2 — Single-build batched witness and KLD screen
+
+1. Merge the offline-passing lanes into **one** binary: 1 compile, not N.
+2. Run `scripts/autokernel/run_p8_canaries.py --binary BIN --receipt JSON [--backend ROCm0]`.
+3. Run targeted `test-backend-ops`, including the asymmetric `q8_0/q4_0` pairs.
+4. Run a per-lever toggle screen on the same binary with `GGML_LEVER_OVERRIDE` and `GGML_LEVER_WITNESS=<json>`.
+   Each lever must meet all of these:
+   - `fired_count > 0`
+   - `fallback_share <= 1.0%`
+   - graph-reuse drop `<= 5%`, unless the work saved exceeds the drop
+   - `-ub 8` KLD `PASS`
+   - `vram_delta_gib` within budget
+   - an untargeted-model zero-KLD canary passes, for any dispatch-ladder change
+5. Turn off any lever that fails, using `GGML_LEVER_OVERRIDE=disable=<ids>`. Do not revert or rebuild.
+
+#### Stage 3 — Compound stacked ABBA, noisy-incumbent check and `ddmin`/`LOO`
+
+1. Turn on every lever that passed Stage 2 together, as one stack.
+2. Run a thermally gated paired ABBA (thresholds in §5.3):
+   - MI210: HBM `<= 72 °C` at start; void any cell at `>= 90 °C`.
+   - EPYC: Cool-48T Nodes 2+3 with DIMMs below 80 °C.
+   - MoE: real-text `C8` calibration (§2.2).
+3. Check the receipt with `scripts/kernel_rnd/autokernel/noisy_incumbent_receipt_check.py RECEIPT` (exit 0 pass,
+   1 warn, 2 reject; `81d46af6b`; full review in §5.6). It requires:
+   - a same-window alternating A/A floor of at least 2 pairs
+   - hash-pinned parameters
+   - candidate delta and CI beyond the floor
+4. Branch on the result:
+   - **Pass** (`net_gain >= target_effect` and every G4 cell `>= 0.995×`): keep the whole stack. For stacks of
+     4 or more levers, run `ddmin_bisect.loo_performance_screen` via `GGML_LEVER_OVERRIDE=disable=<k>` and prune
+     free-riders at `<= 0%`.
+   - **Fail, or any cell below `0.995×`:** run `ddmin_bisect.py` over `GGML_LEVER_OVERRIDE` (`O(log N)` trials,
+     **0 rebuilds**). Apply a shape-guard fix within 45 min or drop the lever, then re-certify (regression
+     ladder, §5.5).
+
+#### Stage 4 — Closed-loop 60 s re-profile and re-rank
+
+After any jump of `>= 15%`:
+1. Capture a fresh 60 s `rocprofv3`/`pathrow` profile.
+2. Recompute `m_step` and `gap_budget`, keeping clean graph-on wall time separate from instrumented attribution.
+3. Re-rank `BPS` (§3.3).
+4. Re-evaluate the exit gate (§3.3).
+
+### 3.3 Bulk Priority Score (BPS), Macro-to-Micro Exit Gate, and `M5` circuit breaker
+
+**Bulk Priority Score:**
+
+```
+BPS(c) = expected_e2e_gain_pct(c) × W_regime(c) × P_rung(rung) / (est_eng_hours(c) + 2 × est_hw_hours(c))
+```
+
+- `expected_e2e_gain_pct` is capped at `affected_critical_path_share_pct × max_theoretical_speedup_fraction`,
+  taken from the latest `gap_budget`. A microbench number with no serving share is rejected.
+- `W_regime` values:
+  - `1.5`: concurrent `np=4/8`, long-context `d >= 64k`, or the primary production lane
+  - `1.0`: `np=1` short
+  - `0.5`: secondary or opt-in
+- `P_rung` values: `B0 0.95`, `B1 0.80`, `B2 0.55`, `B3 0.65`, `B4 0.40`, `M5 0.10`.
+- Hardware hours are weighted 2×, so scarce MI210 and Cool-48T time is penalized.
+
+**Hard Macro-to-Micro Exit Gate (all 4 must hold):**
+
+| # | Criterion | Threshold |
+|---|---|---|
+| 1 | Zero silent fallbacks | `fallback_share <= 1.0%` in every target cell (`np=1, 4/8`; `d=1k, 32k, 128k/256k/1M`) |
+| 2 | Roofline attainment | within `10%` of the tuned same-host peer, **or** `>= 75%` `B_sust` (BW-bound) / `>= 65%` of `80 TF` (compute-bound); **and** `np=4` scaling efficiency `>= 65%` |
+| 3 | Low overhead | `t_host_bubble_us + t_copy_recomp_us <= 8%` of critical-path wall time **and** HIP graph reuse `>= 95%` |
+| 4 | Diminishing returns | top unattempted `B0–B4` candidate `expected_e2e_gain < 5%`, **or** 2 consecutive bulk waves net `< 5%` combined |
+
+Pass: `macro_exit_satisfied = true` and verdict `BULK_OPTIMAL`. Then fold (§6.3), or run `M5` with operator opt-in.
+
+**`M5` circuit breaker (Regime B, opt-in only):**
+- Budget: `<= 2 h` hardware wall time and `<= 20` evaluated candidates.
+- Halt a lever family (`G1`, `G2`, `G3`, …) after **8 consecutive `< 3%` attempts with 0 KEEPs**.
+- Every marginal keep needs `noisy_incumbent_receipt_check.py` `rc=0`.
+
+### 3.4 Programmable CLI driver contract (Wave 2 LIVE `8a6645d54`, EIR `scripts/kernel_rnd/runbook/`)
+
+```
+bulk_planner.py      (g0_classifier + m_step + gap_budget[detect_fallback_kernels, check_graph_reuse]
+                      + optional canonical-match JSON)
+   -> epyc.runbook.bulk_wave_manifest.v1  {rung, bps_score, lane A/B/C/D, rung_lock, macro_exit_gate,
+                                           macro_exit_satisfied}
+bulk_wave_driver.py  (Stage 1 offline pack -> Stage 2 batched witness/KLD -> Stage 3 ABBA + noisy-incumbent
+                      -> ddmin_bisect | loo_performance_screen)
+   -> epyc.runbook.bulk_wave_receipt.v1   {tree/artifact/workload identities, per-gate receipts, kept/dropped
+                                           levers}
+phase_runner.py attest-fold  (fail-closed fold attestation, §6.3)
+```
+
+Rules the driver enforces:
+- Rung preemption (§3.1).
+- Disjoint lanes: a manifest with overlapping lane file ownership is rejected.
+- `M5` lock: `M5` is refused unless `macro_exit_satisfied == true` and `operator_opt_in == true`.
+- `phase_runner` journaling on every attempt: `record-attempt` with mandatory `target_effect`, `record-phase`,
+  and `check-stop`.
+
+If a driver is missing from a checkout, run the same stages by hand with the CLIs named in §3.2; a missing gate
+tool is `BLOCKED`, never a hand-made verdict.
+
+## 4. Lever catalogue and skip rules
 
 Keep rate = adjudicated keeps / evaluated rows. **Train** = Jul–Dec 3; **holdout** = Dec 4–6. Median = median
 measured gain among keeps. The holdout is skewed toward keeps (champion commits survive, drops often leave
 no commit), and large CPU medians are op-level ratios. Do not read any of these as expected end-to-end gain.
 
-### 3.1 MI210
+### 4.1 MI210
 
 | ID | Lever | Train keep (n), median | Holdout keep (n), median |
 |---|---|---|---|
@@ -154,7 +381,7 @@ no commit), and large CPU medians are op-level ratios. Do not read any of these 
 | G6 | hoist / cache recomputation | 7% (17), n/a | 100% (9), 65.2% |
 | G7 | long-context FA / KV layout | 26% (58), 2.0% | 83% (13), 7.2% |
 
-### 3.2 EPYC
+### 4.2 EPYC
 
 | ID | Lever | Train pre-E22 keep (n), median | Train post-E22 keep (n) | Holdout post-E22 keep (n), median |
 |---|---|---|---|---|
@@ -165,7 +392,7 @@ no commit), and large CPU medians are op-level ratios. Do not read any of these 
 | C5 | CPU FA, split KV, top-k, long ctx | 0% (9), n/a | 36% (15) | 94% (16), 315% |
 | C6 | speculative decode / verify | 38% (12), 0.9% | 27% (11) | 81% (19), 505% |
 
-### 3.3 Hybrid
+### 4.3 Hybrid
 
 | ID | Lever | Train keep (n) | Holdout keep (n), median |
 |---|---|---|---|
@@ -173,7 +400,7 @@ no commit), and large CPU medians are op-level ratios. Do not read any of these 
 | H2 | host/device transfer, zero copy | none | 100% (6), 34% |
 | H3 | slots, ubatch, KV unification, rollback | 100% (3) | 100% (10, CPU rows), 700% |
 
-### 3.3a New families (v1.1, `ADVISORY_ONLY` Iteration-1 priors; no keep rates yet)
+### 4.4 v1.1 advisory families (`ADVISORY_ONLY` Iteration-1 priors; no keep rates yet)
 
 | ID | Lever | Dec 7–14 evidence and constraints |
 |---|---|---|
@@ -185,11 +412,13 @@ no commit), and large CPU medians are op-level ratios. Do not read any of these 
 | G13 | host-mapped / zero-copy weight residency | `LLAMA_PLE_PINNED=1` −10.73 GiB VRAM, bit-exact (`079088017`) |
 | H4 | dual-MI210 (DP2 / layer / `-sm tensor` / sharded MoE) | DP2 first for throughput (+25–30%, `b703a9541`); HIP internal AllReduce over RCCL-SHM (`9300776de`); `-sm tensor` wins prefill (2.47×, `3160d1240`), layer split wins DS41F stability; never judge MoE cache by hit rate alone |
 
+`G9` is operationalised as rung `B0` (§3.1); `G8`/`G10`–`G12` map to `B2`, `G13`/`H4` to `B3`.
+
 **C5/C3 refinements:** `CPU-QSA-ELIDE-ASYM-1` (`92cc6bbc2`, 3,888/3,888); `#33664` tiled quant-KV FA (`59f58fe0a`)
 must be compared against the default IQK arm, not `iqk0`; `kshift` H2/H3 Hadamard fix (`f810599a6`); `K31A`
 compact positions (`1b25fd07c`, hybrid HTTP 400 guard).
 
-### 3.4 Skip / prune rules
+### 4.5 Skip / prune rules
 
 1. **HBM saturation:** a kernel already near `B_sust` is not worth speeding up. **Exempt:** levers that
    eliminate work (fewer bytes, fewer launches, elided copies, caching).
@@ -227,20 +456,13 @@ true prospective calibration begins in Iteration 1.
 **Mandatory:** log `target_effect` (predicted fraction of step time, with its basis) **before** the build.
 A candidate without it does not build.
 
-## 4. Five-gate cost-escalating funnel
+## 5. Five-gate funnel (G0–G4b), correctness, and regression ladder
 
-> **v1.2:** In Regime A, the gates run as the **Wave-33 batched-stack protocol**
-> ([bulk runbook §4](./bulk-kernel-optimization-runbook.md#4-wave-33-bulk-execution-engine-every-b1b4-wave)):
-> 1. Disjoint lanes pass a 7-gate offline pack.
-> 2. One build is screened with batched `GGML_LEVER_OVERRIDE`/`GGML_LEVER_WITNESS` and `-ub 8` KLD.
-> 3. A compound stacked ABBA runs, checked by `noisy_incumbent_receipt_check.py`.
-> 4. On failure, `ddmin_bisect` isolates the culprit (0 rebuilds). On a pass with 4 or more levers, a LOO screen
->    prunes free-riders.
->
-> Bulk ends only at the **Macro-to-Micro Exit Gate**
-> ([bulk §5.2](./bulk-kernel-optimization-runbook.md#52-hard-macro-to-micro-exit-gate-all-4-must-hold)). `M5` is
-> capped at 2 h of hardware time and 20 candidates, and a family halts after **8 consecutive `< 3%` attempts with 0
-> KEEPs**.
+In Regime A these gates are executed in batch by the Wave-33 engine (§3.2): Stage 1 covers G0–G2 and the
+offline part of G3, Stage 2 the batched G3 screen, Stage 3 G4a/G4b. In Regime B (`M5`) they run per candidate.
+(Gate IDs G0–G4 are distinct from MI210 lever IDs G1–G7.)
+
+### 5.1 Gate table
 
 | Gate | Check | Fails on |
 |---|---|---|
@@ -252,8 +474,9 @@ A candidate without it does not build.
 | G4b | capability-based matrix and correctness | regression ladder below |
 
 **G0 branch capability preflight.** Before Phase 3, confirm `ggml/src/ggml-lever-registry.def`,
-`ggml/src/ggml-canonical-match.cpp` and `GGML_LEVER_WITNESS` exist (and fire) on the champion-derived branch.
-Attest topology: HIP ordinal, PCI BDF, NUMA node, split mode (§2.1).
+`ggml/src/ggml-canonical-match.cpp` and `GGML_LEVER_WITNESS` exist (and fire) on the champion-derived branch
+(`phase_runner.py check-capabilities`, exit 2 = blocked). Attest topology: HIP ordinal, PCI BDF, NUMA node,
+split mode (§2.1).
 
 **G1 fallback inventory (Phase 1, before any authoring).** `rocprofv3 --kernel-trace --stats` on the real
 serving path; flag any kernel matching `oracle` / `generic` / `dense-fallback` above 1% share and verify the
@@ -262,6 +485,7 @@ executed attention/collective/quant route (never trust requested flags). CPU: ch
 
 **G2 static additions.**
 - **CDNA2 MFMA hazard gate** (hard): `hazard.py` on every MFMA TU; no inline asm mixing SDWA with MFMA (`48ed21a46`).
+  The Stage 1 form is `gfx90a_hazard_gate.py` (§3.2).
 - **Header-edit fan-out:** editing a shared `.cuh`/`.h` runs `check_hip_kernel_resources` on every includer TU (`a7c6140b4`).
 - **AKX Wave64 lexical preflight** for CUDA ports: `scripts/autokernel/reciprocal_source_preflight.py --wave64` (`1b5eccc48`).
 - **VGPR and graph-node/scratch reserve** for data-reuse and repool levers (`W32X-2tok` 250/256 VGPR → 1.61× slower; `561d81dd8`).
@@ -272,15 +496,11 @@ edit; `HIPBLAS_ATOMICS_NOT_ALLOWED` nondeterminism triage before blaming a kerne
 drift check; asymmetric K/V pair grid (`q8_0/q4_0`) plus FP32 GDN state invariant (`K5`); long-position FP64 RoPE
 oracle.
 
-**G4a/G4b thermal gates.** MI210: wait until HBM `<= 72 °C` before each cell, log `(hbm_c, junc_c, pwr_w, sclk_mhz)`
-per cell, void any cell reaching `>= 90 °C` or showing clock/power droop (94 °C caused −30..45% fake regressions).
-CPU: DIMMs `80 °C` is the fail-closed benchmark gate (stricter than the host `< 85 °C` safety policy).
-
-(Gate IDs G0–G4 are distinct from MI210 lever IDs G1–G7.)
-
 Historical `experiments.db` drops (n=1,502 evaluated drops): 41.9% (630/1,502) were caught before end-to-end
 (32.2% G2 compile/spill, 6.9% G0/G1 structural/design, 2.8% G3 correctness/TBO; recomputed from ledger
 refusal reasons). Of 881 measured end-to-end drops, 75.7% showed ≤0% effect.
+
+### 5.2 Depth rule and capability matrix
 
 **G4a depth rule.** For G7 and C5 (FA/KV) levers, also run **d=128k or the maximum that fits**. On isolated
 A/B pairs, d32k predicted the d64k sign 81–86% of the time (rho 0.77–0.87) but the d128k sign only 50%
@@ -295,13 +515,23 @@ eviction/reuse and `R==n_kv` fork holes); tensor/sharded-MoE runs must cross `k_
 levers run the KPF/P15/repool lifecycle (`fresh → repeat → reuse → save → erase → restore`, P15 pressure TTFT +
 peer p95 ITL, bounded repool graph-node reserve). State threads, np, context, metric and workload with every number.
 
-**Correctness, two tiers**
+### 5.3 Thermal gates (single source for all ABBA, G4a and G4b cells)
+
+MI210: wait until HBM `<= 72 °C` before each cell, log `(hbm_c, junc_c, pwr_w, sclk_mhz)` per cell, void any cell
+reaching `>= 90 °C` or showing clock/power droop (94 °C caused −30..45% fake regressions).
+CPU: run on Cool-48T Nodes 2+3 (§2.1); DIMMs `80 °C` is the fail-closed benchmark gate (stricter than the host
+`< 85 °C` safety policy).
+
+### 5.4 Correctness tiers and sampling
+
 - **Tier A (bit-exact claim):** bit-identical output, plus `0xa5` buffer poisoning and a tamper check that
   proves the test can fail.
 - **Tier B (lossy):** 16-chunk KLD no worse than the A/A floor.
 
 **Sampling:** pre-register pair count from stored noise and `target_effect` (`AK-EVAL-NPLAN`); futility-only
 interim look (`AK-EVAL-FUT`, k=2). Every row declares a look at or before N/2.
+
+### 5.5 Regression ladder and `GGML_LEVER_OVERRIDE` bisect
 
 **Bisect without rebuild:** every lever is declared in `ggml/src/ggml-lever-registry.def` with a runtime toggle;
 `GGML_LEVER_WITNESS` proves each toggle took effect. On a stacked failure, `ddmin` over toggles via
@@ -314,9 +544,25 @@ and is being forward-ported onto `experimental/s4a-v13p1-lever-registry-20261214
 2. Add a narrow-dispatch guard so the lever runs only where it wins, and re-gate.
 3. Otherwise drop: the 0.995× Pareto floor is hard.
 
-## 5. Budgeted procedure
+### 5.6 Noisy-incumbent receipt review (intake-4249 / D03-A5) — manual, bounded; AutoKernel daemon stays HELD
 
-Covered work is capped at **5 h**; Phase 4 authoring has its own **12 h** overnight cap.
+1. Run `scripts/kernel_rnd/autokernel/noisy_incumbent_receipt_check.py <receipt.json>`; exit 0 pass, 1 warn, 2 reject.
+2. Receipt must record `loop.autonomous_loop_enabled: false`; anything else is `REJECT_LOOP_NOT_HELD`.
+3. Attach alternating A/A floor in the same window: unit, n_pairs>=2, floor_pct, same_window, raw_spread_pct.
+4. Attach frozen gate snapshot: gate_params + sha256, frozen_at (<= trial start), commit_sha, threshold/CI/stop-rule fields.
+5. Mutated params vs hash, or gate frozen after the trial, is `REJECT_MISSING_FROZEN_GATE` (post-hoc threshold drift).
+6. Incumbent needs n_confirm>=2; a single-shot high-water mark is winner's-curse bias (`WARN_NOISY_INCUMBENT`).
+7. Candidate |delta| must exceed floor_pct; CI must not overlap zero or the floor.
+8. Re-measure the incumbent alongside the candidate; a drop below its recorded baseline flags regression-to-the-mean.
+9. The re-evaluation mitigation is predicted/untested in the source; treat flags as review prompts, not proof.
+10. Reuse `autokernel_aa_noise_floor.py` and `controller/gate_parameters.py` receipts; do not build a second harness.
+
+## 6. Budgeted procedure, manual intervention, champion fold, and build checklist
+
+### 6.1 Phase budgets
+
+Covered work is capped at **5 h**; Phase 4 authoring has its own **12 h** overnight cap. Phase 0 is the 30 min
+Regime A X-ray (§1.1); Phases 3–4 run inside bulk waves (§3.2).
 
 | Phase | What | Output |
 |---|---|---|
@@ -327,39 +573,43 @@ Covered work is capped at **5 h**; Phase 4 authoring has its own **12 h** overni
 | 4 | author kernels for uncovered families, largest gap first | toggled kernels, each through G0–G4a |
 | 5 | G4b and correctness; record residual gap and its owner | result record, fold package |
 
-### 5.1 Champion branch and manual intervention
+### 6.2 Champion branch, manual intervention and stop verdicts
 
 - Branch: `ak-model/<model>-<date>` in `llama.cpp-experimental`, off the standing champion.
 - A `StopLatch` or `MANUAL_PATCH` produces an `OPERATOR_INTERVENTION` receipt. The resume reuses Phase 0/1
   results through `reprofile_gate`, re-profiling only changed hotspots.
-- A win lands as one atomic **Champion Fold Package (P1–P4)** — P1 relocatable `$ORIGIN` RUNPATH, P2 complete
-  target set, P3 mechanical binary-set parity, P4 durable `/mnt/raid0/llm/kernels/builds/` store (see
-  [`kernel-freeze-runbook.md`](../reference/kernel-freeze-runbook.md)). A partial package is not folded.
-- **Fail-closed fold attestation (v1.1):** non-empty versioned `manifest.json` with explicit per-substrate target
-  list and explicit omission list; hash every executable and DSO; inspect `RUNPATH` (`$ORIGIN:/opt/rocm/lib`) and
-  zero worktree `ldd` refs on **every ELF**; recompute `SHA256SUMS` and re-run smoke after any relink; minimal
-  CPU/GPU ABBA vs the frozen predecessor with `LLGUIDANCE=ON` recorded. Public distribution Step 0 stays strictly
-  downstream of operator cutover.
-- Promotion to production remains the operator's decision.
-
-### 5.2 Stop verdicts
 
 | Verdict | Condition |
 |---|---|
+| `BULK_OPTIMAL` | Regime A exit: Macro-to-Micro Exit Gate passes (§3.3); fold or opt into `M5` |
 | `TARGET_MET` | Section 2.4 target reached with G4b and correctness passing |
 | `LEVERS_EXHAUSTED` | every remaining candidate is pruned or measured |
 | `BUDGET_EXHAUSTED` | a cap expired; record residual gap and owning layer family |
-| `BLOCKED` | correctness or instrument failure that cannot be resolved in budget |
+| `BLOCKED` | correctness or instrument failure that cannot be resolved in budget (includes a missing gate tool) |
 | `OPERATOR_INTERVENTION` | StopLatch or manual patch |
 
-## 6. Generalisation and build checklist
+### 6.3 Champion fold and Phase 5 fail-closed fold attestation
+
+- A win lands as one atomic **Champion Fold Package (P1–P4)** — P1 relocatable `$ORIGIN` RUNPATH, P2 complete
+  target set, P3 mechanical binary-set parity, P4 durable `/mnt/raid0/llm/kernels/builds/` store (see
+  [`kernel-freeze-runbook.md`](../reference/kernel-freeze-runbook.md)). A partial package is not folded.
+- **Fail-closed fold attestation (v1.1, `phase_runner.py attest-fold`):** non-empty versioned `manifest.json` with
+  explicit per-substrate target list and explicit omission list; hash every executable and DSO; inspect `RUNPATH`
+  (`$ORIGIN:/opt/rocm/lib`) and zero worktree `ldd` refs on **every ELF**; recompute `SHA256SUMS` and re-run smoke
+  after any relink; minimal CPU/GPU ABBA vs the frozen predecessor with `LLGUIDANCE=ON` recorded. Public
+  distribution Step 0 stays strictly downstream of operator cutover.
+- Promotion to production remains the operator's decision.
+
+### 6.4 Generalisation principles
 
 - **View-transparent matcher:** pattern matching sees through reshape, view and permute nodes.
-- **Geometry-keyed microkernel families:** select by shape and quant format, never by model name.
+- **Geometry-keyed microkernel families:** select by shape and quant format, never by model name (basis of `B1`).
 - **Rule of Two (replay-driven, 80/20):** generalise a kernel when replay shows a second consumer; until
   then keep it specific and toggled.
 
-**Stages 3–5**
+### 6.5 Stage 1–5 historical build checklist
+
+- [x] Stages 1–2: ledger replay and calibration (receipt in the v1.0 banner).
 - [x] Matrix harness 1,000,000 tok/s placeholder fails closed (`epyc-inference-research` `4a3a8996c`).
 - [ ] Apply and runtime-test the staged server and bench diffs
       (`/mnt/raid0/llm/tmp/kernel-lever-ledger/fix-1mtps/`; syntax-checked only for the server fix).
@@ -402,20 +652,11 @@ Covered work is capped at **5 h**; Phase 4 authoring has its own **12 h** overni
         fused GDN/barriers are disabled); GPU parity was exact. `g1_moe_norm_wsum` had `0` fires on `Qwen4-35B-A3B` (Qwen4 uses
         `q4hc`, not the Qwen3.6 residual norm), so general-`D` `moe-norm-wsum.cuh` GPU parity remains open for the first non-HC /
         non-`D=2048` MoE run. `c3_moe_upgate_fuse` had `0` fires on the Qwen4 Q8_0 IQK path (the witness surfaced an unwired IQK Q8_0 site).
-- [ ] Stage 5 (NEXT): Iteration 1 live unattended run on the next new model (with decision telemetry), prospective
-      re-calibration, and cutover of proven mechanical transitions into the Iteration 2 0-token Python FSM.
+- [x] v1.1 Waves 1–3 (2026-12-14): see v1.1 banner (`8a6645d54`, `ccc60c5ba`, `f5fc9294f`).
+- [x] v1.2 Regime A Bulk-First (2026-12-24): EIR Wave 2 `bulk_planner.py` + `bulk_wave_driver.py` LIVE (`8a6645d54`);
+      consolidated into this single runbook the same day (zero-GPU / offline verification only).
+- [ ] Stage 5 (NEXT): Iteration 1 live unattended run on the next new model (with decision telemetry, entering Regime A),
+      prospective re-calibration, and cutover of proven mechanical transitions into the Iteration 2 0-token Python FSM.
 
 **Limits.** A new layer design still needs hand authoring; this runbook bounds that work and reports the
 residual. It does not release the autonomous `autokernel/loop/` hold.
-
-### Noisy-incumbent receipt review (intake-4249 / D03-A5) — manual, bounded; AutoKernel daemon stays HELD
-1. Run `scripts/kernel_rnd/autokernel/noisy_incumbent_receipt_check.py <receipt.json>`; exit 0 pass, 1 warn, 2 reject.
-2. Receipt must record `loop.autonomous_loop_enabled: false`; anything else is `REJECT_LOOP_NOT_HELD`.
-3. Attach alternating A/A floor in the same window: unit, n_pairs>=2, floor_pct, same_window, raw_spread_pct.
-4. Attach frozen gate snapshot: gate_params + sha256, frozen_at (<= trial start), commit_sha, threshold/CI/stop-rule fields.
-5. Mutated params vs hash, or gate frozen after the trial, is `REJECT_MISSING_FROZEN_GATE` (post-hoc threshold drift).
-6. Incumbent needs n_confirm>=2; a single-shot high-water mark is winner's-curse bias (`WARN_NOISY_INCUMBENT`).
-7. Candidate |delta| must exceed floor_pct; CI must not overlap zero or the floor.
-8. Re-measure the incumbent alongside the candidate; a drop below its recorded baseline flags regression-to-the-mean.
-9. The re-evaluation mitigation is predicted/untested in the source; treat flags as review prompts, not proof.
-10. Reuse `autokernel_aa_noise_floor.py` and `controller/gate_parameters.py` receipts; do not build a second harness.

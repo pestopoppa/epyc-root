@@ -1,4 +1,4 @@
-# Machine-readable form of docs/guides/kernel-performance-runbook.md (v1.2, updated 2026-12-24, with bulk-first front door docs/guides/bulk-kernel-optimization-runbook.md; v1.1 2026-12-14; v1.0 calibrated 2026-12-06).
+# Machine-readable form of docs/guides/kernel-performance-runbook.md (v1.2, updated 2026-12-24, consolidated single SSOT; Regime A Bulk Macro-Blitz in §3; v1.1 2026-12-14; v1.0 calibrated 2026-12-06).
 # The runbook wins on disagreement.
 schema: epyc.kernel_optimize_gates.v1
 schema_version: 1.2
@@ -137,7 +137,7 @@ boundaries:
   freeze_handoff: kernel-promotion
   op_ak_hold_autokernel_loop: never_lift
 
-# v1.2 (2026-12-24): Regime A Bulk-First Macro-Blitz. See docs/guides/bulk-kernel-optimization-runbook.md.
+# v1.2 (2026-12-24): Regime A Bulk-First Macro-Blitz. See docs/guides/kernel-performance-runbook.md §3.
 bulk_regime:
   entry: mandatory
   rungs: [B0, B1, B2, B3, B4]

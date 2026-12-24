@@ -5,7 +5,7 @@ description: Run the pre-budgeted, profile-driven kernel optimization runbook fo
 
 # Kernel Optimize
 
-Measure first, build only what the profile supports, stop on a named verdict. Source of truth: [`kernel-performance-runbook.md`](../../../docs/guides/kernel-performance-runbook.md) (v1.2, 2026-12-24), front-ended by [`bulk-kernel-optimization-runbook.md`](../../../docs/guides/bulk-kernel-optimization-runbook.md). Numbers and rules: [`runbook_gates.yaml`](runbook_gates.yaml). Landed commits: `epyc-root` Wave 1 (this tree); `epyc-inference-research` `origin/main` `8a6645d54` (Wave 2 LIVE: `bulk_planner.py`, `bulk_wave_driver.py`, on top of the v1.1 Stage 3 CLIs at `ccc60c5ba`); `llama.cpp-experimental` `experimental/s4a-v13p1-lever-registry-20261214` `f5fc9294f` off `b50185a54` (Wave 3 lever registry, static gates only).
+Measure first, build only what the profile supports, stop on a named verdict. Source of truth: [`kernel-performance-runbook.md`](../../../docs/guides/kernel-performance-runbook.md) (v1.2, 2026-12-24); Regime A Bulk Macro-Blitz is its [§3](../../../docs/guides/kernel-performance-runbook.md#3-regime-a-bulk-macro-blitz-playbook-mandatory-entry). Numbers and rules: [`runbook_gates.yaml`](runbook_gates.yaml). Landed commits: `epyc-root` Wave 1 (this tree); `epyc-inference-research` `origin/main` `8a6645d54` (Wave 2 LIVE: `bulk_planner.py`, `bulk_wave_driver.py`, on top of the v1.1 Stage 3 CLIs at `ccc60c5ba`); `llama.cpp-experimental` `experimental/s4a-v13p1-lever-registry-20261214` `f5fc9294f` off `b50185a54` (Wave 3 lever registry, static gates only).
 
 ## Bulk-First entry (v1.2, mandatory)
 
@@ -18,7 +18,7 @@ Measure first, build only what the profile supports, stop on a named verdict. So
    - `ddmin_bisect` on failure, or `loo_performance_screen` when 4 or more levers pass
    - a 60 s re-profile and re-rank
 4. **`M5` stays locked** until `macro_exit_satisfied == true` (all 4 exit criteria in `runbook_gates.yaml` `bulk_regime.macro_exit_gate`) **and** the operator explicitly opts in. `M5` is capped at 2 h of hardware time and 20 candidates, and a family halts after 8 consecutive `< 3%` attempts with 0 KEEPs.
-5. Both `bulk_planner.py` and `bulk_wave_driver.py` are live (Wave 2, `8a6645d54`). If one is missing from a checkout, run the same stages by hand with the existing CLIs listed in the bulk runbook §4. A missing gate tool means `BLOCKED`.
+5. Both `bulk_planner.py` and `bulk_wave_driver.py` are live (Wave 2, `8a6645d54`). If one is missing from a checkout, run the same stages by hand with the existing CLIs listed in the runbook §3.2 (Wave-33 engine). A missing gate tool means `BLOCKED`.
 
 The phases below are the per-candidate machinery inside each bulk wave.
 

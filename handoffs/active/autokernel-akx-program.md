@@ -580,7 +580,7 @@
 
 ### Dec 24, 2026 — Bulk-First front end for bounded AKX campaigns (note, no boxes)
 
-- Bounded bulk campaigns now enter AKX through [`docs/guides/bulk-kernel-optimization-runbook.md`](../../docs/guides/bulk-kernel-optimization-runbook.md), which sits ahead of the v1.2 kernel-performance runbook:
+- Bounded bulk campaigns now enter AKX through [`docs/guides/kernel-performance-runbook.md` §3](../../docs/guides/kernel-performance-runbook.md#3-regime-a-bulk-macro-blitz-playbook-mandatory-entry) (Regime A Bulk Macro-Blitz, consolidated 2026-12-24 into the single v1.2 runbook), ahead of the per-candidate gates:
   - **Regime A** (`B0 -> B4`) comes first, followed by the Wave-33 batched-stack protocol.
   - The flow is EIR `bulk_planner.py` (manifest), then `bulk_wave_driver.py` (receipt), feeding AKX bounded paired evaluation.
   - Paired evaluation runs `noisy_incumbent_receipt_check.py`, `gfx90a_hazard_gate.py` and `runbook_canary_abba_audit.py`.
