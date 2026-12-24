@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T23:33:14Z",
-  "head_sha": "fa2b415d193b9b9eafe8669d9b72c0662240d816",
+  "generated_at": "2026-12-24T23:38:36Z",
+  "head_sha": "cb5edda2ccb31ad6cb71b0aa5fc279b636b6d203",
   "inflow_summary": {
-    "churn_48h": 163,
-    "churn_7d": 253,
+    "churn_48h": 164,
+    "churn_7d": 254,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 69,
-      "ticked": 94,
+      "ticked": 95,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 94,
-      "ticked": 159,
+      "ticked": 160,
       "transferred_folded": 0
     },
-    "closed_48h": 94,
-    "closed_7d": 159,
+    "closed_48h": 95,
+    "closed_7d": 160,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1723,15 +1723,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 390,
-      "closed_in_file": 54,
-      "dispatchable": 11,
+      "closed": 391,
+      "closed_in_file": 55,
+      "dispatchable": 10,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
-        "inference_gated": 5,
+        "inference_gated": 4,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -1759,7 +1759,7 @@
         "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 7,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -1918,7 +1918,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 11,
+      "open": 10,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
@@ -1959,22 +1959,22 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 2,
+        "churn_48h": 3,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1982,6 +1982,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "CPU-TOPP-PREFILTER-BENCH-1",
+            "kind": "ticked",
+            "sha": "cb5edda2ccb31ad6cb71b0aa5fc279b636b6d203",
+            "text": "[inference] Audit served orchestrator/server sampler chains for top_p/min_p without top_k at V=2\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,

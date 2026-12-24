@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 155
+      "open": 154
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1273,22 +1273,22 @@
       "closed_in_file": 58,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 2,
+        "churn_48h": 3,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1296,6 +1296,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "CPU-TOPP-PREFILTER-BENCH-1",
+            "kind": "ticked",
+            "sha": "cb5edda2ccb31ad6cb71b0aa5fc279b636b6d203",
+            "text": "[inference] Audit served orchestrator/server sampler chains for top_p/min_p without top_k at V=2\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2022,8 +2031,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 390,
-      "closed_in_file": 54,
+      "closed": 391,
+      "closed_in_file": 55,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -2047,7 +2056,7 @@
         "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 7,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -2205,7 +2214,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 11,
+      "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
