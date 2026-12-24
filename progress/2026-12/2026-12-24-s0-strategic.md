@@ -164,3 +164,7 @@
 - **3-for-3 `DM-LoRA v3` Triad COMPLETE (`T1932` sole T4 frontier `69/119`; `T1933` T3 frontier `104/160`; `T1934` T2 frontier `320/505`).**
 - **QUANT-LOYAL-TQ1-FWHT-PORT-1 unblocked (`llama.cpp fork/experimental/v14-loyal-tq1-fwht-20261222@d26351eff`):** fixed `qwen35` stripped `blk.64` MTP loader failure (`TENSOR_SKIP | TENSOR_NOT_REQUIRED`), verified against exact published `LoyalAI/loyal-6gb@5a1e0aad` header via sparse fixture + `13/13` synthetic checks + `test-tq1-fwht-parity` PASS (`0.000e+00`).
 - **AutoPilot cleanly paused (`trial_counter=1935`), entering Cooling-Safe Kernel Sprint (`48T` vs `48T+1xMI210` vs `48T+2xMI210`, HARD NO `96T`).**
+
+## Kernel Sprint Wave A — Gate #0 LIVE PASS (`LLAMA-DSV4-CACHE-CLEAR-COMPRESSED-1`, 2026-12-24 21:55Z)
+
+- **`KS-G0` PASS (`llama.cpp@ac15ee6c3`, `epyc-inference-research@ad46ec4bf`):** Live 403 GiB `DS41F-1214-AD-MXFP4` + `Uncensored-LoRA` (`48T` Nodes 2+3, `-np 2`, `--cache-ram 8192 --ctx-checkpoints 8`, `-ctk q8_0 -ctv q8_0`, `ds41f_1214_candidate_v2.jinja`): cold load `130.42s`, v2 template live chat PASS (`391`), 6/6 2-slot interleaved calls coherent & exact (`0` errors, `18.27 t/s` 1-slot), `cache_prompt=false` gate clean, and post-interleave Slot 0 repeat hit RAM checkpoint with **`119.5×` prefill speedup (`18,078 -> 151.3 ms`, `10.1×` wall `20.82 -> 2.07s`) and bit-exact greedy match**. Box flips `[x]` on post-sprint `:8074` cutover.
