@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 185
+      "open": 184
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -629,7 +629,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 17,
+      "closed": 18,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -653,7 +653,7 @@
         "intake_48h": 4,
         "intake_7d": 11,
         "open_followup_backed": 4,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -788,7 +788,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 6,
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -806,12 +806,12 @@
       "closed_in_file": 22,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -820,7 +820,7 @@
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -836,7 +836,7 @@
             "kind": "ticked",
             "sha": "5150e34c60bf40fb8ec3b3407ed54de705a3d0bd",
             "text": "[non-inference] Build the unified 5-arm fleet escalation/delegation benchmark harness and strict\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",

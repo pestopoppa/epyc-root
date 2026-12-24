@@ -199,15 +199,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T11:48:13Z",
-  "head_sha": "b3a76ec0699842034d47dbc5e94aa6f418ce9a98",
+  "generated_at": "2026-12-24T11:58:52Z",
+  "head_sha": "67890abef26be781fdf865851712b5b4387a66df",
   "inflow_summary": {
-    "churn_48h": 31,
+    "churn_48h": 30,
     "churn_7d": 128,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 29,
+      "ticked": 28,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -216,7 +216,7 @@
       "ticked": 101,
       "transferred_folded": 0
     },
-    "closed_48h": 29,
+    "closed_48h": 28,
     "closed_7d": 101,
     "followup_48h": 1,
     "followup_7d": 4,
@@ -2477,15 +2477,15 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 17,
-      "dispatchable": 6,
+      "closed": 18,
+      "dispatchable": 5,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -2512,7 +2512,7 @@
         "intake_48h": 4,
         "intake_7d": 11,
         "open_followup_backed": 4,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -2648,7 +2648,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 6,
+      "open": 5,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -3042,12 +3042,12 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3056,7 +3056,7 @@
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3072,7 +3072,7 @@
             "kind": "ticked",
             "sha": "5150e34c60bf40fb8ec3b3407ed54de705a3d0bd",
             "text": "[non-inference] Build the unified 5-arm fleet escalation/delegation benchmark harness and strict\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
