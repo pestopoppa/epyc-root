@@ -199,8 +199,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T10:27:30Z",
-  "head_sha": "4875985ef8dc924a5e8161b5e7d4541c08af1aab",
+  "generated_at": "2026-12-24T10:53:43Z",
+  "head_sha": "442dcef1fd3414d2db0bbf09a2d5947fd3259bee",
   "inflow_summary": {
     "churn_48h": 36,
     "churn_7d": 128,
@@ -594,7 +594,7 @@
             "dest": null,
             "id": "MEM-MEMAP-NSI-EXEC-SELECTOR-1",
             "kind": "ticked",
-            "sha": "4875985ef8dc924a5e8161b5e7d4541c08af1aab",
+            "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
             "text": "[non-inference] Extend swm_lite.py, SkillBank, and muse_engram_cmd_recall.py with a default-OFF \u2026",
             "window_48h": true
           },
@@ -1287,7 +1287,7 @@
             "dest": null,
             "id": "QSA-FAKV-XLAYER-AND-MLI-SCREEN-1",
             "kind": "ticked",
-            "sha": "4875985ef8dc924a5e8161b5e7d4541c08af1aab",
+            "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
             "text": "[non-inference] Run two 0-CU offline screens on already-retained captures before any Colab train\u2026",
             "window_48h": true
           },
@@ -2023,7 +2023,7 @@
             "dest": null,
             "id": "KVQ-KEEPL0-FUNCAL-AND-KVTUNER-1",
             "kind": "ticked",
-            "sha": "4875985ef8dc924a5e8161b5e7d4541c08af1aab",
+            "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
             "text": "[non-inference] Run an offline CPU functional-calibration sweep on LLAMA_DUMP_POST_ROPE_KQ_DIR c\u2026",
             "window_48h": true
           },
@@ -3186,7 +3186,7 @@
             "dest": null,
             "id": "ORCH-CARTA-PLAN-AND-AISIM-MATRIX-1",
             "kind": "ticked",
-            "sha": "4875985ef8dc924a5e8161b5e7d4541c08af1aab",
+            "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
             "text": "[non-inference] Prototype CARTA's pending token-span compaction plan (token ranges, first edited\u2026",
             "window_48h": true
           },
@@ -3915,7 +3915,7 @@
             "dest": null,
             "id": "HARN-DS41F-1214-RENDER-AND-INKLING-GRAMMAR-1",
             "kind": "ticked",
-            "sha": "4875985ef8dc924a5e8161b5e7d4541c08af1aab",
+            "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
             "text": "[non-inference] Add a 20-conversation golden prompt-render diff comparing DeepSeek-V4.1-Flash-12\u2026",
             "window_48h": true
           },
