@@ -1,0 +1,639 @@
+# CS-8.STT5-DEVICE-DECLARE audit
+
+**PATCH_NEEDED.** The r5 design addresses the failing keeper route. The checked-in evidence does not establish complete coverage across callable paths.
+
+## Incident and provenance
+
+- `epyc-root-main` HEAD `78288fe38f6ec5ab7c759597a79b372e892d6957`.
+- `epyc-inference-research-main` HEAD `478a7789253747019b9b073630dd2813d294e3c1`.
+- The research commit `23a8d2edf` added only the multiarm JSON receipt.
+
+- `epyc-root-main/handoffs/active/speech-and-multimodal.md:267–270` records the November 5 r4 stop. The child already used `-ng` and HIP/ROCr masks, yet a HIP runtime opened KFD. It records r5 as `device: cpu`, CPU lane, same bound job, predecessor exclusion and writer lock, under the filler_run15 fence.
+- `launch.r5.sh`, `launch.r6.sh`, `baseline_job.py` and their published r5/r6 specs were not found in either checkout. Searches for those source basenames under the referenced temporary workspace also returned no copies. The r5 controls are documentary evidence. The r6 terminal filing at `docs/reports/stt5-baseline-r6-validation-20261119.md` does not independently establish its launch contract.
+- The December 9 multiarm receipt is present in the research checkout and its referenced temporary result directory. The producer and an executable row spec were not located. Keep the receipt intact and file a source-bound producer/row before reuse.
+- No Whisper binary, benchmark, keeper or live GPU workload was run. No current host KFD isolation claim is made. The guard tracks reviewed source fingerprints and checks static control markers. It requires review on changed/new candidates and cannot prove runtime control flow or detect a fully obfuscated launch.
+- Ordinary pytest passing verifies the audit baseline and CPU-control regressions. `STT5_STRICT=1` intentionally fails on current closure debt. When patching the targets, replace the debt assertions with checks for the landed admission mechanisms and refresh the reviewed source pins.
+
+## Guard verification
+
+The pinned pytest run collected eight tests and passed all eight in 19.84 seconds. This verifies the static audit baseline with the listed gaps still open.
+
+## Exact patch targets
+
+- `epyc-root-main/scripts/coordination/rowflow/filler_run15.sh` — Fail closed when the device-denial shim cannot be built or loaded.
+- `epyc-root-main/scripts/coordination/rowflow/run_direct.py` — Route tokenless direct runs through the same KFD denial as keeper runs.
+- `epyc-root-main/scripts/speech/stt5_crisp_runtime_probe.py` — Bind both runner kinds to an explicit CPU launch contract and a verified fence or CPU-only binary. The legacy runner has positional argv.
+- `epyc-root-main/scripts/speech/stt5_voxtral_parity.py` — Bind the driver to verified fenced admission or the pinned CPU-only build provenance.
+- `epyc-inference-research-main/scripts/benchmark/stt5_multiarm_cpu_screen.py` — Recover and check in the missing screen driver with an explicit CPU row contract, child masking and -ng under a verified fence or CPU-only build. This is a proposed new path.
+
+## Adjacent Whisper entry points
+
+- `epyc-inference-research-main/scripts/benchmark/voice_neudecide_en_fastcmd_screen.py` — Direct Whisper CPU mode has masking and -ng, but the callable path lacks enforced KFD denial or verified CPU-only binary provenance.
+- `epyc-inference-research-main/scripts/speech/g1_cascade/g1_cascade_language.py` — Direct Whisper CPU mode has masking and -ng, but the callable path lacks enforced KFD denial or verified CPU-only binary provenance.
+- `epyc-inference-research-main/scripts/voice/turn_taking/tt_asr_words.py` — Direct Whisper CPU mode has masking and -ng, but the callable path lacks enforced KFD denial or verified CPU-only binary provenance.
+
+## File-by-file source and artifact inventory
+
+Inventory covers code and structured files matching STT5 or whisper-cli, all filenames under STT5-named compute artifacts, and the specified fence entry points. Tests are excluded from runnable inventory except for the historical artifacts and the dedicated fence test. Controls below are source lines, with elisions for long lines. A textual CPU control does not prove KFD isolation.
+
+- `epyc-root-main/artifacts/analysis/taskflow-harness-revalidation-20261126/native-input-manifest.json` — Structured evidence or configuration. See source references below.
+  - L549 `"runtime/code/scripts/coordination/filler_run14.sh": "6fe168333738d15e5988d5af42e2b4c348194d722bac11c32368183ae89cd3ef",`
+  - L1010 `"runtime/code/scripts/coordination/rowflow/filler_run15.sh": "b1d8feafc1fe3ea374a555c02342e069991efa8a2b8b82a144303b92eea8c922",`
+- `epyc-root-main/artifacts/compute/akagg-ch31-rowexact-20261101/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/artifacts/compute/akagg-ch31-rowexact-pair-20261101/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/artifacts/compute/codex3-cs22t1-prep-20261031/ROOT-WIRING.patch` — Historical patch payload.
+- `epyc-root-main/artifacts/compute/codex3-cs26-f1-ready-20261031/INDEPENDENT-PLAN.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-cs26-f1-ready-20261031/WITHDRAWN-READY-v2.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-cs26-f1-ready-20261031/WITHDRAWN-READY-v3.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-cs26-f1-ready-20261031/WITHDRAWN-READY.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-cs26-f1-ready-20261031/codex3-cs26-f1-independent-20261031.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-cs26-f1-ready-20261031/independent_capture.py` — Historical CS-26.F1 worker snapshot. Whisper CPU settings are shown below when present.
+  - L30 `x=os.environ.copy();x.update(LD_LIBRARY_PATH=str(lib),OMP_NUM_THREADS='1',HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1');return x`
+  - L33 `th=int(arm.rsplit('-',1)[1]);binary=str(pathlib.Path(SPEECH)/'whisper-cli') if 'production' in arm else str(D/'whisper-build/bin/whisper-cli');lib=SPEECH if 'production' in arm else str(D/'whisper-build/bin');return ['taskset','-c',cpu,bina…`
+  - L34 `if arm=='in-tree-parakeet-1':return ['taskset','-c',cpu,str(pathlib.Path(SPEECH)/'parakeet-cli'),'-m',P,'-ng','-t','1','-f',clip],env(SPEECH)`
+  - L35 `th=int(arm.rsplit('-',1)[1]);x=env(str(L/'install/lib')+':/mnt/raid0/llm/tmp/codex3-cs8-stt2-nemospeech-20261030/deps/prefix/usr/lib/x86_64-linux-gnu');x['LEX2_SPM_PATH']=N+'/tokenizer.model';return ['taskset','-c',cpu,str(L/'install/bin/ne…`
+- `epyc-root-main/artifacts/compute/codex3-lex2-dev-selection-20261101/HELDOUT-PLAN.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-lex2-ready-batch-20261031/grid_job.py` — LEX2 worker/snapshot. CPU controls are shown below. The repo producer is under the quarantined belief tree and belongs to LEX2.
+  - L5 `M=pathlib.Path('/mnt/raid0/llm/models/nemo-speech-nemotron35-1c8deae'); W=pathlib.Path('/mnt/raid0/llm/models/whisper-ggml/ggml-large-v3-turbo.bin'); N=D/'install/bin/nemo-speech'; WH=pathlib.Path('/mnt/raid0/llm/kernels/builds/stt-20260731…`
+  - L19 `cmd=[str(N),'transcribe',str(wav),'--model',str(M/'nemotron-3.5-asr-streaming-0.6b.q8_0.gguf'),'--device','cpu','--stream','--asr.backend.threads',str(threads),'--asr.decoder.boosting_tree_alpha',str(alpha),'--no-warmup']`
+  - L25 `cmd=[str(WH),'-m',str(W),'-f',str(wav),'-ng','-nfa','-t',str(threads),'-bo','1','-bs','1','-tp','0','-nf','-l','en','-nt']`
+  - L79 `env=os.environ.copy();env.update(OMP_NUM_THREADS='1',HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1');threads=str(min(8,len(os.sched_getaffinity(0))))`
+- `epyc-root-main/artifacts/compute/codex3-lex2-ready-batch-20261031/make_heldout_plan.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-lex2-ready-batch-20261031/smoke-real9/2735ba348e82868fe8445f1baa5c591a17568b3b22a94b896053d6f805ddce7e.exposure.json` — Structured evidence or configuration. See source references below.
+  - L1 `{"argv": ["/mnt/raid0/llm/kernels/builds/stt-20260731-b30737922/bin/whisper-cli", "-m", "/mnt/raid0/llm/models/whisper-ggml/ggml-large-v3-turbo.bin", "-f", "/mnt/raid0/llm/whisper.cpp/samples/jfk.wav", "-ng", "-nfa", "-t", "2", "-bo", "1", …`
+- `epyc-root-main/artifacts/compute/codex3-lex2-ready-repair-20261031/ROOT-WIRING.patch` — Historical patch payload.
+- `epyc-root-main/artifacts/compute/codex3-lex2-ready-repair-20261031/grid_job.py` — LEX2 worker/snapshot. CPU controls are shown below. The repo producer is under the quarantined belief tree and belongs to LEX2.
+  - L5 `M=pathlib.Path('/mnt/raid0/llm/models/nemo-speech-nemotron35-1c8deae'); W=pathlib.Path('/mnt/raid0/llm/models/whisper-ggml/ggml-large-v3-turbo.bin'); N=D/'install/bin/nemo-speech'; WH=pathlib.Path('/mnt/raid0/llm/kernels/builds/stt-20260731…`
+  - L54 `env=os.environ.copy();env.update(OMP_NUM_THREADS='1',HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1');threads=str(min(8,len(os.sched_getaffinity(0))))`
+  - L56 `env.update(LD_LIBRARY_PATH=str(D/'install/lib')+':'+DEP,LEX2_SPM_PATH=str(M/'tokenizer.model'),LEX2_BOOST_TRACE='1');cmd=[str(N),'transcribe',str(wav),'--model',str(M/'nemotron-3.5-asr-streaming-0.6b.q8_0.gguf'),'--device','cpu','--stream',…`
+  - L61 `env['LD_LIBRARY_PATH']=str(WH.parent);cmd=[str(WH),'-m',str(W),'-f',str(wav),'-ng','-nfa','-t',threads,'-bo','1','-bs','1','-tp','0','-nf','-l','en','-nt']`
+- `epyc-root-main/artifacts/compute/codex3-lex2-ready-repair-20261031/make_heldout_plan.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-lex2-ready-repair-20261031/smoke-real7/2735ba348e82868fe8445f1baa5c591a17568b3b22a94b896053d6f805ddce7e.exposure.json` — Structured evidence or configuration. See source references below.
+  - L1 `{"argv": ["/mnt/raid0/llm/kernels/builds/stt-20260731-b30737922/bin/whisper-cli", "-m", "/mnt/raid0/llm/models/whisper-ggml/ggml-large-v3-turbo.bin", "-f", "/mnt/raid0/llm/whisper.cpp/samples/jfk.wav", "-ng", "-nfa", "-t", "2", "-bo", "1", …`
+- `epyc-root-main/artifacts/compute/codex3-prep-and-kpf-audit-20261031-0443/f1/INDEPENDENT-PLAN.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-prep-and-kpf-audit-20261031-0443/f1/WITHDRAWN-READY-v2.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-prep-and-kpf-audit-20261031-0443/f1/WITHDRAWN-READY-v3.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-prep-and-kpf-audit-20261031-0443/f1/WITHDRAWN-READY.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-prep-and-kpf-audit-20261031-0443/f1/codex3-cs26-f1-independent-20261031.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-prep-and-kpf-audit-20261031-0443/f1/independent_capture.py` — Historical CS-26.F1 worker snapshot. Whisper CPU settings are shown below when present.
+  - L30 `x=os.environ.copy();x.update(LD_LIBRARY_PATH=str(lib),OMP_NUM_THREADS='1',HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1');return x`
+  - L33 `th=int(arm.rsplit('-',1)[1]);binary=str(pathlib.Path(SPEECH)/'whisper-cli') if 'production' in arm else str(D/'whisper-build/bin/whisper-cli');lib=SPEECH if 'production' in arm else str(D/'whisper-build/bin');return ['taskset','-c',cpu,bina…`
+  - L34 `if arm=='in-tree-parakeet-1':return ['taskset','-c',cpu,str(pathlib.Path(SPEECH)/'parakeet-cli'),'-m',P,'-ng','-t','1','-f',clip],env(SPEECH)`
+  - L35 `th=int(arm.rsplit('-',1)[1]);x=env(str(L/'install/lib')+':/mnt/raid0/llm/tmp/codex3-cs8-stt2-nemospeech-20261030/deps/prefix/usr/lib/x86_64-linux-gnu');x['LEX2_SPM_PATH']=N+'/tokenizer.model';return ['taskset','-c',cpu,str(L/'install/bin/ne…`
+- `epyc-root-main/artifacts/compute/codex3-prep-and-kpf-audit-20261031-0443/lex-heldout/make_fleurs_policy.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-prep-and-kpf-audit-20261031-0443/lex-heldout/smoke-real6/9ad9276905b49122255fc2e2fd1bca5e66fb783546a8f8d096ec9b0f4990d8b7.exposure.json` — Structured evidence or configuration. See source references below.
+  - L1 `{"argv": ["/mnt/raid0/llm/kernels/builds/stt-20260731-b30737922/bin/whisper-cli", "-m", "/mnt/raid0/llm/models/whisper-ggml/ggml-large-v3-turbo.bin", "-f", "/mnt/raid0/llm/whisper.cpp/samples/jfk.wav", "-ng", "-nfa", "-t", "2", "-bo", "1", …`
+- `epyc-root-main/artifacts/compute/codex3-prep-and-kpf-audit-20261031-0443/lex-heldout/smoke-real6/ccf5df65b8ce353988778d01f55c1cb0c00560a7ce6efeed45a6a4b2ec28a09f.exposure.json` — Structured evidence or configuration. See source references below.
+  - L1 `{"argv": ["/mnt/raid0/llm/kernels/builds/stt-20260731-b30737922/bin/whisper-cli", "-m", "/mnt/raid0/llm/models/whisper-ggml/ggml-large-v3-turbo.bin", "-f", "/mnt/raid0/llm/whisper.cpp/samples/jfk.wav", "-ng", "-nfa", "-t", "2", "-bo", "1", …`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/TRANSFER-AUDIT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/matched-nemo/probe-matrix-v2.sh` — Launcher, build or validation helper. See matched source references.
+  - L6 `export LD_LIBRARY_PATH="$D:$S/lib" CRISPASR_NEMOTRON_STREAMING=1 CRISPASR_FC_PW_Q8=0 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/matched-nemo/tc-probe.sh` — Launcher, build or validation helper. See matched source references.
+  - L6 `export LD_LIBRARY_PATH="$T/install/lib" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+  - L10 `"$D/transcribe-cli" --backend cpu --threads 2 --timestamps token --raw-tokens --stream-chunk-ms "$((80*(right+1)))" --stream-att-right "$right" "${args[@]}" -m "$M" -o "$D/$right-$mode.txt" /mnt/raid0/llm/whisper.cpp/samples/jfk.wav > "$D/$…`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/native-empty/build.sh` — Launcher, build or validation helper. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/native-empty/empty-fixture.sh` — Launcher, build or validation helper. See matched source references.
+  - L6 `export LD_LIBRARY_PATH="$T/install/lib" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+  - L7 `"$D/transcribe-cli" --backend cpu --threads 2 --timestamps token --raw-tokens --stream-chunk-ms 320 --stream-att-right 3 -m /mnt/raid0/llm/models/nemotron-3.5-asr-streaming-0.6b-Q8_0.gguf -o "$D/nemo-tone.txt" "$W" > "$D/nemo-tone.stdout" 2…`
+  - L8 `"$D/transcribe-cli" --backend cpu --threads 2 --timestamps token --raw-tokens -m /mnt/raid0/llm/models/parakeet-tdt-0.6b-v3-F16.gguf -o "$D/v3-tone.txt" "$W" > "$D/v3-tone.stdout" 2> "$D/v3-tone.stderr"`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/native-empty/run-build.sh` — Launcher, build or validation helper. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-crisp-r3/INPUT-PINS.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-crisp-r3/READY.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-crisp-r3/build_launch.py` — Source inventory match. See matched source references.
+  - L7 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 RUS3_DIAGNOSTIC=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-crisp-r3/build_source_catalog.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-crisp-r3/launch.sh` — Launcher, build or validation helper. See matched source references.
+  - L5 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 RUS3_DIAGNOSTIC=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-crisp-r3/make_ready.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-crisp-r3/materialize_dev.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-crisp-r3/nemo_crisp_job.py` — Source inventory match. See matched source references.
+  - L109 `cmd=[str(TRANS/'build/bin/transcribe-cli'),'-m',str(VAD),'--backend','cpu','--threads','1','--vad-threshold','0.5',str(wav)]`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-crisp-r3/run-build-catalog.sh` — Launcher, build or validation helper. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-crisp-r3/score_validation.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-en/READY.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-en/build_launch.py` — Source inventory match. See matched source references.
+  - L7 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 RUS3_DIAGNOSTIC=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-en/build_source_catalog.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-en/launch.sh` — Launcher, build or validation helper. See matched source references.
+  - L5 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 RUS3_DIAGNOSTIC=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-en/make_ready.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-en/materialize_dev.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-en/nemo_job.py` — Source inventory match. See matched source references.
+  - L111 `cmd=[str(TRANS/'build/bin/transcribe-cli'),'-m',str(VAD),'--backend','cpu','--threads','1','--vad-threshold','0.5',str(wav)]`
+  - L145 `cmd=[str(BINS[model]),'--backend','cpu','--threads',str(threads),'--timestamps','token','--raw-tokens','--stream-chunk-ms',str(80*(int(model[1:])+1)),'--stream-att-right',model[1:],'-m',str(MODELS[model]),'-o',str(prefix)+'.txt',str(wav)]`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-en/run-build-catalog.sh` — Launcher, build or validation helper. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-en/run-build-vocab.sh` — Launcher, build or validation helper. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-en/score_validation.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-tc-r2/READY.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-tc-r2/build_launch.py` — Source inventory match. See matched source references.
+  - L7 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 RUS3_DIAGNOSTIC=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-tc-r2/build_source_catalog.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-tc-r2/launch.sh` — Launcher, build or validation helper. See matched source references.
+  - L5 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 RUS3_DIAGNOSTIC=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-tc-r2/make_ready.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-tc-r2/materialize_dev.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-tc-r2/nemo_job.py` — Source inventory match. See matched source references.
+  - L111 `cmd=[str(TRANS/'build/bin/transcribe-cli'),'-m',str(VAD),'--backend','cpu','--threads','1','--vad-threshold','0.5',str(wav)]`
+  - L147 `cmd=[str(BINS[model]),'--backend','cpu','--threads',str(threads),'--timestamps','token','--raw-tokens','--stream-chunk-ms',str(80*(right+1)),'--stream-att-right',str(right),*lang,'-m',str(MODELS[model]),'-o',str(prefix)+'.txt',str(wav)]`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-tc-r2/run-build-catalog.sh` — Launcher, build or validation helper. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/nemo-tc-r2/score_validation.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/parakeet-tc/READY.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/parakeet-tc/build_launch.py` — Source inventory match. See matched source references.
+  - L7 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 RUS3_DIAGNOSTIC=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/parakeet-tc/build_source_catalog.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/parakeet-tc/launch.sh` — Launcher, build or validation helper. See matched source references.
+  - L5 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 RUS3_DIAGNOSTIC=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/parakeet-tc/make_ready.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/parakeet-tc/materialize_dev.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/parakeet-tc/nemo_job.py` — Source inventory match. See matched source references.
+  - L111 `cmd=[str(TRANS/'build/bin/transcribe-cli'),'-m',str(VAD),'--backend','cpu','--threads','1','--vad-threshold','0.5',str(wav)]`
+  - L145 `cmd=[str(BINS[model]),'--backend','cpu','--threads',str(threads),'--timestamps','token','--raw-tokens','-m',str(MODELS[model]),'-o',str(prefix)+'.txt',str(wav)]`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/parakeet-tc/run-build-catalog.sh` — Launcher, build or validation helper. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/parakeet-tc/run-build-vocab.sh` — Launcher, build or validation helper. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/parakeet-tc/score_validation.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/unified-en/READY.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/unified-en/build_launch.py` — Source inventory match. See matched source references.
+  - L7 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 RUS3_DIAGNOSTIC=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/unified-en/build_source_catalog.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/unified-en/launch.sh` — Launcher, build or validation helper. See matched source references.
+  - L5 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 RUS3_DIAGNOSTIC=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/unified-en/make_ready.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/unified-en/materialize_dev.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/unified-en/nemo_job.py` — Source inventory match. See matched source references.
+  - L111 `cmd=[str(TRANS/'build/bin/transcribe-cli'),'-m',str(VAD),'--backend','cpu','--threads','1','--vad-threshold','0.5',str(wav)]`
+  - L145 `cmd=[str(BINS[model]),'--backend','cpu','--threads',str(threads),'--timestamps','token','--raw-tokens','--stream-chunk-ms','80','--stream-buf-left-ms','5600','--stream-buf-chunk-ms',str(80*int(re.fullmatch(r'c(\d+)r(\d+)',model)[1])),'--str…`
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/unified-en/run-build-catalog.sh` — Launcher, build or validation helper. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/unified-en/run-build-vocab.sh` — Launcher, build or validation helper. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-ready-checkpoint-20261031-0105/unified-en/score_validation.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-runtime-checkpoint-20261031-0135/g1b/job.sh` — Launcher, build or validation helper. See matched source references.
+  - L4 `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 PYTHONDONTWRITEBYTECODE=1`
+  - L12 `/usr/bin/env -u LD_PRELOAD LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin:/opt/rocm/lib /mnt/raid0/llm/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh /mnt/raid0/llm/whisper.cpp/build/bin/whisper-cli /mnt/raid0/llm/whispe…`
+- `epyc-root-main/artifacts/compute/codex3-runtime-checkpoint-20261031-0135/g1b/ready.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-runtime-checkpoint-20261031-0135/g1b/worker.py` — Source inventory match. See matched source references.
+  - L43 `env.update(HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1',OMP_NUM_THREADS='1')`
+  - L61 `rc=run(['taskset','-c',str(cpu),g.WHBIN+'/whisper-cli','-m',g.WH_MODEL,'-t','1','-ng','-l',lflag,'-nt','-otxt','-of',base,'-f',str(wav)],e,root/('asr-'+mode+'.log'))`
+- `epyc-root-main/artifacts/compute/codex3-speech-20261030/lid1-v2/launch-base.sh` — Launcher, build or validation helper. See matched source references.
+  - L4 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1`
+  - L11 `/workspace/repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh /mnt/raid0/llm/whisper.cpp/build/bin/whisper-cli /mnt/raid0/llm/whisper.cpp >/dev/null`
+- `epyc-root-main/artifacts/compute/codex3-speech-20261030/lid1-v2/launch-large-v3-turbo.sh` — Launcher, build or validation helper. See matched source references.
+  - L4 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1`
+  - L11 `/workspace/repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh /mnt/raid0/llm/whisper.cpp/build/bin/whisper-cli /mnt/raid0/llm/whisper.cpp >/dev/null`
+- `epyc-root-main/artifacts/compute/codex3-speech-20261030/lid1-v2/launch-tiny.sh` — Launcher, build or validation helper. See matched source references.
+  - L4 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1`
+  - L11 `/workspace/repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh /mnt/raid0/llm/whisper.cpp/build/bin/whisper-cli /mnt/raid0/llm/whisper.cpp >/dev/null`
+- `epyc-root-main/artifacts/compute/codex3-speech-prep-20261031/TRANSFER-AUDIT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-speech-prep-20261031/ultra-independent25/engineering25.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-speech-prep-20261031/validation-nemotron/READY.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-speech-prep-20261031/validation-nemotron/launch.sh` — Launcher, build or validation helper. See matched source references.
+  - L5 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 RUS3_DIAGNOSTIC=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-speech-prep-20261031/validation-nemotron/nemo_job.py` — Source inventory match. See matched source references.
+  - L108 `cmd=[str(TRANS/'build/bin/transcribe-cli'),'-m',str(VAD),'--backend','cpu','--threads','1','--vad-threshold','0.5',str(wav)]`
+  - L142 `cmd=[str(BINS[model]),'--backend','cpu','--threads',str(threads),'--timestamps','token','--raw-tokens','--stream-chunk-ms',str(80*(right+1)),'--stream-att-right',str(right),*lang,'-m',str(MODELS[model]),'-o',str(prefix)+'.txt',str(wav)]`
+- `epyc-root-main/artifacts/compute/codex3-speech-prep-20261031/validation-ultra/INPUT-PINS.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-speech-prep-20261031/validation-ultra/READY.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-speech-prep-20261031/validation-ultra/launch.sh` — Launcher, build or validation helper. See matched source references.
+  - L5 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 RUS3_DIAGNOSTIC=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-speech-prep-20261031/validation-ultra/ultra_job.py` — Source inventory match. See matched source references.
+  - L73 `cmd=[str(TRANS/'build/bin/transcribe-cli'),'-m',str(VAD),'--backend','cpu','--threads','1','--vad-threshold','0.5',str(wav)]`
+  - L106 `cmd=[str(BINS[model]),'-m',str(MODELS[model]),'--backend','parakeet','--threads',str(threads),'--no-timestamps','--lid-backend','off','-l','auto','-ng','-otxt','-of',str(prefix),'-f',str(wav)]`
+- `epyc-root-main/artifacts/compute/codex3-speech-prep-20261031/validation-voxtral/INPUT-PINS.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-speech-prep-20261031/validation-voxtral/READY.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-speech-prep-20261031/validation-voxtral/launch.sh` — Launcher, build or validation helper. See matched source references.
+  - L5 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 RUS3_DIAGNOSTIC=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-speech-prep-20261031/validation-voxtral/voxtral_job.py` — Source inventory match. See matched source references.
+  - L73 `cmd=[str(TRANS/'build/bin/transcribe-cli'),'-m',str(VAD),'--backend','cpu','--threads','1','--vad-threshold','0.5',str(wav)]`
+  - L106 `cmd=[str(BINS[model]),'-m',str(MODEL),'--backend','voxtral4b','--threads',str(threads),'--no-timestamps','--lid-backend','off','-l','auto','-ng','-otxt','-of',str(prefix),'-f',str(wav)]`
+- `epyc-root-main/artifacts/compute/codex3-stt5-host-repair-20261101/LOCK-MODULES.sha256` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-stt5-host-repair-20261101/README.md` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-host-repair-20261101/TEST.log` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-host-repair-20261101/launch.sh.txt` — Historical host repair. CPU class and HIP/ROCr masks. Uses pre-incident filler_run14 and delegates to an external job.py. No verified KFD denial.
+  - L4 `ENGINE=/mnt/raid0/llm/tmp/compute-flags/bin/qual-v1/filler_run14.sh`
+  - L6 `export LD_LIBRARY_PATH=/mnt/raid0/llm/whisper.cpp/build/bin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+- `epyc-root-main/artifacts/compute/codex3-stt5-host-repair-20261101/region-lock-host.sh.txt` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-en-rescore-20261101/README.md` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-en-rescore-20261101/SHA256SUMS` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-en-rescore-20261101/native-receipt-index.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-en-rescore-20261101/run-summary.log` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-en-rescore-20261101/score_validation.patch` — Historical patch payload.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-en-rescore-20261101/score_validation_rescore.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-en-rescore-20261101/test_rescore.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-en-rescore-20261101/validation-score.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-qualified-20261101/README.md` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-qualified-20261101/SHA256SUMS` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-qualified-20261101/SUMMARY.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-qualified-20261101/backlog-registration.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-qualified-20261101/first-row-repair.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemo-qualified-20261101/remaining-row-repairs.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/README.md` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/SHA256SUMS` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/audit_derived.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/native-receipts-r0-auto.jsonl` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/native-receipts-r0-forced.jsonl` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/native-receipts-r13-auto.jsonl` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/native-receipts-r13-forced.jsonl` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/native-receipts-r3-auto.jsonl` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/native-receipts-r3-forced.jsonl` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/native-receipts-r6-auto.jsonl` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/native-receipts-r6-forced.jsonl` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/receipt_index.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/regression-supervisor.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/rescore-supervisor.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/score_validation.patch` — Historical patch payload.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/score_validation_rescore.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/test_rescore.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/validation-score.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-stt5-nemotron-tc-rescore-20261101/verify_sources.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/codex3-stt5-rc127-20261101/README.md` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-rc127-20261101/RESULT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-stt5-rc127-20261101/ended.txt` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-rc127-20261101/launcher.out` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-v3-complete-20261101/README.md` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-v3-complete-20261101/SUMMARY.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-stt5-v3-complete-20261101/ended.txt` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-v3-complete-20261101/launcher.out` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/compute/codex3-stt5-v3-complete-20261101/validation-score.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-vkq3-pip-r30-20261031/cs26-f1-hostfix/codex3-cs26-f1-independent-hostfix-20261031.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-vkq3-pip-r30-20261031/cs26-f1-hostfix/independent_capture.py` — Historical CS-26.F1 worker snapshot. Whisper CPU settings are shown below when present.
+  - L30 `x=os.environ.copy();x.update(LD_LIBRARY_PATH=str(lib),OMP_NUM_THREADS='1',HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1');return x`
+  - L33 `th=int(arm.rsplit('-',1)[1]);binary=str(pathlib.Path(SPEECH)/'whisper-cli') if 'production' in arm else str(D/'whisper-build/bin/whisper-cli');lib=SPEECH if 'production' in arm else str(D/'whisper-build/bin');return ['taskset','-c',cpu,bina…`
+  - L34 `if arm=='in-tree-parakeet-1':return ['taskset','-c',cpu,str(pathlib.Path(SPEECH)/'parakeet-cli'),'-m',P,'-ng','-t','1','-f',clip],env(SPEECH)`
+  - L35 `th=int(arm.rsplit('-',1)[1]);x=env(str(L/'install/lib')+':/mnt/raid0/llm/tmp/codex3-cs8-stt2-nemospeech-20261030/deps/prefix/usr/lib/x86_64-linux-gnu');x['LEX2_SPM_PATH']=N+'/tokenizer.model';return ['taskset','-c',cpu,str(L/'install/bin/ne…`
+- `epyc-root-main/artifacts/compute/codex3-vkq3-pip-r30-20261031/cs26-f1-hostfix2/codex3-cs26-f1-independent-hostfix2-20261031.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-vkq3-pip-r30-20261031/cs26-f1-hostfix2/independent_capture.py` — Historical CS-26.F1 worker snapshot. Whisper CPU settings are shown below when present.
+  - L30 `x=os.environ.copy();x.update(LD_LIBRARY_PATH=str(lib),OMP_NUM_THREADS='1',HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1');return x`
+  - L33 `th=int(arm.rsplit('-',1)[1]);binary=str(pathlib.Path(SPEECH)/'whisper-cli') if 'production' in arm else str(D/'whisper-build/bin/whisper-cli');lib=SPEECH if 'production' in arm else str(D/'whisper-build/bin');return ['taskset','-c',cpu,bina…`
+  - L34 `if arm=='in-tree-parakeet-1':return ['taskset','-c',cpu,str(pathlib.Path(SPEECH)/'parakeet-cli'),'-m',P,'-ng','-t','1','-f',clip],env(SPEECH)`
+  - L35 `th=int(arm.rsplit('-',1)[1]);x=env(str(L/'install/lib')+':/mnt/raid0/llm/tmp/codex3-cs8-stt2-nemospeech-20261030/deps/prefix/usr/lib/x86_64-linux-gnu');x['LEX2_SPM_PATH']=N+'/tokenizer.model';return ['taskset','-c',cpu,str(L/'install/bin/ne…`
+- `epyc-root-main/artifacts/compute/codex3-vkq3-pip-r30-20261031/lex2-hostfix/grid_job.py` — LEX2 worker/snapshot. CPU controls are shown below. The repo producer is under the quarantined belief tree and belongs to LEX2.
+  - L5 `M=pathlib.Path('/mnt/raid0/llm/models/nemo-speech-nemotron35-1c8deae'); W=pathlib.Path('/mnt/raid0/llm/models/whisper-ggml/ggml-large-v3-turbo.bin'); N=D/'install/bin/nemo-speech'; WH=pathlib.Path('/mnt/raid0/llm/kernels/builds/stt-20260731…`
+  - L19 `cmd=[str(N),'transcribe',str(wav),'--model',str(M/'nemotron-3.5-asr-streaming-0.6b.q8_0.gguf'),'--device','cpu','--stream','--asr.backend.threads',str(threads),'--asr.decoder.boosting_tree_alpha',str(alpha),'--no-warmup']`
+  - L25 `cmd=[str(WH),'-m',str(W),'-f',str(wav),'-ng','-nfa','-t',str(threads),'-bo','1','-bs','1','-tp','0','-nf','-l','en','-nt']`
+  - L79 `env=os.environ.copy();env.update(OMP_NUM_THREADS='1',HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1');threads=str(min(8,len(os.sched_getaffinity(0))))`
+- `epyc-root-main/artifacts/compute/codex3-vkq3-pip-r30-20261031/lex2-hostfix2/grid_job.py` — LEX2 worker/snapshot. CPU controls are shown below. The repo producer is under the quarantined belief tree and belongs to LEX2.
+  - L5 `M=pathlib.Path('/mnt/raid0/llm/models/nemo-speech-nemotron35-1c8deae'); W=pathlib.Path('/mnt/raid0/llm/models/whisper-ggml/ggml-large-v3-turbo.bin'); N=D/'install/bin/nemo-speech'; WH=pathlib.Path('/mnt/raid0/llm/kernels/builds/stt-20260731…`
+  - L19 `cmd=[str(N),'transcribe',str(wav),'--model',str(M/'nemotron-3.5-asr-streaming-0.6b.q8_0.gguf'),'--device','cpu','--stream','--asr.backend.threads',str(threads),'--asr.decoder.boosting_tree_alpha',str(alpha),'--no-warmup']`
+  - L25 `cmd=[str(WH),'-m',str(W),'-f',str(wav),'-ng','-nfa','-t',str(threads),'-bo','1','-bs','1','-tp','0','-nf','-l','en','-nt']`
+  - L79 `env=os.environ.copy();env.update(OMP_NUM_THREADS='1',HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1');threads=str(min(8,len(os.sched_getaffinity(0))))`
+- `epyc-root-main/artifacts/compute/codex3-wrapup-intermediate-20261101/g1b/LINEAGE-SNAPSHOT.REVIEW.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/codex3-wrapup-intermediate-20261101/g1b/WHISPER-SINGLETON-REVIEW.json` — Structured evidence or configuration. See source references below.
+  - L4 `"path": "/mnt/raid0/llm/whisper.cpp/build/bin/whisper-cli",`
+- `epyc-root-main/artifacts/compute/codex3-wrapup-intermediate-20261101/g1b/worker.patch` — Historical patch payload.
+- `epyc-root-main/artifacts/compute/handoff-stt5-parakeet-validation-score-20261101/validation-score.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/inf22-m4-q38-recipe-r4-20261104/source/scripts/vidya/adapters/conversation_stack_measurement.py` — Source inventory match. See matched source references.
+- `epyc-root-main/artifacts/compute/inf22-m4-q38-recipe-r4-20261104/source/scripts/vidya/producers/lex2/grid_job.py` — LEX2 worker/snapshot. CPU controls are shown below. The repo producer is under the quarantined belief tree and belongs to LEX2.
+  - L6 `M=pathlib.Path('/mnt/raid0/llm/models/nemo-speech-nemotron35-1c8deae'); W=pathlib.Path('/mnt/raid0/llm/models/whisper-ggml/ggml-large-v3-turbo.bin'); N=D/'install/bin/nemo-speech'; WH=pathlib.Path('/mnt/raid0/llm/kernels/builds/stt-20260731…`
+  - L20 `cmd=[str(N),'transcribe',str(wav),'--model',str(M/'nemotron-3.5-asr-streaming-0.6b.q8_0.gguf'),'--device','cpu','--stream','--asr.backend.threads',str(threads),'--asr.decoder.boosting_tree_alpha',str(alpha),'--no-warmup']`
+  - L26 `cmd=[str(WH),'-m',str(W),'-f',str(wav),'-ng','-nfa','-t',str(threads),'-bo','1','-bs','1','-tp','0','-nf','-l','en','-nt']`
+  - L87 `env=os.environ.copy();env.update(OMP_NUM_THREADS='1',HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1');threads=str(min(8,len(os.sched_getaffinity(0))))`
+- `epyc-root-main/artifacts/compute/ni-inf12-yarn-prep-20261101/metadata/R6-METADATA-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/compute/stt5-crisp-rebuild-20261101/rebuild-proof.txt` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/coordination/codex3-full-wrap-20261101-1230/STT5-CONTROL-REVIEW.md` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/coordination/df2-12-1-20261101/r11-cpu-dirty-smoke/attempt-1793499720-770579/R11-SMOKE-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/df2-12-1-20261101/r11-cpu-dirty-smoke/attempt-1793499841-808519/R11-SMOKE-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/df2-12-1-corrected-image-20261101/metadata/architect_dflash/R6-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/df2-12-1-corrected-image-20261101/metadata/frontdoor_mtp/R6-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/df2-12-1-corrected-image-20261101/native-cpu/R11-SMOKE-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/df2-12-1-corrected-image-20261101/native-gpu/R7-SMOKE-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/df2-12-1-corrected-native-20261101/cpu-receipt.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/df2-12-1-corrected-native-20261101/gpu-receipt.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/df2-12-1-oracle-correction-20261101/dirty-diagnostic/ORACLE-FULL-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/df2-12-1-oracle-correction-20261101/dirty-diagnostic/ORACLE-MINIMAL-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/df2-12-1-oracle-correction-20261101/dirty-diagnostic/ORACLE-NEGATIVE-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/df2-12-1-oracle-correction-20261101/dirty-diagnostic/PRECLEAR-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/df2-12-1-oracle-correction-20261101/dirty-diagnostic/STATE-COMPARE-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/ni-d1d4-hard-gate-20261101/evidence/R6-ACTIVE-CUTOFF-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/coordination/ni-d1d4-hard-gate-20261101/evidence/R6-FIXTURE-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/engineering/akx-p4a-keep-screen-20261101/evidence/R6-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/engineering/akx-p4a-keep-screen-20261101/evidence/R6-WRAPPER-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/engineering/autokernel-bundle-surface-20261101/receipts/primary-r6.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/engineering/autokernel-bundle-surface-20261101/receipts/reanchor-followup-r6.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/engineering/cj7a-inverse-mutation-20261101/R6-ACCEPTED-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/engineering/dar4-bilinear-selection-20261101/R6-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/engineering/inf75-w5s-census-prep-20261027/builder/orchestrator_stack.py` — Source inventory match. See matched source references.
+  - L234 `The CPU default is KEPT, not deleted: a role that declares no device is a CPU`
+  - L2919 `not crash and does not degrade visibly — on 2026-07-31 a HIP whisper-cli`
+  - L3194 `device="cpu" and could not have been otherwise — CTranslate2 4.7.2 ships no`
+- `epyc-root-main/artifacts/engineering/inf75-w5s-census-prep-20261027/evidence/build-sources/mnt/raid0/llm/tmp/refactor-01a16fc3/c5-candidate/controlproofs/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/artifacts/engineering/inf75-w5s-census-prep-20261027/packet/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/artifacts/engineering/odl011-intrinsic-report-integration-20261101/receipts/R6-WRAPPER-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/engineering/tb5-request-budget-surface-20261101/receipts/R6-RECEIPT.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/ni08/cs20-http-wav-success-acceptance-20261007/MAIN-prebinding.json` — Structured evidence or configuration. See source references below.
+  - L244 `"name": "test_whisper_client_posts_wav_to_frozen_json_contract"`
+- `epyc-root-main/artifacts/qwentts_threadpool_20261020/scripts/analysis.py` — Source inventory match. See matched source references.
+  - L83 `table(wm, 'total_ms', 'whisper-cli large-v3-turbo, 13/30 s window, total ms (lower is better)')`
+  - L84 `table(wm, 'encode_ms', 'whisper-cli, encode ms')`
+  - L85 `table(wm, 'batchd_ms', 'whisper-cli, batched-decode ms (the barrier-heavy phase)')`
+- `epyc-root-main/artifacts/qwentts_threadpool_20261020/scripts/corr_whisper.py` — Source inventory match. See matched source references.
+  - L2 `"""whisper correctness leg: whisper-cli on the 10 fixed CS-45 clips, CPU only, deterministic flags.`
+  - L25 `env.update(HIP_VISIBLE_DEVICES='-1', LD_LIBRARY_PATH=f'{bindir}:/opt/rocm/lib')`
+  - L27 `argv = ['nice', '-n', '10', 'taskset', '-c', cpus, f'{bindir}/whisper-cli', '-m', MODEL, '-f', c, '-t', th, '-ng', '-l', 'en',`
+- `epyc-root-main/artifacts/qwentts_threadpool_20261020/scripts/timing.py` — Source inventory match. See matched source references.
+  - L2 `"""Speech-kernel timing matrix: production vs experimental, qwen-tts and whisper-cli.`
+  - L119 `env.update(LD_LIBRARY_PATH=NBBIN, HIP_VISIBLE_DEVICES='-1')`
+  - L181 `env.update(HIP_VISIBLE_DEVICES='-1', GGML_BACKEND='CPU', LD_LIBRARY_PATH=f'{bindir}:/opt/rocm/lib')`
+  - L212 `env.update(HIP_VISIBLE_DEVICES='-1', LD_LIBRARY_PATH=f'{bindir}:/opt/rocm/lib')`
+  - L214 `argv = ['taskset', '-c', cpuset, f'{bindir}/whisper-cli', '-m', WMODEL, '-f', WCLIP, '-t', str(threads), '-ng', '-l', 'en', '-nf', '-nt']`
+- `epyc-root-main/artifacts/qwentts_threadpool_20261020/scripts/timing_tune.py` — Source inventory match. See matched source references.
+  - L2 `"""Speech-kernel timing matrix: production vs experimental, qwen-tts and whisper-cli.`
+  - L116 `env.update(LD_LIBRARY_PATH=NBBIN, HIP_VISIBLE_DEVICES='-1')`
+  - L185 `env.update(HIP_VISIBLE_DEVICES='-1', GGML_BACKEND='CPU', LD_LIBRARY_PATH=f'{bindir}:/opt/rocm/lib')`
+  - L216 `env.update(HIP_VISIBLE_DEVICES='-1', LD_LIBRARY_PATH=f'{bindir}:/opt/rocm/lib')`
+  - L218 `argv = ['taskset', '-c', cpuset, f'{bindir}/whisper-cli', '-m', WMODEL, '-f', WCLIP, '-t', str(threads), '-ng', '-l', 'en', '-nf', '-nt']`
+- `epyc-root-main/artifacts/speech-queue-20261021/g1/config_echo.json` — Structured evidence or configuration. See source references below.
+  - L43 `"whisper-cli": "093cdb5736b50eb8567b0367f24bf0bcaf947f5ddca9f140f43e47531d31330c",`
+- `epyc-root-main/artifacts/speech-queue-20261021/g1/g1_cascade_language.py` — Source inventory match. See matched source references.
+  - L5 `process) -> 24k wav -> 16k -> frozen whisper-cli large-v3-turbo (language forced AND auto) -> WER/CER.`
+  - L8 `arm stt    : real FLEURS human audio (en_us, it_it) -> whisper-cli -> WER/CER. Cascade STT baseline per language.`
+  - L130 `env.update({"HIP_VISIBLE_DEVICES": "-1", "LD_LIBRARY_PATH": f"{WHBIN}:/opt/rocm/lib"})`
+  - L131 `rc = run_child(["taskset", "-c", str(cpu), f"{WHBIN}/whisper-cli", "-m", WH_MODEL, "-t", "1", "-ng", "-l", lang, "-nt",`
+  - L161 `need = [WH_MODEL, f"{WHBIN}/whisper-cli", FLEURS + "/it_it/test.tsv", FLEURS + "/en_us/test.tsv",`
+  - L192 `e.update({"HIP_VISIBLE_DEVICES": "-1", "GGML_BACKEND": "CPU", "LD_LIBRARY_PATH": f"{QWEN}:/opt/rocm/lib"})`
+  - 1 further matching lines.
+- `epyc-root-main/artifacts/speech-queue-20261021/g1/results.json` — Structured evidence or configuration. See source references below.
+  - L44 `"whisper-cli": "093cdb5736b50eb8567b0367f24bf0bcaf947f5ddca9f140f43e47531d31330c",`
+- `epyc-root-main/artifacts/speech/cs26-lid1-20261030/STT5-PLAN.md` — Historical receipt, log or documentation.
+- `epyc-root-main/artifacts/speech/cs26-lid1-20261030/codex3-cs8-stt5-validation-baseline-20261030.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/speech/cs26-lid1-20261030/codex3-cs8-stt5-validation-parakeet-20261030.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/artifacts/ufh14-lb51-prep-20261027/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/dashboard/kernel_identity.py` — Source inventory match. See matched source references.
+  - L434 `whisper-cli loaded the production CPU-only ggml, found no GPU, and ran full-CPU`
+- `epyc-root-main/data/bulk_inference_runbook.json` — Structured evidence or configuration. See source references below.
+  - L5885 `"text_summary": "- [ ] **HPR-REPUBLISH-RUN15 \u2014 republish the hpr launcher on 'filler_run15.sh'** (it still names 'filler_run13.sh')."`
+- `epyc-root-main/data/vidya/gpu-pool-c5-elementwise-20261118/failed-qualification-1/packet/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/data/vidya/gpu-pool-c5-elementwise-20261118/failed-qualification-2/packet/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/data/vidya/gpu-pool-c5-elementwise-20261118/packet/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/data/vidya/gpu-pool-c5-historical544-20261118/packet/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/data/vidya/native-wiring-failures-20261118/vidya-r231-eof-native-wire-20261118-r2/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/design/backlog-refactor-2026-11/backlog-experiment-manifest-20261102.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/docs/design/backlog-refactor-2026-11/backlog-refactor-plan-20261102.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/docs/design/backlog-refactor-2026-11/fold-list-1a.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/docs/design/backlog-refactor-2026-11/t3-cells.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/docs/design/backlog-refactor-2026-11/t3-evidence/lid1-nemotron-tags-20261102.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/docs/design/backlog-refactor-2026-11/t3-evidence/lid1_nemotron_tags.py` — Source inventory match. See matched source references.
+- `epyc-root-main/docs/reports/autokernel-r23-1-c5-eof-20261104/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/autokernel-r23-1-eof-20261104/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kernel-promotion/ch17-architect-general-20261118/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kernel-promotion/ch17-c13-20261118/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kernel-promotion/v11-122-c13-20261118/gpu-timing-packet/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kv-cache/kpf18-item4-raw-build-20261105/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kv-cache/kpf41-backend-tests-build-20261105/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kv-cache/kpf41-q8-hip-build-20261105/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kv-cache/kpf60-gpux-observer-build-20261104-disk-floor/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kv-cache/kpf60-gpux-observer-build-20261104-r2-disk-floor/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kv-cache/kpf60-gpux-select-build-20261104-r3-disk-floor/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kv-cache/kvu11c-gpu-mechanics-r3-prep-20261105/packet/pins.json` — Structured evidence or configuration. See source references below.
+  - L57 `"tool": "whisper-cli",`
+  - L61 `"binary": "/mnt/raid0/llm/whisper.cpp/build/bin/whisper-cli",`
+  - L81 `"use": "READ-ONLY CLI on CPU (GGML_BACKEND=CPU, HIP_VISIBLE_DEVICES=-1, thread count via the nprocs_shim LD_PRELOAD from artifacts/speech_cpu_realtime_20260924); frozen tree never modified or rebuilt; no server started; CS-21 services :9000…`
+- `epyc-root-main/docs/reports/kv-cache/kvu11c-host-asan-build-20261105/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kv-cache/kvu11c-host-asan-build-r2-20261105/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kv-cache/kvu11c-host-asan-build-r3-20261105/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kv-cache/kvu11c-host-asan-build-r4-20261105/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kv-cache/kvu11c-rebuild-diagnostic-20261105/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/kv-cache/kvu11c-startup-cleanup-control-20261105/pins.json` — Structured evidence or configuration. See source references below.
+  - L57 `"tool": "whisper-cli",`
+  - L61 `"binary": "/mnt/raid0/llm/whisper.cpp/build/bin/whisper-cli",`
+  - L81 `"use": "READ-ONLY CLI on CPU (GGML_BACKEND=CPU, HIP_VISIBLE_DEVICES=-1, thread count via the nprocs_shim LD_PRELOAD from artifacts/speech_cpu_realtime_20260924); frozen tree never modified or rebuilt; no server started; CS-21 services :9000…`
+- `epyc-root-main/docs/reports/kv-cache/kvu11c-startup-cleanup-control-20261105/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/docs/reports/pm-worktree-disk-reclaim-1-20261208.json` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/progress/evidence/kpf174-custody-r1-20261104/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/progress/evidence/kpf174-custody-r3-20261104/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/progress/evidence/kpf174-custody-r4-20261104/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/progress/evidence/kvu16a-row-r3-20261104/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/progress/evidence/kvu19a2-gpu-followup-20261102/gpu-row/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/progress/evidence/kvu19b-gap-clean-20261104/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/research/deep-dives/ws58-20261031/dives/w1_speech.yaml` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/research/deep-dives/ws58-20261031/dives/w2_speech.yaml` — Structured evidence or configuration. See source references below.
+- `epyc-root-main/research/intake_index.yaml` — Structured evidence or configuration. See source references below.
+  - L63108 `quote: Set 'agent.memory_embedding_device' to 'cpu' if CUDA is unavailable.`
+  - L68870 `Preserved previous text/effects and reported results: {"key_claims": ["This is the missing SANDBOX_URL service that OpenMLE-Evo''s configs/sandbox/default.yaml expects and that intake-940 and intake-1024 both recorded as unreleased.", "Four…`
+  - L102277 `section, HIP_VISIBLE_DEVICES pinning, PATH=/opt/rocm/bin, hipcc-fatal detection, csv-safe parsing). The`
+  - L114882 `Triton kernels, a literal device = cuda if device == cpu else device in the runtime, .cuda() in`
+  - L124525 `at module level and export.py:196 hardcodes device="cpu"; there is no torch.device, no`
+  - L210935 `\ device=\"cpu\")\n    with pytest.raises(ValueError, match=\"Invalid device of out\"):\n        flashinfer.decode.trtllm_batch_decode_with_kv_cache(\n\`
+  - 9 further matching lines.
+- `epyc-root-main/scripts/ci/vb_cs20_21_http_native_cases.json` — Structured evidence or configuration. See source references below.
+  - L5 `"name": "test_whisper_client_posts_wav_to_frozen_json_contract",`
+  - L6 `"nodeid": "tests/unit/test_voice_http_clients.py::test_whisper_client_posts_wav_to_frozen_json_contract"`
+- `epyc-root-main/scripts/coordination/kvfork/kpf17-oracle-build/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/scripts/coordination/kvfork/kpf174d-build-pinned/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/scripts/coordination/kvfork/kpf50-hip-build/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/scripts/coordination/kvfork/kpf62-g3-build/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/scripts/coordination/kvfork/kvu11c-hip-build/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/scripts/coordination/rowflow/filler_run15.sh` — 6b462ca36 added KFD and GPU render/card denial through LD_PRELOAD for grants with no GPU token. The current engine masks HIP, wraps cg_exec with the fence and can continue env-only when its shim is unavailable.
+  - L2 `# filler_run15.sh - canonical engine of the simplified row flow (ws58, operator ruling 2026-11-01: remove every gate`
+  - L3 `# that is not indispensable). = filler_run14.sh MINUS the keeper-qualification coupling (WS58_QUAL fixture branch,`
+  - L142 `# whisper-cli every ~7 s from a Python job and wrecked the exclusive kvu16g2-ab twice; launcher argv cannot see that.`
+  - L143 `# HIP builds fall back to CPU (whisper-cli: "no GPU found" -> CPU; llama.cpp: "no ROCm-capable device", 0 GPU devices).`
+  - L226 `FENCE_ENV=(env FILLER_GPU_FENCE=1 ROCR_VISIBLE_DEVICES= HIP_VISIBLE_DEVICES=-1 GPU_DEVICE_ORDINAL=-1 CUDA_VISIBLE_DEVICES=-1`
+- `epyc-root-main/scripts/coordination/rowflow/grant_ok_launcher.py` — Validates class, regions and GPU quiet claims. The launcher owns the execution fence.
+- `epyc-root-main/scripts/coordination/rowflow/publish_row.py` — Publication and row metadata handling.
+  - L1769 `# the engine's own end-record format (filler_run15.sh: 'rc=N time=T reason=R', 'complete time=T id=ID'):`
+- `epyc-root-main/scripts/coordination/rowflow/rowflow.py` — Canonical filler_run15 wiring and KFD sampler with contamination receipt. Sampling detects observed breaches after launch.
+  - L7 `spec (JSON)      required: id, owner, launcher (abs path, runs filler_run15.sh), lane (cpu|gpu),`
+  - L131 `CANONICAL_ENGINE = "filler_run15.sh"`
+  - L133 `DISK_FLOOR_GIB = 150.0       # == filler_run15.sh FILLER_DISK_FLOOR_GIB default and scratch_release.DISK_FLOOR_GIB`
+  - L1230 `and its STOP file touched (an armed poller exits within one poll: filler_run15 honours STOP while waiting).`
+  - L1791 `form filler_run15.sh:93 accepts for --claim-cpus (^[0-9]+(-[0-9]+)?(,...)*$). Region tokens (mi210_0, gpu-quiet, qN,`
+  - L1912 `"""The physical cores (SMT siblings folded) a GPU grant's region-lock claim touches: filler_run15 GRANT_CPUS locks`
+  - 14 further matching lines.
+- `epyc-root-main/scripts/coordination/rowflow/run_direct.py` — Direct execution uses region-lock followed by the parsed job. CPU mode defaults to gpu-quiet none and bypasses filler_run15 without installing device denial.
+  - L79 `"""(cpus, threads, needgpu) exactly as filler_run15.sh parse_regions derives them, or None when unusable.`
+- `epyc-root-main/scripts/coordination/rowflow/run_direct.sh` — Wrapper for run_direct.py.
+- `epyc-root-main/scripts/coordination/rowflow2/rowflow2.py` — GPU grant modes, KFD attribution and quiet admission. Per-job fence is delegated to the launcher.
+  - L58 `DISK_FLOOR_GIB = float(os.environ.get("ROWFLOW2_DISK_FLOOR_GIB", "150"))  # == filler_run15 FILLER_DISK_FLOOR_GIB`
+  - L88 `REFUSAL_RCS = {12: "precond", 15: "launcher-not-engine", 5: "build-missing"}   # rc -> refusal kind (filler_run15 / grant_ok_launcher)`
+  - L726 `rowflow2 only GATES admissions on it; SIGSTOP/SIGCONT of running rows is the launcher's job (filler_run15 + diskpause)."""`
+- `epyc-root-main/scripts/coordination/tests/test_rowflow_gpu_fence.py` — Existing test cases check EACCES, GPU token/quiet exemptions and keeper contamination. Reviewed as code.
+  - L3 `Origin: codex3-cs8-stt5-validation-baseline-r3/r4 (lane cpu) ran baseline_job.py, which runs the HIP whisper-cli every`
+  - L64 `shutil.copy(os.path.join(_RF, "filler_run15.sh"), self.bin)`
+  - L90 `job = (f"{self.opener} {res}; env | grep -E '^(LD_PRELOAD|ROCR_VISIBLE_DEVICES|HIP_VISIBLE_DEVICES|"`
+  - L97 `env.pop("HIP_VISIBLE_DEVICES", None)`
+  - L98 `argv = ["bash", os.path.join(self.bin, "filler_run15.sh"), "--id", rid, "--class", cls, "--cmd", job,`
+  - L119 `self.assertEqual(envs.get("HIP_VISIBLE_DEVICES"), "-1")`
+  - 1 further matching lines.
+- `epyc-root-main/scripts/handoffs/compute_row_guard.py` — Source inventory match. See matched source references.
+  - L140 `"whisper-cli": "abba_served",`
+- `epyc-root-main/scripts/hooks/check_inference_region_claim.sh` — Launcher, build or validation helper. See matched source references.
+  - L5 `# whisper-cli, ...) that does not ACQUIRE a region claim in the same command.`
+- `epyc-root-main/scripts/hooks/inference_claim_scan.py` — Source inventory match. See matched source references.
+  - L41 `"whisper-cli", "whisper-server", "whisper-bench",`
+- `epyc-root-main/scripts/nightshift/inference_guard.sh` — Launcher, build or validation helper. See matched source references.
+  - L69 `INFERENCE_PATTERN="${NIGHTSHIFT_INFERENCE_PATTERN:-llama-server|llama.cpp|sd-server|whisper-cli|qwentts}"`
+- `epyc-root-main/scripts/session/session_init.sh` — Launcher, build or validation helper. See matched source references.
+  - L89 `# whisper-cli was observed printing "use gpu = 1" while running full-CPU.`
+- `epyc-root-main/scripts/session/verify_llama_cpp.sh` — Launcher, build or validation helper. See matched source references.
+  - L138 `# only the second one is silent — on 2026-07-31 a HIP-built whisper-cli loaded`
+- `epyc-root-main/scripts/session/verify_speech_kernels.sh` — Launcher, build or validation helper. See matched source references.
+  - L70 `# HIP-built whisper-cli loaded the production llama.cpp CPU-only ggml, printed`
+  - L83 `#      incident, and it is invisible to check 1: a hand-run whisper-cli, a`
+- `epyc-root-main/scripts/speech/stt5_crisp_calibration.py` — Offline analysis of saved result evidence.
+- `epyc-root-main/scripts/speech/stt5_crisp_runtime_probe.py` — Masks HIP and ROCr. Transcribe uses --backend cpu. The legacy runner takes positional argv. Pins establish identity, while the probe itself does not establish CPU-only linkage or fenced admission.
+  - L59 `argv = [cfg['runner'], '--backend', 'cpu', '--threads', '3',`
+  - L186 `'HIP_VISIBLE_DEVICES': '-1', 'ROCR_VISIBLE_DEVICES': '-1',`
+- `epyc-root-main/scripts/speech/stt5_score_baseline.py` — Offline scoring. Git subprocesses verify source pins.
+  - L124 `runner_id='whisper.cpp-whisper-cli', runner_commit='b307379226d93d9c5ed790d7cea0626613c0ef4b',`
+- `epyc-root-main/scripts/speech/stt5_score_unified.py` — Offline scoring. Git subprocesses verify source pins.
+- `epyc-root-main/scripts/speech/stt5_transcribe_restore.py` — Build-only. CMake disables HIP, CUDA and Metal.
+- `epyc-root-main/scripts/speech/stt5_ultra_structural.py` — Offline structural analysis.
+- `epyc-root-main/scripts/speech/stt5_voxtral_parity.py` — Child env masks HIP/ROCr and CLI uses --gpu-backend cpu and --no-gpu. Pins establish identity. The callable driver does not require the paired CPU build or fenced admission.
+  - L88 `'--gpu-backend', 'cpu', '--no-gpu', '--threads', '1',`
+  - L96 `'HIP_VISIBLE_DEVICES': '-1', 'ROCR_VISIBLE_DEVICES': '-1',`
+- `epyc-root-main/scripts/speech/stt5_voxtral_restore.py` — Build-only. CMake disables HIP, CUDA, Metal and Vulkan.
+- `epyc-root-main/scripts/speech/stt5_voxtral_tokens.py` — Offline native-token log comparison.
+- `epyc-root-main/scripts/vidya/adapters/conversation_stack_measurement.py` — Source inventory match. See matched source references.
+- `epyc-root-main/scripts/vidya/producers/gfx_observation/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-root-main/scripts/vidya/producers/lex2/grid_job.py` — LEX2 worker/snapshot. CPU controls are shown below. The repo producer is under the quarantined belief tree and belongs to LEX2.
+  - L6 `M=pathlib.Path('/mnt/raid0/llm/models/nemo-speech-nemotron35-1c8deae'); W=pathlib.Path('/mnt/raid0/llm/models/whisper-ggml/ggml-large-v3-turbo.bin'); N=D/'install/bin/nemo-speech'; WH=pathlib.Path('/mnt/raid0/llm/kernels/builds/stt-20260731…`
+  - L20 `cmd=[str(N),'transcribe',str(wav),'--model',str(M/'nemotron-3.5-asr-streaming-0.6b.q8_0.gguf'),'--device','cpu','--stream','--asr.backend.threads',str(threads),'--asr.decoder.boosting_tree_alpha',str(alpha),'--no-warmup']`
+  - L26 `cmd=[str(WH),'-m',str(W),'-f',str(wav),'-ng','-nfa','-t',str(threads),'-bo','1','-bs','1','-tp','0','-nf','-l','en','-nt']`
+  - L87 `env=os.environ.copy();env.update(OMP_NUM_THREADS='1',HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1');threads=str(min(8,len(os.sched_getaffinity(0))))`
+- `epyc-root-main/wiki/source_manifest.json` — Structured evidence or configuration. See source references below.
+- `epyc-inference-research-main/artifacts/speech/cs8-upstream-instrument-20261101/source/stt8_compare.py` — STT8 comparison artifact, outside STT5 admission.
+- `epyc-inference-research-main/data/c26-campaign-20261130/CS-4-VOICE-CORPUS-MANIFEST.json` — Structured evidence or configuration. See source references below.
+- `epyc-inference-research-main/data/c26-campaign-20261130/MEMORY-PROGRAM-OFFLINE-VERIFIER.json` — Structured evidence or configuration. See source references below.
+- `epyc-inference-research-main/data/c26-campaign-20261130/STT3-STT7-OFFLINE-EVAL.json` — Structured evidence or configuration. See source references below.
+  - L107 `"device": "cpu",`
+  - L352 `"device": "cpu",`
+- `epyc-inference-research-main/data/c26-campaign-20261130/STT5-OFFLINE-WER-QUALIFICATION.json` — Structured evidence or configuration. See source references below.
+- `epyc-inference-research-main/data/c26-campaign-20261130/THESIS-AND-KP-OFFLINE-VERIFIER.json` — Structured evidence or configuration. See source references below.
+- `epyc-inference-research-main/data/c26-campaign-20261130/akpl_p0_estimate_table.json` — Structured evidence or configuration. See source references below.
+- `epyc-inference-research-main/data/c26-campaign-20261130/res_dec01_stt5_wer_qual.patch` — Historical patch payload.
+- `epyc-inference-research-main/data/turn-taking-cs45-v1/corpus.json` — Structured evidence or configuration. See source references below.
+  - L55 `"qa_evidence_pre_fix/render_logs_v1/linkage_whisper-cli.txt": "258195d2f936e03659f87756d8423474b342bb6dc7a7d293fa91fdb792f8474c",`
+- `epyc-inference-research-main/data/turn-taking-cs45-v1/pins.json` — Structured evidence or configuration. See source references below.
+  - L57 `"tool": "whisper-cli",`
+  - L61 `"binary": "/mnt/raid0/llm/whisper.cpp/build/bin/whisper-cli",`
+  - L81 `"use": "READ-ONLY CLI on CPU (GGML_BACKEND=CPU, HIP_VISIBLE_DEVICES=-1, thread count via the nprocs_shim LD_PRELOAD from artifacts/speech_cpu_realtime_20260924); frozen tree never modified or rebuilt; no server started; CS-21 services :9000…`
+- `epyc-inference-research-main/data/turn-taking-cs45-v1/qa_evidence_pre_fix/render_logs_v1/env.json` — Structured evidence or configuration. See source references below.
+  - L12 `"whisper-cli": {`
+  - L13 `"path": "/mnt/raid0/llm/whisper.cpp/build/bin/whisper-cli",`
+- `epyc-inference-research-main/data/turn-taking-cs45-v1/qa_evidence_pre_fix/render_logs_v1/reserve/env.json` — Structured evidence or configuration. See source references below.
+  - L12 `"whisper-cli": {`
+  - L13 `"path": "/mnt/raid0/llm/whisper.cpp/build/bin/whisper-cli",`
+- `epyc-inference-research-main/data/wave40-20261209/CS-26-F1-DEGRADED-STT-CONTENTION-CPU.json` — Structured evidence or configuration. See source references below.
+  - L315 `"binary": "/mnt/raid0/llm/kernels/production/stt/whisper-cli",`
+  - L347 `"binary": "/mnt/raid0/llm/kernels/production/stt/whisper-cli",`
+  - L379 `"binary": "/mnt/raid0/llm/tmp/whisper_sp2_follow1_20261208/build-noomp/bin/whisper-cli",`
+- `epyc-inference-research-main/data/wave40-20261209/CS-26-LID1-ARMA-WHISPER-CPU.json` — Structured evidence or configuration. See source references below.
+  - L4 `"surface": "Node 1 CPUs 28-45 (18 workers x 1T, --membind=1, HIP_VISIBLE_DEVICES=-1, -t 1 -ng -dl)",`
+  - L5 `"whisper_cli_sha256": "093cdb5736b50eb8567b0367f24bf0bcaf947f5ddca9f140f43e47531d31330c",`
+- `epyc-inference-research-main/data/wave40-20261209/CS-8-G1B-CASCADE-4LANG-CPU.json` — Structured evidence or configuration. See source references below.
+  - L3 `"surface": "Node 1 CPUs 28-45 (18 workers x 1T, --membind=1, GGML_BACKEND=CPU, HIP_VISIBLE_DEVICES=-1)",`
+  - L6 `"whisper-cli": "093cdb5736b50eb8567b0367f24bf0bcaf947f5ddca9f140f43e47531d31330c",`
+- `epyc-inference-research-main/data/wave40-20261209/CS-8-STT5-MULTIARM-CPU-SCREEN.json` — Completed results. The surface string records HIP_VISIBLE_DEVICES=-1. No runnable spec, argv, -ng or GPU reservation evidence. No evidence that this receipt itself launches anything.
+  - L3 `"surface": "Node 1 CPUs 28-45 (6 workers x 3T, --membind=1, HIP_VISIBLE_DEVICES=-1)",`
+- `epyc-inference-research-main/scripts/benchmark/stt5_offline_wer_qualifier.py` — Offline evidence qualification.
+- `epyc-inference-research-main/scripts/benchmark/voice_neudecide_en_fastcmd_screen.py` — Direct Whisper CPU mode has masking and -ng, but the callable path lacks enforced KFD denial or verified CPU-only binary provenance.
+  - L5 `HIP_VISIBLE_DEVICES=-1 nice -n 19 taskset -c 92-95 \`
+  - L30 `WHISPER_CLI = "/mnt/raid0/llm/kernels/production/stt/whisper-cli"`
+  - L37 `WHISPER_ENV = {"HIP_VISIBLE_DEVICES": "-1", "LD_LIBRARY_PATH": "/mnt/raid0/llm/kernels/production/stt"}`
+  - L348 `r = subprocess.run([WHISPER_CLI, "-m", mpath, "-f", str(WAV_DIR / it["file"]), "-t", str(t),`
+  - L349 `"-l", "en", "-nt", "-ng"], capture_output=True, text=True, check=True, env=env)`
+  - L500 `"pin": "taskset 92-95, HIP_VISIBLE_DEVICES=-1",`
+- `epyc-inference-research-main/scripts/kernel_rnd/autokernel/adapters/whisper_stt.py` — Adapter declares binary metadata and validates device evidence. Registry entry does not invoke Whisper.
+  - L19 `2026-07-31 a HIP-built 'whisper-cli' resolved the production CPU-only ggml, found no`
+  - L490 `BinarySpec("whisper-cli", "build/bin/whisper-cli", "transcription_cell",`
+  - L842 `grading the FIRST line alone lets a 'Device 0: CPU' header decide a cell whose`
+  - L860 `carried-forward defect this now closes: 'Device 0: CPU' is a device line, and it`
+- `epyc-inference-research-main/scripts/kernel_rnd/autokernel/release/t3.py` — Release evidence and parity orchestration metadata.
+  - L38 `0.18.0). On 2026-07-31 a HIP-built 'whisper-cli' loaded the production`
+- `epyc-inference-research-main/scripts/kernel_rnd/autokernel/resource/preflight.py` — Binary recognition and resource preflight.
+  - L1011 `"whisper-cli",`
+- `epyc-inference-research-main/scripts/speech/g1_cascade/g1_cascade_language.py` — Direct Whisper CPU mode has masking and -ng, but the callable path lacks enforced KFD denial or verified CPU-only binary provenance.
+  - L5 `process) -> 24k wav -> 16k -> frozen whisper-cli large-v3-turbo (language forced AND auto) -> WER/CER.`
+  - L8 `arm stt    : real FLEURS human audio (en_us, it_it) -> whisper-cli -> WER/CER. Cascade STT baseline per language.`
+  - L153 `env.update({"HIP_VISIBLE_DEVICES": "-1", "LD_LIBRARY_PATH": f"{WHBIN}:/opt/rocm/lib"})`
+  - L154 `rc = run_child(["taskset", "-c", str(cpu), f"{WHBIN}/whisper-cli", "-m", WH_MODEL, "-t", "1", "-ng", "-l", lang, "-nt",`
+  - L187 `need = [WH_MODEL, f"{WHBIN}/whisper-cli", FLEURS + "/it_it/test.tsv", FLEURS + "/en_us/test.tsv",`
+  - L222 `e.update({"HIP_VISIBLE_DEVICES": "-1", "GGML_BACKEND": "CPU", "LD_LIBRARY_PATH": f"{QWEN}:/opt/rocm/lib"})`
+  - 1 further matching lines.
+- `epyc-inference-research-main/scripts/utils/verify_build_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L56 `whisper-cli whisper-server`
+  - L106 `(whisper-cli, tts-server, llama-server, ...) before trusting any measurement.`
+- `epyc-inference-research-main/scripts/utils/verify_ggml_linkage.sh` — Launcher, build or validation helper. See matched source references.
+  - L18 `# whisper-cli loaded the production CPU-only ggml, found no GPU, and ran`
+  - L44 `#   verify_ggml_linkage.sh "$MY_BUILD/bin/whisper-cli" "$MY_BUILD"`
+- `epyc-inference-research-main/scripts/voice/turn_taking/tt_asr_words.py` — Direct Whisper CPU mode has masking and -ng, but the callable path lacks enforced KFD denial or verified CPU-only binary provenance.
+  - L67 `self.binary = f"{WHISPER_BIN_DIR}/whisper-cli"`
+  - L71 `raise RuntimeError("whisper-cli binary differs from the CS-45 ASR pin (refused)")`
+  - L81 `argv = [self.binary, "-m", self.model, "-f", p, "-t", str(self.threads), "-ng", "-l", "en", "-ojf", "-of", base, "-np"]`
+  - L87 `env.update({"HIP_VISIBLE_DEVICES": "-1", "LD_LIBRARY_PATH": f"{WHISPER_BIN_DIR}:/opt/rocm/lib"})`

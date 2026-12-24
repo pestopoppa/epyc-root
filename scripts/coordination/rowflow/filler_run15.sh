@@ -49,6 +49,96 @@
 set -uo pipefail
 HERE=$(dirname "$(readlink -f "$0")")
 SELF=$(readlink -f "$0")
+# ------------------------------------------------------------------ GPU fence (operator 2026-11-05 "fix it")
+# A grant that does NOT hold the GPU token (no mi210_0 region, no gpu-quiet in holds=, no --gpu-quiet claim) runs its
+# whole process tree fenced off the MI210: device-visibility env hides it from HIP/ROCr, and an LD_PRELOAD shim refuses
+# open(/dev/kfd, /dev/dri/{renderD,card}*) - the env alone still opens KFD (measured: hipGetDeviceCount=0 yet a
+# /sys/class/kfd/kfd/proc/<pid> entry with a per-device context). Origin: codex3-cs8-stt5 r3/r4 (lane cpu) ran the HIP
+# whisper-cli every ~7 s from a Python job and wrecked the exclusive kvu16g2-ab twice; launcher argv cannot see that.
+# HIP builds fall back to CPU (whisper-cli: "no GPU found" -> CPU; llama.cpp: "no ROCm-capable device", 0 GPU devices).
+# Rows WITH the token are unchanged. The keeper's GPU-FENCE-BREACH sampler is the safety net for a bypassed fence.
+FENCE_DIR=${FILLER_FENCE_DIR:-$HERE/state}
+gpu_fence_so() { # prints the path of the compiled shim (cached by source hash)
+  local src h so tmp
+  src=$(cat <<'CSRC'
+#define _GNU_SOURCE
+#include <dlfcn.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <stdarg.h>
+#include <string.h>
+#include <sys/types.h>
+static int fenced(const char *p){ return p && (!strcmp(p,"/dev/kfd") || !strncmp(p,"/dev/dri/renderD",16) || !strncmp(p,"/dev/dri/card",13)); }
+#define W(N, PRE, CALL) int N PRE { static int (*r)(); if(!r) r=(int(*)())dlsym(RTLD_NEXT,#N); mode_t m=0; \
+  if((f&O_CREAT) || (f&O_TMPFILE)==O_TMPFILE){va_list a; va_start(a,f); m=(mode_t)va_arg(a,int); va_end(a);} \
+  if(fenced(p)){errno=EACCES; return -1;} return CALL; }
+W(open, (const char *p, int f, ...), r(p,f,m))
+W(open64, (const char *p, int f, ...), r(p,f,m))
+W(openat, (int d, const char *p, int f, ...), r(d,p,f,m))
+W(openat64, (int d, const char *p, int f, ...), r(d,p,f,m))
+CSRC
+)
+  h=$(printf '%s' "$src" | sha256sum | cut -c1-12); so=$FENCE_DIR/gpu_fence-$h.so
+  if [ ! -s "$so" ]; then
+    command -v gcc >/dev/null 2>&1 || return 1
+    mkdir -p "$FENCE_DIR" || return 1
+    tmp=$so.part.$BASHPID
+    printf '%s\n' "$src" | gcc -x c -std=gnu99 -shared -fPIC -O2 -o "$tmp" - -ldl 2>/dev/null && mv -f "$tmp" "$so" || { rm -f "$tmp"; return 1; }
+  fi
+  realpath -e -- "$so"
+}
+
+FENCE_FAILURE_RC=77
+prepare_gpu_fence() {
+  local so pre
+  so=$(gpu_fence_so) || return 1
+  # The ELF loader treats colons and whitespace as LD_PRELOAD separators.
+  [[ -n "$so" && "$so" != *[:[:space:]]* ]] || return 1
+  case "${LD_PRELOAD:-}" in
+    "$so"|"$so "*) pre=$LD_PRELOAD;;
+    *) pre="$so${LD_PRELOAD:+ $LD_PRELOAD}";;
+  esac
+  FENCE_ENV=(env FILLER_GPU_FENCE=1 ROCR_VISIBLE_DEVICES= HIP_VISIBLE_DEVICES=-1 GPU_DEVICE_ORDINAL=-1 CUDA_VISIBLE_DEVICES=-1
+             GGML_VK_VISIBLE_DEVICES=-1 HSA_ENABLE_SDMA=0 LD_PRELOAD="$pre")
+  # A failed preload can leave a zero exit status. Check the mapped shim and
+  # exercise its open hook with O_PATH, which does not invoke a device driver.
+  "${FENCE_ENV[@]}" python3 -I -S - "$so" <<'PYFENCE'
+import errno
+import os
+import sys
+
+with open("/proc/self/maps") as maps:
+    if not any(line.rstrip().endswith(" " + sys.argv[1]) for line in maps):
+        sys.exit("gpu-fence: shim was not loaded")
+for path in ("/dev/kfd", "/dev/dri/renderD-rowflow-fence-probe"):
+    try:
+        fd = os.open(path, os.O_PATH)
+    except OSError as exc:
+        if exc.errno == errno.EACCES:
+            continue
+    else:
+        os.close(fd)
+    sys.exit(f"gpu-fence: open was not denied for {path}")
+PYFENCE
+}
+
+case "${1:-}" in
+  --cpu-fence-env|--cpu-fence-exec)
+    mode=$1
+    shift
+    if ! prepare_gpu_fence; then
+      echo "REFUSED: gpu-fence: cannot build or verify the KFD denial shim" >&2
+      exit "$FENCE_FAILURE_RC"
+    fi
+    if [ "$mode" = --cpu-fence-env ]; then
+      printf '%s\0' "${FENCE_ENV[@]:1}"
+      exit 0
+    fi
+    [ "$#" -gt 0 ] || exit 64
+    exec "${FENCE_ENV[@]}" "$@"
+    ;;
+esac
+
 # ENGINE SNAPSHOT (operator 2026-11-07 "no-hold deploys"): the keeper copies this engine and every file a running poller
 # or launcher re-reads (filler_lib.sh, notify.py, diskpause.py, loop_metrics_hook.sh) into the row's own directory
 # (<flags>/dryrun/<id>/engine/) at arm time and passes FILLER_ENGINE_SNAPSHOT. The live engine re-execs that copy at once,
@@ -134,43 +224,6 @@ STOP_GRACE=${STOP_GRACE:-${FILLER_STOP_GRACE_S:-60}}
 ts() { date -u +%FT%TZ; }
 log() { echo "$(ts) [$ID] $*"; }
 
-# ------------------------------------------------------------------ GPU fence (operator 2026-11-05 "fix it")
-# A grant that does NOT hold the GPU token (no mi210_0 region, no gpu-quiet in holds=, no --gpu-quiet claim) runs its
-# whole process tree fenced off the MI210: device-visibility env hides it from HIP/ROCr, and an LD_PRELOAD shim refuses
-# open(/dev/kfd, /dev/dri/{renderD,card}*) - the env alone still opens KFD (measured: hipGetDeviceCount=0 yet a
-# /sys/class/kfd/kfd/proc/<pid> entry with a per-device context). Origin: codex3-cs8-stt5 r3/r4 (lane cpu) ran the HIP
-# whisper-cli every ~7 s from a Python job and wrecked the exclusive kvu16g2-ab twice; launcher argv cannot see that.
-# HIP builds fall back to CPU (whisper-cli: "no GPU found" -> CPU; llama.cpp: "no ROCm-capable device", 0 GPU devices).
-# Rows WITH the token are unchanged. The keeper's GPU-FENCE-BREACH sampler is the safety net for a bypassed fence.
-FENCE_DIR=${FILLER_FENCE_DIR:-$HERE/state}
-gpu_fence_so() { # prints the path of the compiled shim (cached by source hash); empty when no compiler is available
-  local src h so tmp
-  src=$(cat <<'CSRC'
-#define _GNU_SOURCE
-#include <dlfcn.h>
-#include <errno.h>
-#include <fcntl.h>
-#include <stdarg.h>
-#include <string.h>
-#include <sys/types.h>
-static int fenced(const char *p){ return p && (!strcmp(p,"/dev/kfd") || !strncmp(p,"/dev/dri/renderD",16) || !strncmp(p,"/dev/dri/card",13)); }
-#define W(N, PRE, CALL) int N PRE { static int (*r)(); if(!r) r=(int(*)())dlsym(RTLD_NEXT,#N); mode_t m=0; \
-  if(f&(O_CREAT|O_TMPFILE)){va_list a; va_start(a,f); m=(mode_t)va_arg(a,int); va_end(a);} \
-  if(fenced(p)){errno=EACCES; return -1;} return CALL; }
-W(open, (const char *p, int f, ...), r(p,f,m))
-W(open64, (const char *p, int f, ...), r(p,f,m))
-W(openat, (int d, const char *p, int f, ...), r(d,p,f,m))
-W(openat64, (int d, const char *p, int f, ...), r(d,p,f,m))
-CSRC
-)
-  h=$(printf '%s' "$src" | sha256sum | cut -c1-12); so=$FENCE_DIR/gpu_fence-$h.so
-  if [ ! -s "$so" ]; then
-    command -v gcc >/dev/null 2>&1 || return 0
-    mkdir -p "$FENCE_DIR"; tmp=$so.part.$$
-    printf '%s\n' "$src" | gcc -x c -std=gnu99 -shared -fPIC -O2 -o "$tmp" - -ldl 2>/dev/null && mv -f "$tmp" "$so" || { rm -f "$tmp"; return 0; }
-  fi
-  echo "$so"
-}
 # GPU-FENCE-VACUOUS (operator 2026-11-05): under the fence `test-backend-ops -b ROCm0` finds no backend, prints
 # "Backend 1/1: CPU / Skipping", "1/1 backends passed", OK and exits 0 - a pass that tested nothing. After a FENCED job the
 # engine scans its output (tee'd copy + *.log/*.out/*.txt the job wrote under --workdir) for test-backend-ops' own markers
@@ -222,12 +275,8 @@ set_gpu_fence() { # fills FENCE_ENV (an `env ...` prefix) for a grant without th
   FENCE_ON=0
   if holds_gpu_token "$GRANT"; then export FILLER_GPU_FENCE=0; return; fi
   FENCE_ON=1; mkdir -p "$STATE"; rm -f "$STATE/$ID.fenced-job.out"; VAC_STAMP=$STATE/$ID.fenced-job.start; : > "$VAC_STAMP"
-  local so pre; so=$(gpu_fence_so)
-  FENCE_ENV=(env FILLER_GPU_FENCE=1 ROCR_VISIBLE_DEVICES= HIP_VISIBLE_DEVICES=-1 GPU_DEVICE_ORDINAL=-1 CUDA_VISIBLE_DEVICES=-1
-             GGML_VK_VISIBLE_DEVICES=-1 HSA_ENABLE_SDMA=0)
-  if [ -n "$so" ]; then pre="$so${LD_PRELOAD:+ $LD_PRELOAD}"; FENCE_ENV+=(LD_PRELOAD="$pre")
-  else log "WARN gpu-fence: no compiler for the /dev/kfd shim; env fence only (keeper GPU-FENCE-BREACH sampler is the net)"; fi
-  log "GPU-FENCE on: grant holds no GPU token (${so:-env-only})"
+  prepare_gpu_fence || return 1
+  log "GPU-FENCE on: grant holds no GPU token"
 }
 epoch() { date -u -d "$1" +%s 2>/dev/null; }
 listening() { ss -ltn "sport = :$1" 2>/dev/null | grep LISTEN >/dev/null; }
@@ -560,7 +609,11 @@ run_one() {
   if [ "${SMOKE_NOLOCK:-0}" = 1 ]; then
     if [ "$CLASS" = gpu ]; then rlargs=(--gpu-quiet shared); else rlargs=(); fi
   fi
-  set_gpu_fence
+  if ! set_gpu_fence; then
+    exec 8>&-
+    write_ended "$FENCE_FAILURE_RC" gpu-fence-unavailable
+    return "$FENCE_FAILURE_RC"
+  fi
   snapshot_overrun "$regions"
   cg_make
   if [ -n "${FILLER_STUB_CMD:-}" ]; then
@@ -680,6 +733,7 @@ while :; do
   lm_attempt_begin
   run_one; rc=$?
   lm_attempt_end "$rc"
+  [ "$rc" = "$FENCE_FAILURE_RC" ] && exit "$rc"
   [ "$rc" = 70 ] && exit 70
   [ $rc = 20 ] && exit 0
   [ "$rc" = 21 ] && { log "row stopped (.ended reason=stopped*); poller exiting"; exit 0; }

@@ -9,11 +9,12 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 import signal
 import subprocess
 import time
+from pathlib import Path
 
+from stt5_crisp_runtime_probe import cpu_child_environment
 from stt5_voxtral_tokens import compare, parse_voxtral_tokens
 
 MODEL_SHA = '0289e58b62c1da39e4f6d1ed962c6d1cab8d261ca193d25a528a71a9b1b36792'
@@ -102,11 +103,11 @@ def child_environment(variant):
 
 def evaluate(stdout, stderr, reference, rc, interrupted, loaded, expected):
     if interrupted or rc != 0:
-        return dict(verdict='INCONCLUSIVE', reason='interrupted or native runner error')
+        return {'verdict': 'INCONCLUSIVE', 'reason': 'interrupted or native runner error'}
     try:
         result = compare(stdout + '\n' + stderr, reference)
     except ValueError as exc:
-        return dict(verdict='INCONCLUSIVE', reason=str(exc))
+        return {'verdict': 'INCONCLUSIVE', 'reason': str(exc)}
     missing = sorted(set(expected) - set(loaded))
     foreign = sorted(p for p in loaded if ('libggml' in Path(p).name or
                      'libcrispasr' in Path(p).name) and p not in expected)
@@ -161,18 +162,18 @@ def main():
     for delay in ('480', '960'):
         if stopped or stopfile.exists() or time.time() >= deadline:
             return 75
-        case = admit_case(output, delay)
         variant = cfg['variants'][delay]
+        env = cpu_child_environment(child_environment(variant))
+        case = admit_case(output, delay)
         argv = command(cfg, delay)
-        write_new(case / 'exposure.json', dict(command=argv, delay_ms=int(delay),
-                  config_sha256=config_sha, model_sha256=MODEL_SHA,
-                  row_id=os.environ.get('FILLER_ID'), cpus=sorted(os.sched_getaffinity(0)),
-                  library_path=variant['library_path'], smoke=smoke))
+        write_new(case / 'exposure.json', {'command': argv, 'delay_ms': int(delay),
+                  'config_sha256': config_sha, 'model_sha256': MODEL_SHA,
+                  'row_id': os.environ.get('FILLER_ID'), 'cpus': sorted(os.sched_getaffinity(0)),
+                  'library_path': variant['library_path'], 'smoke': smoke})
         child = None
         loaded = set()
         interrupted = False
         try:
-            env = child_environment(variant)
             with (case / 'stdout').open('x') as stdout, (case / 'stderr').open('x') as stderr:
                 child = subprocess.Popen(argv, stdout=stdout, stderr=stderr, env=env)
                 while child.poll() is None:
@@ -208,10 +209,10 @@ def main():
         raise ValueError('configuration drift')
     verdict = ('INCONCLUSIVE' if any(r['verdict'] == 'INCONCLUSIVE' for r in results)
                else 'PASS' if all(r['verdict'] == 'PASS' for r in results) else 'FAIL')
-    write_new(output / 'summary.json', dict(schema='stt5-voxtral-public-parity/v1',
-              verdict=verdict, cases=results, config_sha256=config_sha, smoke=smoke,
-              parity_established=verdict == 'PASS' and not smoke,
-              parity_scope='public JFK complete native token IDs only', validation_exposed=False))
+    write_new(output / 'summary.json', {'schema': 'stt5-voxtral-public-parity/v1',
+              'verdict': verdict, 'cases': results, 'config_sha256': config_sha, 'smoke': smoke,
+              'parity_established': verdict == 'PASS' and not smoke,
+              'parity_scope': 'public JFK complete native token IDs only', 'validation_exposed': False})
     return 0
 
 

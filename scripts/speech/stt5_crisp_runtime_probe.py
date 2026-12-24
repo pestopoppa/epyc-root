@@ -11,11 +11,11 @@ import hashlib
 import importlib.util
 import json
 import os
-from pathlib import Path
 import signal
 import subprocess
 import threading
 import time
+from pathlib import Path
 
 PRESETS = {'r0': 1, 'r3': 0, 'r6': 2, 'r13': 3}
 
@@ -55,6 +55,12 @@ def drain(child):
 
 
 def command(cfg, context, mode, transcript):
+    runner = Path(cfg['runner'])
+    if (cfg.get('runner_kind') == 'whisper-cli' or runner.name == 'whisper-cli'
+            or runner.resolve().name == 'whisper-cli'):
+        return [cfg['runner'], '-m', cfg['model'], '-f', cfg['audio'], '-ng',
+                '-l', 'auto' if mode == 'auto' else 'en', '-t', '3',
+                '-otxt', '-of', str(Path(transcript).with_suffix(''))]
     if cfg.get('runner_kind') == 'transcribe':
         argv = [cfg['runner'], '--backend', 'cpu', '--threads', '3',
                 '--timestamps', 'token', '--raw-tokens', '--stream-chunk-ms', '80',
@@ -65,6 +71,17 @@ def command(cfg, context, mode, transcript):
         return argv + [cfg['audio']]
     return [cfg['runner'], cfg['model'], cfg['audio'], str(PRESETS[context]),
             'auto' if mode == 'auto' else 'en-US', '3', str(transcript)]
+
+
+def cpu_child_environment(env):
+    """Obtain the same verified KFD fence used for tokenless keeper grants."""
+    engine = Path(__file__).resolve().parents[1] / 'coordination/rowflow/filler_run15.sh'
+    prepared = subprocess.run(['/bin/bash', str(engine), '--cpu-fence-env'],
+                              env=env, check=True, stdout=subprocess.PIPE)
+    fence = dict(item.decode().split('=', 1) for item in prepared.stdout.split(b'\0') if item)
+    if fence.get('FILLER_GPU_FENCE') != '1' or not fence.get('LD_PRELOAD'):
+        raise ValueError('CPU launch requires a verified KFD fence')
+    return {**env, **fence, 'HIP_VISIBLE_DEVICES': '-1', 'ROCR_VISIBLE_DEVICES': '-1'}
 
 
 def parse_native(parser, stdout, transcript, kind):
@@ -161,31 +178,31 @@ def main():
             prior = json.loads(exposure.read_text())
             if prior['config_sha256'] != config_sha:
                 raise ValueError('exposure binding drift')
-            value = dict(case=key, config_sha256=config_sha, status='UNKNOWN',
-                         reason='exposed without terminal result; no redraw')
+            value = {'case': key, 'config_sha256': config_sha, 'status': 'UNKNOWN',
+                         'reason': 'exposed without terminal result; no redraw'}
             write_new(result, value)
             return value
         if stopping.is_set() or stopfile.exists() or time.time() >= deadline:
             return None
+        env = {**os.environ, 'LD_LIBRARY_PATH': cfg['library_path'],
+               'OMP_NUM_THREADS': '3', 'OPENBLAS_NUM_THREADS': '1',
+               'CRISPASR_NEMOTRON_STREAMING': '1', 'CRISPASR_FC_PW_Q8': '0'}
+        env.pop('CS8_QUAL_HOLD', None)
+        env = cpu_child_environment(env)
         with lock:
             group = available.pop()
         transcript = output / (key + '.txt')
         argv = command(cfg, context, mode, transcript)
-        value = dict(case=key, config_sha256=config_sha, command=argv,
-                     cpus=group, workers=len(groups), threads=3,
-                     row_id=os.environ.get('FILLER_ID'), admitted_cpus=cpus,
-                     model_sha256=cfg['model_sha256'], audio_sha256=cfg['pins'][cfg['audio']],
-                     started_epoch=time.time(), loaded_paths=[], native_sha256={}, peak_sampled_rss_kib=0)
+        value = {'case': key, 'config_sha256': config_sha, 'command': argv,
+                     'cpus': group, 'workers': len(groups), 'threads': 3,
+                     'row_id': os.environ.get('FILLER_ID'), 'admitted_cpus': cpus,
+                     'model_sha256': cfg['model_sha256'], 'audio_sha256': cfg['pins'][cfg['audio']],
+                     'started_epoch': time.time(), 'loaded_paths': [], 'native_sha256': {}, 'peak_sampled_rss_kib': 0}
         write_new(exposure, value)
         child = None
         started = time.monotonic()
         try:
             with (output / (key + '.stdout')).open('xb') as so, (output / (key + '.stderr')).open('xb') as se:
-                env = {**os.environ, 'LD_LIBRARY_PATH': cfg['library_path'],
-                       'OMP_NUM_THREADS': '3', 'OPENBLAS_NUM_THREADS': '1',
-                       'HIP_VISIBLE_DEVICES': '-1', 'ROCR_VISIBLE_DEVICES': '-1',
-                       'CRISPASR_NEMOTRON_STREAMING': '1', 'CRISPASR_FC_PW_Q8': '0'}
-                env.pop('CS8_QUAL_HOLD', None)
                 # taskset establishes affinity before loading the runner; no
                 # Python preexec_fn in a threaded parent.
                 child = subprocess.Popen(['taskset', '-c', ','.join(map(str, group)), *argv],
@@ -236,9 +253,8 @@ def main():
                              reference_sha256=cfg['pins'][reference_path],
                              reference_agreement=reference_agrees(value, reference))
             write_new(result, value)
-            with lock:
-                with (output / 'results.jsonl').open('a') as out:
-                    out.write(json.dumps(value, sort_keys=True) + '\n')
+            with lock, (output / 'results.jsonl').open('a') as out:
+                out.write(json.dumps(value, sort_keys=True) + '\n')
             return value
         finally:
             if child is not None:
@@ -251,10 +267,10 @@ def main():
     terminal = [r for r in results if r is not None]
     if len(terminal) != len(cases):
         return 75
-    summary = dict(schema='stt5-crisp-public-runtime/v1', config_sha256=config_sha,
-                   cases=terminal, complete=True, workers=len(groups),
-                   verdict='PASS' if all(r['status'] == 'PASS' for r in terminal) else 'INCONCLUSIVE',
-                   validation_exposed=False, rate_calibrated=False, parity_established=False)
+    summary = {'schema': 'stt5-crisp-public-runtime/v1', 'config_sha256': config_sha,
+                   'cases': terminal, 'complete': True, 'workers': len(groups),
+                   'verdict': 'PASS' if all(r['status'] == 'PASS' for r in terminal) else 'INCONCLUSIVE',
+                   'validation_exposed': False, 'rate_calibrated': False, 'parity_established': False}
     if cfg.get('references'):
         parity = all(r.get('reference_agreement') is True for r in terminal)
         summary.update(verdict='PASS' if parity else 'INCONCLUSIVE',

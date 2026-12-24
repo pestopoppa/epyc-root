@@ -36,8 +36,8 @@ import time
 _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
-import hostutil  # noqa: E402
-import rowflow as rf  # noqa: E402
+import hostutil
+import rowflow as rf
 
 GPU_HOST_THREADS = "136-143"
 DEFAULT_TIMEOUT_S = 600
@@ -144,7 +144,7 @@ def build(flags, rid, d, regions, gpu_quiet, window_s, timeout_s, rl=None):
     state = os.path.join(dd, "state")
     end = int(time.time()) + int(window_s)
     env = {"FILLER_ID": rid, "FILLER_STOPFILE": o["stop"], "FILLER_END": str(end), "FILLER_DEADLINE": str(end - 90),
-           "FILLER_END_ISO": dt.datetime.fromtimestamp(end, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "FILLER_END_ISO": dt.datetime.fromtimestamp(end, dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "FILLER_CPUS": cpus, "FILLER_THREADS": str(threads), "FILLER_NEEDGPU": "1" if needgpu else "0",
            "FILLER_PORTS": ",".join(str(p) for p in (d.get("ports") or [])), "FILLER_PIDFILE": os.path.join(state, rid + ".pids"),
            "FILLER_LIB": os.path.join(_HERE, "filler_lib.sh"),
@@ -171,7 +171,11 @@ def supervise(spec_path):
     with open(spec["out"], "a") as out:
         out.write(f"==== direct run {rf.now_iso()} regions={spec['regions']} cpus={spec['cpus']} gpu-quiet={spec['gpu_quiet']}\n")
         out.flush()
-        p = subprocess.Popen(spec["argv"], cwd=spec["cwd"], env=env, stdout=out, stderr=subprocess.STDOUT)
+        argv = spec["argv"]
+        if env["FILLER_NEEDGPU"] == "0" and spec["gpu_quiet"] == "none":
+            engine = os.path.join(_HERE, "filler_run15.sh")
+            argv = ["/bin/bash", engine, "--cpu-fence-exec", *argv]
+        p = subprocess.Popen(argv, cwd=spec["cwd"], env=env, stdout=out, stderr=subprocess.STDOUT)
         rec = dict(spec, pid=os.getpid(), child_pid=p.pid, child_birth=(rf._proc_stat(p.pid) or (0, 0, ""))[2])
         rf.atomic_json(spec_path, rec)
         rc = p.wait()
@@ -187,7 +191,7 @@ def supervise(spec_path):
         os.replace(ended + ".tmp", ended)
     try:
         rf.resident_finalize(flags, rid)
-    except Exception as e:  # noqa: BLE001 - the keeper tick retries from resident_pending/
+    except Exception as e:  # noqa: BLE001 - keeper retries from resident_pending/
         print(f"RESIDENT-FINALIZE {rid} failed: {type(e).__name__}: {e}")
     rf.atomic_json(spec_path, dict(rec, result=f"rc={rc}", ended=rf.now_iso()))
     return rc
@@ -196,8 +200,8 @@ def supervise(spec_path):
 def summary(rid, rec, util, waited_s, started_at):
     cl = (util or {}).get("claim")
     L = [f"id:      {rid}",
-         f"started: {started_at or 'not yet (waiting for the lock)'} pid={rec.get('pid')} regions={rec['regions']} cpus={rec['cpus']} "
-         f"gpu-quiet={rec['gpu_quiet']} end={rec['env']['FILLER_END_ISO']}",
+         (f"started: {started_at or 'not yet (waiting for the lock)'} pid={rec.get('pid')} regions={rec['regions']} cpus={rec['cpus']} "
+         f"gpu-quiet={rec['gpu_quiet']} end={rec['env']['FILLER_END_ISO']}"),
          ("util:    " + hostutil.line(util, prefix="").strip() + f"  (measured {waited_s} s after start)") if util else "util:    not measured (job not started yet)",
          f"logs:    {rec['out']}",
          f"status:  python3 {os.path.join(_HERE, 'rowflow.py')} status {rid}",
