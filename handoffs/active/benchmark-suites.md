@@ -506,6 +506,7 @@
       · done when: The judge and probing-question plumbing are corrected and the specified stratified judge and human agreement report includes judge-family affinity.
 
 ## Decision gate (OPERATOR)
+  - 2026-12-24 progress (`epyc-inference-research@f4456cadc`): completed 100% zero-compute BEAM plumbing (`--model-url`/`--model-name`, 10-ability `probing_question` pass-through, CJ-18b `judge_family`/`judge_model`/`judge_url`, same-family flagging, resume guard; 163/163 BEAM pytest PASS, ruff 0, `bash -n` 0). Remains `[ ]` solely for compute-gated agreement run.
 - [ ] **CJ-GATE. Which suites to adopt is an OPERATOR decision, not the executor's.** [operator-decision] Once CJ-1…CJ-4 The package reports for every candidate (absorbs CJ-5b) the both-perfect fraction, fleet range and a paired significance test, not only the mean; and it decides the fate of the existing 79-question suite — retire, keep as a regression tripwire, or re-tier (absorbs CJ-5c).
       report corpus size, execution requirement, and measured discrimination, present a decision
       package per the canonical contract (`agents/shared/OPERATING_CONSTRAINTS.md` →

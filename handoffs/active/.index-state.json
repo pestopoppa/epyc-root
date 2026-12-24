@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 194
+      "open": 193
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -395,33 +395,51 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 369,
-      "closed_in_file": 55,
+      "closed": 370,
+      "closed_in_file": 56,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 15,
+        "churn_48h": 14,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 8,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 10,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 10,
+        "closed_48h": 10,
+        "closed_7d": 12,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 4,
-        "open_followup_backed": 33,
+        "open_followup_backed": 32,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "6006afdd87c456a0f45da91b3c2ebf9d4a9e794d",
+            "text": "W3 \u2014 reliability ladder [inference] (ongoing): scripts/lab/promote_job.py enforcing shadow \u2192 rev\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "W-26",
+            "kind": "ticked",
+            "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
+            "text": "[non-inference] **Ten fully-built, fully-tested, zero-production-importer modules** (1-3 test im\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -474,24 +492,6 @@
             "kind": "ticked",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "AP-JOURNAL-STALENESS-AUDIT \u2014 review the autopilot journal for stale assumptions before any relau\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Fix real_suite_v1 discriminability BEFORE certifying OP-1 (forward work from the audit above) \u2014 \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "W5 \u2014 regime-profiled offered load (NEXT INSTRUMENT ERA, pairs with batching",
             "window_48h": true
           }
         ],
@@ -577,7 +577,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 43,
+      "open": 42,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2401,22 +2401,22 @@
       "closed_in_file": 35,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 12,
+        "churn_48h": 4,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 10,
+        "closed_48h": 3,
+        "closed_7d": 11,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 5,
@@ -2424,6 +2424,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
+            "text": "YARN-1M \u2014 research: what fits 1M, and how the hybrid recurrent layers behave past 262K (in fligh\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2485,15 +2494,6 @@
             "kind": "ticked",
             "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
             "text": "[non-inference] G4-T1: From existing QSA-GVR-TOPK-1 index-score dumps compute per-block retained\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "JETLONG-GPU27B-WINDOWS \u2014 two GPU windows for the Qwen3.8-27B Jet-Long run with slot save/restore\u2026",
             "window_48h": false
           }
         ],
@@ -2768,22 +2768,22 @@
       "closed_in_file": 46,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 24,
+        "churn_48h": 14,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 9,
-          "ticked": 3,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 12,
-          "ticked": 12,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 12,
+        "closed_48h": 5,
+        "closed_7d": 14,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
@@ -2791,6 +2791,24 @@
         "open_followup_backed": 11,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
+            "text": "[non-inference] Operator-review candidate: capture search trajectories (query, URL, snippet) on \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
+            "text": "PAW-2 \u2014 Self-hosted compile spike on the target host. [non-inference] Run the MIT self-hosted co\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2843,24 +2861,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "Phase 3: full delta-mem GGML op + cross-session persistent bank (gated on Phase 2)",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "GPU/MI210 rebench of the 8-step distilled DiT via ROCm/HIP path (operator-approved, measure-not-\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "MD-9 A/B test sentinel suite with deep_research_mode 0/1 (>=+5pp gate, INFERENCE-GATED) On a dur\u2026",
             "window_48h": true
           }
         ],
@@ -3398,22 +3398,22 @@
       "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 13,
+        "churn_48h": 7,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 10,
+        "closed_48h": 5,
+        "closed_7d": 11,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -3421,6 +3421,15 @@
         "open_followup_backed": 31,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
+            "text": "TD-30d \u2014 migrate the coherence consumers [non-inference] per epyc-inference-research/docs/cohere\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -3482,15 +3491,6 @@
             "kind": "removed_declined",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "[inference] Activate the 5.3x faster native Typed-Decision sidecar (`TD-29.K2` winner) on the li\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "TD-SERVER-PRETEMP-GRAMMAR-PROBS-1",
-            "kind": "ticked",
-            "sha": "bc4fae2faf575b5026b4f35296f8324f9b3b81b2",
-            "text": "[non-inference] Add a pre-temperature grammar-masked logit copy + T=1 softmax snapshot in llama.\u2026",
             "window_48h": false
           }
         ],

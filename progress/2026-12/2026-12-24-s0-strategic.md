@@ -51,3 +51,12 @@
 - **QUANT-LOYAL-TQ1-FWHT-PORT-1** — `llama.cpp fork/experimental/v14-loyal-tq1-fwht-20261222@c7d0fd087`; full offline v14 explicit-post Hadamard + gfx90a TQ1_0 port done (19 files, +1129/-14; frozen v13.1 untouched), HIP compile PASS and CPU parity/arch ctests PASS; handoff remains open solely for Kernel Sprint live MI210 packed-GGUF KLD/IFEval.
 
 - **Wave-2 verified handoff completions (2026-12-24):** PAW-2 (`epyc-inference-research@0fc838a81`), YARN-1M (`@0fc838a81`), search trajectory capture (`epyc-orchestrator@ef6349a19`), W-26 (`epyc-orchestrator@6bf446676`), and TD-30d (`epyc-inference-research@ea8891d74`) are complete and checked off with receipts in their handoffs. KVU-24, W3 rotation snapshots, and D-c1 received dated implementation evidence and remain open for their explicitly recorded live/remaining acceptance work.
+
+
+## Wave 3 wrap-up (2026-12-24)
+
+- Wave DK: fixed fast-mode `:8074` leak at `epyc-orchestrator@bc184cd07` (AP-9; 35/35 pytest PASS).
+- W3: closed rotation snapshot/deepcopy optimization at `epyc-orchestrator@7e100ffc0` (17/17 pytest PASS).
+- KVU-24: migrated per-role NUMA callers at `epyc-orchestrator@540692bc2` (31/31 pytest PASS); remains open pending live wiring cutover verification.
+- CJ-17: completed zero-compute BEAM plumbing at `epyc-inference-research@f4456cadc` (163/163 pytest PASS); remains open for compute-gated agreement run.
+- LOOP-80: HEAD audit verified 11/12 K4 items already done (61/61 pytest PASS); only C6-16 remains gated on C6-08 and operator workflow enable.
