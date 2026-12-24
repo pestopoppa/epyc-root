@@ -199,8 +199,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T13:34:58Z",
-  "head_sha": "575c6d248d9d95b02c223873e206fe024e01c014",
+  "generated_at": "2026-12-24T13:38:23Z",
+  "head_sha": "e983820d3fe96caf26954a6835ed441e783ba0e9",
   "inflow_summary": {
     "churn_48h": 123,
     "churn_7d": 214,
@@ -3716,15 +3716,15 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 223,
-      "closed_in_file": 38,
-      "dispatchable": 44,
+      "closed": 224,
+      "closed_in_file": 39,
+      "dispatchable": 43,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
-        "inference_gated": 15,
+        "inference_gated": 14,
         "operator_gated": 22
       },
       "guarded": 0,
@@ -3752,7 +3752,7 @@
         "intake_48h": 3,
         "intake_7d": 9,
         "open_followup_backed": 31,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -3908,7 +3908,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 44,
+      "open": 43,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
