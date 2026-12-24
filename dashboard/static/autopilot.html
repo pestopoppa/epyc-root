@@ -405,19 +405,30 @@ function fmtRateSub(m){
 }
 
 /* ---------------------------------------------------------------- transport */
-async function getJSON(path){
-  const ac = new AbortController();
-  const timer = setTimeout(() => ac.abort(), FETCH_MS);
-  try {
-    const r = await fetch(API + path, {cache:'no-store', mode:'cors', signal: ac.signal});
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return await r.json();
-  } finally { clearTimeout(timer); }
+async function getJSON(path, opts){
+  const sched = (opts && opts.retries === 0) ? [FETCH_MS]
+    : ((opts && opts.timeouts) || [6000, 10000, 15000]);
+  let lastMs = FETCH_MS;
+  for (let i = 0; i < sched.length; i++){
+    const ac = new AbortController();
+    lastMs = sched[i];
+    const timer = setTimeout(() => ac.abort(), lastMs);
+    const p = i > 0 ? path + (path.indexOf('?') < 0 ? '?' : '&') + '_r=' + i : path;
+    try {
+      const r = await fetch(API + p, {cache:'no-store', mode:'cors', signal: ac.signal});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.json();
+    } catch (e) {
+      if (!(e && e.name === 'AbortError')) throw e;
+      if (i === sched.length - 1) throw new Error('timed out after ' + (lastMs/1000) + 's (' + sched.length + ' attempts)');
+    } finally { clearTimeout(timer); }
+  }
 }
 /* A cross-origin fetch that CORS blocks surfaces as a TypeError with no status;
    an API that is down looks the same from the browser. Say both, never guess. */
 function transportReason(err){
   const m = (err && err.message) ? err.message : String(err);
+  if (/^timed out/.test(m)) return m;
   if (/abort/i.test(m)) return 'timed out after ' + (FETCH_MS/1000) + 's';
   if (/^HTTP /.test(m)) return m;
   return 'blocked or unreachable (' + m + ')';
@@ -2265,13 +2276,13 @@ function slot(key, path, render){
 }
 function pollPareto(){
   const scope = paretoScope;
-  return getJSON('/dashboard/api/pareto?scope=' + encodeURIComponent(scope))
+  return getJSON('/dashboard/api/pareto?scope=' + encodeURIComponent(scope), {timeouts: [6000, 10000, 15000]})
     .then(d => { if (scope === paretoScope){ panelOk('pareto'); renderPareto(d); } })
     .catch(e => { if (scope === paretoScope){ panelFail('pareto', e); if (!paretoLast) renderPareto(null); } });
 }
 async function pollSlow(){
+  await pollPareto();
   await Promise.all([
-    pollPareto(),
     slot('gepa',      '/dashboard/api/gepa', renderGepa),
     slot('brief',     '/dashboard/api/optimization_brief', renderBrief),
     slot('insight',   '/dashboard/api/insight_graph', renderInsight),
