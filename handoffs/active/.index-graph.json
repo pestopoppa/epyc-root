@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T23:09:57Z",
-  "head_sha": "da75775aa3bd4c420ad2dab648a29506617c7a08",
+  "generated_at": "2026-12-24T23:30:32Z",
+  "head_sha": "19d2173eee1049988271f21a04ea80dae33ec227",
   "inflow_summary": {
-    "churn_48h": 156,
-    "churn_7d": 246,
+    "churn_48h": 158,
+    "churn_7d": 248,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 69,
-      "ticked": 87,
+      "ticked": 89,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 94,
-      "ticked": 152,
+      "ticked": 154,
       "transferred_folded": 0
     },
-    "closed_48h": 87,
-    "closed_7d": 152,
+    "closed_48h": 89,
+    "closed_7d": 154,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1705,14 +1705,14 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 389,
-      "closed_in_file": 53,
-      "dispatchable": 12,
+      "closed": 390,
+      "closed_in_file": 54,
+      "dispatchable": 11,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 5,
+        "dep_blocked": 4,
         "inference_gated": 5,
         "operator_gated": 2
       },
@@ -1720,29 +1720,47 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 8,
+        "churn_48h": 6,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 2,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 5,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 5,
+        "closed_48h": 4,
+        "closed_7d": 7,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 1,
         "intake_7d": 6,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "KERN-V14-HIP-FP8-LDEXPF-AB-1",
+            "kind": "ticked",
+            "sha": "19d2173eee1049988271f21a04ea80dae33ec227",
+            "text": "[inference] On the experimental v14 sprint branch (398afd2, never frozen v13.1), hand-port the U\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "HIP-CDNA2-MMQ-STREAMK-AND-IQ4NL-1",
+            "kind": "ticked",
+            "sha": "19d2173eee1049988271f21a04ea80dae33ec227",
+            "text": "[inference] On the experimental v14 branch, port two default-off arms from davetha/llama.cpp-mi2\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1795,24 +1813,6 @@
             "kind": "ticked",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "[inference] turn SRPF on for frontdoor (Qwen3.6-35B-A3B Q8_0, CPU) or architect_critic (Qwen3.8-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "LLAMA-PRETOKENIZER-REGEX-UPLIFT-1",
-            "kind": "ticked",
-            "sha": "f826edad9f52bb2957c289f871721623c385bb29",
-            "text": "[non-inference] On the v14 rebase track, forward-port the complete llama.cpp 3-PR bundle `#35021\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1",
-            "kind": "ticked",
-            "sha": "bc4fae2faf575b5026b4f35296f8324f9b3b81b2",
-            "text": "[non-inference] Opening hygiene pass for the `v14` kernel sprint (operator-approved 2026-12-14; \u2026",
             "window_48h": false
           }
         ],
@@ -1900,7 +1900,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 12,
+      "open": 11,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
