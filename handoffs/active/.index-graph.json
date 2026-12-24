@@ -199,20 +199,20 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T16:25:54Z",
-  "head_sha": "63ec529ef9d90e6ab484fd36a35d14dd4da3252c",
+  "generated_at": "2026-12-24T17:27:22Z",
+  "head_sha": "a1404e61d7936f3762f7e23c888bc540985659c0",
   "inflow_summary": {
-    "churn_48h": 147,
-    "churn_7d": 238,
+    "churn_48h": 148,
+    "churn_7d": 239,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 68,
+      "removed_declined": 69,
       "ticked": 79,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 93,
+      "removed_declined": 94,
       "ticked": 145,
       "transferred_folded": 0
     },
@@ -247,17 +247,17 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 26,
+        "churn_48h": 16,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 9,
+          "removed_declined": 10,
           "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 12,
+          "removed_declined": 13,
           "ticked": 14,
           "transferred_folded": 0
         },
@@ -270,6 +270,15 @@
         "open_followup_backed": 10,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "a1404e61d7936f3762f7e23c888bc540985659c0",
+            "text": "ERNIE-ROCM-NEXT \u2014 prepare the next \u22651024\u00b2 white-output hypothesis outside the DiT linears [opera\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -331,15 +340,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "Gate 2 MemoryAgentBench accuracy reproduction - GPU-only (CPU-infeasible)",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Gate 3 magnitude: wider LoCoMo eval (25-50 samples) - GPU-realistic",
             "window_48h": true
           }
         ],

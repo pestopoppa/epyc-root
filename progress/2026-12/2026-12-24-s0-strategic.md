@@ -130,3 +130,14 @@
 - **A2 — S4 Colab DM-LoRA v3:** dispatch (~17m / ~2.6 CU, immediate teardown) on the 772q solo-enriched minimum-cost labels (0 holdout leak) + Platt calibration.
 - **A3 — Kernel Sprint sequencing:** pause AutoPilot after the current trial → 4s zero-CU `:8198` sweep + `:8000` reload → validate DM-LoRA v3 on 1 quick T2+T3+T4:dev triad → immediately enter Cooling-Safe Kernel Sprint (48T vs 48T+1xMI210 vs 48T+2xMI210; HARD NO 96T).
 - **A4 — Retirements & deferrals:** retire ERNIE-ROCM-NEXT (superseded by Qwen-Image-2.1); defer Wave-9B operator-decision packets (AMD-UP D1-D7, YARN-E2, HS-STAGE-C) until post-Kernel-Sprint.
+
+## DM-LoRA v3 Complete & Post-T1930 Pre-Staging (2026-12-24 17:26Z)
+
+- **Orchestrator commits:** `epyc-orchestrator@4ac426fde` — 4-tier routing_effort split (`ultra_fast` | `fast` [fallback-rescue] | `balanced` | `quality` | `max`); 41/41 pytest, ruff 0. `epyc-orchestrator@64cabac49` — `score_8198_tau_and_gate_a.py` idle-`:8198` val/tau* scorer, byte-exact prompt parity on v2+v3 val; 6/6 pytest, ruff 0.
+- **Research commit:** `epyc-inference-research@a5f15e773` — DM-LoRA v3 counterfactual extractor/trainer/tests ingesting all 10 Wave DK sidecars + escalated rescue attribution; four_way_qids 24→177 (7.4x), oracle 517→575/768 (74.9%), 0 T4 holdout leak; 18/18 pytest, ruff 0.
+- **S4 Colab DM-LoRA v3 COMPLETE & torn down to 0.00 CU/hr** (A100-SXM4-40GB; 3 epochs / 966 steps; 5.45 CU total ≤ 6.0 CU cap; 1,993.58 CU remaining).
+  - GGUF: `/mnt/raid0/llm/models/lora/KnowLine-4B-Gen5.5-dm-counterfactual-v3-r16-f16.gguf` (42,485,632 B, SHA-256 `e68773563efea5bee53f21315e8f19b965c30ed69232acd6a1596e5e4dfa88c5`); archive `/mnt/raid0/llm/tmp/colab_results/dm_lora_v3_counterfactual/`.
+  - Held-out val (n=455): `fast_worker_gate` AUROC 0.8887 (+0.1268 vs v2), ECE 0.0814 (T=1.8415). `pre_routing.route_tier` AUROC 0.8193 (architect_consult 0.8807, hard_code_math 0.7984, simple_worker 0.8059, uncertain 0.7921), ECE 0.0867 (T=3.1112). `post_frontdoor` AUROC 0.8026, ECE 0.1052 (T=4.3523). `post_specialist` AUROC 0.6748, ECE 0.1055 (T=5.4099).
+- **Kernel Sprint Gate #0:** CPU llama-server (`v14-dsv4-cache-clear-20261224@ac15ee6c3`) pre-built & verified at `/mnt/raid0/llm/tmp/ks_builds/gate0_dsv4_cache_clear_cpu/bin/llama-server` (SHA `cd299d0d…`; `test-kv-cache-dsv4-interleave` PASS q8_0 byte-exact).
+- **6-branch v14 merge dry-run:** 5/6 auto-clean; only a trivial `tests/CMakeLists.txt` conflict on `v14-loyal-tq1-fwht-20261222`.
+- Live triad eval (T2+T3+T4:dev) still pending; no checkbox flipped.
