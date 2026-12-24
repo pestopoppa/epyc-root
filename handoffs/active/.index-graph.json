@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T19:33:28Z",
-  "head_sha": "082d865fab7ffa8c8125bfc89f00fbaa63b95459",
+  "generated_at": "2026-12-24T21:10:05Z",
+  "head_sha": "3f64b0a7d3985e7ee1553221d84425016325c9bb",
   "inflow_summary": {
-    "churn_48h": 150,
-    "churn_7d": 240,
+    "churn_48h": 151,
+    "churn_7d": 241,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 69,
-      "ticked": 81,
+      "ticked": 82,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 94,
-      "ticked": 146,
+      "ticked": 147,
       "transferred_folded": 0
     },
-    "closed_48h": 81,
-    "closed_7d": 146,
+    "closed_48h": 82,
+    "closed_7d": 147,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -2371,29 +2371,29 @@
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
-        "inference_gated": 3,
-        "operator_gated": 2
+        "inference_gated": 2,
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 6,
+        "churn_48h": 5,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 6,
+        "closed_48h": 5,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2401,6 +2401,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "MOE-DUME-UPCYCLE-AND-UNLEARN-1",
+            "kind": "ticked",
+            "sha": "7b6a6b44e9a56a3f7880848b35c40085963c6b72",
+            "text": "[inference] Run a bounded DUME closed-form ridge MoE upcycling screen on compatible Llama3-3B do\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,

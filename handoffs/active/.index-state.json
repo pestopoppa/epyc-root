@@ -3106,22 +3106,22 @@
       "closed_in_file": 70,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 6,
+        "churn_48h": 5,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 6,
+        "closed_48h": 5,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3129,6 +3129,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "MOE-DUME-UPCYCLE-AND-UNLEARN-1",
+            "kind": "ticked",
+            "sha": "7b6a6b44e9a56a3f7880848b35c40085963c6b72",
+            "text": "[inference] Run a bounded DUME closed-form ridge MoE upcycling screen on compatible Llama3-3B do\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
