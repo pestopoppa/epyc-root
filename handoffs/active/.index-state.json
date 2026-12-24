@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 156
+      "open": 155
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1053,22 +1053,22 @@
       "closed_in_file": 24,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 7,
+        "churn_48h": 6,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "closed_48h": 2,
+        "closed_7d": 3,
         "followup_48h": 4,
         "followup_7d": 4,
         "intake_48h": 0,
@@ -1076,6 +1076,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "fa2b415d193b9b9eafe8669d9b72c0662240d816",
+            "text": "E-6b \u2014 retest budget-cap on a NON-saturated suite. [inference] E-6 ran on gpqa_diamond_cot (~85\u2013\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1260,8 +1269,8 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 218,
-      "closed_in_file": 57,
+      "closed": 219,
+      "closed_in_file": 58,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -1284,7 +1293,7 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -1332,7 +1341,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 8,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1628,22 +1637,22 @@
       "closed_in_file": 55,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 6,
+        "churn_48h": 5,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 3,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 3,
+        "closed_48h": 3,
+        "closed_7d": 5,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1651,6 +1660,24 @@
         "open_followup_backed": 14,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "EV-29",
+            "kind": "ticked",
+            "sha": "fa2b415d193b9b9eafe8669d9b72c0662240d816",
+            "text": "[inference] Offline A/B on an existing labeled set (e.g. the RM-3/RM-5 reviewer corpus, or any s\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "fa2b415d193b9b9eafe8669d9b72c0662240d816",
+            "text": "EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). [inference] EV-9 records productio\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1788,22 +1815,22 @@
       "closed_in_file": 105,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 19,
+        "churn_48h": 9,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 15,
+        "closed_48h": 6,
+        "closed_7d": 16,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 5,
@@ -1811,6 +1838,15 @@
         "open_followup_backed": 50,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "fa2b415d193b9b9eafe8669d9b72c0662240d816",
+            "text": "RUS-3 \u2014 Repeated-sample run to measure within-question trace-length agreement (needs an inferenc\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1872,15 +1908,6 @@
             "kind": "ticked",
             "sha": "6cc8b3e820c52690372aca58ca9efccd63c0c184",
             "text": "[non-inference] Harden scripts/harness/t3code_opencode_probe.py and wire src/reviewer/t3code_evi\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "HARN-OPPI-SHELL-TIMEOUT-EDIT-HYGIENE-1",
-            "kind": "ticked",
-            "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
-            "text": "[non-inference] Repair run_shell early head-only truncation using full-output spill plus bounded\u2026",
             "window_48h": true
           }
         ],
