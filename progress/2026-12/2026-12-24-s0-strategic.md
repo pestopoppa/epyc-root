@@ -176,3 +176,9 @@
   - `arm_hybrid48_1gpu` (`7/40` exp `54.2 GiB`): `tg128 15.24/14.95/14.82` (`+23.0%`), `pp512 99.2/100.2/80.7` (`-50.3%`), load `190.5s` -> `4K+1K` is `4.8s` SLOWER than CPU; `4K+2K` needs `N*=18`.
   - `arm_hybrid48_2gpu` (balanced `7+7=14/40` exp `~108 GiB`): `tg128 16.61/16.59/16.38` (`+36.5%`), `pp512 119.1/92.4` (`-41%/-52%`), load `232.9s` -> `4K+1K` needs `N*=28`, `4K+2K` needs `N*=8`, cache-hit `2K` needs `N*=6`.
   - **Verdict:** `NO_GO_ON_DEMAND_SWAP` — keep resident `48T` CPU `:8074` + `KS-G0` `--cache-ram 8192` (`119.5×` prefill speedup, `0s` swap).
+
+## KS-G2 & KS-G3 wrap-up (EIR@6703c3028)
+
+- **KS-G2 (QWEN4-PLE-OFFLOAD-AND-Q8-AB-1) → `[x]`:** `data/2026-12-24/QWEN4-PLE-OFFLOAD-AND-Q8-AB-1.json`. GPU IQ4_NL 145.25 t/s (32.504 GiB target / 36.668 GiB +DFlash2) vs CPU-offloaded PLE IQ4_NL 140.97 t/s (-10.683 GiB VRAM, -2.95%) vs `--ple` Q8_0 141.00 t/s (+0.000 GiB VRAM, +0.02% vs CPU IQ4_NL = zero Q8 decode penalty). Q8_0 PLE cuts KLD vs BF16 0.090397→0.059175 (-34.54%, EIR@ae2bf89d3); np=4 DFlash2 +2.66%. Operator cutover choice pending.
+- **KS-G3 (DF2-GRAPH-DIRECT-CAPTURE-1 & DF2-SKIP-ANCHOR-LMHEAD-1) → `[x]` DROP:** `data/2026-12-24/KS-G3-V14-DFLASH2-DIRECT-CAPTURE-ABBA.json`. All 7 arms 5/5 bit-exact (`mean_acc=0.4807`); `#34702` direct capture measured 218.28 vs 218.31 t/s (-0.01%, fails >=+3% GO); `#34734` `llama_dflash2_project` `ggml_pad_ext` regressed VRAM `+1.890 GiB` (248,320×2,048×4 B duplicate compute buffer) for `-0.55%` speed -> REJECTED.
+- **KS-G3 open items:** DSPARK-ANCHOR-STRIDED-VIEW-1 (MI210 Qwen4 leg 5/5 exact after `eb237a79b`) and DTREE-UNIFIED-GRAPH-AND-TOPK-D2H-1 (`63c1fc4a3` +1.60% vs v13.1, 5/5 exact) stay `[ ]` OPEN.

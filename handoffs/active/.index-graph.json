@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T22:34:45Z",
-  "head_sha": "f22bb7cfbe03f721ed33ed79153f69665dfe313a",
+  "generated_at": "2026-12-24T23:02:07Z",
+  "head_sha": "ba151b46e9c0dca51e8eba7f4df939f72a911f17",
   "inflow_summary": {
-    "churn_48h": 151,
-    "churn_7d": 241,
+    "churn_48h": 152,
+    "churn_7d": 242,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 69,
-      "ticked": 82,
+      "ticked": 83,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 94,
-      "ticked": 147,
+      "ticked": 148,
       "transferred_folded": 0
     },
-    "closed_48h": 82,
-    "closed_7d": 147,
+    "closed_48h": 83,
+    "closed_7d": 148,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1327,15 +1327,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 402,
-      "closed_in_file": 66,
-      "dispatchable": 18,
+      "closed": 404,
+      "closed_in_file": 68,
+      "dispatchable": 16,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 12,
+        "inference_gated": 10,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -1362,7 +1362,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 11,
+        "open_followup_backed": 9,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -1448,7 +1448,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 18,
+      "open": 16,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -1702,22 +1702,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_48h": 4,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_48h": 2,
+        "closed_7d": 5,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -1725,6 +1725,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "DS41F-HYBRID-SWAP-ROOFLINE-1",
+            "kind": "ticked",
+            "sha": "ba151b46e9c0dca51e8eba7f4df939f72a911f17",
+            "text": "[inference] Kernel Sprint Gate #1 (operator-approved 2026-12-23, strictly cooling-safe \u2014 NO 96T \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2358,14 +2367,14 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 142,
-      "closed_in_file": 70,
-      "dispatchable": 9,
+      "closed": 143,
+      "closed_in_file": 71,
+      "dispatchable": 8,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 4,
+        "dep_blocked": 3,
         "inference_gated": 2,
         "operator_gated": 3
       },
@@ -2394,7 +2403,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 4,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -2525,7 +2534,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 9,
+      "open": 8,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",

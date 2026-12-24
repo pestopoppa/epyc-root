@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 163
+      "open": 160
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1999,22 +1999,22 @@
       "closed_in_file": 51,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_48h": 4,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_48h": 2,
+        "closed_7d": 5,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -2022,6 +2022,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "DS41F-HYBRID-SWAP-ROOFLINE-1",
+            "kind": "ticked",
+            "sha": "ba151b46e9c0dca51e8eba7f4df939f72a911f17",
+            "text": "[inference] Kernel Sprint Gate #1 (operator-approved 2026-12-23, strictly cooling-safe \u2014 NO 96T \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -3102,8 +3111,8 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 142,
-      "closed_in_file": 70,
+      "closed": 143,
+      "closed_in_file": 71,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -3127,7 +3136,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 4,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -3257,7 +3266,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 9,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3580,8 +3589,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 402,
-      "closed_in_file": 66,
+      "closed": 404,
+      "closed_in_file": 68,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -3604,7 +3613,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 11,
+        "open_followup_backed": 9,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -3689,7 +3698,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 18,
+      "open": 16,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
