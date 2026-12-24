@@ -26,7 +26,7 @@ non_goals:
 - Do not replace mandatory verbatim edit sites with QSA summaries.
 tier: terra
 grounded:
-  at: '2026-12-22'
+  at: '2026-12-24'
   blobs:
     epyc-inference-research:scripts/preflight_canonical.py: 436a3410368cf059128c818508e6fe1710c2b567
     epyc-llama:src/models/qwen4exp.cpp: 501fc2aa34c72f3f83449d5ecad5ec057164608a

@@ -4,8 +4,7 @@ id: LR-8
 box_text_sha: eb3e3499f20b368f
 author: backfill
 written: '2026-11-20'
-accepted: pending
-review: backfill
+accepted: owner
 where:
 - epyc-root:scripts/system/opencode_event_reaper.sh
 - epyc-root:scripts/system/codex_retention_reaper.py
@@ -23,9 +22,9 @@ non_goals:
 - no sessions/messages/parts deletion
 tier: luna
 grounded:
-  at: '2026-11-20'
+  at: '2026-12-24'
   blobs:
     epyc-root:scripts/system/opencode_event_reaper.sh: 75ff72a6400449e47b81bd7ae02f41a2ad60ec6e
     epyc-root:scripts/system/codex_retention_reaper.py: 36836ba97d07dbc9e24280fcc48271df5fa910b9
-    epyc-root:scripts/system/host_hygiene_tick.py: f1287ee79e99adc89eaab32910e2edf5a0dea182
+    epyc-root:scripts/system/host_hygiene_tick.py: eb0f3882a6ef5cdd9d76d71ea804ef81b0fc3e6b
 ---

@@ -17,8 +17,8 @@ non_goals:
 - No production deployment, live-store mutation or added Colab allocation.
 tier: local
 grounded:
-  at: '2026-12-18'
+  at: '2026-12-24'
   blobs:
-    epyc-root:handoffs/active/speech-and-multimodal.md: 80aebefecbcfea3edd7c860a6e74d092c504ee37
+    epyc-root:handoffs/active/speech-and-multimodal.md: 44ccbd01ea9070011b22e7c209d06067f33549cd
 quality_override: intake-stage4-new-box-brief
 ---

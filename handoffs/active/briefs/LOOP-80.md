@@ -4,8 +4,7 @@ id: LOOP-80
 box_text_sha: c1f2d5225c952e10
 author: backfill
 written: '2026-11-20'
-accepted: pending
-review: backfill
+accepted: owner
 where:
 - epyc-root:research/refactor-audit-2026-10/packages/wave2.json
 - epyc-inference-research:scripts/kernel_rnd/autokernel/check_regrowth_guards.py
@@ -20,9 +19,9 @@ non_goals:
 - no workflow re-enable
 tier: terra
 grounded:
-  at: '2026-11-20'
+  at: '2026-12-24'
   blobs:
     epyc-root:research/refactor-audit-2026-10/packages/wave2.json: 69d12317bc22636855f108a0f2f3f4c906ec6d6d
-    epyc-inference-research:scripts/kernel_rnd/autokernel/check_regrowth_guards.py: d6159f05af351623d2cc6a9a1921e9e13654a028
-    epyc-inference-research:.github/workflows/autokernel-guards.yml: 9792eef2212f89e0149045bae1b597ca728a702d
+    epyc-inference-research:scripts/kernel_rnd/autokernel/check_regrowth_guards.py: c3defca006bad6fcd62bef0d3697af15874fc595
+    epyc-inference-research:.github/workflows/autokernel-guards.yml: 60a1bd919a51801a6eab5196f9da901df846a731
 ---

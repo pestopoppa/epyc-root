@@ -17,8 +17,8 @@ acceptance: pytest scripts/coordination/tests/test_rowflow_reservation.py
 non_goals: []
 tier: local
 grounded:
-  at: '2026-11-24'
+  at: '2026-12-24'
   blobs:
-    epyc-root:scripts/coordination/rowflow/rowflow.py: b854ad584380c3d0347cd2a740b0b11199cf6ad8
-    epyc-root:scripts/coordination/tests/test_rowflow_reservation.py: f9dec65dd8be7c12058f5f4a79ec3c0fb8740a1c
+    epyc-root:scripts/coordination/rowflow/rowflow.py: 07a9e800703478409dafa632aeb4fd3cc416da12
+    epyc-root:scripts/coordination/tests/test_rowflow_reservation.py: d0f3d7df5e8866b6e2f15a50f7eac41f08beab79
 ---

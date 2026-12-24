@@ -4,8 +4,7 @@ id: HS-TD-1
 box_text_sha: 5677e053bea22df8
 author: backfill
 written: '2026-11-20'
-accepted: pending
-review: backfill
+accepted: owner
 where:
 - epyc-root:scripts/harness/hs_td1_shadow.py
 - epyc-root:scripts/harness/hs_td1_probe.py
@@ -24,7 +23,7 @@ non_goals:
 - do not use authored references as observed decisions
 tier: luna
 grounded:
-  at: '2026-11-20'
+  at: '2026-12-24'
   blobs:
     epyc-root:scripts/harness/hs_td1_shadow.py: 9ef1e1aba75cc18cded56556c225350d7c493ca2
     epyc-root:scripts/harness/hs_td1_probe.py: 762c93b7e14832ad0a453a65ba762b8533f2842b

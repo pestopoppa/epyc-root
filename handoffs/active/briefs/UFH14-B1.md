@@ -4,8 +4,7 @@ id: UFH14-B1
 box_text_sha: efa64686bac074c8
 author: backfill
 written: '2026-11-20'
-accepted: pending
-review: backfill
+accepted: owner
 where:
 - epyc-inference-research:scripts/kernel_rnd/autokernel/loop/actors.py
 - epyc-root:harness/opencode-plugin
@@ -21,9 +20,9 @@ non_goals:
 - no change to C95 experiment results
 tier: luna
 grounded:
-  at: '2026-11-20'
+  at: '2026-12-24'
   blobs:
-    epyc-inference-research:scripts/kernel_rnd/autokernel/loop/actors.py: 21068b0fdc4d1522aca8e7f93dec12d74def2f33
-    epyc-root:harness/opencode-plugin: tree:faf20a86b5f482a6a475637ad536d98615083824
-    epyc-orchestrator:src/graph/compaction.py: 92a7e5f4cee1cf66739a1419a13ff5f839198d39
+    epyc-inference-research:scripts/kernel_rnd/autokernel/loop/actors.py: 4b1af594edcb9321c3919621fd981017aba605ef
+    epyc-root:harness/opencode-plugin: tree:22b5ddafb38cd8cf2c3dd223e99812f4d34c2993
+    epyc-orchestrator:src/graph/compaction.py: 2041bbd81f3f961e14bba5d0df997a16f7c7cd7d
 ---

@@ -4,8 +4,7 @@ id: LOOP-41
 box_text_sha: 0725a540d787d81e
 author: backfill
 written: '2026-11-20'
-accepted: pending
-review: backfill
+accepted: owner
 where:
 - epyc-root:scripts/system/worktree_gate.py
 - epyc-root:scripts/system/worktree_reaper.py
@@ -20,8 +19,8 @@ non_goals:
 - no removal of dirty or unlanded trees
 tier: local
 grounded:
-  at: '2026-11-20'
+  at: '2026-12-24'
   blobs:
-    epyc-root:scripts/system/worktree_gate.py: 78f3fe4ce851b1201045a6e0b2e09eaf15bddae6
-    epyc-root:scripts/system/worktree_reaper.py: e5b9ecd195cd4ef81dd906a167c7e47f7d2f4505
+    epyc-root:scripts/system/worktree_gate.py: 575b2090822dbb4ace4bd924e9f790c34c16bca3
+    epyc-root:scripts/system/worktree_reaper.py: e37d346f6cb945098016d2546b061a5ecb1fd4bf
 ---

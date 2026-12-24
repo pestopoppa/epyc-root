@@ -18,8 +18,8 @@ non_goals:
 - Do not modify production serving configs or run unapproved full-scale reproductions before local smoke/KLD gates pass.
 tier: terra
 grounded:
-  at: '2026-12-08'
+  at: '2026-12-24'
   blobs:
-    epyc-llama:src/llama-memory-hybrid.cpp: 6e27a8156a7c9210ad05aa1aef0d5808a6d0440c
+    epyc-llama:src/llama-memory-hybrid.cpp: b3e40204bcd0f29247a30a68b2267eaa94f1505b
     epyc-root:research/deep-dives/intake-20261208-dec8/w4a-photon-lux-rebuilt-code.md: 4ed483ca6a30a78ef943fad389b8b2a3b3a6c3db
 ---

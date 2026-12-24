@@ -4,8 +4,7 @@ id: LOOP-54
 box_text_sha: 7f8d4e22da715faf
 author: backfill
 written: '2026-11-20'
-accepted: pending
-review: backfill
+accepted: owner
 where:
 - epyc-root:.github/workflows
 - epyc-root:artifacts/operator/staged
@@ -21,8 +20,8 @@ non_goals:
 - no workflow re-enable of the AutoKernel guards (operator click)
 tier: luna
 grounded:
-  at: '2026-11-20'
+  at: '2026-12-24'
   blobs:
-    epyc-root:.github/workflows: tree:59e94e22588451f9c5f0d0042bf339c0696888fc
-    epyc-root:artifacts/operator/staged: tree:5ee438301754f656d8a59fedc3430fb40d36543e
+    epyc-root:.github/workflows: tree:1c7e5b8bdc30ff1ca76a79fb278d5e963e030316
+    epyc-root:artifacts/operator/staged: tree:caa2692206f59732c2b0e85940fac65e935f8f7a
 ---

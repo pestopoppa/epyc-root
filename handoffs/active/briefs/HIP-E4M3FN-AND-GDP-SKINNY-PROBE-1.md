@@ -18,7 +18,7 @@ non_goals:
 - Do not alter the v13.1 champion.
 tier: local
 grounded:
-  at: '2026-12-19'
+  at: '2026-12-24'
   blobs:
-    epyc-root:handoffs/active/kernel-champion-and-promotion.md: 8f2e8257390ea937ee72e964882274701df0eead
+    epyc-root:handoffs/active/kernel-champion-and-promotion.md: 21b0dc1940edf0b121dbb9dd0c4db799df62b333
 ---

@@ -15,7 +15,7 @@ acceptance: grep 'SMOKE_MEASURE_ENFORCE = True' scripts/coordination/rowflow/row
 non_goals: []
 tier: local
 grounded:
-  at: '2026-11-24'
+  at: '2026-12-24'
   blobs:
-    epyc-root:scripts/coordination/rowflow/rowflow.py: eea19c9a9ab23fd772d46c51f8cfc3cd07695066
+    epyc-root:scripts/coordination/rowflow/rowflow.py: 07a9e800703478409dafa632aeb4fd3cc416da12
 ---

@@ -18,7 +18,7 @@ non_goals:
 - Do not adopt an unsandboxed execution model.
 tier: local
 grounded:
-  at: '2026-12-19'
+  at: '2026-12-24'
   blobs:
-    epyc-root:handoffs/active/harness-program.md: 84fb50ace9cebc450dc656ed70007ff8932c3129
+    epyc-root:handoffs/active/harness-program.md: dd8491d32609e00c6e7c3e57c79f39403349e110
 ---

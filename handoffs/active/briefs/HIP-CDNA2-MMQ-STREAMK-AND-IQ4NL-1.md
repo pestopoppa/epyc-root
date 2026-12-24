@@ -12,13 +12,13 @@ approach: 'Land lint first because it is free, then gate each patch arm separate
 
   '
 acceptance: pytest -p no:cacheprovider -o addopts="" tests/test_hip_cdna2_mmq_arms.py
+new_tests:
+- tests/test_hip_cdna2_mmq_arms.py
 non_goals:
 - Do not alter the v13.1 champion or live production stack.
 tier: local
 grounded:
-  at: '2026-12-20'
+  at: '2026-12-24'
   blobs:
-    epyc-root:handoffs/active/kernel-champion-and-promotion.md: c3d06f0f1d7ade9ddbd305fd50266a4187b54569
-new_tests:
-- tests/test_hip_cdna2_mmq_arms.py
+    epyc-root:handoffs/active/kernel-champion-and-promotion.md: 21b0dc1940edf0b121dbb9dd0c4db799df62b333
 ---

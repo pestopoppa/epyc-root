@@ -20,9 +20,9 @@ non_goals:
 - Do not run live GPU captures or modify LSA-COVERAGE-PROXY-SCREEN-1 GO criteria.
 tier: local
 grounded:
-  at: '2026-12-16'
+  at: '2026-12-24'
   blobs:
-    epyc-root:handoffs/active/long-context-program.md: 8d7dce35000eea3e6cd59e967d2ad21c9a56d601
+    epyc-root:handoffs/active/long-context-program.md: b6dea371b4605c5a2ef83eee9562f5eea0ce7367
     epyc-llama:src/models/deepseek32.cpp: 12cc4ab2ac5aed992d4d5efc2134de4ffb698614
 quality_override: intake-stage4-new-box-brief
 ---

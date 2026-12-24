@@ -18,7 +18,7 @@ non_goals:
 - Do not alter the v13.1 champion or live production stack.
 tier: local
 grounded:
-  at: '2026-12-20'
+  at: '2026-12-24'
   blobs:
-    epyc-root:handoffs/active/harness-program.md: 06a3ec6dfff4ddd94105765d56e26fb0ed10496b
+    epyc-root:handoffs/active/harness-program.md: dd8491d32609e00c6e7c3e57c79f39403349e110
 ---

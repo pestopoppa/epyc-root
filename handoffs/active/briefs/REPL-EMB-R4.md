@@ -4,8 +4,7 @@ id: REPL-EMB-R4
 box_text_sha: 2b6104ad8c832087
 author: backfill
 written: '2026-11-20'
-accepted: pending
-review: backfill
+accepted: owner
 where:
 - epyc-orchestrator:orchestration/repl_memory/routing_graph.py
 - epyc-orchestrator:scripts/graph_router/train_graph_router.py
@@ -22,9 +21,9 @@ non_goals:
 - no live graph migration
 tier: luna
 grounded:
-  at: '2026-11-20'
+  at: '2026-12-24'
   blobs:
-    epyc-orchestrator:orchestration/repl_memory/routing_graph.py: 1df5363119e45fc24542d6b09bcbca15ece072f6
+    epyc-orchestrator:orchestration/repl_memory/routing_graph.py: 2f9b4edeee1ba936b2a732e90829f4de0e568207
     epyc-orchestrator:scripts/graph_router/train_graph_router.py: 2ae5463329111ad5ee3059800492efe0d7ab926b
     epyc-orchestrator:src/embedding_dims.py: f46c27a24ee2b7954b3be576fb78a48e744190c6
 ---

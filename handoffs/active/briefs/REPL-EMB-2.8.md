@@ -4,8 +4,7 @@ id: REPL-EMB-2.8
 box_text_sha: c4cb56f7e041b013
 author: backfill
 written: '2026-11-20'
-accepted: pending
-review: backfill
+accepted: owner
 where:
 - epyc-orchestrator:scripts/benchmark/repl_emb_eval.py
 - epyc-orchestrator:src/repl_environment/trace_capture.py
@@ -20,7 +19,7 @@ non_goals:
 - no stack or config change
 tier: luna
 grounded:
-  at: '2026-11-20'
+  at: '2026-12-24'
   blobs:
     epyc-orchestrator:scripts/benchmark/repl_emb_eval.py: 1668d4b48c04da06ee4229a3bf65ccc925d48256
     epyc-orchestrator:src/repl_environment/trace_capture.py: a8a27b9dfa1295819c112895c5d66b28efad4d77

@@ -4,8 +4,7 @@ id: ROWFLOW2-CUTOVER
 box_text_sha: 0de2aabc1ab59b42
 author: backfill
 written: '2026-11-20'
-accepted: pending
-review: backfill
+accepted: owner
 where:
 - epyc-root:scripts/coordination/rowflow/deploy_rowflow.sh
 - epyc-root:scripts/coordination/rowflow2/rowflow2.py
@@ -21,9 +20,9 @@ non_goals:
 - no deploy before ROWFLOW2-SHADOW-WEEK passes
 tier: terra
 grounded:
-  at: '2026-11-20'
+  at: '2026-12-24'
   blobs:
-    epyc-root:scripts/coordination/rowflow/deploy_rowflow.sh: 08e64587a06cbac40cbd4c4d7b683407ead7514c
-    epyc-root:scripts/coordination/rowflow2/rowflow2.py: 0215c54d7f68f0b039b8d2a697e5801be937d895
+    epyc-root:scripts/coordination/rowflow/deploy_rowflow.sh: 62423437ba0f145841cfb772d1793bcd692b6767
+    epyc-root:scripts/coordination/rowflow2/rowflow2.py: 7fb4506581990db1bc32ca8a8b7210de890e7046
     epyc-root:docs/design/rowflow2-20261105.md: b6189f226ff8fc5200cdad96ae695f62cbed2187
 ---

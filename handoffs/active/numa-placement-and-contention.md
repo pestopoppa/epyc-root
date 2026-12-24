@@ -41,7 +41,7 @@ Historical notes for POST1129-NUMA-TOPOLOGY:
       · gate: none        · inputs: `scripts/session/preflight_membw.sh` `progress/2026-11/2026-11-30-c25-overnight.md`
   - 2026-11-30 (Checkpoint #6, `epyc-root` `69489c5db`, `progress/2026-11/2026-11-30.md` §2): Added `scripts/session/preflight_membw_numa.py` + `tests/session/test_preflight_membw_numa.py` (3/3 pytest PASS) and wired per-NUMA `MemFree`/`Inactive(file)` JSON telemetry, `PREFLIGHT_WARN_NUMA_PAGECACHE_PRESSURE` warnings (`MemFree < 4096 MiB` & `Inactive(file) >= 16384 MiB`), and opt-in `--reclaim-stale-cache <dir>` (`os.posix_fadvise(..., POSIX_FADV_DONTNEED)`) into `scripts/session/preflight_membw.sh`; live run PASS (`q0=124.6 GB/s`, `socket 96T=488.3 GB/s`, `node2 mem_free=11,234.8 MiB`, `inactive_file=119,195.2 MiB`).
 
-- [ ] **P2-2. Establish production anchors for the three roles that have none.**
+- [ ] **P2-2. Establish production anchors for the three roles that have none.** [inference] _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — epyc-root/handoffs/active/numa-placement-and-contention.md:44. Orchestrator 57f07ceb added serving identity and population fields. The handoff still requires 50 eligible production observations per mi)_
       - 2026-11-21 (pipeline-mgmt, box stays open): identity producer fixed — orchestrator 57f07ceb makes every serving-call record carry `server.model_path`/`argv_sha256` (explicit null when unknown), `identity_source`, and `population` (caller_class, server_scope, context_depth_tokens). The anchors still need >=50 eligible production calls per role, which needs the production stack serving traffic. [no-belief: code only, no samples]
       Only `frontdoor` has one — **median 35.7 tok/s, n=154**, derived from
       AutoPilot production traffic, *a path independent of the thing under test*,
@@ -79,14 +79,14 @@ Historical notes for POST1129-NUMA-TOPOLOGY:
         `measurement/protocols/bench-cpu.md` SHA-256
         `0279771fe0eaecd4e5b401bc5a8437e9e8fe3247041a36fb74f3b011c3c4c9a8`.
         This is an eligibility finding, not a throughput measurement. [belief: cc]
-- [ ] **(2) Per-role capacity curve — `tok/s = f(np, context_depth)` per role x shape.**
+- [ ] **(2) Per-role capacity curve — `tok/s = f(np, context_depth)` per role x shape.** [inference]
   Self-interference, NOT a pair property. **N curves, not N².** This is what the
   half/full headline runs actually produce. Answers "how should I use this role",
   and is the prior a router trains from.
   Source: the E5 Stage-B v2 grid (RE-MEASURE box, row r8, v10 production 10303 ffc1bac82) carries the np x depth 16k/32k cells per role x shape (qwen36_q8_0, Qwen3.8-Flash-Next IQ4_XS) on quarter/half/full NUMA shapes; no separate row, est 0 extra beyond E5.
   Decision rule: PASS when each role x shape has decision-grade aggregate tok/s at np {1,2,4,8} x depth {short,16k,32k} with CI recorded.
   Stop rule: stop-on-answer when every curve cell is decision-grade; stop-on-futility on two E5 runs with between-launch spread >13.6%.
-- [ ] Fit per role x shape. Retain the raw measured points as **attestation**
+- [ ] [inference] Fit per role x shape. Retain the raw measured points as **attestation** _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — epyc-root/handoffs/active/numa-placement-and-contention.md:89. EIR 0a637d31d includes cpu_capacity_curve_fit.py and partial E22 fits. The interaction remains unidentifiable without np>1 at 16K/32K.)_
   alongside the coefficients — the fit is the interface, the table is the evidence.
   A claim cites the measurement, not the curve. Form (absorbs three rows): the fit MUST carry an np x depth interaction term (a separable A*f(depth)*g(np) cannot express the measured turnover); start from the suggested 3-4 parameter shape; report residuals per role — a form that smooths away the turnover is worse than a table.
   - 2026-11-11 (pipeline-mgmt, box stays open): fitter landed, research `268c9895a` (`capacity_curve_fit.py`, tok/s = f(np, depth) with an np x depth interaction term). Fit per role x shape not yet run on decision-grade points. [no-belief: not-a-result]
@@ -117,7 +117,7 @@ Historical notes for POST1129-NUMA-TOPOLOGY:
       · tier: sonnet
 
 ### SESSION APPEND 2026-07-31 (20:00–21:00Z) — W3 LANDED AND LIVE; W1 BLOCKED ON A BINARY PATH
-- [ ] **Propagate the `dual-half-negative` supersession to the LIVE strategy store.** [too-big: live strategy-store seeding requires the embedder service owner] The YAML is the
+- [ ] **Propagate the `dual-half-negative` supersession to the LIVE strategy store.** [inference] [too-big: live strategy-store seeding requires the embedder service owner] The YAML is the
   record (blocked on N25 stack-up: embedder :8090 down); `orchestration/repl_memory/strategies/strategies.db` is what AutoPilot reads. Until
   `scripts/autopilot/seed_operator_strategies.py --apply` runs (dry run: 1 insert, 47 skipped) a
   restarted AutoPilot still reads the stale quarter-granularity prior. Needs a live BGE embedder, so it
@@ -143,14 +143,14 @@ Historical notes for POST1129-NUMA-TOPOLOGY:
   - **2026-11-15 r5 ran zero cells (pipeline-mgmt, box stays open):** row `inf45-e5v2-stageb-r5-20261115` (published `48b6c207d`, `--repeat` + pre-clear) started 18:28:11Z; the pre-clear worked (`pre-drop caches ok (219s)`, so the r4 30 s drop_caches timeout is fixed), then `server_numa_np_sweep.py` refused group `qwen36_q8_0` on the P-BENCH-1/3 host-health gate: **uptime exceeds 1 week, reboot required before decision-grade claims** (host_health_fails count 1). Ended rc=75 `partial-native-incomplete` at 18:31:57Z; filed **inconclusive** by pipeline-mgmt. State unchanged from r4: 1 iso-T pair answered (qwen38 T=2, C1 > C1b, -0.235 vs noise 0.176); the qwen36 groups and qwen38-p1 C1-np1/np16 still have no decision-grade cells. Blockers for the next run: (1) a host reboot, which the operator owns; (2) a `cpu_bench` era for binary 10303, which needs the operator; (3) no re-run row exists yet for the two failed qwen38-p1 cells. Republish after the reboot, never with `--allow-host-health-warning`. Evidence: `/mnt/raid0/llm/tmp/inf45-e5v2-stageb-r5-20261115/out/campaign.log`, verdict `/mnt/raid0/llm/tmp/compute-flags/filing-done/inf45-e5v2-stageb-r5-20261115.verdict.json`. [no-belief: zero cells ran, nothing measured]
   - **2026-11-16 E5 Stage-B parked on the reboot (pipeline-mgmt, box stays open):** the operator was asked to reboot and chose "Not now", so no further r-row is published until the uptime gate can pass (uptime > 7 d fails P-BENCH-1/3). After the reboot, republish as `inf45-e5v2-stageb-r6` (never with `--allow-host-health-warning`). Open items, unchanged from r5: (1) the `cpu_bench` era for binary 10303 is unregistered (operator); (2) the qwen38-p1 C1-np1 and C1-np16 cells have no re-run row. No box ticked. [no-belief: parked, nothing measured]
   - **2026-11-21 r6 published with a one-row uptime waiver (pipeline-mgmt, box stays open):** row `inf45-e5v2-stageb-r6-20261121` (supersedes r5) published, smoke queued. **UPTIME GATE WAIVED for this row only** - operator 2026-11-21, confirmed directly to pipeline-mgmt (verbatim: 'Lets skip the uptime gate for this task. The machine is clearly running fine.'); all other host-health checks retained. Implemented by a per-row wrapper `waive_uptime_harness.py` that runs the unchanged frozen harness with only the 'uptime exceeds 1 week' warning dropped (logged to out/uptime_waiver.log (run-time output of the waiver harness, absent until the row runs); numa_balancing, clean-runtime and cpu-freq checks intact; `--allow-host-health-warning` not used; no rowflow default changed). Supersedes the 2026-11-16 reboot park above. No cells run yet. [no-belief: publication note, no measurement]
-  - [ ] Design and land the MI210 eval-lane fleet (eval-only role bound to a GPU slot fleet); size `-np` from E5/GPU batch data.
+  - [ ] [inference] Design and land the MI210 eval-lane fleet (eval-only role bound to a GPU slot fleet); size `-np` from E5/GPU batch data. _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — epyc-root/handoffs/active/numa-placement-and-contention.md:146. Root 1ca21d7c4 supplies the fleet design. Orchestrator has eval_batch_frontdoor tooling, while the row still calls for a confirming cell)_
   - 2026-11-11 (pipeline-mgmt, box stays open): design landed, root `1ca21d7c4` (eval_batch GPU lane, np8 knee, time-share). Landing (role + slot fleet binding) not done. [no-belief: design, not a result]
   - 2026-11-22 (pipeline-mgmt, box stays open): landing needs (1) the design §2.3 confirming cell and (2) a signed stack-change package (new `eval_batch` role, port, registry `server_mode`, dashboard entry). Row scaffolded, NOT published: `inf45-evallane-np-r1` · model Qwen3.6-27B Q8_0 + DFlash2 drafter (architect_critic recipe), v10 production 10303 `ffc1bac82` GPU store · region MI210 `mi210_0` + host lane 88-95, :8083 drained by time-share · cells np4,np8,np4,np8 (ABAB), eval-mix prompts, `ignore_eos` fixed length, own-PID VRAM sampled during each cell · metric aggregate decode tok/s · rule KEEP np8 if np8 >= 1.10x np4 · stop-on-answer at the end of one ABAB pair; stop-on-futility when two launches of the same np differ by >13.6% · est ~45 min incl. two cold loads. [no-belief: scaffold, not a result]
 
 ## Track: numa-placement-defect-20260730
 
 ### NUMA placement defect — two production CPU roles serving at ~half speed
-  - [ ] Apply full-trained-window `-c` across the lineup as one stack-change package (stack-change skill), with the compaction policy above the server; needs a running production stack.
+  - [ ] [operator-decision] Apply full-trained-window `-c` across the lineup as one stack-change package (stack-change skill), with the compaction policy above the server; needs a running production stack.
     Done when: one signed stack-change package sets each role's `-c` to its full trained window, priors recompile, and the bring-up proves serving through the live API. Blocked on the N25 stack-up (no running production stack today).
 
 ### Dec 1, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures

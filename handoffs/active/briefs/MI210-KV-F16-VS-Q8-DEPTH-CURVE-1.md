@@ -12,13 +12,13 @@ approach: 'Harness spawns a fresh process per cell and refuses to start unless t
 
   '
 acceptance: pytest -p no:cacheprovider -o addopts="" tests/test_mi210_kv_depth_curve.py
+new_tests:
+- tests/test_mi210_kv_depth_curve.py
 non_goals:
 - Do not alter the v13.1 champion or live production stack.
 tier: local
 grounded:
-  at: '2026-12-20'
+  at: '2026-12-24'
   blobs:
-    epyc-root:handoffs/active/kv-cache-program.md: f49c293ed8f2d98b8101d44533c108c613db0e85
-new_tests:
-- tests/test_mi210_kv_depth_curve.py
+    epyc-root:handoffs/active/kv-cache-program.md: 7bb9988ca41cdba3a6a1d4047d0de05c98bb2a1e
 ---

@@ -20,8 +20,8 @@ non_goals:
   co-training in this bounded pilot.
 tier: terra
 grounded:
-  at: '2026-12-08'
+  at: '2026-12-24'
   blobs:
-    epyc-root:handoffs/active/colab-training-program.md: 4738bf381d70c0dec30b2ed484a36f82fe6acc60
+    epyc-root:handoffs/active/colab-training-program.md: 4b1c4f8fe88963ae65e9eab1cf61834b6ea679f9
     epyc-root:research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md: 183d4cec447627c1a2c771dce3c668d3e4715e96
 ---

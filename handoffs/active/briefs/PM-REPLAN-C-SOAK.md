@@ -4,7 +4,7 @@ id: PM-REPLAN-C-SOAK
 box_text_sha: t:aca46a5baf84d6f3
 author: intake
 written: '2026-11-24'
-accepted: auto
+accepted: owner
 where:
 - epyc-root:docs/design/rowflow-replanning-scheduler.md
 - epyc-root:scripts/coordination/rowflow/rowflow.py
@@ -19,8 +19,8 @@ acceptance: a soak report shows 7 shadow days meeting all six criteria of docs/d
 non_goals: []
 tier: local
 grounded:
-  at: '2026-11-24'
+  at: '2026-12-24'
   blobs:
     epyc-root:docs/design/rowflow-replanning-scheduler.md: b4f44a12eb54ec2613a1740987a7bdd254535a27
-    epyc-root:scripts/coordination/rowflow/rowflow.py: b854ad584380c3d0347cd2a740b0b11199cf6ad8
+    epyc-root:scripts/coordination/rowflow/rowflow.py: 07a9e800703478409dafa632aeb4fd3cc416da12
 ---

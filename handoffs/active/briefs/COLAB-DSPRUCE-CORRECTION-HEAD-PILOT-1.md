@@ -19,8 +19,8 @@ non_goals:
 - Do not exceed 15 G4-h cap or add hours for ilogs (declined) or SpillKV (monitored).
 tier: local
 grounded:
-  at: '2026-12-17'
+  at: '2026-12-24'
   blobs:
-    epyc-root:handoffs/active/colab-training-program.md: b1015ec7d40a8ba3613e4a4f8c895324e8185da5
+    epyc-root:handoffs/active/colab-training-program.md: 4b1c4f8fe88963ae65e9eab1cf61834b6ea679f9
 quality_override: intake-stage4-new-box-brief
 ---

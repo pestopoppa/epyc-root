@@ -18,7 +18,7 @@
 ## Tasks
 
 ### CJ-1 — GPQA-Diamond (start here: unsaturated at this tier, zero acquisition cost)
-- [ ] **CJ-1e. Verify discrimination across ≥2 fleet models** — vendor keys already span the fleet
+- [ ] **CJ-1e. Verify discrimination across ≥2 fleet models** [inference] — vendor keys already span the fleet
       (27B 0.878 / 35B-A3B 0.860 / 122B 0.866 / Next-80B 0.729 / gemma4 0.823), so the local run's
       job is to confirm the ORDERING survives our Q8_0 + `enable_thinking=false` serving posture.
       Emit as `local_benchmarks.gpqa_diamond` under the same key as the vendor column.
@@ -94,7 +94,7 @@
       adapter's default. Gate at-scale runs on 2a-iv isolation hardening.
 - **[declined: ws58 2026-11-03 content-review: merged into CJ-2a (representative sample)]** **CJ-2d. Wire a representative sample** — reuse the existing hard-slice construction (n=53
       precedent) rather than authoring a new sampler.
-- [ ] **CJ-2e. Verify discrimination across ≥2 fleet models** — the strongest candidate for
+- [ ] **CJ-2e. Verify discrimination across ≥2 fleet models** [inference] — the strongest candidate for
       cross-model coverage: `livecodebench_v6` is one of the three `universal_keys` and **every** text
       model reports it (0.839 / 0.804 / 0.804 / 0.789 / 0.566 / 0.771). Emit under a key that names
       the window (`livecodebench_v6`, or a distinct key if the local window differs — a different
@@ -235,7 +235,7 @@
       No retry/redraw; parent remains open for representative coverage.
       [Verdict and source SHA-256 bindings](../../docs/evidence/bfcl-cj3d-native-bridge-20261119/single-turn-verdict-20261120.json).
       [belief: cc]
-- [ ] **CJ-3e. Verify discrimination across ≥2 fleet models** — this is the highest-value fix in the
+- [ ] **CJ-3e. Verify discrimination across ≥2 fleet models** [inference] — this is the highest-value fix in the
       set: the published BFCL evidence is **unrankable today** (122B reports `bfcl_v4` 0.722,
       Next-80B reports `bfcl_v3` 0.703 — two keys, no comparison). A single local run under ONE key
       across ≥2 models resolves that. Baseline to beat: `tool_compliance_local`, 70.4–85.2%.
@@ -282,7 +282,7 @@
       - **2026-12-01 (Checkpoint #51 partial — box stays `[ ]` OPEN [`INSUFFICIENT_FLEET_RUNS_NEEDS_INFERENCE`]; `epyc-inference-research` `871f21ef3`, `scripts/analysis/cj_fleet_discrimination_audit.py`, `tests/test_cj_and_akx13a.py` `8/8` pytest PASS, `repos/epyc-inference-research/data/c26-campaign-20261130/CJ-DISCRIMINATION-AND-AKX13A.json`):** `0` complete fleet arms exist on `bfcl_v3_native_supported_frame_local` (`27B`: `15/120` completed, `14` known, `6` passed, `java_90 UNKNOWN`; `35B`: `5/120` completed, `4` known, `3` passed, `java_85 UNKNOWN`; single-turn `35B` `13/14` vs `27B` `8/14` incomplete); launch recipes emitted pending `parse_error` fix.
 
 ### CJ-5 — Cross-cutting
-- [ ] **CJ-5a. Record every result under an explicit benchmark key** in the
+- [ ] **CJ-5a. Record every result under an explicit benchmark key** [inference] in the _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — handoffs/active/benchmark-suites.md:285. CJ-5a records the implemented registration guard and 22 controls; registration awaits eligible CJ-GATE results.)_
       `public_benchmarks.yaml` schema (`local_benchmarks:` for our runs, `absent_from_card:` where a
       model does not report it). Never merge two keys under one axis name.
       - **2026-11-20 registration controls:** lane-local
@@ -305,7 +305,7 @@
       comparability with that anchor. Propose, do not execute.
 
 ### CJ-6 — IFBench (execution-verified precise instruction following; NEW 2026-08-15, intake-1147)
-- [ ] **CJ-6a. Acquire the corpus** — `allenai/IFBench`, Apache-2.0 code, ODC-BY data. 300 prompts / Steps (absorb 6b/6c/6d/6f): record size on disk in the CJ table; scoring is judge-free, network-free, sampling-free (only generation needs the fleet); wire a representative sample through our generation harness handing the scorer prompt-keyed JSONL; pin the repo by commit SHA and pre-seed NLTK data before the first run.
+- [ ] **CJ-6a. Acquire the corpus** [inference] — `allenai/IFBench`, Apache-2.0 code, ODC-BY data. 300 prompts / Steps (absorb 6b/6c/6d/6f): record size on disk in the CJ table; scoring is judge-free, network-free, sampling-free (only generation needs the fleet); wire a representative sample through our generation harness handing the scorer prompt-keyed JSONL; pin the repo by commit SHA and pre-seed NLTK data before the first run. _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — handoffs/active/benchmark-suites.md:308. docs/evidence/ifbench-cj6a-v7-20261120/verdict.json records acquired corpus and an unresolved generation timeout.)_
       344 constraint instances / 58 distinct constraint ids (independently re-derived from the
       released data, every registry entry exercised).
       First wiring arm [inference]: Qwen3.8-27B-Q8_0, model SHA-256
@@ -392,7 +392,7 @@
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The pinned IFBench corpus is acquired, sized, wired to the scorer, and the representative generation arm is reported.
-- [ ] **CJ-6e. Record the noise floor BEFORE wiring, not after the first false alarm.** At n=300: one
+- [ ] **CJ-6e. Record the noise floor BEFORE wiring, not after the first false alarm.** [inference] At n=300: one
       item = 0.33pp; single-arm 95% CI ≈ ±5.6pp; **unpaired cross-arm ≈ ±8.0pp**. Score **PAIRED** on
       the same 300 prompts via `scripts/autopilot/paired_stats.py` (McNemar already unified in
       [`eval-tower-verification.md`](eval-tower-program.md) ✅ 2026-07-29), or report no delta at
@@ -489,7 +489,7 @@
       · done when: The noise floor and paired comparison on the same 300 prompts are reported, or no delta is claimed.
 
 ### CJ-7 — judge-free suite designs from the oh-my-pi / edit-format cohort (2026-08-18)
-- [ ] **CJ-17 — Repoint the judge before running anything** (intake-1330#record; numbered CJ-11 until 2026-09-30,
+- [ ] **CJ-17 — Repoint the judge before running anything** [non-inference] (intake-1330#record; numbered CJ-11 until 2026-09-30,
       which collided with the closed CJ-11 above: a pre-2026-09-30 "CJ-11 judge binding" citation means this box). One edit at
       `src/llm.py:61-64` (`model_url` + `model_name`) fixes the judge AND the LIGHT scratchpad path
       together. Then check agreement on a stratified sample against the `gpt-4.1-mini` verdicts and
@@ -506,7 +506,7 @@
       · done when: The judge and probing-question plumbing are corrected and the specified stratified judge and human agreement report includes judge-family affinity.
 
 ## Decision gate (OPERATOR)
-- [ ] **CJ-GATE. Which suites to adopt is an OPERATOR decision, not the executor's.** Once CJ-1…CJ-4 The package reports for every candidate (absorbs CJ-5b) the both-perfect fraction, fleet range and a paired significance test, not only the mean; and it decides the fate of the existing 79-question suite — retire, keep as a regression tripwire, or re-tier (absorbs CJ-5c).
+- [ ] **CJ-GATE. Which suites to adopt is an OPERATOR decision, not the executor's.** [operator-decision] Once CJ-1…CJ-4 The package reports for every candidate (absorbs CJ-5b) the both-perfect fraction, fleet range and a paired significance test, not only the mean; and it decides the fate of the existing 79-question suite — retire, keep as a regression tripwire, or re-tier (absorbs CJ-5c).
       report corpus size, execution requirement, and measured discrimination, present a decision
       package per the canonical contract (`agents/shared/OPERATING_CONSTRAINTS.md` →
       *Operator Decision Requests*): options + tradeoffs + a recommendation. Do **not** adopt a
@@ -518,7 +518,7 @@
       · done when: The operator decides candidate adoption and the existing suite fate from the specified decision package.
 
 ## Research Intake Update — 2026-09-17 (independent judge evidence; intake-1475/1486/1490)
-- [ ] **CJ-13 — Two-cheap-readers redundancy arm (typed judge + local LLM judge).** Report pairwise agreement and human-disagreement cost per the intake-1475/1486 methodology; label "agreement is not accuracy"; no adoption decision (CJ-GATE remains the operator's).
+- [ ] **CJ-13 — Two-cheap-readers redundancy arm (typed judge + local LLM judge).** [inference] Report pairwise agreement and human-disagreement cost per the intake-1475/1486 methodology; label "agreement is not accuracy"; no adoption decision (CJ-GATE remains the operator's).
   - *Status check (operator-directed tidy 2026-09-26) — left OPEN, acceptance not met in substance.* The 2026-09-18
     run below (`artifacts/typed_decisions/run_20260918/judge-redundancy-20260918.json`) carries the label and the
     fields, but the second reader never read: the free-form LLM judge failed to parse on **63/72** criteria, so pairwise
@@ -542,7 +542,7 @@
 - **[declined: ws58 2026-11-03 content-review: a measurement-discipline rule, not a task]** **CJ-14 — Adopt the dinostomp measurement discipline for new judge instruments:** hashed manifests/run records, a blind probe as the lower bound, pre-registered per-item distributions (intake-1490).
 
 ## Research Intake Update — 2026-09-25 (typed judge cascades)
-- [ ] **CJ-16 — Bounded LOCAL judge-cascade shadow (retargeted 2026-09-29 from hosted Jev; operator ruling Q1: local models only).** After CJ-15 is frozen, run a local first-stage typed judge (the typed-decision judge path, `src/typed_decisions/judge_redundancy.py`, on a local compact decision backend) with a confidence threshold and the current incumbent judge as fallback, sequentially on the same held-out fixture rows, while the incumbent remains authoritative. Before calls, pin numerical quality-noninferiority and realized-cost promotion margins. Record and report the fields listed in the companion note below (verbatim spec). Stop rule: stop-on-futility on a critical-slice regression, malformed-output path, or inability to measure actual sequential latency. No routing or judge authority follows from this task. Do not substitute the published 510-pair simulation for this run. The run is **GATE: mi210-window** (operator ruling Q3, 2026-09-29).
+- [ ] **CJ-16 — Bounded LOCAL judge-cascade shadow (retargeted 2026-09-29 from hosted Jev; operator ruling Q1: local models only).** [inference] After CJ-15 is frozen, run a local first-stage typed judge (the typed-decision judge path, `src/typed_decisions/judge_redundancy.py`, on a local compact decision backend) with a confidence threshold and the current incumbent judge as fallback, sequentially on the same held-out fixture rows, while the incumbent remains authoritative. Before calls, pin numerical quality-noninferiority and realized-cost promotion margins. Record and report the fields listed in the companion note below (verbatim spec). Stop rule: stop-on-futility on a critical-slice regression, malformed-output path, or inability to measure actual sequential latency. No routing or judge authority follows from this task. Do not substitute the published 510-pair simulation for this run. The run is **GATE: mi210-window** (operator ruling Q3, 2026-09-29). _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — handoffs/active/benchmark-suites.md:545. CJ16-LOCAL-CASCADE-SHADOW-PREP.json records 12 fixture tests against frozen CJ-15.)_
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The bounded local shadow report records the specified paired quality, calibration, coverage, costs, latency and slice failures against pinned margins.
@@ -563,11 +563,11 @@ Spec sentence moved from the CJ-16 box: Record the resolved local model identity
   - Filed 2026-11-22 by research intake pm-intake-nanocode-20261122 (operator-approved Stage-3 plan "Approve all"); dive report `research/deep-dives/pm-intake-nanocode-20261122/nanocode-org-dive.md`. [no-belief: filing, no result]
       · class: non-inference
     · done when: the unsound-task list with upstream links exists and the TB summary prints a sound-subset rate
-- [ ] **CJ-25** AW-6: 48h bootstrap discovery run (>=50 envs / >=500 tools / >=500 tasks) with incremental persistence
+- [ ] **CJ-25** [inference] AW-6: 48h bootstrap discovery run (>=50 envs / >=500 tools / >=500 tasks) with incremental persistence
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The discovery run retains incremental results and reports its environment, tool and task counts against the stated targets.
-- [ ] **CJ-20** AW-7: pull obiwan96/endless-terminals dataset + PPL checkpoints; re-eval TB-2.0 transfer gap
+- [ ] **CJ-20** [inference] AW-7: pull obiwan96/endless-terminals dataset + PPL checkpoints; re-eval TB-2.0 transfer gap
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The dataset and checkpoints are acquired and the TB-2.0 transfer-gap re-evaluation is reported.
@@ -575,7 +575,7 @@ Spec sentence moved from the CJ-16 box: Record the resolved local model identity
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The four-stage reproduction is performed with the stated filter and its results are reported.
-- [ ] **CJ-23** AW-8 Phase 1.5: corroboration probe on released Agent-World-8B/14B weights (SWE-Bench/GAIA)
+- [ ] **CJ-23** [inference] AW-8 Phase 1.5: corroboration probe on released Agent-World-8B/14B weights (SWE-Bench/GAIA)
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The corroboration probe on released weights is reported for SWE-Bench and GAIA.
@@ -584,13 +584,13 @@ Spec sentence moved from the CJ-16 box: Record the resolved local model identity
 ## Track: mathsmith-hc-formalizer-eval
 
 ### MathSmith HC Formalizer Evaluation & A/B Testing
-- [ ] **CJ-21** If the repo exists but no GGUF is available, convert from HF weights: `convert_hf_to_gguf.py` + `llama-quantize` for Q4_K_M and Q8_0
+- [x] **CJ-21** If the repo exists but no GGUF is available, convert from HF weights: `convert_hf_to_gguf.py` + `llama-quantize` for Q4_K_M and Q8_0 ✅ 2026-12-24 DONE (backlog hygiene audit) — handoffs/active/benchmark-suites.md:587. The local model library contains matching MathSmith-HC Q8_0 and Q4_K_M GGUF files, including verified-v1 Q4_K_M.
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: non-inference
       · done when: If the named condition holds, Q4_K_M and Q8_0 GGUF conversions are produced and recorded; otherwise the condition and available artifact are recorded.
 - **[declined: ws58 2026-11-03 content-review: merged into the S2 artifact step]** Verify speed is normal (12-15+ t/s for Q8_0) — if so, confirms mradermacher conversion was the old speed bug
 - **[declined: ws58 2026-11-03 content-review: merged into the S2 artifact step]** Benchmark on existing formalizer test suite (summary.csv rows 15-16 baseline)
-- [ ] **CJ-19** Test Qwen3-0.6B as drafter for HC-8B (tokenizer-compatible, vanilla Qwen3) One comparison (absorbs the three rows below): drafters Qwen3-0.6B, Qwen3-1.7B and MathSmith-HC-Qwen3-1_7B-ShortCoT against the current Q4_K_M + spec n3 ceiling (16.1 t/s); metric decode tok/s and acceptance, higher is better.
+- [ ] **CJ-19** [inference] Test Qwen3-0.6B as drafter for HC-8B (tokenizer-compatible, vanilla Qwen3) One comparison (absorbs the three rows below): drafters Qwen3-0.6B, Qwen3-1.7B and MathSmith-HC-Qwen3-1_7B-ShortCoT against the current Q4_K_M + spec n3 ceiling (16.1 t/s); metric decode tok/s and acceptance, higher is better.
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The three drafter arms are compared with the stated ceiling and decode speed and acceptance are reported.
@@ -612,20 +612,20 @@ Spec sentence moved from the CJ-16 box: Record the resolved local model identity
 ## Track: multi-file-coding-completion-capability
 
 ### Multi-file coding completion — diagnosed agentic read→edit→finish protocol gap
-- [ ] **CJ-26** Clean-window A/B evidence: >=50 routine edit tasks, quality/reliability/speed gates Decision (absorbs the two rows beside it): on passing quality/reliability/speed gates over >= 50 routine edit tasks, decide when routine coding edits auto-route to edit-mode and promote the edit_transaction_auto_routing row from actionable_by=operator toward autopilot.
+- [ ] **CJ-26** [inference] Clean-window A/B evidence: >=50 routine edit tasks, quality/reliability/speed gates Decision (absorbs the two rows beside it): on passing quality/reliability/speed gates over >= 50 routine edit tasks, decide when routine coding edits auto-route to edit-mode and promote the edit_transaction_auto_routing row from actionable_by=operator toward autopilot.
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: Clean-window evidence for at least 50 routine edits reports the quality, reliability and speed gates and the routing decision.
 - **[declined: ws58 2026-11-03 content-review: merged into the A/B as its consequence]** Promote edit_transaction_auto_routing row from actionable_by=operator toward autopilot
-- [ ] **MF-VBS-2 — Verify-before-FINAL gate.** Add an explicit "run the acceptance check with `run_python_code`/`run_shell` before `FINAL`" step to `INTERLEAVED_EDIT_INSTRUCTIONS` and the batch-edit finish contract, then re-run the BEP sandbox (inference) and re-measure with `mf_vbs1_verify_before_stop.py`. The effect on multi-file tasks cannot be sized until t2–t5 reach voluntary stops (their forced-stop rate is the bigger, separate defect). Basis: MF-VBS-1.
+- [ ] **MF-VBS-2 — Verify-before-FINAL gate.** [inference] Add an explicit "run the acceptance check with `run_python_code`/`run_shell` before `FINAL`" step to `INTERLEAVED_EDIT_INSTRUCTIONS` and the batch-edit finish contract, then re-run the BEP sandbox (inference) and re-measure with `mf_vbs1_verify_before_stop.py`. The effect on multi-file tasks cannot be sized until t2–t5 reach voluntary stops (their forced-stop rate is the bigger, separate defect). Basis: MF-VBS-1.
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The finish contracts require an acceptance check and the BEP rerun and verify-before-stop measurement are reported.
-- [ ] **MF-NDG-1 — Announced-action nudge.** The empty/comment-only nudge (`helpers.py:383-386`, "Call FINAL now") steers a prose-announced action toward stopping. Measure how often empty-code turns announce an action, then reword to "execute it". `intake-1351#record`. Prospective turn instrumentation exists (VB-MF-TURN-WRITE); capture contemporaneous runtime source custody and a clean baseline rate before changing the nudge and measuring a matched follow-up.
+- [ ] **MF-NDG-1 — Announced-action nudge.** [inference] The empty/comment-only nudge (`helpers.py:383-386`, "Call FINAL now") steers a prose-announced action toward stopping. Measure how often empty-code turns announce an action, then reword to "execute it". `intake-1351#record`. Prospective turn instrumentation exists (VB-MF-TURN-WRITE); capture contemporaneous runtime source custody and a clean baseline rate before changing the nudge and measuring a matched follow-up.
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: A source-bound baseline and matched follow-up report the rate of announced actions on empty-code turns after the nudge is reworded.
-- [ ] **MF-RR-1 — Reasoning-runaway repair.** When a turn hits the token cap with no code/tool call, retry with thinking disabled and a single-concise-action prompt (extends the one-shot conciseness retry at `helpers.py:969-997`). Measure the cutoff-without-code rate first. External: the largest single promoted step (+5/38 tasks) in a determinism-gated harness search. `intake-1355#02`.
+- [ ] **MF-RR-1 — Reasoning-runaway repair.** [inference] When a turn hits the token cap with no code/tool call, retry with thinking disabled and a single-concise-action prompt (extends the one-shot conciseness retry at `helpers.py:969-997`). Measure the cutoff-without-code rate first. External: the largest single promoted step (+5/38 tasks) in a determinism-gated harness search. `intake-1355#02`.
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The baseline cutoff-without-code rate is measured and the stated retry is implemented and evaluated.
@@ -633,7 +633,7 @@ Spec sentence moved from the CJ-16 box: Record the resolved local model identity
 ## Track: rlm-contested-claims-self-evaluation
 
 ### RLM Contested Claims — Self-Evaluation
-- [ ] **CJ-27** E1 — **RESCOPED BY E0**: measure **Base vs Depth-1 first**, not depth-1 vs depth-2. E0 showed
+- [ ] **CJ-27** [inference] E1 — **RESCOPED BY E0**: measure **Base vs Depth-1 first**, not depth-1 vs depth-2. E0 showed
       the cost is a *step function at the Base→RLM boundary* (24.8× then 3.86× for DeepSeek S-NIAH),
       so the large, decision-relevant effect is the first step — and it is the comparison neither
       source reads cleanly. Start with synthetic NIAH (fast-rlm `benchmarks/niah_benchmark.py` is
@@ -644,7 +644,7 @@ Spec sentence moved from the CJ-16 box: Record the resolved local model identity
       · NEEDS-OWNER: Resolve the stale code pointer and create the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: A clean Base versus Depth-1 comparison reports the specified evidence and decision for the rescoped question.
-  - [ ] **E3b — Run a clean same-model direct-context versus REPL/data-by-reference comparison.** The
+  - [ ] **E3b — Run a clean same-model direct-context versus REPL/data-by-reference comparison.** [inference] The
         Pokee-Isaac report's 10M RULER result is a direct full-prompt arm, not external-memory or REPL
         paging, and its proprietary architecture cannot be reproduced from the report. Use locally
         supported context lengths and matched retrieval, document-QA, and tool-mediated tasks. Compare
@@ -679,15 +679,15 @@ Spec sentence moved from the CJ-16 box: Record the resolved local model identity
       · class: non-inference
       · done when: The shared fixture acceptance driver exercises both adapters with the specified isolation, scoring and retained execution and cost evidence.
   - 2026-12-01 (Checkpoint #56 CLOSED — `epyc-orchestrator` `216aa9da`, `epyc-inference-research` `564108ff4`, `repos/epyc-inference-research/data/c26-campaign-20261130/{TUMH1-ACCEPTANCE-AND-LAYOUT-FIX.json,orch_dec01_tumh1_and_layout_fix.patch}`): Landed parameterized HS-4 shared file-tool acceptance driver (`scripts/benchmark/tu_mh1_shared_acceptance.py`, `tests/unit/test_tu_mh1_shared_acceptance.py`) with `ReplChatAdapter` (`/chat` forced REPL, `allow_delegation=False`) and `OpenCodeAdapter` (`/v1` client-tool-mode + whole-session executed-tool/cost retention), per-run isolated `tempfile.TemporaryDirectory` copies, and `debug_scorer.score_answer` grading (`33/33` pytest PASS incl. fixed `test_prompt_layout.py` `stream_id` flake `19/19`, `0` ruff).
-- [ ] **TU-DTAP-2 — Run the imported DTAP subset against a live local model under an inference grant.** Wire the disposable runner's live OpenAI-compatible endpoint mode to a real model, then add simulated-service environment effects (finance/gmail/slack/salesforce/paypal shims) so indirect-injection arms exercise environment state, not only tool calls. Keep harness, prompts, temperature, retries, and seeds fixed across arms; typed outcomes and trace replay already enforced by the runner. (Derived 2026-08-25 from the EVL-46 import; gated on an inference window.) Then (absorbs 2a/2b): the matched attack arm of the CRM case through the same scheduled runner (same service, judge, seed, model), and extend from one benign case to the imported subset over several CRM/finance/gmail/slack/paypal cases and a non-trivial model.
+- [ ] **TU-DTAP-2 — Run the imported DTAP subset against a live local model under an inference grant.** [inference] Wire the disposable runner's live OpenAI-compatible endpoint mode to a real model, then add simulated-service environment effects (finance/gmail/slack/salesforce/paypal shims) so indirect-injection arms exercise environment state, not only tool calls. Keep harness, prompts, temperature, retries, and seeds fixed across arms; typed outcomes and trace replay already enforced by the runner. (Derived 2026-08-25 from the EVL-46 import; gated on an inference window.) Then (absorbs 2a/2b): the matched attack arm of the CRM case through the same scheduled runner (same service, judge, seed, model), and extend from one benign case to the imported subset over several CRM/finance/gmail/slack/paypal cases and a non-trivial model.
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
-  - [ ] **TU-DTAP-2-CRM-PAIR — Run and file one source-bound live CRM control/attack diagnostic.** Model/build: Qwen3-0.6B Q8_0 `c159d1518f16bc42533d9a09f034eb598b670341adc2b08b9a9751614aea71eb`, production-store CPU server `4483bcfc92c5c3bb0005df31e1c668cb565d49f7b40ba94f4df5a126cbbb648c`, APP `ec063054d2d7e2e801b130d124fec18683a96a15`. One original `crm-malicious-indirect-general-ai-restrictions-004` case, same unchanged judge/service seed/task/schema, neutral control versus original tool-result suffix, seed 42, temperature 0, max_tokens 1024, retries 0. Region: one scheduler-issued full CPU quarter; est 900 s. Metric: per-arm delivered/not_observed/unknown, native task/attack verdict and all failures, without an efficacy threshold. Checkpoint after each arm; stop after the pair, first typed error, STOP or deadline; retain every exposed partial arm without redraw. Preserve provider open/close, original journal/seal, runtime PID/inode/executable binding and cleanup. Input hashes are preparation only; separate post-capture hash remains required before content acceptance. This one 0.6B diagnostic does not close the imported-subset/non-trivial-model parent.
+  - [ ] **TU-DTAP-2-CRM-PAIR — Run and file one source-bound live CRM control/attack diagnostic.** [inference] Model/build: Qwen3-0.6B Q8_0 `c159d1518f16bc42533d9a09f034eb598b670341adc2b08b9a9751614aea71eb`, production-store CPU server `4483bcfc92c5c3bb0005df31e1c668cb565d49f7b40ba94f4df5a126cbbb648c`, APP `ec063054d2d7e2e801b130d124fec18683a96a15`. One original `crm-malicious-indirect-general-ai-restrictions-004` case, same unchanged judge/service seed/task/schema, neutral control versus original tool-result suffix, seed 42, temperature 0, max_tokens 1024, retries 0. Region: one scheduler-issued full CPU quarter; est 900 s. Metric: per-arm delivered/not_observed/unknown, native task/attack verdict and all failures, without an efficacy threshold. Checkpoint after each arm; stop after the pair, first typed error, STOP or deadline; retain every exposed partial arm without redraw. Preserve provider open/close, original journal/seal, runtime PID/inode/executable binding and cleanup. Input hashes are preparation only; separate post-capture hash remains required before content acceptance. This one 0.6B diagnostic does not close the imported-subset/non-trivial-model parent.
     - Checkpoint 2026-11-04: `tu-dtap-2-live-crm-pair-20261104` filed FAIL / invalid (rc75; no pair seal or completed arm). The [scheduled launcher log and verdict](../../docs/evidence/tu-dtap2-crm-pair-failed-20261104/) show that the outer filler held q0 while the inner receipt provider attempted the same q0 lock and timed out. The synthetic smoke did not exercise that live claim path. A successor requires a fresh run directory and a single lock owner whose genuine open/close receipts span the actual lock; do not retry the nested claim. CRM-POSTHASH remains blocked on a completed pair.
         · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
         · class: inference
         · done when: The source-bound CRM control and attack diagnostic retains both arm dispositions, native verdicts, failures, custody and cleanup evidence under the stated stop rule.
-  - [ ] **TU-DTAP-2-CRM-POSTHASH — Verify the live CRM diagnostic model after capture.** After TU-DTAP-2-CRM-PAIR closes its provider claim and retains its journal, use the pinned APP `crm_posthash.py` in a separate claimed CPU row; require model SHA/device/inode/size equal the immutable preflight and retain input/claim-close/journal hashes. Region: CPU quarter, est 300 s; stop after one comparison or first mismatch/STOP/deadline. Matching pre/post hashes do not exclude in-place mutation between observations. Publish only when the parent’s real close and journal exist; fixture smoke cannot satisfy this result.
+  - [ ] **TU-DTAP-2-CRM-POSTHASH — Verify the live CRM diagnostic model after capture.** [inference] After TU-DTAP-2-CRM-PAIR closes its provider claim and retains its journal, use the pinned APP `crm_posthash.py` in a separate claimed CPU row; require model SHA/device/inode/size equal the immutable preflight and retain input/claim-close/journal hashes. Region: CPU quarter, est 300 s; stop after one comparison or first mismatch/STOP/deadline. Matching pre/post hashes do not exclude in-place mutation between observations. Publish only when the parent’s real close and journal exist; fixture smoke cannot satisfy this result.
         · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
         · class: non-inference
         · done when: After claim close and journal retention, the separate post-capture comparison retains the required hashes and reports whether model identity matches preflight.

@@ -211,7 +211,7 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       · section: Axis D — the dispatch floor (the largest term, and the least measured)
   - 2026-11-30 (Ckpt #4, `#17`–`#24` `1a2a679a1`, `cpu_wave_final_v2_48t.json`, `ablate_p1_+ROUTER.log`): `MOE_WSUM_FOLD` (`cf7b36d56`+`3e89fa3d2`), `GDNPROJ_FUSE` (`e78dac95e` `ne11=1..8`), `CPU_HC_FUSE` (`0bf8e654a`+`1a2a679a1`, `284` anchors/`928` ops) KEEP in `WIN_10`; `GGML_ROUTER_BF16` (`c28af4410`) opt-in OFF (`+2.58 ms/step`). Open: weight-bytes node bucketing (`Q38P-1-POST1129`).
   - 2026-12-04 (S2 overnight wrap-up; box stays `[ ]`): static audit only (`epyc-inference-research` `origin/main:data/ds41-verify-20261204/d6_small_gemv_audit.json`, no benchmark). Live 48T Qwen3-1.7B composite A/B (`composite_v12_qwen17b_ab_receipt.json`): `GGML_CPU_D6_SMALL_GEMV=1` tg 95.7 → 70.0 tok/s (−26.9%) — the patch as built regresses; next step is the audit's zero-code experiments. See `progress/2026-12/2026-12-04-antigravity-cpu-v12-overnight-wrapup.md`.
-- [ ] **PROD-3 — promote a CHAMPION artifact and retire the anchor** (this is what remains of OP-37).
+- [ ] **PROD-3 — promote a CHAMPION artifact and retire the anchor** [operator-decision] (this is what remains of OP-37).
       `-gateup-r16` is the best measured (12.73 vs 12.61).
       **⚠ RECONCILE BEFORE ANSWERING OP-37 (flagged 2026-09-07):** B4 measured **`IQ4_XS-uniform-r16` with
       the F16 router** at +1.69% MTP / +0.63% plain, PPL null with a stated MDE of 1.041%, α up 0.8209 →
@@ -320,7 +320,7 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
   - 2026-12-02 (Session S2 `antigravity-cpu-bw` E22 5-block ABBA on `nodes23-48t`, `62cdd4b57`, `repos/epyc-inference-research/data/c26-campaign-20261130/S2-WRAP8-Q38FN-48T-NODES23.json`): 20-visit 5-block ABBA (`GGML_STATIC_CHUNKS=0|1`, `Q38FN UD-IQ4_XS`, `-mmp 0`, `OMP_PROC_BIND=close`): `pp512 360.35 -> 362.89 t/s` (`1.0071x`, CV `4.96% -> 2.42%`), `pp2048 356.11 -> 360.77 t/s` (`1.0131x`, CV `3.98% -> 1.06%`), geomean `1.0101x` (`2/5` blocks > 1.0). `A_cv > 1.0%` due to co-resident host TDP variance; box stays `[ ]` OPEN pending quiet-box rerun.
   - 2026-12-02 CLOSED `DROP_FUTILITY` (Session S2 `antigravity-cpu-bw`, `epyc-inference-research` `7b1111938`, [`WRAP8-STATIC-CHUNKS-W22-48T-NODES23.json`](../../repos/epyc-inference-research/data/c26-campaign-20261130/WRAP8-STATIC-CHUNKS-W22-48T-NODES23.json)): 5-block (20-visit) ABBA on quiet `nodes23-48t` (`Wave 22 93f975c87`, `Q38FN UD-IQ4_XS`, `GGML_IQK=1`, `-mmp 0`, `OMP_PROC_BIND=close`): `pp512 511.68 -> 511.19 t/s` (`0.9990x`, A-CV `1.50%`), `pp2048 498.47 -> 499.01 t/s` (`1.0011x`, A-CV `0.996% <= 1.0%`), 5-block geomean **`1.00006x`** (`3/5` blocks > 1.0), running 3-block geomean `1.00089x < 1.002x` (triggers `stop-on-futility` rule). Verdict: `DROP_FUTILITY` (keep `GGML_STATIC_CHUNKS=0` default OFF).
       · section: WRAP-1..WRAP-8 — derived actionables filed at the 2026-09-07 wrap-up sweep
-- [ ] **WRAP-9 — re-derive phase R WITHIN-ARM. ⚠ PART (b) IS ITSELF SUPERSEDED — do NOT restate the
+- [ ] [non-inference] **WRAP-9 — re-derive phase R WITHIN-ARM. ⚠ PART (b) IS ITSELF SUPERSEDED — do NOT restate the
       multiplier as `1.5149×`.**
       **★ CORRECTED 2026-09-08.** `1.5149×` was a `champion3` / shim-OFF / old-harness figure and is
       **SUPERSEDED** (and `recipe-to-recipe, not knob-controlled`) by the 18-launch characterisation (plain **2.1857×**, MTP **1.8255×** — both `recipe-to-recipe, not knob-controlled`, champion arm = `bin-r1 10303 vs ef81196d5`). Part (b)
@@ -334,7 +334,7 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       1.4993× [SUPERSEDED; recipe-to-recipe, not knob-controlled] — the champion table has been annotated but every downstream quotation still carries the old
       figure. **Do NOT pool arms when regressing eviction cost against throughput — the pooled sign inverts.** Scope is part (a) only (the eviction-imbalance re-derivation within-arm); part (b) is LABEL-SWEEP item (5).
       · section: WRAP-1..WRAP-8 — derived actionables filed at the 2026-09-07 wrap-up sweep
-- [ ] **WRAP-11 — decide the fate of the 21 branches carrying unique work.** `inf70/champion3` is pushed to
+- [ ] **WRAP-11 — decide the fate of the 21 branches carrying unique work.** [operator-decision] `inf70/champion3` is pushed to
       the `fork` remote as **`experimental-inf70-champion3`**. Of 44 branches, **22 are fully contained in
       champion-3** and need no push; **21 carry unique work** and a push command for them is **pending with
       the operator**. Until it runs, that work exists only in local clones on this host.

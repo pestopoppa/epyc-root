@@ -4,8 +4,7 @@ id: UFH14-B-7
 box_text_sha: f77e66ff40b7caf8
 author: backfill
 written: '2026-11-20'
-accepted: pending
-review: backfill
+accepted: owner
 where:
 - epyc-orchestrator:src/graph/budgets.py
 - epyc-orchestrator:src/repl_environment/types.py
@@ -21,9 +20,9 @@ non_goals:
 - no default changes in this box
 tier: luna
 grounded:
-  at: '2026-11-20'
+  at: '2026-12-24'
   blobs:
     epyc-orchestrator:src/graph/budgets.py: 23f15fe2008fefdecb25d30c927db74a1d7b98ea
-    epyc-orchestrator:src/repl_environment/types.py: 6e89bb3fb6dfbe02e0597ef5c4d5ae58b700c237
-    epyc-orchestrator:src/config/__init__.py: 571ee5ccf23b6a955ae9b7f7bb96a2a97e3a607b
+    epyc-orchestrator:src/repl_environment/types.py: 603ad446ab209589061eb8e894cc0da635c76b8e
+    epyc-orchestrator:src/config/__init__.py: 872da47c21ac41b2118f17f3a618f22bd9deeab4
 ---

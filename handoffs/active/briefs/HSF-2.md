@@ -4,8 +4,7 @@ id: HSF-2
 box_text_sha: b13d39a2280fcf32
 author: backfill
 written: '2026-11-20'
-accepted: pending
-review: backfill
+accepted: owner
 where:
 - epyc-orchestrator:scripts/server/orchestrator_stack.py::_build_role_command
 approach: 'Add --metrics to the CPU llama-server argv in the main role builder (today only the GPU shadow lane builder at
@@ -19,7 +18,7 @@ non_goals:
 - no live relaunch of any server
 tier: local
 grounded:
-  at: '2026-11-20'
+  at: '2026-12-24'
   blobs:
-    epyc-orchestrator:scripts/server/orchestrator_stack.py: a2e1f4ba481e9b9068ec80b7ae4e829884932a8c
+    epyc-orchestrator:scripts/server/orchestrator_stack.py: dad25281079df38cf4c6d1cbd7acb910e3e83f0e
 ---

@@ -4,8 +4,7 @@ id: REPL-EMB-4.1
 box_text_sha: 0c0c488b3f030710
 author: backfill
 written: '2026-11-20'
-accepted: pending
-review: backfill
+accepted: owner
 where:
 - epyc-orchestrator:src/repl_environment/context_bundle.py
 - epyc-orchestrator:tests/unit/test_oab7_context_bundle.py
@@ -19,8 +18,8 @@ non_goals:
 - no default-on
 tier: luna
 grounded:
-  at: '2026-11-20'
+  at: '2026-12-24'
   blobs:
     epyc-orchestrator:src/repl_environment/context_bundle.py: 71d6613f751afc7a0a28754dd19af820d638ce5b
-    epyc-orchestrator:tests/unit/test_oab7_context_bundle.py: 3849ee8a2e0cd469d7d82e715fb3e0b75ff095ba
+    epyc-orchestrator:tests/unit/test_oab7_context_bundle.py: 269c8283c10ab018c52c83d52b15c31109ee537e
 ---

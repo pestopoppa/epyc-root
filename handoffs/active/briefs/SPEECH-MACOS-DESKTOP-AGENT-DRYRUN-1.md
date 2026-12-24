@@ -19,8 +19,8 @@ non_goals:
 - Do not enable live mutating desktop actions or alter frozen speech-v1 MI210 kernels.
 tier: local
 grounded:
-  at: '2026-12-18'
+  at: '2026-12-24'
   blobs:
-    epyc-root:handoffs/active/speech-and-multimodal.md: 61d8f9d79209bf2b263999eb9b750e35d52fa193
+    epyc-root:handoffs/active/speech-and-multimodal.md: 44ccbd01ea9070011b22e7c209d06067f33549cd
 quality_override: intake-stage4-new-box-brief
 ---

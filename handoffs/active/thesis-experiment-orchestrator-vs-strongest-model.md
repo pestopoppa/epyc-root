@@ -73,13 +73,13 @@ ARCHSWAP role-swap package (workspace-8d) was signed 2026-09-28 (receipt `RATIFY
   - Done 2026-09-28: the B1 API-only reload (PID 1100541, `ORCHESTRATOR_FEATURE_V1_ESCALATION=1`), `check`, P4 and the reviewer/planner resolution (§ *Completed Scope*). This box ticks when ARCHSWAP-3b does.
 - **[declined: ws58 2026-11-03 content-review: duplicate — P1-P3 are proven (Completed Scope); the only residue is the A-3 sample box directly below, which stays open]** **ARCHSWAP-3b — P1-P3 serving proofs** (split from ARCHSWAP-3 on 2026-09-28).
   - P1 (`:8074`) and P2/P3 (`:8083`; templated answers with `reasoning_content` since RI-23, 2026-09-29 15:04Z) are proven: § *Completed Scope*.
-  - [ ] The A-3 side-effect sample from ARCHSWAP-3: during the next scout stage on the frontdoor after 2026-09-29,
+  - [ ] [inference] The A-3 side-effect sample from ARCHSWAP-3: during the next scout stage on the frontdoor after 2026-09-29,
     sample the frontdoor claim state and any `contention_denied` or 503 on concurrent frontdoor calls, and record
     either "no denials" or the denial rate, unless it was already recorded. (Reworded 2026-09-30: the first scout
     stage after the reload passed unobserved.) Done when one scout stage's claim state and denial count (or "no denials") are recorded here with the window; stop after one observed stage.
     - 2026-09-29: P1-P3 are all proven, so this sample is the only open item left in ARCHSWAP-3b. It was not taken
       in the :8083 window, which exercised :8083 roles only (no frontdoor scout stage).
-- [ ] **TE-pilot — measure the A2 escalation rate before the full window.** Run `pilot 20` on non-suite items. The
+- [ ] **TE-pilot — measure the A2 escalation rate before the full window.** [inference] Run `pilot 20` on non-suite items. The
   main risk is that `/chat`'s triggers are conservative: the quality detector is gated by `generation_monitor`, and
   the review gate fires only at Q < 0.6. If A2 barely escalates, A2 ≈ A1 and the full window buys little; decide
   before spending it.
@@ -128,13 +128,13 @@ ARCHSWAP role-swap package (workspace-8d) was signed 2026-09-28 (receipt `RATIFY
         without it, for example a consultant-answers variant on a different trigger.
   - Then run TE-pilot and A2 under the frozen rule (TE-3 freeze, TE-5, TE-6).
   - 2026-12-01 (Checkpoint #42 CLOSED — `epyc-inference-research` `15f7c5a1f`, `repos/epyc-inference-research/data/c26-campaign-20261130/TE3-TEPREA2-MANIFEST-FREEZE.json`): Escalation-design review and Prop. 6 confound declaration frozen in `thesis_ufh13_manifest/run_manifest.json` (`manifest_sha256=6b65a03b...`): named `x_escalation=auto` Q-value + post-RI-23 review-gate trigger (`quality_escalation`), documented registered `ufh13-a2-consultant-answers-v1` (`A2_consultant_answers`, `modifies_frozen_op66_rule=false`), and declared `prop6_pre_archswap_q_store` (`store newest 2026-09-24`, prior to 2026-09-28 ARCHSWAP); `59/59` pytest + `0` ruff.
-- [ ] **TE-5 — run (inference; coordinated window; the main session runs it).**
+- [ ] **TE-5 — run (inference; coordinated window; the main session runs it).** [inference]
   - Needs the role swap applied and serving proved, TE-1 deployed (TE-reload), TE-pilot's escalation rate read, and
     TE-2, TE-3 and TE-4 done.
   - Run the plumbing smoke, then A0/A1/A2 interleaved, then the riders if cheap.
   - Estimate about 2 to 2.5 h: Flash-Next alone ≈ 55 min for 395 items. Frontdoor passes are shorter, and A2 is
     frontdoor plus the escalated items.
-- [ ] **TE-6 — verdict.** Apply the frozen rule and record SUPPORTED / REFUTED / NO GAP / INCONCLUSIVE, with n, CIs,
+- [ ] **TE-6 — verdict.** [blocked-external] Apply the frozen rule and record SUPPORTED / REFUTED / NO GAP / INCONCLUSIVE, with n, CIs,
   amendments and confounds. Route the result to the operator. The verdict is the unfreeze trigger for the frozen list
   below.
 

@@ -19,8 +19,8 @@ non_goals:
 - Do not enable approximate DriftGuard acceptance without separate held-out JSON/code gates.
 tier: local
 grounded:
-  at: '2026-12-17'
+  at: '2026-12-24'
   blobs:
-    epyc-root:handoffs/active/speculative-decoding.md: 35e151a3b13a51fb86369e47c1a81e687d6c243b
+    epyc-root:handoffs/active/speculative-decoding.md: 887ca027c9254d7862997bb954258675306ca213
 quality_override: intake-stage4-new-box-brief
 ---

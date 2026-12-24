@@ -19,8 +19,8 @@ non_goals:
 - do not lower C6_AGREE or C6_DAYS
 tier: local
 grounded:
-  at: '2026-11-20'
+  at: '2026-12-24'
   blobs:
     epyc-root:scripts/handoffs/stale_next_action.py: 246b76e65c5c165abcd3c8c54584a1ff806f3f8b
-    epyc-root:scripts/handoffs/index_state.py: 9c92d0e6739b383fc78a4a1ca38728303f202a46
+    epyc-root:scripts/handoffs/index_state.py: 94b5e5f614e947c0c2aee7f39a325da0eafa7d85
 ---

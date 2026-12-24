@@ -22,7 +22,7 @@ non_goals:
 - Do not mutate frozen v13.1@b50185a54 binaries or disrupt live :8070/:8083/:8074 serving.
 tier: sol
 grounded:
-  at: '2026-12-22'
+  at: '2026-12-24'
   blobs:
     epyc-llama:tests/test-kpf-rs1-state-hash.cpp: 3bda35184e7bffe24a5e76743f044911ef07fe95
     epyc-llama:tests/test-recurrent-state-rollback.cpp: af588d208ca8fafa8a5abab18187e8b176c8e992
