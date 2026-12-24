@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T23:30:32Z",
-  "head_sha": "19d2173eee1049988271f21a04ea80dae33ec227",
+  "generated_at": "2026-12-24T23:31:52Z",
+  "head_sha": "0b8ae5b4abffbd65a971dcf6d7384dde54744bbe",
   "inflow_summary": {
-    "churn_48h": 158,
-    "churn_7d": 248,
+    "churn_48h": 159,
+    "churn_7d": 249,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 69,
-      "ticked": 89,
+      "ticked": 90,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 94,
-      "ticked": 154,
+      "ticked": 155,
       "transferred_folded": 0
     },
-    "closed_48h": 89,
-    "closed_7d": 154,
+    "closed_48h": 90,
+    "closed_7d": 155,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -877,16 +877,16 @@
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 293,
-      "closed_in_file": 53,
-      "dispatchable": 21,
+      "closed": 295,
+      "closed_in_file": 55,
+      "dispatchable": 19,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 5,
+        "dep_blocked": 4,
         "inference_gated": 5,
-        "operator_gated": 12
+        "operator_gated": 11
       },
       "guarded": 1,
       "handoff": "eval-tower-program.md",
@@ -912,8 +912,8 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 4,
-        "open_followup_backed": 15,
-        "open_intake_backed": 7,
+        "open_followup_backed": 14,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -1032,7 +1032,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 22,
+      "open": 20,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -1720,22 +1720,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 10,
+        "churn_48h": 7,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 7,
+        "closed_48h": 5,
+        "closed_7d": 8,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -1743,6 +1743,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "DS41F-V13P1P1-FOLD-V14-1",
+            "kind": "ticked",
+            "sha": "0b8ae5b4abffbd65a971dcf6d7384dde54744bbe",
+            "text": "[inference] Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214@a9333421a (upstream a10292\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1804,15 +1813,6 @@
             "kind": "removed_declined",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "DF2-BLOCK16 \u2014 train or obtain a DFlash2 drafter with block_size 12-16 for Qwen3.8-27B. [non-infe\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "M4-SRPF-ENABLE",
-            "kind": "ticked",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "[inference] turn SRPF on for frontdoor (Qwen3.6-35B-A3B Q8_0, CPU) or architect_critic (Qwen3.8-\u2026",
             "window_48h": false
           }
         ],
@@ -2393,8 +2393,8 @@
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
-        "inference_gated": 2,
-        "operator_gated": 3
+        "inference_gated": 1,
+        "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
@@ -3596,16 +3596,16 @@
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 236,
-      "closed_in_file": 23,
-      "dispatchable": 33,
+      "closed": 237,
+      "closed_in_file": 24,
+      "dispatchable": 32,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 15,
-        "inference_gated": 13,
-        "operator_gated": 5
+        "inference_gated": 11,
+        "operator_gated": 6
       },
       "guarded": 0,
       "handoff": "context-and-token-economy.md",
@@ -3631,7 +3631,7 @@
         "followup_7d": 4,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 22,
+        "open_followup_backed": 21,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -3759,7 +3759,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
-      "open": 33,
+      "open": 32,
       "priority": 0.0,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): DCP-6 \u2014 Eval. Measure on a delegation-heavy workload: prefill tokens, end-to-end latency, ",
@@ -4695,15 +4695,15 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 384,
-      "closed_in_file": 104,
-      "dispatchable": 64,
+      "closed": 385,
+      "closed_in_file": 105,
+      "dispatchable": 63,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 9,
-        "inference_gated": 32,
+        "inference_gated": 31,
         "operator_gated": 24
       },
       "guarded": 0,
@@ -4730,7 +4730,7 @@
         "followup_7d": 4,
         "intake_48h": 5,
         "intake_7d": 12,
-        "open_followup_backed": 51,
+        "open_followup_backed": 50,
         "open_intake_backed": 14,
         "recent_churns": [
           {
@@ -4900,7 +4900,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 65,
+      "open": 64,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

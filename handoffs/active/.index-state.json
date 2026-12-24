@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-24",
-      "open": 60
+      "open": 58
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,13 +28,13 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 179
+      "open": 178
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 68
+      "open": 67
     }
   },
   "duplicates": {},
@@ -1049,8 +1049,8 @@
     "context-and-token-economy.md": {
       "archived_closed": 213,
       "blocked": 0,
-      "closed": 236,
-      "closed_in_file": 23,
+      "closed": 237,
+      "closed_in_file": 24,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -1073,7 +1073,7 @@
         "followup_7d": 4,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 22,
+        "open_followup_backed": 21,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -1200,7 +1200,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 33,
+      "open": 32,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1624,8 +1624,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 293,
-      "closed_in_file": 53,
+      "closed": 295,
+      "closed_in_file": 55,
       "guarded": 1,
       "inflow": {
         "churn_48h": 3,
@@ -1648,8 +1648,8 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 4,
-        "open_followup_backed": 15,
-        "open_intake_backed": 7,
+        "open_followup_backed": 14,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -1767,7 +1767,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 21,
+      "open": 19,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1775,7 +1775,7 @@
         "evidence": null
       },
       "refused": {
-        "272": "dep"
+        "274": "dep"
       },
       "row_id": "EVL-14",
       "state": "active",
@@ -1784,8 +1784,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 384,
-      "closed_in_file": 104,
+      "closed": 385,
+      "closed_in_file": 105,
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
@@ -1808,7 +1808,7 @@
         "followup_7d": 4,
         "intake_48h": 5,
         "intake_7d": 12,
-        "open_followup_backed": 51,
+        "open_followup_backed": 50,
         "open_intake_backed": 14,
         "recent_churns": [
           {
@@ -1978,7 +1978,7 @@
       },
       "last_advanced": "2026-12-24",
       "needs_owner": 1,
-      "open": 64,
+      "open": 63,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1986,7 +1986,7 @@
         "evidence": null
       },
       "refused": {
-        "443": "dep"
+        "444": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
@@ -1999,22 +1999,22 @@
       "closed_in_file": 54,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 10,
+        "churn_48h": 7,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 7,
+        "closed_48h": 5,
+        "closed_7d": 8,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -2022,6 +2022,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "DS41F-V13P1P1-FOLD-V14-1",
+            "kind": "ticked",
+            "sha": "0b8ae5b4abffbd65a971dcf6d7384dde54744bbe",
+            "text": "[inference] Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214@a9333421a (upstream a10292\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2083,15 +2092,6 @@
             "kind": "removed_declined",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "DF2-BLOCK16 \u2014 train or obtain a DFlash2 drafter with block_size 12-16 for Qwen3.8-27B. [non-infe\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "M4-SRPF-ENABLE",
-            "kind": "ticked",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "[inference] turn SRPF on for frontdoor (Qwen3.6-35B-A3B Q8_0, CPU) or architect_critic (Qwen3.8-\u2026",
             "window_48h": false
           }
         ],

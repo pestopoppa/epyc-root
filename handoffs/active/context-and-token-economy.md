@@ -332,7 +332,8 @@ All facts below are verified from `repos/epyc-inference-research/orchestration/m
       is the hard case — interactive, and it pays the token cost most, so it wants the **knee** of its own
       curve, not the top. Note the architect and reviewer currently share one model (122B-A10B-IQ2), so
       they share one curve but may sit at different points on it. Current bindings (the "122B-A10B-IQ2" note is stale): architect_general = Qwen3.8-Flash-Next UD-IQ4_XS (:8074), architect_critic = Qwen3.8-27B Q8 (:8083), frontdoor = Qwen3.6-35B-A3B Q8 (:8070); each gets its own curve from E-2.
-- [ ] **E-6b — retest budget-cap on a NON-saturated suite.** [inference] E-6 ran on `gpqa_diamond_cot` (~85–90%
+- [x] **E-6b — retest budget-cap on a NON-saturated suite.** [inference] E-6 ran on `gpqa_diamond_cot` (~85–90%
+  - ✅ 2026-12-24 CLOSED S4 Colab (EIR@17222a126, data/s4-colab-wave3a-20261224/E-6B-OLYMPIADBENCH-BUDGET.json [belief: cc]): Non-saturated olympiadbench_numeric (n=60) budget sweep on Qwen4-35B-A3B-Q4_K_M: think@512 20.0% (term 20.0%, 489 tok), think@1024 55.0% (56.7%, 789 tok), think@2048 66.7% (71.7%, 1118 tok), think@4096 71.7% (76.7%, 1680 tok), think@8192 75.0% (80.0%, 2649 tok) vs prompt_cot@8192 76.7% (term 96.7%, 1339 tok — beats native thinking at half the tokens).
       ceiling), where "capped thinking ties think-off" may be a ceiling effect. Re-run the budget sweep on
       `olympiadbench_numeric` (harder) to see whether native thinking, once it terminates, *ever* beats the
       prompt-CoT baseline. Cheap: reuse `scripts/benchmark/architect_bench_gpu_budget.sh` (epyc-inference-research; `run_budget.sh` is not in git, anchor fixed 2026-11-09) with the olympiad suite.
@@ -426,6 +427,7 @@ All facts below are verified from `repos/epyc-inference-research/orchestration/m
 *Operator-approved 2026-12-17 via [`research/deep-dives/intake-20261217-dec17/stage3-plan.md`](../../research/deep-dives/intake-20261217-dec17/stage3-plan.md).*
 
 - [ ] **PROMPT-VERIFY-BEFORE-WRITE-AB-1** [inference] Evaluate `Verify Before Write` vs concise `don't overthink` vs baseline as `prompt_cue` arms under the three-budget rule on Qwen4-35B-A3B (`:8070`) and DS41F-1214 (`:8074`), reporting full-denominator accuracy, thinking tokens, wall time, and timeout rate (treating `intake-4229` solely as an unverified prompt template with zero inline benchmark claims relied upon).
+      · progress (2026-12-24 S4 Colab Stage-1 Qwen4-35B-A3B, EIR@17222a126, data/s4-colab-wave3a-20261224/PROMPT-VERIFY-BEFORE-WRITE-AB-1.stage1_qwen4.json): 3 cues x 3 budgets (1024/4096/12288) across n=40 items: verify_before_write strictly dominated (DROP on Qwen4: -5.0 pp @1024 0W/2L, -12.5 pp @4096 0W/5L, 0.0 pp @12288 2W/2L, higher thinking tokens at all 3 budgets); concise saves thinking tokens at all 3 budgets (616 vs 743, 2072 vs 2185, 5251 vs 5496) with +5.0/-2.5/+2.5 pp acc (KEEP_CANDIDATE for local :8070/:8074 & DS41F-1214 leg).
       · done when: Paired three-budget A/B receipt reports accuracy, thinking tokens, wall time, and timeout rate on frozen T2/T3 suites with GO/DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d07.md`
 
