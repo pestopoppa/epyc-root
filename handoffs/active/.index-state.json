@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 189
+      "open": 187
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 212
+      "open": 211
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -632,22 +632,22 @@
       "closed": 17,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 11,
+        "churn_48h": 6,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 11,
+        "closed_48h": 6,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -655,6 +655,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "COLAB-DRAFTPORT-CONTRACT-AND-BRIDGE-1",
+            "kind": "ticked",
+            "sha": "4b00072b0f6d9d91ac4e16eb67695d088fd9e085",
+            "text": "[non-inference] Complete 0-CU offline DraftPort packaging (intake-4508) plus SpecForge target-re\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -717,15 +726,6 @@
             "sha": "676aa63df1a841ede64781a4a3a44a594b839230",
             "text": "[non-inference] Colab Ultra 20x Rank #2: Fit FlashHead-style cluster centroids for the Qwen4-35B\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-20",
-            "dest": null,
-            "id": "COLAB-PLATONIC-RECALL-SCREEN-1",
-            "kind": "ticked",
-            "sha": "e26cb04f71c450e69c79379a1a71b6840b8ce249",
-            "text": "[non-inference] Run a bounded closed-form centered orthogonal Procrustes factual-recall screen (\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -787,7 +787,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-23",
+      "last_advanced": "2026-12-24",
       "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -1890,33 +1890,42 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 170,
-      "closed_in_file": 32,
+      "closed": 171,
+      "closed_in_file": 33,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_48h": 1,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_48h": 1,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 7,
         "open_followup_backed": 20,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "KV-ATP-REF-CONTROLLER-AND-PROTOCOL-1",
+            "kind": "ticked",
+            "sha": "551370b57e47561333bc6e6a7a4cf74fe2354844",
+            "text": "[non-inference] Implement a faithful CPU reference Adaptive Top-p (ATP) KV eviction controller (\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-22",
             "dest": null,
@@ -1978,15 +1987,6 @@
             "kind": "ticked",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "[inference] [non-inference then inference] model: Qwen3.8-27B Q8_0 under YaRN x2 (524,288 tokens\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "LSA-MOE-1 \u2014 Add frozen-teacher capture for Qwen3.6-35B-A3B and generate model-specific PCA proje\u2026",
             "window_48h": false
           }
         ],
@@ -2054,8 +2054,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-22",
-      "open": 29,
+      "last_advanced": "2026-12-24",
+      "open": 28,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2708,33 +2708,42 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 219,
-      "closed_in_file": 34,
+      "closed": 220,
+      "closed_in_file": 35,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 8,
+        "churn_48h": 2,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 7,
+        "closed_48h": 2,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 10,
         "open_followup_backed": 33,
-        "open_intake_backed": 15,
+        "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "ORCH-RAMPMETER-SALT-SESSION-GATE-1",
+            "kind": "ticked",
+            "sha": "551370b57e47561333bc6e6a7a4cf74fe2354844",
+            "text": "[non-inference] Build a default-OFF session-boundary admission controller and offline burst-repl\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -2796,15 +2805,6 @@
             "kind": "ticked",
             "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
             "text": "[non-inference] Building on landed `SKILLBANK-ICSL-PRUNE-COUNTERS-1` (`intake-4205`, `intake-420\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "dest": null,
-            "id": "SKILLBANK-ICSL-PRUNE-COUNTERS-1",
-            "kind": "ticked",
-            "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
-            "text": "[non-inference] Add `ICSL`-style (`intake-4205`) `offered`, `picked`, and `reward` counters to `\u2026",
             "window_48h": false
           }
         ],
@@ -2868,8 +2868,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-23",
-      "open": 48,
+      "last_advanced": "2026-12-24",
+      "open": 47,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2883,33 +2883,42 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 401,
-      "closed_in_file": 65,
+      "closed": 402,
+      "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 11,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "SPEC-GDN-NEUMANN-SIM-AND-SPECULATORS-1",
+            "kind": "ticked",
+            "sha": "551370b57e47561333bc6e6a7a4cf74fe2354844",
+            "text": "[non-inference] Implement an FP32 CPU reference simulator comparing PASTree's inverse-free depth\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -2991,8 +3000,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-21",
-      "open": 19,
+      "last_advanced": "2026-12-24",
+      "open": 18,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

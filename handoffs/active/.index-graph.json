@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T10:20:53Z",
-  "head_sha": "bb200d718cd1ef72b6358e239792e85d3c8b23ad",
+  "generated_at": "2026-12-24T10:23:54Z",
+  "head_sha": "551370b57e47561333bc6e6a7a4cf74fe2354844",
   "inflow_summary": {
-    "churn_48h": 27,
-    "churn_7d": 119,
+    "churn_48h": 31,
+    "churn_7d": 123,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 24,
+      "ticked": 28,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 92,
+      "ticked": 96,
       "transferred_folded": 0
     },
-    "closed_48h": 24,
-    "closed_7d": 92,
+    "closed_48h": 28,
+    "closed_7d": 96,
     "followup_48h": 1,
     "followup_7d": 4,
     "intake_48h": 52,
@@ -1074,18 +1074,18 @@
       "track": "numa placement and contention program"
     },
     {
-      "actionable_open": 3,
-      "age_days": 3,
+      "actionable_open": 2,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 401,
-      "closed_in_file": 65,
-      "dispatchable": 19,
+      "closed": 402,
+      "closed_in_file": 66,
+      "dispatchable": 18,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 3,
+        "actionable": 2,
         "dep_blocked": 2,
         "inference_gated": 12,
         "operator_gated": 2
@@ -1094,29 +1094,38 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 11,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "SPEC-GDN-NEUMANN-SIM-AND-SPECULATORS-1",
+            "kind": "ticked",
+            "sha": "551370b57e47561333bc6e6a7a4cf74fe2354844",
+            "text": "[non-inference] Implement an FP32 CPU reference simulator comparing PASTree's inverse-free depth\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -1198,9 +1207,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-21",
+      "last_advanced": "2026-12-24",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 19,
+      "open": 18,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -1221,18 +1230,18 @@
       "track": "speculative decoding mtp refresh"
     },
     {
-      "actionable_open": 1,
-      "age_days": 2,
+      "actionable_open": 0,
+      "age_days": 0,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 170,
-      "closed_in_file": 32,
-      "dispatchable": 29,
+      "closed": 171,
+      "closed_in_file": 33,
+      "dispatchable": 28,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 12,
         "inference_gated": 11,
         "operator_gated": 5
@@ -1241,29 +1250,38 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_48h": 1,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_48h": 1,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 7,
         "open_followup_backed": 20,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "KV-ATP-REF-CONTROLLER-AND-PROTOCOL-1",
+            "kind": "ticked",
+            "sha": "551370b57e47561333bc6e6a7a4cf74fe2354844",
+            "text": "[non-inference] Implement a faithful CPU reference Adaptive Top-p (ATP) KV eviction controller (\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-22",
             "dest": null,
@@ -1325,15 +1343,6 @@
             "kind": "ticked",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "[inference] [non-inference then inference] model: Qwen3.8-27B Q8_0 under YaRN x2 (524,288 tokens\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "LSA-MOE-1 \u2014 Add frozen-teacher capture for Qwen3.6-35B-A3B and generate model-specific PCA proje\u2026",
             "window_48h": false
           }
         ],
@@ -1401,9 +1410,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-22",
+      "last_advanced": "2026-12-24",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 29,
+      "open": 28,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -2444,7 +2453,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -2464,22 +2473,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 11,
+        "churn_48h": 6,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 11,
+        "closed_48h": 6,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -2487,6 +2496,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "COLAB-DRAFTPORT-CONTRACT-AND-BRIDGE-1",
+            "kind": "ticked",
+            "sha": "4b00072b0f6d9d91ac4e16eb67695d088fd9e085",
+            "text": "[non-inference] Complete 0-CU offline DraftPort packaging (intake-4508) plus SpecForge target-re\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -2549,15 +2567,6 @@
             "sha": "676aa63df1a841ede64781a4a3a44a594b839230",
             "text": "[non-inference] Colab Ultra 20x Rank #2: Fit FlashHead-style cluster centroids for the Qwen4-35B\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-20",
-            "dest": null,
-            "id": "COLAB-PLATONIC-RECALL-SCREEN-1",
-            "kind": "ticked",
-            "sha": "e26cb04f71c450e69c79379a1a71b6840b8ce249",
-            "text": "[non-inference] Run a bounded closed-form centered orthogonal Procrustes factual-recall screen (\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2619,7 +2628,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-23",
+      "last_advanced": "2026-12-24",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
       "open": 6,
       "priority": 0.1071,
@@ -3111,18 +3120,18 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 7,
-      "age_days": 1,
+      "actionable_open": 6,
+      "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 219,
-      "closed_in_file": 34,
-      "dispatchable": 48,
+      "closed": 220,
+      "closed_in_file": 35,
+      "dispatchable": 47,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 7,
+        "actionable": 6,
         "dep_blocked": 6,
         "inference_gated": 23,
         "operator_gated": 12
@@ -3131,29 +3140,38 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 8,
+        "churn_48h": 2,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 7,
+        "closed_48h": 2,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 10,
         "open_followup_backed": 33,
-        "open_intake_backed": 15,
+        "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "ORCH-RAMPMETER-SALT-SESSION-GATE-1",
+            "kind": "ticked",
+            "sha": "551370b57e47561333bc6e6a7a4cf74fe2354844",
+            "text": "[non-inference] Build a default-OFF session-boundary admission controller and offline burst-repl\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -3215,15 +3233,6 @@
             "kind": "ticked",
             "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
             "text": "[non-inference] Building on landed `SKILLBANK-ICSL-PRUNE-COUNTERS-1` (`intake-4205`, `intake-420\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "dest": null,
-            "id": "SKILLBANK-ICSL-PRUNE-COUNTERS-1",
-            "kind": "ticked",
-            "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
-            "text": "[non-inference] Add `ICSL`-style (`intake-4205`) `offered`, `picked`, and `reward` counters to `\u2026",
             "window_48h": false
           }
         ],
@@ -3287,9 +3296,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-23",
+      "last_advanced": "2026-12-24",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 48,
+      "open": 47,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
