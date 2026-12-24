@@ -75,3 +75,8 @@
 
 - WRAP-9 closed `[x]` (`epyc-inference-research@b6e534a57`, within-arm re-derivation inconclusive; archive replay included, 3/3 pytest PASS, ruff 0); TOC-CMP-8 closed `[x]` as DEFER and P3 disposition audited (`@4b53ddfbb`, both 6/6 pytest PASS, ruff 0).
 - AMD-UP-0/3/4 ledger, scout and provenance/license audit (`@35962408d`, 3/3 pytest PASS, ruff 0); LOOP-91 C4-14/C4-17 evaluator/statistics slice (`@c4440a512`, 189/189 pytest PASS, 0 regrowth violations, 4/4 suite floors PASS, ruff 0).
+
+## Wave 6 wrap-up (2026-12-24)
+
+- EXL3-6c7: `llama.cpp@a4afc0571` verified portable VNNI/VBMI target attributes and landed balanced register-resident 5/6-row blocking plus VBMI decode for 9–30-row MoE groups (~3–5% 1T VBMI speedup); bit-exact VBMI/VNNI/scalar tests ALL PASS, 168 ISA + 136 thread comparisons with 0 bad. Items 1, 2 and 5 remain open.
+- LOOP-91: `epyc-inference-research@631e5e4c7`, `@03d14d7e4`, `@7b1012f39`, and `@0c30dc95f` closed C3-15/22, C3-08/09, and C6-18 slices; 5,282 tests preserved, 0 regrowth violations, 4/4 suite floors PASS. Remaining D10 items stay open.

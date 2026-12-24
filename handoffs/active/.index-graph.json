@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T13:03:42Z",
-  "head_sha": "0741721fee598fde407d9f8fe1236aab6526cc13",
+  "generated_at": "2026-12-24T13:13:26Z",
+  "head_sha": "faa80405275ad02f976d74c00938fe777ff52026",
   "inflow_summary": {
-    "churn_48h": 121,
-    "churn_7d": 220,
+    "churn_48h": 123,
+    "churn_7d": 214,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 61,
-      "ticked": 60,
+      "removed_declined": 62,
+      "ticked": 61,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 86,
-      "ticked": 134,
+      "removed_declined": 87,
+      "ticked": 127,
       "transferred_folded": 0
     },
-    "closed_48h": 60,
-    "closed_7d": 134,
+    "closed_48h": 61,
+    "closed_7d": 127,
     "followup_48h": 55,
     "followup_7d": 58,
     "intake_48h": 42,
@@ -248,7 +248,7 @@
       "id": "EVL-02",
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 27,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 9,
@@ -258,11 +258,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 12,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
@@ -898,7 +898,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -908,11 +908,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -972,15 +972,6 @@
             "kind": "ticked",
             "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
             "text": "[non-inference] Add a refinement-versus-composition task-type split to the existing TTC adoption\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "dest": null,
-            "id": "EVAL-FACTORIO-T5-VERIFIER-PILOT-1",
-            "kind": "ticked",
-            "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
-            "text": "[non-inference] Keep the local 60-task T4 baseline (44/60 = 73.3%) intact and prepare a bounded \u2026",
             "window_48h": false
           }
         ],
@@ -1357,7 +1348,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1367,11 +1358,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1395,15 +1386,6 @@
             "kind": "ticked",
             "sha": "0ab99e910a7447f6506d8a6b1803c0efe7bc89b0",
             "text": "[non-inference] (P2, intake-4404 / arXiv:2612.19754v2): Build reusable TRIDENT free-running draf\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "dest": null,
-            "id": "SPEC-RETREE-AND-OCYROE-PROBE-1",
-            "kind": "ticked",
-            "sha": "9b3d4367f2021aaf5f850d93dbe510f7d7c42060",
-            "text": "[non-inference] Build an offline evaluation comparing `ReTree` (`Adamlong3/ReTree`, `intake-4187\u2026",
             "window_48h": false
           }
         ],
@@ -1918,7 +1900,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 9,
+      "age_days": 0,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -1937,17 +1919,17 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 1,
+        "churn_48h": 2,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 2,
           "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 2,
           "ticked": 0,
           "transferred_folded": 0
         },
@@ -1960,6 +1942,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "faa80405275ad02f976d74c00938fe777ff52026",
+            "text": "[non-inference] WRAP-9 \u2014 re-derive phase R WITHIN-ARM. \u26a0 PART (b) IS ITSELF SUPERSEDED \u2014 do NOT \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1995,7 +1986,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-15",
+      "last_advanced": "2026-12-24",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
       "open": 8,
       "priority": 0.5357,
@@ -2039,7 +2030,7 @@
       "id": "INF-77",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2049,11 +2040,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 5,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2095,15 +2086,6 @@
             "kind": "ticked",
             "sha": "a78642d5a081466ed7dec3cb1e984732b2925e27",
             "text": "[non-inference] Adopt conditional-memory audit patterns from `CHORUS` (`intake-4266`, reusing ex\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "dest": null,
-            "id": "DS41F-1214-GAP-96T-DSPARK-PREP-1",
-            "kind": "ticked",
-            "sha": "cfb2d99c6116d985979fd5de0755f8e402648465",
-            "text": "[non-inference] Prepare matched local `DS41F-1214 AD-MXFP4+LoRA` benchmark inputs and scripts fo\u2026",
             "window_48h": false
           }
         ],
@@ -2554,7 +2536,7 @@
       "id": "INF-82",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2564,11 +2546,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2583,15 +2565,6 @@
             "kind": "ticked",
             "sha": "81d46af6bc5185f4fc0d1badb5499699dac6a13e",
             "text": "[non-inference] Fold the noisy-incumbent warning (`intake-4249`) into bounded manual kernel rece\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-17",
-            "dest": null,
-            "id": "AKX-LACHESIS-LITMUS-AND-SENTRYWARD-1",
-            "kind": "ticked",
-            "sha": "9b3d4367f2021aaf5f850d93dbe510f7d7c42060",
-            "text": "[non-inference] Upgrade `AKX` manual verification receipts with `Hyperloom` 3-arm stock/final/fi\u2026",
             "window_48h": false
           }
         ],
@@ -2953,7 +2926,7 @@
       "id": "INF-89",
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 13,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2963,11 +2936,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 13,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -3552,7 +3525,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -3571,22 +3544,22 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 6,
+        "churn_48h": 5,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 4,
         "followup_7d": 4,
         "intake_48h": 0,
@@ -3594,6 +3567,15 @@
         "open_followup_backed": 22,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "TOC-CMP-8",
+            "kind": "ticked",
+            "sha": "faa80405275ad02f976d74c00938fe777ff52026",
+            "text": "[non-inference] Evaluate adopting OOLONG as a suite adapter (source/licence check first), sized \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -3708,7 +3690,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-22",
+      "last_advanced": "2026-12-24",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
       "open": 33,
       "priority": 0.0,
@@ -3750,7 +3732,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 14,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -3760,11 +3742,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -4644,7 +4626,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 20,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -4654,11 +4636,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 16,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 16,
+        "closed_7d": 15,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 5,
