@@ -141,3 +141,12 @@
 - **Kernel Sprint Gate #0:** CPU llama-server (`v14-dsv4-cache-clear-20261224@ac15ee6c3`) pre-built & verified at `/mnt/raid0/llm/tmp/ks_builds/gate0_dsv4_cache_clear_cpu/bin/llama-server` (SHA `cd299d0d…`; `test-kv-cache-dsv4-interleave` PASS q8_0 byte-exact).
 - **6-branch v14 merge dry-run:** 5/6 auto-clean; only a trivial `tests/CMakeLists.txt` conflict on `v14-loyal-tq1-fwht-20261222`.
 - Live triad eval (T2+T3+T4:dev) still pending; no checkbox flipped.
+
+## DM-LoRA v3 Live Rollout, Triad #1 T1932 Record & v14 gfx90a Pre-Build (2026-12-24 19:19Z)
+
+- **Live Q8_0 `:8198` `v2` vs `v3` verification (`0` errors across `1,338` calls each):**
+  - `v2` smoking gun confirmed: `p(architect_consult) >= 0.25` was `0.0%` across `646` T2+T3 questions.
+  - `v3` near-exact BF16 parity & `< 0.10` calibrated ECE on all 5 heads (`fast_worker_gate` AUROC `0.8915` ECE `0.0594` `T=1.84`; `pre_routing.route_tier` AUROC `0.8176` ECE `0.0871` `T=3.11`; `thinking_tier` ECE `0.0425` `T=9.78`; `post_frontdoor` AUROC `0.7997` ECE `0.0945` `T=4.35`; `post_specialist` AUROC `0.6771` ECE `0.0877` `T=5.41`).
+- **Live `:8000` reloaded (`epyc-orchestrator@64cabac49` + `:8198` `DM-LoRA v3` + `ORCHESTRATOR_DM_FAST_WORKER_GATE=enforce @ 0.80`):** `frontier_hygiene` (`529fa6c73`) verified live on `/dashboard/api/pareto?scope=current` across all 4 tiers (`T1:[1909,1912,1929]`, `T2:[...,1927,1928]`, `T3:[...,1924,1926]`, `T4:[1922,1925]`).
+- **`T1932` (Triad #1 `T4:dev quality`, `119q`) ALL-TIME T4 RECORD:** **`69/119 = 57.98%`** (`q=1.7395`, `rel=1.0000` `0` err, `45.41m` fastest, **`91.16 qph`**, **`75.83 t/s` `+14.8%`**, `frontier`, `dm_probs` live `95/119`): `+3` vs `T1922` (`v2`), **`+10` (`+8.40pp`)** vs `Qwen4-35B` solo (`59/119`), `+15` (`+12.60pp`) vs Step A (`54/119`). Routes: `frontdoor 45/74`, `coder_escalation 22/40 (55.0%, +7.6pp)`, `proactive_delegation 1/4`, `architect_general 1/1 (100%, 55.7s)`.
+- **Kernel Sprint `v14` `gfx90a` HIP+CPU pre-build ready:** merged 5-branch candidate sealed at `/mnt/raid0/llm/tmp/ks_builds/v14_sprint_gpu_gfx90a/bin/` (`RUNPATH [$ORIGIN:/opt/rocm/lib]`, `SHA256SUMS`, `4/4` host unit tests PASS, zero GPU contact).

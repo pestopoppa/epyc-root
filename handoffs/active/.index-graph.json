@@ -199,15 +199,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T19:03:25Z",
-  "head_sha": "60f0a25e9bb99e371bde9db80ed1fa913f0bf174",
+  "generated_at": "2026-12-24T19:20:52Z",
+  "head_sha": "fa90ac9036b48572d9dd52d2f7f5ba7c0e93e4b7",
   "inflow_summary": {
-    "churn_48h": 149,
+    "churn_48h": 150,
     "churn_7d": 240,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 69,
-      "ticked": 80,
+      "ticked": 81,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -216,7 +216,7 @@
       "ticked": 146,
       "transferred_folded": 0
     },
-    "closed_48h": 80,
+    "closed_48h": 81,
     "closed_7d": 146,
     "followup_48h": 59,
     "followup_7d": 62,
@@ -2953,7 +2953,7 @@
       "id": "INF-89",
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 12,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2963,11 +2963,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 12,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -3758,22 +3758,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 14,
+        "churn_48h": 9,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 11,
+        "closed_48h": 7,
+        "closed_7d": 12,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -3781,6 +3781,15 @@
         "open_followup_backed": 30,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "TD-ORDER-AUDIT-AND-REV-BENCH-1",
+            "kind": "ticked",
+            "sha": "185104b2bdb0933369fb56f3df5ef9ba5c613033",
+            "text": "[inference] Measure K-shift cyclic, identical-repeat (AA), K>=10 + multi-step compounding, and P\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -3842,15 +3851,6 @@
             "kind": "ticked",
             "sha": "324e43e8b34889ab0cd1c1fc943275e065b04654",
             "text": "[non-inference] Build a default-OFF session-boundary admission controller and offline burst-repl\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "ROUTE-PATH3-VERIFIER-OUTCOME-SCHEMA-1",
-            "kind": "ticked",
-            "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
-            "text": "[non-inference] Extend the Path 3 ROUTE-ACT-PROBE-DEADEND-SCREEN-1 label schema and pre-screen f\u2026",
             "window_48h": true
           }
         ],
