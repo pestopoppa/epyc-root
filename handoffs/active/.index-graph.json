@@ -194,20 +194,20 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T23:39:40Z",
-  "head_sha": "8025f5f6d471d1d8012f2a404b0dce8d1bec4f9c",
+  "generated_at": "2026-12-24T23:41:10Z",
+  "head_sha": "a0a88fef766c68e85a7129d03ea3bf74d2000cb7",
   "inflow_summary": {
-    "churn_48h": 165,
-    "churn_7d": 255,
+    "churn_48h": 166,
+    "churn_7d": 256,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 70,
+      "removed_declined": 71,
       "ticked": 95,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 95,
+      "removed_declined": 96,
       "ticked": 160,
       "transferred_folded": 0
     },
@@ -2226,8 +2226,8 @@
       "gate_breakdown": {
         "actionable": 4,
         "dep_blocked": 8,
-        "inference_gated": 18,
-        "operator_gated": 9
+        "inference_gated": 16,
+        "operator_gated": 11
       },
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
@@ -4591,17 +4591,17 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 6,
+        "churn_48h": 3,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 2,
           "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 4,
+          "removed_declined": 5,
           "ticked": 2,
           "transferred_folded": 0
         },
@@ -4614,6 +4614,15 @@
         "open_followup_backed": 10,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "MI210-KV-F16-VS-Q8-DEPTH-CURVE-1",
+            "kind": "removed_declined",
+            "sha": "619133d828265cc7d23e388e22bb216743d23e7a",
+            "text": "[inference] Build an isolated single-process-per-cell MI210 KV depth-curve A/B harness (`intake-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
