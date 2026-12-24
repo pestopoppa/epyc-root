@@ -80,3 +80,8 @@
 
 - EXL3-6c7: `llama.cpp@a4afc0571` verified portable VNNI/VBMI target attributes and landed balanced register-resident 5/6-row blocking plus VBMI decode for 9–30-row MoE groups (~3–5% 1T VBMI speedup); bit-exact VBMI/VNNI/scalar tests ALL PASS, 168 ISA + 136 thread comparisons with 0 bad. Items 1, 2 and 5 remain open.
 - LOOP-91: `epyc-inference-research@631e5e4c7`, `@03d14d7e4`, `@7b1012f39`, and `@0c30dc95f` closed C3-15/22, C3-08/09, and C6-18 slices; 5,282 tests preserved, 0 regrowth violations, 4/4 suite floors PASS. Remaining D10 items stay open.
+
+## Wave 7 wrap-up (2026-12-24)
+
+- Wave DK 3-tier paired counterfactual analyzer and DM-LoRA v3 minimum-cost-passing label builder landed at `epyc-orchestrator@a798a51b9` (5/5 pytest PASS, ruff 0). Live dry-run on T3 `T1901`/`T1924`/`T1926`: McNemar `p=1.00` quality vs balanced and `p=0.58` balanced vs fast; oracle min-cost role 114/160 (+8 over quality) with architect calls 56→15 and 1.49x speedup ceiling. T4:dev `T1922`/`T1923`/`T1925`: oracle 84/119 (+18 headroom) purely from frontdoor vs coder_escalation routing, with 0 architect calls.
+- LOOP-91 C6-18 reached 100% package-wide closure at `epyc-inference-research@56d0109c2`: -351 net LOC across 80 files; cumulative 261 test files / -1,055 net LOC, 208/208 pytest PASS, 0 regrowth violations, 4/4 suite floors PASS.
