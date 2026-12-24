@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-24",
-      "open": 62
+      "open": 61
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 193
+      "open": 192
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -427,7 +427,7 @@
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "6006afdd87c456a0f45da91b3c2ebf9d4a9e794d",
+            "sha": "cfe1e5479a624b5ffafb15e63aa1aad774bad91c",
             "text": "W3 \u2014 reliability ladder [inference] (ongoing): scripts/lab/promote_job.py enforcing shadow \u2192 rev\u2026",
             "window_48h": true
           },
@@ -2273,8 +2273,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 0,
-      "closed": 569,
-      "closed_in_file": 119,
+      "closed": 570,
+      "closed_in_file": 120,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -2297,7 +2297,7 @@
         "followup_7d": 2,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 11,
+        "open_followup_backed": 10,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -2383,7 +2383,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 17,
+      "open": 16,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2764,8 +2764,8 @@
     "model-evaluation-queue.md": {
       "archived_closed": 134,
       "blocked": 0,
-      "closed": 180,
-      "closed_in_file": 46,
+      "closed": 181,
+      "closed_in_file": 47,
       "guarded": 0,
       "inflow": {
         "churn_48h": 14,
@@ -2789,7 +2789,7 @@
         "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 11,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -2973,7 +2973,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 17,
+      "open": 16,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",

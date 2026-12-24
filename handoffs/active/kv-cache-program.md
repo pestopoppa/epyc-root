@@ -553,8 +553,9 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
 - [ ] **KVU-22** [inference] **Prefill placement rule — fill R_cpu(L) and R_gpu(L, ub) from mi210-big-model-and-acceleration-roadmap.md PF1, then decide whether Layer 1 gets a length threshold** (design only; blocked on PF1) · done when: R_cpu(L)/R_gpu(L,ub) filled from PF1 and the Layer-1 length threshold value is recorded in the master [owner: S3]
   - 2026-11-02 operator decision: Add a length threshold derived from the PF1 crossover (decisions-batch2-4-20261102.json)
       · section: Task list (all GATED — post-v7-promotion + post-E5; nothing starts before then)
-- [ ] [non-inference] **HSF-1 — Write a launch-phase receipt on every production GPU launch; it is the measured swap cost C per
+- [x] [non-inference] **HSF-1 — Write a launch-phase receipt on every production GPU launch; it is the measured swap cost C per
   (model, MI210).**
+  - ✅ 2026-12-24 DONE (epyc-orchestrator@49273ce1c: added `scripts/server/launch_phase_receipt.py` atomic O_APPEND JSONL writer `epyc.orchestrator.gpu_launch_receipt.v1` and wired both MI210 GPU launch paths in `scripts/server/orchestrator_stack.py`, measuring `swap_cost_c_s`; 7/7 pytest PASS in `tests/unit/test_hsf1_gpu_launch_receipt.py`, ruff 0; first physical MI210 receipt writes on next production GPU relaunch) [no-belief: build/landing].
 - [ ] **HSF-2 — Add `--metrics` to CPU llama-server launch argv in the next stack-change package.** [operator-decision] Today it is set · done when: CPU llama-server argv carries --metrics in the next stack-change package and live /metrics returns queued/running [owner: S3]
   only on the GPU path (orch @fb7871ea `orchestrator_stack.py:1267`; live :8074 argv has none), so `queued`/`running` fall back
   to the ledger on CPU roles. Bundle with the next signed stack change; never an ad-hoc relaunch.

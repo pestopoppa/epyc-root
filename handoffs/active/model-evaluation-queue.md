@@ -426,7 +426,8 @@
       cluster.
 
 ## Track: meq-carve-repl-turn-efficiency
-- [ ] [non-inference] Add the intake-537 **open-source-hardened RLM system prompt** (tuned on Minimax-M2.7 / GLM-5.1 — the only RLM prompt in the corpus tuned for open-weight drivers) as a third A/B arm beside the promoted SkyRL child prompt. Its distinctive lever is a **verbatim-slice return** instruction that suppresses sub-agent decode.
+- [x] [non-inference] Add the intake-537 **open-source-hardened RLM system prompt** (tuned on Minimax-M2.7 / GLM-5.1 — the only RLM prompt in the corpus tuned for open-weight drivers) as a third A/B arm beside the promoted SkyRL child prompt. Its distinctive lever is a **verbatim-slice return** instruction that suppresses sub-agent decode.
+  - ✅ 2026-12-24 DONE (epyc-orchestrator@4d61be0cd: added third opt-in RLM arm `orchestration/prompts/root_lm_system.os_hardened.md` with verbatim-slice return and offset-only subcall instruction selectable via `PROMPT_VARIANT__root_lm_system=os_hardened`; baseline and SkyRL defaults unchanged; 74/74 pytest PASS including `tests/unit/test_rlm_os_hardened_prompt_arm.py`, ruff 0) [no-belief: build/landing].
 
 ## Track: paw-compiled-specialists
 

@@ -60,3 +60,13 @@
 - KVU-24: migrated per-role NUMA callers at `epyc-orchestrator@540692bc2` (31/31 pytest PASS); remains open pending live wiring cutover verification.
 - CJ-17: completed zero-compute BEAM plumbing at `epyc-inference-research@f4456cadc` (163/163 pytest PASS); remains open for compute-gated agreement run.
 - LOOP-80: HEAD audit verified 11/12 K4 items already done (61/61 pytest PASS); only C6-16 remains gated on C6-08 and operator workflow enable.
+
+## Wave DK Queue #5 — T1926 (2026-12-24)
+
+- **T1926 (`T3 fast`, 160q):** 103/160 = 64.38% (`q=1.9313`, `rel=1.0000`, zero errors) in 31.10m (-50.7%, 2.03x faster), 308.7 q/h (+103.0%), ALL-TIME T3 GOODPUT RECORD 198.74 qph (+96.0% vs T1901 quality, +53.2% vs T1877), 93.06 t/s. `:8074`: 22 calls / 3,012s (-76.2%), 14/22 = 63.6% precision; +5 vs Qwen4-35B solo. Completes textbook 3-point concave T3 Pareto frontier (106@63.1m → 106@43.9m → 103@31.1m). Queue #6 T1927 (T2 balanced) is now running.
+
+## Wave 4 wrap-up (5/5 verified and pushed, 2026-12-24)
+
+- HSF-1 closed `[x]` (`epyc-orchestrator@49273ce1c`, 7/7 pytest); intake-537 RLM OS-hardened prompt arm closed `[x]` (`epyc-orchestrator@4d61be0cd`, 74/74 pytest).
+- embeddinggemma-2 `model_registry` pooling cls→mean fix (`epyc-orchestrator@1f2690b68`, 33/33 pytest, `topology_hash=e98d3fcf`).
+- UFH14-C1 holistic audit (`epyc-inference-research@a97491ff1`, 3/3 pytest); LOOP-91 D10 C3-16/C3-21 slice (`epyc-inference-research@d7a147077`, 521 passed, 0 regrowth violations).

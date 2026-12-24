@@ -199,8 +199,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T12:51:12Z",
-  "head_sha": "6006afdd87c456a0f45da91b3c2ebf9d4a9e794d",
+  "generated_at": "2026-12-24T12:55:44Z",
+  "head_sha": "503772298aac866a0d4f688a4be18d61291dcc07",
   "inflow_summary": {
     "churn_48h": 120,
     "churn_7d": 218,
@@ -227,18 +227,18 @@
   },
   "nodes": [
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 180,
-      "closed_in_file": 46,
-      "dispatchable": 17,
+      "closed": 181,
+      "closed_in_file": 47,
+      "dispatchable": 16,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 2,
         "inference_gated": 9,
         "operator_gated": 4
@@ -268,7 +268,7 @@
         "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 11,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -453,7 +453,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 17,
+      "open": 16,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -3414,7 +3414,7 @@
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "6006afdd87c456a0f45da91b3c2ebf9d4a9e794d",
+            "sha": "cfe1e5479a624b5ffafb15e63aa1aad774bad91c",
             "text": "W3 \u2014 reliability ladder [inference] (ongoing): scripts/lab/promote_job.py enforcing shadow \u2192 rev\u2026",
             "window_48h": true
           },
@@ -4512,18 +4512,18 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 569,
-      "closed_in_file": 119,
-      "dispatchable": 17,
+      "closed": 570,
+      "closed_in_file": 120,
+      "dispatchable": 16,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 5,
         "inference_gated": 4,
         "operator_gated": 7
@@ -4552,7 +4552,7 @@
         "followup_7d": 2,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 11,
+        "open_followup_backed": 10,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -4639,7 +4639,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 17,
+      "open": 16,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
