@@ -194,20 +194,20 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-24T23:38:36Z",
-  "head_sha": "cb5edda2ccb31ad6cb71b0aa5fc279b636b6d203",
+  "generated_at": "2026-12-24T23:39:40Z",
+  "head_sha": "8025f5f6d471d1d8012f2a404b0dce8d1bec4f9c",
   "inflow_summary": {
-    "churn_48h": 164,
-    "churn_7d": 254,
+    "churn_48h": 165,
+    "churn_7d": 255,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 69,
+      "removed_declined": 70,
       "ticked": 95,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 94,
+      "removed_declined": 95,
       "ticked": 160,
       "transferred_folded": 0
     },
@@ -1738,17 +1738,17 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 11,
+        "churn_48h": 8,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 3,
           "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
+          "removed_declined": 4,
           "ticked": 8,
           "transferred_folded": 0
         },
@@ -1761,6 +1761,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "HIP-FA-SPLITKV-MERGE-AND-LAYOUT-1",
+            "kind": "removed_declined",
+            "sha": "8025f5f6d471d1d8012f2a404b0dce8d1bec4f9c",
+            "text": "[inference] After inspecting ROCm `vllm` `csrc/rocm` RDNA attention source directly (`vllm#67445\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1823,15 +1832,6 @@
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "CH-36 \u2014 Decision-endpoint fold group: /v1/systemone (#29818, a4cb4c61fd, +2139/-15, 35 files, ne\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "DF2-BLOCK16 \u2014 train or obtain a DFlash2 drafter with block_size 12-16 for Qwen3.8-27B. [non-infe\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4576,16 +4576,16 @@
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 570,
-      "closed_in_file": 120,
-      "dispatchable": 16,
+      "closed": 571,
+      "closed_in_file": 121,
+      "dispatchable": 15,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 5,
         "inference_gated": 4,
-        "operator_gated": 7
+        "operator_gated": 6
       },
       "guarded": 0,
       "handoff": "kv-cache-program.md",
@@ -4612,7 +4612,7 @@
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 10,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -4707,7 +4707,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 16,
+      "open": 15,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",

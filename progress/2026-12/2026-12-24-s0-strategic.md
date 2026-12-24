@@ -197,3 +197,4 @@
 - **KS-C3a (`EIR@7dc86e0c7`):** CPU-TINYBLAS-N67-TAIL-1 48T Nodes 2+3 rebuild `ks_c3a_tinyblas_n67_cpu`: `test-tinyblas-n67-parity` `6,720/6,720` bit-exact (`0/2,326,320` diff, `memcmp=0`); Qwen4-Q4_K_M pp5..8 flat `-0.30%..+0.34%`. Stays `[ ]` OPEN.
 - **Kernel Sprint formal dispatch:** S1 → HIP:1 + items 16-21 (GDN-MXR-PREFILL-INV-1, HIP-FA-SPLITKV-MERGE-AND-LAYOUT-1). S2 → 48T Nodes 2+3 + items 24-31 (CPU-TINYBLAS-N67-TAIL-1 Q8_0/IQ4_NL n=5,6,7 ABBA closure).
 - **CPU-TOPP-PREFILTER-BENCH-1 DONE → DROP (`EIR@4b94536c8`):** PR #34538 max-30 pre-filter saves ≤0.0097 ms/tok on served top_k=40 chains (GO gate ≥0.3 ms/tok not met); keep top_k=40 guardrail on served requests; stock vs PR 128/128 full-vocab sets match (max_abs_err=5.96e-8).
+- **KS-C1 () CLOSED  ():**  — all 8/8 MI210  cells clean ( faults),  only  ( VRAM) vs  GO gate; transferred  +  to S1 (S1 now owns both MI210 GPUs).
