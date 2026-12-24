@@ -111,6 +111,10 @@ Historical notes for POST1129-NUMA-TOPOLOGY:
 - [x] **TPOOL-NSEQ-GUARD-1** [inference] Backport upstream PR #34649's 6-line needs_batch_threads() decode-threadpool selector to v13.1 src/llama-context.cpp:2301 (replacing latent ubatch.n_tokens > 1 bug) and add a unit/launch guard verifying pure multi-sequence decode routes to threadpool (-t) whenever -t != -tb. ✅ 2026-12-14 DONE (**GO_PATCH_VERIFIED**; `epyc-inference-research@2b9b4a6e5`, `data/s2-dec14-intake-20261214/TPOOL-NSEQ-GUARD-1.json` + `tpool_nseq_guard_v13_1.patch`, local branch `s2-tpool-nseq-guard-v13.1@d09dcd78b` off `v13.1@b50185a54`, live production binaries untouched): backported `llama_ubatch::n_seq_tokens_total` & `needs_batch_threads()` across all `src/` initializers (`llama-batch.h/.cpp`, `llama-kv-cache-dsv4.cpp`, `llama-context.cpp:2301`); `test-batch-alloc` passes `32/32` tests (`258/258` assertions, `0` failures) covering single/multi-seq decode (`-t 4 -tb 16 -> 4`), prefill/shared-prefix (`-> 16`), and `-t == -tb` invariance; ready for `v14` cherry-pick. [belief: cc]
       · done when: 6-line needs_batch_threads() patch compiles cleanly on v13.1, passes multi-sequence decode threadpool unit test with -t != -tb, and shows zero regression on -t == -tb launches.
       · gate: none        · inputs: `research/deep-dives/intake-20261214-dec14/d01.md`
+- [ ] **NUMA-MI210-SDMA-LATTE-AND-CHIPLETS-1** [inference] Extend HIP-AR-SDMA-AND-LAYOUT-PROXY-1 using AMDResearch/AMD-DMA-Latte (intake-4553/4523) and chiplet-serving isolation checks (intake-4506): build and run the p2p sDMA latency phase breakdown (control/schedule/copy/sync) across our 2x MI210 PCIe Gen4 pair and host-pinned buffers, compare Push/Pull and back-to-back SDMA copy batching vs ggml_backend_cuda_cpy_tensor_async / CU gather, and record PCIe/root-complex/NPS4 locality and physical queue serialization limits.
+      · done when: gfx90a AMD-DMA-Latte p2p phase-breakdown JSON receipt, Push/Pull + SDMA/CU interference matrix, and PCIe/NPS4 locality map recorded.
+      · gate: none        · inputs: `research/deep-dives/intake-20261224-dec24/w0d.md` `research/deep-dives/intake-20261224-dec24/w1e.md` `research/deep-dives/intake-20261224-dec24/w2a.md`
+      · tier: sonnet
 
 ### SESSION APPEND 2026-07-31 (20:00–21:00Z) — W3 LANDED AND LIVE; W1 BLOCKED ON A BINARY PATH
 - [ ] **Propagate the `dual-half-negative` supersession to the LIVE strategy store.** [too-big: live strategy-store seeding requires the embedder service owner] The YAML is the
@@ -162,3 +166,6 @@ Historical notes for POST1129-NUMA-TOPOLOGY:
 ### Dec 17, 2026 Morning Brief — Monitors (`intake-4170`, `intake-4235`, zero checkboxes)
 
 - `M1`: track `llama.cpp#32461` CPU NUMA TP via split series `#34893` (`intake-4235`, virtual `GGML_CPU_DEVICES` only; wait for follow-up per-device thread-control PR before EPYC NPS4 screen).
+
+### Research intake 2026-12-24 (`intake-20261224-dec24`) — M6 Future Multi-XCD / Multi-GPU Monitor
+- **M6 (`intake-4506`, `4523`, `4553`, `4527`):** Retain MI300X CPX/xGMI multi-XCD placement, sDMA broadcast/swap collectives, and Tandem `/dev/shm` write-back CPU KV pool hints for future multi-GPU/TP hardware while `NUMA-MI210-SDMA-LATTE-AND-CHIPLETS-1` characterizes 2× MI210 PCIe Gen4.

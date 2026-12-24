@@ -495,3 +495,6 @@ Historical notes for PAW-3:
 ### Dec 23, 2026 Intake — Monitors (`M4`, no boxes)
 
 - *(2026-12-23 intake monitor M4, no box — `intake-4469`, `intake-4491`, `intake-4494`)*: Keep SOMA mid-layer JSD critic/HRR dormant as an optional comparator until Path 3 real residual captures exist (X marketing claims `89%->6%` / `48/48 L4` verified absent from `xirtus/soma` README); retain `MITNC-1.0` `NemoSand` (`v0.1.0`) strictly evidence-only with zero code/weight import (factual slice fell `6->5`, randomized-row control `p=0.0923`, targets unserved `NemoChonk-Nano-95B`). Ref: `research/deep-dives/intake-20261223-dec23/w0k.md`, `w1e.md`, `w2a.md`.
+
+### Research intake 2026-12-24 (`intake-20261224-dec24`) — M1 GLM-5.4 Loop Monitor
+- **M1 (`intake-4515`, `4546`–`4549`):** Monitor upstream `llama.cpp` PR `#35707` (`LLM_ARCH_GLM_LOOP`: 78 physical / 106 logical layers, 128-tok SWA + DSA top-k reuse; currently open `1/2` approvals and requires unported `build_attn_inp_k_dsa_iswa`). Hold the `~17.01 GB` MI210 non-expert + DDR5 expert hybrid placement model (preferring unedited `AtomicChat/GLM-5.4-GSQ-RCO-GGUF` `intake-4546` over abliterated `intake-4515` with mandatory KLD gate); its 150 `IQ1_M` routed tensors and cross-model RCO allocation priors already feed `AK-IQ1M-GFX90A-MMQ-AND-Q10-IQK-1` and `QUANT-RCO-PRIOR-AND-Q38FN-CODER-1`.

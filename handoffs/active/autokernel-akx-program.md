@@ -201,6 +201,14 @@
         * Shared-expert concat (GGML_HIP_SHEXP_CONCAT=1): 208/208 CONCAT PASS (0 perf cases registered) -> DECLINE_KEEP_DEFAULT_OFF.
         * SiblingAttention (intake-3450) MI210 gfx90a feasibility note filed (sibling_attention_mi210.md).
       · gate: none        · inputs: `handoffs/active/autokernel-akx-program.md`
+- [ ] **AK-GFX90A-REG-DEQUANT-MFMA-1** [inference] Prototype a register-resident FP16 MFMA dequantization variant for EXL3/MXFP4 on MI210 gfx90a combining TensorBridge (intake-4504/4505) and FP6-LLM/TC-FPx (intake-4537) principles: direct VGPR dequant removing decode_lds -> LDS -> ds_read weight expansion, issue-first __builtin_amdgcn_sched_group_barrier VALU/MFMA slice pipelining, and load-time preinterleave for single ds_read_b128 operand feeds (retaining exact default rounding and using AxCore's PyTorch emulator intake-4536 as CPU error oracle for any FP16 encoding-domain scale study).
+      · done when: MI210 gfx90a microbenchmark and TBO exactness receipt compare VGPR-resident + issue-first + preinterleaved MFMA against baseline exl3.cu/mmq with rocprofv3 LDS/VALU/MFMA counters.
+      · gate: none        · inputs: `research/deep-dives/intake-20261224-dec24/w0i.md` `research/deep-dives/intake-20261224-dec24/w1n.md`
+      · tier: opus
+- [ ] **AK-IQ1M-GFX90A-MMQ-AND-Q10-IQK-1** [inference] Close the two shared GSQ-RCO kernel gaps affecting both DeepSeek-V4.1-Flash-1214 (intake-4500) and GLM-5.4 (intake-4515/4546): add a gfx90a HIP MMQ (or fused MMID dequant) kernel for GGML_TYPE_IQ1_M (currently mmvq-only in mmq.cu, impacting 63 DS41F IQ2_XXS and 150 GLM-5.4 IQ1_M routed tensors at batch) and add an AVX-512 iqk Q8_K_R8-repacked tiled GEMM path for GGML_TYPE_Q1_0 (currently row-wise ggml_vec_dot_q1_0_q8_0 on 52 DS41F IQ1_S expert tensors).
+      · done when: TBO parity passes on both kernels, and paired MI210 batched-MMID + Zen 5 prefill microbenchmarks record speedup and VGPR/occupancy diffs.
+      · gate: none        · inputs: `research/deep-dives/intake-20261224-dec24/w0a.md` `research/deep-dives/intake-20261224-dec24/w0m.md`
+      · tier: opus
 
 ### AutoKernel on every device and every dimension: long-context surfaces, attention routes, GPU serving, profilers as planner inputs
   - [x] **AKX-ALL-32** cross-lane quality gate so low-bit (ppl_contract) keeps can reach the global champion ✅ 2026-12-03 FOLDED into AKX-P2e (promotion gate)

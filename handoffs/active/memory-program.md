@@ -222,6 +222,10 @@ Historical notes for M-20:
       · done when: Default-OFF adapter + 4-arm offline frozen-trace comparator pass targeted pytest/ruff and file recall/precision/token-overhead receipt against incumbent SkillBank.
       · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0k.md`
       · tier: sonnet
+- [ ] **MEM-MEMAP-NSI-EXEC-SELECTOR-1** [non-inference] Extend swm_lite.py, SkillBank, and muse_engram_cmd_recall.py with a default-OFF MemAP propose-score-ground-verify-record host selector (intake-4513/4514/4534: candidate-level context-scoped admissibility, structural transfer retrieval, rejected-action provenance) plus NSI typed workflow-graph interpretation and action-synchronized trace-consistency merge checks (intake-4535), evaluated via CPU-only planted-gold crowding probes and a 5-arm frozen-trace comparison (no-memory, exact last-success, SkillBank, Muse-Engram, MemAP-lite).
+      · done when: Default-OFF MemAP/NSI selector, crowding probe, and 5-arm frozen-trace comparator pass targeted pytest and ruff with zero live production routing mutation.
+      · gate: none        · inputs: `research/deep-dives/intake-20261224-dec24/w0h.md` `research/deep-dives/intake-20261224-dec24/w1m.md`
+      · tier: sonnet
 
 ## Track: repl-session-memory-maturity
 

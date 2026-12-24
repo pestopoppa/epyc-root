@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 174
+      "open": 190
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,13 +28,13 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 209
+      "open": 212
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 69
+      "open": 70
     }
   },
   "duplicates": {},
@@ -156,7 +156,7 @@
         "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 8,
-        "open_intake_backed": 1,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -206,7 +206,7 @@
         ]
       },
       "last_advanced": "2026-12-18",
-      "open": 9,
+      "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -215,7 +215,7 @@
       },
       "row_id": "INF-82",
       "state": "active",
-      "total": 228
+      "total": 230
     },
     "autokernel-loop.md": {
       "archived_closed": 1269,
@@ -628,7 +628,7 @@
         "intake_48h": 4,
         "intake_7d": 9,
         "open_followup_backed": 4,
-        "open_intake_backed": 1,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-23",
@@ -764,7 +764,7 @@
         ]
       },
       "last_advanced": "2026-12-23",
-      "open": 5,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -773,7 +773,7 @@
       },
       "row_id": "INF-89",
       "state": "active",
-      "total": 21
+      "total": 23
     },
     "context-and-token-economy.md": {
       "archived_closed": 213,
@@ -943,13 +943,13 @@
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 8,
-        "open_intake_backed": 0,
+        "open_intake_backed": 1,
         "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": []
       },
       "last_advanced": "2026-12-15",
-      "open": 8,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -958,7 +958,7 @@
       },
       "row_id": "INF-70",
       "state": "active",
-      "total": 225
+      "total": 226
     },
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
@@ -988,7 +988,7 @@
         "intake_48h": 0,
         "intake_7d": 4,
         "open_followup_backed": 6,
-        "open_intake_backed": 6,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-21",
@@ -1068,7 +1068,7 @@
         ]
       },
       "last_advanced": "2026-12-21",
-      "open": 12,
+      "open": 14,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1077,7 +1077,7 @@
       },
       "row_id": "INF-77",
       "state": "active",
-      "total": 244
+      "total": 246
     },
     "engineering-hygiene-backlog.md": {
       "archived_closed": 317,
@@ -1379,7 +1379,7 @@
         "intake_48h": 6,
         "intake_7d": 12,
         "open_followup_backed": 52,
-        "open_intake_backed": 14,
+        "open_intake_backed": 15,
         "recent_churns": [
           {
             "date": "2026-12-23",
@@ -1521,7 +1521,7 @@
       },
       "last_advanced": "2026-12-23",
       "needs_owner": 1,
-      "open": 65,
+      "open": 66,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1529,11 +1529,11 @@
         "evidence": null
       },
       "refused": {
-        "439": "dep"
+        "443": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 448
+      "total": 449
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
@@ -1867,7 +1867,7 @@
         "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 20,
-        "open_intake_backed": 5,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2026-12-22",
@@ -1978,7 +1978,7 @@
         ]
       },
       "last_advanced": "2026-12-22",
-      "open": 25,
+      "open": 29,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1987,7 +1987,7 @@
       },
       "row_id": "INF-59",
       "state": "active",
-      "total": 195
+      "total": 199
     },
     "memory-program.md": {
       "archived_closed": 139,
@@ -2017,7 +2017,7 @@
         "intake_48h": 3,
         "intake_7d": 5,
         "open_followup_backed": 19,
-        "open_intake_backed": 6,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-23",
@@ -2135,7 +2135,7 @@
       },
       "last_advanced": "2026-12-23",
       "needs_owner": 24,
-      "open": 24,
+      "open": 25,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2143,11 +2143,11 @@
         "evidence": null
       },
       "refused": {
-        "361": "dep"
+        "365": "dep"
       },
       "row_id": "EVL-10",
       "state": "active",
-      "total": 192
+      "total": 193
     },
     "model-evaluation-queue.md": {
       "archived_closed": 134,
@@ -2359,13 +2359,13 @@
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 7,
-        "open_intake_backed": 0,
+        "open_intake_backed": 1,
         "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": []
       },
       "last_advanced": "2026-12-14",
-      "open": 7,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2374,7 +2374,7 @@
       },
       "row_id": "INF-45",
       "state": "active",
-      "total": 259
+      "total": 260
     },
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
@@ -2404,7 +2404,7 @@
         "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 5,
-        "open_intake_backed": 7,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2026-12-22",
@@ -2464,7 +2464,7 @@
         ]
       },
       "last_advanced": "2026-12-22",
-      "open": 12,
+      "open": 14,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2473,7 +2473,7 @@
       },
       "row_id": "INF-80",
       "state": "active",
-      "total": 148
+      "total": 150
     },
     "reviewer-control-plane.md": {
       "archived_closed": 102,
@@ -2618,7 +2618,7 @@
         "intake_48h": 2,
         "intake_7d": 8,
         "open_followup_backed": 33,
-        "open_intake_backed": 13,
+        "open_intake_backed": 15,
         "recent_churns": [
           {
             "date": "2026-12-23",
@@ -2753,7 +2753,7 @@
         ]
       },
       "last_advanced": "2026-12-23",
-      "open": 46,
+      "open": 48,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2762,7 +2762,7 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 265
+      "total": 267
     },
     "speculative-decoding.md": {
       "archived_closed": 336,
@@ -2792,7 +2792,7 @@
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 11,
-        "open_intake_backed": 6,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-21",
@@ -2870,7 +2870,7 @@
         ]
       },
       "last_advanced": "2026-12-21",
-      "open": 17,
+      "open": 19,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2879,7 +2879,7 @@
       },
       "row_id": "INF-50",
       "state": "active",
-      "total": 418
+      "total": 420
     },
     "speech-and-multimodal.md": {
       "archived_closed": 121,

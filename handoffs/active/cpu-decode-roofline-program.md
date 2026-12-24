@@ -564,6 +564,10 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       - 2026-12-15 CLOSED (epyc-orchestrator@8ff6a432, scripts/server/orchestrator_stack.py, tests/unit/test_mtp_moe_placement_guard.py, 10 passed, ruff clean): Added warning-only audit_mtp_moe_placement_args() launch guard for -ncmoe/-ot CPU expert offload paired with unpinned drafters (#34774). Joint S0+S2 manifest audit confirmed ZERO live serving roles exposed (only archived champion_kernel_profiles.*.architect_general_hybrid C27r5 entries lacked -ngld), so paired equal-VRAM bench is not triggered.
       · done when: Launch-manifest placement audit + unit-tested guard land cleanly, and if any hybrid lane exposes CPU-placed MTP under -ncmoe, paired equal-VRAM benchmark receipt is filed.
       · gate: none        · inputs: `research/deep-dives/intake-20261215-dec15/d04.md`
+- [ ] **DS41F-EPOCH-INDEXER-AND-ABBA-WALL-1** [inference] Port O(1) epoch-membership indexer parallelization (intake-4501/4520, 0 bit-diff) after operation-identity verification, run an NPS4 routed-byte and expert-union oracle W1/W2/W4/W8 verification ceiling plus 1-second decodebench p05 slow-tail measurement on DeepSeek-V4.1-Flash, keep BF16 gate fusion independently ablated with CPU/GPU cross-device wait profiling, and enforce matched-read/swapped-state negative controls on any MoE surrogate screen.
+      · done when: 0 bit-diff ABBA receipt confirms O(1) epoch-membership speedup and publishes NPS4 routed-byte/oracle W1-W8/p05 slow-tail ceiling + BF16 wait breakdown.
+      · gate: none        · inputs: `research/deep-dives/intake-20261224-dec24/w0b.md` `research/deep-dives/intake-20261224-dec24/w1c.md`
+      · tier: opus
 
 ### Dec 1, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
 

@@ -546,3 +546,6 @@ Historical notes for EV-31:
 ### Dec 22, 2026 Intake — Benchmark Provenance & Caveats (`K1`, no boxes)
 
 - *(2026-12-22 intake knowledge closure K1, no box — `intake-4438`, `intake-4439`, `intake-4448`, `intake-4452`, `intake-4455`, `intake-4456`)*: Pin OSWorld 2.0 (`v2026.06.24`, Opus 4.8 `20.6%` strict binary / `54.8%` partial) distinctly from later OSWorld 2.1 (`NOCA` Opus 5.5 `44.4%` binary / `83.0%` partial); note AutomationBench public-30 tasks (`e1d85be`) are distributionally easier than private leaderboard tasks; retain NERFAudit observational-ranking / screen-negative caveats; record Inkling-2-Mini serving retired `2026-12-10` (offline CoT legibility guard kept in `EVAL-OSW2-AUTOBENCH-MUTANT-GATES-1`). Full 108-task local OSWorld 2.0 desktop rollout declined. Ref: `research/deep-dives/intake-20261222-dec22/stage3-plan.md`.
+
+### Research intake 2026-12-24 (`intake-20261224-dec24`) — M4 DeepSWE 1.1 & DSpark Monitor
+- **M4 (`intake-3046`, `4518`, `4551`):** Monitor Dockerized DeepSWE 1.1 (fixed 113 denominator, ATIF v1.7 trajectory fields) and `--spec-draft-sampling` probabilistic parity for matched `DeepSeek-V4.1-Flash-1214` long-horizon agent evaluation once `DS41F-GSQ-RCO-IQ1M-KLD-PLACE-1` clears.
