@@ -1846,12 +1846,12 @@
       "closed_in_file": 32,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 1,
         "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1860,7 +1860,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 1,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1885,7 +1885,7 @@
             "kind": "ticked",
             "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
             "text": "[non-inference] Add BIRCH-drop, BIRCH-p0 monopole, and BIRCH-hp damped log(cosh)/tanh quadrupole\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
@@ -1894,7 +1894,7 @@
             "kind": "ticked",
             "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
             "text": "[non-inference] Run an offline CPU screen on captured LSA-CPU (Qwen3.8-27B, 32K/64K) and QSA ind\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
@@ -1903,7 +1903,7 @@
             "kind": "ticked",
             "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
             "text": "[non-inference] G4-T1: From existing QSA-GVR-TOPK-1 index-score dumps compute per-block retained\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
@@ -2383,12 +2383,12 @@
       "closed_in_file": 64,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2397,7 +2397,7 @@
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2413,7 +2413,7 @@
             "kind": "ticked",
             "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
             "text": "[non-inference] Compute offline HT-SR PL_Alpha_Hill (FARMS 256x256 SVD on EPYC CPU) over Qwen3.6\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-19",

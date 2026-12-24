@@ -199,15 +199,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-23T23:01:53Z",
-  "head_sha": "2cc404df64c1caf66ebbae41419cc9fac574cdf7",
+  "generated_at": "2026-12-24T01:21:37Z",
+  "head_sha": "ea1eef8f4c8d2302660311fbcf4daeb3f1dfd65f",
   "inflow_summary": {
-    "churn_48h": 32,
+    "churn_48h": 28,
     "churn_7d": 119,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 29,
+      "ticked": 25,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -216,7 +216,7 @@
       "ticked": 92,
       "transferred_folded": 0
     },
-    "closed_48h": 29,
+    "closed_48h": 25,
     "closed_7d": 92,
     "followup_48h": 2,
     "followup_7d": 4,
@@ -228,7 +228,7 @@
   "nodes": [
     {
       "actionable_open": 7,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
@@ -429,7 +429,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -547,7 +547,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -725,7 +725,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -896,7 +896,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -995,7 +995,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 9,
+      "age_days": 10,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -1062,7 +1062,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1203,7 +1203,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1222,12 +1222,12 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 1,
         "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1236,7 +1236,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 1,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1261,7 +1261,7 @@
             "kind": "ticked",
             "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
             "text": "[non-inference] Add BIRCH-drop, BIRCH-p0 monopole, and BIRCH-hp damped log(cosh)/tanh quadrupole\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
@@ -1270,7 +1270,7 @@
             "kind": "ticked",
             "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
             "text": "[non-inference] Run an offline CPU screen on captured LSA-CPU (Qwen3.8-27B, 32K/64K) and QSA ind\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
@@ -1279,7 +1279,7 @@
             "kind": "ticked",
             "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
             "text": "[non-inference] G4-T1: From existing QSA-GVR-TOPK-1 index-score dumps compute per-block retained\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
@@ -1377,7 +1377,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1553,7 +1553,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 8,
+      "age_days": 9,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -1622,7 +1622,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -1765,7 +1765,7 @@
     },
     {
       "actionable_open": 19,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -1886,7 +1886,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -1905,12 +1905,12 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1919,7 +1919,7 @@
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1935,7 +1935,7 @@
             "kind": "ticked",
             "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
             "text": "[non-inference] Compute offline HT-SR PL_Alpha_Hill (FARMS 256x256 SVD on EPYC CPU) over Qwen3.6\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-19",
@@ -2007,7 +2007,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 5,
+      "age_days": 6,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2120,7 +2120,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [],
@@ -2209,7 +2209,7 @@
     },
     {
       "actionable_open": 12,
-      "age_days": 2,
+      "age_days": 3,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -2322,7 +2322,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -2520,7 +2520,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 23,
+      "age_days": 24,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [],
@@ -2587,7 +2587,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -2725,7 +2725,7 @@
     },
     {
       "actionable_open": 13,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -2875,7 +2875,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -2991,7 +2991,7 @@
     },
     {
       "actionable_open": 5,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -3187,7 +3187,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3293,7 +3293,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -3435,7 +3435,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 15,
+      "age_days": 16,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -3504,7 +3504,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -3591,7 +3591,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -3719,7 +3719,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -3921,7 +3921,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 22,
+      "age_days": 23,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
