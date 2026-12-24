@@ -85,3 +85,9 @@
 
 - Wave DK 3-tier paired counterfactual analyzer and DM-LoRA v3 minimum-cost-passing label builder landed at `epyc-orchestrator@a798a51b9` (5/5 pytest PASS, ruff 0). Live dry-run on T3 `T1901`/`T1924`/`T1926`: McNemar `p=1.00` quality vs balanced and `p=0.58` balanced vs fast; oracle min-cost role 114/160 (+8 over quality) with architect calls 56→15 and 1.49x speedup ceiling. T4:dev `T1922`/`T1923`/`T1925`: oracle 84/119 (+18 headroom) purely from frontdoor vs coder_escalation routing, with 0 architect calls.
 - LOOP-91 C6-18 reached 100% package-wide closure at `epyc-inference-research@56d0109c2`: -351 net LOC across 80 files; cumulative 261 test files / -1,055 net LOC, 208/208 pytest PASS, 0 regrowth violations, 4/4 suite floors PASS.
+
+## Wave 8 Kernel-Sprint-Prep wrap-up (2026-12-24)
+
+- Seven pushed offline deliverables recorded; all seven handoff checkboxes stay `[ ]` pending Kernel Sprint live MI210/CPU runs. DS41F cooling-safe planner/dry-run landed at `epyc-inference-research@7e5e54a89` (6/6 pytest, ruff 0); DSV4 compressed-cache clear backport at `llama.cpp@ac15ee6c3` (q8_0/f16 CPU ctests 2/2, mutation-verified; live `:8074` paired check remains).
+- v14 speculative/kernel legs: DSpark/DFlash2 strided anchors + lm_head skip at `llama.cpp@4f57c93ca` (3/3 ctest, 200/200 parity); direct graph capture at `@ab8f7e3e9` (host fixture and gfx90a compile PASS); unified tree/top-k host guard at `@63c1fc4a3` (2,002 exact picks, 1,998 fallbacks; device kernel/wiring remain); exact ZE tree drafting at `@b59ff3b90` (1.2M draws, L1<=0.01448).
+- Opt-in DS41F-1214 candidate v2 Jinja template landed at `epyc-orchestrator@e3f8a9f4b`, fixing think-keep byte 188 and reverse-results byte 2001 to 19/19 byte-exact parity; 69 passed / 4 skipped, ruff 0. Live `:8074` untouched.
