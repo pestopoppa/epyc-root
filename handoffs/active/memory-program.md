@@ -245,7 +245,7 @@ Historical notes for M-20:
       · gate: none        · inputs: `research/deep-dives/intake-20261213-dec13/d07-drex-max-and-memory-bridge.md`
 
 ### REPL Session Memory — Maturity Deltas
-  - [ ] **D-c1** [non-inference] D-c1 — **Measure from real workloads, not a synthetic arm.** Instrument resumed sessions to
+  - [ ] **D-c1** [inference] (offline instrumentation 100% done epyc-orchestrator@9c674bc94; awaits resumed-session telemetry) D-c1 — **Measure from real workloads, not a synthetic arm.** Instrument resumed sessions to
         record (a) resume-preamble size with the current prose summary, (b) what a code-log preamble
         *would* have cost, and (c) re-derivation work observed after a resume (repeat greps/reads for
         state that was dropped). T3's hard-workflow/tool-use/REPL probe slice is the natural carrier —

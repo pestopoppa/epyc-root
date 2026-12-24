@@ -489,7 +489,7 @@
       · done when: The noise floor and paired comparison on the same 300 prompts are reported, or no delta is claimed.
 
 ### CJ-7 — judge-free suite designs from the oh-my-pi / edit-format cohort (2026-08-18)
-- [ ] **CJ-17 — Repoint the judge before running anything** [non-inference] (intake-1330#record; numbered CJ-11 until 2026-09-30,
+- [ ] **CJ-17 — Repoint the judge before running anything** [inference] (offline BEAM plumbing 100% done EIR@f4456cadc; awaits compute-gated agreement run) (intake-1330#record; numbered CJ-11 until 2026-09-30,
       which collided with the closed CJ-11 above: a pre-2026-09-30 "CJ-11 judge binding" citation means this box). One edit at
       `src/llm.py:61-64` (`model_url` + `model_name`) fixes the judge AND the LIGHT scratchpad path
       together. Then check agreement on a stratified sample against the `gpt-4.1-mini` verdicts and

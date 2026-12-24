@@ -377,22 +377,22 @@
       "closed_in_file": 62,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 17,
+        "churn_48h": 20,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 4,
-          "ticked": 10,
+          "removed_declined": 6,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 5,
-          "ticked": 12,
+          "removed_declined": 7,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 12,
+        "closed_48h": 14,
+        "closed_7d": 16,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -400,6 +400,60 @@
         "open_followup_backed": 26,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "W-14",
+            "kind": "removed_declined",
+            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
+            "text": "[operator-decision] Registry/launch_manifest lineup final; worker_fast, eval_batch_frontdoor, em\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "W-21",
+            "kind": "ticked",
+            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
+            "text": "[operator-decision] **Flags to set in the launcher env at release (operator decision 2026-11-09;\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
+            "text": "W8 \u2014 promotion evals [operator-decision] (impl 2.4, ~1 day wiring): confirmed candidates trigger\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
+            "text": "Fix real_suite_v1 discriminability BEFORE certifying OP-1 [operator-decision] (forward work from\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
+            "text": "W6f \u2014 re-establish the T1 quality baseline on the new instrument. [operator-decision] Cleared",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
+            "text": "T0.2 \u2014 Stand up the GPU reasoner as a stack-managed service. [operator-decision] Add start_scaff\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -416,60 +470,6 @@
             "kind": "ticked",
             "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
             "text": "[non-inference] **Ten fully-built, fully-tested, zero-production-importer modules** (1-3 test im\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "AP-HOLD-RELEASE-REVIEW",
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "(added 2026-11-09): Immediately before the operator lifts the Autopilot hold, re-review every bo\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "W-12",
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "`verify_llama_cpp.sh` + `verify_kernel_store.sh` pass; served binary proven by digest/ggml linka\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Brand-new era fenced via operator ratify script (the era and baseline files are human-only): bas\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "W-19",
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Belief ingest canary armed; first post-hook trial verified; any new write-side capture (selector\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "AP-JOURNAL-STALENESS-AUDIT \u2014 review the autopilot journal for stale assumptions before any relau\u2026",
             "window_48h": true
           }
         ],
@@ -1481,22 +1481,22 @@
       "closed_in_file": 72,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 7,
+        "churn_48h": 7,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 5,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 5,
+        "closed_48h": 7,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -1504,6 +1504,33 @@
         "open_followup_backed": 10,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "LOOP-11",
+            "kind": "ticked",
+            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
+            "text": "[operator-decision] keeper must run the arm checks BEFORE starting the launcher: `rowflow.py` `a\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
+            "text": "KEEPER-CLASS-FIX \u2014 keeper/placement class fix [operator-decision] (in flight, class-fix agent, d\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "ROWFLOW2-SHADOW-WEEK",
+            "kind": "ticked",
+            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
+            "text": "[operator-decision] \u2014 run `scripts/coordination/rowflow2/run_shadow.sh` for 7 CONSECUTIVE days (\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1547,24 +1574,6 @@
             "kind": "removed_declined",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "ROWFLOW-IDLE-GRACE-FIELD \u2014 a row may declare idle_grace_s. The IDLE-HELD owner warning (4b78e371\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "LINEUP-CTX-DEPTH-CURVE [inference] \u2014 after the NEXT production kernel promotion (v11), measure d\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "LOOP-58",
-            "kind": "ticked",
-            "sha": "2f3cb9f6ad30abe819438c22fe0c294927943c60",
-            "text": "`rowflow.publish` refuses a null or empty `decision_rule`/`result_path` (rowflow.py:770-771), bu\u2026",
             "window_48h": false
           }
         ],
@@ -3838,22 +3847,22 @@
       "closed_in_file": 27,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 5,
+        "churn_48h": 6,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 2,
+        "closed_48h": 3,
+        "closed_7d": 3,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -3861,6 +3870,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
+            "text": "Is promotion-gate coverage insufficient? [operator-decision] (the actual open question behind th\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
