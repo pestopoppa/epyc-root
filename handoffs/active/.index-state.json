@@ -454,12 +454,12 @@
       "closed_in_file": 11,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -468,11 +468,11 @@
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 21,
         "open_intake_backed": 4,
@@ -493,7 +493,7 @@
             "kind": "ticked",
             "sha": "891a9d1f92992fc41dcb40de29b42d4df14f64dc",
             "text": "[non-inference] Land four zero-inference verifier-soundness gates in epyc-orchestrator (intake-4\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
@@ -527,7 +527,7 @@
             "title": "[non-inference] Land four zero-inference verifier-soundness gates in epyc-orchestrator (intake-4\u2026",
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -632,12 +632,12 @@
       "closed": 17,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -646,11 +646,11 @@
           "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 6,
+        "intake_48h": 4,
         "intake_7d": 11,
         "open_followup_backed": 4,
         "open_intake_backed": 2,
@@ -707,7 +707,7 @@
             "kind": "ticked",
             "sha": "c0cc92b769e2eeb5414f9fbf6d7292d4d6047771",
             "text": "[non-inference] Adopt Moonshiner fail-closed top-K teacher logprob Parquet sidecar contract (int\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
@@ -783,7 +783,7 @@
             "title": "[non-inference] Adopt Moonshiner fail-closed top-K teacher logprob Parquet sidecar contract (int\u2026",
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -824,7 +824,7 @@
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 23,
         "open_intake_backed": 11,
@@ -857,7 +857,7 @@
             "title": "[non-inference] Build the unified 5-arm fleet escalation/delegation benchmark harness and strict\u2026",
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
@@ -866,7 +866,7 @@
             "title": "[non-inference] Run Path 2 Stage A zero-GPU offline screen of QSA-guided verbatim context slicin\u2026",
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-17",
@@ -1272,7 +1272,7 @@
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 5,
         "open_followup_backed": 16,
         "open_intake_backed": 7,
@@ -1346,7 +1346,7 @@
             "title": "[inference] Adopt Apache-2.0 Infini-AI-Lab/ServeLearnBench@57aa919 (intake-4454, intake-4457) vi\u2026",
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
@@ -1406,12 +1406,12 @@
       "closed_in_file": 103,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 4,
         "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1420,11 +1420,11 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 4,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 7,
+        "intake_48h": 5,
         "intake_7d": 13,
         "open_followup_backed": 52,
         "open_intake_backed": 14,
@@ -1472,7 +1472,7 @@
             "kind": "ticked",
             "sha": "891a9d1f92992fc41dcb40de29b42d4df14f64dc",
             "text": "[non-inference] Adopt NOCA, OpenShell, and jillclimb containment and transaction hardening in ep\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
@@ -1481,7 +1481,7 @@
             "kind": "ticked",
             "sha": "c0cc92b769e2eeb5414f9fbf6d7292d4d6047771",
             "text": "[non-inference] Fix live license-admission gap in epyc-orchestrator src/autopilot_core/data_admi\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
@@ -2073,11 +2073,11 @@
       "closed_in_file": 29,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 2,
           "transferred_folded": 0
         },
@@ -2091,7 +2091,7 @@
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 3,
         "intake_7d": 6,
         "open_followup_backed": 19,
         "open_intake_backed": 6,
@@ -2121,7 +2121,7 @@
             "kind": "removed_declined",
             "sha": "489658b3cf880e1ac657c856576458c298248fb9",
             "text": "[non-inference] Prototype SWM-lite beside SkillBank (intake-4438, intake-4451, intake-4454, inta\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
@@ -2203,7 +2203,7 @@
             "title": "[non-inference] Prototype SWM-lite beside SkillBank (intake-4438, intake-4451, intake-4454, inta\u2026",
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -2260,7 +2260,7 @@
         "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 5,
         "open_followup_backed": 14,
         "open_intake_backed": 8,
@@ -2350,7 +2350,7 @@
             "title": "[inference] Add unedited stock-weight AtomicChat/Muse-Glimmer-1.5-30B-GGUF (intake-4450; standar\u2026",
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-20",
@@ -2500,7 +2500,7 @@
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 5,
         "open_intake_backed": 8,
@@ -2569,7 +2569,7 @@
             "title": "[non-inference] Forward-port LoyalAI/loyal-6gb explicit-post signed Hadamard metadata/graph (int\u2026",
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-19",
@@ -2748,7 +2748,7 @@
         "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 33,
         "open_intake_backed": 13,
@@ -2871,7 +2871,7 @@
             "title": "[non-inference] Run Path 3 composable pre-gen and mid-turn activation escalation/dead-end probe \u2026",
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-19",
@@ -2923,7 +2923,7 @@
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 10,
         "open_followup_backed": 11,
         "open_intake_backed": 7,
@@ -2992,7 +2992,7 @@
             "title": "[non-inference] Port NeuralSplice rollback and determinism test patterns (intake-4432, intake-44\u2026",
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",

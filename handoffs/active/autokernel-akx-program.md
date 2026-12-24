@@ -577,3 +577,11 @@
 ### Dec 23, 2026 Intake — Knowledge-Only Closure (`K3`, no boxes)
 
 - *(2026-12-23 intake closure K3, no box — `intake-4468`, `intake-4493`)*: AKX ordered correctness gates and model-output identity checks already cover agent-written kernel validation (`intake-4468`). Codified `v14` PR review rule from `llama.cpp` PR `#32483` (`intake-4493`): any scalar scale applied to `-ot ...=CPU` host-pinned tensors (Q38FN PLE, DS41 Engram) MUST use load-time host-scalar `ggml_scale`, never `ggml_mul` against a host tensor, to prevent 32-row `offload_op` graph reallocations (`GGML_SCHED_DEBUG_REALLOC=1`). Ref: `research/deep-dives/intake-20261223-dec23/w0f.md`, `w2a.md`.
+
+### Dec 24, 2026 — Bulk-First front end for bounded AKX campaigns (note, no boxes)
+
+- Bounded bulk campaigns now enter AKX through [`docs/guides/bulk-kernel-optimization-runbook.md`](../../docs/guides/bulk-kernel-optimization-runbook.md), which sits ahead of the v1.2 kernel-performance runbook:
+  - **Regime A** (`B0 -> B4`) comes first, followed by the Wave-33 batched-stack protocol.
+  - The flow is EIR `bulk_planner.py` (manifest), then `bulk_wave_driver.py` (receipt), feeding AKX bounded paired evaluation.
+  - Paired evaluation runs `noisy_incumbent_receipt_check.py`, `gfx90a_hazard_gate.py` and `runbook_canary_abba_audit.py`.
+- Granted windows only. `op-ak-hold` on `autokernel/loop/` is unchanged, and no box state was changed.

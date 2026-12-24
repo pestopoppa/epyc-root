@@ -5,7 +5,22 @@ description: Run the pre-budgeted, profile-driven kernel optimization runbook fo
 
 # Kernel Optimize
 
-Measure first, build only what the profile supports, stop on a named verdict. Source of truth: [`kernel-performance-runbook.md`](../../../docs/guides/kernel-performance-runbook.md) (v1.1, 2026-12-14). Numbers and rules: [`runbook_gates.yaml`](runbook_gates.yaml). Landed v1.1 commits: `epyc-root` Wave 1 (this tree); `epyc-inference-research` `origin/main` `ccc60c5ba` (Wave 2 Stage 3 CLIs); `llama.cpp-experimental` `experimental/s4a-v13p1-lever-registry-20261214` `f5fc9294f` off `b50185a54` (Wave 3 lever registry, static gates only).
+Measure first, build only what the profile supports, stop on a named verdict. Source of truth: [`kernel-performance-runbook.md`](../../../docs/guides/kernel-performance-runbook.md) (v1.2, 2026-12-24), front-ended by [`bulk-kernel-optimization-runbook.md`](../../../docs/guides/bulk-kernel-optimization-runbook.md). Numbers and rules: [`runbook_gates.yaml`](runbook_gates.yaml). Landed commits: `epyc-root` Wave 1 (this tree); `epyc-inference-research` `origin/main` `8a6645d54` (Wave 2 LIVE: `bulk_planner.py`, `bulk_wave_driver.py`, on top of the v1.1 Stage 3 CLIs at `ccc60c5ba`); `llama.cpp-experimental` `experimental/s4a-v13p1-lever-registry-20261214` `f5fc9294f` off `b50185a54` (Wave 3 lever registry, static gates only).
+
+## Bulk-First entry (v1.2, mandatory)
+
+1. **Always start with the planner.** Run `python3 -m scripts.kernel_rnd.runbook.bulk_planner` (EIR) to produce the `epyc.runbook.bulk_wave_manifest.v1` manifest. This is Regime A, `B0 -> B4`.
+2. **Hard Rung Preemption.** Never schedule rung `k+1` while rung `k` has an open candidate with `expected_e2e_gain` of at least 5% (`B0`/`B1`) or at least 10% (`B2`/`B3`). `B0` (fallbacks, flags, topology, graph reuse) blocks everything.
+3. **Run every `B1`–`B4` wave through `bulk_wave_driver.py`** (Wave-33 protocol), which writes `epyc.runbook.bulk_wave_receipt.v1`. The stages are:
+   - the 7-gate offline pack
+   - a single-build batched `GGML_LEVER_OVERRIDE`/`GGML_LEVER_WITNESS` + `-ub 8` KLD screen
+   - a compound stacked ABBA plus `noisy_incumbent_receipt_check.py`
+   - `ddmin_bisect` on failure, or `loo_performance_screen` when 4 or more levers pass
+   - a 60 s re-profile and re-rank
+4. **`M5` stays locked** until `macro_exit_satisfied == true` (all 4 exit criteria in `runbook_gates.yaml` `bulk_regime.macro_exit_gate`) **and** the operator explicitly opts in. `M5` is capped at 2 h of hardware time and 20 candidates, and a family halts after 8 consecutive `< 3%` attempts with 0 KEEPs.
+5. Both `bulk_planner.py` and `bulk_wave_driver.py` are live (Wave 2, `8a6645d54`). If one is missing from a checkout, run the same stages by hand with the existing CLIs listed in the bulk runbook §4. A missing gate tool means `BLOCKED`.
+
+The phases below are the per-candidate machinery inside each bulk wave.
 
 ## Role in the two iterations
 

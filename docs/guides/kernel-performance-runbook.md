@@ -1,14 +1,27 @@
-# Kernel performance runbook for a new model (v1.1)
+# Kernel performance runbook for a new model (v1.2)
 
-> **Status: v1.1 UPDATED 2026-12-14** — distils the Dec 7–14 sprints (blueprint: 4 read-only cross-family audits;
+> **Status: v1.2 UPDATED 2026-12-24.** The front door is now **Regime A (Bulk-First Macro-Blitz)** in
+> [`bulk-kernel-optimization-runbook.md`](./bulk-kernel-optimization-runbook.md). It is mandatory: run `B0 -> B4`
+> before any marginal iteration (`M5`). `M5` stays locked until the Macro-to-Micro Exit Gate passes and the operator
+> opts in.
+>
+> Builds on:
+> - `V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1`: llama `aa4f5884e`, `339` levers.
+> - The Dec 14–24 `AKX` gate suite: `gfx90a_hazard_gate`, `noisy_incumbent_receipt_check`,
+>   `runbook_canary_abba_audit`, `megaverify_hip_contracts`, `evaluator/correctness`.
+>
+> No benchmarks were run for this revision. Historical v1.1 and v1.0 status follows unchanged.
+>
+> **v1.1 status: UPDATED 2026-12-14** — distils the Dec 7–14 sprints (blueprint: 4 read-only cross-family audits;
 > no benchmarks run for this revision). Host is now **dual MI210** (§2.1). Standing champion:
 > `production-consolidated-v13.1@b50185a54`. The Dec 7 Stage 4a branch (`1c5e60a4d`) was never folded into v13.1
 > (merge base `7c367be77`); Stage 4a is being forward-ported onto `experimental/s4a-v13p1-lever-registry-20261214`.
 > Until that branch passes the G0 branch capability preflight (§4), registry/witness/ddmin steps are `BLOCKED` on
 > any v13.1-derived branch. Stage 5 (prospective Iteration 1 run) is still next. New v1.1 lever families and rules
 > are `ADVISORY_ONLY` Iteration-1 priors unless marked hard. Landed: Wave 1 `epyc-root` runbook/skill/gates
-> (this tree); Wave 2 `epyc-inference-research` `origin/main` @ `ccc60c5ba` (v1.1 hardened Stage 3 CLIs: `check-capabilities`,
-> fail-closed `attest-fold`, `110 passed, 1 skipped`, `ruff` clean); Wave 3 `llama.cpp-experimental` local branch
+> (this tree); Wave 2 `epyc-inference-research` `origin/main` @ `8a6645d54` LIVE (`bulk_planner.py`, `bulk_wave_driver.py`,
+> `179 passed, 1 skipped`, `ruff` clean; builds on v1.1 Stage 3 CLIs `ccc60c5ba`: `check-capabilities`,
+> fail-closed `attest-fold`); Wave 3 `llama.cpp-experimental` local branch
 > `experimental/s4a-v13p1-lever-registry-20261214` @ `f5fc9294f` off `production-consolidated-v13.1@b50185a54`
 > (static gates only; no live GPU/CPU smoke yet). Historical v1.0 status follows unchanged.
 >
@@ -36,6 +49,12 @@ by measuring first and building only what the profile supports.
 
 Decision telemetry per candidate: lever class, profile evidence, `target_effect`, gate reached, verdict,
 measured effect, wall time, model tier used.
+
+**Two-regime entry (v1.2):**
+- Every run enters **Regime A** (`B0 -> B4`) in
+  [`bulk-kernel-optimization-runbook.md`](./bulk-kernel-optimization-runbook.md) §2–§3, with hard rung preemption.
+- This runbook's phases and gates are the per-candidate machinery inside each bulk wave.
+- **Regime B** (`M5` marginal polish) is opt-in only, after the exit gate passes.
 
 ## 2. Roofline, active bytes and gap budget
 
@@ -209,6 +228,19 @@ true prospective calibration begins in Iteration 1.
 A candidate without it does not build.
 
 ## 4. Five-gate cost-escalating funnel
+
+> **v1.2:** In Regime A, the gates run as the **Wave-33 batched-stack protocol**
+> ([bulk runbook §4](./bulk-kernel-optimization-runbook.md#4-wave-33-bulk-execution-engine-every-b1b4-wave)):
+> 1. Disjoint lanes pass a 7-gate offline pack.
+> 2. One build is screened with batched `GGML_LEVER_OVERRIDE`/`GGML_LEVER_WITNESS` and `-ub 8` KLD.
+> 3. A compound stacked ABBA runs, checked by `noisy_incumbent_receipt_check.py`.
+> 4. On failure, `ddmin_bisect` isolates the culprit (0 rebuilds). On a pass with 4 or more levers, a LOO screen
+>    prunes free-riders.
+>
+> Bulk ends only at the **Macro-to-Micro Exit Gate**
+> ([bulk §5.2](./bulk-kernel-optimization-runbook.md#52-hard-macro-to-micro-exit-gate-all-4-must-hold)). `M5` is
+> capped at 2 h of hardware time and 20 candidates, and a family halts after **8 consecutive `< 3%` attempts with 0
+> KEEPs**.
 
 | Gate | Check | Fails on |
 |---|---|---|

@@ -1,7 +1,7 @@
-# Machine-readable form of docs/guides/kernel-performance-runbook.md (v1.1, updated 2026-12-14; v1.0 calibrated 2026-12-06).
+# Machine-readable form of docs/guides/kernel-performance-runbook.md (v1.2, updated 2026-12-24, with bulk-first front door docs/guides/bulk-kernel-optimization-runbook.md; v1.1 2026-12-14; v1.0 calibrated 2026-12-06).
 # The runbook wins on disagreement.
 schema: epyc.kernel_optimize_gates.v1
-schema_version: 1.1
+schema_version: 1.2
 
 ceilings_gb_s:
   mi210_scope: single_device
@@ -136,3 +136,62 @@ boundaries:
   frozen_production_kernels: never_touch
   freeze_handoff: kernel-promotion
   op_ak_hold_autokernel_loop: never_lift
+
+# v1.2 (2026-12-24): Regime A Bulk-First Macro-Blitz. See docs/guides/bulk-kernel-optimization-runbook.md.
+bulk_regime:
+  entry: mandatory
+  rungs: [B0, B1, B2, B3, B4]
+  rung_preemption:
+    rule: block_rung_k_plus_1_while_rung_k_has_open_candidate_at_or_above_threshold
+    open_candidate_gain_pct_gte: {B0: 5, B1: 5, B2: 10, B3: 10}
+    b0_blocks_all: true
+    roi_bands: {B0: "2x-16x", B1: "1.3x-3x", B2: "1.5x-4.5x", B3: "1.2x-60x", B4: novel_primitive_4_lane}
+    b4_lanes: [A_attention_kv_sparse, B_moe_gemv_gemm_quant, C_recurrent_hc_norm_rope, D_host_graph_collectives_lifecycle]
+    lane_file_overlap: reject
+  bps_priors:
+    formula: "expected_e2e_gain_pct * W_regime * P_rung / (est_eng_hours + 2 * est_hw_hours)"
+    gain_cap: affected_critical_path_share_pct_times_max_theoretical_speedup_fraction
+    w_regime: {primary_concurrent_or_long_ctx: 1.5, np1_short: 1.0, secondary_opt_in: 0.5}
+    p_rung: {B0: 0.95, B1: 0.80, B2: 0.55, B3: 0.65, B4: 0.40, M5: 0.10}
+    hw_hours_weight: 2
+  macro_exit_gate:
+    require_all: true
+    fallback_share_pct_max: 1.0
+    roofline:
+      peer_within_pct: 10
+      or_b_sust_pct_min: 75
+      or_mfma_80tf_pct_min: 65
+      and_np4_scaling_eff_pct_min: 65
+    overhead:
+      host_bubble_plus_copy_pct_max: 8
+      graph_reuse_pct_min: 95
+    diminishing_returns:
+      top_remaining_b0_b4_gain_pct_lt: 5
+      or_consecutive_waves: 2
+      or_consecutive_wave_combined_gain_pct_lt: 5
+  m5_marginal_breaker:
+    locked_until: [macro_exit_satisfied, operator_opt_in]
+    hw_hours_max: 2
+    candidates_max: 20
+    family_halt_after_consecutive_attempts: 8
+    attempt_gain_pct_lt: 3
+    keeps_in_window: 0
+    keep_requires: noisy_incumbent_receipt_check_rc0
+  wave33_offline_pack:
+    - {gate: capability_and_sprawl, tools: ["phase_runner.py check-capabilities", "lint_lever_sprawl.py --diff", "lint_lever_sprawl.py --whole-tree --baseline-json"], pass: READY_rc0}
+    - {gate: spill_resources, tools: [check_hip_kernel_resources.py], fanout: every_includer_tu, pass: zero_new_spill_scratch_dynamic_stack}
+    - {gate: gfx90a_hazard, tools: [scripts/analysis/gfx90a_hazard_gate.py], pass: zero_hazards}
+    - {gate: wave64_preflight, tools: ["scripts/autokernel/reciprocal_source_preflight.py --wave64"], pass: clean}
+    - {gate: hip_protocol_contracts, tools: [scripts/autokernel/megaverify_hip_contracts.py, scripts/analysis/akx_lachesis_litmus_and_sentryward.py], pass: all_fixtures}
+    - {gate: poisoned_tile_boundary, tools: [scripts/autokernel/runbook_canary_abba_audit.py], m_values: [bm-1, bm, bm+1, 2bm-1], pass: validate_poison_and_canaries}
+    - {gate: adversarial_boundary_oracle, tools: [scripts/kernel_rnd/autokernel/evaluator/correctness.py], pass: evaluate_t0_fail_closed}
+  wave33_stages:
+    stage2_batched_screen: {compiles: 1, canaries: run_p8_canaries.py, toggles: GGML_LEVER_OVERRIDE, witness: GGML_LEVER_WITNESS, fired_count_min: 1, fallback_share_pct_max: 1.0, graph_reuse_drop_pct_max: 5, kld_ub: 8, untargeted_zero_kld_canary: dispatch_ladder_changes}
+    stage3_stack: {abba: compound_stacked, receipt_check: noisy_incumbent_receipt_check.py, aa_pairs_min: 2, pareto_floor_ratio: 0.995, on_fail: ddmin_bisect_zero_rebuilds, on_pass_levers_gte_4: loo_performance_screen, free_rider_prune_pct_lte: 0}
+    stage4_reprofile: {after_jump_pct_gte: 15, profile_s: 60}
+  driver_contract:
+    planner: bulk_planner.py
+    manifest_schema: epyc.runbook.bulk_wave_manifest.v1
+    driver: bulk_wave_driver.py
+    receipt_schema: epyc.runbook.bulk_wave_receipt.v1
+    fold: phase_runner.py attest-fold
