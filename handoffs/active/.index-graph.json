@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T13:11:58Z",
-  "head_sha": "59044ca905ef4286d3be3a6c9784f238859c3069",
+  "generated_at": "2026-12-25T13:15:07Z",
+  "head_sha": "a6f56a4600d844bfea54a3b39361f63fbbee42bf",
   "inflow_summary": {
     "churn_48h": 248,
     "churn_7d": 338,
@@ -213,8 +213,8 @@
     },
     "closed_48h": 176,
     "closed_7d": 240,
-    "followup_48h": 60,
-    "followup_7d": 63,
+    "followup_48h": 61,
+    "followup_7d": 64,
     "intake_48h": 53,
     "intake_7d": 109,
     "retired_churn_48h": [],
@@ -3276,8 +3276,8 @@
         },
         "closed_48h": 7,
         "closed_7d": 13,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 5,
         "intake_7d": 10,
         "open_followup_backed": 2,
@@ -3356,7 +3356,17 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2026-12-25",
+            "id": "COLAB-DS41F-1214-DFLASH2-DRAFTER-1",
+            "intakes": [],
+            "title": "[inference] Train and locally verify a compact 5-layer dense LLM_ARCH_DFLASH (DFlash2) drafter f\u2026",
+            "ts": "2026-12-25T13:12:37+00:00",
+            "via": "handoffs(s5): add operator-approved COLAB-DS41F-1214-DFL",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-25",
