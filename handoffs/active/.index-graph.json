@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T13:15:07Z",
-  "head_sha": "a6f56a4600d844bfea54a3b39361f63fbbee42bf",
+  "generated_at": "2026-12-25T13:34:34Z",
+  "head_sha": "580151b8d1976f2c8c761fdbe141b78d2bf379bc",
   "inflow_summary": {
     "churn_48h": 248,
     "churn_7d": 338,
@@ -227,15 +227,15 @@
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 191,
-      "closed_in_file": 57,
-      "dispatchable": 10,
+      "closed": 192,
+      "closed_in_file": 58,
+      "dispatchable": 9,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 8,
+        "inference_gated": 7,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -263,7 +263,7 @@
         "intake_48h": 6,
         "intake_7d": 9,
         "open_followup_backed": 3,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -449,7 +449,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 10,
+      "open": 9,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
