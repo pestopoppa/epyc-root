@@ -199,8 +199,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T12:32:58Z",
-  "head_sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
+  "generated_at": "2026-12-25T12:33:46Z",
+  "head_sha": "57475f461adb249933c948f2ff9005fc31fc777e",
   "inflow_summary": {
     "churn_48h": 239,
     "churn_7d": 329,
@@ -218,10 +218,10 @@
     },
     "closed_48h": 167,
     "closed_7d": 231,
-    "followup_48h": 59,
-    "followup_7d": 62,
-    "intake_48h": 52,
-    "intake_7d": 108,
+    "followup_48h": 60,
+    "followup_7d": 63,
+    "intake_48h": 53,
+    "intake_7d": 109,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -2824,8 +2824,8 @@
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 5,
-        "intake_7d": 5,
+        "intake_48h": 6,
+        "intake_7d": 6,
         "open_followup_backed": 8,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -2859,6 +2859,18 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-25",
+            "id": "AK-ISA-ASM-SUPEROPT-PILOT-1",
+            "intakes": [
+              "intake-4558",
+              "intake-3057"
+            ],
+            "title": "[inference] Execute a clean-room adaptation of nocompiler-dev/NoCompiler (Apache-2.0, intake-455\u2026",
+            "ts": "2026-12-25T12:33:23+00:00",
+            "via": "docs+handoffs(s5): add UFH-ANDROID-INTRANET-APK-1, AK-IS",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "id": "AK-NOCOMPILER-CERT-AND-FP64-ORACLE-1",
@@ -2903,18 +2915,6 @@
               "intake-4504"
             ],
             "title": "[inference] Prototype a register-resident FP16 MFMA dequantization variant for EXL3/MXFP4 on MI2\u2026",
-            "ts": "2026-12-24T10:12:32+00:00",
-            "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "id": "AK-IQ1M-GFX90A-MMQ-AND-Q10-IQK-1",
-            "intakes": [
-              "intake-4515",
-              "intake-4500"
-            ],
-            "title": "[inference] Close the two shared GSQ-RCO kernel gaps affecting both DeepSeek-V4.1-Flash-1214 (in\u2026",
             "ts": "2026-12-24T10:12:32+00:00",
             "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
             "window_48h": true
@@ -5013,8 +5013,8 @@
         },
         "closed_48h": 10,
         "closed_7d": 18,
-        "followup_48h": 3,
-        "followup_7d": 4,
+        "followup_48h": 4,
+        "followup_7d": 5,
         "intake_48h": 6,
         "intake_7d": 12,
         "open_followup_backed": 50,
@@ -5094,6 +5094,15 @@
           }
         ],
         "recent_followups": [
+          {
+            "date": "2026-12-25",
+            "id": "UFH-ANDROID-INTRANET-APK-1",
+            "intakes": [],
+            "title": "[non-inference] Build a minimal, sideloadable Android APK for Daniele's phone over the local int\u2026",
+            "ts": "2026-12-25T12:33:23+00:00",
+            "via": "docs+handoffs(s5): add UFH-ANDROID-INTRANET-APK-1, AK-IS",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "id": null,
