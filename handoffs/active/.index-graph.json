@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T19:30:59Z",
-  "head_sha": "eb984a47e126e09a69b68dbcbace9b9ae7091e77",
+  "generated_at": "2026-12-25T19:33:24Z",
+  "head_sha": "3cf5912455ceb267a59c80f4962ae70df98d19d7",
   "inflow_summary": {
-    "churn_48h": 261,
-    "churn_7d": 355,
+    "churn_48h": 263,
+    "churn_7d": 357,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 190,
+      "ticked": 192,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 257,
+      "ticked": 259,
       "transferred_folded": 0
     },
-    "closed_48h": 190,
-    "closed_7d": 257,
+    "closed_48h": 192,
+    "closed_7d": 259,
     "followup_48h": 61,
     "followup_7d": 63,
     "intake_48h": 51,
@@ -1597,22 +1597,22 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 22,
+        "churn_48h": 15,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 11,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 19,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 19,
+        "closed_48h": 13,
+        "closed_7d": 21,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -1620,6 +1620,24 @@
         "open_followup_backed": 13,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "3cf5912455ceb267a59c80f4962ae70df98d19d7",
+            "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "3cf5912455ceb267a59c80f4962ae70df98d19d7",
+            "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1672,24 +1690,6 @@
             "kind": "ticked",
             "sha": "4d7c336768be5bbf09f947e763a8a14926e79d2a",
             "text": "[inference] If LSA-COVERAGE-PROXY-SCREEN-1 clears GO, add a default-OFF per-head coverage gate t\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QSA-GVR-TOPK-1",
-            "kind": "ticked",
-            "sha": "a198c84f0dd0a42d75bf671239853a4dc0d4d33f",
-            "text": "[inference] Dump QSA indexer scores alongside indices on Qwen4-35B-A3B at 32K/256K/704K (extendi\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "ROPE-1M-PHASE-PRECISION-1",
-            "kind": "ticked",
-            "sha": "e6fa4486607b303cb7048ff6ff65d2cf8c096732",
-            "text": "[inference] Build an independent FP64 RoPE phase/rotation oracle at d1M and d2M, port PR #34498 \u2026",
             "window_48h": true
           }
         ],

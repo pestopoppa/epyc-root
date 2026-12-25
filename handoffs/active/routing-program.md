@@ -438,6 +438,7 @@ Historical notes for RTG-RETRAIN-1:
     fallback for those 8. Not built; (c) is a routing policy, not a speed fix.
     Harness extension `run_typed_decisions_native_parallel` (`src/typed_decisions/native.py`, +251 lines, ruff
     clean, 209 native unit tests pass) is **uncommitted** pending TD-1d.0.
+    - 2026-12-25 S3 offline implementation (`epyc-orchestrator@5fcd83700`): landed `src/typed_decisions/multitoken_fallback.py` (Option (c) multi-token routing policy: native single-token / TD-29 single-token code-alias / deterministic JSON fallback with exact denominator conservation, per-question cost estimate & top-two confidence margin) + `tests/unit/test_td1d4_multitoken_fallback.py` (`19/19` PASS, `0` ruff). Box stays `[ ]` pending live multi-token inference verification.
 - [ ] **TD-29 — Shadow-only closed-set tool arguments until v11 (operator ruling Q4, 2026-09-29).** [inference] Today
   - 2026-11-09 audit: SV. Anchor `src/features.py:335` fixed inline. Umbrella of M0a-M4.
   `typed_decisions_tool_args` (`src/features.py:335` (was :258), default off) has REPLACE semantics only: `context.py:630-631` swaps
