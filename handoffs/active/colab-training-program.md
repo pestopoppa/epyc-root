@@ -164,6 +164,7 @@ Immediate Month-1 off-host Colab Ultra 20x jobs with **zero dependency on finali
       · done when: 5-layer dense DFlash2 Q8_0 GGUF <=3.5 GiB fits GPU 1 with 0 DS41F-1214 GPU MoE layers evicted, passes exact Colab-to-llama.cpp forward parity and 100% greedy token parity in DS41F-CORESIDENT-50G-HYBRID-48T-1, clears >= +20% speedup over 18.3 t/s co-resident CED baseline on np=1 and native np=4 ABBA with zero regression on live Qwen4/LFM2.5/Q38-27B.
       · gate: none        · inputs: `handoffs/active/colab-training-program.md` `handoffs/active/deepseek-v41-flash-evaluation.md` `handoffs/active/speculative-decoding.md`
       · tier: opus
+      · 2026-12-25 S1 Stage-1 COMPLETE (Wrap-Up #408, EIR@6525b48e1): 900/900 real on-policy DS41F-1214 sequences (106 T4 + 794 stratified eval, seed=42 shuffled) dumped on 2x MI210 (15/40 MoE + 40/40 non-expert, 54.42+59.25 GiB) + 48T Nodes 2+3 (48-95 `--interleave=2,3`) at 146.68 eff tok/s (`-np 4 -b 4096 -ub 2048`, max GPU 52.0C, 0 thermal pauses, 48-95 returned to S2). Output `/mnt/raid0/llm/tmp/ds41f_dflash2_dump/` (manifest `ds41f-dflash2-tapdump/1`, 708,807 exact tokens, S=1 dynamic unpadded T<=1152, 33.805 GiB / 36.298 GB BF16, 0% padding, 100% finite/shift/mask verified, validate_dump check_sha=True 0 errors; ready for Stage-2 Colab Ultra training). Box stays `[ ]` (Stage 2 Colab + Stage 3 verify remain).
 
 ## Track: colab-deferred-and-parked
 
