@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T02:43:45Z",
-  "head_sha": "60d6f22c763563861201823a0a4c413446de53af",
+  "generated_at": "2026-12-25T02:45:32Z",
+  "head_sha": "139c9a6a11feb2ac6d547e0be549225739056023",
   "inflow_summary": {
-    "churn_48h": 201,
-    "churn_7d": 291,
+    "churn_48h": 203,
+    "churn_7d": 293,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 130,
+      "ticked": 132,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 195,
+      "ticked": 197,
       "transferred_folded": 0
     },
-    "closed_48h": 130,
-    "closed_7d": 195,
+    "closed_48h": 132,
+    "closed_7d": 197,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1169,7 +1169,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 11,
+      "age_days": 0,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -1188,22 +1188,22 @@
       "handoff": "numa-placement-and-contention.md",
       "id": "INF-45",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 5,
+        "churn_48h": 7,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 0,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 0,
+          "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 2,
+        "closed_7d": 2,
         "followup_48h": 5,
         "followup_7d": 5,
         "intake_48h": 1,
@@ -1211,6 +1211,24 @@
         "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "139c9a6a11feb2ac6d547e0be549225739056023",
+            "text": "(2) Per-role capacity curve \u2014 tok/s = f(np, context_depth) per role x shape. [inference]",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "139c9a6a11feb2ac6d547e0be549225739056023",
+            "text": "[inference] Fit per role x shape. Retain the raw measured points as attestation _(2026-12-24 tri\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1319,7 +1337,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-14",
+      "last_advanced": "2026-12-25",
       "next_action": "Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml",
       "open": 6,
       "priority": 0.6071,
@@ -1345,16 +1363,16 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 416,
-      "closed_in_file": 80,
-      "dispatchable": 4,
+      "closed": 417,
+      "closed_in_file": 81,
+      "dispatchable": 3,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 1,
-        "operator_gated": 2
+        "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -1381,7 +1399,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 1,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1520,7 +1538,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 4,
+      "open": 3,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
