@@ -2844,8 +2844,8 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 172,
-      "closed_in_file": 33,
+      "closed": 173,
+      "closed_in_file": 34,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -3005,7 +3005,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "needs_owner": 23,
+      "needs_owner": 22,
       "open": 22,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -3018,7 +3018,7 @@
       },
       "row_id": "EVL-10",
       "state": "active",
-      "total": 195
+      "total": 196
     },
     "model-evaluation-queue.md": {
       "archived_closed": 134,
