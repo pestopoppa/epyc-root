@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 116
+      "open": 115
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3733,33 +3733,42 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 418,
-      "closed_in_file": 82,
+      "closed": 419,
+      "closed_in_file": 83,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 17,
+        "churn_48h": 17,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 16,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
-        "closed_7d": 17,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 18,
+          "transferred_folded": 0
+        },
+        "closed_48h": 17,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 0,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "SPEC-INSTEP-HETERO-FFN-1",
+            "kind": "ticked",
+            "sha": "f01be0a1cec78dc2626b039881e213c1dbd41ea2",
+            "text": "[inference] Audit pinned amd/AMD-PACE STeP code and license, build an isolated EPYC+MI210 FFN-pr\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3821,15 +3830,6 @@
             "kind": "ticked",
             "sha": "5fd9002a1436a543120c2df9caea3151ab339bae",
             "text": "[inference] Convert already-released nvidia/Qwen3.8-27B-SoloSpec (r=128 LoRA + LiteTree head) to\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "GDN-KVBUFFER-VERIFY-AND-FOLD-1",
-            "kind": "ticked",
-            "sha": "a953c5e563edfeae343fd0a111f457b8eb2cf383",
-            "text": "[inference] Prototype KVBuffer accepted-prefix GDN factor-buffer verification (alpha/key/delta b\u2026",
             "window_48h": true
           }
         ],
@@ -3896,7 +3896,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 2,
+      "open": 1,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
