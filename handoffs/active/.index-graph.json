@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T00:43:40Z",
-  "head_sha": "acfe3aa1bc96d3accf9e9e7d5092cdc9a8702cc8",
+  "generated_at": "2026-12-25T00:45:19Z",
+  "head_sha": "2d5f4f310cc4108cce4cebd3997931fff789c538",
   "inflow_summary": {
     "churn_48h": 180,
     "churn_7d": 270,
@@ -1352,8 +1352,8 @@
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 3,
-        "inference_gated": 6,
+        "dep_blocked": 4,
+        "inference_gated": 5,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -4812,16 +4812,16 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 385,
-      "closed_in_file": 105,
-      "dispatchable": 63,
+      "closed": 386,
+      "closed_in_file": 106,
+      "dispatchable": 62,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 9,
         "inference_gated": 31,
-        "operator_gated": 24
+        "operator_gated": 23
       },
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -4848,7 +4848,7 @@
         "intake_48h": 5,
         "intake_7d": 12,
         "open_followup_backed": 50,
-        "open_intake_backed": 14,
+        "open_intake_backed": 13,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -5017,7 +5017,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 64,
+      "open": 63,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
