@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T02:30:33Z",
-  "head_sha": "e5a1212a2789d6c1825551219a22fe55e2da798e",
+  "generated_at": "2026-12-25T02:32:50Z",
+  "head_sha": "4eb720f049254ba23831454f6bf170c4fdd12471",
   "inflow_summary": {
-    "churn_48h": 197,
-    "churn_7d": 287,
+    "churn_48h": 198,
+    "churn_7d": 288,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 126,
+      "ticked": 127,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 191,
+      "ticked": 192,
       "transferred_folded": 0
     },
-    "closed_48h": 126,
-    "closed_7d": 191,
+    "closed_48h": 127,
+    "closed_7d": 192,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1345,15 +1345,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 414,
-      "closed_in_file": 78,
-      "dispatchable": 6,
+      "closed": 415,
+      "closed_in_file": 79,
+      "dispatchable": 5,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -1381,7 +1381,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1520,7 +1520,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 6,
+      "open": 5,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -2150,22 +2150,22 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 5,
+        "churn_48h": 4,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 5,
+        "closed_48h": 4,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2173,6 +2173,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "MOE-CACHE-HOST-SWIGLU-KLD-FIX-1",
+            "kind": "ticked",
+            "sha": "4eb720f049254ba23831454f6bf170c4fdd12471",
+            "text": "[inference] On the next moe-cache rebase, bring in llama.cpp PR #34973 (`ggml_build_forward_orde\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,

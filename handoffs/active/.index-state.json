@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 123
+      "open": 122
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1413,22 +1413,22 @@
       "closed_in_file": 124,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 5,
+        "churn_48h": 4,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 5,
+        "closed_48h": 4,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1436,6 +1436,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "MOE-CACHE-HOST-SWIGLU-KLD-FIX-1",
+            "kind": "ticked",
+            "sha": "4eb720f049254ba23831454f6bf170c4fdd12471",
+            "text": "[inference] On the next moe-cache rebase, bring in llama.cpp PR #34973 (`ggml_build_forward_orde\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3697,8 +3706,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 414,
-      "closed_in_file": 78,
+      "closed": 415,
+      "closed_in_file": 79,
       "guarded": 0,
       "inflow": {
         "churn_48h": 13,
@@ -3722,7 +3731,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3860,7 +3869,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 6,
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
