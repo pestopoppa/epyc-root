@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 126
+      "open": 125
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2085,8 +2085,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 396,
-      "closed_in_file": 60,
+      "closed": 397,
+      "closed_in_file": 61,
       "guarded": 0,
       "inflow": {
         "churn_48h": 13,
@@ -2110,7 +2110,7 @@
         "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 4,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2268,7 +2268,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 5,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3701,22 +3701,22 @@
       "closed_in_file": 78,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 13,
+        "churn_48h": 13,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 12,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 13,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 14,
+          "transferred_folded": 0
+        },
+        "closed_48h": 13,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3724,6 +3724,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DF2-COMPACT-VOCAB-SUBHEAD-1",
+            "kind": "ticked",
+            "sha": "79b0d0f40b049839d515593a0b4a51df82a3fa0f",
+            "text": "[inference] Prototype a device-resident compact DFlash2 draft-only vocabulary head (inspired by \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3785,15 +3794,6 @@
             "kind": "ticked",
             "sha": "4131d1fabc69460a48cf1f0db0476520b3b647f5",
             "text": "[inference] Port upstream llama.cpp PR #34357 (intake-3927) onto s1-v13-candidate (3443d45ce) to\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "Q38FN-MTP-DEPTH-SAMPLED-RECHECK-1",
-            "kind": "ticked",
-            "sha": "4131d1fabc69460a48cf1f0db0476520b3b647f5",
-            "text": "[inference] Run a bounded Zen 5 48T/96T paired ABBA MTP depth sweep d in {1, 2, 3, 5} on Qwen3.8\u2026",
             "window_48h": true
           }
         ],
