@@ -2449,6 +2449,108 @@ def diff_scope(errs: list[str], state: dict, diff_base: str | None) -> tuple[lis
     return keep, warn
 
 
+# ---- ANTI-MISSED-FOLD-GATE-1: GO-fold guard ---------------------------------------------------
+GO_FOLD_SINCE_DEFAULT = "2026-12-26"
+_BOX_RE = re.compile(r"^\s*[-*]\s+\[( |x|X)\]\s+\**([A-Za-z0-9][A-Za-z0-9_.\-]*)")
+_GO_RE = re.compile(r"\bGO\b|\bpromoted\b|\bwinner\b")
+_NEG_RE = re.compile(r"NO[-_ ]GO|DON'?T GO|NOT GO|\bREJECT|\bFAIL|INCONCLUSIVE|\bRETIRED|\bSUPERSEDED", re.I)
+_FOLD_SHA = re.compile(r"FOLD:\s*wired@(?:[A-Za-z0-9_.\-]+@)?[0-9a-fA-F]{7,40}\b")
+_FOLD_BOX = re.compile(r"FOLD:\s*box=([A-Za-z0-9][A-Za-z0-9_.\-]*)")
+_FOLD_NONE = re.compile(r"FOLD:\s*(?:superseded|no-code)\b")
+_ISO = re.compile(r"\b(20\d\d-\d\d-\d\d)\b")
+
+
+def _go_open_ids(root: Path) -> set[str]:
+    ids: set[str] = set()
+    for f in sorted((root / "handoffs" / "active").glob("*.md")):
+        for ln in f.read_text(encoding="utf-8", errors="replace").splitlines():
+            m = re.match(r"^\s*[-*]\s+\[ \]\s+\**([A-Za-z0-9][A-Za-z0-9_.\-]*)", ln)
+            if m:
+                ids.add(m.group(1))
+    return ids
+
+
+def _go_blocks(lines: list[str]):
+    """Yield (lineno, id, block_text) for every `[x]` row; block = row + indented continuation."""
+    for i, ln in enumerate(lines):
+        m = _BOX_RE.match(ln)
+        if not m or m.group(1) == " ":
+            continue
+        blk = [ln]
+        for nxt in lines[i + 1:]:
+            if nxt.strip() and nxt[:1] in " \t" and not _BOX_RE.match(nxt):
+                blk.append(nxt)
+            else:
+                break
+        yield i + 1, m.group(2), "\n".join(blk)
+
+
+def _go_judge(rel: str, lineno: int, tid: str, text: str, open_ids: set[str]) -> str | None:
+    if not _GO_RE.search(text) or _NEG_RE.search(text):
+        return None
+    if _FOLD_SHA.search(text) or _FOLD_NONE.search(text):
+        return None
+    m = _FOLD_BOX.search(text)
+    if m:
+        if m.group(1) in open_ids:
+            return None
+        return (f"GO-FOLD: {rel}:{lineno} {tid}: `FOLD: box={m.group(1)}` points to a missing or "
+                f"non-open box; need an OPEN `[ ]` handoff checkbox with that ID")
+    return (f"GO-FOLD: {rel}:{lineno} {tid}: `[x]` GO row has no fold evidence; add one of "
+            f"`FOLD: wired@<sha>` | `FOLD: box=<OPEN-ID>` | `FOLD: superseded` | `FOLD: no-code`")
+
+
+def go_fold_problems(root: Path, since: str = GO_FOLD_SINCE_DEFAULT, staged: bool = False,
+                     strict: bool = True) -> list[str]:
+    """GO-fold violations. staged: only added `[x]` lines in the cached diff; strict: rows dated >= since."""
+    open_ids = _go_open_ids(root)
+    errs: list[str] = []
+    if staged:
+        r = subprocess.run(["git", "diff", "--cached", "--unified=0", "--", "handoffs/active/*.md"],
+                           cwd=root, capture_output=True, text=True)
+        cur, lineno, pend = "", 0, None
+        def flush():
+            nonlocal pend
+            if pend:
+                e = _go_judge(cur, pend[0], pend[1], "\n".join(pend[2]), open_ids)
+                if e:
+                    errs.append(e)
+            pend = None
+        for ln in r.stdout.splitlines():
+            if ln.startswith("+++ "):
+                flush(); cur = ln[6:] if ln.startswith("+++ b/") else ln[4:]
+            elif ln.startswith("@@"):
+                flush()
+                lineno = int(re.search(r"\+(\d+)", ln).group(1)) - 1
+            elif ln.startswith("+") and not ln.startswith("+++"):
+                lineno += 1
+                body = ln[1:]
+                m = _BOX_RE.match(body)
+                if m:
+                    flush()
+                    pend = (lineno, m.group(2), [body]) if m.group(1) != " " else None
+                elif pend and body.strip() and body[:1] in " \t":
+                    pend[2].append(body)
+                else:
+                    flush()
+            else:
+                flush()
+        flush()
+        return errs
+    if not strict:
+        return errs
+    for f in sorted((root / "handoffs" / "active").glob("*.md")):
+        lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
+        for lineno, tid, text in _go_blocks(lines):
+            dates = _ISO.findall(text)
+            if not dates or max(dates) < since:
+                continue
+            e = _go_judge(f"handoffs/active/{f.name}", lineno, tid, text, open_ids)
+            if e:
+                errs.append(e)
+    return errs
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true",
@@ -2465,7 +2567,20 @@ def main(argv: list[str] | None = None) -> int:
                     help="write ONLY handoffs/active/.box-index.json (gitignored; box_index.load() calls this on read)")
     ap.add_argument("--diff-base", default=None,
                     help="--check: judge boxes touched since this ref instead of the staged diff")
+    ap.add_argument("--strict-go-fold", action="store_true",
+                    help="fail on `[x]` GO rows dated >= --go-fold-since lacking a `FOLD:` tag")
+    ap.add_argument("--check-staged", action="store_true",
+                    help="fail on newly staged `[x]` GO rows in handoffs/active/*.md lacking a `FOLD:` tag")
+    ap.add_argument("--go-fold-since", default=GO_FOLD_SINCE_DEFAULT, help="YYYY-MM-DD (default 2026-12-26)")
     args = ap.parse_args(argv)
+
+    if args.strict_go_fold or args.check_staged:
+        gerrs = go_fold_problems(REPO_ROOT, args.go_fold_since, staged=args.check_staged,
+                                 strict=args.strict_go_fold)
+        for e in gerrs:
+            print(e)
+        print(f"\n{len(gerrs)} problem(s)")
+        return 1 if gerrs else 0
 
     if args.box_index:   # C0.2: box build ONLY (no classify, no pickaxe, no ledger) -- box_index.load() calls this
         sys.path.insert(0, str(REPO_ROOT / "scripts" / "handoffs"))
@@ -2504,6 +2619,7 @@ def main(argv: list[str] | None = None) -> int:
         for warning in moved_row_warnings(state):
             print(f"ADVISORY WARNING: {warning}", file=sys.stderr)
         errs += citation_check()
+        errs += go_fold_problems(REPO_ROOT, GO_FOLD_SINCE_DEFAULT)
         errs, scoped = diff_scope(errs, state, args.diff_base)
         for w in scoped:
             print(f"ADVISORY WARNING: {w}", file=sys.stderr)

@@ -449,5 +449,5 @@
 
 - [ ] **V141-ASTRA-P2-35MOD-SWEEP**: [non-inference] Use the Astra 30-day audit (`month_audit_2_orch_astra.md` §§3–4) to classify 35 test-only modules and 14 stranded functions across AutoPilot, harness, routing, and containment.
       · done when: each entry has an evidenced disposition and runtime-required entries have an implementation and validation path.
-- [ ] **ANTI-MISSED-FOLD-GATE-1**: [non-inference] Track Batch C.1 and C.2 structural guardrails for missed folds, covering managed runtime wiring and banked results that need tracked integration follow-up.
+- [x] **ANTI-MISSED-FOLD-GATE-1**: [non-inference] Track Batch C.1 and C.2 structural guardrails for missed folds, covering managed runtime wiring and banked results that need tracked integration follow-up. ✅ 2026-12-25 DONE: `epyc-orchestrator@e3a7571e2` (`check_runtime_wiring.py` 4/4 PASS in 3.26s + `stack_drift_check.py`, 13/13 PASS) + `epyc-root` `index_state.py` `GO`-Fold Guard (`--strict-go-fold` / `--check-staged`, 10/10 PASS). FOLD: wired@e3a7571e2.
       · done when: both Batch C checks have regression coverage for the failure cases they guard and their results are recorded.

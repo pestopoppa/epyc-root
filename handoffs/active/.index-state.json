@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 165
+      "open": 164
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -464,17 +464,17 @@
       "closed_in_file": 64,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 21,
-        "churn_7d": 24,
+        "churn_48h": 22,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 9,
+          "removed_declined": 10,
           "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 10,
+          "removed_declined": 11,
           "ticked": 14,
           "transferred_folded": 0
         },
@@ -482,11 +482,20 @@
         "closed_7d": 14,
         "followup_48h": 3,
         "followup_7d": 3,
-        "intake_48h": 2,
-        "intake_7d": 3,
+        "intake_48h": 3,
+        "intake_7d": 4,
         "open_followup_backed": 24,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "a9e6c071f2e2e405087f6772d75a1284883dae3c",
+            "text": "[non-inference] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx \u2705 2026-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -549,15 +558,6 @@
             "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
             "text": "Fix real_suite_v1 discriminability BEFORE certifying OP-1 [operator-decision] (forward work from\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
-            "text": "W6f \u2014 re-establish the T1 quality baseline on the new instrument. [operator-decision] Cleared",
-            "window_48h": true
           }
         ],
         "recent_followups": [
@@ -598,22 +598,22 @@
               "intake-1383",
               "intake-1382"
             ],
-            "title": "[non-inference] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx \u2705 2026-\u2026",
-            "ts": "2026-12-25T22:02:18+00:00",
-            "via": "handoffs(s5): apply operator Round-2 decisions (close EP",
+            "title": "[operator-decision] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
             "window_48h": true
           },
           {
-            "date": "2026-12-24",
+            "date": "2026-12-25",
             "id": null,
             "intakes": [
               "intake-883",
               "intake-1383",
               "intake-1382"
             ],
-            "title": "[operator-decision] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
+            "title": "[non-inference] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx \u2705 2026-\u2026",
+            "ts": "2026-12-25T22:02:18+00:00",
+            "via": "handoffs(s5): apply operator Round-2 decisions (close EP",
             "window_48h": true
           },
           {
@@ -989,8 +989,8 @@
         },
         "closed_48h": 6,
         "closed_7d": 14,
-        "followup_48h": 1,
-        "followup_7d": 1,
+        "followup_48h": 2,
+        "followup_7d": 2,
         "intake_48h": 5,
         "intake_7d": 10,
         "open_followup_backed": 3,
@@ -1070,6 +1070,15 @@
           }
         ],
         "recent_followups": [
+          {
+            "date": "2026-12-25",
+            "id": "V141-COLAB-CATALYZED-FT-RECIPE",
+            "intakes": [],
+            "title": "[non-inference] Carry the Catalyzed Finetuning arm from `COLAB-CATALYZED-FT-4B-PILOT-1` (`EIR@9d\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "id": "COLAB-DS41F-1214-DFLASH2-DRAFTER-1",
@@ -1704,8 +1713,8 @@
     "engineering-hygiene-backlog.md": {
       "archived_closed": 317,
       "blocked": 0,
-      "closed": 393,
-      "closed_in_file": 76,
+      "closed": 394,
+      "closed_in_file": 77,
       "guarded": 1,
       "inflow": {
         "churn_48h": 9,
@@ -1724,11 +1733,11 @@
         },
         "closed_48h": 9,
         "closed_7d": 12,
-        "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_48h": 2,
+        "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1806,6 +1815,24 @@
         ],
         "recent_followups": [
           {
+            "date": "2026-12-25",
+            "id": "V141-ASTRA-P2-35MOD-SWEEP",
+            "intakes": [],
+            "title": "[non-inference] Use the Astra 30-day audit (`month_audit_2_orch_astra.md` \u00a7\u00a73\u20134) to classify 35 \u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "ANTI-MISSED-FOLD-GATE-1",
+            "intakes": [],
+            "title": "[non-inference] Track Batch C.1 and C.2 structural guardrails for missed folds, covering managed\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-22",
             "id": "WEB-MODEL-CARDS-POST-KERNEL-SPRINT-1",
             "intakes": [],
@@ -1837,7 +1864,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 7,
+      "open": 6,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2038,29 +2065,38 @@
       "closed_in_file": 114,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 25,
+        "churn_48h": 15,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 21,
-        "followup_48h": 4,
-        "followup_7d": 5,
+        "closed_48h": 12,
+        "closed_7d": 22,
+        "followup_48h": 6,
+        "followup_7d": 7,
         "intake_48h": 4,
         "intake_7d": 12,
         "open_followup_backed": 48,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "a9e6c071f2e2e405087f6772d75a1284883dae3c",
+            "text": "UFH14-B1h \u2014 enable decision for provisional_answer (UFH14-B1e). [inference] (filed 2026-12-01, f\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2123,18 +2159,27 @@
             "sha": "e7655759383fc5b2d96445557afeb7aea4c2ce75",
             "text": "[inference] Scope an own-harness Qwen4-35B-A3B RL adapter run (QLoRA, PLE on host, the pilot's s\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "a7706e50abaaeba07ecf0e45eecbe91a01574ae7",
-            "text": "CT-12 \u2014 Special-token injection through llama-server, probe then fix path (intake-2118#record). \u2026",
-            "window_48h": true
           }
         ],
         "recent_followups": [
+          {
+            "date": "2026-12-25",
+            "id": "V141-UFH14-A7-GENCKPT",
+            "intakes": [],
+            "title": "[inference] Forward-port the isolated gen-checkpoint candidate at `28b4bb2f4` and compare agains\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "V141-THINKINGLESS-Q4KM-8070-SMOKE",
+            "intakes": [],
+            "title": "[inference] After v14 cutover, smoke-test Thinkingless LoRA on `:8070` with `Qwen4-35B-A3B-Q4_K_\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "id": "UFH-ANDROID-INTRANET-APK-1",
@@ -2161,24 +2206,6 @@
             "ts": "2026-12-24T12:26:08+00:00",
             "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "REPL-EMB-R4 - routing_graph Kuzu/DuckDB DOUBLE[1024] node tables to 256. [blocked-external] Thre\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-21",
-            "id": "UFH-CDOPD-MODE-AND-VERBOSITY-SLIDER-1",
-            "intakes": [],
-            "title": "[non-inference] Expose a two-control operator UX on the User-Facing Harness for `:8070` (`Qwen4-\u2026",
-            "ts": "2026-12-21T17:49:49+00:00",
-            "via": "docs(handoffs): file UFH-CDOPD-MODE-AND-VERBOSITY-SLIDER",
-            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -2281,8 +2308,8 @@
         },
         "closed_48h": 12,
         "closed_7d": 15,
-        "followup_48h": 2,
-        "followup_7d": 2,
+        "followup_48h": 11,
+        "followup_7d": 11,
         "intake_48h": 0,
         "intake_7d": 4,
         "open_followup_backed": 12,
@@ -2363,21 +2390,48 @@
         ],
         "recent_followups": [
           {
-            "date": "2026-12-24",
-            "id": null,
+            "date": "2026-12-25",
+            "id": "V141-TPOOL-NSEQ-GUARD",
             "intakes": [],
-            "title": "CH-28d - adopt path-independent builds in the fold recipe (proposal, needs operator OK to touch \u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
+            "title": "[inference] Make `s2-tpool-nseq-guard-v13.1@d09dcd78b` the first `v14.1` cherry-pick on the expe\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
             "window_48h": true
           },
           {
-            "date": "2026-12-23",
-            "id": "DS41F-HYBRID-SWAP-ROOFLINE-1",
+            "date": "2026-12-25",
+            "id": "V141-KPF-3BRANCH",
             "intakes": [],
-            "title": "[inference] Kernel Sprint Gate #1 (operator-approved 2026-12-23, strictly cooling-safe \u2014 NO 96T \u2026",
-            "ts": "2026-12-23T22:59:52+00:00",
-            "via": "chore(handoffs): file cooling-safe DS41F-HYBRID-SWAP-ROO",
+            "title": "[inference] Forward-port the KPF checkpoint and rollback correctness series at `6d5698f0d`, `160\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "V141-CH18B-FOLD",
+            "intakes": [],
+            "title": "[inference] Fold SWA prompt reuse from `s2-v14-ch18b-swa-reuse-20261225@f8a8d0b0f` using `ch18b_\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "V141-ASTRA-AUDIT-4",
+            "intakes": [],
+            "title": "[inference] Integrate `D=512` MLA `Q8_0` SDWA byte conversion (`mla_d512_sdwa_byte_cvt.patch`, `\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "V141-ASTRA-AUDIT-1-2-FITQ2",
+            "intakes": [],
+            "title": "[inference] Fold Zen 5 FITQ 2.0 `NB=2` (`28dc7b4fc`, +16.16% at 48T, `EIR@967e0d78f`) and the 0-\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
             "window_48h": true
           }
         ],
@@ -2537,8 +2591,8 @@
         },
         "closed_48h": 3,
         "closed_7d": 4,
-        "followup_48h": 1,
-        "followup_7d": 1,
+        "followup_48h": 4,
+        "followup_7d": 4,
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 12,
@@ -2618,6 +2672,33 @@
           }
         ],
         "recent_followups": [
+          {
+            "date": "2026-12-25",
+            "id": "V141-FLASHHEAD-QWEN4-GATHER",
+            "intakes": [],
+            "title": "[inference] Integrate the FlashHead Qwen4 C++ gather kernel from the centroids and offline proto\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "V141-KVQ-SEALKV-FOLD",
+            "intakes": [],
+            "title": "[inference] Run the bounded live SealKV KLD check and qualify the KVQ fold (`EIR@4a4133418`).",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "V141-SEMANTIC-INT4-PAGEMEAN",
+            "intakes": [],
+            "title": "[inference] Integrate the semantic INT4 page-mean KV path behind an experimental switch (`EIR@d8\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "id": null,
@@ -3470,8 +3551,8 @@
         },
         "closed_48h": 12,
         "closed_7d": 14,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 2,
+        "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 6,
         "open_followup_backed": 4,
@@ -3550,7 +3631,26 @@
             "window_48h": true
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2026-12-25",
+            "id": "V141-EXL3-6-V3",
+            "intakes": [],
+            "title": "[inference] Forward-port the EXL3-6 V3 zero-LDS `reg_fwht128` path using `EXL3-6-STAGE2-MFMA-ZER\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "V141-Q4K-HESSIAN-SCALE-REFIT",
+            "intakes": [],
+            "title": "[inference] Integrate Hessian scale refitting for `Q4_K` at identical artifact bytes (`EIR@77317\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-25",
@@ -3764,8 +3864,8 @@
         },
         "closed_48h": 12,
         "closed_7d": 16,
-        "followup_48h": 2,
-        "followup_7d": 2,
+        "followup_48h": 4,
+        "followup_7d": 4,
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 28,
@@ -3845,6 +3945,24 @@
           }
         ],
         "recent_followups": [
+          {
+            "date": "2026-12-25",
+            "id": "EPD-1b",
+            "intakes": [],
+            "title": "[operator-decision] EPD-1b \u2014 **(operator-gated, live store)** backfill historical labels: `UPDAT\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "V141-ROUTE-MOER-FEATURES",
+            "intakes": [],
+            "title": "[non-inference] Wire prefill MoER features into router shadow ingestion using `ROUTE-MOER-SHADOW\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "id": null,
@@ -3958,8 +4076,8 @@
         },
         "closed_48h": 21,
         "closed_7d": 22,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 3,
+        "followup_7d": 3,
         "intake_48h": 4,
         "intake_7d": 7,
         "open_followup_backed": 3,
@@ -4038,7 +4156,35 @@
             "window_48h": true
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2026-12-25",
+            "id": "V141-DF2-QWEN4-VOCAB-EXPORT",
+            "intakes": [],
+            "title": "[non-inference] Forward-port the DF2 Qwen4 converter fix from `fork/fix/df2-qwen4-vocab-export-p\u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "V141-HIDRAFT-FOLD",
+            "intakes": [],
+            "title": "[inference] Integrate HiDraft in an experimental GPU build from `EIR@636833eee`.",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "V141-DRAFTPORT-QWEN4-BRIDGE",
+            "intakes": [],
+            "title": "[inference] Close the Qwen4 DraftPort serving gap (`EIR@143622730`, `PILOT_GO`) with the `10240 \u2026",
+            "ts": "2026-12-25T22:08:20+00:00",
+            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-25",
@@ -4302,22 +4448,22 @@
       "closed_in_file": 30,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 8,
+        "churn_48h": 8,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 3,
-          "ticked": 4,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
           "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 5,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 3,
+          "ticked": 6,
+          "transferred_folded": 0
+        },
+        "closed_48h": 5,
+        "closed_7d": 6,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -4325,6 +4471,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "a9e6c071f2e2e405087f6772d75a1284883dae3c",
+            "text": "SEC-EXEC-POST-e1 \u2014 Step 1: exec_write_flags ON. [inference] Orch branch f8/exec-guards-step1 @ a\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4387,15 +4542,6 @@
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "Post-soak \u00a75 cleanup (code + tests as ONE change): retire the legacy per-role build path \u2014 Serve\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "GOV-MITNC-FIRSTPARTY-RELICENSE-1",
-            "kind": "ticked",
-            "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
-            "text": "[non-inference] Replace root LICENSE with verbatim MITNC-1.0 text (SPDX LicenseRef-MITNC-1.0, pr\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
