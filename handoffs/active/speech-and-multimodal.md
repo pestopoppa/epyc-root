@@ -429,10 +429,18 @@
       · done when: RIL grammar streaming parser, elapsed-time metadata injector, and Linux Xvfb scripted-reply dry-run suite pass targeted pytest and ruff confirming <10-tok action encoding.
       · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0l.md` `research/deep-dives/intake-20261225-dec25/w1i.md`
       · tier: sonnet
-- [ ] **SPEECH-POKKA-10-CPU-TTS-COMPARATOR-1** [inference] Run an isolated EPYC 9655 CPU benchmark of Pokka 1.0 (421M Q8 Rust CPU-SIMD multilingual TTS, explicitly pinned to backend='cpu', intake-4603/4659-4661/4663/4689/4690) against qwentts.cpp on CS-4 EN and IT exact-value strata while strictly separating SSE-text and first-PCM audio latency clocks (per K5 scope correction).
+- [x] **SPEECH-POKKA-10-CPU-TTS-COMPARATOR-1** [inference] Run an isolated EPYC 9655 CPU benchmark of Pokka 1.0 (421M Q8 Rust CPU-SIMD multilingual TTS, explicitly pinned to backend='cpu', intake-4603/4659-4661/4663/4689/4690) against qwentts.cpp on CS-4 EN and IT exact-value strata while strictly separating SSE-text and first-PCM audio latency clocks (per K5 scope correction).
       · done when: Isolated EPYC CPU JSON receipt compares Pokka 1.0 Q8 vs qwentts.cpp on CS-4 EN/IT RTF, first-PCM TTFA, WER/exact-value accuracy, and RAM footprint with separate SSE-text/PCM clocks.
       · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0q.md` `research/deep-dives/intake-20261225-dec25/w1l.md` `research/deep-dives/intake-20261225-dec25/w1m.md` `research/deep-dives/intake-20261225-dec25/w2f.md`
       · tier: sonnet
+      · CLOSED `KEEP_CPU_CANDIDATE` (`pokka_mini_t4` primary CPU candidate; `pokka_flagship_t4` secondary) `[belief: cc]` (EIR@3a7a04a7a; receipt `data/s2-dec25-pokka10-cpu-tts/SPEECH-POKKA-10-CPU-TTS-COMPARATOR-RECEIPT.json`; script `scripts/benchmark/pokka10_cpu_tts_comparator/run_pokka10_cpu_tts_comparator.py`; `tests/test_pokka10_cpu_tts_comparator.py` 32/32 PASS, ruff 0)
+      · setup: isolated EPYC 9655 Zen 5 single-CCD (`32-39`, `4T`, `HIP_VISIBLE_DEVICES=-1`); `0` GPU/HIP/CUDA libs linked across Pokka `_native`, `tts-server`, pure-CPU `whisper-cli`; `k10temp` `47.8-64.9 C <= 75 C`. Strictly EPYC CPU (not Apple M4 Pro Metal 35.5 ms). CS-4 EN+IT: `finished == all_clip_cap == 16` on all 3 arms.
+      · `pokka_mini_t4` (`91M/120M Q8`): peak RSS `322.0 MiB` (`12.7x` smaller than Qwen); median first-PCM `46.7 ms`; mean RTF `0.0439` (`22.8x` real-time; `23.9x` faster RTF than Qwen); round-trip WER `0.492` (EN `0.651`, IT `0.333`); exact-value `5/16` spoken / `2/16` strict; cancel/stream recovery PASS (`38880/38880`).
+      · `pokka_flagship_t4` (`421M Q8`): peak RSS `624.2 MiB`; median first-PCM `199.6 ms`; mean RTF `0.1733` (`5.8x` real-time); WER `0.926` (EN `0.590`, IT `1.262` incl. 1 raw-URL outlier `cs4-s4-exact-url-it-sel` `wer=8.31`); exact-value `6/16` spoken / `3/16` strict (highest); recovery PASS (`41520/41520`).
+      · `qwentts_cpu_t4` (`0.6B Q8_0`, `--codec-fused`, `GGML_CPU_BARRIER=futex`): peak RSS `4,098.4 MiB`; median first-PCM `163.0 ms`; mean RTF `1.0473` (`0.95x`, cannot sustain real-time on 4T CPU); WER `0.547`; exact-value `4/16` spoken / `2/16` strict.
+      · clocks: `sse_text_ttft_ms=null` decoupled from `first_pcm_ms`; lookahead separated: `160 ms` 2-frame Vocos (Pokka) vs `80 ms` 1-frame fused codec (Qwen).
+      · **Production finding (`SpinPool` cliff):** on one 8-core CCD Pokka RTF degrades `7.1x-12.4x` above `T=4` (`T=1/2/4/6/7/8` = `0.545 / 0.351 / 0.213 / 1.516 / 1.514 / 2.646`). Production MUST pin `RAYON_NUM_THREADS=4` (never rely on Linux default `clamp(1,8)=8`).
+      · voice presets audited: `en-us-f` (`CC0-1.0`, Kyutai 3973), `it` (`CC-BY-4.0`, FLEURS-R 1587).
 
 ### Dec 5 and Dec 6, 2026 Morning Briefs — Dormant Monitors & Knowledge-Only Closures
 
