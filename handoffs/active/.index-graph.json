@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T16:33:13Z",
-  "head_sha": "0bc58d3d5a0173d6f1c7dcbbb5f9d326b0aa4d4d",
+  "generated_at": "2026-12-25T16:35:30Z",
+  "head_sha": "4cd18d10805667d9857d02d4044bd1246bcd385e",
   "inflow_summary": {
     "churn_48h": 249,
     "churn_7d": 347,
@@ -4450,14 +4450,14 @@
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 390,
-      "closed_in_file": 73,
-      "dispatchable": 9,
+      "closed": 391,
+      "closed_in_file": 74,
+      "dispatchable": 8,
       "domain": "routing-and-optimization",
       "effective_readiness": "operator_gated",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 5,
+        "dep_blocked": 4,
         "inference_gated": 0,
         "operator_gated": 4
       },
@@ -4485,7 +4485,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -4595,7 +4595,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 9,
+      "open": 8,
       "priority": 0.8929,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep refactor-b2-producer-e-q2-20261027: harness fix",
