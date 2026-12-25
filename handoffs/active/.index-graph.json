@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T09:18:44Z",
-  "head_sha": "eae7f9b85c05321b05994ff090961f5a55feeb2f",
+  "generated_at": "2026-12-25T09:31:54Z",
+  "head_sha": "5888d890bd1165af3b9bcdedc703067fee21fdab",
   "inflow_summary": {
-    "churn_48h": 234,
-    "churn_7d": 324,
+    "churn_48h": 235,
+    "churn_7d": 325,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 163,
+      "ticked": 164,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 228,
+      "ticked": 229,
       "transferred_folded": 0
     },
-    "closed_48h": 163,
-    "closed_7d": 228,
+    "closed_48h": 164,
+    "closed_7d": 229,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -2181,22 +2181,22 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 9,
+        "churn_48h": 8,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 9,
+        "closed_48h": 8,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2204,6 +2204,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "5888d890bd1165af3b9bcdedc703067fee21fdab",
+            "text": "DS41-CED.2 \u2014 Quality gate for the approximate decoder bounded replay before any default (intake-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2266,15 +2275,6 @@
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "DS41-T9 \u2014 Role/quality fit per the standard suites; GO / WAIT / KILL disposition with the",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "MOE-CACHE-STRATA-HEAT-REPLAY-1",
-            "kind": "ticked",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "[non-inference] Offline trace replay (zero GPU contact) comparing Strata's `nc_live_cache.hpp` p\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
