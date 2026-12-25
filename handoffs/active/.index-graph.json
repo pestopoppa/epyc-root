@@ -194,29 +194,29 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T16:35:30Z",
-  "head_sha": "4cd18d10805667d9857d02d4044bd1246bcd385e",
+  "generated_at": "2026-12-25T16:41:31Z",
+  "head_sha": "099a64c5ff048722220138bda93ff9594dbb6e2c",
   "inflow_summary": {
-    "churn_48h": 249,
-    "churn_7d": 347,
+    "churn_48h": 250,
+    "churn_7d": 348,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 178,
+      "ticked": 179,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 249,
+      "ticked": 250,
       "transferred_folded": 0
     },
-    "closed_48h": 178,
-    "closed_7d": 249,
+    "closed_48h": 179,
+    "closed_7d": 250,
     "followup_48h": 61,
     "followup_7d": 64,
     "intake_48h": 51,
-    "intake_7d": 109,
+    "intake_7d": 102,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -261,7 +261,7 @@
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 6,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 3,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -716,7 +716,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
-        "intake_7d": 8,
+        "intake_7d": 6,
         "open_followup_backed": 18,
         "open_intake_backed": 5,
         "recent_churns": [
@@ -1624,7 +1624,7 @@
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 15,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -2413,7 +2413,7 @@
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 2,
-        "intake_7d": 5,
+        "intake_7d": 3,
         "open_followup_backed": 21,
         "open_intake_backed": 9,
         "recent_churns": [
@@ -2549,28 +2549,6 @@
             "title": "[non-inference] Add a zero-action deterministic grammar/accessibility-tree fast-path arm, a rout\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "id": "SPEECH-MACOS-SCREEN-SIDECAR-GATE-1",
-            "intakes": [
-              "intake-4269"
-            ],
-            "title": "[non-inference] J3: Benchmark frozen anchor plus cheap text/JEPA/CLIP/pixel-diff/pHash sidecar o\u2026",
-            "ts": "2026-12-18T16:38:53+00:00",
-            "via": "chore(research-intake): file 2026-12-18 forensic audit e",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "id": "SPEECH-AUDIO-ANCHOR-TAGGING-SCREEN-1",
-            "intakes": [
-              "intake-4269"
-            ],
-            "title": "[non-inference] J4: For M18 audio-understanding, screen frozen audio anchor plus 10..300-pair la\u2026",
-            "ts": "2026-12-18T16:38:53+00:00",
-            "via": "chore(research-intake): file 2026-12-18 forensic audit e",
             "window_48h": false
           }
         ]
@@ -4125,7 +4103,7 @@
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 3,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 29,
         "open_intake_backed": 12,
         "recent_churns": [
@@ -4465,22 +4443,22 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 11,
+        "churn_48h": 7,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 9,
+        "closed_48h": 7,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -4488,6 +4466,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "LOOP-80",
+            "kind": "ticked",
+            "sha": "099a64c5ff048722220138bda93ff9594dbb6e2c",
+            "text": "[non-inference] K4: AutoKernel regrowth guard and CI repair (operator decision 2026-10-24) [C2-0\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4549,15 +4536,6 @@
             "kind": "ticked",
             "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
             "text": "[non-inference] Author per-repo THIRD_PARTY_NOTICES.md across epyc-root, epyc-orchestrator, and \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "HYG-SSE-COMPOSITIONAL-TCP-BYTE-BUDGET-1",
-            "kind": "ticked",
-            "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
-            "text": "[non-inference] Add a model-free real-TCP early-refusal (413 drain-before-close) and passthrough\u2026",
             "window_48h": false
           }
         ],

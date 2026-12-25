@@ -248,6 +248,7 @@
       · done when: Clean-room LLM-driven __asm__ superoptimizer emits at least one verified gfx90a or Zen 5 hot bit-unpack/dequant inner loop clearing exact bit-level/SMT + exhaustive 65,536-pattern checks, gfx90a_hazard_gate 0-spill/0-hazard, FP64-oracle eager ceiling, NaN/canary guards, and paired ABBA receipt with >=5% op speedup and 0 bit drift.
       · gate: AK-NOCOMPILER-CERT-AND-FP64-ORACLE-1        · inputs: `research/deep-dives/intake-20261225-dec25/w0b.md` `research/deep-dives/intake-20261225-dec25/w0c.md` `docs/guides/kernel-performance-runbook.md`
       · tier: opus
+  - **Follow-up (Wrap-Up #411, 2026-12-25) — live `v14` production-loop `gfx90a` inline-`__asm__` sweep (`MXFP4` DS41F-1214 GPU MoE + `Q8_0` Qwen4-35B-A3B / Qwen3.8-27B): NO_KEEP / STOP_ON_FUTILITY across all 4 loops; `v14@3be46ad2a` already at the `gfx90a` ISA/bandwidth floor.** `EIR@c3445bb38`; 15/15 pytest PASS, 0 ruff. Checkbox unchanged.
 
 ### AutoKernel on every device and every dimension: long-context surfaces, attention routes, GPU serving, profilers as planner inputs
   - [x] **AKX-ALL-32** cross-lane quality gate so low-bit (ppl_contract) keeps can reach the global champion ✅ 2026-12-03 FOLDED into AKX-P2e (promotion gate)
