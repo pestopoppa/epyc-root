@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 105
+      "open": 104
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2904,22 +2904,22 @@
       "closed_in_file": 52,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 19,
-        "churn_7d": 30,
+        "churn_48h": 20,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 17,
+        "closed_48h": 10,
+        "closed_7d": 18,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
@@ -2927,6 +2927,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "ec25868c2e5cbdb71197164594da1435354383e7",
+            "text": "[inference] Gate 3 magnitude: wider LoCoMo eval (25-50 samples) - GPU-realistic",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2988,15 +2997,6 @@
             "kind": "ticked",
             "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
             "text": "PAW-2 \u2014 Self-hosted compile spike on the target host. [non-inference] Run the MIT self-hosted co\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Phase 1 \u2014 current arms (Qwen3.8-27B, Qwen3.8-Flash-Next, Qwen3.6-35B-A3B-MTP-Q8_0) \u00d7 {AIME'25, G\u2026",
             "window_48h": true
           }
         ],
@@ -3778,8 +3778,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 419,
-      "closed_in_file": 83,
+      "closed": 420,
+      "closed_in_file": 84,
       "guarded": 0,
       "inflow": {
         "churn_48h": 18,
@@ -3803,7 +3803,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 0,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3941,12 +3941,12 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 1,
+      "open": 0,
       "owner_index": "inference-research-index.md",
       "prune": {
-        "blocker": "open-tasks",
+        "blocker": "open-assertion",
         "candidate": false,
-        "evidence": null
+        "evidence": "- **Partial 2026-09-16 (sub-gpu-prep; NOT the exact metric, box stays open):**"
       },
       "row_id": "INF-50",
       "state": "active",
