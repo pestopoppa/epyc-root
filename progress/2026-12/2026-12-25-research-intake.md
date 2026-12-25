@@ -1,0 +1,15 @@
+# 2026-12-25 — Research Intake & Spare-Core Backlog Coordination (`S5`)
+
+## Wave 4 Colab Offload Dispatch (`S4` `<= 650 CU` Cumulative Cap; Cleared with `S0`)
+- Dispatched **Colab Wave 4** to `S4` (`1,936.89 CU` remaining, `593.31 CU` approved headroom inside cap; strict `22-23` local prep pinning):
+  - **Wave 4A (`Qwen4-35B-A3B` shared-VM batch):** `EVAL-SERVELEARNBENCH-PILOT-1` (Direct Close, Apache-2.0 Banking L1 zero-judge pilot), `UFH14-B1h` (`provisional_answer` stop-on-futility screen), `UFH14-B4b` (`stable_head_system_message`), `STREAM-DEGEN-GUARD-AB`, `TOC-CMP-15`.
+  - **Wave 4B (Direct-Close quality runs):** `M-12b` (BEAM 128K 5-ability prompt-matched core), `Phase 2 depth probe` (`Qwen4-35B-A3B-Q4_K_M` + `Qwen3.8-27B-Q8_0`), `DeltaMem Gate 3 — LoCoMo`.
+  - **Excluded / Held:** `EA-POOL-SCREEN` & `KVC-GDN-SCORER-REPLAY-1` (retiring 27B custom HIP patches), `TD-11`/`TD-23` (local/mi210-window gated), `LSA-CPU-COVERAGE-GATE-1` & `QUANT-ALPHAQ-MOE-MAP-1` (held for `S2` active Wave-6 screens).
+
+## Pure-Software Spare-Core Prep Wave (Cores `22-23`, `HIP_VISIBLE_DEVICES=-1`, Zero Live-Serving Changes)
+- **`epyc-orchestrator@e89f9bfec`** (`72/72` pytest PASS + `8/8` strict runtime-flag drift PASS, `ruff` 0):
+  - **`EV-29` `ADOPT_COMMIT_FIRST` wiring:** registered default-OFF `judge_commit_first` (`ORCHESTRATOR_JUDGE_COMMIT_FIRST=0`) in `src/features.py` & `orchestration/runtime_flags.spec.yaml` + implemented clean-rubric commit-first evaluator (`src/typed_decisions/commit_first_judge.py`, `tests/unit/test_ev29_commit_first_judge.py`, `ev29_commit_first.v1` receipt; fail-closed rejection of `bias_augmented` rubric; byte-identical pass-through when OFF).
+  - **`S0` Kernel Sprint Bonus — `v14` Cutover Launch-Flag Readiness:** landed strictly un-activated / default-OFF argv transformer (`scripts/server/v14_cutover_flags.py`, `tests/unit/test_v14_cutover_flags.py`, `--dry-run-json`) for `:8074` (`--cache-ram 8192 --ctx-checkpoints 8` + verified `ds41f_1214_candidate_v2.jinja`, `EIR@ad46ec4bf`), `:8070` (`-ot per_layer_token_embd=CPU` + verified `AtomicChat` `Q8_0` PLE GGUF, `EIR@6703c3028`), and `:8072` (`--spec-draft-n-max 3` stripping legacy `--draft-max`, `Q38FN-MTP-DEPTH-SAMPLED-RECHECK-1`). Live defaults untouched.
+- **`epyc-inference-research@6efd3183a`** (`37/37` pytest PASS, `ruff` 0, both `--self-test` PASS):
+  - **`EV-9` FrontierCS Exec Sandbox:** landed `scripts/benchmark/frontiercs_exec_sandbox.py` + `tests/test_frontiercs_exec_sandbox.py` (`27/27` PASS; Linux Landlock + seccomp + `rlimit` + process-group `SIGKILL`, `epyc.ev9.frontiercs_exec_sandbox.v1` full-denominator receipts, following `S4` `8/10` `FLOOR_PASS_DISCRIMINATIVE` in `EIR@17222a126`).
+  - **`CF-AB-A7-PROBE` Pre-Staging Harness:** landed `scripts/benchmark/cf_ab_a7_probe_harness.py` + `tests/test_cf_ab_a7_probe_harness.py` (`10/10` PASS; deterministic `session.verbatim.md` miner with byte offsets, all 5 declared arms + `bare_search_control`, A7 precondition & inline-leak verifier, `+10.0 pp at <= 1.5x tokens` evaluator).
