@@ -2848,29 +2848,38 @@
       "closed_in_file": 34,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 8,
+        "churn_48h": 6,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 7,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "closed_48h": 6,
+        "closed_7d": 8,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 3,
         "intake_7d": 6,
         "open_followup_backed": 18,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "9d20112a1274a26aa33787466327fa859a5f77c5",
+            "text": "UTM-V4 \u2014 Test answer-time evidence distillation independently of memory writing. [inference] Pre\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2933,18 +2942,19 @@
             "sha": "489658b3cf880e1ac657c856576458c298248fb9",
             "text": "[non-inference] Prototype SWM-lite beside SkillBank (intake-4438, intake-4451, intake-4454, inta\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (pointer bo\u2026",
-            "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2026-12-25",
+            "id": null,
+            "intakes": [],
+            "title": "UTM-V4-WIRE-1 \u2014 Wire answer-time evidence distillation into orchestrator memory-read path behind\u2026",
+            "ts": "2026-12-25T21:06:03+00:00",
+            "via": "colab(wave6-pack1b): close [x] UTM-V4 STRONG GO + add [ ",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-25",

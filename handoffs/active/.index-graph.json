@@ -194,27 +194,27 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T21:05:33Z",
-  "head_sha": "5c4f772a8f2997ac4e7b50cc1eed7877baf38495",
+  "generated_at": "2026-12-25T21:31:33Z",
+  "head_sha": "9d20112a1274a26aa33787466327fa859a5f77c5",
   "inflow_summary": {
-    "churn_48h": 281,
-    "churn_7d": 375,
+    "churn_48h": 282,
+    "churn_7d": 376,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 77,
-      "ticked": 204,
+      "ticked": 205,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 104,
-      "ticked": 271,
+      "ticked": 272,
       "transferred_folded": 0
     },
-    "closed_48h": 204,
-    "closed_7d": 271,
-    "followup_48h": 62,
-    "followup_7d": 64,
+    "closed_48h": 205,
+    "closed_7d": 272,
+    "followup_48h": 63,
+    "followup_7d": 65,
     "intake_48h": 51,
     "intake_7d": 102,
     "retired_churn_48h": [],
@@ -697,29 +697,38 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 8,
+        "churn_48h": 6,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 7,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "closed_48h": 6,
+        "closed_7d": 8,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 3,
         "intake_7d": 6,
         "open_followup_backed": 18,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "9d20112a1274a26aa33787466327fa859a5f77c5",
+            "text": "UTM-V4 \u2014 Test answer-time evidence distillation independently of memory writing. [inference] Pre\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -782,18 +791,19 @@
             "sha": "489658b3cf880e1ac657c856576458c298248fb9",
             "text": "[non-inference] Prototype SWM-lite beside SkillBank (intake-4438, intake-4451, intake-4454, inta\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (pointer bo\u2026",
-            "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2026-12-25",
+            "id": null,
+            "intakes": [],
+            "title": "UTM-V4-WIRE-1 \u2014 Wire answer-time evidence distillation into orchestrator memory-read path behind\u2026",
+            "ts": "2026-12-25T21:06:03+00:00",
+            "via": "colab(wave6-pack1b): close [x] UTM-V4 STRONG GO + add [ ",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-25",
@@ -5047,8 +5057,8 @@
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 9,
-        "inference_gated": 26,
-        "operator_gated": 26
+        "inference_gated": 24,
+        "operator_gated": 28
       },
       "guarded": 0,
       "handoff": "harness-program.md",
