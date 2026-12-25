@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 147
+      "open": 146
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3679,33 +3679,42 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 404,
-      "closed_in_file": 68,
+      "closed": 405,
+      "closed_in_file": 69,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 4,
+        "churn_48h": 4,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 3,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 4,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 5,
+          "transferred_folded": 0
+        },
+        "closed_48h": 4,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DTREE-UNIFIED-GRAPH-AND-TOPK-D2H-1",
+            "kind": "ticked",
+            "sha": "f118bc64849472b29dabfa8741c5e827dbfbec92",
+            "text": "[inference] Unify full-width chain and tree target-graph reuse in v13.1 AK-DTREE-2 (src/llama-gr\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -3805,8 +3814,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
-      "open": 16,
+      "last_advanced": "2026-12-25",
+      "open": 15,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

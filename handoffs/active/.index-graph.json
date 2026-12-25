@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T00:03:12Z",
-  "head_sha": "6198e0b559b005208ea1a2fdc1ee05f51ecfd9dc",
+  "generated_at": "2026-12-25T00:04:35Z",
+  "head_sha": "f118bc64849472b29dabfa8741c5e827dbfbec92",
   "inflow_summary": {
-    "churn_48h": 173,
-    "churn_7d": 263,
+    "churn_48h": 174,
+    "churn_7d": 264,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 102,
+      "ticked": 103,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 167,
+      "ticked": 168,
       "transferred_folded": 0
     },
-    "closed_48h": 102,
-    "closed_7d": 167,
+    "closed_48h": 103,
+    "closed_7d": 168,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1341,48 +1341,57 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 404,
-      "closed_in_file": 68,
-      "dispatchable": 16,
+      "closed": 405,
+      "closed_in_file": 69,
+      "dispatchable": 15,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 10,
+        "inference_gated": 9,
         "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 4,
+        "churn_48h": 4,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 3,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 4,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 5,
+          "transferred_folded": 0
+        },
+        "closed_48h": 4,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DTREE-UNIFIED-GRAPH-AND-TOPK-D2H-1",
+            "kind": "ticked",
+            "sha": "f118bc64849472b29dabfa8741c5e827dbfbec92",
+            "text": "[inference] Unify full-width chain and tree target-graph reuse in v13.1 AK-DTREE-2 (src/llama-gr\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1482,9 +1491,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 16,
+      "open": 15,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
