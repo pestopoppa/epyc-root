@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 139
+      "open": 137
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -876,7 +876,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 18,
+      "closed": 20,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -899,7 +899,7 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 4,
+        "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -1035,7 +1035,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 5,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
