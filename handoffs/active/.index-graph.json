@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T09:08:20Z",
-  "head_sha": "c3a95692580d641aaab030dea5e40e5199b695f5",
+  "generated_at": "2026-12-25T09:16:32Z",
+  "head_sha": "1cccfaf3c3d53686441972de62fb47215d0906e7",
   "inflow_summary": {
-    "churn_48h": 233,
-    "churn_7d": 323,
+    "churn_48h": 234,
+    "churn_7d": 324,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 162,
+      "ticked": 163,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 227,
+      "ticked": 228,
       "transferred_folded": 0
     },
-    "closed_48h": 162,
-    "closed_7d": 227,
+    "closed_48h": 163,
+    "closed_7d": 228,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -2372,22 +2372,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 12,
+        "churn_48h": 13,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 8,
+        "closed_48h": 9,
+        "closed_7d": 9,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -2395,6 +2395,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "1cccfaf3c3d53686441972de62fb47215d0906e7",
+            "text": "CS-8.STT4 \u2014 gfx90a HIP builds of the runners that passed CS-8.STT2, with residency proof and CPU\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2456,15 +2465,6 @@
             "kind": "ticked",
             "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
             "text": "CS-8.STT5-DEVICE-DECLARE \u2014 declare the GPU device on the STT5 baseline rows. [non-inference] The\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CS-7 \u2014 verify the second MI210 on arrival and place its host lane. BLOCKED until the second MI21\u2026",
             "window_48h": true
           }
         ],
