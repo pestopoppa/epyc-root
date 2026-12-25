@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T02:11:27Z",
-  "head_sha": "0767781ae1263a7a4067e5b527a333e657482182",
+  "generated_at": "2026-12-25T02:12:46Z",
+  "head_sha": "b61a85499c9628d9d8b87ac135711e27c8164182",
   "inflow_summary": {
-    "churn_48h": 190,
-    "churn_7d": 280,
+    "churn_48h": 191,
+    "churn_7d": 281,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 119,
+      "ticked": 120,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 184,
+      "ticked": 185,
       "transferred_folded": 0
     },
-    "closed_48h": 119,
-    "closed_7d": 184,
+    "closed_48h": 120,
+    "closed_7d": 185,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1759,15 +1759,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 395,
-      "closed_in_file": 59,
-      "dispatchable": 6,
+      "closed": 396,
+      "closed_in_file": 60,
+      "dispatchable": 5,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -1794,7 +1794,7 @@
         "followup_7d": 2,
         "intake_48h": 1,
         "intake_7d": 6,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -1954,7 +1954,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 6,
+      "open": 5,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
@@ -2493,14 +2493,14 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 144,
-      "closed_in_file": 72,
-      "dispatchable": 7,
+      "closed": 145,
+      "closed_in_file": 73,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 3,
+        "dep_blocked": 2,
         "inference_gated": 1,
         "operator_gated": 3
       },
@@ -2528,7 +2528,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 4,
+        "open_followup_backed": 3,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -2669,7 +2669,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 7,
+      "open": 6,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -2689,7 +2689,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 7,
+      "age_days": 0,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2710,22 +2710,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_48h": 1,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 0,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 2,
+          "transferred_folded": 0
+        },
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2733,6 +2733,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "AK-IQ1M-GFX90A-MMQ-AND-Q10-IQK-1",
+            "kind": "ticked",
+            "sha": "b61a85499c9628d9d8b87ac135711e27c8164182",
+            "text": "[inference] Close the two shared GSQ-RCO kernel gaps affecting both DeepSeek-V4.1-Flash-1214 (in\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "dest": null,
@@ -2783,7 +2792,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-18",
+      "last_advanced": "2026-12-25",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 10,
       "priority": 0.1786,
