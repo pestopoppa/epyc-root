@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T13:10:37Z",
-  "head_sha": "7afa2405839af2d22aae6bc04e41cb0c61d265f5",
+  "generated_at": "2026-12-25T13:11:58Z",
+  "head_sha": "59044ca905ef4286d3be3a6c9784f238859c3069",
   "inflow_summary": {
-    "churn_48h": 247,
-    "churn_7d": 337,
+    "churn_48h": 248,
+    "churn_7d": 338,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 72,
-      "ticked": 175,
+      "ticked": 176,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 239,
+      "ticked": 240,
       "transferred_folded": 0
     },
-    "closed_48h": 175,
-    "closed_7d": 239,
+    "closed_48h": 176,
+    "closed_7d": 240,
     "followup_48h": 60,
     "followup_7d": 63,
     "intake_48h": 53,
@@ -2607,22 +2607,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 13,
+        "churn_48h": 12,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 13,
+        "closed_48h": 12,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2630,6 +2630,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QUANT-FITQ2-ZEN5-DECODE-BENCH-1",
+            "kind": "ticked",
+            "sha": "59044ca905ef4286d3be3a6c9784f238859c3069",
+            "text": "[inference] Port FITQ 2.0's ~150-line Apache-2.0 C99 LUT-free 32-bit integer trellis decoder plu\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2691,15 +2700,6 @@
             "kind": "ticked",
             "sha": "7b6a6b44e9a56a3f7880848b35c40085963c6b72",
             "text": "[inference] Run a bounded DUME closed-form ridge MoE upcycling screen on compatible Llama3-3B do\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "QUANT-ATOMICCHAT-AD-V2-KLD-1",
-            "kind": "ticked",
-            "sha": "558297f8eaaba258f91e6a0e398f4b093d8d96a1",
-            "text": "[inference] Run our own KLD comparator (vs BF16 with alternating A/A floor) for the **MTP-capabl\u2026",
             "window_48h": true
           }
         ],
@@ -3247,14 +3247,14 @@
         "INF-59"
       ],
       "closed": 21,
-      "dispatchable": 5,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -3280,7 +3280,7 @@
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 10,
-        "open_followup_backed": 1,
+        "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -3420,7 +3420,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 5,
+      "open": 6,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",

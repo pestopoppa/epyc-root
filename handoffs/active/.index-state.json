@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 99
+      "open": 100
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -953,7 +953,7 @@
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 10,
-        "open_followup_backed": 1,
+        "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -1092,7 +1092,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 5,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1101,7 +1101,7 @@
       },
       "row_id": "INF-89",
       "state": "active",
-      "total": 26
+      "total": 27
     },
     "context-and-token-economy.md": {
       "archived_closed": 213,
@@ -3381,22 +3381,22 @@
       "closed_in_file": 77,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 13,
+        "churn_48h": 12,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 13,
+        "closed_48h": 12,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -3404,6 +3404,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QUANT-FITQ2-ZEN5-DECODE-BENCH-1",
+            "kind": "ticked",
+            "sha": "59044ca905ef4286d3be3a6c9784f238859c3069",
+            "text": "[inference] Port FITQ 2.0's ~150-line Apache-2.0 C99 LUT-free 32-bit integer trellis decoder plu\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3465,15 +3474,6 @@
             "kind": "ticked",
             "sha": "7b6a6b44e9a56a3f7880848b35c40085963c6b72",
             "text": "[inference] Run a bounded DUME closed-form ridge MoE upcycling screen on compatible Llama3-3B do\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "QUANT-ATOMICCHAT-AD-V2-KLD-1",
-            "kind": "ticked",
-            "sha": "558297f8eaaba258f91e6a0e398f4b093d8d96a1",
-            "text": "[inference] Run our own KLD comparator (vs BF16 with alternating A/A floor) for the **MTP-capabl\u2026",
             "window_48h": true
           }
         ],
