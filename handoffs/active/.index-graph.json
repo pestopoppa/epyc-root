@@ -199,8 +199,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T12:33:46Z",
-  "head_sha": "57475f461adb249933c948f2ff9005fc31fc777e",
+  "generated_at": "2026-12-25T12:38:07Z",
+  "head_sha": "c6c76b2c21a46b0b2f92c65bf24610d88f1f6e89",
   "inflow_summary": {
     "churn_48h": 239,
     "churn_7d": 329,
@@ -682,18 +682,18 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 169,
-      "closed_in_file": 30,
-      "dispatchable": 25,
+      "closed": 171,
+      "closed_in_file": 32,
+      "dispatchable": 23,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 9,
         "operator_gated": 13
@@ -723,7 +723,7 @@
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 18,
-        "open_intake_backed": 8,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -851,7 +851,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 26,
+      "open": 24,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -870,18 +870,18 @@
       "track": "episodic memory integrity"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 297,
-      "closed_in_file": 57,
-      "dispatchable": 18,
+      "closed": 298,
+      "closed_in_file": 58,
+      "dispatchable": 17,
       "domain": "research-evaluation",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 4,
         "inference_gated": 4,
         "operator_gated": 10
@@ -911,7 +911,7 @@
         "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 13,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1050,7 +1050,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 19,
+      "open": 18,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -2361,18 +2361,18 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "actionable_open": 5,
+      "actionable_open": 4,
       "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 160,
-      "closed_in_file": 39,
-      "dispatchable": 32,
+      "closed": 161,
+      "closed_in_file": 40,
+      "dispatchable": 31,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 5,
+        "actionable": 4,
         "dep_blocked": 8,
         "inference_gated": 12,
         "operator_gated": 9
@@ -2402,7 +2402,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 21,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2564,7 +2564,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 34,
+      "open": 33,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -3417,18 +3417,18 @@
       "track": "colab ultra 20x training program"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 25,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 150,
-      "closed_in_file": 1,
-      "dispatchable": 3,
+      "closed": 151,
+      "closed_in_file": 2,
+      "dispatchable": 2,
       "domain": "pipeline-integration",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 0,
         "inference_gated": 1,
         "operator_gated": 1
@@ -3458,7 +3458,7 @@
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 1,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": [
@@ -3479,7 +3479,7 @@
       },
       "last_advanced": "2026-11-30",
       "next_action": "Run PIP02-PADDLE-STACK-ENTRY post-v11 before Autopilot relaunch (WIKI-LINT-NONVIDYA-STALENESS-1 e9ac4c98f closed); AEI-KB-BREADCRUMB-AB",
-      "open": 3,
+      "open": 2,
       "priority": 0.25,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AEI-KB-BREADCRUMB-AB [inference] Build a side kb-search index whose encoded chunk text is ",
