@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T22:26:37Z",
-  "head_sha": "4c3b437eb1db1ea30cf8531015e019d7068aa434",
+  "generated_at": "2026-12-25T22:51:53Z",
+  "head_sha": "a9dcbd7236bc5e698eca960229e36a169f87f3e7",
   "inflow_summary": {
-    "churn_48h": 298,
-    "churn_7d": 392,
+    "churn_48h": 299,
+    "churn_7d": 393,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 81,
-      "ticked": 217,
+      "ticked": 218,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 108,
-      "ticked": 284,
+      "ticked": 285,
       "transferred_folded": 0
     },
-    "closed_48h": 217,
-    "closed_7d": 284,
+    "closed_48h": 218,
+    "closed_7d": 285,
     "followup_48h": 88,
     "followup_7d": 90,
     "intake_48h": 53,
@@ -4175,16 +4175,16 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 233,
-      "closed_in_file": 48,
-      "dispatchable": 36,
+      "closed": 234,
+      "closed_in_file": 49,
+      "dispatchable": 35,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 10,
-        "operator_gated": 19
+        "operator_gated": 18
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -4210,7 +4210,7 @@
         "followup_7d": 4,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 26,
+        "open_followup_backed": 25,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -4385,7 +4385,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 36,
+      "open": 35,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -4585,22 +4585,22 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 15,
+        "churn_48h": 11,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 13,
+        "closed_48h": 11,
+        "closed_7d": 14,
         "followup_48h": 2,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -4608,6 +4608,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "V141-ASTRA-P2-35MOD-SWEEP",
+            "kind": "ticked",
+            "sha": "a9dcbd7236bc5e698eca960229e36a169f87f3e7",
+            "text": "[non-inference] Use the Astra 30-day audit (`month_audit_2_orch_astra.md` \u00a7\u00a73\u20134) to classify 35 \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4669,15 +4678,6 @@
             "kind": "ticked",
             "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
             "text": "KEEPER-CLASS-FIX \u2014 keeper/placement class fix [operator-decision] (in flight, class-fix agent, d\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "ROWFLOW2-SHADOW-WEEK",
-            "kind": "ticked",
-            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
-            "text": "[operator-decision] \u2014 run `scripts/coordination/rowflow2/run_shadow.sh` for 7 CONSECUTIVE days (\u2026",
             "window_48h": true
           }
         ],

@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 159
+      "open": 158
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1717,22 +1717,22 @@
       "closed_in_file": 78,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 15,
+        "churn_48h": 11,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 13,
+        "closed_48h": 11,
+        "closed_7d": 14,
         "followup_48h": 2,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -1740,6 +1740,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "V141-ASTRA-P2-35MOD-SWEEP",
+            "kind": "ticked",
+            "sha": "a9dcbd7236bc5e698eca960229e36a169f87f3e7",
+            "text": "[non-inference] Use the Astra 30-day audit (`month_audit_2_orch_astra.md` \u00a7\u00a73\u20134) to classify 35 \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1801,15 +1810,6 @@
             "kind": "ticked",
             "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
             "text": "KEEPER-CLASS-FIX \u2014 keeper/placement class fix [operator-decision] (in flight, class-fix agent, d\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "ROWFLOW2-SHADOW-WEEK",
-            "kind": "ticked",
-            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
-            "text": "[operator-decision] \u2014 run `scripts/coordination/rowflow2/run_shadow.sh` for 7 CONSECUTIVE days (\u2026",
             "window_48h": true
           }
         ],
@@ -3844,8 +3844,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 233,
-      "closed_in_file": 48,
+      "closed": 234,
+      "closed_in_file": 49,
       "guarded": 0,
       "inflow": {
         "churn_48h": 17,
@@ -3868,7 +3868,7 @@
         "followup_7d": 4,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 26,
+        "open_followup_backed": 25,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -4042,7 +4042,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 36,
+      "open": 35,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
