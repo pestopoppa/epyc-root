@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 94
+      "open": 93
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3897,22 +3897,22 @@
       "closed_in_file": 86,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 20,
-        "churn_7d": 21,
+        "churn_48h": 21,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 20,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 20,
-        "closed_7d": 21,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 22,
+          "transferred_folded": 0
+        },
+        "closed_48h": 21,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -3920,6 +3920,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "SPEC-FUSESPEC-EMA-DRAFT-BUDGET-1",
+            "kind": "ticked",
+            "sha": "8240a97673c51344b85c6413de407e2661494603",
+            "text": "[inference] Implement FuseSpec's zero-training online latency-calibrated EMA draft-budget contro\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3981,15 +3990,6 @@
             "kind": "ticked",
             "sha": "c5170772a2403e119f684887c7fd8a0115a8adf8",
             "text": "[inference] Extend `common/speculative.cpp:1738` cost-aware SpecFit stopping (preserving sunk dr\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "DF2-COMPACT-VOCAB-SUBHEAD-1",
-            "kind": "ticked",
-            "sha": "79b0d0f40b049839d515593a0b4a51df82a3fa0f",
-            "text": "[inference] Prototype a device-resident compact DFlash2 draft-only vocabulary head (inspired by \u2026",
             "window_48h": true
           }
         ],
@@ -4071,8 +4071,8 @@
     "speech-and-multimodal.md": {
       "archived_closed": 121,
       "blocked": 2,
-      "closed": 164,
-      "closed_in_file": 43,
+      "closed": 165,
+      "closed_in_file": 44,
       "guarded": 0,
       "inflow": {
         "churn_48h": 16,
@@ -4096,7 +4096,7 @@
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 21,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -4235,7 +4235,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 28,
+      "open": 27,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T16:52:00Z",
-  "head_sha": "9ecbf0e4d37dc347c8ff51f424101aea76239ffe",
+  "generated_at": "2026-12-25T17:04:29Z",
+  "head_sha": "8240a97673c51344b85c6413de407e2661494603",
   "inflow_summary": {
-    "churn_48h": 250,
-    "churn_7d": 344,
+    "churn_48h": 251,
+    "churn_7d": 345,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 179,
+      "ticked": 180,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 246,
+      "ticked": 247,
       "transferred_folded": 0
     },
-    "closed_48h": 179,
-    "closed_7d": 246,
+    "closed_48h": 180,
+    "closed_7d": 247,
     "followup_48h": 61,
     "followup_7d": 64,
     "intake_48h": 51,
@@ -1403,22 +1403,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 20,
-        "churn_7d": 21,
+        "churn_48h": 21,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 20,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 20,
-        "closed_7d": 21,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 22,
+          "transferred_folded": 0
+        },
+        "closed_48h": 21,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -1426,6 +1426,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "SPEC-FUSESPEC-EMA-DRAFT-BUDGET-1",
+            "kind": "ticked",
+            "sha": "8240a97673c51344b85c6413de407e2661494603",
+            "text": "[inference] Implement FuseSpec's zero-training online latency-calibrated EMA draft-budget contro\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1487,15 +1496,6 @@
             "kind": "ticked",
             "sha": "c5170772a2403e119f684887c7fd8a0115a8adf8",
             "text": "[inference] Extend `common/speculative.cpp:1738` cost-aware SpecFit stopping (preserving sunk dr\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "DF2-COMPACT-VOCAB-SUBHEAD-1",
-            "kind": "ticked",
-            "sha": "79b0d0f40b049839d515593a0b4a51df82a3fa0f",
-            "text": "[inference] Prototype a device-resident compact DFlash2 draft-only vocabulary head (inspired by \u2026",
             "window_48h": true
           }
         ],
@@ -2371,15 +2371,15 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 164,
-      "closed_in_file": 43,
-      "dispatchable": 28,
+      "closed": 165,
+      "closed_in_file": 44,
+      "dispatchable": 27,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 4,
         "dep_blocked": 8,
-        "inference_gated": 10,
+        "inference_gated": 9,
         "operator_gated": 8
       },
       "guarded": 0,
@@ -2407,7 +2407,7 @@
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 21,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2547,7 +2547,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 30,
+      "open": 29,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
