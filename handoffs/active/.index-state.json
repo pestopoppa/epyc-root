@@ -2999,22 +2999,22 @@
       "closed_in_file": 59,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 26,
-        "churn_7d": 35,
+        "churn_48h": 27,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
-        "closed_7d": 22,
+        "closed_48h": 17,
+        "closed_7d": 23,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 6,
@@ -3022,6 +3022,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "MODEL-DORY2-4B-LOOPED-EVAL-1",
+            "kind": "ticked",
+            "sha": "9933e6f40d5478f099983e8a2cd9c980dc06fc62",
+            "text": "[inference] Port and build upstream llama.cpp PR #32765 (rectangular GDN states [S_k, S_v, H_v, \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3083,15 +3092,6 @@
             "kind": "ticked",
             "sha": "ec25868c2e5cbdb71197164594da1435354383e7",
             "text": "[inference] Gate 3 magnitude: wider LoCoMo eval (25-50 samples) - GPU-realistic",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "c80d32179517d7e25333925df43349093b664b3c",
-            "text": "WG-LFMI-5 \u2014 RE-OPEN the 2.6B reasoning variant on a RESIDENCY argument, not a rate argument. [in\u2026",
             "window_48h": true
           }
         ],
