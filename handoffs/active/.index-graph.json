@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T15:47:12Z",
-  "head_sha": "774bfe5812f898544df0e62ef390aa79ee22732a",
+  "generated_at": "2026-12-25T15:51:06Z",
+  "head_sha": "550ac863ebc5fe594ac4bbdd6b6b9663c2b94dbb",
   "inflow_summary": {
-    "churn_48h": 255,
-    "churn_7d": 345,
+    "churn_48h": 252,
+    "churn_7d": 346,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 72,
-      "ticked": 183,
+      "removed_declined": 71,
+      "ticked": 181,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 247,
+      "ticked": 248,
       "transferred_folded": 0
     },
-    "closed_48h": 183,
-    "closed_7d": 247,
+    "closed_48h": 181,
+    "closed_7d": 248,
     "followup_48h": 61,
     "followup_7d": 64,
     "intake_48h": 53,
@@ -2819,22 +2819,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 5,
+        "churn_48h": 6,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 5,
+        "closed_48h": 6,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -2842,6 +2842,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "AK-ISA-ASM-SUPEROPT-PILOT-1",
+            "kind": "ticked",
+            "sha": "550ac863ebc5fe594ac4bbdd6b6b9663c2b94dbb",
+            "text": "[inference] Execute a clean-room adaptation of nocompiler-dev/NoCompiler (Apache-2.0, intake-455\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3269,12 +3278,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3283,7 +3292,7 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 13,
         "followup_48h": 1,
         "followup_7d": 1,
@@ -3353,7 +3362,7 @@
             "kind": "ticked",
             "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "[non-inference] Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-23",
@@ -3571,12 +3580,12 @@
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 0,
         "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3585,7 +3594,7 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 0,
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3601,7 +3610,7 @@
             "kind": "ticked",
             "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "HG-4 \u2014 Escalation-precision human-audit protocol [non-inference]: sampling rate + operator caden\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-23",
@@ -3610,7 +3619,7 @@
             "kind": "ticked",
             "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "LB-6 \u2014 THE BUDGET GATE [non-inference] \u2014 \u23f3 metric + decision procedure DRAFTED \u2705 2026-07-17 (see\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-23",
@@ -4315,11 +4324,11 @@
       "handoff": "churn-pipeline.md",
       "id": "RTG-100",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 1,
           "ticked": 2,
           "transferred_folded": 0
         },
@@ -4372,7 +4381,7 @@
             "kind": "removed_declined",
             "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "[non-inference] [operator-decision] Operator decides the owner-roles proposal (coordinator, pipe\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
