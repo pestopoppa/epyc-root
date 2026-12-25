@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T05:57:11Z",
-  "head_sha": "ca4bc8572cb24d9ddce28b8cd3055e6c22ba1d9a",
+  "generated_at": "2026-12-25T06:01:04Z",
+  "head_sha": "06335728026fd5db0e8b0fbdd8b6cdc910cde502",
   "inflow_summary": {
-    "churn_48h": 215,
-    "churn_7d": 305,
+    "churn_48h": 216,
+    "churn_7d": 306,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 144,
+      "ticked": 145,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 209,
+      "ticked": 210,
       "transferred_folded": 0
     },
-    "closed_48h": 144,
-    "closed_7d": 209,
+    "closed_48h": 145,
+    "closed_7d": 210,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1089,22 +1089,22 @@
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_48h": 2,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "closed_48h": 2,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1112,6 +1112,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "AK-GAP-1-STOCH-ACCEPT",
+            "kind": "ticked",
+            "sha": "06335728026fd5db0e8b0fbdd8b6cdc910cde502",
+            "text": "[inference] Build a default-off device stochastic accept for temperature > 0 speculative verify \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4723,15 +4732,15 @@
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 571,
-      "closed_in_file": 121,
-      "dispatchable": 15,
+      "closed": 572,
+      "closed_in_file": 122,
+      "dispatchable": 14,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 5,
-        "inference_gated": 4,
+        "inference_gated": 3,
         "operator_gated": 6
       },
       "guarded": 0,
@@ -4758,7 +4767,7 @@
         "followup_7d": 2,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -4863,7 +4872,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 15,
+      "open": 14,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",

@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 176
+      "open": 175
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -318,22 +318,22 @@
       "closed_in_file": 70,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_48h": 2,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "closed_48h": 2,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -341,6 +341,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "AK-GAP-1-STOCH-ACCEPT",
+            "kind": "ticked",
+            "sha": "06335728026fd5db0e8b0fbdd8b6cdc910cde502",
+            "text": "[inference] Build a default-off device stochastic accept for temperature > 0 speculative verify \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2373,8 +2382,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 0,
-      "closed": 571,
-      "closed_in_file": 121,
+      "closed": 572,
+      "closed_in_file": 122,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -2397,7 +2406,7 @@
         "followup_7d": 2,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -2501,7 +2510,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 15,
+      "open": 14,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
