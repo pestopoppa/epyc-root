@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T22:20:38Z",
-  "head_sha": "e2eaba00c13ed46494fb46b19c7ffa32ba787cf2",
+  "generated_at": "2026-12-25T22:21:20Z",
+  "head_sha": "2306cbc1a22307525b8bd5c3f156d4ab7dc463ca",
   "inflow_summary": {
-    "churn_48h": 295,
-    "churn_7d": 389,
+    "churn_48h": 297,
+    "churn_7d": 391,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 80,
-      "ticked": 215,
+      "removed_declined": 81,
+      "ticked": 216,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 107,
-      "ticked": 282,
+      "removed_declined": 108,
+      "ticked": 283,
       "transferred_folded": 0
     },
-    "closed_48h": 215,
-    "closed_7d": 282,
+    "closed_48h": 216,
+    "closed_7d": 283,
     "followup_48h": 88,
     "followup_7d": 90,
     "intake_48h": 53,
@@ -904,22 +904,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 12,
+        "churn_48h": 10,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 9,
+        "closed_48h": 8,
+        "closed_7d": 10,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -927,6 +927,15 @@
         "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "EV-27",
+            "kind": "ticked",
+            "sha": "2306cbc1a22307525b8bd5c3f156d4ab7dc463ca",
+            "text": "[non-inference] Operator-review candidate (EV-6, judge validity): **split the cross-family claim\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -988,15 +997,6 @@
             "kind": "ticked",
             "sha": "fa2b415d193b9b9eafe8669d9b72c0662240d816",
             "text": "EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). [inference] EV-9 records productio\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "EV-11c \u2014 fresh math re-baseline (INFERENCE \u2192 batch manifest): gated on EV-11a fix + EV-11b decis\u2026",
             "window_48h": true
           }
         ],
@@ -2093,17 +2093,17 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 8,
+        "churn_48h": 9,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 3,
           "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 3,
           "ticked": 6,
           "transferred_folded": 0
         },
@@ -2116,6 +2116,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "2306cbc1a22307525b8bd5c3f156d4ab7dc463ca",
+            "text": "WRAP-11 \u2014 decide the fate of the 21 branches carrying unique work. [non-inference] inf70/champio\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2177,15 +2186,6 @@
             "kind": "removed_declined",
             "sha": "faa80405275ad02f976d74c00938fe777ff52026",
             "text": "[non-inference] WRAP-9 \u2014 re-derive phase R WITHIN-ARM. \u26a0 PART (b) IS ITSELF SUPERSEDED \u2014 do NOT \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "WRAP-9 \u2014 re-derive phase R WITHIN-ARM. \u26a0 PART (b) IS ITSELF SUPERSEDED \u2014 do NOT restate the",
             "window_48h": true
           }
         ],
@@ -4170,18 +4170,18 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 232,
-      "closed_in_file": 47,
-      "dispatchable": 37,
+      "closed": 233,
+      "closed_in_file": 48,
+      "dispatchable": 36,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 10,
         "operator_gated": 19
@@ -4210,7 +4210,7 @@
         "followup_7d": 4,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 27,
+        "open_followup_backed": 26,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -4385,7 +4385,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 37,
+      "open": 36,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",

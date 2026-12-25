@@ -819,5 +819,5 @@ stays at all; this task only makes it cheaper while it does.
 
 ### Post-v14 follow-ups
 
-- [ ] **V141-ROUTE-MOER-FEATURES**: [non-inference] Wire prefill MoER features into router shadow ingestion using `ROUTE-MOER-SHADOW-1` (`EIR@ae2bf89d3`).
+- [x] **V141-ROUTE-MOER-FEATURES**: [non-inference] Wire prefill MoER features into router shadow ingestion using `ROUTE-MOER-SHADOW-1` (`EIR@ae2bf89d3`). ✅ 2026-12-25 DONE (`epyc-orchestrator@eadfc7373`, `28/28` pytest PASS, `0` ruff, `check_runtime_wiring.py` 4/4 PASS): implemented `src/routing/moer_features.py` (`40x256=10,240`-dim prefill MoER extractor + missing/malformed/NaN fallback + opt-in `ORCHESTRATOR_MOER_SHADOW_CAPTURE_PATH` shadow scorer), wired into `HybridRouter` (`orchestration/repl_memory/hybrid_router.py` & `src/api/services/routing_models.py`), and reproduced `EIR@ae2bf89d3` held-out replay (`67/108` text-only -> `72/108` with MoER) in `tests/unit/test_route_moer_shadow_ingestion.py` (note: live per-request payload delivery from `llama-server` beyond aggregate `LLAMA_MOER_EXTRACT` diagnostics remains a `llama.cpp` producer follow-up). FOLD: wired@eadfc7373. [no-belief: build/landing]
       · done when: a router trace proves extraction-to-ingestion with missing-feature fallback, and a matched shadow comparison records its routing effect.
