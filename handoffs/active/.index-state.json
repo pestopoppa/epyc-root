@@ -44,22 +44,22 @@
       "closed": 23,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 22,
-        "churn_7d": 27,
+        "churn_48h": 26,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 14,
-          "ticked": 8,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 19,
-          "ticked": 8,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 8,
+        "closed_48h": 12,
+        "closed_7d": 12,
         "followup_48h": 14,
         "followup_7d": 14,
         "intake_48h": 0,
@@ -67,6 +67,42 @@
         "open_followup_backed": 9,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
+            "text": "[inference] Establish first two evidence packages and portable scripts. Derive requested GPU-hou\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
+            "text": "[inference] Stage scripts and inputs in isolated, license-compliant environments without credent\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
+            "text": "[inference] Create claim ledger: sentence/figure \u2192 exact receipt \u2192 model+recipe+SHA \u2192 protocol a\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
+            "text": "[inference] One selected patch or correctness fix prepared against actual upstream HEAD in a sep\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -101,42 +137,6 @@
             "kind": "ticked",
             "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
             "text": "A1 \u2014 support census. [non-inference] Pin source, ROCm, Python, torch and compiler versions; find\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
-            "text": "A2 \u2014 semantic translation. [non-inference] Map ggml op, quant format (including block size, scal\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
-            "text": "[non-inference] Establish first two evidence packages and portable scripts. Derive requested GPU\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
-            "text": "[non-inference] Stage scripts and inputs in isolated, license-compliant environments without cre\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
-            "text": "[non-inference] Independent technical and editorial review. Ensure every public-facing claim and\u2026",
             "window_48h": true
           }
         ],
@@ -189,7 +189,7 @@
         ],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
