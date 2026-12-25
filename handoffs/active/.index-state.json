@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 148
+      "open": 147
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1273,22 +1273,22 @@
       "closed_in_file": 62,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 6,
+        "churn_48h": 7,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 4,
+        "closed_48h": 5,
+        "closed_7d": 5,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1296,6 +1296,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-24",
+            "dest": null,
+            "id": "MOE-CASE-ALPHA-1",
+            "kind": "ticked",
+            "sha": "8f21835d84f586c3bf76437818fb8c81c9c75f52",
+            "text": "[inference] Add an equal-budget k in {4, 6} CASE contribution-aware expert ranking arm (combinin\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2058,8 +2067,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 392,
-      "closed_in_file": 56,
+      "closed": 393,
+      "closed_in_file": 57,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -2082,7 +2091,7 @@
         "followup_7d": 2,
         "intake_48h": 1,
         "intake_7d": 6,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -2241,7 +2250,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 9,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
