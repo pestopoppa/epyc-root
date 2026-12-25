@@ -2143,22 +2143,22 @@
       "closed_in_file": 62,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 18,
+        "churn_48h": 15,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 14,
+        "closed_48h": 12,
+        "closed_7d": 15,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -2166,6 +2166,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "78342f4bcf5ff52e33b2e8def9392c4dac1e7d4a",
+            "text": "CH-18.b-IMPLEMENT \u2014 implement and validate the bounded SWA reuse optimization [inference] after \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2227,15 +2236,6 @@
             "kind": "removed_declined",
             "sha": "8025f5f6d471d1d8012f2a404b0dce8d1bec4f9c",
             "text": "[inference] After inspecting ROCm `vllm` `csrc/rocm` RDNA attention source directly (`vllm#67445\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "DS41F-V13P1P1-FOLD-V14-1",
-            "kind": "ticked",
-            "sha": "0b8ae5b4abffbd65a971dcf6d7384dde54744bbe",
-            "text": "[inference] Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214@a9333421a (upstream a10292\u2026",
             "window_48h": true
           }
         ],
