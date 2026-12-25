@@ -199,8 +199,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T12:19:09Z",
-  "head_sha": "d3ddd89782014b71ebf8347566c87a618f4f418f",
+  "generated_at": "2026-12-25T12:20:43Z",
+  "head_sha": "ec3eeada5539554c5c3fa9da99f79fca89d468b3",
   "inflow_summary": {
     "churn_48h": 232,
     "churn_7d": 322,
@@ -220,8 +220,8 @@
     "closed_7d": 224,
     "followup_48h": 59,
     "followup_7d": 62,
-    "intake_48h": 25,
-    "intake_7d": 81,
+    "intake_48h": 52,
+    "intake_7d": 108,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -265,8 +265,8 @@
         "closed_7d": 22,
         "followup_48h": 7,
         "followup_7d": 7,
-        "intake_48h": 2,
-        "intake_7d": 5,
+        "intake_48h": 6,
+        "intake_7d": 9,
         "open_followup_backed": 3,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -392,6 +392,54 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-25",
+            "id": "MODEL-QWEN4-THINKINGLESS-AND-THINKINGCAP-1",
+            "intakes": [
+              "intake-4640",
+              "intake-4581"
+            ],
+            "title": "[inference] Evaluate the 72 KB Apache-2.0 Qwen4-35B-A3B Thinkingless rank-1 GGUF LoRA (--lora-sc\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "MODEL-NESTED-MOE-QWEN4-DS41F-PREFIX-1",
+            "intakes": [
+              "intake-4584"
+            ],
+            "title": "[inference] Evaluate released Nested-MoE intact-expert prefix checkpoints for Qwen4-35B-A3B, Qwe\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "EVAL-MISTRAL5-NANO-FRONTDOOR-3WAY-1",
+            "intakes": [
+              "intake-4580",
+              "intake-4578"
+            ],
+            "title": "[inference] Execute a scoped 3-way low-effort frontdoor benchmark comparing Mistral-5-Nano MXFP4\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "MODEL-DORY2-4B-LOOPED-EVAL-1",
+            "intakes": [
+              "intake-4677",
+              "intake-4676",
+              "intake-4632"
+            ],
+            "title": "[inference] Port and build upstream llama.cpp PR #32765 (rectangular GDN states [S_k, S_v, H_v, \u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-24",
             "id": null,
             "intakes": [
@@ -401,53 +449,6 @@
             "ts": "2026-12-24T12:26:08+00:00",
             "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [
-              "intake-537"
-            ],
-            "title": "[non-inference] Add the intake-537 open-source-hardened RLM system prompt (tuned on Minimax-M2.7\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-22",
-            "id": "QUANT-GLIMMER15-RCO-ARM-1",
-            "intakes": [
-              "intake-4450",
-              "intake-4435"
-            ],
-            "title": "[inference] Add unedited stock-weight AtomicChat/Muse-Glimmer-1.5-30B-GGUF (intake-4450; standar\u2026",
-            "ts": "2026-12-22T11:26:34+00:00",
-            "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-20",
-            "id": "MODEL-GLIMMER15-30B-V14-PORT-AND-EVAL-1",
-            "intakes": [
-              "intake-4371",
-              "intake-4358",
-              "intake-4349"
-            ],
-            "title": "[non-inference] Phase A: forward-port llama.cpp #26841 (muse_glimmer text, target NORM vs drafte\u2026",
-            "ts": "2026-12-20T11:20:53+00:00",
-            "via": "research(intake): Dec 20 intake (intake-4342..4388 + 110",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "id": "QWEN4-GEN-DEFAULTS-1",
-            "intakes": [
-              "intake-4153"
-            ],
-            "title": "[non-inference] G1-T2: Audit and align Qwen4-35B-A3B generation_defaults in epyc-orchestrator mo\u2026",
-            "ts": "2026-12-18T16:38:53+00:00",
-            "via": "chore(research-intake): file 2026-12-18 forensic audit e",
-            "window_48h": false
           }
         ]
       },
@@ -719,8 +720,8 @@
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 6,
+        "intake_48h": 3,
+        "intake_7d": 8,
         "open_followup_backed": 18,
         "open_intake_backed": 8,
         "recent_churns": [
@@ -791,6 +792,32 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-25",
+            "id": "MEM-HATCHERY-REPL-SQL-AND-MEMORAX-SCHEMA-1",
+            "intakes": [
+              "intake-4616",
+              "intake-4591",
+              "intake-4590"
+            ],
+            "title": "[non-inference] Expose a read-only SQL/FTS5 threads.query handle over raw event logs inside epyc\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "EVAL-TRACEBENCH-MORAINE-AND-WORKSTREAM-GRAPH-1",
+            "intakes": [
+              "intake-4602",
+              "intake-4598",
+              "intake-4597"
+            ],
+            "title": "[non-inference] Add TraceBench closed-loop fork/arrival serving replay and SLO goodput accountin\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-24",
             "id": "MEM-MEMAP-NSI-EXEC-SELECTOR-1",
             "intakes": [
@@ -818,31 +845,6 @@
             "title": "[non-inference] Implement a default-OFF verified-command event adapter and bounded fresh-session\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-22",
-            "id": "MEM-SWM-LITE-AND-RETRO-FLAG-1",
-            "intakes": [
-              "intake-4457",
-              "intake-4454",
-              "intake-4451"
-            ],
-            "title": "[non-inference] Prototype SWM-lite beside SkillBank (intake-4438, intake-4451, intake-4454, inta\u2026",
-            "ts": "2026-12-22T11:26:34+00:00",
-            "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "id": "MEMRL-SADL-SIGREG-GEOMETRY-DIAG-1",
-            "intakes": [
-              "intake-4268",
-              "intake-4158"
-            ],
-            "title": "[non-inference] J1: Run SADL variance-energy share, mean cosine, rank/collapse and SIGReg FP64-r\u2026",
-            "ts": "2026-12-18T16:38:53+00:00",
-            "via": "chore(research-intake): file 2026-12-18 forensic audit e",
             "window_48h": false
           }
         ]
@@ -906,8 +908,8 @@
         "closed_7d": 6,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 0,
-        "intake_7d": 3,
+        "intake_48h": 1,
+        "intake_7d": 4,
         "open_followup_backed": 13,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -996,6 +998,19 @@
           }
         ],
         "recent_intakes": [
+          {
+            "date": "2026-12-25",
+            "id": "EVAL-IRT-2PL-LADDER-AND-DECOUPLING-1",
+            "intakes": [
+              "intake-4622",
+              "intake-4621",
+              "intake-4615"
+            ],
+            "title": "[non-inference] Add an item-level 2PL IRT latent capability index with non-monotone and leave-on\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "id": "EVAL-FROZEN-MANIFEST-CONTAMINATION-AUDIT-1",
@@ -1402,8 +1417,8 @@
         "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
-        "intake_7d": 5,
+        "intake_48h": 4,
+        "intake_7d": 7,
         "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -1483,6 +1498,29 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-25",
+            "id": "SPEC-FUSESPEC-EMA-DRAFT-BUDGET-1",
+            "intakes": [
+              "intake-4582"
+            ],
+            "title": "[inference] Implement FuseSpec's zero-training online latency-calibrated EMA draft-budget contro\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "SPEC-DFLY21-SHARED-KV-INDEX-DESIGN-1",
+            "intakes": [
+              "intake-4637",
+              "intake-4576"
+            ],
+            "title": "[non-inference] Author and unit-test a zero-extra-KV shared sparse-KV + selected-index drafter o\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-24",
             "id": "SPEC-PASTREE-CADDTREE-POLICY-AB-1",
             "intakes": [
@@ -1516,28 +1554,6 @@
             "title": "[non-inference] Port NeuralSplice rollback and determinism test patterns (intake-4432, intake-44\u2026",
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "id": "SPEC-ZE-TREE-PROTO-1",
-            "intakes": [
-              "intake-4403"
-            ],
-            "title": "[inference] (P1, intake-4403 / arXiv:2612.25280v1): Implement default-OFF exact Zero Entropy (ZE\u2026",
-            "ts": "2026-12-21T09:23:05+00:00",
-            "via": "research(intake): Dec 21 intake (intake-4389..4431 + 430",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "id": "SPEC-TRIDENT-FREE-RUNNING-GATES-1",
-            "intakes": [
-              "intake-4404"
-            ],
-            "title": "[non-inference] (P2, intake-4404 / arXiv:2612.19754v2): Build reusable TRIDENT free-running draf\u2026",
-            "ts": "2026-12-21T09:23:05+00:00",
-            "via": "research(intake): Dec 21 intake (intake-4389..4431 + 430",
             "window_48h": false
           }
         ]
@@ -2026,8 +2042,8 @@
         "closed_7d": 5,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 1,
-        "intake_7d": 1,
+        "intake_48h": 2,
+        "intake_7d": 2,
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -2108,6 +2124,17 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-25",
+            "id": "CPU-DS41F-REPLICA-VS-BATCH-AND-NOHZ-1",
+            "intakes": [
+              "intake-4586"
+            ],
+            "title": "[inference] Run a bounded EPYC 9655 NPS4 measurement (strictly within 48T Nodes 2+3 cooling enve\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-24",
             "id": "DS41F-EPOCH-INDEXER-AND-ABBA-WALL-1",
             "intakes": [
@@ -2181,8 +2208,8 @@
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
-        "intake_7d": 3,
+        "intake_48h": 3,
+        "intake_7d": 4,
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -2261,6 +2288,17 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-25",
+            "id": "KERNEL-DS41F-PINNED-EXPERT-AB-1",
+            "intakes": [
+              "intake-4557"
+            ],
+            "title": "[inference] Run a paired DeepSeek-V4.1-Flash hybrid ABBA (48T Nodes 2+3 + 2x MI210) testing Stra\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "id": "DS41F-GSQ-RCO-IQ1M-KLD-PLACE-1",
@@ -2361,8 +2399,8 @@
         "closed_7d": 9,
         "followup_48h": 3,
         "followup_7d": 3,
-        "intake_48h": 0,
-        "intake_7d": 3,
+        "intake_48h": 2,
+        "intake_7d": 5,
         "open_followup_backed": 21,
         "open_intake_backed": 13,
         "recent_churns": [
@@ -2470,6 +2508,28 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-25",
+            "id": "HARNESS-FLASHCUA-RIL-AND-XVFB-1",
+            "intakes": [
+              "intake-4587"
+            ],
+            "title": "[non-inference] Adopt FlashCUA's Apache-2.0 Real-time Interaction Language (RIL) compact <10-tok\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "SPEECH-POKKA-10-CPU-TTS-COMPARATOR-1",
+            "intakes": [
+              "intake-4603"
+            ],
+            "title": "[inference] Run an isolated EPYC 9655 CPU benchmark of Pokka 1.0 (421M Q8 Rust CPU-SIMD multilin\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-23",
             "id": "SPEECH-AX-CASCADE-CLOCKS-AND-TAXONOMY-1",
             "intakes": [],
@@ -2561,8 +2621,8 @@
         "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
-        "intake_7d": 4,
+        "intake_48h": 4,
+        "intake_7d": 6,
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -2642,6 +2702,30 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-25",
+            "id": "QUANT-FITQ2-ZEN5-DECODE-BENCH-1",
+            "intakes": [
+              "intake-4555"
+            ],
+            "title": "[inference] Port FITQ 2.0's ~150-line Apache-2.0 C99 LUT-free 32-bit integer trellis decoder plu\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "QUANT-MERGE-GGUF-SR-STAY-AND-Q4K-CODEC-1",
+            "intakes": [
+              "intake-4607",
+              "intake-4606",
+              "intake-4564"
+            ],
+            "title": "[non-inference] Adopt copy-preserving binary GGUF LoRA merging (merge-gguf frozen-scale SR vs SR\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-24",
             "id": "QUANT-RCO-PRIOR-AND-Q38FN-CODER-1",
             "intakes": [
@@ -2675,17 +2759,6 @@
             "title": "[non-inference] Forward-port LoyalAI/loyal-6gb explicit-post signed Hadamard metadata/graph (int\u2026",
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-19",
-            "id": "QUANT-REMOTE-GGUF-HEADER-PROBE-1",
-            "intakes": [
-              "intake-4337"
-            ],
-            "title": "[non-inference] Write a tiny (under 2h) hardened Python script on our trusted `gguf-py` that ins\u2026",
-            "ts": "2026-12-19T09:31:21+00:00",
-            "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
             "window_48h": false
           }
         ]
@@ -2751,8 +2824,8 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
-        "intake_7d": 2,
+        "intake_48h": 5,
+        "intake_7d": 5,
         "open_followup_backed": 8,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -2777,6 +2850,41 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-25",
+            "id": "AK-NOCOMPILER-CERT-AND-FP64-ORACLE-1",
+            "intakes": [
+              "intake-4566",
+              "intake-4561",
+              "intake-4558"
+            ],
+            "title": "[non-inference] Harden the AutoKernel correctness and keep-gate harness using NoCompiler's contr\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "KERNEL-HYPERHADAMARD-GFX90A-MFMA-1",
+            "intakes": [
+              "intake-4556"
+            ],
+            "title": "[inference] Prototype HyperHadamard compile-time commutative FWHT butterfly reordering (intake-4\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "KERNEL-MMID-ADAPTIVE-WAVES-LDS-1",
+            "intakes": [
+              "intake-4562"
+            ],
+            "title": "[inference] Prototype BitsEvolve/Harmony post-routing device-side distinct-expert-count branchin\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "id": "AK-GFX90A-REG-DEQUANT-MFMA-1",
@@ -3139,8 +3247,8 @@
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
-        "intake_7d": 7,
+        "intake_48h": 5,
+        "intake_7d": 10,
         "open_followup_backed": 1,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -3220,6 +3328,41 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-25",
+            "id": "COLAB-OPENFRONTIER-10K-SFT-PILOT-1",
+            "intakes": [
+              "intake-4612",
+              "intake-4610",
+              "intake-4608"
+            ],
+            "title": "[non-inference] Build a reasoning-preserving OpenFrontier-10K LoRA SFT/RL pilot (<=5 G4-h / ~50-\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "COLAB-FITQ2-QWEN4-CALIB-PILOT-1",
+            "intakes": [
+              "intake-4555"
+            ],
+            "title": "[non-inference] After QUANT-FITQ2-ZEN5-DECODE-BENCH-1 clears its Zen 5 decode speed gate, execut\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "COLAB-CATALYZED-FT-4B-PILOT-1",
+            "intakes": [
+              "intake-4611"
+            ],
+            "title": "[non-inference] Execute a bounded 1.7B-first (then 4B if GO) Colab Blackwell G4 Catalyzed Finetu\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-24",
             "id": "COLAB-DRAFTPORT-CONTRACT-AND-BRIDGE-1",
             "intakes": [
@@ -3241,38 +3384,6 @@
             "ts": "2026-12-24T10:12:32+00:00",
             "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "id": "COLAB-PRL-JOLT-ZERO-CU-AUDIT-1",
-            "intakes": [],
-            "title": "[non-inference] Run a 0-CU offline audit over all autopilot_journal shards and existing CDOPD ex\u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "id": "COLAB-PRL-HARD-CODE-PILOT-1",
-            "intakes": [
-              "intake-4482",
-              "intake-4476"
-            ],
-            "title": "[non-inference] Execute a 6-10 G4-h two-arm Colab Blackwell G4 pilot on >=200 all-fail single-tu\u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-22",
-            "id": "COLAB-MOONSHINER-SIDECAR-AND-TOS-1",
-            "intakes": [
-              "intake-4440"
-            ],
-            "title": "[non-inference] Adopt Moonshiner fail-closed top-K teacher logprob Parquet sidecar contract (int\u2026",
-            "ts": "2026-12-22T11:26:34+00:00",
-            "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": false
           }
         ]
       },
@@ -3335,13 +3446,27 @@
         "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 0,
+        "intake_48h": 1,
+        "intake_7d": 1,
         "open_followup_backed": 1,
         "open_intake_backed": 2,
         "recent_churns": [],
         "recent_followups": [],
-        "recent_intakes": []
+        "recent_intakes": [
+          {
+            "date": "2026-12-25",
+            "id": "MEM-DECKER-CONFLICT-AND-CIRRUS-RRF-1",
+            "intakes": [
+              "intake-4619",
+              "intake-4617",
+              "intake-4614"
+            ],
+            "title": "[non-inference] Prototype DecKER's masked-relation planning plus calibrated top-score/margin hyb\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          }
+        ]
       },
       "last_advanced": "2026-11-30",
       "next_action": "Run PIP02-PADDLE-STACK-ENTRY post-v11 before Autopilot relaunch (WIKI-LINT-NONVIDYA-STALENESS-1 e9ac4c98f closed); AEI-KB-BREADCRUMB-AB",
@@ -3930,8 +4055,8 @@
         "closed_7d": 12,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 2,
-        "intake_7d": 8,
+        "intake_48h": 3,
+        "intake_7d": 9,
         "open_followup_backed": 29,
         "open_intake_backed": 13,
         "recent_churns": [
@@ -4030,6 +4155,17 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-25",
+            "id": "HARNESS-SWARMS4SCI-DISCRIMINATING-GATE-1",
+            "intakes": [
+              "intake-4599"
+            ],
+            "title": "[non-inference] Enforce Swarms4Sci's discriminating-test verification gate (intake-4599) on proa\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-24",
             "id": "ORCH-RAMPMETER-SALT-SESSION-GATE-1",
             "intakes": [
@@ -4072,17 +4208,6 @@
             "title": "[non-inference] Run Path 3 composable pre-gen and mid-turn activation escalation/dead-end probe \u2026",
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-19",
-            "id": "DM-PER-TRANSITION-LORA-1",
-            "intakes": [
-              "intake-4304"
-            ],
-            "title": "[non-inference] Design note, offline trajectory dataset extractor, and Colab Ultra rank-4/8 LoRA\u2026",
-            "ts": "2026-12-19T22:46:12+00:00",
-            "via": "chore(s0): log Wave CG (c4555d99) & file DM-PER-TRANSITI",
             "window_48h": false
           }
         ]
@@ -4696,8 +4821,8 @@
         "closed_7d": 3,
         "followup_48h": 1,
         "followup_7d": 2,
-        "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_48h": 1,
+        "intake_7d": 2,
         "open_followup_backed": 9,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -4796,6 +4921,18 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-25",
+            "id": "KERNEL-GFX90A-KV-ROW-PAD-128B-1",
+            "intakes": [
+              "intake-4568",
+              "intake-4567"
+            ],
+            "title": "[inference] Run a bounded rocprofv3 HBM2e/L2 bank-conflict screen evaluating llama.cpp PR #35769\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-20",
             "id": "MI210-KV-F16-VS-Q8-DEPTH-CURVE-1",
             "intakes": [
@@ -4869,8 +5006,8 @@
         "closed_7d": 15,
         "followup_48h": 3,
         "followup_7d": 4,
-        "intake_48h": 3,
-        "intake_7d": 9,
+        "intake_48h": 6,
+        "intake_7d": 12,
         "open_followup_backed": 49,
         "open_intake_backed": 16,
         "recent_churns": [
@@ -4987,6 +5124,43 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-25",
+            "id": "HARNESS-A2UI-AND-PREFERENCE-CAPTURE-1",
+            "intakes": [
+              "intake-4601",
+              "intake-4600"
+            ],
+            "title": "[non-inference] Specify and unit-test an allowlisted declarative A2UI SSE event contract with ho\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "HARNESS-CODE-MODE-BM25-AND-RLM-RECOVERY-1",
+            "intakes": [
+              "intake-4594",
+              "intake-4593",
+              "intake-4575"
+            ],
+            "title": "[non-inference] Add a field-weighted BM25 tool selector and durable in-flight REPL program suspe\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "id": "HARNESS-TML-PRE-EXEC-MONITOR-AND-ALDERSON-1",
+            "intakes": [
+              "intake-4610",
+              "intake-4604"
+            ],
+            "title": "[non-inference] Wire Taming Reward Seeking's deterministic synchronous pre-execution tool-call m\u2026",
+            "ts": "2026-12-25T12:19:41+00:00",
+            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-24",
             "id": "HARN-DS41F-1214-RENDER-AND-INKLING-GRAMMAR-1",
             "intakes": [
@@ -5007,35 +5181,6 @@
             "ts": "2026-12-23T16:15:29+00:00",
             "via": "research(intake): Stage 4 peer T3+Tailscale mesh bluepri",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "id": "UFH-T3CODE-HARDENING-AND-EVIDENCE-WIRE-1",
-            "intakes": [],
-            "title": "[non-inference] Harden scripts/harness/t3code_opencode_probe.py and wire src/reviewer/t3code_evi\u2026",
-            "ts": "2026-12-23T16:15:29+00:00",
-            "via": "research(intake): Stage 4 peer T3+Tailscale mesh bluepri",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "id": "UFH-T3CODE-MANAGED-OPENCODE-SPIKE-1",
-            "intakes": [
-              "intake-2650"
-            ],
-            "title": "[non-inference] Evaluate pingdotgg/t3code (intake-2650) as a candidate user-facing harness over \u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "id": "HARN-OPPI-SHELL-TIMEOUT-EDIT-HYGIENE-1",
-            "intakes": [],
-            "title": "[non-inference] Repair run_shell early head-only truncation using full-output spill plus bounded\u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
           }
         ]
       },
