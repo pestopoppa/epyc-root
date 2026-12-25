@@ -619,3 +619,10 @@
 
 ### Research intake 2026-12-25 (`intake-20261225-dec25`) — M8 Research-Only Quant/Ablation Variants
 - **M8 (`intake-4564`, `4605`, `4607`):** Gate `Anisotropic Lattice` bilateral/CubeSR variants and `Ablagent` Tikhonov `H_b`-weighted runtime direction ablation behind `P7` (`QUANT-MERGE-GGUF-SR-STAY-AND-Q4K-CODEC-1`) baseline.
+
+### Post-v14 follow-ups
+
+- [ ] **V141-EXL3-6-V3**: [inference] Forward-port the EXL3-6 V3 zero-LDS `reg_fwht128` path using `EXL3-6-STAGE2-MFMA-ZERO-LDS-FWHT128-V3.patch` (`EIR@23c0ce6d9`).
+      · done when: the MI210 candidate passes parity and compares matched prefill and decode against the existing kernel.
+- [ ] **V141-Q4K-HESSIAN-SCALE-REFIT**: [inference] Integrate Hessian scale refitting for `Q4_K` at identical artifact bytes (`EIR@77317ebd8`).
+      · done when: a matched quantization verifies byte size, measures reconstruction error and held-out model quality, and records the adoption decision.

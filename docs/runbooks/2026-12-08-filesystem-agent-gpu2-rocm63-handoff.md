@@ -6,6 +6,9 @@
 **Host:** `Beelzebub` — AMD EPYC 9655 (96C/192T, NPS4, 12×96 GB DDR5-5600, BIOS `4.0`), `Linux 6.8.0-149-generic`, 1× AMD Instinct MI210 (`gfx90a`, 64 GB HBM2e) currently installed + 1× NVIDIA GT 1030 (`01:00.0`, display), 2nd MI210 on operator desk ready for install.  
 **Related contracts:** [`rocm-upgrade-checklist.md`](rocm-upgrade-checklist.md) · [`handoffs/active/CURRENT-CAMPAIGN.md`](../../handoffs/active/CURRENT-CAMPAIGN.md) · [`handoffs/active/amd-upstream-contribution.md`](../../handoffs/active/amd-upstream-contribution.md)
 
+
+> **RESOLVED / SUPERSEDED by Dec-9 ROCm 6.4.1:** completed receipt `EIR@651d3eb9d`. The ROCm ≥ 6.3 target below was exceeded; retained for history.
+
 ---
 
 ## 1. Objective (Two Birds, One Maintenance Window)

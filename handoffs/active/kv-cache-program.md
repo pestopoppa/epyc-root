@@ -753,7 +753,7 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
     - *(2026-11-04, r4.)* `v11-fa8-impact-5026470-20261104-r4` ended rc75 at the disk floor before impact or coverage output. [Receipt](../../docs/reports/kv-cache/v11-fa8-impact-5026470-20261104-r4-disk-floor/README.md). [no-belief: incomplete source scan]
     - *(2026-11-05, r6.)* `v11-fa8-impact-5026470-20261104-r6` ended rc1 and was filed FAIL by `operator-adhoc-takeover-20261105`: gitnexus impact returned `status=ambiguous` (2 candidates, max risk LOW) and only a partial source-reference scan was recorded, so no impact clearance. Successor (not published): pass `target_uid Function:ggml/src/ggml-cuda/fattn-mma-f16.cuh:flash_attn_ext_f16_process_tile` and require `scan_complete partial=false`. [no-belief: incomplete scan]
       · section: C2 — Restored task texts (v11 FA path, KVU-16g, KVU-19b, CPU-FA-VKQ)
-- [ ] **KVU-10 — roll `-kvu` to other roles, in the inventory's order.** [operator-decision] · done when: -kvu rolled to each inventory role in order with per-role launch receipts and no new WARNs [owner: S3] _(2026-12-25 operator Round-2 ruling: DEFERRED until post-v14 stack is live and freshly inventoried)_
+- [ ] **KVU-10 — roll `-kvu` to other roles, in the inventory's order.** [operator-decision] · done when: -kvu rolled to each inventory role in order with per-role launch receipts and no new WARNs [owner: S3]
   - Embedders first (:8090–8095). Per-slot context is 256, below bge-large's 512 window, and every launch WARNs.
     The alternative is `-c 2048 -np 4`.
   - :8070 only if long jobs are routed there.
@@ -1174,3 +1174,12 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
 ### Research intake 2026-12-25 (`intake-20261225-dec25`) — M7 AttuneKV Full-Attention Monitor & K2 Technical Non-Transfer Declines
 - **M7 (`intake-4583`, `4641`):** Reopen `AttuneKV` one-token receiver probe + CAOTE retention ONLY if cross-prefix message handoff becomes hot on full-attention `Qwen3.8-27B`.
 - **K2 (`intake-4583`, `4563`, `4582`, `4611`, `4613`, `4621`, `4605`):** Concrete technical declines: `AttuneKV` on `Qwen4-35B-A3B` (30/40 layers are GDN linear attention with recurrent state, no per-token KV to RoPE-remap); `Inferrax` dynamic SLRU GPU slab (`1.29x–5.08x` slower than static pool on PCIe Gen4); `FuseSpec` FP8/NVFP4 GB200 numbers (`gfx90a` lacks FP8/FP4 MFMA); `Catalyzed` raw-base grafting; `IRT` 16-model pretraining ladder; `A^2-JEPA` IDM head on frozen encoder; `Unified 4-Bit Plasticity` synthetic 1.5B continual editing.
+
+### Post-v14 follow-ups
+
+- [ ] **V141-FLASHHEAD-QWEN4-GATHER**: [inference] Integrate the FlashHead Qwen4 C++ gather kernel from the centroids and offline prototype (`EIR@808b9701c`, `EIR@8efb070c2`). Validate on the `DS41F-1214` and `Q38FN` real-trace bundles (`EIR@2e4034b53`).
+      · done when: gather parity is verified and matched traces report recall and measured bandwidth against dense gather on both models.
+- [ ] **V141-KVQ-SEALKV-FOLD**: [inference] Run the bounded live SealKV KLD check and qualify the KVQ fold (`EIR@4a4133418`).
+      · done when: the candidate has a live KLD receipt against a matched baseline and a fold decision.
+- [ ] **V141-SEMANTIC-INT4-PAGEMEAN**: [inference] Integrate the semantic INT4 page-mean KV path behind an experimental switch (`EIR@d8f16d990`, 16/16 layers).
+      · done when: candidate runs verify coverage, quality, and memory use against the existing KV path.

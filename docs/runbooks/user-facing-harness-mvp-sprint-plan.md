@@ -1,8 +1,10 @@
 # User-Facing Harness + Android Intranet APK — MVP Sprint Blueprint
 
-Version: v1.2. Date: 2026-12-25. Status: PLAN (no code written). Start prerequisite: `v14` cutover complete. Zero disruption to live `v13.1`.
+Version: v1.3. Date: 2026-12-25. Status: PLAN (no code written). Start prerequisite: `v14` cutover complete. Zero disruption to live `v13.1`.
 Brief of record: `handoffs/active/briefs/UFH-ANDROID-INTRANET-APK-1.md` (tier luna; non-goal: never block the S0 v14 kernel sprint).
 Placement evidence: `docs/reports/speech-gpu1-placement-slo-check-2026-12-12.md`.
+v1.3 changes: Option A pure-CPU STT default is now `CS-22.L1` winner `nemotron_3_5_q8:1120` (`2.01%` WER / `56.6 ms`, `EIR@c3145a58a`), replacing `Parakeet v3` (matches `epyc-orchestrator@6a80779c9`, `1410ddad7`). Sprint 1 zero-inference scaffolding landed (`532d8550c`, `40c179100`, `673d964ba`, `aa3092ef2`, `6a80779c9`, `1410ddad7`). Unified `option_a_pure_cpu` layout: `nemotron_3_5_q8:1120`, Silero `0.35`/`1200ms`, flagged `Qwen3EotHook`, `QT_CPU_THREADS=4` on `:9002`, optional `:9004` `pokka_mini_t4` and `:9005` `transcribe_cpp_stt`.
+
 v1.2 changes (receipts verified against repo 2026-12-25): Option A flips to the Pure-CPU Voice Stack default (`SPEECH-POKKA-10-CPU-TTS-COMPARATOR-1`, `EIR@3a7a04a7a`, `epyc-root@cf3985502`; `RAYON_NUM_THREADS=4` mandatory); `CrispASR` excluded from streaming STT (`CS-22.A1`, `EIR@3604ec04f`, `epyc-root@af0227f77`); `Silero v6` VAD retained, `TEN VAD` dropped, human CS-4 PCM capture added to Sprint 1 (`CS-22.V1`, `EIR@91447373c`, `epyc-root@c0a224048`); Terseness slider wired to opt-in Thinkingless LoRA (`MODEL-QWEN4-THINKINGLESS-AND-THINKINGCAP-1`, `EIR@e52d91be1`, `epyc-root@47bcbaac3`); G3.1 reservation now layout-dependent.
 v1.1 changes: precedents section (new, section 1, with explicit authority precedence rule: archived blueprints are historical reference/ongoing-discussion context only, never authoritative over active handoffs or measured receipts); Pillar 2 rewritten with a factual CPU-vs-GPU TTS decision rule (v1.0 wrongly said `QT_CPU_THREADS=4` was validated on pure-CPU `qwen-tts`); EN/IT text-prep gate added to Pillars 2 and 4; Sprints 1-2 wire the existing `src/voice/` controller instead of rebuilding it.
 
@@ -66,7 +68,7 @@ Isolated from the ROCm0 `:8070` frontdoor and from Nodes 2+3 (`DS41F-1214`). Voi
 
 | | **Option A (DEFAULT): Pure-CPU Voice Stack** | Option B (fallback / voice-clone tier): Pure-CPU STT + GPU `qwen-tts` |
 |---|---|---|
-| STT / VAD | `Parakeet v3` via `transcribe.cpp@db678a03` + `Silero v6` VAD | same |
+| STT / VAD | `nemotron_3_5_q8:1120` (`CS-22.L1`, `EIR@c3145a58a`) + `Silero v6` VAD (`0.35`/`1200ms`) | same |
 | TTS | `Pokka Mini` `:9002`, `RAYON_NUM_THREADS=4`, `HIP_VISIBLE_DEVICES=-1` | GPU `qwen-tts` `:9002`, `QT_CPU_THREADS=4`, `~2.4 GiB` VRAM |
 | Footprint | `~1 GiB` RAM budget (Pokka `322 MiB` measured; STT/VAD share is an estimate), `0.0 GiB` GPU VRAM, `<65 C` (measured TTS arm `47.8-64.9 C`) | `23.7 ms` TTFA, `0.194` RTF (`CS-52`); cascade `268.4 / 278.6 ms` p50/p95 (`CS-8.RT1`, MI210) |
 | Contention | STT + TTS on Node 0/1 CPU; `thermal_node01` burst validation required | STT only on CPU; competes for ROCm1 VRAM with `:8083` and the drawer |
@@ -79,7 +81,7 @@ Decision rule: Option A is the STRICTLY PREFERRED default (frees the whole ROCm1
 | Stage | Service | Notes |
 |---|---|---|
 | STT (frozen prod) | `whisper-large-v3-turbo` `:9000` | no change until Parakeet promotion |
-| STT (candidate) | `Parakeet v3 Q8` via `transcribe.cpp@db678a03` | shadow A/B; promote on WER + latency win. `transcribe.cpp@db678a03` PASSED `CS-22.A1` (`EIR@3604ec04f`): `80/80` F32 bit-exact, Q8/F32 delta `0.0 pp`, final-after-EOS `43-85 ms`. `CrispASR@2aa8d766` EXCLUDED from streaming `L1/T1` (no incremental 80 ms cache API / att_context selector) |
+| STT (candidate; Option A default now `nemotron_3_5_q8:1120`, formerly Parakeet v3) | `Parakeet v3 Q8` via `transcribe.cpp@db678a03` | shadow A/B; promote on WER + latency win. `transcribe.cpp@db678a03` PASSED `CS-22.A1` (`EIR@3604ec04f`): `80/80` F32 bit-exact, Q8/F32 delta `0.0 pp`, final-after-EOS `43-85 ms`. `CrispASR@2aa8d766` EXCLUDED from streaming `L1/T1` (no incremental 80 ms cache API / att_context selector) |
 | VAD | `Silero v6` (`CS-22.V1`, `EIR@91447373c`) | MUSAN/ESC-50 non-speech FA `0.000` music / breathing / urban; noisy-IT `5 dB` AUC `0.9956`; `TEN VAD` early-dropped. Retained PENDING human CS-4 PCM: `[ ] CS-22.V1` stays open until Sprint 1 captures it |
 | TTS | hot `Pokka Mini` (A) or `qwen-tts` (B) `:9002` | resident; no cold start |
 | Interaction | push-to-talk + barge-in | existing `barge_in.py` + cancel endpoint |
@@ -159,7 +161,7 @@ Gates:
 | Frontdoor | `:8070` | ROCm0 | existing | never shared with drawer or TTS |
 | Dynamic GPU1 slot (voice reasoning, VLM, ERNIE) | `:8083` | ROCm1 | `GPU_Q2_LANE` 64-71,160-167 | exclusive on demand |
 | STT (frozen) whisper-large-v3-turbo | `:9000` | CPU | 0-23, `HIP_VISIBLE_DEVICES=-1` | no CPU LLM generation during voice turn |
-| STT (candidate) Parakeet v3 Q8 | shadow port TBD in Sprint 1 | CPU | 3 threads, `HIP_VISIBLE_DEVICES=-1`, Node 0/1 | same |
+| STT (Option A default) `nemotron_3_5_q8:1120` (was Parakeet v3 Q8) | shadow port TBD in Sprint 1 | CPU | 3 threads, `HIP_VISIBLE_DEVICES=-1`, Node 0/1 | same |
 | TTS Pokka Mini, Option A (default) | `:9002` | CPU, `0.0 GiB` VRAM | `RAYON_NUM_THREADS=4`, `HIP_VISIBLE_DEVICES=-1`; benchmarked on `32-39`, declared `24-39` | needs full-path p95 + `thermal_node01` check |
 | VAD Silero v6 | in `src/voice/vad.py` | CPU | `HIP_VISIBLE_DEVICES=-1` | human CS-4 confirmation pending |
 | TTS qwen-tts, Option B (fallback) | `:9002` | ROCm1 spare VRAM `~2.4 GiB` | `QT_CPU_THREADS=4` | counted in G3.1 budget; never ROCm0 |

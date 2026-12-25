@@ -17,20 +17,22 @@ Internal operator runbook for the post-T4 v14 sprint. Start the publication pass
 
 ## Current rendering and v14 edit map
 
-All new rates, evidence paths, champion SHA/build and unconfirmed promotion decisions use `<PENDING_V14_RECEIPT>` until verified. Ports below identify internal roles only. For each changed measured card refresh receipt bindings, matching matrix cells/prefill, preview triplet, headline/streams, notes, serving facts and any affected memory/depth summary. Keep quant/topology/context/concurrency separate.
+Rates, evidence paths and champion SHA/build below are bound to receipts verified in the 2026-12-25 missed-folds audit; any value not yet receipted stays unclaimed. Ports below identify internal roles only. For each changed measured card refresh receipt bindings, matching matrix cells/prefill, preview triplet, headline/streams, notes, serving facts and any affected memory/depth summary. Keep quant/topology/context/concurrency separate.
 
 | Internal role or change | Current public state | Edit after verified receipt |
 |---|---|---|
-| Qwen4-35B-A3B :8070 | `gpu-qwen4-35b-a3b`, default/Q8_0 166.61 t/s d32k np1, Q4_K_M separately; CPU card also separate | Update default + `quant_variants[id=q8_0]` for Q8_0 PLE; only update other variants if measured. Confirm reported −10.68 GiB / −34.54% KLD against matched evidence before `memory_display`, `notes` or lever `impact/gate`. W4-scaleup-H/CD-OPD get receipt-linked levers if landed. Reward/rates/evidence `<PENDING_V14_RECEIPT>`. |
-| DS41F-1214 :8074 | `cpu-deepseek-v41-flash` 13.96 t/s and `hybrid-deepseek-v41-flash` 21.51 t/s d32k np1, MXFP4 | Bind the receipt-matching surface only. Record `--cache-ram 8192` and v2 template in internal evidence and sanitized recipe notes/lever if verified. Rates/path `<PENDING_V14_RECEIPT>`. |
-| Q38FN :8072 | `cpu-qwen38-flash-next` 44.46 (MTP d=5), `hybrid-qwen38-flash-next` 75.76 (MTP d=5), `gpu-qwen38-flash-next` 67.94 (DFlash2), d32k np1 | Bind `--spec-draft-n-max 3` to matching surface and measured rows; update `spec` and `serving_facts[].drafter_label` from argv. Rates/path `<PENDING_V14_RECEIPT>`. |
-| LFM2.5-1.2B `worker_fast` | No card | Add verified lever first. If promoted to card, add matching roster declaration and seeded row for measured surface, with rate/path `<PENDING_V14_RECEIPT>`. Verify quant/worker evidence and compiler support for its argv before adding a matrix. |
-| DM-LoRA v3 :8198 | No card | Add verified adapter lever; only add card/manifest row if independently benchmarked and approved. Bind adapter identity and base/adapter comparison; rate/path `<PENDING_V14_RECEIPT>`. |
-| :8083 specialist / Qwen4-27B | Existing `gpu-qwen38-27b` is Qwen3.8, Q8_0 and EXL3 variants | If confirmed swap warrants a card, create distinct Qwen4 scoped ID and manifest row; declare retired IDs only for actual removals. Rate/path `<PENDING_V14_RECEIPT>`. |
-| FlashHead two-stage lm_head, SPEC-ZE-TREE-PROTO-1, v14-consolidated/davetha-mmq/glimmer15 | 39 exported levers, v13.1 production, internal champion still v12 | Add/update canonical `levers[].step,commit,surface,title,impact,gate,verdict` and history membership with final E23/MI210 receipts. Update internal `tracks.champion` tip/identity, `as_of/generated_at`; public active release identity in manifest, catalog policy/track/hardware copy, HTML and README only when promotion is approved. SHA/build/path `<PENDING_V14_RECEIPT>`. |
+| Qwen4-35B-A3B :8070 | `gpu-qwen4-35b-a3b`, default model is `Q4_K_M`; `Q8_0` PLE is a distinct variant (166.61 t/s d32k np1); CPU card also separate | Update default + `quant_variants[id=q8_0]` for Q8_0 PLE; only update other variants if measured. Confirm reported −10.68 GiB / −34.54% KLD against matched evidence before `memory_display`, `notes` or lever `impact/gate`. W4-scaleup-H/CD-OPD get receipt-linked levers if landed. Reward/rates/evidence per verified receipts (`EIR@e755f24b4`, `EIR@bc7e9797b`, `EIR@7f1aba0ca`). |
+| DS41F-1214 :8074 | `cpu-deepseek-v41-flash` 13.96 t/s and `hybrid-deepseek-v41-flash` 21.51 t/s d32k np1, MXFP4 | Bind the receipt-matching surface only. Record `--cache-ram 8192` and v2 template in internal evidence and sanitized recipe notes/lever if verified. Rates per matched receipt only (see section 5 SHAs). |
+| Q38FN :8072 | `cpu-qwen38-flash-next` 44.46 (MTP d=5), `hybrid-qwen38-flash-next` 75.76 (MTP d=5), `gpu-qwen38-flash-next` 67.94 (DFlash2), d32k np1 | Bind `--spec-draft-n-max 3` to matching surface and measured rows; update `spec` and `serving_facts[].drafter_label` from argv. Rates per matched receipt only (see section 5 SHAs). |
+| LFM2.5-1.2B `worker_fast` | No card | Add verified lever first. If promoted to card, add matching roster declaration and seeded row for measured surface, rate/path per verified receipt (LFM2.5 `worker_fast`, 230+ t/s). Verify quant/worker evidence and compiler support for its argv before adding a matrix. |
+| DM-LoRA v3 :8198 | No card | Add verified adapter lever; only add card/manifest row if independently benchmarked and approved. Bind adapter identity and base/adapter comparison; rate/path per verified receipt only. |
+| :8083 specialist | Existing `gpu-qwen38-27b` is Qwen3.8, Q8_0 and EXL3 variants | Winner is `Qwen3.8-27B-Q8_0 + DFlash2-Q8_0` (`EIR@7f1aba0ca`); bind to the existing Qwen3.8 card (no Qwen4-27B card). Declare retired IDs only for actual removals. |
+| FlashHead two-stage lm_head, SPEC-ZE-TREE-PROTO-1, v14-consolidated/davetha-mmq/glimmer15 | 39 exported levers, v13.1 production, internal champion still v12 | Add/update canonical `levers[].step,commit,surface,title,impact,gate,verdict` and history membership with final E23/MI210 receipts. Update internal `tracks.champion` tip/identity, `as_of/generated_at`; public active release identity in manifest, catalog policy/track/hardware copy, HTML and README only when promotion is approved. Champion SHA/build: `v14@3be46ad2a`; paths per cutover checklist. |
 
 ## Preflight blockers from the read-only audit
 
+- RESOLVED: the `verify_web_release.py` `72-79` CPU-pin blocker was fixed in `7db720bbc`; only the compiler `16-23` pin remains to align to 22–23.
+- Port guard: `:9002` (voice TTS) is internal-only; add `9002` to the public-scan port pattern `:(8070|8072|8074|8083|8198|9002)`.
 - Node syntax passes for both JS files; web and hub catalogs are byte-identical; compiler `--check` passes with the local EIR repo. Browser command stops at missing Playwright. Its assertions also expect v11, retired IDs and old rates. Refresh the assertions and install Playwright/Chromium outside the checkout before the timed pass.
 - Exporter drift + chain timeline + canonical scoreboard test run: 22 passed, 1 skipped, 3 failed. Failures are scoreboard age/newer champion handoff, expected 13 vs actual 14 cards, and an obsolete first-card bandwidth-profile assertion. Fix stale assertions against the actual expected roster and evidence; refresh data to clear freshness.
 - Compiler rewrites matrices but leaves existing `preview_pp/preview_np1/preview_np4`, `memory_display`, HTML/README and date fields untouched. Explicitly refresh each affected preview, including quant overrides. It removes prompt/bandwidth profiles on recompiled measured cards; reattach only verified compatible evidence. Web `app.js` still uses v12 fallback/modal links (including a visible modal footer); hub has its own renderer. Prepare a receipt-driven link in both and keep intentional historical labels. Update stale editorial/publication copy if published.
@@ -67,7 +69,7 @@ pin cp "$WEB/index.html" "$WEB/README.md" "$HUB/"
 **3–5 min.** Fail closed on any scan match or scan error. `git grep` scans tracked Pages files, with the browser test fixture excluded from the deployable-content scan because it contains the negative path test itself. Inspect the staged file list for newly added files and include them in the scan before approval. Review decoded public JSON and preview DOM for private aliases/paths, nonpublic receipt references, credentials or PII the patterns cannot recognize. Run the existing secret scanner used by the publishing operator if available, with redacted output. Zero findings required.
 
 ```bash
-pat='<PENDING_V14_RECEIPT>|/(mnt|home|root|tmp|var|workspace|Users|srv|opt)/|[A-Za-z]:[\\/](Users|Windows)[\\/]|file://|localhost|127\.0\.0\.1|https?://[^/[:space:]]+@|:(8070|8072|8074|8083|8198)\b|"(internal|internal_store|source_records|handoff)"[[:space:]]*:|BEGIN .*PRIVATE KEY|(gh[pousr]_|github_pat_|sk-|AKIA)[A-Za-z0-9_-]{12,}|Bearer [A-Za-z0-9._-]{8,}|(password|api[_-]?key|client[_-]?secret)[[:space:]"=:\x27]+[A-Za-z0-9._-]{6,}'
+pat='/(mnt|home|root|tmp|var|workspace|Users|srv|opt)/|[A-Za-z]:[\\/](Users|Windows)[\\/]|file://|localhost|127\.0\.0\.1|https?://[^/[:space:]]+@|:(8070|8072|8074|8083|8198)\b|"(internal|internal_store|source_records|handoff)"[[:space:]]*:|BEGIN .*PRIVATE KEY|(gh[pousr]_|github_pat_|sk-|AKIA)[A-Za-z0-9_-]{12,}|Bearer [A-Za-z0-9._-]{8,}|(password|api[_-]?key|client[_-]?secret)[[:space:]"=:\x27]+[A-Za-z0-9._-]{6,}'
 if pin git -C "$WEB" grep -IlEi "$pat" -- . ':!tests/**'; then exit 1; else test "$?" -eq 1; fi
 if pin rg --hidden -il "$pat" "$HUB"; then exit 1; else test "$?" -eq 1; fi
 pin python3 "$ROOT/scripts/dashboard/verify_web_release.py" --web-dir "$WEB" --root-dir "$ROOT" --eir-repo "$EIR" --baseline-catalog "$STAGE/baseline.json"
@@ -80,3 +82,15 @@ pin git -C "$ROOT" diff --check
 ```
 
 Hand off only the reviewed web and root changes through their authorized repository release process. Record final champion SHA/build, committed receipt bindings and verifier/test results with the promotion. After web changes reach main, check `pin gh api repos/pestopoppa/epyc-web/pages/builds/latest --jq '{status,commit}'` and compare the reported built commit to the published SHA. Confirm the live Pages and hub catalogs match the staged bytes and smoke-test the refreshed cards, quant toggles, modal links and hub chain timeline.
+
+## Dec-25 wins: model-card / benchmark rows to populate
+| Win | Evidence / note |
+|---|---|
+| `Qwen3.8-27B+DF2` (:8083) | `EIR@7f1aba0ca` |
+| `DS41F-1214` 50G+48T (:8074) | `--cache-ram 16384`, 2 slots |
+| `LFM2.5` 230+ t/s (:8102) | `worker_fast` |
+| Pure-CPU voice `Pokka Mini` / `nemotron_3_5_q8:1120` | `EIR@c3145a58a` |
+| `QSA-GVR` | QSA self-sample top-k patch verified present in sealed `llama.cpp@3be46ad2a`; design `QSA-GVR-TOPK-1` (bit-exact wave64 target 32/32 KLD=0, >=1.4x kernel); no standalone rate claimed |
+| `CH-18.b` | SWA reuse, 2.663x warm SWA prompt; `s2-v14-ch18b-swa-reuse-20261225@f8a8d0b0f`, `EIR@e755f24b4` (`ch18b_swa_reuse_v14.patch`) |
+| `ASTRA-AUDIT-4` | D=512 MLA Q8_0 SDWA, +15.8% geomean, 36/36, 0 ULP; `EIR@bc7e9797b` (`mla_d512_sdwa_byte_cvt.patch`); v14.1 integration pending, microbench only |
+| `T4-v1.2` | sealed 178q base tier (`T4-v1.2 base`, 178 questions) in autopilot Pareto tier switcher; no card rate |

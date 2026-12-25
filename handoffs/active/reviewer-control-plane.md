@@ -234,7 +234,7 @@
       · stop rule: question = does location (L) or a comprehensive prompt (P) lift A1; n=48 resolves AUC +0.15 or FA+FR -20 pts; checkpoint 24 rows; futility if L not better than A1 on FA+FR at 24; answer routes to M7 (L lifts) or closes A1 (neither)
 
 ### Reviewer Control Plane — Registry-Driven Model-Role Ablation Tournament (H5)
-- [ ] **RM-2 — Anchor arms (guaranteed confirmation-tier)** [inference]: A0 gates-only (objective-verifier floor); A1 self-review (status quo alias); A3 same-family GPU heavyweight (Qwen3.8-27B resident, grammar mandatory); A4 cross-family DS41-1017 or Flash-Next CPU (target); A4g +hot-expert offload (retired under the GLM-5.2 KILL); Ref external judge-of-judge (approved bounded: pinned model-id+date, ~100 sampled decisions, budget-capped). (re-scoped 2026-11-03 from A3 122B-IQ2 and A4 GLM-5.2-IQ2: deleted/dropped; now A3 Qwen3.8-27B (GPU) and A4 DS41-1017 or Flash-Next) [owner: S3]
+- [ ] **RM-2 — Anchor arms (guaranteed confirmation-tier)** [inference]: A0 gates-only (objective-verifier floor); A1 self-review (status quo alias); A3 same-family GPU heavyweight (Qwen3.8-27B resident, grammar mandatory); A4 cross-family DS41F-1214 or Flash-Next CPU (target); A4g +hot-expert offload (retired under the GLM-5.2 KILL); Ref external judge-of-judge (approved bounded: pinned model-id+date, ~100 sampled decisions, budget-capped). (re-scoped 2026-11-03 from A3 122B-IQ2 and A4 GLM-5.2-IQ2: deleted/dropped; 2026-12-25 targets: A3 Qwen3.8-27B (GPU) and A4 DS41F-1214 or Flash-Next) [owner: S3]
       · class: inference
       · done when: the remaining re-scoped anchor and bounded external reference results are recorded with model identities and metrics
       · NEEDS-OWNER: owner must specify a measurement stopping criteria
