@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 111
+      "open": 110
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -314,8 +314,8 @@
     "autokernel-loop.md": {
       "archived_closed": 1269,
       "blocked": 0,
-      "closed": 1338,
-      "closed_in_file": 69,
+      "closed": 1339,
+      "closed_in_file": 70,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -339,7 +339,7 @@
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 0,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -386,12 +386,12 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 1,
+      "open": 0,
       "owner_index": "inference-research-index.md",
       "prune": {
-        "blocker": "open-tasks",
+        "blocker": "prose-open",
         "candidate": false,
-        "evidence": null
+        "evidence": "**Status:** 2026-12-03 operator decision: autonomous continuous AutoKernel search loops are RETIRED/PARKED at the production-consolidated-v11 roofline floor. Only the standalone C6/hardening/determini"
       },
       "row_id": "INF-06",
       "state": "active",
@@ -1431,22 +1431,22 @@
       "closed_in_file": 126,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 7,
+        "churn_48h": 6,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 7,
+        "closed_48h": 6,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1454,6 +1454,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DS41-W-27",
+            "kind": "ticked",
+            "sha": "ca4bc8572cb24d9ddce28b8cd3055e6c22ba1d9a",
+            "text": "[inference] DS41-C60 \u2014 **The ~20 \u00b5s on-CPU hc-norm gap in serving.** Thread-0 compute on the hc \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
