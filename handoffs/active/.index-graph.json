@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T03:50:55Z",
-  "head_sha": "c68bf82305062d69f4d4c51dfcbd30752fbdd20a",
+  "generated_at": "2026-12-25T04:56:49Z",
+  "head_sha": "732f86ffd975b4626af2034f18db96a0f5e9f6fc",
   "inflow_summary": {
-    "churn_48h": 206,
-    "churn_7d": 296,
+    "churn_48h": 207,
+    "churn_7d": 297,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 135,
+      "ticked": 136,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 200,
+      "ticked": 201,
       "transferred_folded": 0
     },
-    "closed_48h": 135,
-    "closed_7d": 200,
+    "closed_48h": 136,
+    "closed_7d": 201,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -877,16 +877,16 @@
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 295,
-      "closed_in_file": 55,
-      "dispatchable": 19,
+      "closed": 296,
+      "closed_in_file": 56,
+      "dispatchable": 18,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
         "inference_gated": 5,
-        "operator_gated": 11
+        "operator_gated": 10
       },
       "guarded": 1,
       "handoff": "eval-tower-program.md",
@@ -912,7 +912,7 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 4,
-        "open_followup_backed": 14,
+        "open_followup_backed": 13,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -1050,7 +1050,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 20,
+      "open": 19,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -1579,22 +1579,22 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 17,
+        "churn_48h": 9,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 15,
+        "closed_48h": 8,
+        "closed_7d": 16,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 5,
@@ -1602,6 +1602,15 @@
         "open_followup_backed": 16,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QSA-PHASE-RESIDUE-AND-HEAD-PROBE-1",
+            "kind": "ticked",
+            "sha": "732f86ffd975b4626af2034f18db96a0f5e9f6fc",
+            "text": "[inference] Add per-residue needle-offset probes (t mod 4 with In-sequence Padding + r vs r+S re\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1663,15 +1672,6 @@
             "kind": "ticked",
             "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
             "text": "[non-inference] Run two 0-CU offline screens on already-retained captures before any Colab train\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "KV-ATP-REF-CONTROLLER-AND-PROTOCOL-1",
-            "kind": "ticked",
-            "sha": "324e43e8b34889ab0cd1c1fc943275e065b04654",
-            "text": "[non-inference] Implement a faithful CPU reference Adaptive Top-p (ATP) KV eviction controller (\u2026",
             "window_48h": true
           }
         ],
@@ -3757,8 +3757,8 @@
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 15,
-        "inference_gated": 11,
-        "operator_gated": 6
+        "inference_gated": 10,
+        "operator_gated": 7
       },
       "guarded": 0,
       "handoff": "context-and-token-economy.md",
@@ -4874,8 +4874,8 @@
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 9,
-        "inference_gated": 31,
-        "operator_gated": 23
+        "inference_gated": 28,
+        "operator_gated": 26
       },
       "guarded": 0,
       "handoff": "harness-program.md",

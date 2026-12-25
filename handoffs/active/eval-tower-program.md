@@ -486,7 +486,7 @@ Historical notes for EV-31:
       prove discriminative: present options+tradeoffs for registering them into the E7 eval pool (era-sensitive
       instrument change — new-era row vs supplementary-pool vs bench-only). Operator asked for the package
       when the time comes; do NOT register unilaterally.
-- [ ] **EV-35** [inference] **2d. LCB contamination-window refresh.** The cached LCB snapshot spans 2023-05→2024-03 (likely inside _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — EIR data/c26-campaign-20261208/EV35-LCB-WINDOW-AUDIT.json and EV35-LCB-V5V6-ORACLE-VALIDATION.json record cached windows and offline oracle validation.)_
+- [x] **EV-35** [inference] **2d. LCB contamination-window refresh.** The cached LCB snapshot spans 2023-05→2024-03 (likely inside _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — EIR data/c26-campaign-20261208/EV35-LCB-WINDOW-AUDIT.json and EV35-LCB-V5V6-ORACLE-VALIDATION.json record cached windows and offline oracle validation.)_ ✅ 2026-12-25 CLOSED (S4 Colab Blackwell G4, Qwen4-35B-A3B-Q4_K_M, EIR@90706582c, data/s4-colab-wave4a-ev35-20261225/EV-35-LCB-CONTAMINATION-WINDOW.json): old (2023-05..2024-03 hard-first, n=66) = 45.45% CI95 [34.02%, 57.39%] vs new (>=2024-09-01, n=243) = 53.09% CI95 [46.81%, 59.26%]; old-new = -7.63 pp CI95 [-21.18, +5.92] (no pre-cutoff contamination inflation).
       these models' training windows). Pull a newer LiveCodeBench release (v5/v6 date-window) for a
       post-cutoff hard slice; re-validate oracle; compare to the current window's scores (a large drop =
       contamination signal on the old window).

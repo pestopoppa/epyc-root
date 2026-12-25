@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-24",
-      "open": 58
+      "open": 57
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -1714,8 +1714,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 295,
-      "closed_in_file": 55,
+      "closed": 296,
+      "closed_in_file": 56,
       "guarded": 1,
       "inflow": {
         "churn_48h": 5,
@@ -1738,7 +1738,7 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 4,
-        "open_followup_backed": 14,
+        "open_followup_backed": 13,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -1875,7 +1875,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 19,
+      "open": 18,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2094,7 +2094,7 @@
         "evidence": null
       },
       "refused": {
-        "445": "dep"
+        "446": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
@@ -2492,22 +2492,22 @@
       "closed_in_file": 40,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 17,
+        "churn_48h": 9,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 15,
+        "closed_48h": 8,
+        "closed_7d": 16,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 5,
@@ -2515,6 +2515,15 @@
         "open_followup_backed": 16,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QSA-PHASE-RESIDUE-AND-HEAD-PROBE-1",
+            "kind": "ticked",
+            "sha": "732f86ffd975b4626af2034f18db96a0f5e9f6fc",
+            "text": "[inference] Add per-residue needle-offset probes (t mod 4 with In-sequence Padding + r vs r+S re\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2576,15 +2585,6 @@
             "kind": "ticked",
             "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
             "text": "[non-inference] Run two 0-CU offline screens on already-retained captures before any Colab train\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "KV-ATP-REF-CONTROLLER-AND-PROTOCOL-1",
-            "kind": "ticked",
-            "sha": "324e43e8b34889ab0cd1c1fc943275e065b04654",
-            "text": "[non-inference] Implement a faithful CPU reference Adaptive Top-p (ATP) KV eviction controller (\u2026",
             "window_48h": true
           }
         ],
