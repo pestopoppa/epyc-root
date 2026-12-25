@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T14:00:05Z",
-  "head_sha": "47bcbaac3f21dc677232967eb13c5a2c111afaae",
+  "generated_at": "2026-12-25T14:02:10Z",
+  "head_sha": "9a84364cdf359f61310bcd8d9cc0b752625258df",
   "inflow_summary": {
-    "churn_48h": 249,
-    "churn_7d": 339,
+    "churn_48h": 250,
+    "churn_7d": 340,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 72,
-      "ticked": 177,
+      "ticked": 178,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 241,
+      "ticked": 242,
       "transferred_folded": 0
     },
-    "closed_48h": 177,
-    "closed_7d": 241,
+    "closed_48h": 178,
+    "closed_7d": 242,
     "followup_48h": 61,
     "followup_7d": 64,
     "intake_48h": 53,
@@ -2009,7 +2009,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -2028,22 +2028,22 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 7,
+        "churn_48h": 8,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 5,
+        "closed_48h": 6,
+        "closed_7d": 6,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -2051,6 +2051,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "CPU-DS41F-REPLICA-VS-BATCH-AND-NOHZ-1",
+            "kind": "ticked",
+            "sha": "9a84364cdf359f61310bcd8d9cc0b752625258df",
+            "text": "[inference] Run a bounded EPYC 9655 NPS4 measurement (strictly within 48T Nodes 2+3 cooling enve\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2151,7 +2160,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
       "open": 3,
       "priority": 0.5357,
@@ -4839,14 +4848,14 @@
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 572,
-      "closed_in_file": 122,
-      "dispatchable": 15,
+      "closed": 573,
+      "closed_in_file": 123,
+      "dispatchable": 14,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 6,
+        "dep_blocked": 5,
         "inference_gated": 3,
         "operator_gated": 6
       },
@@ -4875,7 +4884,7 @@
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 9,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -5000,7 +5009,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 15,
+      "open": 14,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
