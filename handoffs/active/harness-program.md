@@ -235,6 +235,7 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
       · gate: none        · inputs: `handoffs/active/harness-program.md`
       · tier: sonnet
 
+  - 2026-12-25 S3 Sprint 1 Slice 3 offline scaffold (`epyc-orchestrator@40c179100`): added modular LAN-only Kotlin/Jetpack Compose client `clients/android/ufh-intranet/` (`ui/`, `repo/`, `transport/`, `audio/`, RFC1918/Tailscale network-security-config, `INTERNET`+`RECORD_AUDIO` only, zero Firebase/analytics, Apache-2.0/MIT ledger, Effort+Terseness `x_terseness_scale`, `/v1/ufh/feedback`, `/v1/ufh/cancel` barge-in), `scripts/android/install.sh` (`--dry-run` verified), and `tests/unit/test_ufh_android_apk_contract.py` (`8/8` PASS, `0` ruff, G4.1/G4.2/G4.4/G4.5/G4.6 verified). Box stays `[ ]` pending host JDK 17 + Android SDK cmdline-tools install for reproducible `./gradlew assembleDebug` (G4.3) and LAN device smoke.
 ## Track: repl-turn-efficiency
 
 ### Backlog
