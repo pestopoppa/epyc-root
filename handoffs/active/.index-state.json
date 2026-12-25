@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 122
+      "open": 121
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3706,33 +3706,42 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 415,
-      "closed_in_file": 79,
+      "closed": 416,
+      "closed_in_file": 80,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 14,
+        "churn_48h": 14,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 13,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 14,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 15,
+          "transferred_folded": 0
+        },
+        "closed_48h": 14,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 2,
+        "open_followup_backed": 1,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DF2-SURVIVAL-CUTOFF-AND-REPLAY-1",
+            "kind": "ticked",
+            "sha": "c5170772a2403e119f684887c7fd8a0115a8adf8",
+            "text": "[inference] Extend `common/speculative.cpp:1738` cost-aware SpecFit stopping (preserving sunk dr\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3794,15 +3803,6 @@
             "kind": "ticked",
             "sha": "acfe3aa1bc96d3accf9e9e7d5092cdc9a8702cc8",
             "text": "[inference] Audit our fork's existing opt-in architecture-gated GDN input-replay rollback at np=\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "DSPARK-ANCHOR-STRIDED-VIEW-1",
-            "kind": "ticked",
-            "sha": "4131d1fabc69460a48cf1f0db0476520b3b647f5",
-            "text": "[inference] Port upstream llama.cpp PR #34357 (intake-3927) onto s1-v13-candidate (3443d45ce) to\u2026",
             "window_48h": true
           }
         ],
@@ -3869,7 +3869,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 5,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

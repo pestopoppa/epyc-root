@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T02:32:50Z",
-  "head_sha": "4eb720f049254ba23831454f6bf170c4fdd12471",
+  "generated_at": "2026-12-25T02:37:54Z",
+  "head_sha": "c5170772a2403e119f684887c7fd8a0115a8adf8",
   "inflow_summary": {
-    "churn_48h": 198,
-    "churn_7d": 288,
+    "churn_48h": 199,
+    "churn_7d": 289,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 127,
+      "ticked": 128,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 192,
+      "ticked": 193,
       "transferred_folded": 0
     },
-    "closed_48h": 127,
-    "closed_7d": 192,
+    "closed_48h": 128,
+    "closed_7d": 193,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1345,44 +1345,53 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 415,
-      "closed_in_file": 79,
-      "dispatchable": 5,
+      "closed": 416,
+      "closed_in_file": 80,
+      "dispatchable": 4,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 1,
-        "operator_gated": 3
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 14,
+        "churn_48h": 14,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 13,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 14,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 15,
+          "transferred_folded": 0
+        },
+        "closed_48h": 14,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 2,
+        "open_followup_backed": 1,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DF2-SURVIVAL-CUTOFF-AND-REPLAY-1",
+            "kind": "ticked",
+            "sha": "c5170772a2403e119f684887c7fd8a0115a8adf8",
+            "text": "[inference] Extend `common/speculative.cpp:1738` cost-aware SpecFit stopping (preserving sunk dr\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1444,15 +1453,6 @@
             "kind": "ticked",
             "sha": "acfe3aa1bc96d3accf9e9e7d5092cdc9a8702cc8",
             "text": "[inference] Audit our fork's existing opt-in architecture-gated GDN input-replay rollback at np=\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "DSPARK-ANCHOR-STRIDED-VIEW-1",
-            "kind": "ticked",
-            "sha": "4131d1fabc69460a48cf1f0db0476520b3b647f5",
-            "text": "[inference] Port upstream llama.cpp PR #34357 (intake-3927) onto s1-v13-candidate (3443d45ce) to\u2026",
             "window_48h": true
           }
         ],
@@ -1520,7 +1520,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 5,
+      "open": 4,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -3110,9 +3110,9 @@
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 0,
+        "dep_blocked": 2,
         "inference_gated": 0,
-        "operator_gated": 2
+        "operator_gated": 0
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
