@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T09:02:16Z",
-  "head_sha": "5cf6cff3bda4057cb514aa564fb270501f5626af",
+  "generated_at": "2026-12-25T09:08:20Z",
+  "head_sha": "c3a95692580d641aaab030dea5e40e5199b695f5",
   "inflow_summary": {
-    "churn_48h": 232,
-    "churn_7d": 322,
+    "churn_48h": 233,
+    "churn_7d": 323,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 161,
+      "ticked": 162,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 226,
+      "ticked": 227,
       "transferred_folded": 0
     },
-    "closed_48h": 161,
-    "closed_7d": 226,
+    "closed_48h": 162,
+    "closed_7d": 227,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1200,22 +1200,22 @@
       "handoff": "numa-placement-and-contention.md",
       "id": "INF-45",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 7,
+        "churn_48h": 8,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 2,
+        "closed_48h": 3,
+        "closed_7d": 3,
         "followup_48h": 5,
         "followup_7d": 5,
         "intake_48h": 1,
@@ -1223,6 +1223,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "NUMA-MI210-SDMA-LATTE-AND-CHIPLETS-1",
+            "kind": "ticked",
+            "sha": "c3a95692580d641aaab030dea5e40e5199b695f5",
+            "text": "[inference] Extend HIP-AR-SDMA-AND-LAYOUT-PROXY-1 using AMDResearch/AMD-DMA-Latte (intake-4553/4\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2348,15 +2357,15 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 159,
-      "closed_in_file": 38,
-      "dispatchable": 31,
+      "closed": 160,
+      "closed_in_file": 39,
+      "dispatchable": 30,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 4,
         "dep_blocked": 8,
-        "inference_gated": 12,
+        "inference_gated": 11,
         "operator_gated": 9
       },
       "guarded": 0,
@@ -2384,7 +2393,7 @@
         "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 21,
-        "open_intake_backed": 12,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2536,7 +2545,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 33,
+      "open": 32,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
