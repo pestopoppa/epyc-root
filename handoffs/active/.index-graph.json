@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T13:02:00Z",
-  "head_sha": "508a4e8c0fb959a9a736fa2390ba10bef85e627f",
+  "generated_at": "2026-12-25T13:05:29Z",
+  "head_sha": "05705b48593e3b3413d94203605424167d10d2b7",
   "inflow_summary": {
-    "churn_48h": 245,
-    "churn_7d": 335,
+    "churn_48h": 246,
+    "churn_7d": 336,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 72,
-      "ticked": 173,
+      "ticked": 174,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 237,
+      "ticked": 238,
       "transferred_folded": 0
     },
-    "closed_48h": 173,
-    "closed_7d": 237,
+    "closed_48h": 174,
+    "closed_7d": 238,
     "followup_48h": 60,
     "followup_7d": 63,
     "intake_48h": 53,
@@ -2815,22 +2815,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 3,
+        "churn_48h": 4,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 3,
+        "closed_48h": 4,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -2838,6 +2838,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "KERNEL-HYPERHADAMARD-GFX90A-MFMA-1",
+            "kind": "ticked",
+            "sha": "05705b48593e3b3413d94203605424167d10d2b7",
+            "text": "[inference] Prototype HyperHadamard compile-time commutative FWHT butterfly reordering (intake-4\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,

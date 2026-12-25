@@ -208,22 +208,22 @@
       "closed_in_file": 70,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 3,
+        "churn_48h": 4,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 3,
+        "closed_48h": 4,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -231,6 +231,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "KERNEL-HYPERHADAMARD-GFX90A-MFMA-1",
+            "kind": "ticked",
+            "sha": "05705b48593e3b3413d94203605424167d10d2b7",
+            "text": "[inference] Prototype HyperHadamard compile-time commutative FWHT butterfly reordering (intake-4\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
