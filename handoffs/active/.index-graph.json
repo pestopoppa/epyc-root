@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T11:44:01Z",
-  "head_sha": "172067a58aa3ab37ae73985a96730485e514cf93",
+  "generated_at": "2026-12-25T12:05:25Z",
+  "head_sha": "9efa23bd89300aaafce53263ac883943765e271f",
   "inflow_summary": {
     "churn_48h": 228,
     "churn_7d": 318,
@@ -227,14 +227,14 @@
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 190,
-      "closed_in_file": 56,
-      "dispatchable": 7,
+      "closed": 191,
+      "closed_in_file": 57,
+      "dispatchable": 6,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 1,
+        "dep_blocked": 0,
         "inference_gated": 4,
         "operator_gated": 2
       },
@@ -262,7 +262,7 @@
         "followup_7d": 7,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 4,
+        "open_followup_backed": 3,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -448,7 +448,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 7,
+      "open": 6,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -1557,15 +1557,15 @@
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 179,
-      "closed_in_file": 41,
-      "dispatchable": 20,
+      "closed": 180,
+      "closed_in_file": 42,
+      "dispatchable": 19,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 10,
-        "inference_gated": 6,
+        "inference_gated": 5,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -1592,7 +1592,7 @@
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 7,
-        "open_followup_backed": 16,
+        "open_followup_backed": 15,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -1744,7 +1744,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 20,
+      "open": 19,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -4822,15 +4822,15 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 386,
-      "closed_in_file": 106,
-      "dispatchable": 62,
+      "closed": 387,
+      "closed_in_file": 107,
+      "dispatchable": 61,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 9,
-        "inference_gated": 28,
+        "inference_gated": 27,
         "operator_gated": 26
       },
       "guarded": 0,
@@ -4857,7 +4857,7 @@
         "followup_7d": 4,
         "intake_48h": 3,
         "intake_7d": 9,
-        "open_followup_backed": 50,
+        "open_followup_backed": 49,
         "open_intake_backed": 13,
         "recent_churns": [
           {
@@ -5027,7 +5027,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 63,
+      "open": 62,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
