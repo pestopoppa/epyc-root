@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-24",
-      "open": 49
+      "open": 48
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -227,7 +227,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -285,17 +285,6 @@
             "ts": "2026-12-24T10:12:32+00:00",
             "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-18",
-            "id": "AKX-NOISY-INCUMBENT-RECEIPT-CHECK-1",
-            "intakes": [
-              "intake-4249"
-            ],
-            "title": "[non-inference] Fold the noisy-incumbent warning (`intake-4249`) into bounded manual kernel rece\u2026",
-            "ts": "2026-12-18T10:27:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": false
           }
         ]
       },
@@ -432,7 +421,7 @@
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 1,
-        "intake_7d": 4,
+        "intake_7d": 2,
         "open_followup_backed": 26,
         "open_intake_backed": 10,
         "recent_churns": [
@@ -562,30 +551,6 @@
             "title": "[non-inference] Add an observe-only AutoPilot wall-clock goodput/availability ledger joining mea\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "id": "AUTOPILOT-WORK-UNIT-AND-STALL-AUDIT-1",
-            "intakes": [
-              "intake-4277",
-              "intake-4251",
-              "intake-4249"
-            ],
-            "title": "[non-inference] Extend existing AutoPilot trial/journal analysis (`intake-4249`, `intake-4251`) \u2026",
-            "ts": "2026-12-18T10:27:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "id": "AUTOPILOT-ANCHOROPT-BOUNDARY-GUARD-1",
-            "intakes": [
-              "intake-4252"
-            ],
-            "title": "[non-inference] Map one residual failure onto an existing Wave BI/BJ or `MemRL` boundary (`Ancho\u2026",
-            "ts": "2026-12-18T10:27:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
             "window_48h": false
           }
         ]
@@ -915,12 +880,12 @@
       "closed": 21,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -929,12 +894,12 @@
           "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 7,
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 9,
+        "intake_7d": 7,
         "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -1008,7 +973,7 @@
             "kind": "ticked",
             "sha": "3b9bd4f13df04dae7e6376be426410090cba9a23",
             "text": "[non-inference] Run a 0-CU offline audit over all autopilot_journal shards and existing CDOPD ex\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1440,29 +1405,38 @@
       "closed_in_file": 129,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 10,
+        "churn_48h": 9,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 10,
+        "closed_48h": 9,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 4,
+        "intake_7d": 3,
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DS41F-GSQ-RCO-IQ1M-KLD-PLACE-1",
+            "kind": "ticked",
+            "sha": "1b6c3714d6c310178ad28571b9f21e3879f0c771",
+            "text": "[inference] Download ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF IQ1_M (121.04 GB) plus En\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1525,15 +1499,6 @@
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "DS41-T7 \u2014 GPU (MI210) path. The 483 GiB model cannot be VRAM-resident, so scope what can",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "DS41-W-59",
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "DS41-T9 \u2014 Role/quality fit per the standard suites; GO / WAIT / KILL disposition with the",
-            "window_48h": true
           }
         ],
         "recent_followups": [],
@@ -1573,17 +1538,6 @@
             "title": "[non-inference] Offline trace replay (zero GPU contact) comparing Strata's `nc_live_cache.hpp` p\u2026",
             "ts": "2026-12-19T09:31:21+00:00",
             "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "id": "DS41F-CONDMEM-AUDIT-PATTERNS-1",
-            "intakes": [
-              "intake-4266"
-            ],
-            "title": "[non-inference] Adopt conditional-memory audit patterns from `CHORUS` (`intake-4266`, reusing ex\u2026",
-            "ts": "2026-12-18T10:27:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
             "window_48h": false
           }
         ]
@@ -1773,7 +1727,7 @@
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 0,
-        "intake_7d": 4,
+        "intake_7d": 3,
         "open_followup_backed": 13,
         "open_intake_backed": 5,
         "recent_churns": [
@@ -1896,17 +1850,6 @@
             "ts": "2026-12-21T14:34:12+00:00",
             "via": "research(intake): file Dec 21 operator-approved [non-inf",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "id": "EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1",
-            "intakes": [
-              "intake-4271"
-            ],
-            "title": "[non-inference] Add a refinement-versus-composition task-type split to the existing TTC adoption\u2026",
-            "ts": "2026-12-18T10:27:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
-            "window_48h": false
           }
         ]
       },
@@ -1951,7 +1894,7 @@
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 3,
-        "intake_7d": 12,
+        "intake_7d": 9,
         "open_followup_backed": 50,
         "open_intake_backed": 13,
         "recent_churns": [
@@ -2162,7 +2105,7 @@
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 0,
-        "intake_7d": 6,
+        "intake_7d": 4,
         "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -2306,17 +2249,6 @@
             "title": "[non-inference] On the v14 rebase track, forward-port the complete llama.cpp 3-PR bundle `#35021\u2026",
             "ts": "2026-12-19T09:31:21+00:00",
             "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "id": "HIP-TOPK-MOE-BITPACK-SHUFFLE-1",
-            "intakes": [
-              "intake-4240"
-            ],
-            "title": "[inference] When next touching `ggml-cuda/topk-moe.cu:201-204` on the experimental v14 branch, p\u2026",
-            "ts": "2026-12-18T10:27:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
             "window_48h": false
           }
         ]
@@ -2900,8 +2832,8 @@
     "model-evaluation-queue.md": {
       "archived_closed": 134,
       "blocked": 0,
-      "closed": 189,
-      "closed_in_file": 55,
+      "closed": 190,
+      "closed_in_file": 56,
       "guarded": 0,
       "inflow": {
         "churn_48h": 23,
@@ -2923,8 +2855,8 @@
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
-        "intake_7d": 6,
-        "open_followup_backed": 5,
+        "intake_7d": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -3109,7 +3041,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 8,
+      "open": 7,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3323,7 +3255,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 5,
+        "intake_7d": 4,
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -3447,18 +3379,6 @@
             "title": "[non-inference] Write a tiny (under 2h) hardened Python script on our trusted `gguf-py` that ins\u2026",
             "ts": "2026-12-19T09:31:21+00:00",
             "via": "research(intake): Dec 19 intake (intake-4300..4341 + 422",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "id": "QUANT-ATOMICCHAT-AD-V2-KLD-1",
-            "intakes": [
-              "intake-4243",
-              "intake-4242"
-            ],
-            "title": "[inference] Run our own KLD comparator (vs BF16 with alternating A/A floor) for the **MTP-capabl\u2026",
-            "ts": "2026-12-18T10:27:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
             "window_48h": false
           }
         ]
@@ -3616,7 +3536,7 @@
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 2,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 29,
         "open_intake_backed": 12,
         "recent_churns": [
@@ -3987,7 +3907,7 @@
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 0,
-        "intake_7d": 4,
+        "intake_7d": 3,
         "open_followup_backed": 21,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -4123,18 +4043,6 @@
             "title": "[non-inference] J4: For M18 audio-understanding, screen frozen audio anchor plus 10..300-pair la\u2026",
             "ts": "2026-12-18T16:38:53+00:00",
             "via": "chore(research-intake): file 2026-12-18 forensic audit e",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "id": "SPEECH-MACOS-DESKTOP-AGENT-DRYRUN-1",
-            "intakes": [
-              "intake-4274",
-              "intake-4273"
-            ],
-            "title": "[non-inference] Run a dry-run-only paired macOS voice+screen probe wiring **`Freefall`** (MIT, p\u2026",
-            "ts": "2026-12-18T10:27:01+00:00",
-            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
             "window_48h": false
           }
         ]
