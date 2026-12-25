@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T22:12:46Z",
-  "head_sha": "2d9eabc340b62fcbcd65b66dae1f2edd39241688",
+  "generated_at": "2026-12-25T22:17:40Z",
+  "head_sha": "ba0bc98724fab3ba9bbb34e19086dde0ba00d318",
   "inflow_summary": {
-    "churn_48h": 292,
-    "churn_7d": 386,
+    "churn_48h": 293,
+    "churn_7d": 387,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 80,
-      "ticked": 212,
+      "ticked": 213,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 107,
-      "ticked": 279,
+      "ticked": 280,
       "transferred_folded": 0
     },
-    "closed_48h": 212,
-    "closed_7d": 279,
+    "closed_48h": 213,
+    "closed_7d": 280,
     "followup_48h": 88,
     "followup_7d": 90,
     "intake_48h": 53,
@@ -4170,18 +4170,18 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 231,
-      "closed_in_file": 46,
-      "dispatchable": 38,
+      "closed": 232,
+      "closed_in_file": 47,
+      "dispatchable": 37,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 7,
         "inference_gated": 10,
         "operator_gated": 19
@@ -4190,29 +4190,38 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 19,
+        "churn_48h": 15,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 16,
+        "closed_48h": 13,
+        "closed_7d": 17,
         "followup_48h": 4,
         "followup_7d": 4,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 28,
+        "open_followup_backed": 27,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "ba0bc98724fab3ba9bbb34e19086dde0ba00d318",
+            "text": "TD-17 \u2014 Frozen OOD calibration slice. [inference] [too-big: source landed; per-model inference-g\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4274,15 +4283,6 @@
             "kind": "ticked",
             "sha": "185104b2bdb0933369fb56f3df5ef9ba5c613033",
             "text": "[inference] Measure K-shift cyclic, identical-repeat (AA), K>=10 + multi-step compounding, and P\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "ROUTE-ACT-PROBE-DEADEND-SCREEN-1",
-            "kind": "ticked",
-            "sha": "23320db0f246c53e3dbe3bc66833355159368a29",
-            "text": "[non-inference] Run Path 3 composable pre-gen and mid-turn activation escalation/dead-end probe \u2026",
             "window_48h": true
           }
         ],
@@ -4385,7 +4385,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 38,
+      "open": 37,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",

@@ -8,3 +8,5 @@
 - **Batch C (`ANTI-MISSED-FOLD-GATE-1`):**
   - C.1 (`epyc-orchestrator@e3a7571e2`, `check_runtime_wiring.py` 4/4 PASS in 3.26s, 13/13 PASS, 0 ruff): added `scripts/ci/check_runtime_wiring.py`, `orchestration/offline_only_modules.yaml`, `scripts/server/stack_drift_check.py`, and `tests/unit/test_anti_missed_fold_guards.py`.
   - C.2 (`epyc-root`, 10/10 new tests PASS, `--check` & `--strict-go-fold` exit 0): added `GO`-Fold Guard (`--strict-go-fold`, `--check-staged`, `--go-fold-since`) to `scripts/handoffs/index_state.py` + `tests/test_index_state_go_fold_guard.py`.
+
+- **`[x] TD-1d.2b` CLOSED (`epyc-orchestrator@efcfda499`, `2/2` PASS, `0` ruff, `check_runtime_wiring.py` 4/4 PASS):** Reconciled `heavy_model` lock documentation in `src/typed_decisions/native.py` & `src/runtime/inference_lock.py` with `e194e9f8d` shared GPU lock + `EIR@981fd8b8f` (`3.84x` fan-out), added `tests/unit/test_td1d2b_gpu_shared_lock.py`.
