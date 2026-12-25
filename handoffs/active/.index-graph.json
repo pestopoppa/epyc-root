@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T06:03:03Z",
-  "head_sha": "cba390726a9b93b518cf856df03a8e1c7ec1df92",
+  "generated_at": "2026-12-25T06:07:05Z",
+  "head_sha": "24a8894c76e75a46f7a4a38a185d3df0ddd9f06a",
   "inflow_summary": {
-    "churn_48h": 218,
-    "churn_7d": 308,
+    "churn_48h": 219,
+    "churn_7d": 309,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 147,
+      "ticked": 148,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 212,
+      "ticked": 213,
       "transferred_folded": 0
     },
-    "closed_48h": 147,
-    "closed_7d": 212,
+    "closed_48h": 148,
+    "closed_7d": 213,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -2180,22 +2180,22 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 8,
+        "churn_48h": 7,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 8,
+        "closed_48h": 7,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2203,6 +2203,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "24a8894c76e75a46f7a4a38a185d3df0ddd9f06a",
+            "text": "DS41-CED.1 \u2014 CED-aware prefill spike on the experimental DS41 port (intake-2117#record, intake-2\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2264,15 +2273,6 @@
             "kind": "ticked",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "[non-inference] Offline trace replay (zero GPU contact) comparing Strata's `nc_live_cache.hpp` p\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "DS41F-CONDMEM-AUDIT-PATTERNS-1",
-            "kind": "ticked",
-            "sha": "a78642d5a081466ed7dec3cb1e984732b2925e27",
-            "text": "[non-inference] Adopt conditional-memory audit patterns from `CHORUS` (`intake-4266`, reusing ex\u2026",
             "window_48h": false
           }
         ],
@@ -2550,15 +2550,15 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 145,
-      "closed_in_file": 73,
-      "dispatchable": 6,
+      "closed": 146,
+      "closed_in_file": 74,
+      "dispatchable": 5,
       "domain": "inference-research",
-      "effective_readiness": "inference_only",
+      "effective_readiness": "operator_gated",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 1,
+        "inference_gated": 0,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -2585,7 +2585,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -2726,7 +2726,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 6,
+      "open": 5,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
