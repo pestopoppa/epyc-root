@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T16:25:01Z",
-  "head_sha": "28af4cc4bd1682b6b4f3513fef73c79f5d6dc341",
+  "generated_at": "2026-12-25T16:31:06Z",
+  "head_sha": "bbe1427d546dc6ccf5d9c713ecbddfcee9a00890",
   "inflow_summary": {
-    "churn_48h": 248,
-    "churn_7d": 346,
+    "churn_48h": 249,
+    "churn_7d": 347,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 177,
+      "ticked": 178,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 248,
+      "ticked": 249,
       "transferred_folded": 0
     },
-    "closed_48h": 177,
-    "closed_7d": 248,
+    "closed_48h": 178,
+    "closed_7d": 249,
     "followup_48h": 61,
     "followup_7d": 64,
     "intake_48h": 51,
@@ -4446,7 +4446,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -4465,22 +4465,22 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 10,
+        "churn_48h": 6,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 8,
+        "closed_48h": 6,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -4488,6 +4488,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "LOOP-91",
+            "kind": "ticked",
+            "sha": "bbe1427d546dc6ccf5d9c713ecbddfcee9a00890",
+            "text": "[non-inference] D10: AutoKernel remaining structure (controller, evaluator, execution, schemas, \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -4550,15 +4559,6 @@
             "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
             "text": "[non-inference] Add a model-free real-TCP early-refusal (413 drain-before-close) and passthrough\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "ROWFLOW-IDLE-GRACE-FIELD \u2014 a row may declare idle_grace_s. The IDLE-HELD owner warning (4b78e371\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4593,7 +4593,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
       "open": 9,
       "priority": 0.8929,

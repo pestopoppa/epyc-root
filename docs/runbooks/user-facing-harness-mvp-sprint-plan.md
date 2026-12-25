@@ -1,8 +1,9 @@
 # User-Facing Harness + Android Intranet APK — MVP Sprint Blueprint
 
-Version: v1.1. Date: 2026-12-25. Status: PLAN (no code written). Start prerequisite: `v14` cutover complete. Zero disruption to live `v13.1`.
+Version: v1.2. Date: 2026-12-25. Status: PLAN (no code written). Start prerequisite: `v14` cutover complete. Zero disruption to live `v13.1`.
 Brief of record: `handoffs/active/briefs/UFH-ANDROID-INTRANET-APK-1.md` (tier luna; non-goal: never block the S0 v14 kernel sprint).
 Placement evidence: `docs/reports/speech-gpu1-placement-slo-check-2026-12-12.md`.
+v1.2 changes (receipts verified against repo 2026-12-25): Option A flips to the Pure-CPU Voice Stack default (`SPEECH-POKKA-10-CPU-TTS-COMPARATOR-1`, `EIR@3a7a04a7a`, `epyc-root@cf3985502`; `RAYON_NUM_THREADS=4` mandatory); `CrispASR` excluded from streaming STT (`CS-22.A1`, `EIR@3604ec04f`, `epyc-root@af0227f77`); `Silero v6` VAD retained, `TEN VAD` dropped, human CS-4 PCM capture added to Sprint 1 (`CS-22.V1`, `EIR@91447373c`, `epyc-root@c0a224048`); Terseness slider wired to opt-in Thinkingless LoRA (`MODEL-QWEN4-THINKINGLESS-AND-THINKINGCAP-1`, `EIR@e52d91be1`, `epyc-root@47bcbaac3`); G3.1 reservation now layout-dependent.
 v1.1 changes: precedents section (new, section 1, with explicit authority precedence rule: archived blueprints are historical reference/ongoing-discussion context only, never authoritative over active handoffs or measured receipts); Pillar 2 rewritten with a factual CPU-vs-GPU TTS decision rule (v1.0 wrongly said `QT_CPU_THREADS=4` was validated on pure-CPU `qwen-tts`); EN/IT text-prep gate added to Pillars 2 and 4; Sprints 1-2 wire the existing `src/voice/` controller instead of rebuilding it.
 
 ## 0. Governance (hard rules)
@@ -42,7 +43,7 @@ Built atop `HARNESS-A2UI-AND-PREFERENCE-CAPTURE-1` (`epyc-orchestrator@671fc04a3
 | Thought/tool traces | A2UI collapsible component (allowlisted) | collapsed by default; text only |
 | Session history | existing session store behind `:8000` | reload restores last N turns; delete removes server-side |
 | Effort control | `ultra_fast` / `fast` / `balanced` / `quality` (`epyc-orchestrator@4ac426fde`) | per-turn value in request; server echo confirms applied value |
-| Terseness slider | per-turn request param (new, additive, default = current behavior) | omitted param => byte-identical legacy behavior |
+| Terseness / Verbosity slider | per-turn request param (new, additive) mapped to `--lora-scaled thinkingless_lora.gguf:<0.0..2.0>` (`72.9 KB` rank-1 LoRA; `:2.0` = `-53.2%` hard T3/T4 reasoning chars, `-18.5%` tokens, WikiText-2 KLD `0.00629`; `MODEL-QWEN4-THINKINGLESS-AND-THINKINGCAP-1`) | omitted param => `0.0` scale => byte-identical legacy behavior; LoRA stays default OFF, opt-in only; `ThinkingCap` NO_PROMOTE |
 
 Gates:
 - G1.1 Renderer accepts only the 8 allowlisted component types; fuzz with unlisted type, `<script>`, `javascript:` URL, oversized frame => all dropped, logged.
@@ -56,31 +57,35 @@ Isolated from the ROCm0 `:8070` frontdoor and from Nodes 2+3 (`DS41F-1214`). Voi
 ### 3.1 Factual basis for TTS threads (corrects v1.0)
 - `CS-52` (`EIR@be4b3a117`) validated `QT_CPU_THREADS=4` on the **MI210 GPU `qwen-tts` path**: `23.7 ms` warm TTFA, `0.194` RTF, `~1.2-2.4 GiB` VRAM, idle threads `97 -> 5`, `-736.5 MiB` VmSize.
 - It was NOT validated on pure-CPU `qwen-tts` (`HIP_VISIBLE_DEVICES=-1`). Any CPU-TTS number must come from a new Sprint 1 measurement (`CS-47` / `SPEECH-POKKA-10` CPU TTS latency check).
+- CPU TTS now measured (`SPEECH-POKKA-10-CPU-TTS-COMPARATOR-1`, `KEEP_CPU_CANDIDATE`, Zen 5 single CCD `32-39`, 4T, `k10temp` `47.8-64.9 C`): `pokka_mini_t4` (`Q8`) peak RSS `322.0 MiB`, median first-PCM `46.7 ms`, mean RTF `0.0439` (`22.8x` real-time); `qwentts_cpu_t4` `4,098.4 MiB`, `163.0 ms`, RTF `1.0473` (cannot sustain real-time on 4T CPU). Round-trip WER `0.492` vs `0.547`; exact-value `5/16` vs `4/16` spoken (strict tied `2/16`). Caveats: n=16 CS-4 EN+IT clips (below the G2.1 n >= 30 bar); first-PCM is not an SLO-pass claim; `pokka_flagship_t4` (`421M`) is secondary (`199.6 ms`, RTF `0.1733`).
+- **HARD REQUIREMENT:** `RAYON_NUM_THREADS=4`. Pokka `SpinPool` degrades RTF `7.1x-12.4x` above `T=4` (`T=4/6/8` = `0.213 / 1.516 / 2.646` on one 8-core CCD); never rely on the default `clamp(1,8)=8`.
+- Pokka license line required in the PR; voice presets audited: `en-us-f` `CC0-1.0`, `it` `CC-BY-4.0` (attribution).
 - STT candidate: `Parakeet v3 Q8`, `RTF 0.092-0.105` on 3 CPU threads (CPU-only). Frozen production STT stays `whisper-large-v3-turbo` `:9000` (CPU `-t 24`, cpuset 0-23, `HIP_VISIBLE_DEVICES=-1`) until Parakeet wins WER + latency in shadow A/B (EOU precedent: `scripts/speech/parakeet_eou/`).
 
-### 3.2 Two viable always-hot layouts
+### 3.2 Two always-hot layouts (v1.2: Option A is the default)
 
-| | Option A: Pure-CPU STT + CPU TTS (Node 0/1) | Option B (recommended default for the `<270 ms` cascade SLO): Pure-CPU STT + tiny GPU TTS |
+| | **Option A (DEFAULT): Pure-CPU Voice Stack** | Option B (fallback / voice-clone tier): Pure-CPU STT + GPU `qwen-tts` |
 |---|---|---|
-| STT | `Parakeet v3 Q8`, 3 CPU threads, `HIP_VISIBLE_DEVICES=-1` | same |
-| TTS | CPU `qwen-tts` `:9002`, `HIP_VISIBLE_DEVICES=-1` | GPU `qwen-tts` `:9002`, `QT_CPU_THREADS=4`, `~2.4 GiB` VRAM budget |
-| Measured | STT RTF only; TTS CPU latency UNMEASURED | `23.7 ms` TTFA, `0.194` RTF (`CS-52`); cascade `268.4 / 278.6 ms` p50/p95 (`CS-8.RT1`, MI210) |
-| GPU VRAM | zero | tiny; on ROCm1 spare VRAM, never on ROCm0 `:8070` |
-| CPU contention | STT + TTS both on Node 0/1 CPU: CPU-vs-CPU hazard; `thermal_node01` burst validation required | STT only on CPU; TTS off the CPU contention domain |
-| Main risk | misses `<270 ms` under shared CPU (collapse hazard measured up to 100x) | competes with the `:8083` voice-reasoning tenant and the section 4 drawer for ROCm1 VRAM |
+| STT / VAD | `Parakeet v3` via `transcribe.cpp@db678a03` + `Silero v6` VAD | same |
+| TTS | `Pokka Mini` `:9002`, `RAYON_NUM_THREADS=4`, `HIP_VISIBLE_DEVICES=-1` | GPU `qwen-tts` `:9002`, `QT_CPU_THREADS=4`, `~2.4 GiB` VRAM |
+| Footprint | `~1 GiB` RAM budget (Pokka `322 MiB` measured; STT/VAD share is an estimate), `0.0 GiB` GPU VRAM, `<65 C` (measured TTS arm `47.8-64.9 C`) | `23.7 ms` TTFA, `0.194` RTF (`CS-52`); cascade `268.4 / 278.6 ms` p50/p95 (`CS-8.RT1`, MI210) |
+| Contention | STT + TTS on Node 0/1 CPU; `thermal_node01` burst validation required | STT only on CPU; competes for ROCm1 VRAM with `:8083` and the drawer |
+| Use when | always, unless operator wants `qwen-tts` timbre / cloning | operator opts in for `qwen-tts` voice quality |
 
-Decision rule: default to Option B. Choose Option A only if (a) Sprint 1 CPU TTS TTFA meets G2.1 with n >= 30 AND (b) the `thermal_node01` burst check passes AND (c) ROCm1 VRAM headroom is needed by the drawer (G3.1) more than the TTS saves. Either option must keep ROCm0 `:8070` protected: explicit VRAM budget / ROCm1 placement, verified by a before/after frontdoor latency check (G3.3). Switching options is an operator call recorded in the sprint receipt.
+Decision rule: Option A is the STRICTLY PREFERRED default (frees the whole ROCm1 budget for `:8083` voice reasoning, VLM and `ERNIE-Image-Turbo`). Option B is chosen only by explicit operator call for `qwen-tts` timbre/cloning, recorded in the sprint receipt. Option A promotion still needs Sprint 1 to confirm G2.1 on the full voice path with n >= 30 and the `thermal_node01` burst check; the layout flip rests on the n=16 TTS receipt, not on an SLO pass. Either option must keep ROCm0 `:8070` protected (G3.3).
 
 ### 3.3 Services
 
 | Stage | Service | Notes |
 |---|---|---|
 | STT (frozen prod) | `whisper-large-v3-turbo` `:9000` | no change until Parakeet promotion |
-| STT (candidate) | `Parakeet v3 Q8` via `transcribe.cpp` / `CrispASR` | shadow A/B; promote on WER + latency win |
-| TTS | hot `qwen-tts` `:9002` (layout per 3.2) | resident; no cold start |
+| STT (candidate) | `Parakeet v3 Q8` via `transcribe.cpp@db678a03` | shadow A/B; promote on WER + latency win. `transcribe.cpp@db678a03` PASSED `CS-22.A1` (`EIR@3604ec04f`): `80/80` F32 bit-exact, Q8/F32 delta `0.0 pp`, final-after-EOS `43-85 ms`. `CrispASR@2aa8d766` EXCLUDED from streaming `L1/T1` (no incremental 80 ms cache API / att_context selector) |
+| VAD | `Silero v6` (`CS-22.V1`, `EIR@91447373c`) | MUSAN/ESC-50 non-speech FA `0.000` music / breathing / urban; noisy-IT `5 dB` AUC `0.9956`; `TEN VAD` early-dropped. Retained PENDING human CS-4 PCM: `[ ] CS-22.V1` stays open until Sprint 1 captures it |
+| TTS | hot `Pokka Mini` (A) or `qwen-tts` (B) `:9002` | resident; no cold start |
 | Interaction | push-to-talk + barge-in | existing `barge_in.py` + cancel endpoint |
 
 Targets and gates:
+- G2.0 Option A launcher sets `RAYON_NUM_THREADS=4` explicitly (startup assert; unset => refuse start).
 - G2.1 First TTS audio packet `< 350 ms` from text-ready AND full cascade turn `< 270 ms` p50 target (`CS-8.RT1` reference). Report median AND p95, n >= 30 per shape; state threads/np/ctx/voice/text length with every number.
 - G2.2 Barge-in: audio stops `< 150 ms` after cancel; TTS slot freed (verified by next-request latency). Extend `test_voice_cancellation_races.py`, do not fork it.
 - G2.3 Voice turns reason on `:8083` (GPU1) only. CPU LLM roles must not generate during a voice turn (CPU-vs-CPU collapse up to 100x).
@@ -94,10 +99,10 @@ Exclusive ROCm1 / dynamic GPU1 slot `:8083` (`policy: exclusive_on_demand`) when
 | Capability | Path | Budget / lifecycle |
 |---|---|---|
 | VLM inspection | `src/api/routes/chat_vision.py` (multipart image) | tenant `worker_vision`; warm on first use |
-| Image gen | `ERNIE-Image-Turbo`, 1024x1024, 8-step DiT (`EIR@5bcee386b`) | evict after idle TTL; never co-resident with a 27B voice-turn tenant or the Option B TTS tenant unless the VRAM guard passes |
+| Image gen | `ERNIE-Image-Turbo`, 1024x1024, 8-step DiT (`EIR@5bcee386b`) | evict after idle TTL; never co-resident with a 27B voice-turn tenant or an Option B TTS tenant unless the VRAM guard passes |
 
 Lifecycle: `cold -> warming -> warm -> evicting -> cold`; one drawer tenant at a time.
-- G3.1 VRAM guard: before load, query free ROCm1 VRAM; refuse (HTTP 503 + reason) if `free < model_need + headroom`. Headroom is measured in Sprint 2 and MUST include the Option B TTS reservation (`~2.4 GiB`).
+- G3.1 VRAM guard: before load, query free ROCm1 VRAM; refuse (HTTP 503 + reason) if `free < model_need + headroom`. Headroom is measured in Sprint 2 and MUST include the TTS reservation of the active layout: Option A (default) `0.0 GiB` (full ROCm1 budget available to `:8083` / VLM / `ERNIE-Image-Turbo`); Option B fallback `~2.4 GiB`.
 - G3.2 Preemption by drain, never force-kill: in-flight voice/LLM turn finishes or cancels cleanly before eviction.
 - G3.3 Zero allocation on ROCm0 (`:8070`): device-visibility env + before/after frontdoor latency within noise.
 - G3.4 Cold-start and warm latency reported with n and shape.
@@ -115,7 +120,7 @@ Minimal, sideloadable, LAN/Tailscale only.
 | Modules | `ui/`, `repo/`, `transport/`, `audio/` — separated so new capabilities plug in |
 | Text-prep | bilingual EN/IT: language tag sent per turn; TTS text normalized server-side by the same `normalize_for_tts`; client never re-normalizes |
 
-Features: streaming text; image/file multipart to `chat_vision.py` / `documents.py`; push-to-talk STT; streaming TTS with barge-in (server-side `barge_in.py` semantics); Effort + Terseness controls; role badge.
+Features: streaming text; image/file multipart to `chat_vision.py` / `documents.py`; push-to-talk STT; streaming TTS with barge-in (server-side `barge_in.py` semantics); Effort + Terseness / Verbosity controls (same LoRA-scale param as Pillar 1, `0.0` default); role badge.
 
 Gates:
 - G4.1 `pytest -p no:cacheprovider -o addopts='' --tb=short tests/unit/test_ufh_android_apk_contract.py` passes: serialization against `:8000` schemas, SSE frame parsing, Effort/Terseness param names, multipart field names, language tag field.
@@ -155,8 +160,9 @@ Gates:
 | Dynamic GPU1 slot (voice reasoning, VLM, ERNIE) | `:8083` | ROCm1 | `GPU_Q2_LANE` 64-71,160-167 | exclusive on demand |
 | STT (frozen) whisper-large-v3-turbo | `:9000` | CPU | 0-23, `HIP_VISIBLE_DEVICES=-1` | no CPU LLM generation during voice turn |
 | STT (candidate) Parakeet v3 Q8 | shadow port TBD in Sprint 1 | CPU | 3 threads, `HIP_VISIBLE_DEVICES=-1`, Node 0/1 | same |
-| TTS qwen-tts, Option B (default) | `:9002` | ROCm1 spare VRAM `~2.4 GiB` | `QT_CPU_THREADS=4` | counted in G3.1 budget; never ROCm0 |
-| TTS qwen-tts, Option A | `:9002` | CPU | 24-39 declared, `HIP_VISIBLE_DEVICES=-1` | needs CPU TTS latency + `thermal_node01` check |
+| TTS Pokka Mini, Option A (default) | `:9002` | CPU, `0.0 GiB` VRAM | `RAYON_NUM_THREADS=4`, `HIP_VISIBLE_DEVICES=-1`; benchmarked on `32-39`, declared `24-39` | needs full-path p95 + `thermal_node01` check |
+| VAD Silero v6 | in `src/voice/vad.py` | CPU | `HIP_VISIBLE_DEVICES=-1` | human CS-4 confirmation pending |
+| TTS qwen-tts, Option B (fallback) | `:9002` | ROCm1 spare VRAM `~2.4 GiB` | `QT_CPU_THREADS=4` | counted in G3.1 budget; never ROCm0 |
 | Nodes 2+3 (`DS41F-1214`) | — | CPU | untouched | speech must not land here |
 
 ## 8. Security / Privacy Guardrails
@@ -171,9 +177,9 @@ Gates:
 
 | Sprint | Scope | Exit gate |
 |---|---|---|
-| 0 — Prereqs | confirm `v14` live; freeze port/cpuset/VRAM table; stub `test_ufh_android_apk_contract.py`; baseline `:8070` latency; Effort/Terseness plumbing (additive); inventory `src/voice/` modules/tests against section 1 | baseline recorded; defaults byte-identical; contract test file exists (red OK); voice-module gap list filed |
-| 1 — Web UI + Speech | Pillar 1; Pillar 2: wire existing `src/voice/` controller to `:9000`/`:9002`; measure Option A CPU TTS TTFA and Option B cascade p50/p95 (n >= 30); Parakeet shadow A/B; enable and golden-test `normalize_for_tts` (G2.6); first real voice-path p95 | G1.1-G1.4, G2.1-G2.6, layout decision recorded |
-| 2 — Drawer + APK | Pillar 3 (VRAM headroom measured incl. TTS reservation); Pillar 4 incl. language tag + EN/IT text-prep gate; extend (not rewrite) `barge_in.py`/`http_clients.py` for the APK stream path | G3.1-G3.5, G4.1-G4.6 |
+| 0 — Prereqs | confirm `v14` live; freeze port/cpuset/VRAM table; stub `test_ufh_android_apk_contract.py`; baseline `:8070` latency; Effort/Terseness plumbing (additive, `0.0` LoRA default); inventory `src/voice/` modules/tests against section 1 | baseline recorded; defaults byte-identical; contract test file exists (red OK); voice-module gap list filed |
+| 1 — Web UI + Speech | Pillar 1; Pillar 2: wire existing `src/voice/` controller to `:9000`/`:9002`; measure Option A full-path TTFA and cascade p50/p95 (n >= 30), Option B only as fallback comparison; Parakeet shadow A/B; capture live operator human PCM (`CS-4`) to close `[x] CS-22.V1`; confirm Option A (Pokka, `RAYON_NUM_THREADS=4`) on the full voice path; enable and golden-test `normalize_for_tts` (G2.6); first real voice-path p95 | G1.1-G1.4, G2.1-G2.6, layout decision recorded |
+| 2 — Drawer + APK | Pillar 3 (VRAM headroom measured incl. active-layout TTS reservation); Pillar 4 incl. language tag + EN/IT text-prep gate; extend (not rewrite) `barge_in.py`/`http_clients.py` for the APK stream path | G3.1-G3.5, G4.1-G4.6 |
 | 3 — Feedback + Hardening | Pillar 5; end-to-end canary (phone -> `:8000` -> voice -> feedback); privacy audit | G5.1-G5.5, section 10 |
 
 Rules per sprint: one change per PR; canary end-to-end before any deploy; replay on real logs before republishing a verdict; two failed smokes => pause that lever; no live row used as a test suite.
@@ -190,8 +196,9 @@ Rules per sprint: one change per PR; canary end-to-end before any deploy; replay
 
 | Risk | Mitigation |
 |---|---|
-| CPU-vs-CPU collapse during voice turns | voice reasons on `:8083`; CPU LLM roles quiesced; Option B moves TTS off CPU; measured in G2.1 |
+| CPU-vs-CPU collapse during voice turns | voice reasons on `:8083`; CPU LLM roles quiesced; Option A's `RAYON_NUM_THREADS=4` pin avoids the `SpinPool` cliff; Option B moves TTS off CPU; measured in G2.1 |
 | `<270 ms` cascade / `<350 ms` TTS target missed | report honestly; tune `QT_CPU_THREADS` within the pinned budget only |
-| ROCm1 VRAM exhaustion (drawer + TTS + voice tenant) | G3.1 guard includes TTS reservation; single-tenant drawer lifecycle |
+| ROCm1 VRAM exhaustion (drawer + voice tenant, + TTS under Option B) | G3.1 guard includes the active-layout TTS reservation (`0.0` under A); single-tenant drawer lifecycle |
 | Reimplementing existing voice code | section 1 rule; review-blocking |
+| Pokka thread oversubscription (`7-12x` RTF cliff) | `RAYON_NUM_THREADS=4` pinned + G2.0 startup assert |
 | Scope creep in APK | non-goals above; one module per capability |
