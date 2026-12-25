@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T01:24:32Z",
-  "head_sha": "e1cb4bb5317bbe22b937aca123251f6db8745036",
+  "generated_at": "2026-12-25T01:26:38Z",
+  "head_sha": "f96abde9ded3517c9794c64569b79ee41afda4f3",
   "inflow_summary": {
     "churn_48h": 184,
     "churn_7d": 274,
@@ -1345,15 +1345,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 408,
-      "closed_in_file": 72,
-      "dispatchable": 12,
+      "closed": 409,
+      "closed_in_file": 73,
+      "dispatchable": 11,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
-        "inference_gated": 5,
+        "inference_gated": 4,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -1381,7 +1381,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 6,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1520,7 +1520,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 12,
+      "open": 11,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
