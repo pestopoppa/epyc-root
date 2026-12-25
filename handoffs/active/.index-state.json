@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 114
+      "open": 113
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1418,8 +1418,8 @@
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
       "blocked": 0,
-      "closed": 236,
-      "closed_in_file": 124,
+      "closed": 237,
+      "closed_in_file": 125,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -1443,7 +1443,7 @@
         "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 3,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1553,7 +1553,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 10,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1718,22 +1718,22 @@
       "closed_in_file": 57,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 9,
+        "churn_48h": 7,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 6,
+        "closed_48h": 5,
+        "closed_7d": 7,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1741,6 +1741,15 @@
         "open_followup_backed": 13,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "EVAL-SERVELEARNBENCH-PILOT-1",
+            "kind": "ticked",
+            "sha": "5f573cea5c4f408dcc8b8b594b411c402286fa3d",
+            "text": "[inference] Adopt Apache-2.0 Infini-AI-Lab/ServeLearnBench@57aa919 (intake-4454, intake-4457) vi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1802,15 +1811,6 @@
             "kind": "removed_declined",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "EV-4b \u2014 rerun the calibration axes on the Option-A scorer (chained to execute when EV-11c frees \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "EVAL-PASS-POW-K-REPORTING-1",
-            "kind": "ticked",
-            "sha": "7ab857e357e8f065563bf948ca2dc851b0dbd501",
-            "text": "[non-inference] (Dec 21 follow-up, Stanford Local AI Lab `intake-4399`/`intake-4431`): Extend `e\u2026",
             "window_48h": false
           }
         ],

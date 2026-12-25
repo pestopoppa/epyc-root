@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T05:43:11Z",
-  "head_sha": "6e3b51965a26c02680f7e4dbc500d8f02fe1cd57",
+  "generated_at": "2026-12-25T05:44:32Z",
+  "head_sha": "5f573cea5c4f408dcc8b8b594b411c402286fa3d",
   "inflow_summary": {
-    "churn_48h": 210,
-    "churn_7d": 300,
+    "churn_48h": 211,
+    "churn_7d": 301,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 139,
+      "ticked": 140,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 204,
+      "ticked": 205,
       "transferred_folded": 0
     },
-    "closed_48h": 139,
-    "closed_7d": 204,
+    "closed_48h": 140,
+    "closed_7d": 205,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -892,22 +892,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 9,
+        "churn_48h": 7,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 6,
+        "closed_48h": 5,
+        "closed_7d": 7,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -915,6 +915,15 @@
         "open_followup_backed": 13,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "EVAL-SERVELEARNBENCH-PILOT-1",
+            "kind": "ticked",
+            "sha": "5f573cea5c4f408dcc8b8b594b411c402286fa3d",
+            "text": "[inference] Adopt Apache-2.0 Infini-AI-Lab/ServeLearnBench@57aa919 (intake-4454, intake-4457) vi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -976,15 +985,6 @@
             "kind": "removed_declined",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "EV-4b \u2014 rerun the calibration axes on the Option-A scorer (chained to execute when EV-11c frees \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "EVAL-PASS-POW-K-REPORTING-1",
-            "kind": "ticked",
-            "sha": "7ab857e357e8f065563bf948ca2dc851b0dbd501",
-            "text": "[non-inference] (Dec 21 follow-up, Stanford Local AI Lab `intake-4399`/`intake-4431`): Extend `e\u2026",
             "window_48h": false
           }
         ],
@@ -2153,15 +2153,15 @@
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 236,
-      "closed_in_file": 124,
-      "dispatchable": 10,
+      "closed": 237,
+      "closed_in_file": 125,
+      "dispatchable": 9,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 5,
+        "inference_gated": 4,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -2189,7 +2189,7 @@
         "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 3,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2300,7 +2300,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 10,
+      "open": 9,
       "priority": 0.75,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): DS41-W8b \u2014 in-place / mmap-friendly MXFP4 CPU repack (non-AK engineering). The repack copi",
