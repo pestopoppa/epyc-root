@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 95
+      "open": 94
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -209,7 +209,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -219,11 +219,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -248,15 +248,6 @@
             "sha": "b61a85499c9628d9d8b87ac135711e27c8164182",
             "text": "[inference] Close the two shared GSQ-RCO kernel gaps affecting both DeepSeek-V4.1-Flash-1214 (in\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "AKX-NOISY-INCUMBENT-RECEIPT-CHECK-1",
-            "kind": "ticked",
-            "sha": "81d46af6bc5185f4fc0d1badb5499699dac6a13e",
-            "text": "[non-inference] Fold the noisy-incumbent warning (`intake-4249`) into bounded manual kernel rece\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -403,7 +394,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 19,
-        "churn_7d": 23,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 6,
@@ -413,11 +404,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 16,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 13,
-        "closed_7d": 16,
+        "closed_7d": 14,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -881,7 +872,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 14,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -891,11 +882,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 14,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1406,7 +1397,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1416,11 +1407,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 9,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1709,7 +1700,7 @@
       "guarded": 1,
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 10,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -1719,11 +1710,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -1876,7 +1867,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 21,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -1886,11 +1877,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 17,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 17,
+        "closed_7d": 14,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 3,
@@ -2836,12 +2827,12 @@
       "closed_in_file": 56,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 23,
+        "churn_48h": 24,
         "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2850,7 +2841,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
+        "closed_48h": 14,
         "closed_7d": 21,
         "followup_48h": 7,
         "followup_7d": 7,
@@ -2859,6 +2850,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "a3f7f401e1229cc295d369dfb2ac7ab11772d076",
+            "text": "Phase 2 depth probe [inference] \u2014 tool-using planning (multi-step, stateful) on Qwen3.8-27B (arc\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2920,15 +2920,6 @@
             "kind": "ticked",
             "sha": "6e3b51965a26c02680f7e4dbc500d8f02fe1cd57",
             "text": "[inference] Phase A: forward-port llama.cpp #26841 (muse_glimmer text, target NORM vs drafter NE\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "a1404e61d7936f3762f7e23c888bc540985659c0",
-            "text": "ERNIE-ROCM-NEXT \u2014 prepare the next \u22651024\u00b2 white-output hypothesis outside the DiT linears [opera\u2026",
             "window_48h": true
           }
         ],
@@ -3232,8 +3223,8 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 146,
-      "closed_in_file": 74,
+      "closed": 147,
+      "closed_in_file": 75,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -3257,7 +3248,7 @@
         "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3384,7 +3375,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 5,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3518,7 +3509,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 16,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -3528,11 +3519,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 13,
+        "closed_7d": 12,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 2,
