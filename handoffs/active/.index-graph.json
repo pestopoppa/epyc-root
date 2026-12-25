@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T02:40:17Z",
-  "head_sha": "ac96f6f77101bf0ffb0d21361178445d6b7ab08d",
+  "generated_at": "2026-12-25T02:43:45Z",
+  "head_sha": "60d6f22c763563861201823a0a4c413446de53af",
   "inflow_summary": {
-    "churn_48h": 200,
-    "churn_7d": 290,
+    "churn_48h": 201,
+    "churn_7d": 291,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 129,
+      "ticked": 130,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 194,
+      "ticked": 195,
       "transferred_folded": 0
     },
-    "closed_48h": 129,
-    "closed_7d": 194,
+    "closed_48h": 130,
+    "closed_7d": 195,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1173,16 +1173,16 @@
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 252,
-      "closed_in_file": 4,
-      "dispatchable": 8,
+      "closed": 254,
+      "closed_in_file": 6,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 4,
-        "operator_gated": 4
+        "inference_gated": 3,
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "numa-placement-and-contention.md",
@@ -1208,7 +1208,7 @@
         "followup_7d": 5,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 7,
+        "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -1321,7 +1321,7 @@
       },
       "last_advanced": "2026-12-14",
       "next_action": "Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml",
-      "open": 8,
+      "open": 6,
       "priority": 0.6071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): P2-2. Establish production anchors for the three roles that have none.",
@@ -2719,22 +2719,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 2,
+        "churn_48h": 2,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 1,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 3,
+          "transferred_folded": 0
+        },
+        "closed_48h": 2,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2742,6 +2742,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "AK-GFX90A-REG-DEQUANT-MFMA-1",
+            "kind": "ticked",
+            "sha": "60d6f22c763563861201823a0a4c413446de53af",
+            "text": "[inference] Prototype a register-resident FP16 MFMA dequantization variant for EXL3/MXFP4 on MI2\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3110,9 +3119,9 @@
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 2,
+        "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 0
+        "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",

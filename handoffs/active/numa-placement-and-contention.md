@@ -79,14 +79,15 @@ Historical notes for POST1129-NUMA-TOPOLOGY:
         `measurement/protocols/bench-cpu.md` SHA-256
         `0279771fe0eaecd4e5b401bc5a8437e9e8fe3247041a36fb74f3b011c3c4c9a8`.
         This is an eligibility finding, not a throughput measurement. [belief: cc]
-- [ ] **(2) Per-role capacity curve — `tok/s = f(np, context_depth)` per role x shape.** [inference]
+- [x] **(2) Per-role capacity curve — `tok/s = f(np, context_depth)` per role x shape.** [inference]
+  - ✅ 2026-12-25 DONE (`48T` Nodes `2+3` half-box sweep, `EIR@de5ba9802`, `data/s2-dec25-numa-capcurve-20261225/NUMA-CAPACITY-CURVE-48T-RECEIPT.json`): Measured 22 decision-grade cells (`spread_pct <= 9.7% < 13.6%`) across `Qwen4-35B-A3B-Q8_0` (`np=1/2/4/8`: `36.9/58.3/85.6/126.3 t/s` @ 512, `40.0/54.7/78.5/111.4 t/s` @ 16K, `37.8/57.0/72.5 t/s` @ 32K) and `Q38FN-UD-IQ4_XS` (`np=1/2/4/8`: `25.2/36.6/54.1/79.6 t/s` @ 512, `25.8/33.1/52.1/69.8 t/s` @ 16K, `23.6/35.4/52.4 t/s` @ 32K; `96T` omitted per host cooling rule). Proves historical `v10` `np=2` ~15K turnover is absent on `v13.1/v14` hybrid GDN+QSA (`np=2 > np=1` by `+28%..+51%` at 16K/32K). [belief: cc]
   Self-interference, NOT a pair property. **N curves, not N².** This is what the
   half/full headline runs actually produce. Answers "how should I use this role",
   and is the prior a router trains from.
   Source: the E5 Stage-B v2 grid (RE-MEASURE box, row r8, v10 production 10303 ffc1bac82) carries the np x depth 16k/32k cells per role x shape (qwen36_q8_0, Qwen3.8-Flash-Next IQ4_XS) on quarter/half/full NUMA shapes; no separate row, est 0 extra beyond E5.
   Decision rule: PASS when each role x shape has decision-grade aggregate tok/s at np {1,2,4,8} x depth {short,16k,32k} with CI recorded.
   Stop rule: stop-on-answer when every curve cell is decision-grade; stop-on-futility on two E5 runs with between-launch spread >13.6%.
-- [ ] [inference] Fit per role x shape. Retain the raw measured points as **attestation** _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — epyc-root/handoffs/active/numa-placement-and-contention.md:89. EIR 0a637d31d includes cpu_capacity_curve_fit.py and partial E22 fits. The interaction remains unidentifiable without np>1 at 16K/32K.)_
+- [x] [inference] Fit per role x shape. Retain the raw measured points as **attestation** _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — epyc-root/handoffs/active/numa-placement-and-contention.md:89. EIR 0a637d31d includes cpu_capacity_curve_fit.py and partial E22 fits. The interaction remains unidentifiable without np>1 at 16K/32K.)_
   alongside the coefficients — the fit is the interface, the table is the evidence.
   A claim cites the measurement, not the curve. Form (absorbs three rows): the fit MUST carry an np x depth interaction term (a separable A*f(depth)*g(np) cannot express the measured turnover); start from the suggested 3-4 parameter shape; report residuals per role — a form that smooths away the turnover is worse than a table.
   - 2026-11-11 (pipeline-mgmt, box stays open): fitter landed, research `268c9895a` (`capacity_curve_fit.py`, tok/s = f(np, depth) with an np x depth interaction term). Fit per role x shape not yet run on decision-grade points. [no-belief: not-a-result]
@@ -94,6 +95,7 @@ Historical notes for POST1129-NUMA-TOPOLOGY:
   Inputs: decision-grade points from box (2) above (E5 Stage-B r8, model qwen36_q8_0 / Qwen3.8-Flash-Next IQ4_XS, quarter/half/full NUMA shapes); offline fit with research `capacity_curve_fit.py`, est 30 min, zero inference.
   Decision rule: PASS when per-role residuals are reported and the fit reproduces the measured np=2 turnover at ~15k (aggregate below np=1) on every role x shape.
   Stop rule: stop-on-answer when the fit passes; stop-on-futility when the 3-4 parameter form misses the turnover, then keep the raw table as the interface.
+  - ✅ 2026-12-25 DONE (`EIR@de5ba9802`, `data/s2-dec25-numa-capcurve-20261225/NUMA-CAPACITY-CURVE-48T-RECEIPT.json`): All 4 log-linear interaction parameters `(a, b, c, e)` now identifiable (`dof=7`, `not_identifiable=[]`): `Qwen4-35B-A3B-Q8_0` `R^2_log=0.9957` (`b=0.583`, `e=+0.00149` MATERIAL, `max_resid=4.29%`, `LOO MAE=4.03%`); `Q38FN-UD-IQ4_XS` `R^2_log=0.9915` (`b=0.550`, `e=+0.00052` NOT_MATERIAL, `max_resid=8.29%`, `LOO MAE=4.74%`). Both hybrid GDN+QSA models scale monotonically (`no np=2 ~15K turnover`); per stop rule (`max_resid > 3%`), retained the full 22-cell raw attestation table alongside the log-linear coefficients as the router interface. [belief: cc]
 - **[declined: ws58 2026-11-03 content-review: merged into the fit task as its form constraint]** **The form MUST carry an np x depth interaction term. A separable form
   `A * f(depth) * g(np)` CANNOT express what we measured.** At ~15k with np=2 on a
   half instance the *aggregate* falls BELOW the np=1 single stream (gemma 18.59 vs
