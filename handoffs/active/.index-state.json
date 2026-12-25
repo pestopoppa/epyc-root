@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 171
+      "open": 170
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -2631,22 +2631,22 @@
       "closed_in_file": 44,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 21,
+        "churn_48h": 13,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 18,
+        "closed_48h": 11,
+        "closed_7d": 19,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -2654,6 +2654,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "EA-POOL-SCREEN",
+            "kind": "ticked",
+            "sha": "bd47dfd557b7ce5123b8ad6ac5ee517f8d392902",
+            "text": "[inference] Screen eviction-and-selection variants on the hybrid 27B with the AM-PORT-2B 60-item\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2715,15 +2724,6 @@
             "kind": "ticked",
             "sha": "e6fa4486607b303cb7048ff6ff65d2cf8c096732",
             "text": "[inference] Build an independent FP64 RoPE phase/rotation oracle at d1M and d2M, port PR #34498 \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "QSA-NKV-BOUNDARY-PARITY-SWEEP-1",
-            "kind": "ticked",
-            "sha": "da75775aa3bd4c420ad2dab648a29506617c7a08",
-            "text": "[inference] Add and execute a Qwen4 QSA n_kv block-boundary parity sweep across n_kv in {2047, 2\u2026",
             "window_48h": true
           }
         ],
@@ -3690,8 +3690,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 227,
-      "closed_in_file": 42,
+      "closed": 228,
+      "closed_in_file": 43,
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
@@ -3715,7 +3715,7 @@
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 29,
-        "open_intake_backed": 12,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3870,7 +3870,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 41,
+      "open": 40,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

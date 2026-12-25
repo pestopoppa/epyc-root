@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T19:12:28Z",
-  "head_sha": "cdac1be52edd35270d54a5599d4f1322fb824569",
+  "generated_at": "2026-12-25T19:21:00Z",
+  "head_sha": "bd47dfd557b7ce5123b8ad6ac5ee517f8d392902",
   "inflow_summary": {
-    "churn_48h": 259,
-    "churn_7d": 353,
+    "churn_48h": 260,
+    "churn_7d": 354,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 188,
+      "ticked": 189,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 255,
+      "ticked": 256,
       "transferred_folded": 0
     },
-    "closed_48h": 188,
-    "closed_7d": 255,
+    "closed_48h": 189,
+    "closed_7d": 256,
     "followup_48h": 61,
     "followup_7d": 63,
     "intake_48h": 51,
@@ -1597,22 +1597,22 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 21,
+        "churn_48h": 13,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 18,
+        "closed_48h": 11,
+        "closed_7d": 19,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -1620,6 +1620,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "EA-POOL-SCREEN",
+            "kind": "ticked",
+            "sha": "bd47dfd557b7ce5123b8ad6ac5ee517f8d392902",
+            "text": "[inference] Screen eviction-and-selection variants on the hybrid 27B with the AM-PORT-2B 60-item\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1681,15 +1690,6 @@
             "kind": "ticked",
             "sha": "e6fa4486607b303cb7048ff6ff65d2cf8c096732",
             "text": "[inference] Build an independent FP64 RoPE phase/rotation oracle at d1M and d2M, port PR #34498 \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "QSA-NKV-BOUNDARY-PARITY-SWEEP-1",
-            "kind": "ticked",
-            "sha": "da75775aa3bd4c420ad2dab648a29506617c7a08",
-            "text": "[inference] Add and execute a Qwen4 QSA n_kv block-boundary parity sweep across n_kv in {2047, 2\u2026",
             "window_48h": true
           }
         ],
@@ -4060,16 +4060,16 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 227,
-      "closed_in_file": 42,
-      "dispatchable": 41,
+      "closed": 228,
+      "closed_in_file": 43,
+      "dispatchable": 40,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 12,
-        "operator_gated": 22
+        "operator_gated": 21
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -4096,7 +4096,7 @@
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 29,
-        "open_intake_backed": 12,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -4252,7 +4252,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 41,
+      "open": 40,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
