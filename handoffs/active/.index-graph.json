@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T06:02:19Z",
-  "head_sha": "6790a726c41fc8000607ee2ab2ac51a019920bfb",
+  "generated_at": "2026-12-25T06:03:03Z",
+  "head_sha": "cba390726a9b93b518cf856df03a8e1c7ec1df92",
   "inflow_summary": {
-    "churn_48h": 217,
-    "churn_7d": 307,
+    "churn_48h": 218,
+    "churn_7d": 308,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 146,
+      "ticked": 147,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 211,
+      "ticked": 212,
       "transferred_folded": 0
     },
-    "closed_48h": 146,
-    "closed_7d": 211,
+    "closed_48h": 147,
+    "closed_7d": 212,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1591,22 +1591,22 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 18,
+        "churn_48h": 10,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 16,
+        "closed_48h": 9,
+        "closed_7d": 17,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 5,
@@ -1614,6 +1614,15 @@
         "open_followup_backed": 16,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QSA-GVR-SELF-SAMPLE-TOPK-1",
+            "kind": "ticked",
+            "sha": "cba390726a9b93b518cf856df03a8e1c7ec1df92",
+            "text": "[inference] Extend QSA-GVR-TOPK-1 (top-k.cu and ops.cpp) with adaptive dual-rank self-sampling +\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1675,15 +1684,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "S9 orchestrator auto-trigger [non-inference]: blocked until S8 produces stable role profiles. Wi\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "QSA-FAKV-XLAYER-AND-MLI-SCREEN-1",
-            "kind": "ticked",
-            "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
-            "text": "[non-inference] Run two 0-CU offline screens on already-retained captures before any Colab train\u2026",
             "window_48h": true
           }
         ],
@@ -2165,16 +2165,16 @@
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 238,
-      "closed_in_file": 126,
-      "dispatchable": 8,
+      "closed": 239,
+      "closed_in_file": 127,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 3,
-        "operator_gated": 3
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "deepseek-v41-flash-evaluation.md",
@@ -2201,7 +2201,7 @@
         "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 2,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2330,7 +2330,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 8,
+      "open": 7,
       "priority": 0.75,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): DS41-W8b \u2014 in-place / mmap-friendly MXFP4 CPU repack (non-AK engineering). The repack copi",

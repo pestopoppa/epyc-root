@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 109
+      "open": 108
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1436,8 +1436,8 @@
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
       "blocked": 0,
-      "closed": 238,
-      "closed_in_file": 126,
+      "closed": 239,
+      "closed_in_file": 127,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -1461,7 +1461,7 @@
         "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 2,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1589,7 +1589,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 8,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2537,22 +2537,22 @@
       "closed_in_file": 41,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 18,
+        "churn_48h": 10,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 16,
+        "closed_48h": 9,
+        "closed_7d": 17,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 5,
@@ -2560,6 +2560,15 @@
         "open_followup_backed": 16,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QSA-GVR-SELF-SAMPLE-TOPK-1",
+            "kind": "ticked",
+            "sha": "cba390726a9b93b518cf856df03a8e1c7ec1df92",
+            "text": "[inference] Extend QSA-GVR-TOPK-1 (top-k.cu and ops.cpp) with adaptive dual-rank self-sampling +\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2621,15 +2630,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "S9 orchestrator auto-trigger [non-inference]: blocked until S8 produces stable role profiles. Wi\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "QSA-FAKV-XLAYER-AND-MLI-SCREEN-1",
-            "kind": "ticked",
-            "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
-            "text": "[non-inference] Run two 0-CU offline screens on already-retained captures before any Colab train\u2026",
             "window_48h": true
           }
         ],
