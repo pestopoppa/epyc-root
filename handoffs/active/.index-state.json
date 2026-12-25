@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-24",
-      "open": 55
+      "open": 54
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -1714,8 +1714,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 296,
-      "closed_in_file": 56,
+      "closed": 297,
+      "closed_in_file": 57,
       "guarded": 1,
       "inflow": {
         "churn_48h": 6,
@@ -1739,7 +1739,7 @@
         "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 13,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1875,7 +1875,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 18,
+      "open": 17,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2859,22 +2859,22 @@
       "closed_in_file": 50,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 27,
+        "churn_48h": 18,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 6,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 14,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 14,
+        "closed_48h": 8,
+        "closed_7d": 16,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
@@ -2882,6 +2882,24 @@
         "open_followup_backed": 10,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QUANT-GLIMMER15-RCO-ARM-1",
+            "kind": "ticked",
+            "sha": "6e3b51965a26c02680f7e4dbc500d8f02fe1cd57",
+            "text": "[inference] Add unedited stock-weight AtomicChat/Muse-Glimmer-1.5-30B-GGUF (intake-4450; standar\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "MODEL-GLIMMER15-30B-V14-PORT-AND-EVAL-1",
+            "kind": "ticked",
+            "sha": "6e3b51965a26c02680f7e4dbc500d8f02fe1cd57",
+            "text": "[inference] Phase A: forward-port llama.cpp #26841 (muse_glimmer text, target NORM vs drafter NE\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2934,24 +2952,6 @@
             "kind": "ticked",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "GPU arms (Qwen3.8-27B, Qwen3.8-Flash-Next, Qwen3.6-35B-A3B) \u00d7 gpqa_diamond_cot full n=198 \u2014 prim\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Phase 2 depth probe \u2014 tool-using planning (multi-step, stateful) on Qwen3.8-27B (architect_criti\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Gate 2 MemoryAgentBench accuracy reproduction - GPU-only (CPU-infeasible)",
             "window_48h": true
           }
         ],
@@ -3063,7 +3063,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "open": 13,
       "owner_index": "research-evaluation-index.md",
       "prune": {

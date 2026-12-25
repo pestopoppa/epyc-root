@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T05:22:27Z",
-  "head_sha": "3906602a8073ddc926a2a923dc7d583b6c1f68ac",
+  "generated_at": "2026-12-25T05:43:11Z",
+  "head_sha": "6e3b51965a26c02680f7e4dbc500d8f02fe1cd57",
   "inflow_summary": {
-    "churn_48h": 208,
-    "churn_7d": 298,
+    "churn_48h": 210,
+    "churn_7d": 300,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 137,
+      "ticked": 139,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 202,
+      "ticked": 204,
       "transferred_folded": 0
     },
-    "closed_48h": 137,
-    "closed_7d": 202,
+    "closed_48h": 139,
+    "closed_7d": 204,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -223,7 +223,7 @@
   "nodes": [
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
@@ -242,22 +242,22 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 27,
+        "churn_48h": 18,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 6,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 14,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 14,
+        "closed_48h": 8,
+        "closed_7d": 16,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
@@ -265,6 +265,24 @@
         "open_followup_backed": 10,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QUANT-GLIMMER15-RCO-ARM-1",
+            "kind": "ticked",
+            "sha": "6e3b51965a26c02680f7e4dbc500d8f02fe1cd57",
+            "text": "[inference] Add unedited stock-weight AtomicChat/Muse-Glimmer-1.5-30B-GGUF (intake-4450; standar\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "MODEL-GLIMMER15-30B-V14-PORT-AND-EVAL-1",
+            "kind": "ticked",
+            "sha": "6e3b51965a26c02680f7e4dbc500d8f02fe1cd57",
+            "text": "[inference] Phase A: forward-port llama.cpp #26841 (muse_glimmer text, target NORM vs drafter NE\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -317,24 +335,6 @@
             "kind": "ticked",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "GPU arms (Qwen3.8-27B, Qwen3.8-Flash-Next, Qwen3.6-35B-A3B) \u00d7 gpqa_diamond_cot full n=198 \u2014 prim\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Phase 2 depth probe \u2014 tool-using planning (multi-step, stateful) on Qwen3.8-27B (architect_criti\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Gate 2 MemoryAgentBench accuracy reproduction - GPU-only (CPU-infeasible)",
             "window_48h": true
           }
         ],
@@ -446,7 +446,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
       "open": 13,
       "priority": 0.3571,
@@ -877,15 +877,15 @@
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 296,
-      "closed_in_file": 56,
-      "dispatchable": 18,
+      "closed": 297,
+      "closed_in_file": 57,
+      "dispatchable": 17,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
-        "inference_gated": 5,
+        "inference_gated": 4,
         "operator_gated": 10
       },
       "guarded": 1,
@@ -913,7 +913,7 @@
         "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 13,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1050,7 +1050,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 19,
+      "open": 18,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
