@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T05:52:04Z",
-  "head_sha": "0c028fbdc5e1c3676845d541fdc659919074ee5a",
+  "generated_at": "2026-12-25T05:54:11Z",
+  "head_sha": "dac80f7691990fe6128db5f1c005bf60256e574b",
   "inflow_summary": {
-    "churn_48h": 213,
-    "churn_7d": 303,
+    "churn_48h": 214,
+    "churn_7d": 304,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 142,
+      "ticked": 143,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 207,
+      "ticked": 208,
       "transferred_folded": 0
     },
-    "closed_48h": 142,
-    "closed_7d": 207,
+    "closed_48h": 143,
+    "closed_7d": 208,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -2162,15 +2162,15 @@
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 237,
-      "closed_in_file": 125,
-      "dispatchable": 9,
+      "closed": 238,
+      "closed_in_file": 126,
+      "dispatchable": 8,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 4,
+        "inference_gated": 3,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -2197,7 +2197,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 4,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -2318,7 +2318,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 9,
+      "open": 8,
       "priority": 0.75,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): DS41-W8b \u2014 in-place / mmap-friendly MXFP4 CPU repack (non-AK engineering). The repack copi",
@@ -3959,7 +3959,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -3978,22 +3978,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 15,
+        "churn_48h": 10,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 12,
+        "closed_48h": 8,
+        "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -4001,6 +4001,15 @@
         "open_followup_backed": 29,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "ROUTE-MOER-SHADOW-1",
+            "kind": "ticked",
+            "sha": "dac80f7691990fe6128db5f1c005bf60256e574b",
+            "text": "[inference] Prototype a read-only experimental callback capturing aggregated Qwen4-35B-A3B inter\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -4062,15 +4071,6 @@
             "kind": "ticked",
             "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
             "text": "[non-inference] Prototype CARTA's pending token-span compaction plan (token ranges, first edited\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "ORCH-RAMPMETER-SALT-SESSION-GATE-1",
-            "kind": "ticked",
-            "sha": "324e43e8b34889ab0cd1c1fc943275e065b04654",
-            "text": "[non-inference] Build a default-OFF session-boundary admission controller and offline burst-repl\u2026",
             "window_48h": true
           }
         ],
@@ -4153,7 +4153,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
       "open": 41,
       "priority": 0.5714,
