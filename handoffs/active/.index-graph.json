@@ -194,27 +194,27 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T19:54:11Z",
-  "head_sha": "c7a500f96192a91540779722246a122ed6307d17",
+  "generated_at": "2026-12-25T20:05:43Z",
+  "head_sha": "af3c7624a3405fbabba43d0bca11b494936661d4",
   "inflow_summary": {
-    "churn_48h": 264,
-    "churn_7d": 358,
+    "churn_48h": 278,
+    "churn_7d": 372,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 71,
-      "ticked": 193,
+      "removed_declined": 76,
+      "ticked": 202,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 98,
-      "ticked": 260,
+      "removed_declined": 103,
+      "ticked": 269,
       "transferred_folded": 0
     },
-    "closed_48h": 193,
-    "closed_7d": 260,
-    "followup_48h": 61,
-    "followup_7d": 63,
+    "closed_48h": 202,
+    "closed_7d": 269,
+    "followup_48h": 62,
+    "followup_7d": 64,
     "intake_48h": 51,
     "intake_7d": 102,
     "retired_churn_48h": [],
@@ -242,17 +242,17 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 27,
-        "churn_7d": 36,
+        "churn_48h": 28,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 10,
+          "removed_declined": 11,
           "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 13,
+          "removed_declined": 14,
           "ticked": 23,
           "transferred_folded": 0
         },
@@ -265,6 +265,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "Scope decision (operator) [operator-decision]: is video generation a product need at all? If not\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -326,15 +335,6 @@
             "kind": "ticked",
             "sha": "1ac3cee5cb7d7c2c10395ae2fcbdf1b30baf0623",
             "text": "[inference] GPU/MI210 rebench of the 8-step distilled DiT via ROCm/HIP path (operator-approved, \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ec25868c2e5cbdb71197164594da1435354383e7",
-            "text": "[inference] Gate 3 magnitude: wider LoCoMo eval (25-50 samples) - GPU-realistic",
             "window_48h": true
           }
         ],
@@ -894,22 +894,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 10,
+        "churn_48h": 9,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 5,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 7,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 7,
+        "closed_48h": 7,
+        "closed_7d": 9,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -917,6 +917,24 @@
         "open_followup_backed": 12,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "EV-30",
+            "kind": "ticked",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "[operator-decision] Operator-review candidate (EV, judge validity): adopt an **anchor rule** \u2014 a\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "EV-14b \u2014 Decide whether the measured band should BLOCK. [operator-decision] The only measured in\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -970,24 +988,6 @@
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "EV-11c \u2014 fresh math re-baseline (INFERENCE \u2192 batch manifest): gated on EV-11a fix + EV-11b decis\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "2b-agentic-smoke. LIVE smoke of the agentic harness (parent session, GPU-gated). One instance St\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "EVAL-FROZEN-MANIFEST-CONTAMINATION-AUDIT-1",
-            "kind": "ticked",
-            "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
-            "text": "[non-inference] Add a contamination-audit extension for frozen benchmark manifests recording sco\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1204,17 +1204,17 @@
       "handoff": "numa-placement-and-contention.md",
       "id": "INF-45",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 9,
+        "churn_48h": 10,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 6,
+          "removed_declined": 7,
           "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 6,
+          "removed_declined": 7,
           "ticked": 3,
           "transferred_folded": 0
         },
@@ -1227,6 +1227,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "[operator-decision] Apply full-trained-window -c across the lineup as one stack-change package (\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1288,15 +1297,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "Propagate the dual-half-negative supersession to the LIVE strategy store. [too-big: live strateg\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Design and land the MI210 eval-lane fleet (eval-only role bound to a GPU slot fleet); size -np f\u2026",
             "window_48h": true
           }
         ],
@@ -2195,22 +2195,22 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 11,
+        "churn_48h": 12,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 11,
+        "closed_48h": 12,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2218,6 +2218,24 @@
         "open_followup_backed": 1,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DS41-W-26",
+            "kind": "ticked",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "[operator-decision] DS41-C52 \u2014 **Dense Q8_0 `gemm4xN` follow-ups from the GEMM-ladder intake (st\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DS41-W-37",
+            "kind": "ticked",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "[operator-decision] DS41-C107 \u2014 AutoKernel seed ledger: Fable CPU seeds (inbox 56) + structural \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2270,24 +2288,6 @@
             "kind": "ticked",
             "sha": "5862e2725ba5124c070c52e9d13c416ca343d27d",
             "text": "DS41-C123.1 \u2014 Gather-form final attention for decode (intake-2116#record, intake-2122#record). [\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "MOE-CACHE-HOST-SWIGLU-KLD-FIX-1",
-            "kind": "ticked",
-            "sha": "4eb720f049254ba23831454f6bf170c4fdd12471",
-            "text": "[inference] On the next moe-cache rebase, bring in llama.cpp PR #34973 (`ggml_build_forward_orde\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "DS41F-LINEAR-INDEXER-REPLAY-AND-PORT-1",
-            "kind": "ticked",
-            "sha": "84d05127772f7fc902aa091eed3f0f86216b74fb",
-            "text": "[inference] Profile LIGHTNING_INDEXER + TOP_K (+ candidate get_rows) share of DeepSeek-V4.1-Flas\u2026",
             "window_48h": true
           }
         ],
@@ -3061,22 +3061,22 @@
       "handoff": "amd-upstream-contribution.md",
       "id": "INF-88",
       "inflow": {
-        "churn_48h": 26,
-        "churn_7d": 31,
+        "churn_48h": 27,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 14,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 19,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 12,
+        "closed_48h": 13,
+        "closed_7d": 13,
         "followup_48h": 14,
         "followup_7d": 14,
         "intake_48h": 0,
@@ -3084,6 +3084,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "[operator-decision] Reusable evidence package and independent review complete, including product\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3145,15 +3154,6 @@
             "kind": "ticked",
             "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
             "text": "AMD-UP-4 \u2014 measurement and license reviewer: [non-inference] review candidate provenance and mea\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
-            "text": "A1 \u2014 support census. [non-inference] Pin source, ROCm, Python, torch and compiler versions; find\u2026",
             "window_48h": true
           }
         ],
@@ -3233,15 +3233,15 @@
       "blocked_by": [
         "INF-59"
       ],
-      "closed": 22,
-      "dispatchable": 5,
+      "closed": 23,
+      "dispatchable": 4,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -3268,7 +3268,7 @@
         "intake_48h": 5,
         "intake_7d": 10,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3417,7 +3417,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 5,
+      "open": 4,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -3666,7 +3666,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -3685,17 +3685,17 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 18,
-        "churn_7d": 21,
+        "churn_48h": 20,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 6,
+          "removed_declined": 8,
           "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 7,
+          "removed_declined": 9,
           "ticked": 14,
           "transferred_folded": 0
         },
@@ -3708,6 +3708,24 @@
         "open_followup_backed": 24,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "W-24",
+            "kind": "removed_declined",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "[operator-decision] **Decide the lineup status of `worker_fast` (8102), `eval_batch_frontdoor` (\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "AP-58 \u2014 decide whether to reseed the speed axis on ANY eligible in-era frontier measurement [ope\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -3760,24 +3778,6 @@
             "kind": "ticked",
             "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
             "text": "T0.2 \u2014 Stand up the GPU reasoner as a stack-managed service. [operator-decision] Add start_scaff\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "cfe1e5479a624b5ffafb15e63aa1aad774bad91c",
-            "text": "W3 \u2014 reliability ladder [inference] (ongoing): scripts/lab/promote_job.py enforcing shadow \u2192 rev\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "W-26",
-            "kind": "ticked",
-            "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
-            "text": "[non-inference] **Ten fully-built, fully-tested, zero-production-importer modules** (1-3 test im\u2026",
             "window_48h": true
           }
         ],
@@ -3838,7 +3838,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
       "open": 34,
       "priority": 0.2857,
@@ -4293,29 +4293,38 @@
       "handoff": "churn-pipeline.md",
       "id": "RTG-100",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_48h": 4,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 2,
           "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 3,
           "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 2,
         "closed_7d": 5,
-        "followup_48h": 1,
-        "followup_7d": 1,
+        "followup_48h": 2,
+        "followup_7d": 2,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "Sub-quarter packing [operator-decision]: rows sized under one CPU quarter are not packed several\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -4382,6 +4391,15 @@
         ],
         "recent_followups": [
           {
+            "date": "2026-12-25",
+            "id": null,
+            "intakes": [],
+            "title": "Sub-quarter packing [non-inference]: rows sized under one CPU quarter are not packed several-per\u2026",
+            "ts": "2026-12-25T19:54:47+00:00",
+            "via": "handoffs(s5): apply operator Round-1 decisions (close 13",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-24",
             "id": null,
             "intakes": [],
@@ -4434,22 +4452,22 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 12,
+        "churn_48h": 9,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 10,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 10,
+        "closed_48h": 9,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -4457,6 +4475,24 @@
         "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "NIB2-77",
+            "kind": "ticked",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "[operator-decision] (MED): **finish AutoKernel disk hygiene after the approved sweep and archive\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "LOOP-93",
+            "kind": "ticked",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "[operator-decision] Re-enable the AutoKernel guards workflow in GitHub after K4 lands (operator \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4510,24 +4546,6 @@
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "the other three LOOP-5 metrics are still `unknown` in `loop_metrics.py`: idle-h (keeper emits po\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "WEB-2 \u2014 publish the reviewed snapshot: configure GitHub Pages for the private epyc-web repo unde\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "GOV-MITNC-THIRD-PARTY-NOTICES-1",
-            "kind": "ticked",
-            "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
-            "text": "[non-inference] Author per-repo THIRD_PARTY_NOTICES.md across epyc-root, epyc-orchestrator, and \u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4584,7 +4602,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 17,
+      "age_days": 0,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -4603,33 +4621,43 @@
       "handoff": "coordination-and-churn-pipeline.md",
       "id": "RTG-34",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 1,
         "open_intake_backed": 2,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "PM-SMOKE-ENFORCE-REENABLE",
+            "kind": "ticked",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "[operator-decision] Set SMOKE_MEASURE_ENFORCE=True again once AutoKernel confirms every queued A\u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-25",
       "next_action": "S3 non-inference sweep: PM-AKAUDIT-B1-B14, PM-REAPER-RULES, PM-WORKTREE-DISK-RECLAIM-1, PM-SINGLE-DEPLOY-LOOP, PM-STALE-ROW-SWEEP",
       "open": 3,
       "priority": 0.3929,
@@ -4672,22 +4700,22 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 7,
+        "churn_48h": 7,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 3,
-          "ticked": 3,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 4,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 3,
+          "ticked": 5,
+          "transferred_folded": 0
+        },
+        "closed_48h": 4,
+        "closed_7d": 5,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -4695,6 +4723,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
+            "text": "SEC-ART-POST-b.1 \u2014 epyc-qwen3x-v2 chat template without the tool-result SYSTEM WARNING injection\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
