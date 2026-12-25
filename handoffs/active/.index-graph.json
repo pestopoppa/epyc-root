@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T14:40:17Z",
-  "head_sha": "ab3521f10607201a0c754aab78cf93422afd6699",
+  "generated_at": "2026-12-25T14:43:17Z",
+  "head_sha": "cf39855020488eb6a18ae2b3f0e55667209fe3d6",
   "inflow_summary": {
-    "churn_48h": 251,
-    "churn_7d": 341,
+    "churn_48h": 252,
+    "churn_7d": 342,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 72,
-      "ticked": 179,
+      "ticked": 180,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 243,
+      "ticked": 244,
       "transferred_folded": 0
     },
-    "closed_48h": 179,
-    "closed_7d": 243,
+    "closed_48h": 180,
+    "closed_7d": 244,
     "followup_48h": 61,
     "followup_7d": 64,
     "intake_48h": 53,
@@ -2394,22 +2394,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 14,
+        "churn_48h": 14,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 10,
+        "closed_48h": 11,
+        "closed_7d": 11,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -2417,6 +2417,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "SPEECH-POKKA-10-CPU-TTS-COMPARATOR-1",
+            "kind": "ticked",
+            "sha": "cf39855020488eb6a18ae2b3f0e55667209fe3d6",
+            "text": "[inference] Run an isolated EPYC 9655 CPU benchmark of Pokka 1.0 (421M Q8 Rust CPU-SIMD multilin\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2478,15 +2487,6 @@
             "kind": "ticked",
             "sha": "4438f5c25fb18097b29b375bdbc2e3d6bee28743",
             "text": "SP2-FOLD-1 - close the threadpool fold (the branch move already happened 2026-10-21 08:53Z; this\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "VLM-TWINPRUNE-EVAL-AND-QVID-1",
-            "kind": "ticked",
-            "sha": "535c6aa2ac7e4a2104978b684e4622e9bd0e9188",
-            "text": "[inference] Land TwinPrune's paired full-sequence VLM KV-eviction evaluation protocol (no-evicti\u2026",
             "window_48h": true
           }
         ],
