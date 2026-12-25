@@ -2820,22 +2820,22 @@
       "closed_in_file": 33,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 9,
+        "churn_48h": 5,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 8,
+        "closed_48h": 5,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2843,6 +2843,15 @@
         "open_followup_backed": 18,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "c3799d5b655f0b809a0bd073fe5e2e3b9e865b23",
+            "text": "M-12b \u2014 BEAM 128K second, abstention EXCLUDED from the headline [inference] (intake-1330#record)\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2904,15 +2913,6 @@
             "kind": "ticked",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (pointer bo\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "MEMRL-EMBED-UPGRADE-CONTINUITY-SCREEN-1",
-            "kind": "ticked",
-            "sha": "35647162f6a11f4210cb546f580aae7692c38235",
-            "text": "[non-inference] J2: Screen closed-form embedding alignment (10..1,000 calibration pairs), rank-l\u2026",
             "window_48h": false
           }
         ],
