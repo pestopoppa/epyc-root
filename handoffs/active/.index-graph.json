@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T16:02:38Z",
-  "head_sha": "ff4201f00c9d05d65df03e571062c720f8290804",
+  "generated_at": "2026-12-25T16:14:45Z",
+  "head_sha": "7d3e8d1ba6b325f1a126556fe0d273ed38bbf19a",
   "inflow_summary": {
-    "churn_48h": 251,
+    "churn_48h": 250,
     "churn_7d": 346,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 180,
+      "ticked": 179,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 248,
       "transferred_folded": 0
     },
-    "closed_48h": 180,
+    "closed_48h": 179,
     "closed_7d": 248,
     "followup_48h": 61,
     "followup_7d": 64,
@@ -3716,12 +3716,12 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 19,
+        "churn_48h": 18,
         "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3730,7 +3730,7 @@
           "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
+        "closed_48h": 12,
         "closed_7d": 14,
         "followup_48h": 3,
         "followup_7d": 3,
