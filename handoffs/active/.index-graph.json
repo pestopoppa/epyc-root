@@ -199,8 +199,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T12:22:05Z",
-  "head_sha": "93d17a190e1f8a9e8254cf40e6c0a883635e4ce1",
+  "generated_at": "2026-12-25T12:27:36Z",
+  "head_sha": "58bfb346a89550109cc6fe850c38537f7408ae38",
   "inflow_summary": {
     "churn_48h": 232,
     "churn_7d": 322,
@@ -1379,18 +1379,18 @@
       "track": "numa placement and contention program"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 420,
-      "closed_in_file": 84,
-      "dispatchable": 2,
+      "closed": 421,
+      "closed_in_file": 85,
+      "dispatchable": 1,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 0,
         "inference_gated": 1,
         "operator_gated": 0
@@ -1420,7 +1420,7 @@
         "intake_48h": 4,
         "intake_7d": 7,
         "open_followup_backed": 0,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1560,7 +1560,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 2,
+      "open": 1,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -2588,16 +2588,16 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 147,
-      "closed_in_file": 75,
-      "dispatchable": 6,
+      "closed": 148,
+      "closed_in_file": 76,
+      "dispatchable": 5,
       "domain": "inference-research",
       "effective_readiness": "operator_gated",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
@@ -2624,7 +2624,7 @@
         "intake_48h": 4,
         "intake_7d": 6,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2765,7 +2765,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 6,
+      "open": 5,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -2784,20 +2784,20 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 221,
-      "closed_in_file": 68,
-      "dispatchable": 12,
+      "closed": 222,
+      "closed_in_file": 69,
+      "dispatchable": 11,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 8,
         "operator_gated": 2
@@ -2827,7 +2827,7 @@
         "intake_48h": 5,
         "intake_7d": 5,
         "open_followup_backed": 8,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2914,7 +2914,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 12,
+      "open": 11,
       "priority": 0.1786,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture hal",

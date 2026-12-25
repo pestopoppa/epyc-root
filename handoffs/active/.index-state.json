@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 106
+      "open": 103
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -204,8 +204,8 @@
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
-      "closed": 221,
-      "closed_in_file": 68,
+      "closed": 222,
+      "closed_in_file": 69,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -229,7 +229,7 @@
         "intake_48h": 5,
         "intake_7d": 5,
         "open_followup_backed": 8,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -315,7 +315,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 12,
+      "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3322,8 +3322,8 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 147,
-      "closed_in_file": 75,
+      "closed": 148,
+      "closed_in_file": 76,
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
@@ -3347,7 +3347,7 @@
         "intake_48h": 4,
         "intake_7d": 6,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3487,7 +3487,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 6,
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3810,8 +3810,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 420,
-      "closed_in_file": 84,
+      "closed": 421,
+      "closed_in_file": 85,
       "guarded": 0,
       "inflow": {
         "churn_48h": 19,
@@ -3835,7 +3835,7 @@
         "intake_48h": 4,
         "intake_7d": 7,
         "open_followup_backed": 0,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3974,7 +3974,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 2,
+      "open": 1,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
