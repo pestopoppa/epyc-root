@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 115
+      "open": 114
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2488,8 +2488,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 177,
-      "closed_in_file": 39,
+      "closed": 178,
+      "closed_in_file": 40,
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
@@ -2513,7 +2513,7 @@
         "intake_48h": 5,
         "intake_7d": 7,
         "open_followup_backed": 16,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2663,7 +2663,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 22,
+      "open": 21,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3737,22 +3737,22 @@
       "closed_in_file": 83,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 17,
-        "churn_7d": 18,
+        "churn_48h": 18,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 17,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 17,
-        "closed_7d": 18,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 19,
+          "transferred_folded": 0
+        },
+        "closed_48h": 18,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3760,6 +3760,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "SPEC-NS-ROLLBACK-AND-PADBLOCK-DET-1",
+            "kind": "ticked",
+            "sha": "c68bf82305062d69f4d4c51dfcbd30752fbdd20a",
+            "text": "[inference] Port NeuralSplice rollback and determinism test patterns (intake-4432, intake-4433):\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3821,15 +3830,6 @@
             "kind": "ticked",
             "sha": "0767781ae1263a7a4067e5b527a333e657482182",
             "text": "[inference] (P1, intake-4403 / arXiv:2612.25280v1): Implement default-OFF exact Zero Entropy (ZE\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "SOLOSPEC-LOCAL-PROTO-27B-1",
-            "kind": "ticked",
-            "sha": "5fd9002a1436a543120c2df9caea3151ab339bae",
-            "text": "[inference] Convert already-released nvidia/Qwen3.8-27B-SoloSpec (r=128 LoRA + LiteTree head) to\u2026",
             "window_48h": true
           }
         ],
