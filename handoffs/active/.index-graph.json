@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T08:12:02Z",
-  "head_sha": "1ac3cee5cb7d7c2c10395ae2fcbdf1b30baf0623",
+  "generated_at": "2026-12-25T08:41:23Z",
+  "head_sha": "4438f5c25fb18097b29b375bdbc2e3d6bee28743",
   "inflow_summary": {
-    "churn_48h": 226,
-    "churn_7d": 316,
+    "churn_48h": 228,
+    "churn_7d": 318,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 155,
+      "ticked": 157,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 220,
+      "ticked": 222,
       "transferred_folded": 0
     },
-    "closed_48h": 155,
-    "closed_7d": 220,
+    "closed_48h": 157,
+    "closed_7d": 222,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -2348,44 +2348,62 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 156,
-      "closed_in_file": 35,
-      "dispatchable": 34,
+      "closed": 158,
+      "closed_in_file": 37,
+      "dispatchable": 32,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 4,
         "dep_blocked": 8,
         "inference_gated": 13,
-        "operator_gated": 11
+        "operator_gated": 9
       },
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 7,
+        "churn_48h": 9,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 3,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 3,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 3,
+        "closed_48h": 5,
+        "closed_7d": 5,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 22,
-        "open_intake_backed": 14,
+        "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4438f5c25fb18097b29b375bdbc2e3d6bee28743",
+            "text": "CS-52 \u2014 cap or lazily create the idle CPU pool on the GPU path. [inference] [too-big: frozen spe\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4438f5c25fb18097b29b375bdbc2e3d6bee28743",
+            "text": "SP2-FOLD-1 - close the threadpool fold (the branch move already happened 2026-10-21 08:53Z; this\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2438,15 +2456,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "SP2-FOLLOW-1 - threadpool follow-ons. (1) whisper's own per-token / mel-front-end std::thread sp\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "SPEECH-AX-CASCADE-CLOCKS-AND-TAXONOMY-1",
-            "kind": "removed_declined",
-            "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
-            "text": "[non-inference] Add a zero-action deterministic grammar/accessibility-tree fast-path arm, a rout\u2026",
             "window_48h": true
           }
         ],
@@ -2527,7 +2536,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 36,
+      "open": 34,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
