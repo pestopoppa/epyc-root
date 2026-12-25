@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 175
+      "open": 174
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -4158,8 +4158,8 @@
     "stack-lifecycle-program.md": {
       "archived_closed": 121,
       "blocked": 0,
-      "closed": 148,
-      "closed_in_file": 27,
+      "closed": 149,
+      "closed_in_file": 28,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -4182,7 +4182,7 @@
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 11,
+        "open_followup_backed": 10,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -4282,7 +4282,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 12,
+      "open": 11,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

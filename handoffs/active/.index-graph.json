@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T09:31:54Z",
-  "head_sha": "5888d890bd1165af3b9bcdedc703067fee21fdab",
+  "generated_at": "2026-12-25T09:39:08Z",
+  "head_sha": "b10d17a8f24ba49532bf3cf81cbb4acd4260419c",
   "inflow_summary": {
     "churn_48h": 235,
     "churn_7d": 325,
@@ -4590,14 +4590,14 @@
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 148,
-      "closed_in_file": 27,
-      "dispatchable": 12,
+      "closed": 149,
+      "closed_in_file": 28,
+      "dispatchable": 11,
       "domain": "routing-and-optimization",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 12,
+        "dep_blocked": 11,
         "inference_gated": 0,
         "operator_gated": 0
       },
@@ -4625,7 +4625,7 @@
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 11,
+        "open_followup_backed": 10,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -4726,7 +4726,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
-      "open": 12,
+      "open": 11,
       "priority": 0.7143,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): SEC-ART-POST-f \u2014 Recompile the orchestrator lean registry + stack_priors from the master r",
