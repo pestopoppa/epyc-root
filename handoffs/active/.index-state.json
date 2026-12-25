@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 142
+      "open": 141
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2067,33 +2067,42 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 394,
-      "closed_in_file": 58,
+      "closed": 395,
+      "closed_in_file": 59,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 15,
+        "churn_48h": 12,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 11,
+        "closed_48h": 9,
+        "closed_7d": 12,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 5,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "HIP-TOPK-MOE-BITPACK-SHUFFLE-1",
+            "kind": "ticked",
+            "sha": "3f2ad937dccebee53e50a42e5d4dea267ad739b0",
+            "text": "[inference] When next touching `ggml-cuda/topk-moe.cu:201-204` on the experimental v14 branch, p\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2155,15 +2164,6 @@
             "kind": "ticked",
             "sha": "19d2173eee1049988271f21a04ea80dae33ec227",
             "text": "[inference] On the experimental v14 branch, port two default-off arms from davetha/llama.cpp-mi2\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "DS41F-HYBRID-SWAP-ROOFLINE-1",
-            "kind": "ticked",
-            "sha": "ba151b46e9c0dca51e8eba7f4df939f72a911f17",
-            "text": "[inference] Kernel Sprint Gate #1 (operator-approved 2026-12-23, strictly cooling-safe \u2014 NO 96T \u2026",
             "window_48h": true
           }
         ],
@@ -2250,7 +2250,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 7,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
