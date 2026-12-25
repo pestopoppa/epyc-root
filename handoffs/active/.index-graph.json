@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T00:47:36Z",
-  "head_sha": "a7706e50abaaeba07ecf0e45eecbe91a01574ae7",
+  "generated_at": "2026-12-25T00:49:13Z",
+  "head_sha": "9b3b66a62dbe5d3c6a783738682d574bb90a3766",
   "inflow_summary": {
     "churn_48h": 181,
     "churn_7d": 271,
@@ -2135,15 +2135,15 @@
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 234,
-      "closed_in_file": 122,
-      "dispatchable": 12,
+      "closed": 235,
+      "closed_in_file": 123,
+      "dispatchable": 11,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
-        "inference_gated": 6,
+        "inference_gated": 5,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -2171,7 +2171,7 @@
         "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 4,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -2264,7 +2264,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 12,
+      "open": 11,
       "priority": 0.75,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): DS41-W8b \u2014 in-place / mmap-friendly MXFP4 CPU repack (non-AK engineering). The repack copi",
