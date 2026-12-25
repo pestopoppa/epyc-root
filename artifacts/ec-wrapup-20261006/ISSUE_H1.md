@@ -1,3 +1,6 @@
+> **STATUS: INTERNAL DRAFT REFRESHED FOR v14@3be46ad2a (2026-12-25) — DO NOT FILE UPSTREAM WITHOUT OPERATOR FINAL TEXT SIGN-OFF**
+> **AI-Assisted Disclosure (mandatory per operator Round-2 policy):** This bug report and its diagnostic evidence were drafted with AI assistance under human operator direction, verification, and final review.
+
 > **DRAFT. Operator files; nothing has been posted.** Base: production-consolidated-v10 `ffc1bac82` (fetch not permitted from this session). **Verify on master before filing.**
 > Source of findings: `/mnt/raid0/llm/tmp/yarn-inert-design-20261006/CTX2_KSHIFT.md`; probe `tests/test-kshift-probe.cpp` on branch `llama.cpp-experimental-kshift-probe-20261006` (db306f54a, f9cb7cd32).
 
@@ -38,3 +41,9 @@ index c0715cb10..781463e7d 100644
      const auto & n_rot     = hparams.n_rot(il);
      const auto & rope_type = hparams.rope_type == LLAMA_ROPE_TYPE_MROPE || hparams.rope_type == LLAMA_ROPE_TYPE_IMROPE
 ```
+
+## v14@3be46ad2a Code-State Reconciliation (2026-12-25)
+
+Patched in the fork. In `src/llama-kv-cache.cpp:3998–4045`, `build_rope_shift` passes the reciprocal of the YaRN kernel magnitude multiplier using the same per-layer frequency scale, or 1 when extension is off. CPU `rope_yarn` still applies the multiplier in `ggml/src/ggml-cpu/ops.cpp:10452`, so the shift cancels it. Recheck the historical repro on clean upstream HEAD before filing.
+
+This conclusion comes from source inspection. The repro and results above are historical. Daniele’s final text sign-off is required before filing. Daniele should author the final external report under upstream’s contribution rules.

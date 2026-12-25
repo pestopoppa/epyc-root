@@ -1,3 +1,6 @@
+> **STATUS: INTERNAL DRAFT REFRESHED FOR v14@3be46ad2a (2026-12-25) — DO NOT FILE UPSTREAM WITHOUT OPERATOR FINAL TEXT SIGN-OFF**
+> **AI-Assisted Disclosure (mandatory per operator Round-2 policy):** This bug report and its diagnostic evidence were drafted with AI assistance under human operator direction, verification, and final review.
+
 > **DRAFT. Operator files; nothing has been posted.** Base: production-consolidated-v10 `ffc1bac82` (fetch not permitted from this session). **Verify on master before filing.**
 > Source of findings: `/mnt/raid0/llm/tmp/yarn-inert-design-20261006/CTX2_KSHIFT.md`; probe `tests/test-kshift-probe.cpp` on branch `llama.cpp-experimental-kshift-probe-20261006` (db306f54a, f9cb7cd32).
 
@@ -46,3 +49,9 @@ index 781463e7d..fa34c84cb 100644
                  ggml_row_size(layer.k->type, n_embd_k_gqa),
                  ggml_row_size(layer.k->type, n_embd_nope));
 ```
+
+## v14@3be46ad2a Code-State Reconciliation (2026-12-25)
+
+Patched in the fork for the reported non-MLA case. `build_input_k_rot` still sizes the Hadamard matrix from the full head width (`src/llama-kv-cache.cpp:2575–2594`). With active K rotation and quantized K, `build_graph_shift` takes the full-head view when `n_embd_nope == 0` (lines 4100–4131). `build_rope_shift` still rotates only `n_rot` dimensions in RoPE before copying back. CPU `ggml_compute_forward_dup_to_q` still requires a contiguous destination and has an abort branch (`ggml/src/ggml-cpu/ops.cpp:591–682`). MLA with a nonzero offset still takes the narrow view. Recheck the original q8_0 case and scope any MLA report separately on clean upstream HEAD.
+
+This conclusion comes from source inspection. The repro and results above are historical. Daniele’s final text sign-off is required before filing. Daniele should author the final external report under upstream’s contribution rules.

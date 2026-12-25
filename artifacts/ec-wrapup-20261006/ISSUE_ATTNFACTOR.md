@@ -1,3 +1,6 @@
+> **STATUS: INTERNAL DRAFT REFRESHED FOR v14@3be46ad2a (2026-12-25) — DO NOT FILE UPSTREAM WITHOUT OPERATOR FINAL TEXT SIGN-OFF**
+> **AI-Assisted Disclosure (mandatory per operator Round-2 policy):** This bug report and its diagnostic evidence were drafted with AI assistance under human operator direction, verification, and final review.
+
 > **DRAFT. Operator files; nothing has been posted.** Base: production-consolidated-v10 `ffc1bac82` (fetch not permitted from this session). **Verify on master before filing.**
 > Source of findings: `/mnt/raid0/llm/tmp/yarn-inert-design-20261006/CTX2_KSHIFT.md`; probe `tests/test-kshift-probe.cpp` on branch `llama.cpp-experimental-kshift-probe-20261006` (db306f54a, f9cb7cd32).
 
@@ -33,3 +36,9 @@ index c566e71fc..b599164ed 100644
              return scale <= 1.0f ? 1.0f : (0.1f * mscale * logf(scale) + 1.0f);
          };
 ```
+
+## v14@3be46ad2a Code-State Reconciliation (2026-12-25)
+
+Persists in the fork. `common/arg.cpp:2376–2380` parses the flag and `common/common.h:533` defaults it to -1. `src/llama-context.cpp:266` initially takes explicit nonnegative values, but the nonzero-extension block at lines 404–437 overwrites them in both mscale branches. The final model multiplier at line 440 still applies. Confirm on clean upstream HEAD with the two explicit values and a logits comparison before filing.
+
+This conclusion comes from source inspection. The repro and results above are historical. Daniele’s final text sign-off is required before filing. Daniele should author the final external report under upstream’s contribution rules.

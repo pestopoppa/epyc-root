@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T22:19:10Z",
-  "head_sha": "31cac611250956241f01c62cd17bc81f3e63ff31",
+  "generated_at": "2026-12-25T22:20:38Z",
+  "head_sha": "e2eaba00c13ed46494fb46b19c7ffa32ba787cf2",
   "inflow_summary": {
-    "churn_48h": 294,
-    "churn_7d": 388,
+    "churn_48h": 295,
+    "churn_7d": 389,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 80,
-      "ticked": 214,
+      "ticked": 215,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 107,
-      "ticked": 281,
+      "ticked": 282,
       "transferred_folded": 0
     },
-    "closed_48h": 214,
-    "closed_7d": 281,
+    "closed_48h": 215,
+    "closed_7d": 282,
     "followup_48h": 88,
     "followup_7d": 90,
     "intake_48h": 53,
@@ -697,22 +697,22 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 9,
+        "churn_48h": 7,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 8,
+        "closed_48h": 7,
+        "closed_7d": 9,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 3,
@@ -720,6 +720,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "e2eaba00c13ed46494fb46b19c7ffa32ba787cf2",
+            "text": "UTM-V4-WIRE-1 \u2014 Wire answer-time evidence distillation into orchestrator memory-read path behind\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -781,15 +790,6 @@
             "kind": "ticked",
             "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
             "text": "[non-inference] Implement a default-OFF verified-command event adapter and bounded fresh-session\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-22",
-            "dest": null,
-            "id": "MEM-SWM-LITE-AND-RETRO-FLAG-1",
-            "kind": "removed_declined",
-            "sha": "489658b3cf880e1ac657c856576458c298248fb9",
-            "text": "[non-inference] Prototype SWM-lite beside SkillBank (intake-4438, intake-4451, intake-4454, inta\u2026",
             "window_48h": false
           }
         ],
@@ -889,16 +889,16 @@
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 300,
-      "closed_in_file": 60,
-      "dispatchable": 15,
+      "closed": 301,
+      "closed_in_file": 61,
+      "dispatchable": 14,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
         "inference_gated": 4,
-        "operator_gated": 8
+        "operator_gated": 7
       },
       "guarded": 1,
       "handoff": "eval-tower-program.md",
@@ -925,7 +925,7 @@
         "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 12,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1064,7 +1064,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 16,
+      "open": 15,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -2078,16 +2078,16 @@
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 224,
-      "closed_in_file": 63,
-      "dispatchable": 3,
+      "closed": 225,
+      "closed_in_file": 64,
+      "dispatchable": 2,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
         "inference_gated": 1,
-        "operator_gated": 2
+        "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "cpu-decode-roofline-program.md",
@@ -2113,7 +2113,7 @@
         "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 2,
-        "open_followup_backed": 2,
+        "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -2227,7 +2227,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 3,
+      "open": 2,
       "priority": 0.5357,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor (this is what remains of OP-37)",
@@ -3145,9 +3145,9 @@
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 4,
+        "dep_blocked": 6,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "amd-upstream-contribution.md",

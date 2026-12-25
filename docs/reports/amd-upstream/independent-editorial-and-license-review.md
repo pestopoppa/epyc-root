@@ -48,3 +48,8 @@ Layout and pins in `portable-evidence-bundle.md` are consistent with the sources
 ## 6. Verdict
 - L293: **do not close.** Agent screen done; still needs a human independent reviewer, v13.1 n>=5 rerun, stored correctness JSON, AMD legal clearance for ROCm Blogs, and the venue AI-policy check.
 - L305: package plan is complete; **close only after** the operator accepts this agent review as the "independent review" (decision D6) and the scrub/licence README exist. Otherwise keep open.
+
+## 7. 2026-12-25 Round-2 Operator Policy & v14@3be46ad2a Refresh
+- (a) Operator Round-2 A1 ruling: AI-assisted disclosure is MANDATORY across all public-facing artifacts. The article draft and publication brief now carry an explicit disclosure block.
+- (b) EIR@44ca23fab closes the prior n>=5 re-run and raw-data plot gap (finding 1 and the plot gap) against v14@3be46ad2a: C-2/C-4/C-6 at n=5/arm with `fig1_mi210_kv_head_major_v14_n5.png` and `fig2_mi210_q8q8_vs_q8q4_and_bw_ceiling.png`; G1 `set-rows.cu` 179/179 PASS plus `g1_pr_draft.md`. Findings 2 (stored correctness JSON), 5 (public name), AMD legal clearance and venue AI-policy checks are unchanged and still open.
+- (c) Remaining external-release gate: final human operator text review and sign-off before any external publication or submission. This remains an AI screen, not a human independent review. Nothing has been published.

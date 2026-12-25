@@ -1,5 +1,9 @@
 # AMD-UP-5: publication, developer-program brief and MI350P evaluation request
 
+> STATUS: INTERNAL DRAFT — DO NOT SUBMIT WITHOUT OPERATOR FINAL TEXT SIGN-OFF
+>
+> **AI-Assisted Disclosure (operator Round-2 A1, MANDATORY):** drafting and benchmark automation were AI-assisted (Claude, Codex); a human operator governs, verifies and holds final authorship review. Retain this disclosure in every external version.
+>
 > **LOCAL DRAFT ONLY — OPERATOR APPROVAL REQUIRED BEFORE ANY EXTERNAL PUBLICATION, SUBMISSION, OR AMD COMMUNICATION.**
 > Nothing here has been sent, posted or published. No benchmark was run to write it.
 
@@ -8,6 +12,8 @@ Prepared 2026-12-08 for INF-88. Sources: [`article-claim-ledger.md`](article-cla
 **Order of external steps (operator, 2026-12-04):** 1 llama.cpp PR (merged or under public review) → 2 AITER issue → 3 developer-program brief → 4 hardware ask → 5 article.
 
 **Readiness today:** none of the three drafts can be sent. Steps 1 and 2 have no public link, and **no production-era performance claim is publication-ready**. The only v11 production (`32a68f07a`) GPU pair in the article ledger (A2) has no recorded reps, model path or flags.
+
+**2026-12-25 v14@3be46ad2a evidence refresh (internal; replaces stale "v11" / "pending v13.1 n>=5" references):** EIR@44ca23fab (epyc-inference-research) supplies n=5/arm thermally gated (HBM <= 62 C, ~299 W) v14 data: C-2 KV head-major 128K 10.04 -> 13.09 t/s (+30.4%, CI excludes 0; 32K/64K not significant), C-6 Q8_0/Q4_0 vs Q8_0/Q8_0 128K -10.6% (not significant), VRAM 38.44 -> 37.42 GiB, C-4 FA shapes 64K 215/425/447 us and 128K 442/738/777 us (nq=1/4/5). G1 `set-rows.cu`: `test-backend-ops -o SET_ROWS` 179/179 PASS (base and patched), ABBA x4 bit-exact, -0.8% to -13.7% for <= 6144 blocks, neutral above (fallback). Disclose: built and tested only on a ROCm 6.2.0-66 compat base (`dd099a6bf`); upstream HEAD needs ROCm >= 6.3 and was not built; gfx942 and gfx950 untested, no numbers. `g1_pr_draft.md` is in the receipt. `v13.1@b50185a54` stays live production until operator v14 cutover sign-off. All `[PENDING LINK]` and operator-contact placeholders below remain unfilled; no hours, prices or endorsements are asserted. Nothing has been sent.
 
 ---
 
