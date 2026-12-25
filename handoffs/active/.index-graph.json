@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T05:44:32Z",
-  "head_sha": "5f573cea5c4f408dcc8b8b594b411c402286fa3d",
+  "generated_at": "2026-12-25T05:48:21Z",
+  "head_sha": "5862e2725ba5124c070c52e9d13c416ca343d27d",
   "inflow_summary": {
-    "churn_48h": 211,
-    "churn_7d": 301,
+    "churn_48h": 212,
+    "churn_7d": 302,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 140,
+      "ticked": 141,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 205,
+      "ticked": 206,
       "transferred_folded": 0
     },
-    "closed_48h": 140,
-    "closed_7d": 205,
+    "closed_48h": 141,
+    "closed_7d": 206,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -2168,22 +2168,22 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 6,
+        "churn_48h": 5,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 6,
+        "closed_48h": 5,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2191,6 +2191,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "5862e2725ba5124c070c52e9d13c416ca343d27d",
+            "text": "DS41-C123.1 \u2014 Gather-form final attention for decode (intake-2116#record, intake-2122#record). [\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,

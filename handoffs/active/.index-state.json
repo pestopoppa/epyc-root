@@ -1422,22 +1422,22 @@
       "closed_in_file": 125,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 6,
+        "churn_48h": 5,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 6,
+        "closed_48h": 5,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1445,6 +1445,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "5862e2725ba5124c070c52e9d13c416ca343d27d",
+            "text": "DS41-C123.1 \u2014 Gather-form final attention for decode (intake-2116#record, intake-2122#record). [\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
