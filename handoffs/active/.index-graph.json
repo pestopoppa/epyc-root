@@ -199,8 +199,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T13:05:29Z",
-  "head_sha": "05705b48593e3b3413d94203605424167d10d2b7",
+  "generated_at": "2026-12-25T13:06:32Z",
+  "head_sha": "ad14b0581ffa2b425c96a6f69167dea0d9058677",
   "inflow_summary": {
     "churn_48h": 246,
     "churn_7d": 336,
@@ -2800,15 +2800,15 @@
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 223,
-      "closed_in_file": 70,
-      "dispatchable": 11,
+      "closed": 224,
+      "closed_in_file": 71,
+      "dispatchable": 10,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 8,
+        "inference_gated": 7,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -2836,7 +2836,7 @@
         "intake_48h": 6,
         "intake_7d": 6,
         "open_followup_backed": 8,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2941,7 +2941,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 11,
+      "open": 10,
       "priority": 0.1786,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture hal",
