@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T05:48:21Z",
-  "head_sha": "5862e2725ba5124c070c52e9d13c416ca343d27d",
+  "generated_at": "2026-12-25T05:49:42Z",
+  "head_sha": "695076f5acfda0f322bb8256ca08e4dcbf50a7d0",
   "inflow_summary": {
     "churn_48h": 212,
     "churn_7d": 302,
@@ -1074,14 +1074,14 @@
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 1337,
-      "closed_in_file": 68,
-      "dispatchable": 2,
+      "closed": 1338,
+      "closed_in_file": 69,
+      "dispatchable": 1,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 2,
+        "dep_blocked": 1,
         "inference_gated": 0,
         "operator_gated": 0
       },
@@ -1110,7 +1110,7 @@
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 0,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-21",
@@ -1149,7 +1149,7 @@
       },
       "last_advanced": "2026-12-21",
       "next_action": "Rebase AK-GAP-1-STOCH-ACCEPT onto champion & run AK-Q38FN-SERVED-CENSUS whole-host",
-      "open": 2,
+      "open": 1,
       "priority": 0.5,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AK-GAP-1-STOCH-ACCEPT [inference] Build a default-off device stochastic accept for tempera",
