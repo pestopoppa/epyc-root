@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 104
+      "open": 102
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2904,22 +2904,22 @@
       "closed_in_file": 53,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 20,
-        "churn_7d": 31,
+        "churn_48h": 21,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 18,
+        "closed_48h": 11,
+        "closed_7d": 19,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
@@ -2927,6 +2927,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "1ac3cee5cb7d7c2c10395ae2fcbdf1b30baf0623",
+            "text": "[inference] GPU/MI210 rebench of the 8-step distilled DiT via ROCm/HIP path (operator-approved, \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2988,15 +2997,6 @@
             "kind": "ticked",
             "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
             "text": "[non-inference] Operator-review candidate: capture search trajectories (query, URL, snippet) on \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
-            "text": "PAW-2 \u2014 Self-hosted compile spike on the target host. [non-inference] Run the MIT self-hosted co\u2026",
             "window_48h": true
           }
         ],
@@ -3955,8 +3955,8 @@
     "speech-and-multimodal.md": {
       "archived_closed": 121,
       "blocked": 2,
-      "closed": 154,
-      "closed_in_file": 33,
+      "closed": 156,
+      "closed_in_file": 35,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -3979,7 +3979,7 @@
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 4,
-        "open_followup_backed": 24,
+        "open_followup_backed": 22,
         "open_intake_backed": 14,
         "recent_churns": [
           {
@@ -4122,7 +4122,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 36,
+      "open": 34,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

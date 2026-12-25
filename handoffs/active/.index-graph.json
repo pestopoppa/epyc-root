@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T08:07:22Z",
-  "head_sha": "28e29e698abe7bf8e38c4624be41c9487e5e4bde",
+  "generated_at": "2026-12-25T08:12:02Z",
+  "head_sha": "1ac3cee5cb7d7c2c10395ae2fcbdf1b30baf0623",
   "inflow_summary": {
-    "churn_48h": 225,
-    "churn_7d": 315,
+    "churn_48h": 226,
+    "churn_7d": 316,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 154,
+      "ticked": 155,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 219,
+      "ticked": 220,
       "transferred_folded": 0
     },
-    "closed_48h": 154,
-    "closed_7d": 219,
+    "closed_48h": 155,
+    "closed_7d": 220,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -242,22 +242,22 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 20,
-        "churn_7d": 31,
+        "churn_48h": 21,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 18,
+        "closed_48h": 11,
+        "closed_7d": 19,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
@@ -265,6 +265,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "1ac3cee5cb7d7c2c10395ae2fcbdf1b30baf0623",
+            "text": "[inference] GPU/MI210 rebench of the 8-step distilled DiT via ROCm/HIP path (operator-approved, \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -326,15 +335,6 @@
             "kind": "ticked",
             "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
             "text": "[non-inference] Operator-review candidate: capture search trajectories (query, URL, snippet) on \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
-            "text": "PAW-2 \u2014 Self-hosted compile spike on the target host. [non-inference] Run the MIT self-hosted co\u2026",
             "window_48h": true
           }
         ],
@@ -2348,15 +2348,15 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 154,
-      "closed_in_file": 33,
-      "dispatchable": 36,
+      "closed": 156,
+      "closed_in_file": 35,
+      "dispatchable": 34,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 4,
         "dep_blocked": 8,
-        "inference_gated": 15,
+        "inference_gated": 13,
         "operator_gated": 11
       },
       "guarded": 0,
@@ -2383,7 +2383,7 @@
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 4,
-        "open_followup_backed": 24,
+        "open_followup_backed": 22,
         "open_intake_backed": 14,
         "recent_churns": [
           {
@@ -2527,7 +2527,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 38,
+      "open": 36,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
