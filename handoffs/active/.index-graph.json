@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T02:04:16Z",
-  "head_sha": "a953c5e563edfeae343fd0a111f457b8eb2cf383",
+  "generated_at": "2026-12-25T02:08:19Z",
+  "head_sha": "5fd9002a1436a543120c2df9caea3151ab339bae",
   "inflow_summary": {
-    "churn_48h": 188,
-    "churn_7d": 278,
+    "churn_48h": 189,
+    "churn_7d": 279,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 117,
+      "ticked": 118,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 182,
+      "ticked": 183,
       "transferred_folded": 0
     },
-    "closed_48h": 117,
-    "closed_7d": 182,
+    "closed_48h": 118,
+    "closed_7d": 183,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1345,44 +1345,53 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 411,
-      "closed_in_file": 75,
-      "dispatchable": 9,
+      "closed": 412,
+      "closed_in_file": 76,
+      "dispatchable": 8,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
-        "inference_gated": 3,
+        "inference_gated": 2,
         "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 10,
+        "churn_48h": 10,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 9,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 10,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 11,
+          "transferred_folded": 0
+        },
+        "closed_48h": 10,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 4,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "SOLOSPEC-LOCAL-PROTO-27B-1",
+            "kind": "ticked",
+            "sha": "5fd9002a1436a543120c2df9caea3151ab339bae",
+            "text": "[inference] Convert already-released nvidia/Qwen3.8-27B-SoloSpec (r=128 LoRA + LiteTree head) to\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1444,15 +1453,6 @@
             "kind": "ticked",
             "sha": "359cd4074fc548c169e90126e0fd27d3b85bec0d",
             "text": "[inference] Port upstream PR #34702's replay-threshold direct graph capture (skip eager run when\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "DF2-SKIP-ANCHOR-LMHEAD-1",
-            "kind": "ticked",
-            "sha": "359cd4074fc548c169e90126e0fd27d3b85bec0d",
-            "text": "[inference] Cherry-pick PR #34734 skipping the unused anchor token lm_head projection in v13.1 D\u2026",
             "window_48h": true
           }
         ],
@@ -1520,7 +1520,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 9,
+      "open": 8,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
