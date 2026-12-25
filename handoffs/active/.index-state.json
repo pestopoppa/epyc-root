@@ -4066,22 +4066,22 @@
       "closed_in_file": 42,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 15,
+        "churn_48h": 15,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 11,
+        "closed_48h": 12,
+        "closed_7d": 12,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -4089,6 +4089,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "af0227f7707a83f60fcabf4d049c905c48460dd2",
+            "text": "CS-22.A1 \u2014 streaming STT runner acceptance before any endpointing run (deterministic checks). [i\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4150,15 +4159,6 @@
             "kind": "ticked",
             "sha": "4438f5c25fb18097b29b375bdbc2e3d6bee28743",
             "text": "CS-52 \u2014 cap or lazily create the idle CPU pool on the GPU path. [inference] [too-big: frozen spe\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4438f5c25fb18097b29b375bdbc2e3d6bee28743",
-            "text": "SP2-FOLD-1 - close the threadpool fold (the branch move already happened 2026-10-21 08:53Z; this\u2026",
             "window_48h": true
           }
         ],
