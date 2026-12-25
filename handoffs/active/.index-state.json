@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 99
+      "open": 98
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2904,22 +2904,22 @@
       "closed_in_file": 54,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 21,
-        "churn_7d": 32,
+        "churn_48h": 22,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 19,
+        "closed_48h": 12,
+        "closed_7d": 20,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
@@ -2927,6 +2927,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "5cf6cff3bda4057cb514aa564fb270501f5626af",
+            "text": "WG-LFMI-3 \u2014 The decision-grade bar the original row asked for and never got [inference]: strict \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2988,15 +2997,6 @@
             "kind": "ticked",
             "sha": "0741721fee598fde407d9f8fe1236aab6526cc13",
             "text": "[non-inference] Add the intake-537 open-source-hardened RLM system prompt (tuned on Minimax-M2.7\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
-            "text": "[non-inference] Operator-review candidate: capture search trajectories (query, URL, snippet) on \u2026",
             "window_48h": true
           }
         ],
@@ -3123,8 +3123,8 @@
     "numa-placement-and-contention.md": {
       "archived_closed": 248,
       "blocked": 0,
-      "closed": 254,
-      "closed_in_file": 6,
+      "closed": 255,
+      "closed_in_file": 7,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -3148,7 +3148,7 @@
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 5,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3277,7 +3277,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 6,
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3959,22 +3959,22 @@
       "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 11,
+        "churn_48h": 12,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 7,
+        "closed_48h": 8,
+        "closed_7d": 8,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -3982,6 +3982,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "5cf6cff3bda4057cb514aa564fb270501f5626af",
+            "text": "MM-1 \u2014 Repoint experiment. [inference] Set DASHSCOPE_BASE_URL \u2192 http://127.0.0.1:8087/v1, supply\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4043,15 +4052,6 @@
             "kind": "ticked",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "CS-7 \u2014 verify the second MI210 on arrival and place its host lane. BLOCKED until the second MI21\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CS-45.1 - tail-length and natural-tail stratum for ranking and rejecting turn-end arms (synthesi\u2026",
             "window_48h": true
           }
         ],
