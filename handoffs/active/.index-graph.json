@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T00:45:19Z",
-  "head_sha": "2d5f4f310cc4108cce4cebd3997931fff789c538",
+  "generated_at": "2026-12-25T00:47:36Z",
+  "head_sha": "a7706e50abaaeba07ecf0e45eecbe91a01574ae7",
   "inflow_summary": {
-    "churn_48h": 180,
-    "churn_7d": 270,
+    "churn_48h": 181,
+    "churn_7d": 271,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 109,
+      "ticked": 110,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 174,
+      "ticked": 175,
       "transferred_folded": 0
     },
-    "closed_48h": 109,
-    "closed_7d": 174,
+    "closed_48h": 110,
+    "closed_7d": 175,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -4808,7 +4808,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -4827,22 +4827,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 20,
+        "churn_48h": 10,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 16,
+        "closed_48h": 7,
+        "closed_7d": 17,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 5,
@@ -4850,6 +4850,15 @@
         "open_followup_backed": 50,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "a7706e50abaaeba07ecf0e45eecbe91a01574ae7",
+            "text": "CT-12 \u2014 Special-token injection through llama-server, probe then fix path (intake-2118#record). \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -4911,15 +4920,6 @@
             "kind": "ticked",
             "sha": "6cc8b3e820c52690372aca58ca9efccd63c0c184",
             "text": "[non-inference] Add a default-OFF Anthropic Messages ingress (POST /v1/messages and POST /v1/mes\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "UFH-T3CODE-HARDENING-AND-EVIDENCE-WIRE-1",
-            "kind": "ticked",
-            "sha": "6cc8b3e820c52690372aca58ca9efccd63c0c184",
-            "text": "[non-inference] Harden scripts/harness/t3code_opencode_probe.py and wire src/reviewer/t3code_evi\u2026",
             "window_48h": true
           }
         ],
@@ -5015,7 +5015,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
       "open": 63,
       "priority": 0.8214,

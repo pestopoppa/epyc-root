@@ -1860,22 +1860,22 @@
       "closed_in_file": 106,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 20,
+        "churn_48h": 10,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 16,
+        "closed_48h": 7,
+        "closed_7d": 17,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 5,
@@ -1883,6 +1883,15 @@
         "open_followup_backed": 50,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "a7706e50abaaeba07ecf0e45eecbe91a01574ae7",
+            "text": "CT-12 \u2014 Special-token injection through llama-server, probe then fix path (intake-2118#record). \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1944,15 +1953,6 @@
             "kind": "ticked",
             "sha": "6cc8b3e820c52690372aca58ca9efccd63c0c184",
             "text": "[non-inference] Add a default-OFF Anthropic Messages ingress (POST /v1/messages and POST /v1/mes\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "UFH-T3CODE-HARDENING-AND-EVIDENCE-WIRE-1",
-            "kind": "ticked",
-            "sha": "6cc8b3e820c52690372aca58ca9efccd63c0c184",
-            "text": "[non-inference] Harden scripts/harness/t3code_opencode_probe.py and wire src/reviewer/t3code_evi\u2026",
             "window_48h": true
           }
         ],
@@ -2048,7 +2048,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "needs_owner": 1,
       "open": 62,
       "owner_index": "user-facing-harness-index.md",

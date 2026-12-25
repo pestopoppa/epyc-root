@@ -209,6 +209,7 @@
       · done when: TBO parity passes on both kernels, and paired MI210 batched-MMID + Zen 5 prefill microbenchmarks record speedup and VGPR/occupancy diffs.
       · gate: none        · inputs: `research/deep-dives/intake-20261224-dec24/w0a.md` `research/deep-dives/intake-20261224-dec24/w0m.md`
       · tier: opus
+      · progress (2026-12-25 S2 Zen 5 CPU `Q1_0` leg **100% DONE `GO`**, `s2-v14-q10-iqk-avx512-20261225@0aaef5e2d`, `EIR@20cde4135`, box stays `[ ]` OPEN solely for S1 MI210 `IQ1_M` HIP MMQ leg): Added AVX-512 VNNI ZMM tiled GEMM/GEMV for `GGML_TYPE_Q1_0` (`iqk_gemm_q1_0.cpp`, `GGML_IQK_Q1_0=1` default ON, `=0` kill switch; patch archived in `data/s2-dec25-q10-iqk-avx512-20261225/`). Parity: `test-q10-iqk-bench` `26/26` PASS (worst NMSE `7.92e-14`), exhaustive dense `ny=1..512` `1024/1024` PASS (`7.34e-14`), `TBO MUL_MAT` `2044/2044` PASS (`45/45` `q1_0`), `TBO MUL_MAT_ID` `1087/1087` PASS (`75/75` `q1_0`). Zen 5 speedups vs stock `ggml_vec_dot_q1_0_q8_0`: dense `2048x1536` `1.56x..3.16x` (`2.93x` at `ny=512`), `7168x2048` `1.94x..3.13x`, DS41F `MUL_MAT_ID` **`1.98x–3.22x`** (`2048x1536`) & **`2.05x–2.79x`** (`7168x2048`).
 
 ### AutoKernel on every device and every dimension: long-context surfaces, attention routes, GPU serving, profilers as planner inputs
   - [x] **AKX-ALL-32** cross-lane quality gate so low-bit (ppl_contract) keeps can reach the global champion ✅ 2026-12-03 FOLDED into AKX-P2e (promotion gate)
