@@ -753,7 +753,7 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
     - *(2026-11-04, r4.)* `v11-fa8-impact-5026470-20261104-r4` ended rc75 at the disk floor before impact or coverage output. [Receipt](../../docs/reports/kv-cache/v11-fa8-impact-5026470-20261104-r4-disk-floor/README.md). [no-belief: incomplete source scan]
     - *(2026-11-05, r6.)* `v11-fa8-impact-5026470-20261104-r6` ended rc1 and was filed FAIL by `operator-adhoc-takeover-20261105`: gitnexus impact returned `status=ambiguous` (2 candidates, max risk LOW) and only a partial source-reference scan was recorded, so no impact clearance. Successor (not published): pass `target_uid Function:ggml/src/ggml-cuda/fattn-mma-f16.cuh:flash_attn_ext_f16_process_tile` and require `scan_complete partial=false`. [no-belief: incomplete scan]
       · section: C2 — Restored task texts (v11 FA path, KVU-16g, KVU-19b, CPU-FA-VKQ)
-- [ ] **KVU-10 — roll `-kvu` to other roles, in the inventory's order.** [operator-decision] · done when: -kvu rolled to each inventory role in order with per-role launch receipts and no new WARNs [owner: S3]
+- [ ] **KVU-10 — roll `-kvu` to other roles, in the inventory's order.** [operator-decision] · done when: -kvu rolled to each inventory role in order with per-role launch receipts and no new WARNs [owner: S3] _(2026-12-25 operator Round-2 ruling: DEFERRED until post-v14 stack is live and freshly inventoried)_
   - Embedders first (:8090–8095). Per-slot context is 256, below bge-large's 512 window, and every launch WARNs.
     The alternative is `-c 2048 -np 4`.
   - :8070 only if long jobs are routed there.

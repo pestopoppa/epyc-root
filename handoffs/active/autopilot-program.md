@@ -294,7 +294,7 @@ Historical notes for W-23:
       slot count; replay the baseline action chain and require identical trajectories before trusting a
       single-run verdict. External, descriptive: promotion rate 7.9% (1,223 decisions) → 25.2% (131)
       after determinism. Inference-gated; measure the local signal change first. `intake-1355#01`.
-- [ ] [operator-decision] **AP-63 (S3-AP-01) — close the two preconditions that have blocked the orx
+- [ ] [non-inference] **AP-63 (S3-AP-01) — close the two preconditions that have blocked the orx ✅ 2026-12-25 OPERATOR APPROVED (Round-2: stamp AP-1510 manifest onto journal rows, explicit stored parent_id, lane arbiter re-pointed to OP-41 -> READY for S3)
       per-completion-refill shape since 2026-07-29 (rows at "Mine orx's experiment-tree lineage
       model" / "Mine orx's stacked bushes").** (a) Stamp the AP-1510 run manifest onto journal rows,
       not only the in-flight WAL marker; with it, make parent selection explicit (a stored parent
@@ -701,7 +701,7 @@ Historical notes for AP-55-ARM:
     `goodput_qph` to 0.0. Tests: `tests/unit/test_objective_absent_quality.py` (12) plus one per
     window script; `pytest tests -k "tier_spec or pareto or frontier or objective"` 155 passed /
     0 failed (143 on origin/main, same 0 failures).
-- [ ] **W3e — retire the tier-cost axis from dominance** [operator-decision] (deferred out of W3). The original
+- [ ] **W3e — retire the tier-cost axis from dominance** [non-inference] (deferred out of W3). The original ✅ 2026-12-25 OPERATOR APPROVED (Round-2: retire -cost tier-cost axis from Pareto dominance -> READY for S3)
       W3 scope included dropping `-cost`; that is what made the vector 3-D and is blocked by
       the positional consumers above. Doing it means fixing `safety_gate.py:2303` and
       `pareto_archive.py`'s `[2]`/`[3]` reads to be axis-NAME-driven rather than positional.
@@ -806,7 +806,7 @@ Historical notes for AP-55-ARM:
 ## Track: autopilot-sequential-allocation
 
 ### Autopilot Sequential Verdicts — the allocation rule, not the effect, was the binding constraint
-  - [ ] [operator-decision] SEQ-B1 — **OPERATOR DECISION**: keep the joint gate, or move the rate axis to advisory. This
+  - [ ] [operator-decision] SEQ-B1 — **OPERATOR DECISION**: keep the joint gate, or move the rate axis to advisory. This _(2026-12-25 operator Round-2 ruling: keep joint gate — do NOT move rate axis to advisory; re-evaluate only on fresh post-v14 new-era trials)_
     - **2026-11-09 era rewrite (RTG-02):** SEQ-B1 numbers came from E8/core_v1 (E16..E20 since, rate axis carries wall-clock since E18). Re-pose the joint-gate question with fresh numbers under the new era; the decision stays human-amendment-only. The relaunch will use a brand-new instrument era, set by an operator ratify script because `orchestration/instrument_eras.yaml` and `orchestration/autopilot_baseline.yaml` are human-only (agents never edit them). E8-era premises here (core_v1 trials, E8 numbers, "E_quality 11.55 vs 20") are historical and must be re-derived under the new era before this box is acted on; the box stays open only for that reason.
         changes what counts as a promotion, so it is a measurement-trust-boundary change and is
         **human-amendment-only** per MEASUREMENT.md. Note that under a joint gate, a candidate that
@@ -824,7 +824,7 @@ Historical notes for AP-55-ARM:
 
     Folding E8-instrument z's into a `core_v1` e-process would mix non-comparable evidence, which is
     the exact defect the era registry exists to prevent. So there are two honest paths:
-- [ ] **W-37** [operator-decision] **Decide whether to re-arm the sequential gate.** Currently `AUTOPILOT_SEQ_VERDICT=0`
+- [ ] **W-37** [operator-decision] **Decide whether to re-arm the sequential gate.** Currently `AUTOPILOT_SEQ_VERDICT=0` _(2026-12-25 operator Round-2 ruling: keep AUTOPILOT_SEQ_VERDICT=0 until fresh post-v14 new-era trials land; re-arm only after new-era readout)_
   - **2026-11-09 era rewrite (RTG-02):** Daemon env today is `AUTOPILOT_SEQ_VERDICT=0`, `AUTOPILOT_SEQ_P0_2_BRIDGE=1` (`start_authority_daemon.py:96-97`); the "max E_quality 11.55 vs 20" evidence is E8-era. Re-evaluate re-arming only after the first new-era trials. The relaunch will use a brand-new instrument era, set by an operator ratify script because `orchestration/instrument_eras.yaml` and `orchestration/autopilot_baseline.yaml` are human-only (agents never edit them). E8-era premises here (core_v1 trials, E8 numbers, "E_quality 11.55 vs 20") are historical and must be re-derived under the new era before this box is acted on; the box stays open only for that reason.
       (operator unblock, 2026-08-04) because an unreachable gate meant AutoPilot could not ratchet at
       all. Re-arming changes what counts as a promotion -> human-amendment-only. **On current

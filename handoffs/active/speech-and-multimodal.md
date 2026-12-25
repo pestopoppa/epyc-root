@@ -35,7 +35,7 @@
 > **2026-11-29 Compaction Note:** Closed checkboxes (`121`) and historical prose/tracks were archived verbatim to [`../archived/2026-11-pre-reset/speech-and-multimodal.md`](../archived/2026-11-pre-reset/speech-and-multimodal.md). All active open boxes below are preserved intact (including multi-line wrapped text).
 
 ## Ratified decisions
-- [ ] **OD-A — confirm speech host card.** [operator-decision] Default card 2 beside 35B-A3B, gated on CS-9 numbers; CS-26 cascade fallback kept. Operator confirms at CS-9 readout. (rescoped 2026-10-21 after operator ruling: frontdoor moves to a GPU with card 2)
+- [ ] **OD-A — confirm speech host card.** [operator-decision] Default card 2 beside 35B-A3B, gated on CS-9 numbers; CS-26 cascade fallback kept. Operator confirms at CS-9 readout. (rescoped 2026-10-21 after operator ruling: frontdoor moves to a GPU with card 2) _(2026-12-25 operator Round-2 ruling: HELD until post-v14 voice & fleet soak receipts land)_
 
 ## Tasks
 
@@ -174,7 +174,7 @@
       · class: inference
 
 ### Phase 8: gated research
-- [ ] **CS-41 — reassess model-decided routing (D5 → model-decided LOCAL answers).** [operator-decision] Proceed only after CS-24 shows routing precision and recall at or above the operator-set target on the confirmation split. The operator decides.
+- [ ] **CS-41 — reassess model-decided routing (D5 → model-decided LOCAL answers).** [operator-decision] Proceed only after CS-24 shows routing precision and recall at or above the operator-set target on the confirmation split. The operator decides. _(2026-12-25 operator Round-2 ruling: HELD until post-v14 voice & fleet soak receipts land)_
 - **[declined: ws58 2026-11-03 content-review: a training task, out of scope for this stack; opens only if CS-39 falls short, which is unmeasured]** **CS-42 — KAME-style oracle-stream fine-tune of the front-end.** Open this only after CS-39 shows untrained injection falls short on perceived latency or fidelity.
   - Feasibility, estimated 2026-09-24 and unmeasured:
     - LoRA on an 8B model fits one MI210 (BF16 weights 16.6 GB plus gradient checkpointing).

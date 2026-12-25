@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 161
+      "open": 160
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -2022,22 +2022,22 @@
       "closed_in_file": 113,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 23,
+        "churn_48h": 14,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 9,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 19,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 19,
+        "closed_48h": 11,
+        "closed_7d": 21,
         "followup_48h": 4,
         "followup_7d": 5,
         "intake_48h": 4,
@@ -2045,6 +2045,24 @@
         "open_followup_backed": 47,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "34d588342cc6461373dabc79b484944738190f91",
+            "text": "REPL-EMB-R1 - retrain irt_scorer / build_irt_prompt_embeddings on EG2@256. [inference] Ridge fro\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "34d588342cc6461373dabc79b484944738190f91",
+            "text": "REPL-EMB-R2 - rebuild the soft-label router dataset and retrain via train_graph_router. [inferen\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2097,24 +2115,6 @@
             "kind": "ticked",
             "sha": "a7706e50abaaeba07ecf0e45eecbe91a01574ae7",
             "text": "CT-12 \u2014 Special-token injection through llama-server, probe then fix path (intake-2118#record). \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "fa2b415d193b9b9eafe8669d9b72c0662240d816",
-            "text": "RUS-3 \u2014 Repeated-sample run to measure within-question trace-length agreement (needs an inferenc\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "HS-19 \u2014 prepare the harness\u2194orchestrator INTERFACE discussion for the operator (operator-request\u2026",
             "window_48h": true
           }
         ],
@@ -3728,33 +3728,42 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 230,
-      "closed_in_file": 45,
+      "closed": 231,
+      "closed_in_file": 46,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 17,
+        "churn_48h": 13,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 14,
+        "closed_48h": 11,
+        "closed_7d": 15,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 27,
+        "open_followup_backed": 26,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "34d588342cc6461373dabc79b484944738190f91",
+            "text": "TD-30c \u2014 embedder-based excerpt option for the judge (operator suggestion, 2026-10-04). [inferen\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3816,15 +3825,6 @@
             "kind": "ticked",
             "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
             "text": "TD-30d \u2014 migrate the coherence consumers [non-inference] per epyc-inference-research/docs/cohere\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "DAR-4 (bilinear descriptor-conditioned predictor) \u2192 retained, but retrain on the fixed reward. I\u2026",
             "window_48h": true
           }
         ],
@@ -3908,7 +3908,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 38,
+      "open": 37,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

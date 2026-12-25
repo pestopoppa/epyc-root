@@ -312,7 +312,7 @@ completed governance history through 2026-06-19 is compacted under
   gate, not a task; nobody has established insufficiency, so the work it authorises is not yet
   authorised. Whoever picks it up should first answer *is promotion-gate coverage insufficient?* —
   that is the actual open question, and it is a different (and cheaper) piece of work.
-- [ ] [operator-decision] (620 follow-up — deferred, operator-gated) Wire a compile-blocking strict known-gap for null `ctx_model_max` in `_descriptor_gaps`. Deliberately NOT done in `13112f77` (the field extension) because it would flip the strict promotion gate to error for every not-yet-populated model on the launcher path (CRITICAL blast radius). Populate native `ctx_max` first, then enable.
+- [ ] [operator-decision] (620 follow-up — deferred, operator-gated) Wire a compile-blocking strict known-gap for null `ctx_model_max` in `_descriptor_gaps`. Deliberately NOT done in `13112f77` (the field extension) because it would flip the strict promotion gate to error for every not-yet-populated model on the launcher path (CRITICAL blast radius). Populate native `ctx_max` first, then enable. _(2026-12-25 operator Round-2 ruling: HELD until post-v14 voice & fleet soak receipts land)_
 
 ## Track: standardized-stack-update-pipeline-finalization
 
@@ -331,7 +331,7 @@ completed governance history through 2026-06-19 is compacted under
   happy-path proof. Absorbs the "broaden swap-CI opportunistically" row: new witness surfaces are added only when a migrated consumer creates one. Done when every role class in the live lineup (frontdoor, architect, critic, worker, vision, speech, long-context ingest) has one simulated swap fixture that proves descriptors, priors, q_scorer priors, summary and gate execution move together.
 
 ## Track: wp12-fleet-layer-design
-- [ ] **Post-soak §5 cleanup (code + tests as ONE change)** [operator-decision]: retire the legacy per-role build path — ServerURLsConfig URL ownership, Fix-A delegations, `_LEGACY_SERVER_URL_FALLBACKS`, generator alias-ports inheritance, and their guard tests (4 in `test_full_slot_demotion.py` + convergence test in `test_stack_priors_compiler.py`) — once the fleet layer survives its soak and the operator retires the flag-off rollback Trigger: ask the operator ONCE, in a decision package carrying the soak evidence (days with the fleet-layer flag on, incidents attributed), to retire the flag-off rollback; if approved, run this cleanup as one change; if declined, retire this row.
+- [ ] **Post-soak §5 cleanup (code + tests as ONE change)** [operator-decision]: retire the legacy per-role build path — ServerURLsConfig URL ownership, Fix-A delegations, `_LEGACY_SERVER_URL_FALLBACKS`, generator alias-ports inheritance, and their guard tests (4 in `test_full_slot_demotion.py` + convergence test in `test_stack_priors_compiler.py`) — once the fleet layer survives its soak and the operator retires the flag-off rollback Trigger: ask the operator ONCE, in a decision package carrying the soak evidence (days with the fleet-layer flag on, incidents attributed), to retire the flag-off rollback; if approved, run this cleanup as one change; if declined, retire this row. _(2026-12-25 operator Round-2 ruling: HELD until post-v14 voice & fleet soak receipts land)_
   **2026-08-11 (`mainB`) — PRECONDITION CHECKED AND IT DOES NOT HOLD. Do not start this row.**
   The gate on this row is *"the operator retires the flag-off rollback"*. Verified against the tree,
   three ways, all negative:

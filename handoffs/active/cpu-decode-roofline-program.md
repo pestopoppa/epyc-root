@@ -335,7 +335,7 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       figure. **Do NOT pool arms when regressing eviction cost against throughput — the pooled sign inverts.** Scope is part (a) only (the eviction-imbalance re-derivation within-arm); part (b) is LABEL-SWEEP item (5).
       · section: WRAP-1..WRAP-8 — derived actionables filed at the 2026-09-07 wrap-up sweep
       ✅ 2026-12-24 CLOSED RE-DERIVED_INCONCLUSIVE (`epyc-inference-research@b6e534a57`: re-derived Part (a) within-arm from `raw-evidence.tar.gz` via `scripts/analysis/wrap9_within_arm_phase_r.py` + `data/wrap9-phase-r-within-arm-20261224/{REPORT.md,RESULT.json}`; reproduced R_C1 107/129/139s mean 125s vs R_C3 140/83/0s mean 74s; within-arm mean ratio 1.0539x, matched-eviction pairs 1.0143/1.0624/1.0880 mean 1.0549x, pooled slope -0.0088 with no sign inversion and +8.60% not reproducible on 3 rounds/arm; 1.4993x/1.5149x stay SUPERSEDED; 3/3 pytest PASS incl. archive replay, ruff 0) [no-belief: offline-audit]
-- [ ] **WRAP-11 — decide the fate of the 21 branches carrying unique work.** [operator-decision] `inf70/champion3` is pushed to
+- [ ] **WRAP-11 — decide the fate of the 21 branches carrying unique work.** [non-inference] `inf70/champion3` is pushed to ✅ 2026-12-25 OPERATOR APPROVED (Round-2: audit the 21 Sep-07 unique-work branches and bundle-archive non-superseded unique branches safely before any local prune -> READY for S3)
       the `fork` remote as **`experimental-inf70-champion3`**. Of 44 branches, **22 are fully contained in
       champion-3** and need no push; **21 carry unique work** and a push command for them is **pending with
       the operator**. Until it runs, that work exists only in local clones on this host.
