@@ -506,3 +506,5 @@
 
 ### Research intake 2026-12-25 (`intake-20261225-dec25`) — K1 Already-Integrated & Covered Closures
 - **K1 (`intake-4567`, `4561`, `4563`, `4575`, `4590`, `4592`, `4610`, `4612`, `4614`):** Confirmed `llama.cpp PR #35807` HIP graph exec re-instantiation is **already integrated** in our fork (`llama.cpp@b50185a54`, avoiding `hipGraphExecUpdate` kernarg-pool VRAM leaks); also closed natively covered BFL NaN/red-zone canaries, Inferrax route-only prefill dedup & `--ctx-checkpoints`, `lean-ctx` shell/FastMCP compression, Hatchery `llm_batch` `json_schema` & FTS5+RRF, `INTELLECT-4` `PrefixFreezeAuditor`, `TML` hash-bound completion evidence, `ReiShI` Colab OAuth/SSH, and `Cirrus` goal-conditioned `visit`.
+
+- *(2026-12-25, Wrap-Up #418, post-v14 queue)* `ASTRA-AUDIT-4 (D=512 MLA Q8_0 SDWA, EIR@bc7e9797b): GO_POST_V14 (+15.8% geomean 36/36, -24.9% VALU, 0 spills, 2^32 bit-exact; 24-line #if defined(__gfx90a__) patch staged for post-v14, TBO parity gate on integration)`.
