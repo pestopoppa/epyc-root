@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 128
+      "open": 127
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2089,22 +2089,22 @@
       "closed_in_file": 60,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 16,
+        "churn_48h": 13,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 12,
+        "closed_48h": 10,
+        "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -2112,6 +2112,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "MOE-TOKEN-ALPHA-MI210-FUSION-SCREEN-1",
+            "kind": "ticked",
+            "sha": "3d284b4ca978782105f039dce2642e386012d692",
+            "text": "[inference] Verify HIP topk-moe fusion still fires on MI210 gfx90a at r==k_train (zero regressio\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2173,15 +2182,6 @@
             "kind": "ticked",
             "sha": "19d2173eee1049988271f21a04ea80dae33ec227",
             "text": "[inference] On the experimental v14 sprint branch (398afd2, never frozen v13.1), hand-port the U\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "HIP-CDNA2-MMQ-STREAMK-AND-IQ4NL-1",
-            "kind": "ticked",
-            "sha": "19d2173eee1049988271f21a04ea80dae33ec227",
-            "text": "[inference] On the experimental v14 branch, port two default-off arms from davetha/llama.cpp-mi2\u2026",
             "window_48h": true
           }
         ],
@@ -3214,22 +3214,22 @@
       "closed_in_file": 73,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 9,
+        "churn_48h": 8,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 9,
+        "closed_48h": 8,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3237,6 +3237,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QUANT-LLVQ-CODEC-AND-GEMV-1",
+            "kind": "ticked",
+            "sha": "3d284b4ca978782105f039dce2642e386012d692",
+            "text": "[inference] Specify a standalone 24-dim Leech Lattice VQ (LLVQ) CPU reference codec and effectiv\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3299,15 +3308,6 @@
             "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
             "text": "[non-inference] Run an offline CPU functional-calibration sweep on LLAMA_DUMP_POST_ROPE_KQ_DIR c\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-22",
-            "dest": null,
-            "id": "QUANT-ALPHAQ-HTSR-PRIOR-1",
-            "kind": "ticked",
-            "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
-            "text": "[non-inference] Compute offline HT-SR PL_Alpha_Hill (FARMS 256x256 SVD on EPYC CPU) over Qwen3.6\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3697,8 +3697,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 412,
-      "closed_in_file": 76,
+      "closed": 413,
+      "closed_in_file": 77,
       "guarded": 0,
       "inflow": {
         "churn_48h": 11,
@@ -3721,7 +3721,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 4,
+        "open_followup_backed": 3,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -3860,7 +3860,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 8,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
