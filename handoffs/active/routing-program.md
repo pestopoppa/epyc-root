@@ -591,12 +591,13 @@ Historical notes for RTG-RETRAIN-1:
 
     Done when it is merged with tests green, the API is reloaded, and a call log shows the backend selection
     recorded. With the sidecar down, a 503 `sidecar_unavailable` counts as the selection proof.
-  - [ ] **TD-30b — calibrate the judge.** [inference] Run the seeded 32-pair calibration set, which includes real INF-70 MTP
+  - [x] **TD-30b — calibrate the judge.** [inference] Run the seeded 32-pair calibration set, which includes real INF-70 MTP
       - 2026-11-09 audit: SV, depends on TD-30a. GATE champion-sidecar CPU window; still relevant (compute list).
     divergences, on `local:champion_sidecar` native (**GATE: champion-sidecar CPU window**). Verify the cloud judges
     (`codex-luna-low`, `sonnet-low`) as `verified_live` on the same set. Done when each backend has a sealed
     calibration row (`calibration_id`, agreement on the seeded labels, backend, build, scoring), and the
     uncalibrated refusal lifts only for those backends.
+    - **2026-12-25 CLOSED [x] (S2 `s2-cpu-v12`, `EIR@303adbbdb`, `data/2026-12-25/TD-30B-COHERENCE-JUDGE-CALIBRATION.json`):** All 3 backends calibrated and **PASSED** on frozen 32-pair set `cjset-dcba6ff0990d.jsonl` (sha256 `dcba6ff0990d...`, incl. 6 real INF-70 MTP divergences; `0` garbage passes across all 3 backends): (1) **`local:champion_sidecar` (`native`, `cpu-20261215-ds41f1214-v13.1.1` `b11518-b50185a54`, `Qwen3.6-35B-A3B-MTP-Q8_0.gguf`, `48T` `48-95 --interleave=2,3`, `0` GPU libs):** `calibration_id=cjcal-902940f277fe`, `judge_key=cjk-16989171323cc22a`, `passed=true`, pass/fail **`87.5%`** (`28/32`), 4-way `84.4%`, prefix reuse `24.39%`, median prefill `695.3 ms`; (2) **`cloud:sonnet-low` (`structured_output`):** `calibration_id=cjcal-68ff5f6d901f`, `judge_key=cjk-abdcf0baa980b771`, `passed=true`, pass/fail **`100.0%`** (`32/32`), 4-way **`100.0%`** (`verified_live`); (3) **`cloud:codex-luna-low` (`structured_output`):** `calibration_id=cjcal-881b3e78f7f6`, `judge_key=cjk-c842cce012ed7ae0`, `passed=true`, pass/fail **`93.75%`** (`30/32`), 4-way `90.62%` (`verified_live`, 2 `mtp_diverged` items in review queue). Note for S3: sealed JSONs staged at `/mnt/raid0/llm/tmp/s2_td30b_run/store/cjcal-*.json` (also note `coherence_judge_calibration.py:484` cloud `scoring_mode='structured_output'` mismatch bug). `[belief: cc]`
   - [ ] **TD-30c — embedder-based excerpt option for the judge (operator suggestion, 2026-10-04).** [inference] When a divergence _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — coherence_judge.py contains semantic_excerpt_pair; the Dec 8 checkpoint identifies the remaining live excerpt comparison.)_
       - 2026-11-09 audit: SV + SP. Embedder choice moves with EG2: specify the embedder (EG2@256 at v11, BGE today). Doable after TD-30a.
     exceeds `max_judged_tokens`, the excerpt is positional today: head, tier-0 divergence span, tail. Add an option
