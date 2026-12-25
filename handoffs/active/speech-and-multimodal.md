@@ -423,6 +423,14 @@
       · done when: Zero-action AX fast-path fixture, route/decline/ask taxonomy validator, and unified stage-clock schema pass targeted pytest/ruff without requiring live macOS actions.
       · gate: none        · inputs: `research/deep-dives/intake-20261223-dec23/w0j.md` `research/deep-dives/intake-20261223-dec23/w1e.md`
       · tier: luna
+- [ ] **HARNESS-FLASHCUA-RIL-AND-XVFB-1** [non-inference] Adopt FlashCUA's Apache-2.0 Real-time Interaction Language (RIL) compact <10-token desktop action grammar and streaming parser (intake-4587/4588/4651), elapsed-time-since-last-action prompt metadata, and a Linux Xvfb scripted-reply dry-run harness measuring token savings versus ~50-token JSON action schemas.
+      · done when: RIL grammar streaming parser, elapsed-time metadata injector, and Linux Xvfb scripted-reply dry-run suite pass targeted pytest and ruff confirming <10-tok action encoding.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0l.md` `research/deep-dives/intake-20261225-dec25/w1i.md`
+      · tier: sonnet
+- [ ] **SPEECH-POKKA-10-CPU-TTS-COMPARATOR-1** [inference] Run an isolated EPYC 9655 CPU benchmark of Pokka 1.0 (421M Q8 Rust CPU-SIMD multilingual TTS, explicitly pinned to backend='cpu', intake-4603/4659-4661/4663/4689/4690) against qwentts.cpp on CS-4 EN and IT exact-value strata while strictly separating SSE-text and first-PCM audio latency clocks (per K5 scope correction).
+      · done when: Isolated EPYC CPU JSON receipt compares Pokka 1.0 Q8 vs qwentts.cpp on CS-4 EN/IT RTF, first-PCM TTFA, WER/exact-value accuracy, and RAM footprint with separate SSE-text/PCM clocks.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0q.md` `research/deep-dives/intake-20261225-dec25/w1l.md` `research/deep-dives/intake-20261225-dec25/w1m.md` `research/deep-dives/intake-20261225-dec25/w2f.md`
+      · tier: sonnet
 
 ### Dec 5 and Dec 6, 2026 Morning Briefs — Dormant Monitors & Knowledge-Only Closures
 
@@ -470,3 +478,6 @@
       · gate: M18 consumer and frozen audio anchor available
       · inputs: intake-4269; research/deep-dives/audit-20261218/README.md
       · progress (2026-12-18 S2): Offline CPU harness & disk-readiness audit landed at `EIR@d1316f7e0` (`12/12` pytest PASS + clean `ruff`, `0.0 G4-h`, `does_not_replace_whisper_or_tts=True`): `scripts/analysis/speech_audio_anchor_tagging_screen.py`, `tests/test_speech_audio_anchor_tagging_screen.py`, `data/s2-dec18-audit-recovery-20261218/SPEECH-AUDIO-ANCHOR-TAGGING-SCREEN-1.{json,md}`. Implements source-disjoint 300/1,000 manifest validator, 5 arms (`generic_text`, `platonic_map`, `linear_probe`, `prototype`, `vad_baseline`) at `10/30/100/300` pairs retaining invalid/abstain denominators, paired bootstrap `macro-F1 LB >= +0.02`, rare-class `<=5 pp` loss, unknown FP `<=5%`, `N/2` early-stop, and latency gates. Box remains OPEN honestly (`BLOCKED_MISSING_M18_CORPUS_AND_AUDIO_ANCHOR`: 0 environmental audio corpora and 0 frozen environmental audio anchors on disk; speech-only Whisper/Silero/FLEURS not substituted).
+
+### Research intake 2026-12-25 (`intake-20261225-dec25`) — K5 Premise Corrections & Port Bugs Caught by Full Reads
+- **K5 (`intake-4576`, `4600`, `4603`, `4604`, `4606`, `4612`, `4659`, `4679`):** Recorded six full-read factual corrections: (1) `Pokka 1.0` `35.5 ms` TTFA is Apple M4 Pro Metal while `9.7–39.7x` RT is CPU; (2) `ReiShI` has `60` MCP tools (not `105`) and RTX PRO 6000 only via Lightning.ai; (3) `Open Workspace` 22-app count unconfirmed in README; (4) `Alderson` '70 MB' is shorthand; (5) `Hy4.1-flash` config Engram layer IDs differ from prose and `#32960` supersedes `#32517`; (6) `Ablagent PR #5` `Q4_K` codec has 2 CodeRabbit bugs explicitly fixed on port in `P7`.

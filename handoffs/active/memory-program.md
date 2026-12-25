@@ -226,6 +226,10 @@ Historical notes for M-20:
       · done when: Default-OFF MemAP/NSI selector, crowding probe, and 5-arm frozen-trace comparator pass targeted pytest and ruff with zero live production routing mutation.
       · gate: none        · inputs: `research/deep-dives/intake-20261224-dec24/w0h.md` `research/deep-dives/intake-20261224-dec24/w1m.md`
       · tier: sonnet
+- [ ] **MEM-HATCHERY-REPL-SQL-AND-MEMORAX-SCHEMA-1** [non-inference] Expose a read-only SQL/FTS5 threads.query handle over raw event logs inside epyc-orchestrator's persistent REPL (reusing event_fts and json_schema llm_batch per Hatchery intake-4590/4652), add MemoraX W1's 5-field subject_key/predicate_key/source_ids provenance schema and empty-memory leakage filter (intake-4591, respecting PDF custody K4), incorporate Memory^3's explicit-vs-parametric write/read placement rule (intake-4616), and A/B on Frontier Memory + MEME offline evals.
+      · done when: Read-only REPL SQL/FTS5 threads.query handle, 5-field provenance schema + empty-memory leakage tests, Memory^3 placement policy, and Frontier Memory offline A/B pass pytest and ruff.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0m.md` `research/deep-dives/intake-20261225-dec25/w0u.md` `research/deep-dives/intake-20261225-dec25/w1j.md`
+      · tier: sonnet
 
 ## Track: repl-session-memory-maturity
 
@@ -343,6 +347,10 @@ Historical notes for M-20:
       · gate: none
   · NEEDS-OWNER: brief sidecar absent; outside lane scope.
   - 2026-12-01 (Checkpoint #19 CLOSED — `epyc-orchestrator` `80fe12fa`, `epyc-inference-research` `6450ebd5e`, `repos/epyc-inference-research/data/c26-campaign-20261130/UTM-B2-SEARCH-CONTROLS.json`): Extended `src/trace/{query,navigation,scoped,mcp_tools}.py` and `src/repl_environment/{trace_navigation_tools,context}.py` with `ms.search` controls (`from_ts`/`to_ts` pre-scoring SQL `WHERE`, opt-in stateful `exclude_seen_sessions` with `get_seen_sessions`/`reset_seen_sessions`, bare integer `count_only`, ranked `group_by_session`, deterministic `(bm25, ts_utc, id)` `limit`/`offset`, `snippet_max_chars`) and `ms.expand` (`window` same-session chronological neighbour expansion strictly clipped at session boundaries) plus `tests/unit/test_trace_search_controls.py` (`29/29` new + `256/256` trace/flag regression pytest + `ruff` PASS). Verified pre-edit vs post-edit default SHA-256 byte-identical (`ms.search` `1489ae4f...`, `ms.expand` `eff253b8...`) behind existing default-`False` trace navigation flags.
+- [ ] **EVAL-TRACEBENCH-MORAINE-AND-WORKSTREAM-GRAPH-1** [non-inference] Add TraceBench closed-loop fork/arrival serving replay and SLO goodput accounting (intake-4595), Moraine cross-harness nested-worker ingestion adapters (intake-4597), TrajectDB/Omega structural lineage and contamination/attribution controls (intake-4596/4655/4687/4688), Factory outcome-owned workstream identity with shared PR/issue graph edges (intake-4598, quarantined inline K4), and a bounded offline EPYC CPU 4,096-D directed-graph hypervector structural similarity probe alongside exact CSR adjacency (intake-4602/4656-4658/4685).
+      · done when: TraceBench fork/arrival replay + SLO goodput harness, Moraine/Omega ingestion & contamination tests, workstream PR-edge schema, and 4,096-D hypervector vs exact-CSR probe pass pytest and ruff.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0n.md` `research/deep-dives/intake-20261225-dec25/w0o.md` `research/deep-dives/intake-20261225-dec25/w0q.md` `research/deep-dives/intake-20261225-dec25/w1k.md` `research/deep-dives/intake-20261225-dec25/w1l.md` `research/deep-dives/intake-20261225-dec25/w2e.md` `research/deep-dives/intake-20261225-dec25/w2f.md`
+      · tier: sonnet
 
 ### Unified Trace / Memory Service
       - [ ] **UTM-P1a.3 — make the pairing reachable on REAL data.** [inference] The keys are now stamped on both sides, but _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — handoffs/active/memory-program.md:347. Orchestrator src/trace/pairing.py plus checkpoint 51 confirm multi-DB pairing, corpus bridge and turn-alignment code.)_

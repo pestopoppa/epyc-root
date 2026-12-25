@@ -89,6 +89,10 @@
       · done when: Offline Python vector-clock HIP link-contract verifier passes positive race-free fixtures and catches planted intra-workgroup race, missing-fence, and >104-CU persistent-CTA deadlock counterexamples (pytest + ruff clean).
       · gate: none        · inputs: `research/deep-dives/intake-20261215-dec15/d02.md`
       · 2026-12-15 S3: **CLOSED `[x]`** — shipped offline Python vector-clock HIP synchronization contract verifier in `scripts/autokernel/megaverify_hip_contracts.py` (`89/89` pytest PASS, ruff clean, design report `docs/reports/megaverify_hip_contracts_20261215.md`) covering intra-workgroup `__syncthreads()` LDS races & divergent barriers, global-counter epoch/fence visibility & stalls, cross-workgroup atomics (`relaxed`/`acquire`/`release`/`acq_rel`/`seq_cst`), and MI210 (gfx90a) 104-CU non-resident CTA & cooperative-grid-sync deadlocks.
+- [ ] **AK-NOCOMPILER-CERT-AND-FP64-ORACLE-1** [non-inference] Harden the AutoKernel correctness and keep-gate harness using NoCompiler's contract-first equivalence preconditions, bit-vector rewrite lemma checks, and exhaustive 65,536-input bit-level BF16/FP16 verification (intake-4558/4559/4560/4627) replacing random sampling on autokernel-asm-retarget R7 bf16 CAS rounding and EPYC integer loops, plus BFL's FP64-oracle eager-baseline error ceiling (intake-4561) and ANE PR #26's explicit accumulator-precision diagnostic receipt (intake-4566/4628).
+      · done when: Exhaustive 65,536-input BF16/FP16 verifier, contract-first integer loop precondition checker, FP64-oracle eager-ceiling gate, and accumulator-precision receipt pass targeted pytest and ruff on CPU.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0b.md` `research/deep-dives/intake-20261225-dec25/w0c.md` `research/deep-dives/intake-20261225-dec25/w0d.md` `research/deep-dives/intake-20261225-dec25/w1a.md`
+      · tier: sonnet
 
 ### Keep-gate review checklist
 
@@ -212,6 +216,14 @@
       · gate: none        · inputs: `research/deep-dives/intake-20261224-dec24/w0a.md` `research/deep-dives/intake-20261224-dec24/w0m.md`
       · tier: opus
       · progress (2026-12-25 S2 Zen 5 CPU `Q1_0` leg **100% DONE `GO`**, `s2-v14-q10-iqk-avx512-20261225@0aaef5e2d`, `EIR@20cde4135`, box stays `[ ]` OPEN solely for S1 MI210 `IQ1_M` HIP MMQ leg): Added AVX-512 VNNI ZMM tiled GEMM/GEMV for `GGML_TYPE_Q1_0` (`iqk_gemm_q1_0.cpp`, `GGML_IQK_Q1_0=1` default ON, `=0` kill switch; patch archived in `data/s2-dec25-q10-iqk-avx512-20261225/`). Parity: `test-q10-iqk-bench` `26/26` PASS (worst NMSE `7.92e-14`), exhaustive dense `ny=1..512` `1024/1024` PASS (`7.34e-14`), `TBO MUL_MAT` `2044/2044` PASS (`45/45` `q1_0`), `TBO MUL_MAT_ID` `1087/1087` PASS (`75/75` `q1_0`). Zen 5 speedups vs stock `ggml_vec_dot_q1_0_q8_0`: dense `2048x1536` `1.56x..3.16x` (`2.93x` at `ny=512`), `7168x2048` `1.94x..3.13x`, DS41F `MUL_MAT_ID` **`1.98x–3.22x`** (`2048x1536`) & **`2.05x–2.79x`** (`7168x2048`).
+- [ ] **KERNEL-HYPERHADAMARD-GFX90A-MFMA-1** [inference] Prototype HyperHadamard compile-time commutative FWHT butterfly reordering (intake-4556) matched to gfx90a wave64 v_mfma_f32_16x16x16f16/bf16 fragments to eliminate the 64 KiB LDS output-Hadamard epilogue bottleneck identified in EXL3-6, and compare against a 7-step __shfl_xor fwht128 baseline with FP64 H128 parity and rocprofv3 VGPR/LDS/cycle counters.
+      · done when: FP64 H128 parity passes on MI210 gfx90a and rocprofv3 ABBA receipt compares MFMA-reordered FWHT vs __shfl_xor fwht128 and baseline EXL3-6 LDS epilogue on VGPRs, LDS bank conflicts, and cycles.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0a.md`
+      · tier: opus
+- [ ] **KERNEL-MMID-ADAPTIVE-WAVES-LDS-1** [inference] Prototype BitsEvolve/Harmony post-routing device-side distinct-expert-count branching (intake-4562) inside ggml-cuda mul_mat_id on MI210 gfx90a to dynamically adapt active wavefronts and LDS prefetch depth per routing batch without HIP graph recapture, verified with TBO exactness and paired DS41F/Q38FN/Qwen4 decode and verify ABBA.
+      · done when: TBO parity passes with zero HIP graph recaptures, and paired MI210 ABBA records decode/verify latency and rocprofv3 occupancy/LDS diffs across Qwen4, Q38FN, and DS41F routing regimes.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0c.md`
+      · tier: opus
 
 ### AutoKernel on every device and every dimension: long-context surfaces, attention routes, GPU serving, profilers as planner inputs
   - [x] **AKX-ALL-32** cross-lane quality gate so low-bit (ppl_contract) keeps can reach the global champion ✅ 2026-12-03 FOLDED into AKX-P2e (promotion gate)
@@ -588,3 +600,6 @@
   - The flow is EIR `bulk_planner.py` (manifest), then `bulk_wave_driver.py` (receipt), feeding AKX bounded paired evaluation.
   - Paired evaluation runs `noisy_incumbent_receipt_check.py`, `gfx90a_hazard_gate.py` and `runbook_canary_abba_audit.py`.
 - Granted windows only. `op-ak-hold` on `autokernel/loop/` is unchanged, and no box state was changed.
+
+### Research intake 2026-12-25 (`intake-20261225-dec25`) — M1 Conditional MI210 Kernel Follow-Ons
+- **M1 (`intake-4555`, `4561`, `4562`, `4587`–`4588`):** Keep `FITQ 2.0` `v_mfma_i32_16x16x16i8` (no 2x CDNA2 throughput bump; trigger only on `P2`+`P14` win), `BFL` 32 KB LDS QKV+RMSNorm+RoPE epilogue & K-concat LoRA, `BitsEvolve` exponential-race tree coupling & PDL overlap, and `FlashCUA` persistent HIP megakernel monitored for post-sprint waves.

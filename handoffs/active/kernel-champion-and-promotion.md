@@ -502,3 +502,6 @@
 ### Dec 23, 2026 Intake — Monitors (`M2`, no boxes)
 
 - *(2026-12-23 intake monitor M2, no box — `intake-4479`, `intake-4481`, `intake-4492`)*: Hold unmerged `llama.cpp` PR `#35594` (`b2d3f13`, review changes requested) off `v14` until upstream resolves review feedback; gate `#32477` (`8b8ca4c`, CPU `ggml_f8_e4m3_to_fp32`), `#33149`'s `F8_E4M3` half, and paired `#32476+#32483` (`d3064fd`+`ad9d9e8`) on `#27512` (`GGML_TYPE_F8_E4M3`) landing in `v14`; gate any future MI210 `-ctk f8_e4m3` FP8-KV screen on `KERN-V14-HIP-FP8-LDEXPF-AB-1` + `#33359` review. Ref: `research/deep-dives/intake-20261223-dec23/w1a.md`, `w2a.md`.
+
+### Research intake 2026-12-25 (`intake-20261225-dec25`) — K1 Already-Integrated & Covered Closures
+- **K1 (`intake-4567`, `4561`, `4563`, `4575`, `4590`, `4592`, `4610`, `4612`, `4614`):** Confirmed `llama.cpp PR #35807` HIP graph exec re-instantiation is **already integrated** in our fork (`llama.cpp@b50185a54`, avoiding `hipGraphExecUpdate` kernarg-pool VRAM leaks); also closed natively covered BFL NaN/red-zone canaries, Inferrax route-only prefill dedup & `--ctx-checkpoints`, `lean-ctx` shell/FastMCP compression, Hatchery `llm_batch` `json_schema` & FTS5+RRF, `INTELLECT-4` `PrefixFreezeAuditor`, `TML` hash-bound completion evidence, `ReiShI` Colab OAuth/SSH, and `Cirrus` goal-conditioned `visit`.

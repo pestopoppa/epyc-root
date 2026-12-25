@@ -147,6 +147,18 @@ Immediate Month-1 off-host Colab Ultra 20x jobs with **zero dependency on finali
       · tier: sonnet
 
 > **Dec-8 Policy Addendum (2026-12-24, operator-approved `P6`):** The Dec-8 no-throwaway spending rule continues to govern full 12–32 G4-h drafter and KV-compressor training runs on retiring weights (which remain 0% transferable unmodified). Cheap reusable affine donor bridges (`<=2 G4-h`, frozen source & target weights, `intake-4508` DraftPort) are explicitly permitted on released targets (`Qwen4-35B-A3B`, future `Qwen4-27B`) to test cross-checkpoint drafter reuse before authorizing any full-drafter training.
+- [ ] **COLAB-OPENFRONTIER-10K-SFT-PILOT-1** [non-inference] Build a reasoning-preserving OpenFrontier-10K LoRA SFT/RL pilot (<=5 G4-h / ~50-75 CU est, operator-approved 2026-12-25, intake-4608/4609) on a small local target model preserving full <think> traces, excluding sandbox infra failures from preference pairs, adopting ReiShI's sealed holdout nll_sum/byte_count receipt (intake-4612), merging locally via merge-gguf (P7), and gating on local EPYC/MI210 KLD + TML-Honeypot (intake-4610/4664) + IRT-2PL.
+      · done when: Colab G4 pilot finishes within <=5 G4-h (<=75 CU) with sealed holdout nll_sum/byte_count receipt, merges via merge-gguf on EPYC, and clears local KLD + TML-Honeypot + IRT-2PL gates.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0s.md` `research/deep-dives/intake-20261225-dec25/w0t.md`
+      · tier: sonnet
+- [ ] **COLAB-FITQ2-QWEN4-CALIB-PILOT-1** [non-inference] After QUANT-FITQ2-ZEN5-DECODE-BENCH-1 clears its Zen 5 decode speed gate, execute a bounded <=4 G4-h (~15-60 CU est, operator-approved 2026-12-25) Colab Blackwell G4 FITQ 2.0 CUDA quantization pilot on Qwen4-35B-A3B at ~3 bpw (intake-4555/4625/4626) and return the quantized checkpoint to EPYC for full-vocab KLD comparison against Q4_K_M, EXL3, and AtomicChat AD-v2.
+      · done when: Gated Colab G4 FITQ 2.0 calibration finishes within <=4 G4-h (<=60 CU), exports verified ~3 bpw Qwen4 checkpoint, and local EPYC full-vocab KLD receipt compares vs Q4_K_M/EXL3/AD-v2.
+      · gate: QUANT-FITQ2-ZEN5-DECODE-BENCH-1        · inputs: `research/deep-dives/intake-20261225-dec25/w0a.md` `research/deep-dives/intake-20261225-dec25/w1a.md`
+      · tier: sonnet
+- [ ] **COLAB-CATALYZED-FT-4B-PILOT-1** [non-inference] Execute a bounded 1.7B-first (then 4B if GO) Colab Blackwell G4 Catalyzed Finetuning continual-learning specialist pilot (<=12 G4-h / ~50-180 CU est, operator-approved 2026-12-25, intake-4611/4666/4692): run 300M-token catalysis donor preparation, task SFT, FP32 task-delta transplant onto the target checkpoint, and a lambda merge-scale grid scored on new-task gain vs retained-capability Pareto (explicitly declining raw-base grafting per K2).
+      · done when: 1.7B-first catalysis + FP32 delta-transplant + lambda-grid Colab pilot finishes within budget, terminates cleanly to 0 CU/hr, and emits a local new-vs-old Pareto receipt deciding 4B scale-up.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0t.md` `research/deep-dives/intake-20261225-dec25/w1n.md` `research/deep-dives/intake-20261225-dec25/w2g.md`
+      · tier: sonnet
 
 ## Track: colab-deferred-and-parked
 
@@ -281,3 +293,7 @@ Deferred jobs waiting on post-lineup-swap fresh `<think>`/tool/code traces or po
 ### Research intake 2026-12-24 (`intake-20261224-dec24`) — K1 Scope Correction & M2 Dormant Gate
 - **K1 (`intake-4511`, `4530`):** Steering #13 premise corrected: `FlashAdapter-KV` targets dense non-QSA GQA backbones, NOT `COLAB-PHOTON-V3-LONGCTX-QWEN4-1`'s 16K–32K KV-compression KLD failure (Qwen4-35B-A3B already has native QSA and 2M fits 1× MI210 without NVMe `io_uring`). `LatentIndex` RRR is DSA-native only (DS41F already ships native index reuse + `dsv41_cand_compact_enabled`).
 - **M2 (`intake-4511`, `4545`, `4540`, `4526`):** Gate any `4–10 G4-h` (`~50–150 CU`) dense-27B `FAKV-MASSKL-PILOT` behind `0-CU` `QSA-FAKV-XLAYER-AND-MLI-SCREEN-1` GO + separate spend approval. `FAKV-XLAYER-ALIGN` returned NO-GO (`epyc-inference-research@724be7234`, 2026-12-24), so M2 FlashAdapter-KV stays permanently closed at 0.00 CU. Keep SpecForge FlexAttention TTT, TransArch conversion, and CARTA 9B CUDA reproduction dormant. Operator approved Dec-8 policy addendum for `P6` (`COLAB-DRAFTPORT-CONTRACT-AND-BRIDGE-1` -> gated `0.5–2 G4-h` `COLAB-DRAFTPORT-QWEN4-PILOT-1`).
+
+### Research intake 2026-12-25 (`intake-20261225-dec25`) — M5/M6 Monitors & Operator-Approved Track C Pilots
+- **M5 (`intake-4591`, `4612`, `4639`):** Monitor `ReiShI` full RSI control plane (sealed holdout `nll_sum/byte_count` adopted in `P13`), `prime-rl` FSDP2 cluster RL, and `MemoraX` 0.8B GRPO writer (weights withheld; trigger after `P8`).
+- **M6 (`intake-4558`–`4559`, `4574`, `4620`, `4624`, `4627`, `4633`):** Park `Sphere-WM` (toy domain), `Kestrel-145M` scratch pretraining (`20B` tokens > 24h cap), `NoCompiler` full Lean 4 machine-code backend (RV64/AArch64/Thumb-2 only), and `PATCHBELL` (`4624`, OpenReview HTTP 403 waived) at `0.0 G4-h`.

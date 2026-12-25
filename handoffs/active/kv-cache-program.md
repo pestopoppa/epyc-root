@@ -528,6 +528,10 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
       · done when: Offline trace simulator compares incumbent slot reuse vs lifecycle-aware suffix/sub-agent eviction with explicit idle-slot and shared-prefix guards, filing GO (>=15% prefill/TTFT cut) or DROP with pytest + ruff clean.
       · gate: none        · inputs: `research/deep-dives/intake-20261215-dec15/d05.md`
       · 2026-12-15 S3: **CLOSED `[x]` (`DROP`)** — offline replay (`scripts/analysis/kpf_lifecycle_evict_replay.py`, `19/19` pytest PASS, ruff clean, receipt `docs/reports/kpf_lifecycle_evict_replay_20261215.json`) modeled `llama-server` whole-slot erase vs partial-suffix erase grounded in archived E23 journal token/concurrency stats: combined policy **increased** re-prefill by `+10.78%` (`99,736 -> 110,484` tok, slot hit `46.2% -> 38.5%`) under whole-slot erase and yielded `0.0%` reduction under partial-suffix erase (`0` active-slot cancellations; misses `>=15%` GO gate).
+- [ ] **KERNEL-GFX90A-KV-ROW-PAD-128B-1** [inference] Run a bounded rocprofv3 HBM2e/L2 bank-conflict screen evaluating llama.cpp PR #35769 128 B F16 KV row pitch de-aliasing (intake-4568) on MI210 gfx90a long-context decode (gated on measured attention share), and add a multi-turn HIP VRAM-slope regression guard alongside our already-integrated PR #35807 graph-exec re-instantiation (intake-4567).
+      · done when: rocprofv3 HBM2e/L2 bank-conflict and attention-share ABBA receipt emits GO/NO_GO for 128 B F16 KV row padding on gfx90a, and multi-turn VRAM-slope test passes cleanly.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0e.md`
+      · tier: sonnet
 
 ## Track: heterogeneous-slot-fabric-residency
 
@@ -1160,3 +1164,7 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
 ### Dec 23, 2026 Intake — Knowledge-Only Coordination (`K4`, no boxes)
 
 - *(2026-12-23 S0 coordination K4, no box — `LLAMA-DSV4-CACHE-CLEAR-COMPRESSED-1`)*: Direct coordination with S0 (`2026-12-23T06:53Z`) confirmed `LLAMA-DSV4-CACHE-CLEAR-COMPRESSED-1` does **NOT** require a kernel sprint: it is a targeted S2 `llama-server`/KV-cache bugfix backport (`#26756` + `#31368` + `server-context.cpp:3294` + 2-slot interleaving test). Offline code + CPU build + regression test run immediately in an isolated worktree off `v13.1@b50185a54` on cores `24-31`, followed by a brief ~2-min `:8074` swap now that `T1889` and the sealed `T4-v1.2` (`179q`) baseline have landed, then folded into `v14`. Ref: `research/deep-dives/intake-20261223-dec23/stage3-plan.md`.
+
+### Research intake 2026-12-25 (`intake-20261225-dec25`) — M7 AttuneKV Full-Attention Monitor & K2 Technical Non-Transfer Declines
+- **M7 (`intake-4583`, `4641`):** Reopen `AttuneKV` one-token receiver probe + CAOTE retention ONLY if cross-prefix message handoff becomes hot on full-attention `Qwen3.8-27B`.
+- **K2 (`intake-4583`, `4563`, `4582`, `4611`, `4613`, `4621`, `4605`):** Concrete technical declines: `AttuneKV` on `Qwen4-35B-A3B` (30/40 layers are GDN linear attention with recurrent state, no per-token KV to RoPE-remap); `Inferrax` dynamic SLRU GPU slab (`1.29x–5.08x` slower than static pool on PCIe Gen4); `FuseSpec` FP8/NVFP4 GB200 numbers (`gfx90a` lacks FP8/FP4 MFMA); `Catalyzed` raw-base grafting; `IRT` 16-model pretraining ladder; `A^2-JEPA` IDM head on frozen encoder; `Unified 4-Bit Plasticity` synthetic 1.5B continual editing.

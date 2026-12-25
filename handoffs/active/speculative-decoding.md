@@ -413,6 +413,14 @@
       · done when: FP32 Neumann-vs-AK-DTREE-2 equivalence test and speculators-format DFlash2 config-remap unit tests pass targeted pytest and ruff on CPU.
       · gate: none        · inputs: `research/deep-dives/intake-20261224-dec24/w0e.md` `research/deep-dives/intake-20261224-dec24/w1r.md`
       · tier: sonnet
+- [ ] **SPEC-FUSESPEC-EMA-DRAFT-BUDGET-1** [inference] Implement FuseSpec's zero-training online latency-calibrated EMA draft-budget controller (intake-4582, tracking ms/emitted-token EMA to dynamically choose draft width k across context bands) in llama.cpp DFlash2/MTP speculative decoding and benchmark against static n_max/p_min on MI210 across short and long contexts.
+      · done when: Online EMA draft-budget controller passes unit parity and paired MI210 ABBA across 2K/16K/64K contexts comparing net tok/s and acceptance stability vs static n_max/p_min.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0j.md`
+      · tier: sonnet
+- [ ] **SPEC-DFLY21-SHARED-KV-INDEX-DESIGN-1** [non-inference] Author and unit-test a zero-extra-KV shared sparse-KV + selected-index drafter ownership/rollback specification and RoleProfile incremental-KV/scratch memory accounting for INF-50 distilled from Tencent Hy4.1 DFly2.1 (intake-4576/4577/4636/4638/4678/4679) and Strata PR #7120's FMA-vs-separate-mul+add parity guard (1263/1263 vs 1150/1263, intake-4637).
+      · done when: Shared sparse-KV ownership/rollback state-machine tests, RoleProfile scratch-budget calculator, and FMA contraction parity lint pass targeted pytest and ruff on CPU.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0h.md` `research/deep-dives/intake-20261225-dec25/w1d.md` `research/deep-dives/intake-20261225-dec25/w1e.md` `research/deep-dives/intake-20261225-dec25/w2b.md` `research/deep-dives/intake-20261225-dec25/w2c.md`
+      · tier: sonnet
 
 ### dFlash2 block drafter — experimental build + measured comparison vs MTP
 - [x] **SL-2 — verifier steps/s in the serving keep gate** (`loop/serving.py`): emit sum-over-slots **Harvest #7 note (AutoKernel):** epoch pin. fold1 (`55c4f9833`) changes the default for `n_q=1` decode (`GGML_CUDA_FA_GQA_VERIFY_MIN_NQ` 2 to 1), so the no-draft arm of any steps/s or tok/s keep gate changes with the kernel under test: 1.08x @32k and 1.25x @128k at np1 no-draft (C7r, Q1). A gate whose baseline is "no draft" must name which kernel epoch it ran on (C7r `62cb6a6af`, fold0 `eeab978ac`, or fold1), and an SL-2 acceptance/steps result must not be compared across epochs. One-line note only; no box, since SL-2's baseline is C7r today. Evidence: root `f0255bc31`, `6c9cb69ba`. ✅ 2026-12-03 RETIRED (operator decision: continuous autonomous MI210 AutoKernel search loops retired at v11 roofline floor; standalone C6/hardening gate library retained)
@@ -652,3 +660,6 @@
 
 ### Research intake 2026-12-24 (`intake-20261224-dec24`) — K3 Hardware & Already-Integrated Closures
 - **K3 (`intake-4543`, `4536`, `4504`, `4519`):** Recorded `z-lab/Qwen3-4B-DFlash-b16` (`intake-4543`) as `already_integrated` (`DFlashModel` + `common_speculative_impl_draft_dflash @b50185a54`), declined non-transferable AxCore Verilog RTL & Hopper FP8 WGMMA (extracting FP16 MFMA principles into `AK-GFX90A-REG-DEQUANT-MFMA-1`), and codified never trusting HF `numParameters` on multi-shard GGUF repos.
+
+### Research intake 2026-12-25 (`intake-20261225-dec25`) — M3 FuseSpec Row-Gated LoRA & Dory 2.0 Mobile Monitor
+- **M3 (`intake-4582`, `4572`–`4573`):** Keep FuseSpec row-gated LoRA Colab training (`10–25 G4-h`) dormant until `llama.cpp` adds per-row adapter gating (and public `nvidia/FuseSpec-*` weights land); zero-training EMA draft-budget controller already filed in `P6`. Monitor `Dory2.0` Pixel 9 Pro NVFP4 build and depth distillation.

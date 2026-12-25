@@ -34,6 +34,10 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
       · NEEDS-OWNER: the required brief and current orchestrator code and evaluation paths must be supplied; the former paths are absent from this tree.
       · gate: none
       · stop rule: keep only if recall@10 rises more than the 2-pt K7 noise band and the in-document subset does not fall; drop inside the band; production index unchanged either way
+- [ ] **MEM-DECKER-CONFLICT-AND-CIRRUS-RRF-1** [non-inference] Prototype DecKER's masked-relation planning plus calibrated top-score/margin hybrid conflict detector (intake-4617/4667) and Cirrus-Search's 3-index weighted BM25 RRF (title/passage/full-page) over kb_rag.query with an offline multi-hop Wikipedia QA harness for MindDR (intake-4614), plus run an isolated offline EPYC DDR5 product-key top-k bandwidth microbench (intake-4619/4668, strictly research-only per CC-BY-NC-4.0 K3).
+      · done when: DecKER conflict detector, 3-index weighted BM25 RRF over kb_rag.query, offline multi-hop QA eval, and isolated research-only DDR5 product-key bandwidth microbench pass pytest and ruff.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0u.md` `research/deep-dives/intake-20261225-dec25/w0v.md` `research/deep-dives/intake-20261225-dec25/w1o.md`
+      · tier: sonnet
 
 ## Track: document-parser-table-bench
 

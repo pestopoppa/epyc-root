@@ -332,6 +332,12 @@ Historical notes for RTG-RETRAIN-1:
 
 ## Track: tri-role-coordinator-architecture
 
+### Backlog
+- [ ] **HARNESS-SWARMS4SCI-DISCRIMINATING-GATE-1** [non-inference] Enforce Swarms4Sci's discriminating-test verification gate (intake-4599) on proactive multi-agent delegation in epyc-orchestrator so peer claims cannot be adopted without an attached discriminating-test receipt and candidate/artifact SHA-256 digest, explicitly separating schema validity from substantive verification.
+      · done when: Delegation adoption gate rejects unverified/schema-only peer claims, accepts digest-bound discriminating-test receipts, and passes targeted unit and cascade-replay pytest/ruff.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0p.md`
+      · tier: sonnet
+
 ### Tri-Role Coordinator Architecture (Thinker / Worker / Verifier)
 - [ ] **TR-4.1** [inference] In `routing.py`, compose role with model selection: model-keyed affinity table (keyed by descriptor-v3 physical model, not role: three roles share one model) OR independent role+model softmax (per TR-1.3 decision). Scope (absorbs TR-4.2/4.3/4.4): RoleResult consumers honour the assigned role (planning / verification / execution templates); multi-turn sessions read the prior turn's role; a Verifier ACCEPT short-circuits further dispatch in the session. _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — The routing handoff records 9bb22915 and c07f1260 for guarded role/model composition; classifier retrain, regret ruling and TR-5.3 remain.)_
   - 2026-11-09 audit: STALE-PREMISE, rewritten above. The 'per-role model-affinity table' collapses on the 4-physical-model lineup (3 roles share one model); the classifier is OFF with a label set that includes retired `architect_coding`; the box is frozen on a metric that is tautological (see regret decision). Prerequisites: RTG-RETRAIN-1 and the regret ruling. If the operator picks option (a) on the regret decision, re-evaluate whether TR-4.* should be closed as superseded.

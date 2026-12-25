@@ -110,6 +110,10 @@
       · done when: Prefill Amdahl profile + offline recall/attention-mass replay receipts land; if Amdahl >=10% and recall passes gate, CPU+HIP prototype passes KLD and TTFT ABBA.
       · gate: none        · inputs: `research/deep-dives/intake-20261224-dec24/w0k.md` `research/deep-dives/intake-20261224-dec24/w1q.md`
       · tier: opus
+- [ ] **KERNEL-DS41F-PINNED-EXPERT-AB-1** [inference] Run a paired DeepSeek-V4.1-Flash hybrid ABBA (48T Nodes 2+3 + 2x MI210) testing Strata PR #11236's pinned host-resident MoE expert hypothesis (intake-4557) by removing GGML_CUDA_NO_PINNED=1 on our KEEP recipe while honoring ROCm's >=4 MiB SDMA transfer threshold vs CU-blit stalls, measuring prefill, decode, and NPS4 page locality.
+      · done when: Paired ABBA JSON receipt compares pinned vs unpinned host-resident DS41F experts on pp512/pp4096/tg128, SDMA vs CU-blit transfer stalls, and NPS4 memory locality with 0 logit drift.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0a.md`
+      · tier: opus
 
 ## Tasks
 

@@ -427,6 +427,14 @@
       · done when: Offline functional-calibration + direction-control receipts, KVTuner Pareto layer table, and blk.0.attn_k.bias guard unit test pass targeted pytest/ruff on CPU.
       · gate: none        · inputs: `research/deep-dives/intake-20261224-dec24/w0f.md` `research/deep-dives/intake-20261224-dec24/w1i.md`
       · tier: sonnet
+- [ ] **QUANT-FITQ2-ZEN5-DECODE-BENCH-1** [inference] Port FITQ 2.0's ~150-line Apache-2.0 C99 LUT-free 32-bit integer trellis decoder plus normative FORMAT.md §2.2 factored-centre epilogue (intake-4555/4625/4626) into a Zen 5 AVX-512 VNNI microbenchmark at ~3 bpw on 48T Nodes 2+3, verifying bit-exact parity against check_spec_20.py and comparing ops/weight and effective GB/s against Q4_K, IQ3_XS, and EXL3 (gating P14 Colab calibration).
+      · done when: Zen 5 AVX-512 VNNI FITQ 2.0 decoder passes bit-exact check_spec_20.py parity and records paired ~3 bpw throughput/bandwidth receipt vs Q4_K/IQ3_XS/EXL3 with GO/NO_GO verdict for P14.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0a.md` `research/deep-dives/intake-20261225-dec25/w1a.md`
+      · tier: opus
+- [ ] **QUANT-MERGE-GGUF-SR-STAY-AND-Q4K-CODEC-1** [non-inference] Adopt copy-preserving binary GGUF LoRA merging (merge-gguf frozen-scale SR vs SR-Stay paired oracle, intake-4564/4565) and Ablagent PR #5's Apache-2.0 bit-exact NumPy Q4_K super-block codec (intake-4606, fixing its 2 CodeRabbit bugs noted in K5) for master-weight-free Colab LoRA -> Q8_0/Q4_K_M export on EPYC CPU, plus add an Ablagent/DWMIP refusal-ablation pack detector enforcing eval-tower rule 4 (intake-4607).
+      · done when: Bit-exact Q4_K super-block round-trip tests (fixing both PR #5 bugs), paired SR vs SR-Stay GGUF merge oracle, and refusal-ablation detector pass targeted pytest and ruff on CPU.
+      · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0d.md` `research/deep-dives/intake-20261225-dec25/w0r.md`
+      · tier: sonnet
 
 ### iqk IQ-quant Enablement — shipped in v8, residual research active
   - [x] **C-L3-Q38FN — make Q38FN low-bit decode faster than the served UD-IQ4_XS at comparable quality (operator 2026-10-23).** Evidence: NEW-13 PASS (UD prefill → GSQ IQ3_XXS decode recovers 28% of the KLD gap, R 0.28 [0.25,0.32]), but GSQ IQ3_XXS teacher-forced decode is ~28% SLOWER (15.8-15.9 vs 21.9-22.6 tok/s on 0-95). Step 1 (no compute): profile why. Is IQ3_XXS on an iqk fast path for these shapes? NEW-10 recorded 12 decode-only iqk fallback tensors; Q2_0 ffn_down_exps also matter. Step 2: an experimental kernel branch (AutoKernel low-bit lane) targeting IQ3_XXS/Q2_0 decode on CPU. Step 3: re-run NEW-13 arm B speed + a quality gate vs UD at production prompt length. Weights: /mnt/raid0/llm/models/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/IQ3_XXS/ (kept).
@@ -600,3 +608,6 @@
 ### Research intake 2026-12-24 (`intake-20261224-dec24`) — M5 Type/FA Gate & K4 Evaluation Guardrails
 - **M5 (`intake-4537`, `4510`, `4519`):** Gate any new FP6 E3M2 ggml weight type on full-vocab KLD vs `Q6_K`/`Q8_0`, gate mixed `f16`-K/`q8_0`-V FlashAttention kernels on `KVQ-KEEPL0-FUNCAL-AND-KVTUNER-1` functional-calibration delta, and monitor `Muse-Glimmer-1.5` GSQ-RCO for the vision lane.
 - **K4 (`intake-4501`, `4510`, `4512`, `4514`, `4539`):** Cross-cutting review guardrails codified: (1) matched-read + swapped-state negative controls (`4501`), (2) question-agnostic context-before-question KV eviction (`4539`/`4512`), (3) separate iso-cap vs matched-retention accounting (`4512`), (4) KeepL0 diagnostic-vs-deployable policy split (`4510`), and (5) `MemAP-code` (`4514`) `NotImplementedError` skeleton status.
+
+### Research intake 2026-12-25 (`intake-20261225-dec25`) — M8 Research-Only Quant/Ablation Variants
+- **M8 (`intake-4564`, `4605`, `4607`):** Gate `Anisotropic Lattice` bilateral/CubeSR variants and `Ablagent` Tikhonov `H_b`-weighted runtime direction ablation behind `P7` (`QUANT-MERGE-GGUF-SR-STAY-AND-Q4K-CODEC-1`) baseline.

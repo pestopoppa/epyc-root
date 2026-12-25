@@ -288,6 +288,18 @@ is_benchmark_prompt_hash_line() {
   return 1
 }
 
+is_audio_clip_filename_line() {
+  # Public speech dataset clip filenames (e.g. FLEURS `6048950654071186425.wav`)
+  # carry 12-19 digit utterance IDs immediately followed by an audio extension.
+  # Strip ONLY those exact `<12-19 digits>.<audio-ext>` tokens and require zero
+  # remaining bare 12-19 digit runs (and no account/card/customer keywords).
+  local line="$1" stripped
+  echo "$line" | grep -iE '(^|[^a-z])(account|card|customer|iban|routing|ssn)([^a-z]|$)' >/dev/null && return 1
+  stripped="$(printf '%s\n' "$line" | command sed -E 's/\b[0-9]{12,19}\.(wav|flac|ogg|mp3)\b//gi')"
+  [[ "$stripped" != "$line" ]] || return 1
+  ! printf '%s\n' "$stripped" | command grep -E '\b[0-9]{12,19}\b' >/dev/null
+}
+
 is_autokernel_record_id_line() {
   # AutoKernel record identifiers are `<prefix>-<digits>[-<hex>]` with a closed
   # set of prefixes enforced by scripts/kernel_rnd/autokernel/schemas.py
@@ -618,6 +630,9 @@ scan_blob() {
         continue
       fi
       if is_autokernel_record_id_line "$fullline"; then
+        continue
+      fi
+      if is_audio_clip_filename_line "$fullline"; then
         continue
       fi
       if is_p5_generated_run_path_line "$path" "$fullline"; then
