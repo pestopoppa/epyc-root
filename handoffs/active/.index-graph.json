@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T18:54:25Z",
-  "head_sha": "bf794dd394aa620e64c7af36c169fcf7b12f6c40",
+  "generated_at": "2026-12-25T19:07:39Z",
+  "head_sha": "f17cc228d5f995f0939645fd0fd382cd6cd3b219",
   "inflow_summary": {
     "churn_48h": 255,
     "churn_7d": 349,
@@ -3047,15 +3047,15 @@
       "blocked_by": [
         "INF-70"
       ],
-      "closed": 19,
-      "dispatchable": 13,
+      "closed": 23,
+      "dispatchable": 9,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
-        "inference_gated": 2,
-        "operator_gated": 7
+        "inference_gated": 0,
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "amd-upstream-contribution.md",
@@ -3081,7 +3081,7 @@
         "followup_7d": 14,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 13,
+        "open_followup_backed": 9,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -3208,7 +3208,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
-      "open": 13,
+      "open": 9,
       "priority": 0.6786,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): A4 \u2014 native validation. Include standalone tests in `op_tests/`, using existing correctnes",
