@@ -3683,22 +3683,22 @@
       "closed_in_file": 72,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 7,
+        "churn_48h": 7,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 6,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 7,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 8,
+          "transferred_folded": 0
+        },
+        "closed_48h": 7,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3706,6 +3706,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "GDN-REPLAY-NP48-AUDIT-1",
+            "kind": "ticked",
+            "sha": "acfe3aa1bc96d3accf9e9e7d5092cdc9a8702cc8",
+            "text": "[inference] Audit our fork's existing opt-in architecture-gated GDN input-replay rollback at np=\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
