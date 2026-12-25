@@ -3040,17 +3040,17 @@
       "closed_in_file": 8,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 8,
+        "churn_48h": 9,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 5,
+          "removed_declined": 6,
           "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 5,
+          "removed_declined": 6,
           "ticked": 3,
           "transferred_folded": 0
         },
@@ -3063,6 +3063,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "POST1129-NUMA-TOPOLOGY",
+            "kind": "removed_declined",
+            "sha": "416ef7a048936f828bf95b2d481e7a69709b0390",
+            "text": "[inference] [decision-grade] Sweep CPU NUMA placement topologies (`96T --interleave=all` vs `96T\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3124,15 +3133,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "Design and land the MI210 eval-lane fleet (eval-only role bound to a GPU slot fleet); size -np f\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Apply full-trained-window -c across the lineup as one stack-change package (stack-change skill),\u2026",
             "window_48h": true
           }
         ],
