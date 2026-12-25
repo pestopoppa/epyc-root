@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-24",
-      "open": 50
+      "open": 49
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -431,7 +431,7 @@
         "closed_7d": 16,
         "followup_48h": 3,
         "followup_7d": 3,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 26,
         "open_intake_backed": 10,
@@ -562,7 +562,7 @@
             "title": "[non-inference] Add an observe-only AutoPilot wall-clock goodput/availability ledger joining mea\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -627,7 +627,7 @@
         "closed_7d": 4,
         "followup_48h": 7,
         "followup_7d": 7,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 20,
         "open_intake_backed": 4,
@@ -760,7 +760,7 @@
             "title": "[non-inference] Extend EVAL-OSW2-AUTOBENCH-MUTANT-GATES-1 with compositional HTTP/SSE transport \u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
@@ -933,7 +933,7 @@
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 9,
         "open_followup_backed": 1,
         "open_intake_backed": 1,
@@ -1043,7 +1043,7 @@
             "title": "[non-inference] Run a 0-CU offline audit over all autopilot_journal shards and existing CDOPD ex\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-23",
@@ -1055,7 +1055,7 @@
             "title": "[non-inference] Execute a 6-10 G4-h two-arm Colab Blackwell G4 pilot on >=200 all-fail single-tu\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
@@ -1625,7 +1625,7 @@
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 10,
         "open_intake_backed": 0,
@@ -1722,7 +1722,7 @@
             "title": "[non-inference] Author per-repo THIRD_PARTY_NOTICES.md across epyc-root, epyc-orchestrator, and \u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-23",
@@ -1731,7 +1731,7 @@
             "title": "[non-inference] Add a model-free real-TCP early-refusal (413 drain-before-close) and passthrough\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -1772,7 +1772,7 @@
         "closed_7d": 7,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 4,
         "open_followup_backed": 13,
         "open_intake_backed": 5,
@@ -1871,7 +1871,7 @@
             "title": "[non-inference] Add a contamination-audit extension for frozen benchmark manifests recording sco\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
@@ -1950,7 +1950,7 @@
         "closed_7d": 17,
         "followup_48h": 3,
         "followup_7d": 4,
-        "intake_48h": 5,
+        "intake_48h": 3,
         "intake_7d": 12,
         "open_followup_backed": 50,
         "open_intake_backed": 13,
@@ -2107,7 +2107,7 @@
             "title": "[non-inference] Evaluate pingdotgg/t3code (intake-2650) as a candidate user-facing harness over \u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-23",
@@ -2116,7 +2116,7 @@
             "title": "[non-inference] Repair run_shell early head-only truncation using full-output spill plus bounded\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2161,7 +2161,7 @@
         "closed_7d": 15,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 6,
         "open_followup_backed": 3,
         "open_intake_backed": 0,
@@ -2267,7 +2267,7 @@
             "title": "[inference] On the experimental v14 sprint branch (398afd2, never frozen v13.1), hand-port the U\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-20",
@@ -2555,7 +2555,7 @@
         "closed_7d": 17,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 5,
+        "intake_48h": 4,
         "intake_7d": 7,
         "open_followup_backed": 16,
         "open_intake_backed": 4,
@@ -2703,7 +2703,7 @@
             "title": "[inference] Add and execute a Qwen4 QSA n_kv block-boundary parity sweep across n_kv in {2047, 2\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2744,7 +2744,7 @@
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 18,
         "open_intake_backed": 6,
@@ -2843,7 +2843,7 @@
             "title": "[non-inference] Verify the :8090 EmbeddingGemma-2 input contract (768-dim vs 256-dim Matryoshka,\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-23",
@@ -2852,7 +2852,7 @@
             "title": "[non-inference] Implement a default-OFF verified-command event adapter and bounded fresh-session\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
@@ -2900,8 +2900,8 @@
     "model-evaluation-queue.md": {
       "archived_closed": 134,
       "blocked": 0,
-      "closed": 188,
-      "closed_in_file": 54,
+      "closed": 189,
+      "closed_in_file": 55,
       "guarded": 0,
       "inflow": {
         "churn_48h": 22,
@@ -2924,7 +2924,7 @@
         "followup_7d": 7,
         "intake_48h": 2,
         "intake_7d": 6,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -3109,7 +3109,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 9,
+      "open": 8,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3500,7 +3500,7 @@
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 10,
         "open_intake_backed": 2,
@@ -3560,7 +3560,7 @@
             "title": "[non-inference] Specify and test the trial evidence boundary for t3code-driven sessions: export \u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-20",
@@ -3615,7 +3615,7 @@
         "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 9,
         "open_followup_backed": 29,
         "open_intake_backed": 12,
@@ -3746,7 +3746,7 @@
             "title": "[non-inference] Extend the Path 3 ROUTE-ACT-PROBE-DEADEND-SCREEN-1 label schema and pre-screen f\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
@@ -3986,7 +3986,7 @@
         "closed_7d": 9,
         "followup_48h": 3,
         "followup_7d": 3,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 4,
         "open_followup_backed": 21,
         "open_intake_backed": 11,
@@ -4101,7 +4101,7 @@
             "title": "[non-inference] Add a zero-action deterministic grammar/accessibility-tree fast-path arm, a rout\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-18",
@@ -4162,29 +4162,38 @@
       "closed_in_file": 28,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 6,
+        "churn_48h": 7,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 3,
+        "closed_48h": 4,
+        "closed_7d": 4,
         "followup_48h": 3,
         "followup_7d": 3,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 10,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "99535154f6f4c2233eb4ff1ccdabaff493d39355",
+            "text": "SSU-F16 \u2014 build the architect_critic CRITIC-SUITE instrument and run it on Qwen3.8-Flash-Next. [\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -4277,11 +4286,11 @@
             "title": "[non-inference] Replace root LICENSE with verbatim MITNC-1.0 text (SPDX LicenseRef-MITNC-1.0, pr\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "open": 11,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
