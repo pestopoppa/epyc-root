@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 93
+      "open": 92
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1866,22 +1866,22 @@
       "closed_in_file": 107,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 18,
+        "churn_48h": 10,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 14,
+        "closed_48h": 7,
+        "closed_7d": 15,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 3,
@@ -1889,6 +1889,15 @@
         "open_followup_backed": 49,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "HARNESS-ADAPTER-QWEN4-OWN-RL-EXPLORE-1",
+            "kind": "ticked",
+            "sha": "e7655759383fc5b2d96445557afeb7aea4c2ce75",
+            "text": "[inference] Scope an own-harness Qwen4-35B-A3B RL adapter run (QLoRA, PLE on host, the pilot's s\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1950,15 +1959,6 @@
             "kind": "ticked",
             "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
             "text": "[non-inference] Add a 20-conversation golden prompt-render diff comparing DeepSeek-V4.1-Flash-12\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "UFH-ANTHROPIC-MESSAGES-INGRESS-1",
-            "kind": "ticked",
-            "sha": "6cc8b3e820c52690372aca58ca9efccd63c0c184",
-            "text": "[non-inference] Add a default-OFF Anthropic Messages ingress (POST /v1/messages and POST /v1/mes\u2026",
             "window_48h": true
           }
         ],
@@ -2459,17 +2459,17 @@
       "closed_in_file": 42,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 19,
+        "churn_48h": 11,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 2,
           "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 3,
           "ticked": 17,
           "transferred_folded": 0
         },
@@ -2482,6 +2482,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "e7655759383fc5b2d96445557afeb7aea4c2ce75",
+            "text": "DS-F1 \u2014 KVCOMM feasibility fork [inference]: after [attention-matching-kv-compaction.md](long-co\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2543,15 +2552,6 @@
             "kind": "ticked",
             "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
             "text": "YARN-1M \u2014 research: what fits 1M, and how the hybrid recurrent layers behave past 262K (in fligh\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "S9 orchestrator auto-trigger [non-inference]: blocked until S8 produces stable role profiles. Wi\u2026",
             "window_48h": true
           }
         ],
@@ -2817,22 +2817,22 @@
       "closed_in_file": 57,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 24,
-        "churn_7d": 34,
+        "churn_48h": 25,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 21,
+        "closed_48h": 15,
+        "closed_7d": 22,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
@@ -2840,6 +2840,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "e7655759383fc5b2d96445557afeb7aea4c2ce75",
+            "text": "[inference] Phase 3: full delta-mem GGML op + cross-session persistent bank (gated on Phase 2)",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2901,15 +2910,6 @@
             "kind": "ticked",
             "sha": "6e3b51965a26c02680f7e4dbc500d8f02fe1cd57",
             "text": "[inference] Add unedited stock-weight AtomicChat/Muse-Glimmer-1.5-30B-GGUF (intake-4450; standar\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "MODEL-GLIMMER15-30B-V14-PORT-AND-EVAL-1",
-            "kind": "ticked",
-            "sha": "6e3b51965a26c02680f7e4dbc500d8f02fe1cd57",
-            "text": "[inference] Phase A: forward-port llama.cpp #26841 (muse_glimmer text, target NORM vs drafter NE\u2026",
             "window_48h": true
           }
         ],
@@ -3036,8 +3036,8 @@
     "numa-placement-and-contention.md": {
       "archived_closed": 248,
       "blocked": 0,
-      "closed": 255,
-      "closed_in_file": 7,
+      "closed": 256,
+      "closed_in_file": 8,
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
@@ -3060,7 +3060,7 @@
         "followup_7d": 5,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -3199,7 +3199,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 5,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
