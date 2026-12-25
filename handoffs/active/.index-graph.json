@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T10:52:54Z",
-  "head_sha": "a3f7f401e1229cc295d369dfb2ac7ab11772d076",
+  "generated_at": "2026-12-25T11:29:09Z",
+  "head_sha": "3660b635e1975e9622b48d263561ffbd73dd9f79",
   "inflow_summary": {
-    "churn_48h": 227,
-    "churn_7d": 318,
+    "churn_48h": 228,
+    "churn_7d": 319,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 70,
-      "ticked": 157,
+      "ticked": 158,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 222,
+      "ticked": 223,
       "transferred_folded": 0
     },
-    "closed_48h": 157,
-    "closed_7d": 222,
+    "closed_48h": 158,
+    "closed_7d": 223,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 25,
@@ -235,8 +235,8 @@
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 5,
-        "operator_gated": 1
+        "inference_gated": 4,
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "model-evaluation-queue.md",
@@ -2539,22 +2539,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 11,
+        "churn_48h": 10,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 11,
+        "closed_48h": 10,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2562,6 +2562,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QUANT-RCO-PRIOR-AND-Q38FN-CODER-1",
+            "kind": "ticked",
+            "sha": "3660b635e1975e9622b48d263561ffbd73dd9f79",
+            "text": "[inference] Record the cross-model RCO tensor-allocation priors from DS41F (intake-4500) and GLM\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2623,15 +2632,6 @@
             "kind": "ticked",
             "sha": "02bee8b59d5ac98a2ce2412bcf064035c667259f",
             "text": "EXL3-6c7 \u2014 executor performance items [non-inference] (before or driven by the c5 profile): fold\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "T3 \u2014 Port only if T2 wins. Gate: IQ4_KT must reach \u226595% of Q4_K_M tg128 under the canonical prot\u2026",
             "window_48h": true
           }
         ],
