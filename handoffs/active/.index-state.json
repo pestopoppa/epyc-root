@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 96
+      "open": 95
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -204,8 +204,8 @@
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
-      "closed": 224,
-      "closed_in_file": 71,
+      "closed": 225,
+      "closed_in_file": 72,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -229,7 +229,7 @@
         "intake_48h": 6,
         "intake_7d": 6,
         "open_followup_backed": 8,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -342,7 +342,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 10,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4066,22 +4066,22 @@
       "closed_in_file": 43,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 16,
+        "churn_48h": 16,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 12,
+        "closed_48h": 13,
+        "closed_7d": 13,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -4089,6 +4089,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "774bfe5812f898544df0e62ef390aa79ee22732a",
+            "text": "CS-8.STT7 \u2014 predictions-only benchmark-fitting screen and rank-delta signal for the STT arms (En\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4150,15 +4159,6 @@
             "kind": "ticked",
             "sha": "846172020275eda9ad78272992703412cca8a6ed",
             "text": "CS-8.RT1 \u2014 /v1/realtime first-output latency and turn contract on EPYC and MI210 (intake-2579#re\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4438f5c25fb18097b29b375bdbc2e3d6bee28743",
-            "text": "CS-52 \u2014 cap or lazily create the idle CPU pool on the GPU path. [inference] [too-big: frozen spe\u2026",
             "window_48h": true
           }
         ],

@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T15:39:09Z",
-  "head_sha": "e9406fa545383634990a478d3355630ee9fee7f6",
+  "generated_at": "2026-12-25T15:47:12Z",
+  "head_sha": "774bfe5812f898544df0e62ef390aa79ee22732a",
   "inflow_summary": {
-    "churn_48h": 254,
-    "churn_7d": 344,
+    "churn_48h": 255,
+    "churn_7d": 345,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 72,
-      "ticked": 182,
+      "ticked": 183,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 246,
+      "ticked": 247,
       "transferred_folded": 0
     },
-    "closed_48h": 182,
-    "closed_7d": 246,
+    "closed_48h": 183,
+    "closed_7d": 247,
     "followup_48h": 61,
     "followup_7d": 64,
     "intake_48h": 53,
@@ -2394,22 +2394,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 16,
+        "churn_48h": 16,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 12,
+        "closed_48h": 13,
+        "closed_7d": 13,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -2417,6 +2417,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "774bfe5812f898544df0e62ef390aa79ee22732a",
+            "text": "CS-8.STT7 \u2014 predictions-only benchmark-fitting screen and rank-delta signal for the STT arms (En\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2478,15 +2487,6 @@
             "kind": "ticked",
             "sha": "846172020275eda9ad78272992703412cca8a6ed",
             "text": "CS-8.RT1 \u2014 /v1/realtime first-output latency and turn contract on EPYC and MI210 (intake-2579#re\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4438f5c25fb18097b29b375bdbc2e3d6bee28743",
-            "text": "CS-52 \u2014 cap or lazily create the idle CPU pool on the GPU path. [inference] [too-big: frozen spe\u2026",
             "window_48h": true
           }
         ],
@@ -2804,15 +2804,15 @@
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 224,
-      "closed_in_file": 71,
-      "dispatchable": 10,
+      "closed": 225,
+      "closed_in_file": 72,
+      "dispatchable": 9,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 7,
+        "inference_gated": 6,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -2840,7 +2840,7 @@
         "intake_48h": 6,
         "intake_7d": 6,
         "open_followup_backed": 8,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2954,7 +2954,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 10,
+      "open": 9,
       "priority": 0.1786,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture hal",
