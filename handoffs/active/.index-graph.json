@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T07:04:27Z",
-  "head_sha": "62fbb7a963204dea42dcba016436d19f564e3f0a",
+  "generated_at": "2026-12-25T07:28:52Z",
+  "head_sha": "535c6aa2ac7e4a2104978b684e4622e9bd0e9188",
   "inflow_summary": {
-    "churn_48h": 221,
-    "churn_7d": 311,
+    "churn_48h": 222,
+    "churn_7d": 312,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 150,
+      "ticked": 151,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 215,
+      "ticked": 216,
       "transferred_folded": 0
     },
-    "closed_48h": 150,
-    "closed_7d": 215,
+    "closed_48h": 151,
+    "closed_7d": 216,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -227,15 +227,15 @@
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 184,
-      "closed_in_file": 50,
-      "dispatchable": 13,
+      "closed": 185,
+      "closed_in_file": 51,
+      "dispatchable": 12,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 9,
+        "inference_gated": 8,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -262,7 +262,7 @@
         "followup_7d": 7,
         "intake_48h": 2,
         "intake_7d": 6,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -448,7 +448,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 13,
+      "open": 12,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -2352,7 +2352,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -2371,22 +2371,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 6,
+        "churn_48h": 7,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 2,
+        "closed_48h": 3,
+        "closed_7d": 3,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -2394,6 +2394,15 @@
         "open_followup_backed": 24,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "VLM-TWINPRUNE-EVAL-AND-QVID-1",
+            "kind": "ticked",
+            "sha": "535c6aa2ac7e4a2104978b684e4622e9bd0e9188",
+            "text": "[inference] Land TwinPrune's paired full-sequence VLM KV-eviction evaluation protocol (no-evicti\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2524,7 +2533,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
       "open": 38,
       "priority": 0.8571,

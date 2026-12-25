@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-24",
-      "open": 54
+      "open": 53
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -2900,8 +2900,8 @@
     "model-evaluation-queue.md": {
       "archived_closed": 134,
       "blocked": 0,
-      "closed": 184,
-      "closed_in_file": 50,
+      "closed": 185,
+      "closed_in_file": 51,
       "guarded": 0,
       "inflow": {
         "churn_48h": 18,
@@ -2924,7 +2924,7 @@
         "followup_7d": 7,
         "intake_48h": 2,
         "intake_7d": 6,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -3109,7 +3109,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 13,
+      "open": 12,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3959,22 +3959,22 @@
       "closed_in_file": 33,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 6,
+        "churn_48h": 7,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 2,
+        "closed_48h": 3,
+        "closed_7d": 3,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -3982,6 +3982,15 @@
         "open_followup_backed": 24,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "VLM-TWINPRUNE-EVAL-AND-QVID-1",
+            "kind": "ticked",
+            "sha": "535c6aa2ac7e4a2104978b684e4622e9bd0e9188",
+            "text": "[inference] Land TwinPrune's paired full-sequence VLM KV-eviction evaluation protocol (no-evicti\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -4112,7 +4121,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "open": 36,
       "owner_index": "inference-research-index.md",
       "prune": {
