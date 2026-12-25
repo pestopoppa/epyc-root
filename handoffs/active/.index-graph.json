@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T13:06:32Z",
-  "head_sha": "ad14b0581ffa2b425c96a6f69167dea0d9058677",
+  "generated_at": "2026-12-25T13:07:51Z",
+  "head_sha": "a3c2ea005385e7cac76d7cad57cf17a4bc9a167f",
   "inflow_summary": {
-    "churn_48h": 246,
-    "churn_7d": 336,
+    "churn_48h": 247,
+    "churn_7d": 337,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 72,
-      "ticked": 174,
+      "ticked": 175,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 238,
+      "ticked": 239,
       "transferred_folded": 0
     },
-    "closed_48h": 174,
-    "closed_7d": 238,
+    "closed_48h": 175,
+    "closed_7d": 239,
     "followup_48h": 60,
     "followup_7d": 63,
     "intake_48h": 53,
@@ -2815,22 +2815,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 4,
+        "churn_48h": 5,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 4,
+        "closed_48h": 5,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -2838,6 +2838,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "KERNEL-MMID-ADAPTIVE-WAVES-LDS-1",
+            "kind": "ticked",
+            "sha": "a3c2ea005385e7cac76d7cad57cf17a4bc9a167f",
+            "text": "[inference] Prototype BitsEvolve/Harmony post-routing device-side distinct-expert-count branchin\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
