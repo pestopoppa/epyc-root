@@ -276,13 +276,13 @@ def test_compile_expands_matrix_from_manifest(manifest, catalog):
 
 
 def test_cli_check_and_dry_run_do_not_write(manifest, sites):
-    import os
     import subprocess
     root, web = sites
     watched = [web / name for name in ('styles.css', 'index.html', 'data/catalog.json')]
     watched += [root / 'dashboard/static/amd-ai-lab/data/catalog.json']
     before = {p: p.read_bytes() for p in watched}
-    base = ['nice', '-n', '19', 'taskset', '-c', '16-23', sys.executable,
+    base = ['nice', '-n', '19', 'taskset', '-c',
+            os.environ.get("WEB_RELEASE_TASKSET_CPUS", "22-23"), sys.executable,
             str(ROOT / 'scripts/dashboard/compile_web_catalog.py'),
             '--manifest', str(ROOT / 'data/web_release_manifest.yaml'),
             '--eir-repo', str(EIR), '--catalog', str(web / 'data/catalog.json')]

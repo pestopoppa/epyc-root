@@ -64,7 +64,21 @@ def validate_catalog(catalog, manifest, eir_repo, baseline=None):
                     check_no_unexplained_regression(old_variants[variant['id']], variant, reason)
 
 
-def verify_release(manifest, web_dir, root_dir, eir_repo, baseline=None):
+def _resolve_taskset_cpus(cli_override: str | None = None) -> str:
+    cpus = cli_override if cli_override is not None else os.environ.get(
+        'WEB_RELEASE_TASKSET_CPUS', '22-23'
+    )
+    if not re.fullmatch(r'[0-9]+(?:-[0-9]+)?(?:,[0-9]+(?:-[0-9]+)?)*', cpus):
+        raise ValueError(f'Invalid taskset CPU list: {cpus!r}')
+    for entry in cpus.split(','):
+        start, _, end = entry.partition('-')
+        if not 22 <= int(start) <= int(end or start) <= 47:
+            raise ValueError(f'Taskset CPUs must be ordered within 22-47: {entry!r}')
+    return cpus
+
+
+def verify_release(manifest, web_dir, root_dir, eir_repo, baseline=None, *, taskset_cpus=None):
+    cpus = _resolve_taskset_cpus(taskset_cpus)
     web_dir, root_dir = Path(web_dir), Path(root_dir)
     snapshot = root_dir / 'dashboard/static/amd-ai-lab'
     web_bytes = (web_dir / 'data/catalog.json').read_bytes()
@@ -80,7 +94,7 @@ def verify_release(manifest, web_dir, root_dir, eir_repo, baseline=None):
             require(not forbidden.search(text), f'G1 forbidden prior-release token: {directory / name}')
             require(not duplicate.search(text), f'G1 duplicate parenthetical: {directory / name}')
         # Also pin child processes when invoked outside the standard pinned shell.
-        subprocess.run(['nice', '-n', '19', 'taskset', '-c', '72-79',
+        subprocess.run(['nice', '-n', '19', 'taskset', '-c', cpus,
                         'node', '--check', str(directory / 'app.js')],
                        env={**os.environ, 'HIP_VISIBLE_DEVICES': '-1'}, check=True,
                        capture_output=True, text=True)
@@ -109,10 +123,14 @@ def main():
     parser.add_argument('--root-dir', type=Path, default=ROOT)
     parser.add_argument('--eir-repo', type=Path, required=True)
     parser.add_argument('--baseline-catalog', type=Path)
+    parser.add_argument('--taskset-cpus', help='CPU list within 22-47 (default: WEB_RELEASE_TASKSET_CPUS or 22-23)')
     args = parser.parse_args()
     try:
         baseline = json.loads(args.baseline_catalog.read_text()) if args.baseline_catalog else None
-        messages = verify_release(load_manifest(args.manifest), args.web_dir, args.root_dir, args.eir_repo, baseline)
+        messages = verify_release(
+            load_manifest(args.manifest), args.web_dir, args.root_dir, args.eir_repo, baseline,
+            taskset_cpus=args.taskset_cpus,
+        )
         print('\n'.join(messages))
         print('PASS: web release ready for publication')
         return 0

@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T12:41:14Z",
-  "head_sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
+  "generated_at": "2026-12-25T12:46:26Z",
+  "head_sha": "2f6d3f8ba0eb87491941aad9a62f2bd9634da4e0",
   "inflow_summary": {
-    "churn_48h": 244,
-    "churn_7d": 334,
+    "churn_48h": 245,
+    "churn_7d": 335,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 72,
-      "ticked": 172,
+      "ticked": 173,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 236,
+      "ticked": 237,
       "transferred_folded": 0
     },
-    "closed_48h": 172,
-    "closed_7d": 236,
+    "closed_48h": 173,
+    "closed_7d": 237,
     "followup_48h": 60,
     "followup_7d": 63,
     "intake_48h": 53,
@@ -2199,22 +2199,22 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 10,
+        "churn_48h": 10,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 9,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 10,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 11,
+          "transferred_folded": 0
+        },
+        "closed_48h": 10,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2222,6 +2222,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "KERNEL-DS41F-PINNED-EXPERT-AB-1",
+            "kind": "ticked",
+            "sha": "2f6d3f8ba0eb87491941aad9a62f2bd9634da4e0",
+            "text": "[inference] Run a paired DeepSeek-V4.1-Flash hybrid ABBA (48T Nodes 2+3 + 2x MI210) testing Stra\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2283,15 +2292,6 @@
             "kind": "ticked",
             "sha": "84d05127772f7fc902aa091eed3f0f86216b74fb",
             "text": "[inference] Profile LIGHTNING_INDEXER + TOP_K (+ candidate get_rows) share of DeepSeek-V4.1-Flas\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "DS41-W-57",
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "DS41-T7 \u2014 GPU (MI210) path. The 483 GiB model cannot be VRAM-resident, so scope what can",
             "window_48h": true
           }
         ],
