@@ -28,13 +28,13 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 178
+      "open": 177
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 68
+      "open": 65
     }
   },
   "duplicates": {},
@@ -208,22 +208,22 @@
       "closed_in_file": 69,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 2,
+        "churn_48h": 3,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 2,
+        "closed_48h": 3,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -231,6 +231,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "AK-NOCOMPILER-CERT-AND-FP64-ORACLE-1",
+            "kind": "ticked",
+            "sha": "62d90220911bcee2a86b0dc07e1ec7bef5f02885",
+            "text": "[non-inference] Harden the AutoKernel correctness and keep-gate harness using NoCompiler's contr\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1935,8 +1944,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 387,
-      "closed_in_file": 107,
+      "closed": 390,
+      "closed_in_file": 110,
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
@@ -1960,7 +1969,7 @@
         "intake_48h": 6,
         "intake_7d": 12,
         "open_followup_backed": 49,
-        "open_intake_backed": 16,
+        "open_intake_backed": 13,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2136,7 +2145,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 64,
+      "open": 61,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3326,22 +3335,22 @@
       "closed_in_file": 76,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 12,
+        "churn_48h": 11,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 12,
+        "closed_48h": 11,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -3349,6 +3358,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QUANT-MERGE-GGUF-SR-STAY-AND-Q4K-CODEC-1",
+            "kind": "ticked",
+            "sha": "62d90220911bcee2a86b0dc07e1ec7bef5f02885",
+            "text": "[non-inference] Adopt copy-preserving binary GGUF LoRA merging (merge-gguf frozen-scale SR vs SR\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3410,15 +3428,6 @@
             "kind": "ticked",
             "sha": "558297f8eaaba258f91e6a0e398f4b093d8d96a1",
             "text": "[inference] Run our own KLD comparator (vs BF16 with alternating A/A floor) for the **MTP-capabl\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "02bee8b59d5ac98a2ce2412bcf064035c667259f",
-            "text": "EXL3-6c7 \u2014 executor performance items [non-inference] (before or driven by the c5 profile): fold\u2026",
             "window_48h": true
           }
         ],
@@ -3616,8 +3625,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 226,
-      "closed_in_file": 41,
+      "closed": 227,
+      "closed_in_file": 42,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -3641,7 +3650,7 @@
         "intake_48h": 3,
         "intake_7d": 9,
         "open_followup_backed": 29,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3796,7 +3805,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 42,
+      "open": 41,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3814,22 +3823,22 @@
       "closed_in_file": 85,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 19,
-        "churn_7d": 20,
+        "churn_48h": 20,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 19,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 19,
-        "closed_7d": 20,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 21,
+          "transferred_folded": 0
+        },
+        "closed_48h": 20,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -3837,6 +3846,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "SPEC-DFLY21-SHARED-KV-INDEX-DESIGN-1",
+            "kind": "ticked",
+            "sha": "62d90220911bcee2a86b0dc07e1ec7bef5f02885",
+            "text": "[non-inference] Author and unit-test a zero-extra-KV shared sparse-KV + selected-index drafter o\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3898,15 +3916,6 @@
             "kind": "ticked",
             "sha": "79b0d0f40b049839d515593a0b4a51df82a3fa0f",
             "text": "[inference] Prototype a device-resident compact DFlash2 draft-only vocabulary head (inspired by \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "DF2-DRAFT-SHARED-COMPUTE-BUF-1",
-            "kind": "ticked",
-            "sha": "d20a1dd270c326c15b5fb19d014a3292be5e4950",
-            "text": "[inference] On the next v14 rebase, adopt upstream llama.cpp PR #34202 (`d316259`) child-schedul\u2026",
             "window_48h": true
           }
         ],

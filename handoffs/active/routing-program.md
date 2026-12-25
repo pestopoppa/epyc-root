@@ -333,7 +333,7 @@ Historical notes for RTG-RETRAIN-1:
 ## Track: tri-role-coordinator-architecture
 
 ### Backlog
-- [ ] **HARNESS-SWARMS4SCI-DISCRIMINATING-GATE-1** [non-inference] Enforce Swarms4Sci's discriminating-test verification gate (intake-4599) on proactive multi-agent delegation in epyc-orchestrator so peer claims cannot be adopted without an attached discriminating-test receipt and candidate/artifact SHA-256 digest, explicitly separating schema validity from substantive verification.
+- [x] **HARNESS-SWARMS4SCI-DISCRIMINATING-GATE-1** [non-inference] Enforce Swarms4Sci's discriminating-test verification gate (intake-4599) on proactive multi-agent delegation in epyc-orchestrator so peer claims cannot be adopted without an attached discriminating-test receipt and candidate/artifact SHA-256 digest, explicitly separating schema validity from substantive verification. ✅ 2026-12-25 CLOSED (`epyc-orchestrator@50e34f8bb`): `src/proactive_delegation/worker_msg_evidence_audit.py` typed `PeerVerificationReceipt` + opt-in `Swarms4SciDiscriminatingGate` requiring passing discriminating test + matching candidate artifact SHA-256 (separate from JSON schema validity); `n=4` & `n=8` swarm cascade tests confirm blind peer error propagation blocked (`23/23` `test_swarms4sci_discriminating_gate.py` + `test_worker_msg_evidence_audit.py` PASS, `0` ruff). [no-belief: build/landing]
       · done when: Delegation adoption gate rejects unverified/schema-only peer claims, accepts digest-bound discriminating-test receipts, and passes targeted unit and cascade-replay pytest/ruff.
       · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0p.md`
       · tier: sonnet
