@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T10:09:36Z",
-  "head_sha": "99535154f6f4c2233eb4ff1ccdabaff493d39355",
+  "generated_at": "2026-12-25T10:17:24Z",
+  "head_sha": "ef36cd96630da01c35112ce0cdd45a481663cb9f",
   "inflow_summary": {
-    "churn_48h": 236,
-    "churn_7d": 326,
+    "churn_48h": 226,
+    "churn_7d": 327,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 71,
-      "ticked": 165,
+      "removed_declined": 70,
+      "ticked": 156,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 230,
+      "ticked": 231,
       "transferred_folded": 0
     },
-    "closed_48h": 165,
-    "closed_7d": 230,
+    "closed_48h": 156,
+    "closed_7d": 231,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 25,
@@ -242,22 +242,22 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 22,
-        "churn_7d": 33,
+        "churn_48h": 23,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 20,
+        "closed_48h": 13,
+        "closed_7d": 21,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
@@ -265,6 +265,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "ef36cd96630da01c35112ce0cdd45a481663cb9f",
+            "text": "EVL-EVALPERF \u2014 Run EvalPerf against our local endpoint [inference] \u2014 lowest friction in the clus\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -326,15 +335,6 @@
             "kind": "removed_declined",
             "sha": "a1404e61d7936f3762f7e23c888bc540985659c0",
             "text": "ERNIE-ROCM-NEXT \u2014 prepare the next \u22651024\u00b2 white-output hypothesis outside the DiT linears [opera\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0741721fee598fde407d9f8fe1236aab6526cc13",
-            "text": "[non-inference] Add the intake-537 open-source-hardened RLM system prompt (tuned on Minimax-M2.7\u2026",
             "window_48h": true
           }
         ],
@@ -487,12 +487,12 @@
       "handoff": "benchmark-suites.md",
       "id": "EVL-08",
       "inflow": {
-        "churn_48h": 9,
+        "churn_48h": 8,
         "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -501,7 +501,7 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 4,
         "followup_48h": 7,
         "followup_7d": 7,
@@ -696,12 +696,12 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -710,7 +710,7 @@
           "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -744,7 +744,7 @@
             "kind": "ticked",
             "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
             "text": "[non-inference] Implement a default-OFF verified-command event adapter and bounded fresh-session\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-22",
@@ -892,12 +892,12 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -906,7 +906,7 @@
           "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 7,
         "followup_48h": 1,
         "followup_7d": 1,
@@ -976,7 +976,7 @@
             "kind": "ticked",
             "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
             "text": "[non-inference] Add a contamination-audit extension for frozen benchmark manifests recording sco\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
@@ -2166,15 +2166,15 @@
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 240,
-      "closed_in_file": 128,
-      "dispatchable": 6,
+      "closed": 241,
+      "closed_in_file": 129,
+      "dispatchable": 5,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -2202,7 +2202,7 @@
         "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2331,7 +2331,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 6,
+      "open": 5,
       "priority": 0.75,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): DS41-W8b \u2014 in-place / mmap-friendly MXFP4 CPU repack (non-AK engineering). The repack copi",
@@ -2372,11 +2372,11 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 4,
+          "removed_declined": 3,
           "ticked": 9,
           "transferred_folded": 0
         },
@@ -3458,12 +3458,12 @@
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3472,7 +3472,7 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3506,7 +3506,7 @@
             "kind": "ticked",
             "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
             "text": "[non-inference] Specify and test the trial evidence boundary for t3code-driven sessions: export \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
@@ -3594,12 +3594,12 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 20,
+        "churn_48h": 19,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3608,7 +3608,7 @@
           "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
+        "closed_48h": 13,
         "closed_7d": 16,
         "followup_48h": 3,
         "followup_7d": 3,
@@ -4008,12 +4008,12 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 10,
+        "churn_48h": 9,
         "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4022,7 +4022,7 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 7,
         "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 2,
@@ -4367,12 +4367,12 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 5,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4381,7 +4381,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 5,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -4442,7 +4442,7 @@
             "kind": "ticked",
             "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
             "text": "[non-inference] Author per-repo THIRD_PARTY_NOTICES.md across epyc-root, epyc-orchestrator, and \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-23",
@@ -4451,7 +4451,7 @@
             "kind": "ticked",
             "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
             "text": "[non-inference] Add a model-free real-TCP early-refusal (413 drain-before-close) and passthrough\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
@@ -4605,12 +4605,12 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4619,7 +4619,7 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 4,
         "followup_48h": 3,
         "followup_7d": 3,
@@ -4689,7 +4689,7 @@
             "kind": "ticked",
             "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
             "text": "[non-inference] Replace root LICENSE with verbatim MITNC-1.0 text (SPDX LicenseRef-MITNC-1.0, pr\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4947,12 +4947,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 10,
+        "churn_48h": 9,
         "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4961,7 +4961,7 @@
           "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 17,
         "followup_48h": 3,
         "followup_7d": 4,
