@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T19:29:41Z",
-  "head_sha": "bac1fd2490fdc7cca27c16e3a24fbabd18b8d30b",
+  "generated_at": "2026-12-25T19:30:59Z",
+  "head_sha": "eb984a47e126e09a69b68dbcbace9b9ae7091e77",
   "inflow_summary": {
     "churn_48h": 261,
     "churn_7d": 355,
@@ -1582,15 +1582,15 @@
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 182,
-      "closed_in_file": 44,
-      "dispatchable": 17,
+      "closed": 184,
+      "closed_in_file": 46,
+      "dispatchable": 15,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 9,
-        "inference_gated": 4,
+        "dep_blocked": 8,
+        "inference_gated": 3,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -1617,7 +1617,7 @@
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 6,
-        "open_followup_backed": 15,
+        "open_followup_backed": 13,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1769,7 +1769,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 17,
+      "open": 15,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",

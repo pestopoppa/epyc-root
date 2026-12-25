@@ -392,6 +392,7 @@
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The pinned IFBench corpus is acquired, sized, wired to the scorer, and the representative generation arm is reported.
+  - 2026-12-25 S3 offline corpus acquisition & scorer wiring (`epyc-orchestrator@f52dab14b`): acquired official `allenai/IFBench` (`36e538d6c7fd`, Apache-2.0 code / ODC-BY data) to `/mnt/raid0/llm/cache/ifbench/` (`8.8 MiB` repo; `data/IFBench_test.jsonl` = `421,499 B`, verified exact SHA-256 `d2ada7da94a38cfe406351614c4e686846ed2da6d1b339db95fa5ead19554a4a`, `300` prompts / `344` constraint instances / `58` distinct constraint IDs; receipt `/mnt/raid0/llm/tmp/cj6a_ifbench_receipt.json`). Landed `scripts/benchmark/ifbench_scorer_adapter.py` + `tests/unit/test_cj6a_ifbench_corpus_and_scorer.py` (`9` passed, `1` skipped pending `IFBench/requirements.txt` in isolated venv, `0` ruff). Box stays `[ ]` pending the 300-prompt generation wiring arm [inference].
 - [ ] **CJ-6e. Record the noise floor BEFORE wiring, not after the first false alarm.** [inference] At n=300: one
       item = 0.33pp; single-arm 95% CI ≈ ±5.6pp; **unpaired cross-arm ≈ ±8.0pp**. Score **PAIRED** on
       the same 300 prompts via `scripts/autopilot/paired_stats.py` (McNemar already unified in
