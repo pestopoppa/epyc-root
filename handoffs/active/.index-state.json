@@ -3848,22 +3848,22 @@
       "closed_in_file": 48,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 21,
+        "churn_48h": 17,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 18,
+        "closed_48h": 15,
+        "closed_7d": 19,
         "followup_48h": 4,
         "followup_7d": 4,
         "intake_48h": 3,
@@ -3871,6 +3871,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "V141-ROUTE-MOER-FEATURES",
+            "kind": "ticked",
+            "sha": "e448430f4a9ebe67d717a94e36bfd8b877674470",
+            "text": "[non-inference] Wire prefill MoER features into router shadow ingestion using `ROUTE-MOER-SHADOW\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3932,15 +3941,6 @@
             "kind": "ticked",
             "sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
             "text": "[non-inference] Enforce Swarms4Sci's discriminating-test verification gate (intake-4599) on proa\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "ROUTE-MOER-SHADOW-1",
-            "kind": "ticked",
-            "sha": "dac80f7691990fe6128db5f1c005bf60256e574b",
-            "text": "[inference] Prototype a read-only experimental callback capturing aggregated Qwen4-35B-A3B inter\u2026",
             "window_48h": true
           }
         ],
