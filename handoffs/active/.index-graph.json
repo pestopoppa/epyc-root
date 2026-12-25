@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T01:36:54Z",
-  "head_sha": "4d7c336768be5bbf09f947e763a8a14926e79d2a",
+  "generated_at": "2026-12-25T01:40:16Z",
+  "head_sha": "796fa8fdd7e936bef16ec69c4983bc52913b9509",
   "inflow_summary": {
-    "churn_48h": 186,
-    "churn_7d": 276,
+    "churn_48h": 187,
+    "churn_7d": 277,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 115,
+      "ticked": 116,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 180,
+      "ticked": 181,
       "transferred_folded": 0
     },
-    "closed_48h": 115,
-    "closed_7d": 180,
+    "closed_48h": 116,
+    "closed_7d": 181,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -2489,7 +2489,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -2508,22 +2508,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 8,
+        "churn_48h": 7,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 8,
+        "closed_48h": 7,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2531,6 +2531,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QUANT-LOYAL-TQ1-FWHT-PORT-1",
+            "kind": "ticked",
+            "sha": "796fa8fdd7e936bef16ec69c4983bc52913b9509",
+            "text": "[inference] (offline v14 port 100% done llama.cpp@c7d0fd087; awaits Kernel Sprint MI210 leg) For\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2592,15 +2601,6 @@
             "kind": "ticked",
             "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
             "text": "[non-inference] Compute offline HT-SR PL_Alpha_Hill (FARMS 256x256 SVD on EPYC CPU) over Qwen3.6\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-19",
-            "dest": null,
-            "id": "QUANT-REMOTE-GGUF-HEADER-PROBE-1",
-            "kind": "ticked",
-            "sha": "864382df7efe4a8f252be3ea889191ad083c3092",
-            "text": "[non-inference] Write a tiny (under 2h) hardened Python script on our trusted `gguf-py` that ins\u2026",
             "window_48h": false
           }
         ],
@@ -2667,7 +2667,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
       "open": 7,
       "priority": 0.7857,
