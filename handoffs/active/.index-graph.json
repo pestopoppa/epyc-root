@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T07:45:02Z",
-  "head_sha": "ec25868c2e5cbdb71197164594da1435354383e7",
+  "generated_at": "2026-12-25T07:48:13Z",
+  "head_sha": "9cca4564265817cb2141d5e2e99996360bc4768c",
   "inflow_summary": {
-    "churn_48h": 224,
-    "churn_7d": 314,
+    "churn_48h": 225,
+    "churn_7d": 315,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 153,
+      "ticked": 154,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 218,
+      "ticked": 219,
       "transferred_folded": 0
     },
-    "closed_48h": 153,
-    "closed_7d": 218,
+    "closed_48h": 154,
+    "closed_7d": 219,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1390,22 +1390,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 18,
-        "churn_7d": 19,
+        "churn_48h": 19,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 18,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 18,
-        "closed_7d": 19,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 20,
+          "transferred_folded": 0
+        },
+        "closed_48h": 19,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1413,6 +1413,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "9cca4564265817cb2141d5e2e99996360bc4768c",
+            "text": "DF2-EXL3 \u2014 Integrate speculative serving only after the EXL3 target passes codec-only CPU/HIP ga\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1474,15 +1483,6 @@
             "kind": "ticked",
             "sha": "d20a1dd270c326c15b5fb19d014a3292be5e4950",
             "text": "[inference] On the next v14 rebase, adopt upstream llama.cpp PR #34202 (`d316259`) child-schedul\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "SPEC-ZE-TREE-PROTO-1",
-            "kind": "ticked",
-            "sha": "0767781ae1263a7a4067e5b527a333e657482182",
-            "text": "[inference] (P1, intake-4403 / arXiv:2612.25280v1): Implement default-OFF exact Zero Entropy (ZE\u2026",
             "window_48h": true
           }
         ],
