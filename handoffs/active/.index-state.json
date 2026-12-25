@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-24",
-      "open": 53
+      "open": 52
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -2900,33 +2900,42 @@
     "model-evaluation-queue.md": {
       "archived_closed": 134,
       "blocked": 0,
-      "closed": 185,
-      "closed_in_file": 51,
+      "closed": 186,
+      "closed_in_file": 52,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 18,
-        "churn_7d": 29,
+        "churn_48h": 19,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 16,
+        "closed_48h": 9,
+        "closed_7d": 17,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
         "intake_7d": 6,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "c80d32179517d7e25333925df43349093b664b3c",
+            "text": "WG-LFMI-5 \u2014 RE-OPEN the 2.6B reasoning variant on a RESIDENCY argument, not a rate argument. [in\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2988,15 +2997,6 @@
             "kind": "ticked",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "Phase 1 \u2014 current arms (Qwen3.8-27B, Qwen3.8-Flash-Next, Qwen3.6-35B-A3B-MTP-Q8_0) \u00d7 {AIME'25, G\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "GPU arms (Qwen3.8-27B, Qwen3.8-Flash-Next, Qwen3.6-35B-A3B) \u00d7 gpqa_diamond_cot full n=198 \u2014 prim\u2026",
             "window_48h": true
           }
         ],
@@ -3109,7 +3109,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 12,
+      "open": 11,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",

@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T07:28:52Z",
-  "head_sha": "535c6aa2ac7e4a2104978b684e4622e9bd0e9188",
+  "generated_at": "2026-12-25T07:35:14Z",
+  "head_sha": "c80d32179517d7e25333925df43349093b664b3c",
   "inflow_summary": {
-    "churn_48h": 222,
-    "churn_7d": 312,
+    "churn_48h": 223,
+    "churn_7d": 313,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 151,
+      "ticked": 152,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 216,
+      "ticked": 217,
       "transferred_folded": 0
     },
-    "closed_48h": 151,
-    "closed_7d": 216,
+    "closed_48h": 152,
+    "closed_7d": 217,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -227,44 +227,53 @@
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 185,
-      "closed_in_file": 51,
-      "dispatchable": 12,
+      "closed": 186,
+      "closed_in_file": 52,
+      "dispatchable": 11,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 8,
+        "inference_gated": 7,
         "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 18,
-        "churn_7d": 29,
+        "churn_48h": 19,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 16,
+        "closed_48h": 9,
+        "closed_7d": 17,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 2,
         "intake_7d": 6,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "c80d32179517d7e25333925df43349093b664b3c",
+            "text": "WG-LFMI-5 \u2014 RE-OPEN the 2.6B reasoning variant on a RESIDENCY argument, not a rate argument. [in\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -326,15 +335,6 @@
             "kind": "ticked",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "Phase 1 \u2014 current arms (Qwen3.8-27B, Qwen3.8-Flash-Next, Qwen3.6-35B-A3B-MTP-Q8_0) \u00d7 {AIME'25, G\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "GPU arms (Qwen3.8-27B, Qwen3.8-Flash-Next, Qwen3.6-35B-A3B) \u00d7 gpqa_diamond_cot full n=198 \u2014 prim\u2026",
             "window_48h": true
           }
         ],
@@ -448,7 +448,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 12,
+      "open": 11,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
