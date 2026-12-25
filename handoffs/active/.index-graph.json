@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T02:08:19Z",
-  "head_sha": "5fd9002a1436a543120c2df9caea3151ab339bae",
+  "generated_at": "2026-12-25T02:11:27Z",
+  "head_sha": "0767781ae1263a7a4067e5b527a333e657482182",
   "inflow_summary": {
-    "churn_48h": 189,
-    "churn_7d": 279,
+    "churn_48h": 190,
+    "churn_7d": 280,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 118,
+      "ticked": 119,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 183,
+      "ticked": 184,
       "transferred_folded": 0
     },
-    "closed_48h": 118,
-    "closed_7d": 183,
+    "closed_48h": 119,
+    "closed_7d": 184,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1360,22 +1360,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 11,
+        "churn_48h": 11,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 10,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 11,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 12,
+          "transferred_folded": 0
+        },
+        "closed_48h": 11,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1383,6 +1383,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "SPEC-ZE-TREE-PROTO-1",
+            "kind": "ticked",
+            "sha": "0767781ae1263a7a4067e5b527a333e657482182",
+            "text": "[inference] (P1, intake-4403 / arXiv:2612.25280v1): Implement default-OFF exact Zero Entropy (ZE\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1444,15 +1453,6 @@
             "kind": "ticked",
             "sha": "c3e252a265efcbb462e056b4aef51f0d2a6c6e57",
             "text": "[inference] Unify full-width chain and tree target-graph reuse in v13.1 AK-DTREE-2 (src/llama-gr\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "DF2-GRAPH-DIRECT-CAPTURE-1",
-            "kind": "ticked",
-            "sha": "359cd4074fc548c169e90126e0fd27d3b85bec0d",
-            "text": "[inference] Port upstream PR #34702's replay-threshold direct graph capture (skip eager run when\u2026",
             "window_48h": true
           }
         ],
@@ -2695,15 +2695,15 @@
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 219,
-      "closed_in_file": 66,
-      "dispatchable": 11,
+      "closed": 220,
+      "closed_in_file": 67,
+      "dispatchable": 10,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 8,
+        "inference_gated": 7,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -2731,7 +2731,7 @@
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 8,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -2785,7 +2785,7 @@
       },
       "last_advanced": "2026-12-18",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 11,
+      "open": 10,
       "priority": 0.1786,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture hal",
