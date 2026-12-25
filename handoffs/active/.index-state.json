@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 127
+      "open": 126
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3697,33 +3697,42 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 413,
-      "closed_in_file": 77,
+      "closed": 414,
+      "closed_in_file": 78,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 12,
+        "churn_48h": 12,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 11,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 12,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 13,
+          "transferred_folded": 0
+        },
+        "closed_48h": 12,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DF2-DRAFT-SHARED-COMPUTE-BUF-1",
+            "kind": "ticked",
+            "sha": "d20a1dd270c326c15b5fb19d014a3292be5e4950",
+            "text": "[inference] On the next v14 rebase, adopt upstream llama.cpp PR #34202 (`d316259`) child-schedul\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3785,15 +3794,6 @@
             "kind": "ticked",
             "sha": "4131d1fabc69460a48cf1f0db0476520b3b647f5",
             "text": "[inference] Run a bounded Zen 5 48T/96T paired ABBA MTP depth sweep d in {1, 2, 3, 5} on Qwen3.8\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "DTREE-UNIFIED-GRAPH-AND-TOPK-D2H-1",
-            "kind": "ticked",
-            "sha": "c3e252a265efcbb462e056b4aef51f0d2a6c6e57",
-            "text": "[inference] Unify full-width chain and tree target-graph reuse in v13.1 AK-DTREE-2 (src/llama-gr\u2026",
             "window_48h": true
           }
         ],
@@ -3860,7 +3860,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 7,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
