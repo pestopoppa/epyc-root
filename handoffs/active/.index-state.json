@@ -3722,22 +3722,22 @@
       "closed_in_file": 44,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 16,
+        "churn_48h": 12,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 13,
+        "closed_48h": 10,
+        "closed_7d": 14,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -3745,6 +3745,15 @@
         "open_followup_backed": 28,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "2d926cfdbddc8990c2b617547e87fca3abd59aaf",
+            "text": "TD-30b \u2014 calibrate the judge. [inference] Run the seeded 32-pair calibration set, which includes\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3806,15 +3815,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "DAR-4 (bilinear descriptor-conditioned predictor) \u2192 retained, but retrain on the fixed reward. I\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "DAR-5 \u2192 gated behind the reward redesign, not behind a regret replay. Precondition is a reward c\u2026",
             "window_48h": true
           }
         ],

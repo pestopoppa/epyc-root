@@ -521,6 +521,7 @@
 
 ## Research Intake Update — 2026-09-17 (independent judge evidence; intake-1475/1486/1490)
 - [ ] **CJ-13 — Two-cheap-readers redundancy arm (typed judge + local LLM judge).** [inference] Report pairwise agreement and human-disagreement cost per the intake-1475/1486 methodology; label "agreement is not accuracy"; no adoption decision (CJ-GATE remains the operator's).
+  - **2026-12-25 S4 Colab Wave 6 Pack 1A Stage-1 COMPLETE (`EIR@0d00ed134`: `data/s4-colab-wave6-pack1a/CJ-13.json`, `0.29 CU` share):** 24 built-in cases / 72 deterministic criteria on `Qwen4-35B-A3B-Q4_K_M`: **`criterion_agreement = 95.83%`**, **`kappa = 0.9140`**, `reader_A = 97.22%`, `reader_B = 98.61%`, **`both_wrong_and_agree = 0`**. Box stays `[ ]` open only for MI210 local cost gate.
   - *Status check (operator-directed tidy 2026-09-26) — left OPEN, acceptance not met in substance.* The 2026-09-18
     run below (`artifacts/typed_decisions/run_20260918/judge-redundancy-20260918.json`) carries the label and the
     fields, but the second reader never read: the free-form LLM judge failed to parse on **63/72** criteria, so pairwise
@@ -545,6 +546,7 @@
 
 ## Research Intake Update — 2026-09-25 (typed judge cascades)
 - [ ] **CJ-16 — Bounded LOCAL judge-cascade shadow (retargeted 2026-09-29 from hosted Jev; operator ruling Q1: local models only).** [inference] After CJ-15 is frozen, run a local first-stage typed judge (the typed-decision judge path, `src/typed_decisions/judge_redundancy.py`, on a local compact decision backend) with a confidence threshold and the current incumbent judge as fallback, sequentially on the same held-out fixture rows, while the incumbent remains authoritative. Before calls, pin numerical quality-noninferiority and realized-cost promotion margins. Record and report the fields listed in the companion note below (verbatim spec). Stop rule: stop-on-futility on a critical-slice regression, malformed-output path, or inability to measure actual sequential latency. No routing or judge authority follows from this task. Do not substitute the published 510-pair simulation for this run. The run is **GATE: mi210-window** (operator ruling Q3, 2026-09-29). _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — handoffs/active/benchmark-suites.md:545. CJ16-LOCAL-CASCADE-SHADOW-PREP.json records 12 fixture tests against frozen CJ-15.)_
+  - **2026-12-25 S4 Colab Wave 6 Pack 1A Stage-1 COMPLETE (`EIR@0d00ed134`: `data/s4-colab-wave6-pack1a/CJ-16.json`, `0.29 CU` share):** Sequential `Qwen3.5-2B-Q4_K_M -> Qwen4-35B-A3B-Q4_K_M` cascade shadow on `cj15_judge_cascade_v1` (`n=14` stress rows, `threshold=0.8`): `small_accuracy = 85.71%` (`ECE = 0.0929`), `big_accuracy = 85.71%`, `cascade_accuracy = 85.71%` (`escalation_rate = 0.0%`, McNemar `1 vs 1`, `p=1.00`). Box stays `[ ]` open only for MI210 latency gate.
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The bounded local shadow report records the specified paired quality, calibration, coverage, costs, latency and slice failures against pinned margins.
