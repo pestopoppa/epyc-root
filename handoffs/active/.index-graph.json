@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T16:14:45Z",
-  "head_sha": "7d3e8d1ba6b325f1a126556fe0d273ed38bbf19a",
+  "generated_at": "2026-12-25T16:25:01Z",
+  "head_sha": "28af4cc4bd1682b6b4f3513fef73c79f5d6dc341",
   "inflow_summary": {
-    "churn_48h": 250,
+    "churn_48h": 248,
     "churn_7d": 346,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 179,
+      "ticked": 177,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,11 +211,11 @@
       "ticked": 248,
       "transferred_folded": 0
     },
-    "closed_48h": 179,
+    "closed_48h": 177,
     "closed_7d": 248,
     "followup_48h": 61,
     "followup_7d": 64,
-    "intake_48h": 53,
+    "intake_48h": 51,
     "intake_7d": 109,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -4450,15 +4450,15 @@
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 389,
-      "closed_in_file": 72,
-      "dispatchable": 10,
+      "closed": 390,
+      "closed_in_file": 73,
+      "dispatchable": 9,
       "domain": "routing-and-optimization",
-      "effective_readiness": "inference_only",
+      "effective_readiness": "operator_gated",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 5,
-        "inference_gated": 1,
+        "inference_gated": 0,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -4485,7 +4485,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -4595,7 +4595,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 10,
+      "open": 9,
       "priority": 0.8929,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep refactor-b2-producer-e-q2-20261027: harness fix",
@@ -5057,12 +5057,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 11,
         "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 10,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -5071,11 +5071,11 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
+        "closed_48h": 8,
         "closed_7d": 18,
         "followup_48h": 4,
         "followup_7d": 5,
-        "intake_48h": 6,
+        "intake_48h": 4,
         "intake_7d": 12,
         "open_followup_backed": 50,
         "open_intake_backed": 13,
@@ -5258,7 +5258,7 @@
             "title": "[non-inference] Add a default-OFF Anthropic Messages ingress (POST /v1/messages and POST /v1/mes\u2026",
             "ts": "2026-12-23T16:15:29+00:00",
             "via": "research(intake): Stage 4 peer T3+Tailscale mesh bluepri",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
