@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T01:04:05Z",
-  "head_sha": "f245fde3a034b4a59b96112c217fd2c8a5651c2c",
+  "generated_at": "2026-12-25T01:12:01Z",
+  "head_sha": "aff86ec7f75db0aa99e1dc9a860e8843b4796fa0",
   "inflow_summary": {
-    "churn_48h": 182,
-    "churn_7d": 272,
+    "churn_48h": 184,
+    "churn_7d": 274,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 111,
+      "ticked": 113,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 176,
+      "ticked": 178,
       "transferred_folded": 0
     },
-    "closed_48h": 111,
-    "closed_7d": 176,
+    "closed_48h": 113,
+    "closed_7d": 178,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -3080,7 +3080,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -3100,22 +3100,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 11,
+        "churn_48h": 7,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 11,
+        "closed_48h": 7,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -3123,6 +3123,24 @@
         "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "COLAB-DF2-BLOCK16-SWEEP-1",
+            "kind": "ticked",
+            "sha": "aff86ec7f75db0aa99e1dc9a860e8843b4796fa0",
+            "text": "[inference] Colab Ultra 20x Rank #2/#3: Run DF2-BLOCK16 drafter first sweep on Colab Ultra 20x (\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "COLAB-DF2-FT1-REALIGN-PILOT-1",
+            "kind": "ticked",
+            "sha": "aff86ec7f75db0aa99e1dc9a860e8843b4796fa0",
+            "text": "[inference] Colab Ultra 20x Rank #1: Execute DF2-FT-1 (27B DFlash2 KL re-alignment pilot on serv\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -3175,24 +3193,6 @@
             "kind": "ticked",
             "sha": "7d69f5a44ccaf3b02387b95f6ea696648c886706",
             "text": "[non-inference] Run Path 1 falsifiable two-phase gate for hybrid host-side Procrustes rotation t\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-22",
-            "dest": null,
-            "id": "COLAB-MOONSHINER-SIDECAR-AND-TOS-1",
-            "kind": "ticked",
-            "sha": "c0cc92b769e2eeb5414f9fbf6d7292d4d6047771",
-            "text": "[non-inference] Adopt Moonshiner fail-closed top-K teacher logprob Parquet sidecar contract (int\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "COLAB-QSA-SOFTMAX-POOL-INDEXER-1",
-            "kind": "ticked",
-            "sha": "2aecdf30c9a5fa0c4ace5c07a609b346a70265b7",
-            "text": "[non-inference] (operator-approved 2026-12-21, `intake-4398` / MFlashKV `arXiv:2612.09588v1`, ca\u2026",
             "window_48h": false
           }
         ],
@@ -3255,7 +3255,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
       "open": 3,
       "priority": 0.1071,
