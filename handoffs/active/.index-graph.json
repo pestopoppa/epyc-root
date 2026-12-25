@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T00:12:03Z",
-  "head_sha": "4e36e3ff8fbf1cb3a58e01f02423c7edf2525d22",
+  "generated_at": "2026-12-25T00:13:18Z",
+  "head_sha": "de7081cb7f417f374c3926d5695e5a666fec356c",
   "inflow_summary": {
-    "churn_48h": 177,
-    "churn_7d": 267,
+    "churn_48h": 178,
+    "churn_7d": 268,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 106,
+      "ticked": 107,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 171,
+      "ticked": 172,
       "transferred_folded": 0
     },
-    "closed_48h": 106,
-    "closed_7d": 171,
+    "closed_48h": 107,
+    "closed_7d": 172,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1765,22 +1765,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 14,
+        "churn_48h": 11,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 10,
+        "closed_48h": 8,
+        "closed_7d": 11,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -1788,6 +1788,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "HIP-VERIFY-DEDUP-AND-UNFUSED-GATE-1",
+            "kind": "ticked",
+            "sha": "de7081cb7f417f374c3926d5695e5a666fec356c",
+            "text": "[inference] Audit live HIP paired/dense verify dispatch on MI210 for any remaining duplicated we\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1849,15 +1858,6 @@
             "kind": "ticked",
             "sha": "ba151b46e9c0dca51e8eba7f4df939f72a911f17",
             "text": "[inference] Kernel Sprint Gate #1 (operator-approved 2026-12-23, strictly cooling-safe \u2014 NO 96T \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CH-28d - adopt path-independent builds in the fold recipe (proposal, needs operator OK to touch \u2026",
             "window_48h": true
           }
         ],
