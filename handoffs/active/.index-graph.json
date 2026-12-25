@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T17:41:30Z",
-  "head_sha": "c6520f402f1b7fad0cfc27abb443f58fadd6e46a",
+  "generated_at": "2026-12-25T17:42:40Z",
+  "head_sha": "34ae3008899a063e50326c5ff86cbffe2c5f1fca",
   "inflow_summary": {
-    "churn_48h": 252,
-    "churn_7d": 346,
+    "churn_48h": 253,
+    "churn_7d": 347,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 181,
+      "ticked": 182,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 248,
+      "ticked": 249,
       "transferred_folded": 0
     },
-    "closed_48h": 181,
-    "closed_7d": 248,
+    "closed_48h": 182,
+    "closed_7d": 249,
     "followup_48h": 61,
     "followup_7d": 64,
     "intake_48h": 51,
@@ -1582,15 +1582,15 @@
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 180,
-      "closed_in_file": 42,
-      "dispatchable": 19,
+      "closed": 181,
+      "closed_in_file": 43,
+      "dispatchable": 18,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 10,
-        "inference_gated": 5,
+        "inference_gated": 4,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -1618,7 +1618,7 @@
         "intake_48h": 4,
         "intake_7d": 6,
         "open_followup_backed": 15,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1769,7 +1769,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 19,
+      "open": 18,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -3247,22 +3247,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 13,
+        "churn_48h": 6,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 13,
+        "closed_48h": 6,
+        "closed_7d": 14,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 5,
@@ -3270,6 +3270,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "COLAB-FITQ2-QWEN4-CALIB-PILOT-1",
+            "kind": "ticked",
+            "sha": "34ae3008899a063e50326c5ff86cbffe2c5f1fca",
+            "text": "[non-inference] After QUANT-FITQ2-ZEN5-DECODE-BENCH-1 clears its Zen 5 decode speed gate, execut\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3331,15 +3340,6 @@
             "kind": "ticked",
             "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "[non-inference] Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "COLAB-PRL-JOLT-ZERO-CU-AUDIT-1",
-            "kind": "ticked",
-            "sha": "3b9bd4f13df04dae7e6376be426410090cba9a23",
-            "text": "[non-inference] Run a 0-CU offline audit over all autopilot_journal shards and existing CDOPD ex\u2026",
             "window_48h": false
           }
         ],

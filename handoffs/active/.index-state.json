@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 92
+      "open": 91
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -942,22 +942,22 @@
       "closed": 22,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 13,
+        "churn_48h": 6,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 13,
+        "closed_48h": 6,
+        "closed_7d": 14,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 5,
@@ -965,6 +965,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "COLAB-FITQ2-QWEN4-CALIB-PILOT-1",
+            "kind": "ticked",
+            "sha": "34ae3008899a063e50326c5ff86cbffe2c5f1fca",
+            "text": "[non-inference] After QUANT-FITQ2-ZEN5-DECODE-BENCH-1 clears its Zen 5 decode speed gate, execut\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1026,15 +1035,6 @@
             "kind": "ticked",
             "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "[non-inference] Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "COLAB-PRL-JOLT-ZERO-CU-AUDIT-1",
-            "kind": "ticked",
-            "sha": "3b9bd4f13df04dae7e6376be426410090cba9a23",
-            "text": "[non-inference] Run a 0-CU offline audit over all autopilot_journal shards and existing CDOPD ex\u2026",
             "window_48h": false
           }
         ],
@@ -2636,8 +2636,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 180,
-      "closed_in_file": 42,
+      "closed": 181,
+      "closed_in_file": 43,
       "guarded": 0,
       "inflow": {
         "churn_48h": 11,
@@ -2661,7 +2661,7 @@
         "intake_48h": 4,
         "intake_7d": 6,
         "open_followup_backed": 15,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2811,7 +2811,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 19,
+      "open": 18,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
