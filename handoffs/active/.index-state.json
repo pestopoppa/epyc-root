@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 146
+      "open": 144
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3679,8 +3679,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 405,
-      "closed_in_file": 69,
+      "closed": 407,
+      "closed_in_file": 71,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -3703,15 +3703,15 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 8,
-        "open_intake_backed": 7,
+        "open_followup_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-25",
             "dest": null,
             "id": "DTREE-UNIFIED-GRAPH-AND-TOPK-D2H-1",
             "kind": "ticked",
-            "sha": "f118bc64849472b29dabfa8741c5e827dbfbec92",
+            "sha": "c3e252a265efcbb462e056b4aef51f0d2a6c6e57",
             "text": "[inference] Unify full-width chain and tree target-graph reuse in v13.1 AK-DTREE-2 (src/llama-gr\u2026",
             "window_48h": true
           },
@@ -3815,7 +3815,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 15,
+      "open": 13,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
