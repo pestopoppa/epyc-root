@@ -1346,12 +1346,12 @@ const SOLO_MODEL_REFS = [
   {
     id: 'ds41f', label: 'DS41F', role: 'architect (:8074)',
     q: 2.35, qph: 15, color: '#f87171', qDy: -4,
-    basis: 'est. (~78%): HF 1214/1017 6-bench mean >=71.6% (+15 pp vs Qwen; TB-4.1 61.1, SimpleQA 42.3%); speed = live 1x ~245s/q'
+    basis: 'est. (~78%): HF DS41F-1214 6-bench mean >=71.6% (+15 pp vs Qwen; TB-4.1 61.1, SimpleQA 42.3%); speed = live 1x ~245s/q'
   },
   {
-    id: 'q38fn', label: 'Q38FN', role: 'specialist (:8083)',
+    id: 'q38fn', label: 'Qwen3.8-27B-Q8_0 + DFlash2-Q8_0', role: 'specialist (:8083)',
     q: 1.92, qph: 110, color: '#2dd4bf', qDy: -4,
-    basis: 'est. (~64%): HF 6-bench mean 56.6% (GPQA 91.7%, FrontierCode 27.1%, DeepSWE 58.7%); speed = live 1x ~33s/q'
+    basis: 'SPECIALIST-SHOWDOWN-4WAY (EIR@7f1aba0ca): Qwen3.8-27B-Q8_0 + DFlash2-Q8_0 (30.5 GiB, 107/118, 0.8028 SSU-F16, 12/12 @ 128 t/s)'
   },
   {
     id: 'qwen4', label: 'Qwen4-35B', role: 'worker (:8070)',
