@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T00:07:35Z",
-  "head_sha": "65a316f4401820fb5065371b33be00d5ee90cc60",
+  "generated_at": "2026-12-25T00:09:08Z",
+  "head_sha": "a198c84f0dd0a42d75bf671239853a4dc0d4d33f",
   "inflow_summary": {
     "churn_48h": 177,
     "churn_7d": 267,
@@ -1580,7 +1580,7 @@
             "dest": null,
             "id": "QSA-GVR-TOPK-1",
             "kind": "ticked",
-            "sha": "65a316f4401820fb5065371b33be00d5ee90cc60",
+            "sha": "a198c84f0dd0a42d75bf671239853a4dc0d4d33f",
             "text": "[inference] Dump QSA indexer scores alongside indices on Qwen4-35B-A3B at 32K/256K/704K (extendi\u2026",
             "window_48h": true
           },

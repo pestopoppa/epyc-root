@@ -2484,7 +2484,7 @@
             "dest": null,
             "id": "QSA-GVR-TOPK-1",
             "kind": "ticked",
-            "sha": "65a316f4401820fb5065371b33be00d5ee90cc60",
+            "sha": "a198c84f0dd0a42d75bf671239853a4dc0d4d33f",
             "text": "[inference] Dump QSA indexer scores alongside indices on Qwen4-35B-A3B at 32K/256K/704K (extendi\u2026",
             "window_48h": true
           },
