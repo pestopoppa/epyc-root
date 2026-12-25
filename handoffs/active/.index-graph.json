@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T02:24:16Z",
-  "head_sha": "79b0d0f40b049839d515593a0b4a51df82a3fa0f",
+  "generated_at": "2026-12-25T02:27:37Z",
+  "head_sha": "98ae10eb34780f23887d9943168e3d6a4ddc1fdf",
   "inflow_summary": {
-    "churn_48h": 195,
-    "churn_7d": 285,
+    "churn_48h": 196,
+    "churn_7d": 286,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 124,
+      "ticked": 125,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 189,
+      "ticked": 190,
       "transferred_folded": 0
     },
-    "closed_48h": 124,
-    "closed_7d": 189,
+    "closed_48h": 125,
+    "closed_7d": 190,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1774,22 +1774,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 17,
+        "churn_48h": 14,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 13,
+        "closed_48h": 11,
+        "closed_7d": 14,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -1797,6 +1797,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "LLAMA-LFM3-ARCH-FORWARD-PORT-PLAN-1",
+            "kind": "ticked",
+            "sha": "98ae10eb34780f23887d9943168e3d6a4ddc1fdf",
+            "text": "[inference] Plan an experimental `lfm3` architecture forward-port (required upstream `b12128+`; \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1858,15 +1867,6 @@
             "kind": "ticked",
             "sha": "0b8ae5b4abffbd65a971dcf6d7384dde54744bbe",
             "text": "[inference] Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214@a9333421a (upstream a10292\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "KERN-V14-HIP-FP8-LDEXPF-AB-1",
-            "kind": "ticked",
-            "sha": "19d2173eee1049988271f21a04ea80dae33ec227",
-            "text": "[inference] On the experimental v14 sprint branch (398afd2, never frozen v13.1), hand-port the U\u2026",
             "window_48h": true
           }
         ],
@@ -3095,13 +3095,13 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 20,
-      "dispatchable": 3,
+      "closed": 21,
+      "dispatchable": 2,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 1,
+        "dep_blocked": 0,
         "inference_gated": 0,
         "operator_gated": 2
       },
@@ -3129,7 +3129,7 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 2,
+        "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3266,7 +3266,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 3,
+      "open": 2,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
