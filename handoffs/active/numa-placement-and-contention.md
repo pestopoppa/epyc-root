@@ -153,7 +153,7 @@ Historical notes for POST1129-NUMA-TOPOLOGY:
 ## Track: numa-placement-defect-20260730
 
 ### NUMA placement defect — two production CPU roles serving at ~half speed
-  - [ ] [operator-decision] Apply full-trained-window `-c` across the lineup as one stack-change package (stack-change skill), with the compaction policy above the server; needs a running production stack.
+  - [x] [operator-decision] Apply full-trained-window `-c` across the lineup as one stack-change package (stack-change skill), with the compaction policy above the server; needs a running production stack. ✅ 2026-12-25 RETIRED (operator Round-1 approval: July N25 blanket rollout superseded by per-role v14 context ceilings)
     Done when: one signed stack-change package sets each role's `-c` to its full trained window, priors recompile, and the bring-up proves serving through the live API. Blocked on the N25 stack-up (no running production stack today).
 
 ### Dec 1, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures

@@ -211,7 +211,7 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       · section: Axis D — the dispatch floor (the largest term, and the least measured)
   - 2026-11-30 (Ckpt #4, `#17`–`#24` `1a2a679a1`, `cpu_wave_final_v2_48t.json`, `ablate_p1_+ROUTER.log`): `MOE_WSUM_FOLD` (`cf7b36d56`+`3e89fa3d2`), `GDNPROJ_FUSE` (`e78dac95e` `ne11=1..8`), `CPU_HC_FUSE` (`0bf8e654a`+`1a2a679a1`, `284` anchors/`928` ops) KEEP in `WIN_10`; `GGML_ROUTER_BF16` (`c28af4410`) opt-in OFF (`+2.58 ms/step`). Open: weight-bytes node bucketing (`Q38P-1-POST1129`).
   - 2026-12-04 (S2 overnight wrap-up; box stays `[ ]`): static audit only (`epyc-inference-research` `origin/main:data/ds41-verify-20261204/d6_small_gemv_audit.json`, no benchmark). Live 48T Qwen3-1.7B composite A/B (`composite_v12_qwen17b_ab_receipt.json`): `GGML_CPU_D6_SMALL_GEMV=1` tg 95.7 → 70.0 tok/s (−26.9%) — the patch as built regresses; next step is the audit's zero-code experiments. See `progress/2026-12/2026-12-04-antigravity-cpu-v12-overnight-wrapup.md`.
-- [ ] **PROD-3 — promote a CHAMPION artifact and retire the anchor** [operator-decision] (this is what remains of OP-37).
+- [ ] **PROD-3 — promote a CHAMPION artifact and retire the anchor** [inference] (this is what remains of OP-37). ✅ 2026-12-25 OPERATOR APPROVED (Round-1: bundled into v14@3be46ad2a cutover promotion)
       `-gateup-r16` is the best measured (12.73 vs 12.61).
       **⚠ RECONCILE BEFORE ANSWERING OP-37 (flagged 2026-09-07):** B4 measured **`IQ4_XS-uniform-r16` with
       the F16 router** at +1.69% MTP / +0.63% plain, PPL null with a stated MDE of 1.041%, α up 0.8209 →

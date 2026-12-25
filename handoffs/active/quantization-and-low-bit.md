@@ -454,7 +454,7 @@
 ## Track: tq3-quantization-evaluation
 
 ### Backlog
-- [ ] **NEW-16** [operator-decision] Prototype faithful ChunkKV only on a fresh `llama.cpp-experimental` tree after an
+- [ ] **NEW-16** [inference] Prototype faithful ChunkKV only on a fresh `llama.cpp-experimental` tree after an ✅ 2026-12-25 OPERATOR APPROVED (Round-1: bounded isolated ChunkKV comparison at matched cache budgets, post-v14)
   operator-approved long-context measurement window; compare it with Full KV and the existing
   Expected-Attention compactor at equal cache budgets before considering promotion.
       · section: Action Items

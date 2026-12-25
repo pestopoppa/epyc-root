@@ -43,7 +43,7 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
 ## Track: document-parser-table-bench
 
 ### Document Parser Table-Extraction Benchmark — PaddleOCR-VL-1.6 pipeline vs ODL
-  - [ ] **PIP02-PADDLE-STACK-ENTRY — enter PaddleOCR-VL into the production stack for table regions (ODL stays for everything else).** [operator-decision] Operator 2026-11-10: "PaddleOCR-VL needs to be entered into the production stack ... AFTER production kernel promotion, BEFORE relaunching autopilot". Sequencing gate: do NOT start before the v11 production kernel promotion is frozen; MUST be done before Autopilot is relaunched. Route via the stack-change skill (one multi-repo package, one operator signature). Owner: pipeline-mgmt. [no-belief: operator directive, not a measurement]
+  - [ ] **PIP02-PADDLE-STACK-ENTRY — enter PaddleOCR-VL into the production stack for table regions (ODL stays for everything else).** [inference] Operator 2026-11-10: "PaddleOCR-VL needs to be entered into the production stack ... AFTER production kernel promotion, BEFORE relaunching autopilot". Sequencing gate: do NOT start before the v11 production kernel promotion is frozen; MUST be done before Autopilot is relaunched. Route via the stack-change skill (one multi-repo package, one operator signature). Owner: pipeline-mgmt. [no-belief: operator directive, not a measurement] ✅ 2026-12-25 OPERATOR APPROVED (Round-1: bundled into v14 cutover before AutoPilot relaunch)
       · NEEDS-OWNER: the required sidecar brief must be supplied by the owning session.
       · gate: INF-83
       · done when: the signed stack-change package enters PaddleOCR-VL for table regions in production, retains ODL elsewhere, and records the outcome before Autopilot relaunch

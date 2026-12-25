@@ -383,7 +383,7 @@
   - 2026-11-02 operator decision: Capture (decisions-batch2-4-20261102.json)
 
 ## Track: minimax-h3-video-generation-evaluation
-- [ ] **Scope decision (operator)** [operator-decision]: is video generation a product need at all? If not, close this
+- [x] **Scope decision (operator)** [operator-decision]: is video generation a product need at all? If not, close this ✅ 2026-12-25 RETIRED (operator Round-1 approval: MINIMAX-H3-VIDEO-SCOPE declined — 165 GB on 92%-full disk with no active video product requirement)
       handoff — the download is 165 GB on a 92%-full volume, so "interesting model" alone is not a reason. If approved (absorbs six rows): re-check disk headroom, download model_index.json + Ref2VA/* + the beta4 INT8 transformer (~165 GB), serve on the MI210 via SGLang or ComfyUI (confirm single-MI210 feasibility), run a 768p smoke on a small prompt set recording wall-clock/VRAM, audit local output with a content filter, file the intake row, and record the Excluded-Territories license constraint before any production use.
 - **[declined: ws58 2026-11-03 content-review: conditional on the operator's scope answer]** If scope approved: re-check disk headroom, then download `model_index.json` + `Ref2VA/*` + the
       beta4 INT8 transformer (~165 GB total)

@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T19:34:38Z",
-  "head_sha": "96c36089050b4ccd30fbe575b20e75094e2902e6",
+  "generated_at": "2026-12-25T19:54:11Z",
+  "head_sha": "c7a500f96192a91540779722246a122ed6307d17",
   "inflow_summary": {
-    "churn_48h": 263,
-    "churn_7d": 357,
+    "churn_48h": 264,
+    "churn_7d": 358,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 192,
+      "ticked": 193,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 259,
+      "ticked": 260,
       "transferred_folded": 0
     },
-    "closed_48h": 192,
-    "closed_7d": 259,
+    "closed_48h": 193,
+    "closed_7d": 260,
     "followup_48h": 61,
     "followup_7d": 63,
     "intake_48h": 51,
@@ -227,16 +227,16 @@
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 193,
-      "closed_in_file": 59,
-      "dispatchable": 8,
+      "closed": 194,
+      "closed_in_file": 60,
+      "dispatchable": 7,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
         "inference_gated": 6,
-        "operator_gated": 2
+        "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "model-evaluation-queue.md",
@@ -262,7 +262,7 @@
         "followup_7d": 7,
         "intake_48h": 6,
         "intake_7d": 8,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -449,7 +449,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 8,
+      "open": 7,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -879,16 +879,16 @@
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 298,
-      "closed_in_file": 58,
-      "dispatchable": 17,
+      "closed": 300,
+      "closed_in_file": 60,
+      "dispatchable": 15,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
         "inference_gated": 4,
-        "operator_gated": 10
+        "operator_gated": 8
       },
       "guarded": 1,
       "handoff": "eval-tower-program.md",
@@ -914,8 +914,8 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 4,
-        "open_followup_backed": 13,
-        "open_intake_backed": 5,
+        "open_followup_backed": 12,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1054,7 +1054,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 18,
+      "open": 16,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -1189,16 +1189,16 @@
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 256,
-      "closed_in_file": 8,
-      "dispatchable": 4,
+      "closed": 257,
+      "closed_in_file": 9,
+      "dispatchable": 3,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
         "inference_gated": 1,
-        "operator_gated": 3
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "numa-placement-and-contention.md",
@@ -1224,7 +1224,7 @@
         "followup_7d": 5,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 4,
+        "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1364,7 +1364,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml",
-      "open": 4,
+      "open": 3,
       "priority": 0.6071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): P2-2. Establish production anchors for the three roles that have none.",
@@ -2180,16 +2180,16 @@
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 242,
-      "closed_in_file": 130,
-      "dispatchable": 5,
+      "closed": 244,
+      "closed_in_file": 132,
+      "dispatchable": 3,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 2,
+        "dep_blocked": 1,
         "inference_gated": 1,
-        "operator_gated": 2
+        "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "deepseek-v41-flash-evaluation.md",
@@ -2215,8 +2215,8 @@
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_followup_backed": 1,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2345,7 +2345,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 5,
+      "open": 3,
       "priority": 0.75,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): DS41-W8b \u2014 in-place / mmap-friendly MXFP4 CPU repack (non-AK engineering). The repack copi",
@@ -3047,15 +3047,15 @@
       "blocked_by": [
         "INF-70"
       ],
-      "closed": 23,
-      "dispatchable": 9,
+      "closed": 24,
+      "dispatchable": 8,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
         "inference_gated": 0,
-        "operator_gated": 5
+        "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "amd-upstream-contribution.md",
@@ -3081,7 +3081,7 @@
         "followup_7d": 14,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -3208,7 +3208,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
-      "open": 9,
+      "open": 8,
       "priority": 0.6786,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): A4 \u2014 native validation. Include standalone tests in `op_tests/`, using existing correctnes",
@@ -3670,16 +3670,16 @@
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 376,
-      "closed_in_file": 62,
-      "dispatchable": 36,
+      "closed": 378,
+      "closed_in_file": 64,
+      "dispatchable": 34,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 4,
-        "operator_gated": 25
+        "operator_gated": 23
       },
       "guarded": 0,
       "handoff": "autopilot-program.md",
@@ -3705,7 +3705,7 @@
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 26,
+        "open_followup_backed": 24,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -3840,7 +3840,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 36,
+      "open": 34,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -4419,16 +4419,16 @@
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 391,
-      "closed_in_file": 74,
-      "dispatchable": 8,
+      "closed": 393,
+      "closed_in_file": 76,
+      "dispatchable": 6,
       "domain": "routing-and-optimization",
       "effective_readiness": "operator_gated",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "engineering-hygiene-backlog.md",
@@ -4454,7 +4454,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 8,
+        "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -4564,7 +4564,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 8,
+      "open": 6,
       "priority": 0.8929,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep refactor-b2-producer-e-q2-20261027: harness fix",
@@ -4588,14 +4588,14 @@
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 394,
-      "closed_in_file": 14,
-      "dispatchable": 4,
+      "closed": 395,
+      "closed_in_file": 15,
+      "dispatchable": 3,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 3,
+        "dep_blocked": 2,
         "inference_gated": 1,
         "operator_gated": 0
       },
@@ -4623,7 +4623,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 2,
+        "open_followup_backed": 1,
         "open_intake_backed": 2,
         "recent_churns": [],
         "recent_followups": [],
@@ -4631,7 +4631,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "S3 non-inference sweep: PM-AKAUDIT-B1-B14, PM-REAPER-RULES, PM-WORKTREE-DISK-RECLAIM-1, PM-SINGLE-DEPLOY-LOOP, PM-STALE-ROW-SWEEP",
-      "open": 4,
+      "open": 3,
       "priority": 0.3929,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): PM-SMOKE-AA-ALL-PROMPTS [inference] cx59: smoke A/A runs over all prompts (multi-prompt A/",
@@ -4657,14 +4657,14 @@
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 149,
-      "closed_in_file": 28,
-      "dispatchable": 11,
+      "closed": 150,
+      "closed_in_file": 29,
+      "dispatchable": 10,
       "domain": "routing-and-optimization",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 11,
+        "dep_blocked": 10,
         "inference_gated": 0,
         "operator_gated": 0
       },
@@ -4692,7 +4692,7 @@
         "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -4802,7 +4802,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
-      "open": 11,
+      "open": 10,
       "priority": 0.7143,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): SEC-ART-POST-f \u2014 Recompile the orchestrator lean registry + stack_priors from the master r",
@@ -5017,22 +5017,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 22,
+        "churn_48h": 12,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 18,
+        "closed_48h": 9,
+        "closed_7d": 19,
         "followup_48h": 4,
         "followup_7d": 5,
         "intake_48h": 4,
@@ -5040,6 +5040,15 @@
         "open_followup_backed": 49,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "c7a500f96192a91540779722246a122ed6307d17",
+            "text": "REPL-EMB-2.11-APP-IMPACT \u2014 analyze actual memory retrieval query-capture insertion points. [infe\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -5101,15 +5110,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "HS-19 \u2014 prepare the harness\u2194orchestrator INTERFACE discussion for the operator (operator-request\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CODEMODE-REL-EMBED-PLACE \u2014 stack-change package for the production picker-embedder placement. [n\u2026",
             "window_48h": true
           }
         ],
