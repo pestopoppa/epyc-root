@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 141
+      "open": 140
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2099,7 +2099,7 @@
             "dest": null,
             "id": "HIP-TOPK-MOE-BITPACK-SHUFFLE-1",
             "kind": "ticked",
-            "sha": "3f2ad937dccebee53e50a42e5d4dea267ad739b0",
+            "sha": "cfb38fc5785912e1ff42b843345bbe9717b559d7",
             "text": "[inference] When next touching `ggml-cuda/topk-moe.cu:201-204` on the experimental v14 branch, p\u2026",
             "window_48h": true
           },
@@ -3679,8 +3679,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 407,
-      "closed_in_file": 71,
+      "closed": 408,
+      "closed_in_file": 72,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -3703,7 +3703,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -3833,7 +3833,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 13,
+      "open": 12,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

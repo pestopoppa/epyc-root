@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T00:40:40Z",
-  "head_sha": "3f2ad937dccebee53e50a42e5d4dea267ad739b0",
+  "generated_at": "2026-12-25T00:42:24Z",
+  "head_sha": "cfb38fc5785912e1ff42b843345bbe9717b559d7",
   "inflow_summary": {
     "churn_48h": 179,
     "churn_7d": 269,
@@ -1345,15 +1345,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 407,
-      "closed_in_file": 71,
-      "dispatchable": 13,
+      "closed": 408,
+      "closed_in_file": 72,
+      "dispatchable": 12,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
-        "inference_gated": 7,
+        "inference_gated": 6,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -1380,7 +1380,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -1511,7 +1511,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 13,
+      "open": 12,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -1793,7 +1793,7 @@
             "dest": null,
             "id": "HIP-TOPK-MOE-BITPACK-SHUFFLE-1",
             "kind": "ticked",
-            "sha": "3f2ad937dccebee53e50a42e5d4dea267ad739b0",
+            "sha": "cfb38fc5785912e1ff42b843345bbe9717b559d7",
             "text": "[inference] When next touching `ggml-cuda/topk-moe.cu:201-204` on the experimental v14 branch, p\u2026",
             "window_48h": true
           },
