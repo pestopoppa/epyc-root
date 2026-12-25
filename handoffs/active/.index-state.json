@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 135
+      "open": 134
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2465,22 +2465,22 @@
       "closed_in_file": 39,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 16,
+        "churn_48h": 8,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 14,
+        "closed_48h": 7,
+        "closed_7d": 15,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 5,
@@ -2488,6 +2488,15 @@
         "open_followup_backed": 16,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "LSA-CPU-COVERAGE-GATE-1",
+            "kind": "ticked",
+            "sha": "4d7c336768be5bbf09f947e763a8a14926e79d2a",
+            "text": "[inference] If LSA-COVERAGE-PROXY-SCREEN-1 clears GO, add a default-OFF per-head coverage gate t\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2550,15 +2559,6 @@
             "sha": "324e43e8b34889ab0cd1c1fc943275e065b04654",
             "text": "[non-inference] Implement a faithful CPU reference Adaptive Top-p (ATP) KV eviction controller (\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-22",
-            "dest": null,
-            "id": "QSA-LIGER-GROUPING-RECALL-SCREEN-1",
-            "kind": "ticked",
-            "sha": "d1a172b888cc94a81058f6efca94c5d2a2de1fdd",
-            "text": "[non-inference] Run an offline CPU screen (pinned taskset -c 20-23, zero champion contact) on ca\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3201,8 +3201,8 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 143,
-      "closed_in_file": 71,
+      "closed": 144,
+      "closed_in_file": 72,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -3226,7 +3226,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 4,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -3365,7 +3365,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 8,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

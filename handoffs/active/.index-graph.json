@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T01:32:07Z",
-  "head_sha": "9095b856f76a24fad233be96a379a37716020553",
+  "generated_at": "2026-12-25T01:36:54Z",
+  "head_sha": "4d7c336768be5bbf09f947e763a8a14926e79d2a",
   "inflow_summary": {
-    "churn_48h": 185,
-    "churn_7d": 275,
+    "churn_48h": 186,
+    "churn_7d": 276,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 114,
+      "ticked": 115,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 179,
+      "ticked": 180,
       "transferred_folded": 0
     },
-    "closed_48h": 114,
-    "closed_7d": 179,
+    "closed_48h": 115,
+    "closed_7d": 180,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1561,22 +1561,22 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 16,
+        "churn_48h": 8,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 14,
+        "closed_48h": 7,
+        "closed_7d": 15,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 5,
@@ -1584,6 +1584,15 @@
         "open_followup_backed": 16,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "LSA-CPU-COVERAGE-GATE-1",
+            "kind": "ticked",
+            "sha": "4d7c336768be5bbf09f947e763a8a14926e79d2a",
+            "text": "[inference] If LSA-COVERAGE-PROXY-SCREEN-1 clears GO, add a default-OFF per-head coverage gate t\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1646,15 +1655,6 @@
             "sha": "324e43e8b34889ab0cd1c1fc943275e065b04654",
             "text": "[non-inference] Implement a faithful CPU reference Adaptive Top-p (ATP) KV eviction controller (\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-22",
-            "dest": null,
-            "id": "QSA-LIGER-GROUPING-RECALL-SCREEN-1",
-            "kind": "ticked",
-            "sha": "d1a172b888cc94a81058f6efca94c5d2a2de1fdd",
-            "text": "[non-inference] Run an offline CPU screen (pinned taskset -c 20-23, zero champion contact) on ca\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -2493,16 +2493,16 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 143,
-      "closed_in_file": 71,
-      "dispatchable": 8,
+      "closed": 144,
+      "closed_in_file": 72,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
         "inference_gated": 1,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
@@ -2529,7 +2529,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 4,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -2669,7 +2669,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 8,
+      "open": 7,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
