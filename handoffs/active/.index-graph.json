@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T22:17:40Z",
-  "head_sha": "ba0bc98724fab3ba9bbb34e19086dde0ba00d318",
+  "generated_at": "2026-12-25T22:19:10Z",
+  "head_sha": "31cac611250956241f01c62cd17bc81f3e63ff31",
   "inflow_summary": {
-    "churn_48h": 293,
-    "churn_7d": 387,
+    "churn_48h": 294,
+    "churn_7d": 388,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 80,
-      "ticked": 213,
+      "ticked": 214,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 107,
-      "ticked": 280,
+      "ticked": 281,
       "transferred_folded": 0
     },
-    "closed_48h": 213,
-    "closed_7d": 280,
+    "closed_48h": 214,
+    "closed_7d": 281,
     "followup_48h": 88,
     "followup_7d": 90,
     "intake_48h": 53,
@@ -677,18 +677,18 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 173,
-      "closed_in_file": 34,
-      "dispatchable": 22,
+      "closed": 174,
+      "closed_in_file": 35,
+      "dispatchable": 21,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 7,
         "operator_gated": 13
@@ -717,7 +717,7 @@
         "followup_7d": 1,
         "intake_48h": 3,
         "intake_7d": 6,
-        "open_followup_backed": 18,
+        "open_followup_backed": 17,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -865,7 +865,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 23,
+      "open": 22,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -4190,22 +4190,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 20,
+        "churn_48h": 16,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 17,
+        "closed_48h": 14,
+        "closed_7d": 18,
         "followup_48h": 4,
         "followup_7d": 4,
         "intake_48h": 3,
@@ -4213,6 +4213,15 @@
         "open_followup_backed": 27,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "31cac611250956241f01c62cd17bc81f3e63ff31",
+            "text": "TD-1d.2b \u2014 reconcile the GPU inference lock documentation with verified fan-out. [non-inference]\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4274,15 +4283,6 @@
             "kind": "ticked",
             "sha": "dac80f7691990fe6128db5f1c005bf60256e574b",
             "text": "[inference] Prototype a read-only experimental callback capturing aggregated Qwen4-35B-A3B inter\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "TD-ORDER-AUDIT-AND-REV-BENCH-1",
-            "kind": "ticked",
-            "sha": "185104b2bdb0933369fb56f3df5ef9ba5c613033",
-            "text": "[inference] Measure K-shift cyclic, identical-repeat (AA), K>=10 + multi-step compounding, and P\u2026",
             "window_48h": true
           }
         ],
