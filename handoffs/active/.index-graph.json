@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T05:49:42Z",
-  "head_sha": "695076f5acfda0f322bb8256ca08e4dcbf50a7d0",
+  "generated_at": "2026-12-25T05:52:04Z",
+  "head_sha": "0c028fbdc5e1c3676845d541fdc659919074ee5a",
   "inflow_summary": {
-    "churn_48h": 212,
-    "churn_7d": 302,
+    "churn_48h": 213,
+    "churn_7d": 303,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 141,
+      "ticked": 142,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 206,
+      "ticked": 207,
       "transferred_folded": 0
     },
-    "closed_48h": 141,
-    "closed_7d": 206,
+    "closed_48h": 142,
+    "closed_7d": 207,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1070,7 +1070,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 0,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -1089,22 +1089,22 @@
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1112,6 +1112,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "HIP-GATED-RMSNORM-SIGMOID-VIEW-1",
+            "kind": "ticked",
+            "sha": "0c028fbdc5e1c3676845d541fdc659919074ee5a",
+            "text": "[inference] On an experimental branch off v13.1 once the AK-TF2 witness parser clears, extend G5\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -1147,7 +1156,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-21",
+      "last_advanced": "2026-12-25",
       "next_action": "Rebase AK-GAP-1-STOCH-ACCEPT onto champion & run AK-Q38FN-SERVED-CENSUS whole-host",
       "open": 1,
       "priority": 0.5,
@@ -3954,16 +3963,16 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 225,
-      "closed_in_file": 40,
-      "dispatchable": 42,
+      "closed": 226,
+      "closed_in_file": 41,
+      "dispatchable": 41,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 12,
-        "operator_gated": 23
+        "operator_gated": 22
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -3989,7 +3998,7 @@
         "followup_7d": 2,
         "intake_48h": 3,
         "intake_7d": 9,
-        "open_followup_backed": 30,
+        "open_followup_backed": 29,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -4146,7 +4155,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 42,
+      "open": 41,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",

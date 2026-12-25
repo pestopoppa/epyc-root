@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 177
+      "open": 176
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -318,22 +318,22 @@
       "closed_in_file": 69,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -341,6 +341,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "HIP-GATED-RMSNORM-SIGMOID-VIEW-1",
+            "kind": "ticked",
+            "sha": "0c028fbdc5e1c3676845d541fdc659919074ee5a",
+            "text": "[inference] On an experimental branch off v13.1 once the AK-TF2 witness parser clears, extend G5\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-21",
             "dest": null,
@@ -376,7 +385,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-21",
+      "last_advanced": "2026-12-25",
       "open": 1,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -3548,8 +3557,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 225,
-      "closed_in_file": 40,
+      "closed": 226,
+      "closed_in_file": 41,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -3572,7 +3581,7 @@
         "followup_7d": 2,
         "intake_48h": 3,
         "intake_7d": 9,
-        "open_followup_backed": 30,
+        "open_followup_backed": 29,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -3728,7 +3737,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 42,
+      "open": 41,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
