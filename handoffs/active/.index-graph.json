@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T11:29:09Z",
-  "head_sha": "3660b635e1975e9622b48d263561ffbd73dd9f79",
+  "generated_at": "2026-12-25T11:44:01Z",
+  "head_sha": "172067a58aa3ab37ae73985a96730485e514cf93",
   "inflow_summary": {
     "churn_48h": 228,
-    "churn_7d": 319,
+    "churn_7d": 318,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 70,
@@ -208,11 +208,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 223,
+      "ticked": 222,
       "transferred_folded": 0
     },
     "closed_48h": 158,
-    "closed_7d": 223,
+    "closed_7d": 222,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 25,
@@ -697,7 +697,7 @@
       "id": "EVL-10",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -707,11 +707,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -780,15 +780,6 @@
             "kind": "ticked",
             "sha": "a96c6f5e2fd4c1eba868cc6959e2f67b4304d5e0",
             "text": "[non-inference] J1: Run SADL variance-energy share, mean cosine, rank/collapse and SIGReg FP64-r\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "MEMRL-VENN-TOPUP-1",
-            "kind": "ticked",
-            "sha": "df8f68ef51cf9d1d836419fc03dcafe4c551d22a",
-            "text": "[inference] Collect ~150-200 additional strictly-disjoint unseen non-VL non-504 rows onto /mnt/r\u2026",
             "window_48h": false
           }
         ],

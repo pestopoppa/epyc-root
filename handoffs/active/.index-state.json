@@ -2650,7 +2650,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2660,11 +2660,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2733,15 +2733,6 @@
             "kind": "ticked",
             "sha": "a96c6f5e2fd4c1eba868cc6959e2f67b4304d5e0",
             "text": "[non-inference] J1: Run SADL variance-energy share, mean cosine, rank/collapse and SIGReg FP64-r\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "MEMRL-VENN-TOPUP-1",
-            "kind": "ticked",
-            "sha": "df8f68ef51cf9d1d836419fc03dcafe4c551d22a",
-            "text": "[inference] Collect ~150-200 additional strictly-disjoint unseen non-VL non-504 rows onto /mnt/r\u2026",
             "window_48h": false
           }
         ],
