@@ -224,6 +224,10 @@
       · done when: TBO parity passes with zero HIP graph recaptures, and paired MI210 ABBA records decode/verify latency and rocprofv3 occupancy/LDS diffs across Qwen4, Q38FN, and DS41F routing regimes.
       · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0c.md`
       · tier: opus
+- [ ] **AK-ISA-ASM-SUPEROPT-PILOT-1** [inference] Execute a clean-room adaptation of nocompiler-dev/NoCompiler (Apache-2.0, intake-4558/4560) LLM-driven direct machine-code / inline-assembly (__asm__) inner-loop superoptimization onto gfx90a CDNA2 and Zen 5 AVX-512 targeting 1-2 hot integer/bit-unpack/dequant inner loops (IQ4_XS, Q1_0, EXL3, or FITQ2) under exact bit-level/SMT + exhaustive 65,536-pattern verification, plus FP64-oracle + gfx90a_hazard_gate 0-spill + NaN-prefill/canary + paired ABBA for FP/MFMA loops (post-v14 AutoKernel; strict zero code/derivative reuse from MITNC-1.0 alesha-pro/llm.asm intake-3057).
+      · done when: Clean-room LLM-driven __asm__ superoptimizer emits at least one verified gfx90a or Zen 5 hot bit-unpack/dequant inner loop clearing exact bit-level/SMT + exhaustive 65,536-pattern checks, gfx90a_hazard_gate 0-spill/0-hazard, FP64-oracle eager ceiling, NaN/canary guards, and paired ABBA receipt with >=5% op speedup and 0 bit drift.
+      · gate: AK-NOCOMPILER-CERT-AND-FP64-ORACLE-1        · inputs: `research/deep-dives/intake-20261225-dec25/w0b.md` `research/deep-dives/intake-20261225-dec25/w0c.md` `docs/guides/kernel-performance-runbook.md`
+      · tier: opus
 
 ### AutoKernel on every device and every dimension: long-context surfaces, attention routes, GPU serving, profilers as planner inputs
   - [x] **AKX-ALL-32** cross-lane quality gate so low-bit (ppl_contract) keeps can reach the global champion ✅ 2026-12-03 FOLDED into AKX-P2e (promotion gate)

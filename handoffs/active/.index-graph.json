@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T12:32:05Z",
-  "head_sha": "62d90220911bcee2a86b0dc07e1ec7bef5f02885",
+  "generated_at": "2026-12-25T12:32:58Z",
+  "head_sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
   "inflow_summary": {
-    "churn_48h": 235,
-    "churn_7d": 325,
+    "churn_48h": 239,
+    "churn_7d": 329,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 72,
-      "ticked": 163,
+      "ticked": 167,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 227,
+      "ticked": 231,
       "transferred_folded": 0
     },
-    "closed_48h": 163,
-    "closed_7d": 227,
+    "closed_48h": 167,
+    "closed_7d": 231,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 52,
@@ -2793,13 +2793,13 @@
       ],
       "closed": 222,
       "closed_in_file": 69,
-      "dispatchable": 11,
+      "dispatchable": 12,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 8,
+        "inference_gated": 9,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -2827,7 +2827,7 @@
         "intake_48h": 5,
         "intake_7d": 5,
         "open_followup_backed": 8,
-        "open_intake_backed": 3,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2923,7 +2923,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 11,
+      "open": 12,
       "priority": 0.1786,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture hal",
@@ -4046,22 +4046,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 15,
+        "churn_48h": 10,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 12,
+        "closed_48h": 8,
+        "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -4069,6 +4069,15 @@
         "open_followup_backed": 29,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "HARNESS-SWARMS4SCI-DISCRIMINATING-GATE-1",
+            "kind": "ticked",
+            "sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
+            "text": "[non-inference] Enforce Swarms4Sci's discriminating-test verification gate (intake-4599) on proa\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4130,15 +4139,6 @@
             "kind": "ticked",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "TD-30a \u2014 merge the champion-sidecar judge backend to orch main. Branch feat/judge-champion-backe\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "ORCH-CARTA-PLAN-AND-AISIM-MATRIX-1",
-            "kind": "ticked",
-            "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
-            "text": "[non-inference] Prototype CARTA's pending token-span compaction plan (token ranges, first edited\u2026",
             "window_48h": true
           }
         ],
@@ -4977,18 +4977,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 0,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
       "closed": 390,
       "closed_in_file": 110,
-      "dispatchable": 61,
+      "dispatchable": 62,
       "domain": "user-facing-harness",
-      "effective_readiness": "inference_only",
+      "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 0,
+        "actionable": 1,
         "dep_blocked": 9,
         "inference_gated": 27,
         "operator_gated": 26
@@ -4997,29 +4997,56 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 19,
+        "churn_48h": 13,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 7,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 15,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 15,
+        "closed_48h": 10,
+        "closed_7d": 18,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 6,
         "intake_7d": 12,
-        "open_followup_backed": 49,
+        "open_followup_backed": 50,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "HARNESS-A2UI-AND-PREFERENCE-CAPTURE-1",
+            "kind": "ticked",
+            "sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
+            "text": "[non-inference] Specify and unit-test an allowlisted declarative A2UI SSE event contract with ho\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "HARNESS-CODE-MODE-BM25-AND-RLM-RECOVERY-1",
+            "kind": "ticked",
+            "sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
+            "text": "[non-inference] Add a field-weighted BM25 tool selector and durable in-flight REPL program suspe\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "HARNESS-TML-PRE-EXEC-MONITOR-AND-ALDERSON-1",
+            "kind": "ticked",
+            "sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
+            "text": "[non-inference] Wire Taming Reward Seeking's deterministic synchronous pre-execution tool-call m\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -5063,33 +5090,6 @@
             "kind": "ticked",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "CODEMODE-REL-EMBED-PLACE \u2014 stack-change package for the production picker-embedder placement. [n\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "REPL-EMB-2.8a - persist REPL spill-follow / context-bundle traces so 2.8 can fire (derived 2026-\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "REPL-EMB-R4 - routing_graph Kuzu/DuckDB DOUBLE[1024] node tables to 256. [non-inference] Three n\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "HARN-DS41F-1214-RENDER-AND-INKLING-GRAMMAR-1",
-            "kind": "ticked",
-            "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
-            "text": "[non-inference] Add a 20-conversation golden prompt-render diff comparing DeepSeek-V4.1-Flash-12\u2026",
             "window_48h": true
           }
         ],
@@ -5195,7 +5195,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 62,
+      "open": 63,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

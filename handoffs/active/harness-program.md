@@ -230,6 +230,10 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
       · done when: Allowlisted A2UI SSE validator, replay-nonce callback verifier, and immutable human-vs-system preference log schema pass targeted pytest and ruff.
       · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0p.md`
       · tier: sonnet
+- [ ] **UFH-ANDROID-INTRANET-APK-1** [non-inference] Build a minimal, sideloadable Android APK for Daniele's phone over the local intranet (LAN/Tailscale) targeting Beelzebub :8000 and hot STT/TTS endpoints with text chat, image/file upload, push-to-talk STT, streaming TTS playback, and effort/terseness toggles, structured cleanly for iterative expansion (post-v14 User-Facing Harness Sprint).
+      · done when: Reproducible Gradle/CLI APK build produces a signed debug/release sideloadable Android APK verified against Beelzebub :8000 mock/live endpoints for SSE text chat, multipart image/file upload, push-to-talk STT, streaming TTS playback, and effort/terseness headers with automated unit/instrumentation tests passing.
+      · gate: none        · inputs: `handoffs/active/harness-program.md`
+      · tier: sonnet
 
 ## Track: repl-turn-efficiency
 

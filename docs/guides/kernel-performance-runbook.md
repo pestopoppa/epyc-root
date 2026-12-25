@@ -1,6 +1,13 @@
-# Kernel performance runbook for a new model (v1.2, consolidated)
+# Kernel performance runbook for a new model (v1.3, consolidated)
 
-> **Status: v1.2 UPDATED 2026-12-24 — single canonical SSOT.** The former standalone Bulk-First runbook
+> **Status: v1.3 UPDATED 2026-12-25 — single canonical SSOT (Dec 24–25 `v14` Macro-Blitz & NoCompiler/BFL distillation).**
+> Folds in the Dec 24–25 `v14` Regime-A fast-reject priors (saved-logit backbone-vs-PLE/Engram KLD decomposition,
+> exact-equivalence structural wins first, `1.75 bpw IQ1_M` KLD cliff, permanent co-resident spare-HBM hybrid over
+> `190–233 s` cold swaps, `ROCm >= 4 MiB` SDMA threshold, and `--reasoning off` head-to-head specialist gates) plus
+> `NoCompiler` + `BFL` verification & clean-room ISA-superoptimization discipline (§4.6, `AK-NOCOMPILER-CERT-AND-FP64-ORACLE-1`
+> -> `AK-ISA-ASM-SUPEROPT-PILOT-1`, zero code reuse from `MITNC-1.0` `llm.asm`). No benchmarks were run for this doc revision.
+>
+> **v1.2 status: UPDATED 2026-12-24 — consolidated.** The former standalone Bulk-First runbook
 > (Regime A v1.0, adopted 2026-12-24) is folded into §3 of this file; there is no second runbook. Every run enters
 > **Regime A (Bulk-First Macro-Blitz, `B0 -> B4`, §3)** first. It is mandatory before any marginal iteration
 > (`M5`). `M5` stays locked until the Macro-to-Micro Exit Gate (§3.3) passes **and** the operator opts in.
@@ -261,7 +268,7 @@ Each lane works in its own worktree off the candidate base, and every toggle is 
 | 4 | Root `scripts/autokernel/reciprocal_source_preflight.py --wave64` (CUDA ports) | clean | `1b5eccc48` |
 | 5 | Root `scripts/autokernel/megaverify_hip_contracts.py` (`verify(Kernel)`) + EIR `scripts/analysis/akx_lachesis_litmus_and_sentryward.py` (`verify_litmus` where applicable) | all fixtures pass | `ea7916f34`; EIR `d5d6a6bdc` |
 | 6 | Root `scripts/autokernel/runbook_canary_abba_audit.py`: poisoned `M ∈ {bm-1, bm, bm+1, 2·bm-1}`, NaN/`0xa5` | `validate_poison` + `validate_canaries` pass | `a2b837dfd` |
-| 7 | EIR `scripts/kernel_rnd/autokernel/evaluator/correctness.py` (`evaluate_t0`, NaN/Inf/scale-aware) | fail-closed on any mismatch | `7ab857e35` |
+| 7 | EIR `scripts/kernel_rnd/autokernel/evaluator/correctness.py` (`evaluate_t0`, NaN/Inf/scale-aware) + `NoCompiler`/`BFL` exhaustive 65,536-pattern BF16/FP16 & FP64-oracle eager-ceiling checks (§4.6) | fail-closed on any mismatch or error above eager baseline | `7ab857e35`; `intake-4558/4561` |
 
 #### Stage 2 — Single-build batched witness and KLD screen
 
@@ -455,6 +462,58 @@ true prospective calibration begins in Iteration 1.
 
 **Mandatory:** log `target_effect` (predicted fraction of step time, with its basis) **before** the build.
 A candidate without it does not build.
+
+### 4.6 Dec 24–25 `v14` Macro-Blitz Priors & NoCompiler/BFL Verification / ISA-Superopt Discipline (`v1.3`)
+
+Every future model kernel sprint and AutoKernel authoring wave inherits two mandatory v1.3 additions distilled from
+the Dec 24–25 `v14` sprint and `intake-20261225-dec25` (`w0b.md` / `w0c.md`):
+
+#### A. Dec 24–25 `v14` Regime-A Macro-Blitz & Fast-Reject Priors
+1. **Saved-logit KLD decomposition before blaming auxiliary tables:** Before modifying quantization packs or suspecting
+   `PLE` / `Engram` tables, decompose full-vocabulary KLD on saved logits into **backbone quant error vs auxiliary-table
+   (`PLE`/`Engram`) error** with an explicit BF16/Q8_0 auxiliary-table control arm.
+2. **Exact-equivalence structural wins first:** Exhaust 0-bit-diff / exact-math structural wins before lossy heuristics
+   or speculative rewrites — specifically: `DS41-CED` exact candidate tail, `O(1)` epoch-membership indexer
+   parallelization, `tinyBLAS` small-`n` verify dispatch (`n = 5..7`), `hc_mixes` fused Q8, and
+   `-ot per_layer_token_embd=CPU --ple Q8_0` host-resident embedding offload.
+3. **`1.75 bpw IQ1_M` KLD cliff fast-reject (`0.49–0.87`):** For frontier and general serving roles, fast-reject
+   `~1.75 bpw` (`IQ1_M`) candidates immediately if full-vocab KLD falls into the `0.49–0.87` cliff rather than spending
+   MI210/EPYC ABBA budget optimizing throughput on an unpromotable quality tier.
+4. **Permanent co-resident spare-HBM hybrid over `190–233 s` cold swaps:** Prefer permanently co-resident hybrid
+   placement in spare HBM2e (holding hot non-expert/KV/draft surfaces resident) over dynamic cold model reloads; a
+   `190–233 s` cold swap invalidates interactive latency SLOs regardless of peak steady-state tok/s.
+5. **`ROCm >= 4 MiB` SDMA transfer threshold:** When pinning host-resident MoE experts or host-mapped buffers on MI210
+   (`hipHostRegister` / removing `GGML_CUDA_NO_PINNED=1`), honor ROCm's `>= 4 MiB` SDMA threshold; small `<= 1 MiB`
+   transfers hit CU-blit/launch stalls if pinned indiscriminately.
+6. **`--reasoning off` wall-time + solve-rate head-to-head specialist gate:** Never promote a specialist model on
+   reasoning-on accuracy alone; require a matched head-to-head matrix explicitly including `--reasoning off` wall time
+   and solve rate against the standing generalist before promotion.
+
+#### B. `NoCompiler` + `BFL` Verification & Clean-Room ISA-Superoptimization Discipline (`w0b.md` / `w0c.md`)
+1. **Untrusted-search / trusted-replay verification (`AK-NOCOMPILER-CERT-AND-FP64-ORACLE-1`):** Treat every LLM-proposed
+   kernel rewrite as an untrusted candidate verified by a small, trusted offline checker before any hardware run:
+   - **Exhaustive `65,536`-input bit-level BF16/FP16 checks:** Replace random sampling with exhaustive verification across
+     all `2^16` encodings (normals, subnormals, signed zero, infinities, NaNs) for unary/rounding transforms (e.g.,
+     `autokernel-asm-retarget` R7 `bf16` CAS rounding).
+   - **Contract-first integer loop preconditions:** Require explicit alignment, stride, aliasing, and non-overflow
+     contracts plus bit-vector rewrite lemma checks on integer/bit-unpack loops.
+   - **FP64-oracle no-worse-than-eager ceiling (`BFL`):** Compute an FP64 ground-truth reference and reject any fused or
+     rewritten FP kernel whose max/RMS error exceeds the eager baseline error ceiling.
+   - **NaN-prefill + `0xa5` canary OOB guards:** Pre-fill all output buffers with signaling NaN / `0xa5` poison bytes
+     and surround live slices with guard canaries across `M ∈ {bm-1, bm, bm+1, 2·bm-1}` (`runbook_canary_abba_audit.py`).
+2. **`M`-band dispatch & `gfx90a` micro-architectural envelope:** Specialize dispatch cleanly across `M`-bands (`M=1`
+   decode, `M=2..8` verify/small-batch, `M>=16` prefill) rather than forcing one tile shape across regimes; on CDNA2
+   `gfx90a` keep hot tiles inside 64 KiB LDS double-buffering + AccVGPR residency with epilogue fusion (e.g.,
+   `HyperHadamard` MFMA butterfly reordering, QKV+RMSNorm+RoPE).
+3. **Clean-room direct `__asm__` hot-loop superoptimization (`AK-ISA-ASM-SUPEROPT-PILOT-1`, gated on
+   `AK-NOCOMPILER-CERT-AND-FP64-ORACLE-1`):** Adapt `nocompiler-dev/NoCompiler`'s Apache-2.0 search-and-prove workflow
+   clean-room onto **`gfx90a` CDNA2** and **`Zen 5` AVX-512**, starting strictly on 1–2 hot integer/bit-unpack/dequant
+   inner loops (`IQ4_XS` / `Q1_0` / `EXL3` / `FITQ2`) where exact bit-level/SMT + exhaustive `65,536`-pattern
+   verification holds, and requiring FP64-oracle + `gfx90a_hazard_gate` (0 spills, 0 MFMA/SDWA hazards) + NaN-prefill/canary
+   + paired ABBA for any FP/MFMA loop.
+   - **Hard Governance Prohibition (`K3`):** **Strict zero code or derivative reuse from `alesha-pro/llm.asm`
+     (`intake-3057`)**, which switched to `MITNC-1.0` ("MIT + NO CLAUDE") forbidding Claude-operated pipelines with
+     derivative flow-down. All superoptimization tooling and emitted kernels must remain 100% clean-room Apache-2.0/MIT.
 
 ## 5. Five-gate funnel (G0–G4b), correctness, and regression ladder
 
@@ -655,6 +714,11 @@ Regime A X-ray (§1.1); Phases 3–4 run inside bulk waves (§3.2).
 - [x] v1.1 Waves 1–3 (2026-12-14): see v1.1 banner (`8a6645d54`, `ccc60c5ba`, `f5fc9294f`).
 - [x] v1.2 Regime A Bulk-First (2026-12-24): EIR Wave 2 `bulk_planner.py` + `bulk_wave_driver.py` LIVE (`8a6645d54`);
       consolidated into this single runbook the same day (zero-GPU / offline verification only).
+- [x] v1.3 Dec 25 distillation (2026-12-25): folded Dec 24–25 `v14` Macro-Blitz fast-reject priors (saved-logit KLD
+      decomposition, exact-equivalence structural wins first, `1.75 bpw IQ1_M` KLD cliff, co-resident spare-HBM hybrid
+      over `190–233 s` cold swaps, `ROCm >= 4 MiB` SDMA threshold, `--reasoning off` specialist gate) and `NoCompiler` +
+      `BFL` verification & clean-room `__asm__` ISA-superopt discipline (`§4.6`, `AK-ISA-ASM-SUPEROPT-PILOT-1`, zero
+      `MITNC-1.0` `llm.asm` reuse).
 - [ ] Stage 5 (NEXT): Iteration 1 live unattended run on the next new model (with decision telemetry, entering Regime A),
       prospective re-calibration, and cutover of proven mechanical transitions into the Iteration 2 0-token Python FSM.
 
