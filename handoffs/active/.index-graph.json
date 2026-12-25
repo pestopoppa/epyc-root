@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T06:01:04Z",
-  "head_sha": "06335728026fd5db0e8b0fbdd8b6cdc910cde502",
+  "generated_at": "2026-12-25T06:02:19Z",
+  "head_sha": "6790a726c41fc8000607ee2ab2ac51a019920bfb",
   "inflow_summary": {
-    "churn_48h": 216,
-    "churn_7d": 306,
+    "churn_48h": 217,
+    "churn_7d": 307,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 145,
+      "ticked": 146,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 210,
+      "ticked": 211,
       "transferred_folded": 0
     },
-    "closed_48h": 145,
-    "closed_7d": 210,
+    "closed_48h": 146,
+    "closed_7d": 211,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1576,15 +1576,15 @@
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 178,
-      "closed_in_file": 40,
-      "dispatchable": 21,
+      "closed": 179,
+      "closed_in_file": 41,
+      "dispatchable": 20,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 10,
-        "inference_gated": 7,
+        "inference_gated": 6,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -1612,7 +1612,7 @@
         "intake_48h": 5,
         "intake_7d": 7,
         "open_followup_backed": 16,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1763,7 +1763,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 21,
+      "open": 20,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -4728,7 +4728,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -4747,22 +4747,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_48h": 4,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "closed_48h": 2,
+        "closed_7d": 3,
         "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 0,
@@ -4770,6 +4770,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "6790a726c41fc8000607ee2ab2ac51a019920bfb",
+            "text": "KVU-20 \u2014 cross-slot prefix fork anchored on recurrent checkpoints, plus trunk-first dispatch. [i\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -4870,7 +4879,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
       "open": 14,
       "priority": 0.9643,

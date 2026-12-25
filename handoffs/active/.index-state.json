@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 110
+      "open": 109
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2386,22 +2386,22 @@
       "closed_in_file": 122,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_48h": 4,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "closed_48h": 2,
+        "closed_7d": 3,
         "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 0,
@@ -2409,6 +2409,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "6790a726c41fc8000607ee2ab2ac51a019920bfb",
+            "text": "KVU-20 \u2014 cross-slot prefix fork anchored on recurrent checkpoints, plus trunk-first dispatch. [i\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2509,7 +2518,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "open": 14,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -2524,8 +2533,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 178,
-      "closed_in_file": 40,
+      "closed": 179,
+      "closed_in_file": 41,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -2549,7 +2558,7 @@
         "intake_48h": 5,
         "intake_7d": 7,
         "open_followup_backed": 16,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2699,7 +2708,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 21,
+      "open": 20,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
