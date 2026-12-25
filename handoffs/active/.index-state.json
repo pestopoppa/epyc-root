@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 100
+      "open": 99
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1336,8 +1336,8 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 223,
-      "closed_in_file": 62,
+      "closed": 224,
+      "closed_in_file": 63,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -1361,7 +1361,7 @@
         "intake_48h": 2,
         "intake_7d": 2,
         "open_followup_backed": 2,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -1464,7 +1464,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 4,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2990,22 +2990,22 @@
       "closed_in_file": 58,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 25,
-        "churn_7d": 35,
+        "churn_48h": 26,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
-        "closed_7d": 22,
+        "closed_48h": 16,
+        "closed_7d": 23,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 6,
@@ -3013,6 +3013,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "MODEL-QWEN4-THINKINGLESS-AND-THINKINGCAP-1",
+            "kind": "ticked",
+            "sha": "47bcbaac3f21dc677232967eb13c5a2c111afaae",
+            "text": "[inference] Evaluate the 72 KB Apache-2.0 Qwen4-35B-A3B Thinkingless rank-1 GGUF LoRA (--lora-sc\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3074,15 +3083,6 @@
             "kind": "ticked",
             "sha": "c80d32179517d7e25333925df43349093b664b3c",
             "text": "WG-LFMI-5 \u2014 RE-OPEN the 2.6B reasoning variant on a RESIDENCY argument, not a rate argument. [in\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QUANT-GLIMMER15-RCO-ARM-1",
-            "kind": "ticked",
-            "sha": "6e3b51965a26c02680f7e4dbc500d8f02fe1cd57",
-            "text": "[inference] Add unedited stock-weight AtomicChat/Muse-Glimmer-1.5-30B-GGUF (intake-4450; standar\u2026",
             "window_48h": true
           }
         ],

@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T13:34:34Z",
-  "head_sha": "580151b8d1976f2c8c761fdbe141b78d2bf379bc",
+  "generated_at": "2026-12-25T14:00:05Z",
+  "head_sha": "47bcbaac3f21dc677232967eb13c5a2c111afaae",
   "inflow_summary": {
-    "churn_48h": 248,
-    "churn_7d": 338,
+    "churn_48h": 249,
+    "churn_7d": 339,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 72,
-      "ticked": 176,
+      "ticked": 177,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 240,
+      "ticked": 241,
       "transferred_folded": 0
     },
-    "closed_48h": 176,
-    "closed_7d": 240,
+    "closed_48h": 177,
+    "closed_7d": 241,
     "followup_48h": 61,
     "followup_7d": 64,
     "intake_48h": 53,
@@ -242,22 +242,22 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 25,
-        "churn_7d": 35,
+        "churn_48h": 26,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
-        "closed_7d": 22,
+        "closed_48h": 16,
+        "closed_7d": 23,
         "followup_48h": 7,
         "followup_7d": 7,
         "intake_48h": 6,
@@ -265,6 +265,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "MODEL-QWEN4-THINKINGLESS-AND-THINKINGCAP-1",
+            "kind": "ticked",
+            "sha": "47bcbaac3f21dc677232967eb13c5a2c111afaae",
+            "text": "[inference] Evaluate the 72 KB Apache-2.0 Qwen4-35B-A3B Thinkingless rank-1 GGUF LoRA (--lora-sc\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -326,15 +335,6 @@
             "kind": "ticked",
             "sha": "c80d32179517d7e25333925df43349093b664b3c",
             "text": "WG-LFMI-5 \u2014 RE-OPEN the 2.6B reasoning variant on a RESIDENCY argument, not a rate argument. [in\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QUANT-GLIMMER15-RCO-ARM-1",
-            "kind": "ticked",
-            "sha": "6e3b51965a26c02680f7e4dbc500d8f02fe1cd57",
-            "text": "[inference] Add unedited stock-weight AtomicChat/Muse-Glimmer-1.5-30B-GGUF (intake-4450; standar\u2026",
             "window_48h": true
           }
         ],
@@ -2013,15 +2013,15 @@
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 223,
-      "closed_in_file": 62,
-      "dispatchable": 4,
+      "closed": 224,
+      "closed_in_file": 63,
+      "dispatchable": 3,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -2049,7 +2049,7 @@
         "intake_48h": 2,
         "intake_7d": 2,
         "open_followup_backed": 2,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -2153,7 +2153,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 4,
+      "open": 3,
       "priority": 0.5357,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor (this is what remains of OP-37)",
