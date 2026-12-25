@@ -1404,22 +1404,22 @@
       "closed_in_file": 123,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 4,
+        "churn_48h": 3,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 4,
+        "closed_48h": 3,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1427,6 +1427,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DS41F-LINEAR-INDEXER-REPLAY-AND-PORT-1",
+            "kind": "ticked",
+            "sha": "84d05127772f7fc902aa091eed3f0f86216b74fb",
+            "text": "[inference] Profile LIGHTNING_INDEXER + TOP_K (+ candidate get_rows) share of DeepSeek-V4.1-Flas\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1516,7 +1525,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {

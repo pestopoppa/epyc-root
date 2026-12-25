@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T00:49:13Z",
-  "head_sha": "9b3b66a62dbe5d3c6a783738682d574bb90a3766",
+  "generated_at": "2026-12-25T00:53:25Z",
+  "head_sha": "84d05127772f7fc902aa091eed3f0f86216b74fb",
   "inflow_summary": {
-    "churn_48h": 181,
-    "churn_7d": 271,
+    "churn_48h": 182,
+    "churn_7d": 272,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 110,
+      "ticked": 111,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 175,
+      "ticked": 176,
       "transferred_folded": 0
     },
-    "closed_48h": 110,
-    "closed_7d": 175,
+    "closed_48h": 111,
+    "closed_7d": 176,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -2131,7 +2131,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -2150,22 +2150,22 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 4,
+        "churn_48h": 3,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 4,
+        "closed_48h": 3,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2173,6 +2173,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DS41F-LINEAR-INDEXER-REPLAY-AND-PORT-1",
+            "kind": "ticked",
+            "sha": "84d05127772f7fc902aa091eed3f0f86216b74fb",
+            "text": "[inference] Profile LIGHTNING_INDEXER + TOP_K (+ candidate get_rows) share of DeepSeek-V4.1-Flas\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2262,7 +2271,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
       "open": 11,
       "priority": 0.75,
