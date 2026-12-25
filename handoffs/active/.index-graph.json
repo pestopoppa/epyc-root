@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T00:05:41Z",
-  "head_sha": "c3e252a265efcbb462e056b4aef51f0d2a6c6e57",
+  "generated_at": "2026-12-25T00:07:35Z",
+  "head_sha": "65a316f4401820fb5065371b33be00d5ee90cc60",
   "inflow_summary": {
-    "churn_48h": 174,
-    "churn_7d": 264,
+    "churn_48h": 177,
+    "churn_7d": 267,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 103,
+      "ticked": 106,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 168,
+      "ticked": 171,
       "transferred_folded": 0
     },
-    "closed_48h": 103,
-    "closed_7d": 168,
+    "closed_48h": 106,
+    "closed_7d": 171,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1360,22 +1360,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 5,
+        "churn_48h": 6,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 5,
+        "closed_48h": 6,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1383,6 +1383,24 @@
         "open_followup_backed": 7,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DSPARK-ANCHOR-STRIDED-VIEW-1",
+            "kind": "ticked",
+            "sha": "4131d1fabc69460a48cf1f0db0476520b3b647f5",
+            "text": "[inference] Port upstream llama.cpp PR #34357 (intake-3927) onto s1-v13-candidate (3443d45ce) to\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "Q38FN-MTP-DEPTH-SAMPLED-RECHECK-1",
+            "kind": "ticked",
+            "sha": "4131d1fabc69460a48cf1f0db0476520b3b647f5",
+            "text": "[inference] Run a bounded Zen 5 48T/96T paired ABBA MTP depth sweep d in {1, 2, 3, 5} on Qwen3.8\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1515,18 +1533,18 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 175,
-      "closed_in_file": 37,
-      "dispatchable": 24,
+      "closed": 176,
+      "closed_in_file": 38,
+      "dispatchable": 23,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 11,
+        "dep_blocked": 10,
         "inference_gated": 9,
         "operator_gated": 4
       },
@@ -1534,29 +1552,38 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 15,
+        "churn_48h": 7,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 13,
+        "closed_48h": 6,
+        "closed_7d": 14,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 5,
         "intake_7d": 7,
         "open_followup_backed": 17,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QSA-GVR-TOPK-1",
+            "kind": "ticked",
+            "sha": "65a316f4401820fb5065371b33be00d5ee90cc60",
+            "text": "[inference] Dump QSA indexer scores alongside indices on Qwen4-35B-A3B at 32K/256K/704K (extendi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1618,15 +1645,6 @@
             "kind": "ticked",
             "sha": "d1a172b888cc94a81058f6efca94c5d2a2de1fdd",
             "text": "[non-inference] Run an offline CPU screen (pinned taskset -c 20-23, zero champion contact) on ca\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-22",
-            "dest": null,
-            "id": "BIRCH-FARFIELD-OFFLINE-ARM-1",
-            "kind": "ticked",
-            "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
-            "text": "[non-inference] Add BIRCH-drop, BIRCH-p0 monopole, and BIRCH-hp damped log(cosh)/tanh quadrupole\u2026",
             "window_48h": false
           }
         ],
@@ -1704,9 +1722,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 24,
+      "open": 23,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",

@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 144
+      "open": 143
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2452,33 +2452,42 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 175,
-      "closed_in_file": 37,
+      "closed": 176,
+      "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 15,
+        "churn_48h": 7,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 13,
+        "closed_48h": 6,
+        "closed_7d": 14,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 5,
         "intake_7d": 7,
         "open_followup_backed": 17,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QSA-GVR-TOPK-1",
+            "kind": "ticked",
+            "sha": "65a316f4401820fb5065371b33be00d5ee90cc60",
+            "text": "[inference] Dump QSA indexer scores alongside indices on Qwen4-35B-A3B at 32K/256K/704K (extendi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2540,15 +2549,6 @@
             "kind": "ticked",
             "sha": "d1a172b888cc94a81058f6efca94c5d2a2de1fdd",
             "text": "[non-inference] Run an offline CPU screen (pinned taskset -c 20-23, zero champion contact) on ca\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-22",
-            "dest": null,
-            "id": "BIRCH-FARFIELD-OFFLINE-ARM-1",
-            "kind": "ticked",
-            "sha": "fc46119c1f281e70a40b1f76206de46a6b9d2fd8",
-            "text": "[non-inference] Add BIRCH-drop, BIRCH-p0 monopole, and BIRCH-hp damped log(cosh)/tanh quadrupole\u2026",
             "window_48h": false
           }
         ],
@@ -2626,8 +2626,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
-      "open": 24,
+      "last_advanced": "2026-12-25",
+      "open": 23,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3683,22 +3683,22 @@
       "closed_in_file": 71,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 5,
+        "churn_48h": 6,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 5,
+        "closed_48h": 6,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3706,6 +3706,24 @@
         "open_followup_backed": 7,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "DSPARK-ANCHOR-STRIDED-VIEW-1",
+            "kind": "ticked",
+            "sha": "4131d1fabc69460a48cf1f0db0476520b3b647f5",
+            "text": "[inference] Port upstream llama.cpp PR #34357 (intake-3927) onto s1-v13-candidate (3443d45ce) to\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "Q38FN-MTP-DEPTH-SAMPLED-RECHECK-1",
+            "kind": "ticked",
+            "sha": "4131d1fabc69460a48cf1f0db0476520b3b647f5",
+            "text": "[inference] Run a bounded Zen 5 48T/96T paired ABBA MTP depth sweep d in {1, 2, 3, 5} on Qwen3.8\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
