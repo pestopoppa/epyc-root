@@ -194,27 +194,27 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T17:42:40Z",
-  "head_sha": "34ae3008899a063e50326c5ff86cbffe2c5f1fca",
+  "generated_at": "2026-12-25T18:35:55Z",
+  "head_sha": "fff436532fb4514607187055e5d5c1b3435fded0",
   "inflow_summary": {
-    "churn_48h": 253,
-    "churn_7d": 347,
+    "churn_48h": 254,
+    "churn_7d": 348,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 182,
+      "ticked": 183,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 249,
+      "ticked": 250,
       "transferred_folded": 0
     },
-    "closed_48h": 182,
-    "closed_7d": 249,
+    "closed_48h": 183,
+    "closed_7d": 250,
     "followup_48h": 61,
-    "followup_7d": 64,
+    "followup_7d": 63,
     "intake_48h": 51,
     "intake_7d": 102,
     "retired_churn_48h": [],
@@ -227,15 +227,15 @@
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 192,
-      "closed_in_file": 58,
-      "dispatchable": 9,
+      "closed": 193,
+      "closed_in_file": 59,
+      "dispatchable": 8,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 7,
+        "inference_gated": 6,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -263,7 +263,7 @@
         "intake_48h": 6,
         "intake_7d": 8,
         "open_followup_backed": 3,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -449,7 +449,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 9,
+      "open": 8,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -1597,22 +1597,22 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 20,
+        "churn_48h": 12,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 17,
+        "closed_48h": 10,
+        "closed_7d": 18,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -1620,6 +1620,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "QSA-LEASE-AND-QUEST-OFFLINE-SCREEN-1",
+            "kind": "ticked",
+            "sha": "fff436532fb4514607187055e5d5c1b3435fded0",
+            "text": "[inference] Inside `QSA-GVR-TOPK-1`'s existing `LLAMA_QSA_TOPK_SCORE_DUMP` replay (zero extra GP\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1681,15 +1690,6 @@
             "kind": "ticked",
             "sha": "da75775aa3bd4c420ad2dab648a29506617c7a08",
             "text": "[inference] Add and execute a Qwen4 QSA n_kv block-boundary parity sweep across n_kv in {2047, 2\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0474ed6b946a67dd40cc444278c89e56c18e7624",
-            "text": "YARN-1M \u2014 research: what fits 1M, and how the hybrid recurrent layers behave past 262K (in fligh\u2026",
             "window_48h": true
           }
         ],
@@ -4858,7 +4858,7 @@
         "closed_48h": 3,
         "closed_7d": 4,
         "followup_48h": 1,
-        "followup_7d": 2,
+        "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 9,
@@ -4946,15 +4946,6 @@
             "ts": "2026-12-24T12:26:08+00:00",
             "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-18",
-            "id": "LLAMA-DSV4-CACHE-CLEAR-COMPRESSED-1",
-            "intakes": [],
-            "title": "[inference] Backport upstream `llama.cpp` PR `#26756` (`b0539c43e`: replace all-stream `kv_csa/k\u2026",
-            "ts": "2026-12-18T17:48:18+00:00",
-            "via": "chore(s0): wrap up Wave BP (adff2d24), T1703, and file L",
-            "window_48h": false
           }
         ],
         "recent_intakes": [
