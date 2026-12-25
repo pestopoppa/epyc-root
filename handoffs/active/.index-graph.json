@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T00:01:40Z",
-  "head_sha": "8f21835d84f586c3bf76437818fb8c81c9c75f52",
+  "generated_at": "2026-12-25T00:03:12Z",
+  "head_sha": "6198e0b559b005208ea1a2fdc1ee05f51ecfd9dc",
   "inflow_summary": {
-    "churn_48h": 172,
-    "churn_7d": 262,
+    "churn_48h": 173,
+    "churn_7d": 263,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 101,
+      "ticked": 102,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 166,
+      "ticked": 167,
       "transferred_folded": 0
     },
-    "closed_48h": 101,
-    "closed_7d": 166,
+    "closed_48h": 102,
+    "closed_7d": 167,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1719,7 +1719,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1738,22 +1738,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 13,
+        "churn_48h": 10,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 9,
+        "closed_48h": 7,
+        "closed_7d": 10,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -1761,6 +1761,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "GDN-MXR-PREFILL-INV-1",
+            "kind": "ticked",
+            "sha": "6198e0b559b005208ea1a2fdc1ee05f51ecfd9dc",
+            "text": "[inference] Profile live v13.1 GDN prefill triangular-inversion dispatch on MI210, then compare \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1822,15 +1831,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "CH-28d - adopt path-independent builds in the fold recipe (proposal, needs operator OK to touch \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CH-30b - after CH-30 folds, remove leak-only workarounds [too-big: v10 harness still needs guard\u2026",
             "window_48h": true
           }
         ],
@@ -1916,7 +1916,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
       "open": 8,
       "priority": 1.0,
