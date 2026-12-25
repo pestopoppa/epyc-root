@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 164
+      "open": 163
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1717,22 +1717,22 @@
       "closed_in_file": 77,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 14,
+        "churn_48h": 10,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 12,
+        "closed_48h": 10,
+        "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -1740,6 +1740,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "ANTI-MISSED-FOLD-GATE-1",
+            "kind": "ticked",
+            "sha": "2d9eabc340b62fcbcd65b66dae1f2edd39241688",
+            "text": "[non-inference] Track Batch C.1 and C.2 structural guardrails for missed folds, covering managed\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1801,15 +1810,6 @@
             "kind": "ticked",
             "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
             "text": "[operator-decision] \u2014 run `scripts/coordination/rowflow2/run_shadow.sh` for 7 CONSECUTIVE days (\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "LOOP-5B",
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "the other three LOOP-5 metrics are still `unknown` in `loop_metrics.py`: idle-h (keeper emits po\u2026",
             "window_48h": true
           }
         ],
@@ -3844,8 +3844,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 230,
-      "closed_in_file": 45,
+      "closed": 231,
+      "closed_in_file": 46,
       "guarded": 0,
       "inflow": {
         "churn_48h": 14,
@@ -3869,7 +3869,7 @@
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 28,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -4042,7 +4042,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 39,
+      "open": 38,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

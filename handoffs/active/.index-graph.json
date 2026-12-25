@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T22:09:07Z",
-  "head_sha": "a9e6c071f2e2e405087f6772d75a1284883dae3c",
+  "generated_at": "2026-12-25T22:12:46Z",
+  "head_sha": "2d9eabc340b62fcbcd65b66dae1f2edd39241688",
   "inflow_summary": {
-    "churn_48h": 291,
-    "churn_7d": 385,
+    "churn_48h": 292,
+    "churn_7d": 386,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 80,
-      "ticked": 211,
+      "ticked": 212,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 107,
-      "ticked": 278,
+      "ticked": 279,
       "transferred_folded": 0
     },
-    "closed_48h": 211,
-    "closed_7d": 278,
+    "closed_48h": 212,
+    "closed_7d": 279,
     "followup_48h": 88,
     "followup_7d": 90,
     "intake_48h": 53,
@@ -4175,16 +4175,16 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 230,
-      "closed_in_file": 45,
-      "dispatchable": 39,
+      "closed": 231,
+      "closed_in_file": 46,
+      "dispatchable": 38,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 2,
         "dep_blocked": 7,
         "inference_gated": 10,
-        "operator_gated": 20
+        "operator_gated": 19
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -4211,7 +4211,7 @@
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 28,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -4385,7 +4385,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 39,
+      "open": 38,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -4585,22 +4585,22 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 14,
+        "churn_48h": 10,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 12,
+        "closed_48h": 10,
+        "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -4608,6 +4608,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "ANTI-MISSED-FOLD-GATE-1",
+            "kind": "ticked",
+            "sha": "2d9eabc340b62fcbcd65b66dae1f2edd39241688",
+            "text": "[non-inference] Track Batch C.1 and C.2 structural guardrails for missed folds, covering managed\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4669,15 +4678,6 @@
             "kind": "ticked",
             "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
             "text": "[operator-decision] \u2014 run `scripts/coordination/rowflow2/run_shadow.sh` for 7 CONSECUTIVE days (\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "LOOP-5B",
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "the other three LOOP-5 metrics are still `unknown` in `loop_metrics.py`: idle-h (keeper emits po\u2026",
             "window_48h": true
           }
         ],
