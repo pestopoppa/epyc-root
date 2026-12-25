@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T04:56:49Z",
-  "head_sha": "732f86ffd975b4626af2034f18db96a0f5e9f6fc",
+  "generated_at": "2026-12-25T05:22:27Z",
+  "head_sha": "3906602a8073ddc926a2a923dc7d583b6c1f68ac",
   "inflow_summary": {
-    "churn_48h": 207,
-    "churn_7d": 297,
+    "churn_48h": 208,
+    "churn_7d": 298,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 136,
+      "ticked": 137,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 201,
+      "ticked": 202,
       "transferred_folded": 0
     },
-    "closed_48h": 136,
-    "closed_7d": 201,
+    "closed_48h": 137,
+    "closed_7d": 202,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -227,16 +227,16 @@
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 182,
-      "closed_in_file": 48,
-      "dispatchable": 15,
+      "closed": 184,
+      "closed_in_file": 50,
+      "dispatchable": 13,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 2,
+        "dep_blocked": 1,
         "inference_gated": 9,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "model-evaluation-queue.md",
@@ -263,7 +263,7 @@
         "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 10,
-        "open_intake_backed": 5,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -448,7 +448,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 15,
+      "open": 13,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -873,7 +873,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -892,22 +892,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 8,
+        "churn_48h": 6,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 5,
+        "closed_48h": 4,
+        "closed_7d": 6,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -915,6 +915,15 @@
         "open_followup_backed": 13,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "EV-35",
+            "kind": "ticked",
+            "sha": "3906602a8073ddc926a2a923dc7d583b6c1f68ac",
+            "text": "[inference] **2d. LCB contamination-window refresh.** The cached LCB snapshot spans 2023-05\u21922024\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -976,15 +985,6 @@
             "kind": "ticked",
             "sha": "7ab857e357e8f065563bf948ca2dc851b0dbd501",
             "text": "[non-inference] (Dec 21 follow-up, Stanford Local AI Lab `intake-4399`/`intake-4431`): Extend `e\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1",
-            "kind": "ticked",
-            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
-            "text": "[non-inference] Add a refinement-versus-composition task-type split to the existing TTC adoption\u2026",
             "window_48h": false
           }
         ],
@@ -1048,7 +1048,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 19,
       "priority": 0.2143,

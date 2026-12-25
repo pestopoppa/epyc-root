@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-24",
-      "open": 57
+      "open": 55
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -1718,22 +1718,22 @@
       "closed_in_file": 56,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 8,
+        "churn_48h": 6,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 5,
+        "closed_48h": 4,
+        "closed_7d": 6,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1741,6 +1741,15 @@
         "open_followup_backed": 13,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "EV-35",
+            "kind": "ticked",
+            "sha": "3906602a8073ddc926a2a923dc7d583b6c1f68ac",
+            "text": "[inference] **2d. LCB contamination-window refresh.** The cached LCB snapshot spans 2023-05\u21922024\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1802,15 +1811,6 @@
             "kind": "ticked",
             "sha": "7ab857e357e8f065563bf948ca2dc851b0dbd501",
             "text": "[non-inference] (Dec 21 follow-up, Stanford Local AI Lab `intake-4399`/`intake-4431`): Extend `e\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1",
-            "kind": "ticked",
-            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
-            "text": "[non-inference] Add a refinement-versus-composition task-type split to the existing TTC adoption\u2026",
             "window_48h": false
           }
         ],
@@ -1874,7 +1874,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "open": 18,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -2855,8 +2855,8 @@
     "model-evaluation-queue.md": {
       "archived_closed": 134,
       "blocked": 0,
-      "closed": 182,
-      "closed_in_file": 48,
+      "closed": 184,
+      "closed_in_file": 50,
       "guarded": 0,
       "inflow": {
         "churn_48h": 16,
@@ -2880,7 +2880,7 @@
         "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 10,
-        "open_intake_backed": 5,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-24",
@@ -3064,7 +3064,7 @@
         ]
       },
       "last_advanced": "2026-12-24",
-      "open": 15,
+      "open": 13,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
