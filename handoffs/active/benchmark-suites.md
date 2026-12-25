@@ -491,6 +491,7 @@
 
 ### CJ-7 — judge-free suite designs from the oh-my-pi / edit-format cohort (2026-08-18)
 - [ ] **CJ-17 — Repoint the judge before running anything** [inference] (offline BEAM plumbing 100% done EIR@f4456cadc; awaits compute-gated agreement run) (intake-1330#record; numbered CJ-11 until 2026-09-30,
+  - **2026-12-25 S4 Colab Wave 6 Pack 1B Stage-1 COMPLETE (`EIR@b9b79a3ad`: `data/s4-colab-wave6-pack1b/cj17_summary.json`):** `n=120` stratified BEAM 100K answers (`40 full / 40 rag / 40 trace`, `318` criteria, `40` question clusters): `Qwen4-35B-A3B-Q4_K_M` local judge (same-family caveat recorded) vs separate-family `gemma-3-12b-it`: `exact_criterion_agreement = 55.66%` (CI95 `[42.4%, 71.0%]`), **`cohen_kappa = 0.2652`** (CI95 `[0.122, 0.454]`), with **`120 vs 9` (`13.3×`) directional calibration asymmetry** (`0/1: 65, 0.5/1: 55` vs `1/0: 6, 1/0.5: 3`). Box stays `[ ]` open for `gpt-4.1-mini` + human anchor pass.
       which collided with the closed CJ-11 above: a pre-2026-09-30 "CJ-11 judge binding" citation means this box). One edit at
       `src/llm.py:61-64` (`model_url` + `model_name`) fixes the judge AND the LIGHT scratchpad path
       together. Then check agreement on a stratified sample against the `gpt-4.1-mini` verdicts and

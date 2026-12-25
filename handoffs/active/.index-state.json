@@ -1147,22 +1147,22 @@
       "closed_in_file": 25,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 8,
+        "churn_48h": 7,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 3,
+        "closed_48h": 3,
+        "closed_7d": 4,
         "followup_48h": 4,
         "followup_7d": 4,
         "intake_48h": 0,
@@ -1170,6 +1170,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "TOC-CMP-SMALL-JUDGE",
+            "kind": "ticked",
+            "sha": "568fd1281bc6c0e761227d26f15b461a86feb6f3",
+            "text": "[inference] Evaluate a 2-3B local judge against the main model as the TOC-CMP-3g post-fold gate \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -1232,15 +1241,6 @@
             "sha": "5150e34c60bf40fb8ec3b3407ed54de705a3d0bd",
             "text": "[non-inference] Build the unified 5-arm fleet escalation/delegation benchmark harness and strict\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "TOC-CMP-6",
-            "kind": "removed_declined",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "**First-party A/B: verbatim-append trajectory log + grep/Python read, vs current summarize-and-c\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1302,7 +1302,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "open": 31,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -3014,7 +3014,7 @@
         "evidence": null
       },
       "refused": {
-        "374": "dep"
+        "375": "dep"
       },
       "row_id": "EVL-10",
       "state": "active",

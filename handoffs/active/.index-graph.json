@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T20:17:07Z",
-  "head_sha": "eaa1906fde140a483b519b6818c554a19d67cfa1",
+  "generated_at": "2026-12-25T21:02:07Z",
+  "head_sha": "5b07708ec95880be092eca31448f8b455c58c340",
   "inflow_summary": {
-    "churn_48h": 280,
-    "churn_7d": 374,
+    "churn_48h": 281,
+    "churn_7d": 375,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 77,
-      "ticked": 203,
+      "ticked": 204,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 104,
-      "ticked": 270,
+      "ticked": 271,
       "transferred_folded": 0
     },
-    "closed_48h": 203,
-    "closed_7d": 270,
+    "closed_48h": 204,
+    "closed_7d": 271,
     "followup_48h": 62,
     "followup_7d": 64,
     "intake_48h": 51,
@@ -481,8 +481,8 @@
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
-        "inference_gated": 15,
-        "operator_gated": 6
+        "inference_gated": 14,
+        "operator_gated": 7
       },
       "guarded": 0,
       "handoff": "benchmark-suites.md",
@@ -690,8 +690,8 @@
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 8,
-        "operator_gated": 13
+        "inference_gated": 7,
+        "operator_gated": 14
       },
       "guarded": 0,
       "handoff": "memory-program.md",
@@ -3860,7 +3860,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -3879,22 +3879,22 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 8,
+        "churn_48h": 7,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 3,
+        "closed_48h": 3,
+        "closed_7d": 4,
         "followup_48h": 4,
         "followup_7d": 4,
         "intake_48h": 0,
@@ -3902,6 +3902,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "TOC-CMP-SMALL-JUDGE",
+            "kind": "ticked",
+            "sha": "568fd1281bc6c0e761227d26f15b461a86feb6f3",
+            "text": "[inference] Evaluate a 2-3B local judge against the main model as the TOC-CMP-3g post-fold gate \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -3964,15 +3973,6 @@
             "sha": "5150e34c60bf40fb8ec3b3407ed54de705a3d0bd",
             "text": "[non-inference] Build the unified 5-arm fleet escalation/delegation benchmark harness and strict\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "TOC-CMP-6",
-            "kind": "removed_declined",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "**First-party A/B: verbatim-append trajectory log + grep/Python read, vs current summarize-and-c\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4034,7 +4034,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
       "open": 31,
       "priority": 0.0,
