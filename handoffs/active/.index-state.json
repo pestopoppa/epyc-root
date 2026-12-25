@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-14",
-      "open": 133
+      "open": 132
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3688,33 +3688,42 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 410,
-      "closed_in_file": 74,
+      "closed": 411,
+      "closed_in_file": 75,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 9,
+        "churn_48h": 9,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 8,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 9,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 10,
+          "transferred_folded": 0
+        },
+        "closed_48h": 9,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "GDN-KVBUFFER-VERIFY-AND-FOLD-1",
+            "kind": "ticked",
+            "sha": "a953c5e563edfeae343fd0a111f457b8eb2cf383",
+            "text": "[inference] Prototype KVBuffer accepted-prefix GDN factor-buffer verification (alpha/key/delta b\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3776,15 +3785,6 @@
             "kind": "ticked",
             "sha": "359cd4074fc548c169e90126e0fd27d3b85bec0d",
             "text": "[inference] Cherry-pick PR #34734 skipping the unused anchor token lm_head projection in v13.1 D\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "SPEC-GDN-NEUMANN-SIM-AND-SPECULATORS-1",
-            "kind": "ticked",
-            "sha": "324e43e8b34889ab0cd1c1fc943275e065b04654",
-            "text": "[non-inference] Implement an FP32 CPU reference simulator comparing PASTree's inverse-free depth\u2026",
             "window_48h": true
           }
         ],
@@ -3851,7 +3851,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 10,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
