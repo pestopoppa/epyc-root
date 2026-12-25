@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T22:51:53Z",
-  "head_sha": "a9dcbd7236bc5e698eca960229e36a169f87f3e7",
+  "generated_at": "2026-12-25T23:00:20Z",
+  "head_sha": "018552901c753852c13f3c024b543c9a6aea08d3",
   "inflow_summary": {
-    "churn_48h": 299,
-    "churn_7d": 393,
+    "churn_48h": 300,
+    "churn_7d": 394,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 81,
-      "ticked": 218,
+      "ticked": 219,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 108,
-      "ticked": 285,
+      "ticked": 286,
       "transferred_folded": 0
     },
-    "closed_48h": 218,
-    "closed_7d": 285,
+    "closed_48h": 219,
+    "closed_7d": 286,
     "followup_48h": 88,
     "followup_7d": 90,
     "intake_48h": 53,
@@ -4190,22 +4190,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 17,
-        "churn_7d": 22,
+        "churn_48h": 18,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
-        "closed_7d": 19,
+        "closed_48h": 16,
+        "closed_7d": 20,
         "followup_48h": 4,
         "followup_7d": 4,
         "intake_48h": 3,
@@ -4213,6 +4213,15 @@
         "open_followup_backed": 25,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "018552901c753852c13f3c024b543c9a6aea08d3",
+            "text": "TD-14 \u2014 Per-candidate descriptions on Question: live no-harm acceptance. [inference] Optional al\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4274,15 +4283,6 @@
             "kind": "ticked",
             "sha": "42dc53436366e9ec238276dcd4a15e30ba79dae7",
             "text": "TD-16 \u2014 Label-word bias control on the native noul path. [inference] Freeze hunch's 240 look-ali\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "HARNESS-SWARMS4SCI-DISCRIMINATING-GATE-1",
-            "kind": "ticked",
-            "sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
-            "text": "[non-inference] Enforce Swarms4Sci's discriminating-test verification gate (intake-4599) on proa\u2026",
             "window_48h": true
           }
         ],
