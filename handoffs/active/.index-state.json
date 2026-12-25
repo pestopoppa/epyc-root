@@ -960,17 +960,17 @@
       "closed": 23,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 14,
+        "churn_48h": 7,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 14,
           "transferred_folded": 0
         },
@@ -983,6 +983,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "COLAB-CATALYZED-FT-4B-PILOT-1",
+            "kind": "removed_declined",
+            "sha": "8820e4a3c725b4f6a45d7299056fb2a6ea75a7cf",
+            "text": "[non-inference] Execute a bounded 1.7B-first (then 4B if GO) Colab Blackwell G4 Catalyzed Finetu\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1044,15 +1053,6 @@
             "kind": "ticked",
             "sha": "b02a6384036fe9a5a71badbaa2461e5b06bd5664",
             "text": "[non-inference] Execute a 6-10 G4-h two-arm Colab Blackwell G4 pilot on >=200 all-fail single-tu\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "COLAB-DISTILL-DWC-CDOPD-PILOT-1",
-            "kind": "ticked",
-            "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
-            "text": "[non-inference] Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation \u2026",
             "window_48h": false
           }
         ],
