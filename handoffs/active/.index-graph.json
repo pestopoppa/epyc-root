@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T08:41:23Z",
-  "head_sha": "4438f5c25fb18097b29b375bdbc2e3d6bee28743",
+  "generated_at": "2026-12-25T08:55:45Z",
+  "head_sha": "846172020275eda9ad78272992703412cca8a6ed",
   "inflow_summary": {
-    "churn_48h": 228,
-    "churn_7d": 318,
+    "churn_48h": 230,
+    "churn_7d": 320,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 157,
+      "ticked": 159,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 222,
+      "ticked": 224,
       "transferred_folded": 0
     },
-    "closed_48h": 157,
-    "closed_7d": 222,
+    "closed_48h": 159,
+    "closed_7d": 224,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -227,15 +227,15 @@
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 187,
-      "closed_in_file": 53,
-      "dispatchable": 10,
+      "closed": 188,
+      "closed_in_file": 54,
+      "dispatchable": 9,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 6,
+        "inference_gated": 5,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -262,7 +262,7 @@
         "followup_7d": 7,
         "intake_48h": 2,
         "intake_7d": 6,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -448,7 +448,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 10,
+      "open": 9,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -2348,44 +2348,62 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 158,
-      "closed_in_file": 37,
-      "dispatchable": 32,
+      "closed": 159,
+      "closed_in_file": 38,
+      "dispatchable": 31,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 4,
         "dep_blocked": 8,
-        "inference_gated": 13,
+        "inference_gated": 12,
         "operator_gated": 9
       },
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 9,
+        "churn_48h": 11,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 5,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 5,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 5,
+        "closed_48h": 7,
+        "closed_7d": 7,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 4,
-        "open_followup_backed": 22,
+        "open_followup_backed": 21,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "846172020275eda9ad78272992703412cca8a6ed",
+            "text": "CS-8.STT8 \u2014 Scratch upstream audio build and end-to-end speech-model STT arms (intake-2552#recor\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "846172020275eda9ad78272992703412cca8a6ed",
+            "text": "CS-8.RT1 \u2014 /v1/realtime first-output latency and turn contract on EPYC and MI210 (intake-2579#re\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2438,24 +2456,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "CS-45.1 - tail-length and natural-tail stratum for ranking and rejecting turn-end arms (synthesi\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "SP2-FOLD-1 - close the threadpool fold (the branch move already happened 2026-10-21 08:53Z; this\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "SP2-FOLLOW-1 - threadpool follow-ons. (1) whisper's own per-token / mel-front-end std::thread sp\u2026",
             "window_48h": true
           }
         ],
@@ -2536,7 +2536,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 34,
+      "open": 33,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
