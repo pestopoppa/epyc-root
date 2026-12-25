@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-25T02:45:32Z",
-  "head_sha": "139c9a6a11feb2ac6d547e0be549225739056023",
+  "generated_at": "2026-12-25T02:50:00Z",
+  "head_sha": "f69891ccaf515df39f5899a8e6485c718131112b",
   "inflow_summary": {
-    "churn_48h": 203,
-    "churn_7d": 293,
+    "churn_48h": 204,
+    "churn_7d": 294,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 71,
-      "ticked": 132,
+      "ticked": 133,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 96,
-      "ticked": 197,
+      "ticked": 198,
       "transferred_folded": 0
     },
-    "closed_48h": 132,
-    "closed_7d": 197,
+    "closed_48h": 133,
+    "closed_7d": 198,
     "followup_48h": 59,
     "followup_7d": 62,
     "intake_48h": 42,
@@ -1363,44 +1363,53 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 417,
-      "closed_in_file": 81,
-      "dispatchable": 3,
+      "closed": 418,
+      "closed_in_file": 82,
+      "dispatchable": 2,
       "domain": "inference-research",
-      "effective_readiness": "inference_only",
+      "effective_readiness": "operator_gated",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 1,
+        "inference_gated": 0,
         "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 16,
+        "churn_48h": 16,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 15,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
-        "closed_7d": 16,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 17,
+          "transferred_folded": 0
+        },
+        "closed_48h": 16,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 1,
+        "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "SPEC-LUCKYSPEC-COPRUNE-REPLAY-1",
+            "kind": "ticked",
+            "sha": "f69891ccaf515df39f5899a8e6485c718131112b",
+            "text": "[inference] Run an offline Qwen4/DS41F router-union replay (`LuckySpec`, `intake-4184`) comparin\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1462,15 +1471,6 @@
             "kind": "ticked",
             "sha": "a953c5e563edfeae343fd0a111f457b8eb2cf383",
             "text": "[inference] Prototype KVBuffer accepted-prefix GDN factor-buffer verification (alpha/key/delta b\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "SPEC-PASTREE-CADDTREE-POLICY-AB-1",
-            "kind": "ticked",
-            "sha": "9095b856f76a24fad233be96a379a37716020553",
-            "text": "[inference] Run paired MI210 ABBA on 27B/Qwen4 DFlash2 evaluating our already-implemented LLAMA_\u2026",
             "window_48h": true
           }
         ],
@@ -1538,7 +1538,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 3,
+      "open": 2,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
