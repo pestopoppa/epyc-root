@@ -110,9 +110,15 @@
       · done when: Prefill Amdahl profile + offline recall/attention-mass replay receipts land; if Amdahl >=10% and recall passes gate, CPU+HIP prototype passes KLD and TTFT ABBA.
       · gate: none        · inputs: `research/deep-dives/intake-20261224-dec24/w0k.md` `research/deep-dives/intake-20261224-dec24/w1q.md`
       · tier: opus
-- [ ] **KERNEL-DS41F-PINNED-EXPERT-AB-1** [inference] Run a paired DeepSeek-V4.1-Flash hybrid ABBA (48T Nodes 2+3 + 2x MI210) testing Strata PR #11236's pinned host-resident MoE expert hypothesis (intake-4557) by removing GGML_CUDA_NO_PINNED=1 on our KEEP recipe while honoring ROCm's >=4 MiB SDMA transfer threshold vs CU-blit stalls, measuring prefill, decode, and NPS4 page locality.
+- [x] **KERNEL-DS41F-PINNED-EXPERT-AB-1** [inference] Run a paired DeepSeek-V4.1-Flash hybrid ABBA (48T Nodes 2+3 + 2x MI210) testing Strata PR #11236's pinned host-resident MoE expert hypothesis (intake-4557) by removing GGML_CUDA_NO_PINNED=1 on our KEEP recipe while honoring ROCm's >=4 MiB SDMA transfer threshold vs CU-blit stalls, measuring prefill, decode, and NPS4 page locality.
       · done when: Paired ABBA JSON receipt compares pinned vs unpinned host-resident DS41F experts on pp512/pp4096/tg128, SDMA vs CU-blit transfer stalls, and NPS4 memory locality with 0 logit drift.
       · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0a.md`
+      · DONE 2026-12-25 (S1 MI210+48T, Verdict: NO_KEEP — KEEP GGML_CUDA_NO_PINNED=1 on hybrid DS41F recipes; EIR@eb9cefefb, data/2026-12-25/{KERNEL-DS41F-PINNED-EXPERT-AB-1.json,KERNEL-DS41F-PINNED-EXPERT-AB-1-AUDIT.json}, scripts/benchmark/ds41f_pinned_expert_ab.py, tests/test_ds41f_pinned_expert_ab.py 6/6 pytest PASS):
+  - Audit (v14@3be46ad2a ggml-cuda.cu:1534,8796): GGML_CUDA_NO_PINNED is presence-checked (getenv!=nullptr; =0 still disables pinning), so Arm B unset it cleanly (hipHostMalloc active); DS41F-1214 AD-MXFP4 expert slice = 6,266,880 B (5.98 MiB > 4 MiB ROCm SDMA crossover).
+  - Paired ABBA (48T Nodes 2+3 48-95 --interleave=2,3 + 2x MI210 12/40 MoE layers on GPU, max temp 62.0C << 80C, 100% bit-exact greedy parity across all 4 slots sha256=ac620a39b0..., NPS4 Nodes 2+3 locality 82.9-83.0% both arms):
+    * Arm A (GGML_CUDA_NO_PINNED=1 unpinned, slots 0/3): pp512 122.01 t/s (125.54/118.48), pp4096 196.82 t/s (197.25/196.39), tg128 14.58 t/s (14.37/14.79).
+    * Arm B (GGML_CUDA_NO_PINNED unset, pinned hipHostMalloc, slots 1/2): pp512 137.87 t/s (+13.00%: 138.32/137.42), pp4096 196.85 t/s (+0.01%: 199.47/194.22), tg128 13.37 t/s (-8.33% regression: 13.51/13.22).
+  - Conclusion: Removing GGML_CUDA_NO_PINNED=1 regresses hybrid decode by -8.33% (non-overlapping ABBA) via pinned-page CPU AVX-512 iqk read/TLB overhead; retain GGML_CUDA_NO_PINNED=1. [belief: cc]
       · tier: opus
 
 ## Tasks

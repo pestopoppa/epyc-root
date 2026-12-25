@@ -4,12 +4,12 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 103
+      "open": 102
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
       "handoffs": 1,
-      "oldest_advance": "2026-11-30",
+      "oldest_advance": "2026-12-25",
       "open": 2
     },
     "research-evaluation-index.md": {
@@ -1450,8 +1450,8 @@
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
       "blocked": 0,
-      "closed": 241,
-      "closed_in_file": 129,
+      "closed": 242,
+      "closed_in_file": 130,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -1475,7 +1475,7 @@
         "intake_48h": 3,
         "intake_7d": 4,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1603,7 +1603,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 6,
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1768,22 +1768,22 @@
       "closed_in_file": 58,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 9,
+        "churn_48h": 7,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 6,
+        "closed_48h": 5,
+        "closed_7d": 7,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1791,6 +1791,15 @@
         "open_followup_backed": 13,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "EVAL-IRT-2PL-LADDER-AND-DECOUPLING-1",
+            "kind": "ticked",
+            "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
+            "text": "[non-inference] Add an item-level 2PL IRT latent capability index with non-monotone and leave-on\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1852,15 +1861,6 @@
             "kind": "ticked",
             "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
             "text": "[non-inference] Add a contamination-audit extension for frozen benchmark manifests recording sco\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "EV-4b \u2014 rerun the calibration axes on the Option-A scorer (chained to execute when EV-11c frees \u2026",
             "window_48h": false
           }
         ],
@@ -2361,29 +2361,39 @@
       "closed_in_file": 2,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 1,
         "open_intake_backed": 1,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "MEM-DECKER-CONFLICT-AND-CIRRUS-RRF-1",
+            "kind": "ticked",
+            "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
+            "text": "[non-inference] Prototype DecKER's masked-relation planning plus calibrated top-score/margin hyb\u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -2401,7 +2411,7 @@
           }
         ]
       },
-      "last_advanced": "2026-11-30",
+      "last_advanced": "2026-12-25",
       "needs_owner": 2,
       "open": 2,
       "owner_index": "pipeline-integration-index.md",
@@ -2773,22 +2783,22 @@
       "closed_in_file": 32,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 7,
+        "churn_48h": 4,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 6,
+        "closed_48h": 4,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2796,6 +2806,24 @@
         "open_followup_backed": 18,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "MEM-HATCHERY-REPL-SQL-AND-MEMORAX-SCHEMA-1",
+            "kind": "ticked",
+            "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
+            "text": "[non-inference] Expose a read-only SQL/FTS5 threads.query handle over raw event logs inside epyc\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "EVAL-TRACEBENCH-MORAINE-AND-WORKSTREAM-GRAPH-1",
+            "kind": "ticked",
+            "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
+            "text": "[non-inference] Add TraceBench closed-loop fork/arrival serving replay and SLO goodput accountin\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "dest": null,
@@ -2848,15 +2876,6 @@
             "kind": "ticked",
             "sha": "35647162f6a11f4210cb546f580aae7692c38235",
             "text": "[non-inference] J2: Screen closed-form embedding alignment (10..1,000 calibration pairs), rank-l\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-18",
-            "dest": null,
-            "id": "MEMRL-SADL-SIGREG-GEOMETRY-DIAG-1",
-            "kind": "ticked",
-            "sha": "a96c6f5e2fd4c1eba868cc6959e2f67b4304d5e0",
-            "text": "[non-inference] J1: Run SADL variance-energy share, mean cosine, rank/collapse and SIGReg FP64-r\u2026",
             "window_48h": false
           }
         ],
@@ -2920,7 +2939,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-25",
       "needs_owner": 24,
       "open": 23,
       "owner_index": "routing-and-optimization-index.md",
@@ -4010,22 +4029,22 @@
       "closed_in_file": 40,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 13,
+        "churn_48h": 13,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 9,
+        "closed_48h": 10,
+        "closed_7d": 10,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -4033,6 +4052,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-25",
+            "dest": null,
+            "id": "HARNESS-FLASHCUA-RIL-AND-XVFB-1",
+            "kind": "ticked",
+            "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
+            "text": "[non-inference] Adopt FlashCUA's Apache-2.0 Real-time Interaction Language (RIL) compact <10-tok\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4094,15 +4122,6 @@
             "kind": "ticked",
             "sha": "535c6aa2ac7e4a2104978b684e4622e9bd0e9188",
             "text": "[inference] Land TwinPrune's paired full-sequence VLM KV-eviction evaluation protocol (no-evicti\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
-            "text": "CS-8.STT5-DEVICE-DECLARE \u2014 declare the GPU device on the STT5 baseline rows. [non-inference] The\u2026",
             "window_48h": true
           }
         ],
