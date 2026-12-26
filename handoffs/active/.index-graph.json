@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T15:46:00Z",
-  "head_sha": "8aedce5f4deda62182e9003022b6c1da5ca13ba0",
+  "generated_at": "2026-12-26T15:50:45Z",
+  "head_sha": "8674dd4329c66fb7bffa1128acd4966a10d207cf",
   "inflow_summary": {
-    "churn_48h": 190,
-    "churn_7d": 407,
+    "churn_48h": 192,
+    "churn_7d": 409,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 174,
+      "ticked": 176,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 109,
-      "ticked": 298,
+      "ticked": 300,
       "transferred_folded": 0
     },
-    "closed_48h": 174,
-    "closed_7d": 298,
+    "closed_48h": 176,
+    "closed_7d": 300,
     "followup_48h": 29,
     "followup_7d": 90,
     "intake_48h": 49,
@@ -2890,22 +2890,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 7,
+        "churn_48h": 8,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 7,
+        "closed_48h": 8,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -2913,6 +2913,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "AK-KDA-ISOLATED-JUDGE-1",
+            "kind": "ticked",
+            "sha": "8674dd4329c66fb7bffa1128acd4966a10d207cf",
+            "text": "[non-inference] Implement KDA-style isolated pass/fail judge with hidden holdout shapes, secret-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -4883,22 +4892,22 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 11,
+        "churn_48h": 6,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 8,
+        "closed_48h": 6,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -4906,6 +4915,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "SEC-MODEL-4LAYER-L1L2-ADMISSION-1",
+            "kind": "ticked",
+            "sha": "8674dd4329c66fb7bffa1128acd4966a10d207cf",
+            "text": "[non-inference] Implement Layers 1-2 of the 4-layer open-weight backdoor defense across `epyc-ro\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -4967,15 +4985,6 @@
             "kind": "ticked",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "REG-KVFA-COMMENT \u2014 apply the registry KV-FA warning comment. Apply registry KV-FA warning commen\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Is promotion-gate coverage insufficient? (the actual open question behind the conditional \"direc\u2026",
             "window_48h": false
           }
         ],
@@ -5270,18 +5279,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 397,
-      "closed_in_file": 117,
-      "dispatchable": 59,
+      "closed": 398,
+      "closed_in_file": 118,
+      "dispatchable": 58,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 7,
         "inference_gated": 26,
         "operator_gated": 25
@@ -5311,7 +5320,7 @@
         "intake_48h": 5,
         "intake_7d": 13,
         "open_followup_backed": 46,
-        "open_intake_backed": 14,
+        "open_intake_backed": 13,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -5498,7 +5507,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 60,
+      "open": 59,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

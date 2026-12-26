@@ -52,3 +52,6 @@
 ### Stage-4 Lane-1 Batch Wrap-Up (2 More Boxes Closed — 7/8 Done)
 - Closed `[x] AK-KDA-ISOLATED-JUDGE-1` (`epyc-inference-research@4a041fa69`, `29 passed`, `FOLD: offline-only@4a041fa69`).
 - Closed `[x] SEC-MODEL-4LAYER-L1L2-ADMISSION-1` (`epyc-root@8aedce5f4`, `23 passed`, `FOLD: wired@8aedce5f4`).
+
+### Stage-4 Lane-1 COMPLETE (8/8 Boxes Closed)
+- Closed `[x] SEC-MODEL-4LAYER-L3L4-MONTY-1` (`epyc-orchestrator@1ae4c77fc`, `292 passed` security/monty/features + `0` new regressions across `1,280`-test REPL suite, `4/4` wiring PASS, `FOLD: wired@1ae4c77fc`).
