@@ -55,3 +55,7 @@
 
 ### Stage-4 Lane-1 COMPLETE (8/8 Boxes Closed)
 - Closed `[x] SEC-MODEL-4LAYER-L3L4-MONTY-1` (`epyc-orchestrator@1ae4c77fc`, `292 passed` security/monty/features + `0` new regressions across `1,280`-test REPL suite, `4/4` wiring PASS, `FOLD: wired@1ae4c77fc`).
+
+### Wave 2 Wrap-Up: HIL-6 Closed & AMD Upstream v14 Internal Staging Refreshed
+- Closed `[x] HIL-6` (`epyc-root@6d23dab9d`, Option B bounded improvement loop decision + daemon HELD recorded in `docs/design/harness-improvement-loop-design-20261006.md`, `FOLD: offline-only@6d23dab9d`).
+- Refreshed internal AMD upstream staging docs (`pr-draft-g1-and-aiter-template.md`, `independent-editorial-and-license-review.md`, `reviewer-readiness-checklist-20261226.md`) against `v14@3be46ad2a` with AI-assisted disclosure wording & human DCO gate (`EXTERNAL_PUBLICATION_AUTHORIZED: false`; external-filing boxes stay open `[ ]`).

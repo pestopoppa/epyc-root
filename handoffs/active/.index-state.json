@@ -2104,26 +2104,26 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 398,
-      "closed_in_file": 118,
+      "closed": 399,
+      "closed_in_file": 119,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 29,
+        "churn_48h": 14,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 25,
+        "closed_48h": 14,
+        "closed_7d": 26,
         "followup_48h": 3,
         "followup_7d": 7,
         "intake_48h": 5,
@@ -2131,6 +2131,15 @@
         "open_followup_backed": 46,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "SEC-MODEL-4LAYER-L3L4-MONTY-1",
+            "kind": "ticked",
+            "sha": "7fdfdffaf8749efa0b95ac64283062afe3031ef4",
+            "text": "[non-inference] Implement Layers 3-4 runtime containment in `epyc-orchestrator`: harden `src/sec\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -2192,15 +2201,6 @@
             "kind": "ticked",
             "sha": "c7a500f96192a91540779722246a122ed6307d17",
             "text": "REPL-EMB-2.11-APP-IMPACT \u2014 analyze actual memory retrieval query-capture insertion points. [infe\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "HARNESS-A2UI-AND-PREFERENCE-CAPTURE-1",
-            "kind": "ticked",
-            "sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
-            "text": "[non-inference] Specify and unit-test an allowlisted declarative A2UI SSE event contract with ho\u2026",
             "window_48h": true
           }
         ],
@@ -2327,7 +2327,7 @@
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 457
+      "total": 458
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
