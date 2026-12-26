@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 152
+      "open": 151
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -3000,22 +3000,22 @@
       "closed_in_file": 37,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 11,
+        "churn_48h": 7,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 9,
+        "closed_48h": 6,
+        "closed_7d": 10,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -3023,6 +3023,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "e90ce5345f38d82a7b4aba9259075f006a77adf5",
+            "text": "UTM-M9 \u2014 Add a NO-MEMORY control arm to the eval tower for every memory A/B. [non-inference] Six\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -3084,15 +3093,6 @@
             "kind": "ticked",
             "sha": "2f97ae3e3ce872b3cddc3fffb9088f27e118bcd0",
             "text": "[non-inference] Verify the :8090 EmbeddingGemma-2 input contract (768-dim vs 256-dim Matryoshka,\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "MEM-MEMAP-NSI-EXEC-SELECTOR-1",
-            "kind": "ticked",
-            "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
-            "text": "[non-inference] Extend swm_lite.py, SkillBank, and muse_engram_cmd_recall.py with a default-OFF \u2026",
             "window_48h": false
           }
         ],
@@ -3899,8 +3899,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 234,
-      "closed_in_file": 49,
+      "closed": 235,
+      "closed_in_file": 50,
       "guarded": 0,
       "inflow": {
         "churn_48h": 11,
@@ -3923,7 +3923,7 @@
         "followup_7d": 4,
         "intake_48h": 1,
         "intake_7d": 6,
-        "open_followup_backed": 25,
+        "open_followup_backed": 24,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -4097,7 +4097,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 35,
+      "open": 34,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

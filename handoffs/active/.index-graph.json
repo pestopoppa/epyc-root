@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T15:58:26Z",
-  "head_sha": "a67e9b50c47e2d64777b5ddebc93216f067803af",
+  "generated_at": "2026-12-26T16:01:08Z",
+  "head_sha": "9bc0359a74f75f38030e755ab5b344aa50a0a73f",
   "inflow_summary": {
-    "churn_48h": 193,
-    "churn_7d": 410,
+    "churn_48h": 194,
+    "churn_7d": 411,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 177,
+      "ticked": 178,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 109,
-      "ticked": 301,
+      "ticked": 302,
       "transferred_folded": 0
     },
-    "closed_48h": 177,
-    "closed_7d": 301,
+    "closed_48h": 178,
+    "closed_7d": 302,
     "followup_48h": 29,
     "followup_7d": 90,
     "intake_48h": 49,
@@ -697,22 +697,22 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 11,
+        "churn_48h": 7,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 9,
+        "closed_48h": 6,
+        "closed_7d": 10,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -720,6 +720,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "e90ce5345f38d82a7b4aba9259075f006a77adf5",
+            "text": "UTM-M9 \u2014 Add a NO-MEMORY control arm to the eval tower for every memory A/B. [non-inference] Six\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -781,15 +790,6 @@
             "kind": "ticked",
             "sha": "2f97ae3e3ce872b3cddc3fffb9088f27e118bcd0",
             "text": "[non-inference] Verify the :8090 EmbeddingGemma-2 input contract (768-dim vs 256-dim Matryoshka,\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "MEM-MEMAP-NSI-EXEC-SELECTOR-1",
-            "kind": "ticked",
-            "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
-            "text": "[non-inference] Extend swm_lite.py, SkillBank, and muse_engram_cmd_recall.py with a default-OFF \u2026",
             "window_48h": false
           }
         ],
@@ -4225,16 +4225,16 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 234,
-      "closed_in_file": 49,
-      "dispatchable": 35,
+      "closed": 235,
+      "closed_in_file": 50,
+      "dispatchable": 34,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 10,
-        "operator_gated": 18
+        "operator_gated": 17
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -4260,7 +4260,7 @@
         "followup_7d": 4,
         "intake_48h": 1,
         "intake_7d": 6,
-        "open_followup_backed": 25,
+        "open_followup_backed": 24,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -4435,7 +4435,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 35,
+      "open": 34,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",

@@ -60,3 +60,8 @@
 - Closed `[x] HIL-6` (`epyc-root@6d23dab9d`, Option B bounded improvement loop decision + daemon HELD recorded in `docs/design/harness-improvement-loop-design-20261006.md`, `FOLD: offline-only@6d23dab9d`).
 - Refreshed internal AMD upstream staging docs (`pr-draft-g1-and-aiter-template.md`, `independent-editorial-and-license-review.md`, `reviewer-readiness-checklist-20261226.md`) against `v14@3be46ad2a` with AI-assisted disclosure wording & human DCO gate (`EXTERNAL_PUBLICATION_AUTHORIZED: false`; external-filing boxes stay open `[ ]`).
 - Closed `[x] UTM-M9` (`epyc-orchestrator@80df7bb4f`, `35 passed`, `4/4` wiring PASS, `FOLD: wired@80df7bb4f`).
+
+### Wave 3 Wrap-Up: TD-1d.0 Settled, REPL Hygiene Fixed, & Round-2 v14 Staging Refreshed
+- Closed `[x] TD-1d.0` (downgraded 09-17 n=1 result to `best-effort 6.4-9.6x, bar not cleared`; requires >=4 alternated current-worker reps, `FOLD: offline-only@9bc0359a7`).
+- Refreshed Round-2 internal `v14@3be46ad2a` staging drafts (`ISSUE_H1/H2/H3/ATTNFACTOR.md`, `publication-and-mi350p-brief.md`, `d2-cpu-sparse-prefill-pr-draft-v14-20261226.md` at `epyc-root@9bc0359a7`; `EXTERNAL_PUBLICATION_AUTHORIZED: false`; external-filing boxes stay open `[ ]`).
+- Fixed 3 pre-existing REPL unit test regressions (`test_repl_tap_meta.py` & `test_repl_spill_output.py`, `epyc-orchestrator@4c327f673`, `17 passed`).

@@ -392,7 +392,7 @@ Historical notes for RTG-RETRAIN-1:
   - Recovery cross-reference (2026-12-18): Rev-gen1 HF collection `intake-4286` records collection-level license uncertainty; individual model cards still govern reuse.
 
 ### Typed Decision Plane — one-pass typed decisions over the local stack
-    - [ ] **TD-1d.0 — OWNER/OPERATOR: re-settle the acceptance.** [non-inference] Either re-run the 09-17 arms with a repeated ✅ 2026-12-25 OPERATOR APPROVED (Round-1: record old unrepeated result as best-effort; require >=4 alternated current-worker reps)
+    - [x] **TD-1d.0 — OWNER/OPERATOR: re-settle the acceptance.** [non-inference] Either re-run the 09-17 arms with a repeated ✅ 2026-12-25 OPERATOR APPROVED (Round-1: record old unrepeated result as best-effort; require >=4 alternated current-worker reps) *(Closed 2026-12-26 per Operator Round-1 2026-12-25 ruling: downgraded 2026-09-17 unrepeated n=1 result from `ACCEPTED` to `best-effort 6.4-9.6x, bar not cleared`; `id_only` is NOT adopted as native default on n=1 alone and any future adoption requires >=4 alternated current-worker reps. FOLD: offline-only@9bc0359a7)*
           - 2026-11-09 audit: SV (owner). The 09-17 arms ran on a worker model that has since changed (Qwen3.6-35B-A3B now); the re-run needs repeated baselines, n>=4. Inference window.
       baseline (n>=4, alternated) and keep the acceptance if it survives, or downgrade "ACCEPTED" to
       "best-effort 6.4–9.6x, bar not cleared". Do not adopt id_only as the native default on the n=1 number
