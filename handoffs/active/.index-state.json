@@ -464,22 +464,22 @@
       "closed_in_file": 65,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 22,
-        "churn_7d": 25,
+        "churn_48h": 23,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 14,
+        "closed_48h": 13,
+        "closed_7d": 15,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -487,6 +487,15 @@
         "open_followup_backed": 24,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0f7dc84bda47392bb4605889e02edb62361dcfa3",
+            "text": "[operator-decision] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -548,15 +557,6 @@
             "kind": "removed_declined",
             "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
             "text": "W8 \u2014 promotion evals [operator-decision] (impl 2.4, ~1 day wiring): confirmed candidates trigger\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
-            "text": "Fix real_suite_v1 discriminability BEFORE certifying OP-1 [operator-decision] (forward work from\u2026",
             "window_48h": true
           }
         ],
@@ -630,7 +630,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "open": 33,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {

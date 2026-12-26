@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T01:40:11Z",
-  "head_sha": "704998f7dcbedd4ab6ff8455605218c25d330426",
+  "generated_at": "2026-12-26T01:43:09Z",
+  "head_sha": "0f7dc84bda47392bb4605889e02edb62361dcfa3",
   "inflow_summary": {
-    "churn_48h": 308,
-    "churn_7d": 402,
+    "churn_48h": 309,
+    "churn_7d": 403,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 82,
-      "ticked": 226,
+      "ticked": 227,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 109,
-      "ticked": 293,
+      "ticked": 294,
       "transferred_folded": 0
     },
-    "closed_48h": 226,
-    "closed_7d": 293,
+    "closed_48h": 227,
+    "closed_7d": 294,
     "followup_48h": 87,
     "followup_7d": 90,
     "intake_48h": 53,
@@ -1636,8 +1636,8 @@
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 8,
-        "inference_gated": 3,
-        "operator_gated": 4
+        "inference_gated": 2,
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "long-context-program.md",
@@ -3768,7 +3768,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -3787,22 +3787,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 22,
-        "churn_7d": 25,
+        "churn_48h": 23,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 14,
+        "closed_48h": 13,
+        "closed_7d": 15,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -3810,6 +3810,15 @@
         "open_followup_backed": 24,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0f7dc84bda47392bb4605889e02edb62361dcfa3",
+            "text": "[operator-decision] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3871,15 +3880,6 @@
             "kind": "removed_declined",
             "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
             "text": "W8 \u2014 promotion evals [operator-decision] (impl 2.4, ~1 day wiring): confirmed candidates trigger\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
-            "text": "Fix real_suite_v1 discriminability BEFORE certifying OP-1 [operator-decision] (forward work from\u2026",
             "window_48h": true
           }
         ],
@@ -3953,7 +3953,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
       "open": 33,
       "priority": 0.2857,
