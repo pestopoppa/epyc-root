@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T20:33:37Z",
-  "head_sha": "67938f009569b453cc6541f60d4cfe5207baa4d0",
+  "generated_at": "2026-12-26T20:41:19Z",
+  "head_sha": "bf95b9b140483b781a0e5291a31aef2b3886f22d",
   "inflow_summary": {
     "churn_48h": 201,
     "churn_7d": 422,
@@ -215,8 +215,8 @@
     "closed_7d": 313,
     "followup_48h": 29,
     "followup_7d": 90,
-    "intake_48h": 56,
-    "intake_7d": 123,
+    "intake_48h": 57,
+    "intake_7d": 124,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -3385,15 +3385,15 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 31,
-      "dispatchable": 6,
+      "closed": 32,
+      "dispatchable": 5,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 5
+        "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -3417,10 +3417,10 @@
         "closed_7d": 22,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 11,
-        "intake_7d": 18,
+        "intake_48h": 12,
+        "intake_7d": 19,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -3518,6 +3518,19 @@
         "recent_intakes": [
           {
             "date": "2026-12-26",
+            "id": "V141-COLAB-JEPA-AUX-SFT-RECIPE-1",
+            "intakes": [
+              "intake-4785",
+              "intake-4758",
+              "intake-4754"
+            ],
+            "title": "[non-inference] Triggered by `COLAB-JEPA-PILOT-B-POWERED-N600-1` `GO_PROMOTE` (`EIR@3594021a0`, \u2026",
+            "ts": "2026-12-26T20:33:39+00:00",
+            "via": "handoffs(s5): file V141-COLAB-JEPA-AUX-SFT-RECIPE-1 + fr",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-26",
             "id": "COLAB-JEPA-ESCALATION-SIGREG-DECADE-1",
             "intakes": [
               "intake-4757",
@@ -3563,23 +3576,12 @@
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "id": "COLAB-JEPA-PILOT-A-SWM-ENCODER-1",
-            "intakes": [
-              "intake-4753"
-            ],
-            "title": "[non-inference] Run ~2-6 G4-h Colab JEPA Pilot A training a ~100M `LeJEPA/SIGReg` + `SALT` froze\u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
           }
         ]
       },
       "last_advanced": "2026-12-26",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 6,
+      "open": 5,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",

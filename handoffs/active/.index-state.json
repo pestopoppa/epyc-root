@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 97
+      "open": 96
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -996,7 +996,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 31,
+      "closed": 32,
       "guarded": 0,
       "inflow": {
         "churn_48h": 13,
@@ -1017,10 +1017,10 @@
         "closed_7d": 22,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 11,
-        "intake_7d": 18,
+        "intake_48h": 12,
+        "intake_7d": 19,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -1118,6 +1118,19 @@
         "recent_intakes": [
           {
             "date": "2026-12-26",
+            "id": "V141-COLAB-JEPA-AUX-SFT-RECIPE-1",
+            "intakes": [
+              "intake-4785",
+              "intake-4758",
+              "intake-4754"
+            ],
+            "title": "[non-inference] Triggered by `COLAB-JEPA-PILOT-B-POWERED-N600-1` `GO_PROMOTE` (`EIR@3594021a0`, \u2026",
+            "ts": "2026-12-26T20:33:39+00:00",
+            "via": "handoffs(s5): file V141-COLAB-JEPA-AUX-SFT-RECIPE-1 + fr",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-26",
             "id": "COLAB-JEPA-ESCALATION-SIGREG-DECADE-1",
             "intakes": [
               "intake-4757",
@@ -1163,22 +1176,11 @@
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "id": "COLAB-JEPA-PILOT-A-SWM-ENCODER-1",
-            "intakes": [
-              "intake-4753"
-            ],
-            "title": "[non-inference] Run ~2-6 G4-h Colab JEPA Pilot A training a ~100M `LeJEPA/SIGReg` + `SALT` froze\u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
           }
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 6,
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
