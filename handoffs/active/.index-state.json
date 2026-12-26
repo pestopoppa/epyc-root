@@ -1169,22 +1169,22 @@
       "closed_in_file": 26,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 9,
+        "churn_48h": 8,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 4,
+        "closed_48h": 4,
+        "closed_7d": 5,
         "followup_48h": 4,
         "followup_7d": 4,
         "intake_48h": 0,
@@ -1192,6 +1192,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "a819f95d6a02974738988ef727abc0547d838c97",
+            "text": "RC-XLLM-PREFILL-1 \u2014 Execute the smallest released, bound native teacher/student endpoint-prefill\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1254,15 +1263,6 @@
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "TB-6 \u2014 Concurrency-aware admission control (VRAM and BANDWIDTH guard). The router/orchestrator",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-22",
-            "dest": null,
-            "id": "ESC-UNIFIED-CONTROL-EVAL-1",
-            "kind": "ticked",
-            "sha": "5150e34c60bf40fb8ec3b3407ed54de705a3d0bd",
-            "text": "[non-inference] Build the unified 5-arm fleet escalation/delegation benchmark harness and strict\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1324,7 +1324,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "open": 30,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -4434,7 +4434,7 @@
         "evidence": null
       },
       "refused": {
-        "177": "dep",
+        "178": "dep",
         "38": "dep"
       },
       "row_id": "INF-79",

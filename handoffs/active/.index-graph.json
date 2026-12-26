@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T01:56:49Z",
-  "head_sha": "766f95c011e72d136b4464b43dc61edd7ef48c0f",
+  "generated_at": "2026-12-26T02:19:15Z",
+  "head_sha": "a819f95d6a02974738988ef727abc0547d838c97",
   "inflow_summary": {
-    "churn_48h": 310,
-    "churn_7d": 404,
+    "churn_48h": 311,
+    "churn_7d": 405,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 82,
-      "ticked": 228,
+      "ticked": 229,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 109,
-      "ticked": 295,
+      "ticked": 296,
       "transferred_folded": 0
     },
-    "closed_48h": 228,
-    "closed_7d": 295,
+    "closed_48h": 229,
+    "closed_7d": 296,
     "followup_48h": 87,
     "followup_7d": 90,
     "intake_48h": 53,
@@ -2452,8 +2452,8 @@
       "gate_breakdown": {
         "actionable": 4,
         "dep_blocked": 8,
-        "inference_gated": 9,
-        "operator_gated": 8
+        "inference_gated": 8,
+        "operator_gated": 9
       },
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
@@ -3975,7 +3975,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -3994,22 +3994,22 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 9,
+        "churn_48h": 8,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 4,
+        "closed_48h": 4,
+        "closed_7d": 5,
         "followup_48h": 4,
         "followup_7d": 4,
         "intake_48h": 0,
@@ -4017,6 +4017,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "a819f95d6a02974738988ef727abc0547d838c97",
+            "text": "RC-XLLM-PREFILL-1 \u2014 Execute the smallest released, bound native teacher/student endpoint-prefill\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4079,15 +4088,6 @@
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "TB-6 \u2014 Concurrency-aware admission control (VRAM and BANDWIDTH guard). The router/orchestrator",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-22",
-            "dest": null,
-            "id": "ESC-UNIFIED-CONTROL-EVAL-1",
-            "kind": "ticked",
-            "sha": "5150e34c60bf40fb8ec3b3407ed54de705a3d0bd",
-            "text": "[non-inference] Build the unified 5-arm fleet escalation/delegation benchmark harness and strict\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4149,7 +4149,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
       "open": 30,
       "priority": 0.0,
