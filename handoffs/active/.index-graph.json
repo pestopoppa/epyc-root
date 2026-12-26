@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T16:31:56Z",
-  "head_sha": "4e949fbc602ba6f933bd02c406a8f43428b2b175",
+  "generated_at": "2026-12-26T16:51:54Z",
+  "head_sha": "ce79f64d7fc5e94afbe8ef67c42bcb580044d10e",
   "inflow_summary": {
     "churn_48h": 196,
     "churn_7d": 414,
@@ -215,8 +215,8 @@
     "closed_7d": 305,
     "followup_48h": 29,
     "followup_7d": 90,
-    "intake_48h": 49,
-    "intake_7d": 116,
+    "intake_48h": 50,
+    "intake_7d": 117,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -1886,8 +1886,8 @@
         "closed_7d": 15,
         "followup_48h": 9,
         "followup_7d": 11,
-        "intake_48h": 2,
-        "intake_7d": 4,
+        "intake_48h": 3,
+        "intake_7d": 5,
         "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2012,6 +2012,19 @@
           }
         ],
         "recent_intakes": [
+          {
+            "date": "2026-12-26",
+            "id": "V141-SUBCUBER-GFX90A-FP16-PREFILL-1",
+            "intakes": [
+              "intake-4772",
+              "intake-4709",
+              "intake-4708"
+            ],
+            "title": "[inference] Triggered by `COLAB-RL-PACKING-AND-NPO-METRICS-1` GO (`EIR@50a37cb1c`: `microsoft/su\u2026",
+            "ts": "2026-12-26T16:32:26+00:00",
+            "via": "handoffs(s5): file V141-SUBCUBER-GFX90A-FP16-PREFILL-1 +",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "id": "V141-FLYDSL-GFX90A-A16W16-PROBE-1",
@@ -4597,18 +4610,18 @@
       "track": "churn pipeline"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 395,
-      "closed_in_file": 78,
-      "dispatchable": 6,
+      "closed": 396,
+      "closed_in_file": 79,
+      "dispatchable": 5,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "operator_gated",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 5,
         "inference_gated": 0,
         "operator_gated": 1
@@ -4637,7 +4650,7 @@
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -4774,7 +4787,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 7,
+      "open": 6,
       "priority": 0.8929,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep refactor-b2-producer-e-q2-20261027: harness fix",

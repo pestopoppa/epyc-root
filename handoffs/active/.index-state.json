@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 151
+      "open": 150
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1735,8 +1735,8 @@
     "engineering-hygiene-backlog.md": {
       "archived_closed": 317,
       "blocked": 0,
-      "closed": 395,
-      "closed_in_file": 78,
+      "closed": 396,
+      "closed_in_file": 79,
       "guarded": 1,
       "inflow": {
         "churn_48h": 6,
@@ -1759,7 +1759,7 @@
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1895,7 +1895,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 6,
+      "open": 5,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2354,8 +2354,8 @@
         "closed_7d": 15,
         "followup_48h": 9,
         "followup_7d": 11,
-        "intake_48h": 2,
-        "intake_7d": 4,
+        "intake_48h": 3,
+        "intake_7d": 5,
         "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2480,6 +2480,19 @@
           }
         ],
         "recent_intakes": [
+          {
+            "date": "2026-12-26",
+            "id": "V141-SUBCUBER-GFX90A-FP16-PREFILL-1",
+            "intakes": [
+              "intake-4772",
+              "intake-4709",
+              "intake-4708"
+            ],
+            "title": "[inference] Triggered by `COLAB-RL-PACKING-AND-NPO-METRICS-1` GO (`EIR@50a37cb1c`: `microsoft/su\u2026",
+            "ts": "2026-12-26T16:32:26+00:00",
+            "via": "handoffs(s5): file V141-SUBCUBER-GFX90A-FP16-PREFILL-1 +",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "id": "V141-FLYDSL-GFX90A-A16W16-PROBE-1",

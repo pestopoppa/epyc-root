@@ -65,3 +65,7 @@
 - Closed `[x] TD-1d.0` (downgraded 09-17 n=1 result to `best-effort 6.4-9.6x, bar not cleared`; requires >=4 alternated current-worker reps, `FOLD: offline-only@9bc0359a7`).
 - Refreshed Round-2 internal `v14@3be46ad2a` staging drafts (`ISSUE_H1/H2/H3/ATTNFACTOR.md`, `publication-and-mi350p-brief.md`, `d2-cpu-sparse-prefill-pr-draft-v14-20261226.md` at `epyc-root@9bc0359a7`; `EXTERNAL_PUBLICATION_AUTHORIZED: false`; external-filing boxes stay open `[ ]`).
 - Fixed 3 pre-existing REPL unit test regressions (`test_repl_tap_meta.py` & `test_repl_spill_output.py`, `epyc-orchestrator@4c327f673`, `17 passed`).
+
+### Wave 2 Final Wrap-Up: INTAKE-INDEX-SHARD-1 Closed & D-RI-CONTAIN Parity Landed
+- Closed `[x] INTAKE-INDEX-SHARD-1` (`epyc-root@ce79f64d7` — `55.32 MB` monolithic index sharded into 10 `<10 MB` range shards with byte-exact SHA-256 reconstruction across all 4,831 entries, 19 callers migrated, `54` acceptance tests PASS, `FOLD: wired@ce79f64d7`).
+- Landed `D-RI-CONTAIN` parity fixes (`epyc-orchestrator@3aa547665`, `159/159` child-lane tests PASS, `4/4` wiring PASS; `D-RI-CONTAIN-T3` remains open pending host cgroup delegation).
