@@ -30,3 +30,4 @@
 ## Round-2 Zero-GPU Progress (During A2 Solo Baselines)
 - **`exec_sandbox` symlink hardening (`epyc-orchestrator@1f683b2e3`):** Resolved symlink targets in `credential_paths()` (excluding `/` and `VOLATILE_DIRS`), `36 passed`, `ruff` clean, live probe verified `/home/node/.gemini/config/config.json` -> `DENIED:EACCES`.
 - **`[x] DHM-11` (`docs/design/dhm11-codex-opencode-hook-coverage-matrix-20261226.md`):** Calibrated 20-class Claude/Codex/OpenCode hook coverage matrix + PORT/DECLINE rulings (incl. absorbed `DHM-10` `pgrep_pattern` decline) + inert draft D9 guard ports & 10-row ratification checklist; zero live hooks touched.
+- **`[x] AP-63` (`epyc-orchestrator@fec3c35c2`):** Default-ON explicit `parent_id`, canonical `run_manifest_sha256` stamping in `JournalEntry.__post_init__`, and `OP-41` `LANE_ARBITER_CONTRACT` (`broker_daemon_allowed=False`) in `start_authority_daemon.py` (`11 passed`, `ruff` clean, `check_runtime_wiring.py` 4/4 PASS).

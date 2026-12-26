@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 154
+      "open": 153
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -460,8 +460,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 378,
-      "closed_in_file": 64,
+      "closed": 379,
+      "closed_in_file": 65,
       "guarded": 0,
       "inflow": {
         "churn_48h": 22,
@@ -485,7 +485,7 @@
         "intake_48h": 3,
         "intake_7d": 4,
         "open_followup_backed": 24,
-        "open_intake_backed": 10,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -631,7 +631,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 34,
+      "open": 33,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2945,17 +2945,17 @@
       "closed_in_file": 36,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 10,
+        "churn_48h": 8,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 2,
           "ticked": 9,
           "transferred_folded": 0
         },
@@ -2968,6 +2968,15 @@
         "open_followup_backed": 16,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "704998f7dcbedd4ab6ff8455605218c25d330426",
+            "text": "DHM-11 \u2014 Hook coverage for Codex and opencode in general. [non-inference] Both are harness_uncov\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3030,15 +3039,6 @@
             "sha": "2619ea6f9d2516b2669e7424c3c2343d5448620f",
             "text": "[non-inference] Extend swm_lite.py, SkillBank, and muse_engram_cmd_recall.py with a default-OFF \u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "MEM-MUSE-ENGRAM-CMD-RECALL-COMPARATOR-1",
-            "kind": "ticked",
-            "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
-            "text": "[non-inference] Implement a default-OFF verified-command event adapter and bounded fresh-session\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3111,7 +3111,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "needs_owner": 21,
       "open": 20,
       "owner_index": "routing-and-optimization-index.md",

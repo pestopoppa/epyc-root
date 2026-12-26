@@ -294,7 +294,7 @@ Historical notes for W-23:
       slot count; replay the baseline action chain and require identical trajectories before trusting a
       single-run verdict. External, descriptive: promotion rate 7.9% (1,223 decisions) → 25.2% (131)
       after determinism. Inference-gated; measure the local signal change first. `intake-1355#01`.
-- [ ] [operator-decision] **AP-63 (S3-AP-01) — close the two preconditions that have blocked the orx
+- [x] [operator-decision] **AP-63 (S3-AP-01) — close the two preconditions that have blocked the orx ✅ 2026-12-26 DONE (`epyc-orchestrator@fec3c35c2`, FOLD: wired@fec3c35c2): Clause (a) `JournalEntry.__post_init__` stamps canonical SHA-256 `run_manifest_sha256` on every manifest-bearing journal row, `_explicit_parent_id_enabled()` flipped default-ON (opt-out `AUTOPILOT_EXPLICIT_PARENT_ID=0`), explicit `parent_id` precedence verified in `experiment_journal.py` & `dgm_provenance.py`; Clause (b) `LANE_ARBITER_CONTRACT` (`policy=op41_external_sequence`, `broker_daemon_allowed=False`) codified in `start_authority_daemon.py` (`11 passed`, `ruff` clean, `check_runtime_wiring.py` 4/4 PASS). [no-belief: build/landing]
       per-completion-refill shape since 2026-07-29 (rows at "Mine orx's experiment-tree lineage
       model" / "Mine orx's stacked bushes").** (a) Stamp the AP-1510 run manifest onto journal rows,
       not only the in-flight WAL marker; with it, make parent selection explicit (a stored parent
