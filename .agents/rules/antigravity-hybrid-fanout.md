@@ -70,12 +70,13 @@ Start every worker brief (both host `claude -p` and host `codex exec`) with:
 
 ## 6. Safe Shared-Clone Commits & Immediate Per-Task Wrap-Ups (`:8100` Always Live)
 
+- **Zero-Missed-Fold Guardrails (mandatory across all harnesses):** Follow [`.agents/rules/zero-missed-fold.md`](zero-missed-fold.md) on every `[x]` close, promotion, and registry update (`FOLD:` provenance + `index_state.py --strict-go-fold`, zero `/tmp/` serving paths, zero live-vs-`origin/main` drift, master-vs-lean registry parity, verified production call sites, `origin/main` ground truth).
 - **Immediate per-task wrap-up on every completion wakeup (NEVER defer across waves):** The instant **each individual task** exits and wakes the main thread (while the next PID-chained task is already running on MI210/CPU), the main thread MUST immediately:
   1. **Push task receipt/artifacts** to `epyc-inference-research` (via an isolated temp worktree off `origin/main` + `serialized_push.py`; compact multi-MB raw arrays to `/mnt/raid0/llm/tmp/` with SHA-256 before committing).
   2. **Dispatch a cheap wrap-up subagent** (`claude -p --model haiku`, `codex exec -c model="gpt-6-luna"`, or `flash_lite`, pinned to spare cores `nice -n 19 taskset -c <CORES>`) in an isolated `epyc-root` temp worktree freshly detached at `origin/main` to:
      - flip verified `[x]` checkboxes (main thread always spot-checks `git diff` before committing),
      - append the completed task result to `progress/YYYY-MM/YYYY-MM-DD-<session>.md`, and
-     - regenerate tracked hub indexes & graph (`EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py && python3 scripts/handoffs/index_state.py --check | tail -n 5`, verifying exit `0`).
+     - regenerate tracked hub indexes & graph (`EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py && python3 scripts/handoffs/index_state.py --check --strict-go-fold --check-staged | tail -n 5`, verifying exit `0`).
   3. **Commit, push, and refresh `:8100`:** Main thread reviews the diff, commits inside the isolated temp worktree, pushes via `python3 /workspace/scripts/coordination/serialized_push.py --agent <unique_session_id> --repo "$TMPWT" --wait 30 --push`, and runs `nice -n 19 taskset -c <CORES> bash /workspace/scripts/dashboard/refresh_hub_view.sh /mnt/raid0/llm/views/epyc-root-main` so `:8100` (including Topology & Inflow Radar) updates immediately after **every single completed task**.
 - Never use `git add -A`, `git commit -- <paths>`, or `git stash` in a shared clone. Combine verification + private-index commit + serialized push into **one** shell command:
 ```bash
