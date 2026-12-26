@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T20:31:49Z",
-  "head_sha": "aae37d7424a1dcd6bd7c58d5d7a646ce683cdfbe",
+  "generated_at": "2026-12-26T20:33:37Z",
+  "head_sha": "67938f009569b453cc6541f60d4cfe5207baa4d0",
   "inflow_summary": {
-    "churn_48h": 200,
-    "churn_7d": 421,
+    "churn_48h": 201,
+    "churn_7d": 422,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 15,
-      "ticked": 185,
+      "ticked": 186,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 109,
-      "ticked": 312,
+      "ticked": 313,
       "transferred_folded": 0
     },
-    "closed_48h": 185,
-    "closed_7d": 312,
+    "closed_48h": 186,
+    "closed_7d": 313,
     "followup_48h": 29,
     "followup_7d": 90,
     "intake_48h": 56,
@@ -3386,42 +3386,51 @@
         "INF-59"
       ],
       "closed": 31,
-      "dispatchable": 5,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 22,
+        "churn_48h": 13,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 21,
+        "closed_48h": 12,
+        "closed_7d": 22,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 11,
         "intake_7d": 18,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "COLAB-JEPA-PILOT-B-POWERED-N600-1",
+            "kind": "ticked",
+            "sha": "67938f009569b453cc6541f60d4cfe5207baa4d0",
+            "text": "[non-inference] Operator-approved (`2026-12-26T19:52Z`, <=1.0 CU / ~10-15 min Blackwell G4) powe\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -3483,15 +3492,6 @@
             "kind": "ticked",
             "sha": "3e2c42e051e4662d1c1de9d458e410189aaf1777",
             "text": "[non-inference] Carry the Catalyzed Finetuning arm from `COLAB-CATALYZED-FT-4B-PILOT-1` (`EIR@9d\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "COLAB-CATALYZED-FT-4B-PILOT-1",
-            "kind": "removed_declined",
-            "sha": "8820e4a3c725b4f6a45d7299056fb2a6ea75a7cf",
-            "text": "[non-inference] Execute a bounded 1.7B-first (then 4B if GO) Colab Blackwell G4 Catalyzed Finetu\u2026",
             "window_48h": true
           }
         ],
@@ -3579,7 +3579,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 5,
+      "open": 6,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",

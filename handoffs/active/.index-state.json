@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 96
+      "open": 97
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -999,29 +999,38 @@
       "closed": 31,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 22,
+        "churn_48h": 13,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 21,
+        "closed_48h": 12,
+        "closed_7d": 22,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 11,
         "intake_7d": 18,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "COLAB-JEPA-PILOT-B-POWERED-N600-1",
+            "kind": "ticked",
+            "sha": "67938f009569b453cc6541f60d4cfe5207baa4d0",
+            "text": "[non-inference] Operator-approved (`2026-12-26T19:52Z`, <=1.0 CU / ~10-15 min Blackwell G4) powe\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -1083,15 +1092,6 @@
             "kind": "ticked",
             "sha": "3e2c42e051e4662d1c1de9d458e410189aaf1777",
             "text": "[non-inference] Carry the Catalyzed Finetuning arm from `COLAB-CATALYZED-FT-4B-PILOT-1` (`EIR@9d\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "COLAB-CATALYZED-FT-4B-PILOT-1",
-            "kind": "removed_declined",
-            "sha": "8820e4a3c725b4f6a45d7299056fb2a6ea75a7cf",
-            "text": "[non-inference] Execute a bounded 1.7B-first (then 4B if GO) Colab Blackwell G4 Catalyzed Finetu\u2026",
             "window_48h": true
           }
         ],
@@ -1178,7 +1178,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 5,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1187,7 +1187,7 @@
       },
       "row_id": "INF-89",
       "state": "active",
-      "total": 36
+      "total": 37
     },
     "context-and-token-economy.md": {
       "archived_closed": 213,
