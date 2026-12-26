@@ -26,3 +26,7 @@
   - AutoPilot (`pid 3976014/3976016`): confirmed STILL PAUSED pending A2 solo `T1-T4` baselines.
 - **`SEC-EXEC-POST-e3` live containment proof:** `161/161` `test_sec_exec*.py` PASS; live Landlock ABI 6 + seccomp `netdeny` canary confirmed `net_socket=DENIED:EACCES`, scratch `HOME`, `HF_HUB_OFFLINE=1`, and `DENIED:EACCES` on `/home/node/.cache/huggingface/token`, `.claude/settings.json`, `.codex/.personality_migration`, `.config/gh/hosts.yml`, `.ssh/id_ed25519.pub`, and `/proc/<api_pid>/environ`. Flagged follow-ups: (1) `os.path.realpath()` expansion in `credential_paths()` for symlinked `/home/node/.gemini`, (2) `SEC-EXEC-6` warning for `/home/node/.cache/huggingface/token` on host disk.
 - **Closed Round-1 boxes:** `[x] PROD-3`, `[x] HSF-2`, `[x] UFH14-B1d`, `[x] UFH14-B4j`, `[x] SEC-ART-POST-f`, `[x] SEC-EXEC-POST-e3`.
+
+## Round-2 Zero-GPU Progress (During A2 Solo Baselines)
+- **`exec_sandbox` symlink hardening (`epyc-orchestrator@1f683b2e3`):** Resolved symlink targets in `credential_paths()` (excluding `/` and `VOLATILE_DIRS`), `36 passed`, `ruff` clean, live probe verified `/home/node/.gemini/config/config.json` -> `DENIED:EACCES`.
+- **`[x] DHM-11` (`docs/design/dhm11-codex-opencode-hook-coverage-matrix-20261226.md`):** Calibrated 20-class Claude/Codex/OpenCode hook coverage matrix + PORT/DECLINE rulings (incl. absorbed `DHM-10` `pgrep_pattern` decline) + inert draft D9 guard ports & 10-row ratification checklist; zero live hooks touched.

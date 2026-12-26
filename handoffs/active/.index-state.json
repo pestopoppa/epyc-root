@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 155
+      "open": 154
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1399,22 +1399,22 @@
       "closed_in_file": 65,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 9,
+        "churn_48h": 10,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 6,
+        "closed_48h": 7,
+        "closed_7d": 7,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -1422,6 +1422,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "48afb309173dcf17598df48757f564eba82b2220",
+            "text": "PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor [inference] (this is what remains of \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1484,15 +1493,6 @@
             "sha": "cb5edda2ccb31ad6cb71b0aa5fc279b636b6d203",
             "text": "[inference] Audit served orchestrator/server sampler chains for top_p/min_p without top_k at V=2\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "faa80405275ad02f976d74c00938fe777ff52026",
-            "text": "[non-inference] WRAP-9 \u2014 re-derive phase R WITHIN-ARM. \u26a0 PART (b) IS ITSELF SUPERSEDED \u2014 do NOT \u2026",
-            "window_48h": true
           }
         ],
         "recent_followups": [
@@ -1531,7 +1531,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "open": 1,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2065,22 +2065,22 @@
       "closed_in_file": 116,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 26,
+        "churn_48h": 17,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 12,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 22,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 22,
+        "closed_48h": 14,
+        "closed_7d": 24,
         "followup_48h": 6,
         "followup_7d": 7,
         "intake_48h": 4,
@@ -2088,6 +2088,24 @@
         "open_followup_backed": 46,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "48afb309173dcf17598df48757f564eba82b2220",
+            "text": "UFH14-B1d \u2014 STACKCHANGE: per-role request timeouts cannot cover a full-context prefill. [inferen\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "48afb309173dcf17598df48757f564eba82b2220",
+            "text": "UFH14-B4j \u2014 stack change: --no-cache-idle-slots on :8083, as a PFX-SEL-1 field. [inference] (fil\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2140,24 +2158,6 @@
             "kind": "ticked",
             "sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
             "text": "[non-inference] Add a field-weighted BM25 tool selector and durable in-flight REPL program suspe\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "HARNESS-TML-PRE-EXEC-MONITOR-AND-ALDERSON-1",
-            "kind": "ticked",
-            "sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
-            "text": "[non-inference] Wire Taming Reward Seeking's deterministic synchronous pre-execution tool-call m\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "HARNESS-ADAPTER-QWEN4-OWN-RL-EXPLORE-1",
-            "kind": "ticked",
-            "sha": "e7655759383fc5b2d96445557afeb7aea4c2ce75",
-            "text": "[inference] Scope an own-harness Qwen4-35B-A3B RL adapter run (QLoRA, PLE on host, the pilot's s\u2026",
             "window_48h": true
           }
         ],
@@ -2270,7 +2270,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "open": 58,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
@@ -2575,22 +2575,22 @@
       "closed_in_file": 124,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 9,
+        "churn_48h": 6,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 4,
+        "closed_48h": 4,
+        "closed_7d": 5,
         "followup_48h": 4,
         "followup_7d": 4,
         "intake_48h": 1,
@@ -2598,6 +2598,15 @@
         "open_followup_backed": 12,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "48afb309173dcf17598df48757f564eba82b2220",
+            "text": "HSF-2 \u2014 Add --metrics to CPU llama-server launch argv in the next stack-change package. [inferen\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2659,15 +2668,6 @@
             "kind": "removed_declined",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "KVU-16i-v11 \u2014 at the v11 promotion, re-measure :8083's runtime term on the v11 build and lower i\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "27312930816cbfe2e34fc309b996a08a9d972a84",
-            "text": "KVU-16a \u2014 replace the derived vram_non_kv_gib with the measured one. [non-inference] (filed 2026\u2026",
             "window_48h": false
           }
         ],
@@ -2737,7 +2737,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "open": 16,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -2941,8 +2941,8 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 174,
-      "closed_in_file": 35,
+      "closed": 175,
+      "closed_in_file": 36,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -2965,7 +2965,7 @@
         "followup_7d": 1,
         "intake_48h": 3,
         "intake_7d": 6,
-        "open_followup_backed": 17,
+        "open_followup_backed": 16,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -3112,8 +3112,8 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "needs_owner": 22,
-      "open": 21,
+      "needs_owner": 21,
+      "open": 20,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4448,22 +4448,22 @@
       "closed_in_file": 32,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 9,
+        "churn_48h": 10,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 5,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 6,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 6,
+        "closed_48h": 7,
+        "closed_7d": 8,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -4471,6 +4471,24 @@
         "open_followup_backed": 6,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "48afb309173dcf17598df48757f564eba82b2220",
+            "text": "SEC-ART-POST-f \u2014 Recompile the orchestrator lean registry + stack_priors from the master registr\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "48afb309173dcf17598df48757f564eba82b2220",
+            "text": "SEC-EXEC-POST-e3 \u2014 Step 3: exec_containment ON. [inference] Same one-line override, apply at the\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4524,24 +4542,6 @@
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "Is promotion-gate coverage insufficient? (the actual open question behind the conditional \"direc\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "(620 follow-up \u2014 deferred, operator-gated) Wire a compile-blocking strict known-gap for null ctx\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Post-soak \u00a75 cleanup (code + tests as ONE change): retire the legacy per-role build path \u2014 Serve\u2026",
-            "window_48h": true
           }
         ],
         "recent_followups": [
@@ -4585,7 +4585,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "open": 7,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
