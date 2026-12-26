@@ -80,3 +80,4 @@
 ### Wave 7 Wrap-Up: V141-KNOWLINE-TEMP-REFIT-AND-EKFAC-HYGIENE-1 Closed
 - Closed `[x] V141-KNOWLINE-TEMP-REFIT-AND-EKFAC-HYGIENE-1` (`epyc-orchestrator@0cc20af4a`, `epyc-inference-research@a55ae900d`, `57+4 passed`, `4/4` wiring PASS, `FOLD: wired@0cc20af4a`).
 - Also completed all 3 caller-wiring cleanups (`epyc-orchestrator@bb6bbfaaf`, `epyc-inference-research@30112493d`, `epyc-root@9e46ef1ea`) and solo circuit-open recovery backoff (`epyc-orchestrator@7c94ef612`).
+- Closed `[x] V141-COLAB-JEPA-AUX-SFT-RECIPE-1` (`epyc-inference-research@1c1ce40b5`, permanent `/mnt/raid0/llm/models/lora/jepa-aux-sft-qwen3-1p7b-n600/` SHA-256 `168075a6...` verified, `98 passed` + `40` subtests, `ruff` clean, `FOLD: wired@1c1ce40b5`).

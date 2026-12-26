@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 96
+      "open": 95
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -996,20 +996,20 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 32,
+      "closed": 33,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 23,
+        "churn_48h": 14,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 2,
           "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 2,
           "ticked": 22,
           "transferred_folded": 0
         },
@@ -1020,8 +1020,17 @@
         "intake_48h": 12,
         "intake_7d": 19,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "COLAB-JEPA-ESCALATION-SIGREG-DECADE-1",
+            "kind": "removed_declined",
+            "sha": "1f162bb61319945e286fbf3867d0371152f784d5",
+            "text": "[non-inference] Operator-approved (`2026-12-26T19:52Z`, <=0.25 CU / ~5 min L4) probe of the unte\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -1083,15 +1092,6 @@
             "kind": "ticked",
             "sha": "eb2d0db98f2bb529ef046c05676726393c824d51",
             "text": "[non-inference] Run <1 G4-h Colab calibration & EK-FAC mislabel-pruning pilot on `:8198` `KnowLi\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "V141-COLAB-CATALYZED-FT-RECIPE",
-            "kind": "ticked",
-            "sha": "3e2c42e051e4662d1c1de9d458e410189aaf1777",
-            "text": "[non-inference] Carry the Catalyzed Finetuning arm from `COLAB-CATALYZED-FT-4B-PILOT-1` (`EIR@9d\u2026",
             "window_48h": true
           }
         ],
@@ -1180,7 +1180,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 5,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
