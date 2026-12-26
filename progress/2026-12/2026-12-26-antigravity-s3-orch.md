@@ -70,3 +70,4 @@
 - Closed `[x] INTAKE-INDEX-SHARD-1` (`epyc-root@ce79f64d7` — `55.32 MB` monolithic index sharded into 10 `<10 MB` range shards with byte-exact SHA-256 reconstruction across all 4,831 entries, 19 callers migrated, `54` acceptance tests PASS, `FOLD: wired@ce79f64d7`).
 - Landed `D-RI-CONTAIN` parity fixes (`epyc-orchestrator@3aa547665`, `159/159` child-lane tests PASS, `4/4` wiring PASS; `D-RI-CONTAIN-T3` remains open pending host cgroup delegation).
 - Landed `CH-28d` canonical path-independent `scripts/build/build_store.sh` recipe + offline tests (`epyc-root@3d629d54d`, `7 passed`; stays open solely pending next live twice-built `fold_gate.py mode=exact`).
+- Closed `[x] V141-JEPA-SWM-RETRIEVAL-WIRE-1` (`epyc-orchestrator@a1500e2d0`, permanent `/mnt/raid0/llm/models/jepa-swm-ranker/student_ranker.pt` SHA-256 `431fbc84...` verified, default-OFF `jepa_swm_retrieval`, `_should_escalate` untouched, `127 passed`, `4/4` wiring PASS, `FOLD: wired@a1500e2d0`).
