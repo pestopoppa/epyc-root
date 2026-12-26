@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T16:51:54Z",
-  "head_sha": "ce79f64d7fc5e94afbe8ef67c42bcb580044d10e",
+  "generated_at": "2026-12-26T16:53:43Z",
+  "head_sha": "d453a5f607df37928d5b4e18fa5a8cc63cb40c0b",
   "inflow_summary": {
-    "churn_48h": 196,
-    "churn_7d": 414,
+    "churn_48h": 197,
+    "churn_7d": 415,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 15,
-      "ticked": 181,
+      "ticked": 182,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 109,
-      "ticked": 305,
+      "ticked": 306,
       "transferred_folded": 0
     },
-    "closed_48h": 181,
-    "closed_7d": 305,
+    "closed_48h": 182,
+    "closed_7d": 306,
     "followup_48h": 29,
     "followup_7d": 90,
     "intake_48h": 50,
@@ -3379,15 +3379,15 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 26,
-      "dispatchable": 7,
+      "closed": 27,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 6
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -3414,7 +3414,7 @@
         "intake_48h": 8,
         "intake_7d": 15,
         "open_followup_backed": 2,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -3569,7 +3569,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 7,
+      "open": 6,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -4611,7 +4611,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -4630,22 +4630,22 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 16,
+        "churn_48h": 7,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 14,
+        "closed_48h": 7,
+        "closed_7d": 15,
         "followup_48h": 2,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -4653,6 +4653,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "INTAKE-INDEX-SHARD-1",
+            "kind": "ticked",
+            "sha": "d453a5f607df37928d5b4e18fa5a8cc63cb40c0b",
+            "text": "[non-inference] Shard `research/intake_index.yaml` (now `55.32 MB`, crossing GitHub `GH001` 50 M\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4715,15 +4724,6 @@
             "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
             "text": "[operator-decision] keeper must run the arm checks BEFORE starting the launcher: `rowflow.py` `a\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
-            "text": "KEEPER-CLASS-FIX \u2014 keeper/placement class fix [operator-decision] (in flight, class-fix agent, d\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4785,7 +4785,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
       "open": 6,
       "priority": 0.8929,

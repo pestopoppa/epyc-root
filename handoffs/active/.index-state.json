@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 98
+      "open": 97
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -996,7 +996,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 26,
+      "closed": 27,
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
@@ -1020,7 +1020,7 @@
         "intake_48h": 8,
         "intake_7d": 15,
         "open_followup_backed": 2,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -1174,7 +1174,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 7,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1739,22 +1739,22 @@
       "closed_in_file": 79,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 16,
+        "churn_48h": 7,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 14,
+        "closed_48h": 7,
+        "closed_7d": 15,
         "followup_48h": 2,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -1762,6 +1762,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "INTAKE-INDEX-SHARD-1",
+            "kind": "ticked",
+            "sha": "d453a5f607df37928d5b4e18fa5a8cc63cb40c0b",
+            "text": "[non-inference] Shard `research/intake_index.yaml` (now `55.32 MB`, crossing GitHub `GH001` 50 M\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1824,15 +1833,6 @@
             "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
             "text": "[operator-decision] keeper must run the arm checks BEFORE starting the launcher: `rowflow.py` `a\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
-            "text": "KEEPER-CLASS-FIX \u2014 keeper/placement class fix [operator-decision] (in flight, class-fix agent, d\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1894,7 +1894,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "open": 5,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
