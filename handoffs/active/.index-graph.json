@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T15:57:07Z",
-  "head_sha": "6d23dab9da8f5d8f8a85df19e588ac007767a8dd",
+  "generated_at": "2026-12-26T15:58:26Z",
+  "head_sha": "a67e9b50c47e2d64777b5ddebc93216f067803af",
   "inflow_summary": {
     "churn_48h": 193,
     "churn_7d": 410,
@@ -682,16 +682,16 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 175,
-      "closed_in_file": 36,
-      "dispatchable": 20,
+      "closed": 176,
+      "closed_in_file": 37,
+      "dispatchable": 19,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 7,
-        "operator_gated": 12
+        "operator_gated": 11
       },
       "guarded": 0,
       "handoff": "memory-program.md",
@@ -717,7 +717,7 @@
         "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 6,
-        "open_followup_backed": 16,
+        "open_followup_backed": 15,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -865,7 +865,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 21,
+      "open": 20,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
