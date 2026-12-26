@@ -3926,22 +3926,22 @@
       "closed_in_file": 51,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 23,
+        "churn_48h": 12,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 20,
+        "closed_48h": 12,
+        "closed_7d": 21,
         "followup_48h": 2,
         "followup_7d": 4,
         "intake_48h": 2,
@@ -3949,6 +3949,15 @@
         "open_followup_backed": 24,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "V141-KNOWLINE-TEMP-REFIT-AND-EKFAC-HYGIENE-1",
+            "kind": "ticked",
+            "sha": "551499f79b38ad5408a8fdce4e15aae85ccac469",
+            "text": "[non-inference] Capture the two actionable secondary wins from `COLAB-KNOWLINE-LAPLACE-EKFAC-1` \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -4010,15 +4019,6 @@
             "kind": "ticked",
             "sha": "34d588342cc6461373dabc79b484944738190f91",
             "text": "TD-30c \u2014 embedder-based excerpt option for the judge (operator suggestion, 2026-10-04). [inferen\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "2d926cfdbddc8990c2b617547e87fca3abd59aaf",
-            "text": "TD-30b \u2014 calibrate the judge. [inference] Run the seeded 32-pair calibration set, which includes\u2026",
             "window_48h": true
           }
         ],
