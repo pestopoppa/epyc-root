@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T16:30:41Z",
-  "head_sha": "eb2d0db98f2bb529ef046c05676726393c824d51",
+  "generated_at": "2026-12-26T16:31:56Z",
+  "head_sha": "4e949fbc602ba6f933bd02c406a8f43428b2b175",
   "inflow_summary": {
-    "churn_48h": 195,
-    "churn_7d": 413,
+    "churn_48h": 196,
+    "churn_7d": 414,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 15,
-      "ticked": 180,
+      "ticked": 181,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 109,
-      "ticked": 304,
+      "ticked": 305,
       "transferred_folded": 0
     },
-    "closed_48h": 180,
-    "closed_7d": 304,
+    "closed_48h": 181,
+    "closed_7d": 305,
     "followup_48h": 29,
     "followup_7d": 90,
     "intake_48h": 49,
@@ -1855,14 +1855,14 @@
       "blocked_by": [],
       "closed": 398,
       "closed_in_file": 62,
-      "dispatchable": 14,
+      "dispatchable": 15,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 1,
         "inference_gated": 11,
-        "operator_gated": 1
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
@@ -1889,7 +1889,7 @@
         "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 12,
-        "open_intake_backed": 2,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2062,7 +2062,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 14,
+      "open": 15,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
@@ -3380,22 +3380,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 17,
+        "churn_48h": 8,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 16,
+        "closed_48h": 7,
+        "closed_7d": 17,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 8,
@@ -3403,6 +3403,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "COLAB-RL-PACKING-AND-NPO-METRICS-1",
+            "kind": "ticked",
+            "sha": "4e949fbc602ba6f933bd02c406a8f43428b2b175",
+            "text": "[non-inference] Land 0-extra-G4-h Colab data-plane & metric upgrades in `scripts/colab_prep/cola\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -3465,15 +3474,6 @@
             "sha": "aff86ec7f75db0aa99e1dc9a860e8843b4796fa0",
             "text": "[inference] Colab Ultra 20x Rank #1: Execute DF2-FT-1 (27B DFlash2 KL re-alignment pilot on serv\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "COLAB-DRAFTPORT-QWEN4-PILOT-1",
-            "kind": "ticked",
-            "sha": "6a8bd6a88af9de7f772776c618e70afd8ca36d44",
-            "text": "[non-inference] Execute a bounded 0.5-2 G4-h (~7-30 CU, <1.5% of 2,032.77 CU balance) Colab Blac\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [

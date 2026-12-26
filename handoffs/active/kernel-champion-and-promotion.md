@@ -540,3 +540,7 @@
       · done when: 200-request variable-shape replay holds MI210 RSS/VRAM slope <=0 MiB drift after warmup with zero per-shape leaks.
       · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_gcc_misc.md`
       · tier: sonnet
+- [ ] **V141-SUBCUBER-GFX90A-FP16-PREFILL-1** [inference] Triggered by `COLAB-RL-PACKING-AND-NPO-METRICS-1` GO (`EIR@50a37cb1c`: `microsoft/subcuber` A100 FP16 level-1 `low_fusion` hit `+6.91%` on `4096x13824x5120` Q27 4K FFN and `+6.33%` on `8192^3` vs cuBLASLt, clearing the >=5% gate): port level-1 Strassen-Winograd (`low_fusion`, 8 input-sums / 7 output-sums, FP32 input-sum accumulation with cubic cutoff <128 rows) to MI210 `gfx90a` HIP/rocBLAS dense FP16 prefill GEMM (`M,N,K>=2048`) and benchmark paired ABBA against stock v14 rocBLAS (`intake-4708`, `intake-4709`, `intake-4772`) — done when: bit/tolerance-verified gfx90a level-1 Strassen-Winograd beats stock v14 rocBLAS by >=3% on Q27/Qwen4 dense prefill FFN shapes (with max abs error <=1e-2 vs FP32 ref) or stops cleanly under the <3% futility rule.
+      · done when: Tolerance-verified gfx90a level-1 Strassen-Winograd FP16 prefill GEMM beats stock v14 rocBLAS by >=3% on 4096x13824x5120 and 8192^3 with max abs error <=1e-2 vs FP32 ref, or closes cleanly under the <3% futility rule.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_subcubic.md` `research/deep-dives/intake-20261226-dec26/k1_subcuber_kda.md`
+      · tier: opus
