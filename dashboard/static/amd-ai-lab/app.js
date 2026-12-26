@@ -11,7 +11,13 @@ const dialog = document.querySelector("dialog");
 const detail = document.querySelector("[data-detail]");
 
 const DEFAULT_HEADLINE_LEVERS = 6;
-const KERNEL_REPO_URL = "https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v12";
+const FALLBACK_PRODUCTION_TAG = "production-consolidated-v13.1";
+const KERNEL_REPO_BASE = "https://github.com/pestopoppa/llama.cpp/tree/";
+const KERNEL_REPO_URL = KERNEL_REPO_BASE + FALLBACK_PRODUCTION_TAG;
+const activeProductionTag = () => {
+  const prod = (typeof catalog !== "undefined" && catalog && catalog.tracks && catalog.tracks.production) || {};
+  return prod.tag ? String(prod.tag) : FALLBACK_PRODUCTION_TAG;
+};
 
 const esc = (value) =>
   String(value == null ? "" : value).replace(
@@ -83,11 +89,11 @@ const productionTrackInfo = () => {
   const prod = (catalog && catalog.tracks && catalog.tracks.production) || {};
   const rawLabel = prod.short_label
     ? String(prod.short_label).replace(/^Production\s+/i, "")
-    : "v12";
+    : "v13.1";
   const commit = prod.commit ? String(prod.commit) : "fdfabc802";
   const rawBuild = prod.binary_id ? String(prod.binary_id) : "b11498";
   const build = rawBuild.startsWith("b") ? rawBuild : "b" + rawBuild;
-  const tag = prod.tag ? String(prod.tag) : "production-consolidated-v12";
+  const tag = prod.tag ? String(prod.tag) : FALLBACK_PRODUCTION_TAG;
   const releaseUrl = prod.release_url
     ? String(prod.release_url)
     : "https://github.com/pestopoppa/llama.cpp/releases/tag/" + tag;
@@ -684,7 +690,7 @@ function renderLevers() {
               " eras)",
       ) +
       ' · <a class="inline-link" href="' +
-      esc(KERNEL_REPO_URL) +
+      esc(KERNEL_REPO_BASE + activeProductionTag()) +
       '" target="_blank" rel="noopener noreferrer">View commits on GitHub ↗</a>';
   }
 
@@ -708,7 +714,7 @@ function renderLevers() {
         historyStage === 0
           ? "Latest highlights shown — expand for full campaign history or browse source commits on GitHub."
           : hasMore
-            ? "Step back progressively from production-consolidated-v12 through v11 → C27 → C25 → v10 → v1."
+            ? "Step back progressively from " + activeProductionTag() + " through v11 → C27 → C25 → v10 → v1."
             : "Full kernel improvement timeline displayed back to v1.",
       ) +
       "</span>" +
@@ -736,7 +742,7 @@ function renderLevers() {
             "</button>"
           : "") +
         '<a class="ghost-btn" href="' +
-        esc(KERNEL_REPO_URL) +
+        esc(KERNEL_REPO_BASE + activeProductionTag()) +
         '" target="_blank" rel="noopener noreferrer">Kernel GitHub ↗</a>' +
       "</div>";
   }
@@ -1066,8 +1072,8 @@ function renderDetail() {
       "</strong> · " +
       esc(view.spec) +
       ' · <a class="inline-link" href="' +
-      esc(KERNEL_REPO_URL) +
-      '" target="_blank" rel="noopener noreferrer">v12 on GitHub ↗</a>' +
+      esc(KERNEL_REPO_BASE + activeProductionTag()) +
+      '" target="_blank" rel="noopener noreferrer">' + esc(productionTrackInfo().rawLabel) + ' on GitHub ↗</a>' +
       "</div>" +
       (view.public_summary
         ? '<details class="detail-accordion compact"><summary>Detailed model summary</summary><p>' +

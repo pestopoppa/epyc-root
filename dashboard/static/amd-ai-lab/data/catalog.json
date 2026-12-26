@@ -120,7 +120,7 @@
         },
         {
           "threads": "48T (half)",
-          "flag": "taskset -c 0-23,72-95 · numactl --interleave=0,3 --no-mmap",
+          "flag": "taskset -c 48-95 · numactl --interleave=2,3 --no-mmap",
           "note": "Prior-release 48T serving on Nodes 0+3; v13.1 CPU matrices use the cool 48T Nodes 2+3 envelope; the two MI210s sit on NUMA 1+2 (DS41 receipt, EIR@a5eb397fa)."
         },
         {

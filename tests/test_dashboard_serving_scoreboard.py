@@ -11,6 +11,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import yaml
+
 from dashboard import panels, server
 
 REPO = Path(__file__).resolve().parents[1]
@@ -28,7 +30,9 @@ class ServingScoreboardTests(unittest.TestCase):
         payload = server.serving_scoreboard_payload()
         self.assertEqual(payload.get("schema"), "epyc.serving_scoreboard.v1")
         rows = payload.get("rows") or []
-        self.assertEqual(len(rows), 13, "expected 13 unified (model, surface) cards")
+        manifest = yaml.safe_load((REPO / "data" / "web_release_manifest.yaml").read_text(encoding="utf-8"))
+        expected_cards = len(manifest["cards"])
+        self.assertEqual(len(rows), expected_cards, f"expected {expected_cards} unified (model, surface) cards (manifest)")
         ids = {r["id"] for r in rows}
         self.assertIn("gpu-qwen38-27b", ids)
         self.assertIn("gpu-qwen4-35b-a3b", ids)
@@ -48,9 +52,11 @@ class ServingScoreboardTests(unittest.TestCase):
         for r in rows:
             self.assertIn("single_stream", r, f"missing single_stream on {r['id']}")
             self.assertIn("ctx_np_matrix", r, f"missing ctx_np_matrix on {r['id']}")
-            bp = r.get("bandwidth_profile") or {}
-            for k in ("active_bytes", "realized_bw", "apparent_bw", "takeaway"):
-                self.assertTrue(bp.get(k), f"missing bandwidth_profile.{k} on {r['id']}")
+            # bandwidth_profile is optional on recompiled cards; validate fully only when present.
+            bp = r.get("bandwidth_profile")
+            if bp:
+                for k in ("active_bytes", "realized_bw", "apparent_bw", "takeaway"):
+                    self.assertTrue(bp.get(k), f"missing bandwidth_profile.{k} on {r['id']}")
             mat = r["ctx_np_matrix"]
             cols = mat.get("columns") or []
             self.assertTrue(mat.get("rows"), f"empty ctx_np_matrix on {r['id']}")
@@ -66,9 +72,20 @@ class ServingScoreboardTests(unittest.TestCase):
                 self.assertIn("128k", joined, f"missing 128k column on {r['id']}")
 
         eras = payload.get("lever_history_eras") or []
-        self.assertEqual(len(eras), 14, "expected v12 and preserved historical chapters")
+        preserved_tail = [
+            "era-v12", "era-c27", "era-c27-r9-gpu-split-store", "era-c27-r8-gpu-split-store",
+            "era-c27-r7-split-stores", "era-c27-r6-s1-s2-waves", "era-c27-wave7-9b",
+            "era-c27-r6-wave5-6", "era-c27-r5", "era-c26", "era-c25", "era-c1-c24",
+            "era-v10", "era-pre-v10",
+        ]
         era_ids = [e.get("id") for e in eras]
-        self.assertEqual(era_ids, ['era-v12', 'era-c27', 'era-c27-r9-gpu-split-store', 'era-c27-r8-gpu-split-store', 'era-c27-r7-split-stores', 'era-c27-r6-s1-s2-waves', 'era-c27-wave7-9b', 'era-c27-r6-wave5-6', 'era-c27-r5', 'era-c26', 'era-c25', 'era-c1-c24', 'era-v10', 'era-pre-v10'])
+        self.assertGreaterEqual(len(eras), len(preserved_tail), "expected v12+ and preserved historical chapters")
+        self.assertEqual(len(era_ids), len(set(era_ids)), "duplicate lever_history_eras ids")
+        self.assertEqual(
+            era_ids[-len(preserved_tail):],
+            preserved_tail,
+            "historical lever chapters must remain preserved in order as newer releases prepend",
+        )
         total_hist = sum(len(e.get("items") or []) for e in eras)
         self.assertGreaterEqual(total_hist, 42)
 
@@ -103,7 +120,15 @@ class ServingScoreboardTests(unittest.TestCase):
         self.assertEqual(len(pub_catalog.get("scoreboard") or []), len(raw_sb["rows"]))
         self.assertEqual(len(pub_catalog.get("lever_history_eras") or []), len(raw_sb["lever_history_eras"]))
         self.assertTrue(pub_catalog["hardware_envelope"]["gpu"].get("effective_bandwidth"))
-        self.assertTrue(pub_catalog["scoreboard"][0].get("bandwidth_profile"))
+        for card in pub_catalog["scoreboard"]:
+            cid = card.get("id")
+            mat = card.get("ctx_np_matrix") or {}
+            self.assertTrue(mat.get("columns"), f"empty ctx_np_matrix.columns on {cid}")
+            self.assertTrue(mat.get("rows"), f"empty ctx_np_matrix.rows on {cid}")
+            self.assertTrue(card.get("headline_value"), f"missing headline_value on {cid}")
+            self.assertIn("single_stream", card, f"missing single_stream on {cid}")
+            self.assertNotIn("internal", card)
+            self.assertNotIn("internal_store", card)
         self.assertGreaterEqual(len(pub_catalog.get("records") or []), 7)
 
     def test_freshness_checker_detects_unexported_drift(self):
