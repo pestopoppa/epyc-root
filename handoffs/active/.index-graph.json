@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T20:43:12Z",
-  "head_sha": "1f162bb61319945e286fbf3867d0371152f784d5",
+  "generated_at": "2026-12-26T21:43:02Z",
+  "head_sha": "268dd5efe03b35cd4053c1fb226d1d2250c00ae3",
   "inflow_summary": {
-    "churn_48h": 202,
-    "churn_7d": 423,
+    "churn_48h": 203,
+    "churn_7d": 424,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 186,
+      "ticked": 187,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 110,
-      "ticked": 313,
+      "ticked": 314,
       "transferred_folded": 0
     },
-    "closed_48h": 186,
-    "closed_7d": 313,
+    "closed_48h": 187,
+    "closed_7d": 314,
     "followup_48h": 29,
     "followup_7d": 90,
     "intake_48h": 57,
@@ -3399,22 +3399,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 24,
+        "churn_48h": 15,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 22,
+        "closed_48h": 13,
+        "closed_7d": 23,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 12,
@@ -3422,6 +3422,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "V141-COLAB-JEPA-AUX-SFT-RECIPE-1",
+            "kind": "ticked",
+            "sha": "268dd5efe03b35cd4053c1fb226d1d2250c00ae3",
+            "text": "[non-inference] Triggered by `COLAB-JEPA-PILOT-B-POWERED-N600-1` `GO_PROMOTE` (`EIR@3594021a0`, \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -3483,15 +3492,6 @@
             "kind": "ticked",
             "sha": "4e949fbc602ba6f933bd02c406a8f43428b2b175",
             "text": "[non-inference] Land 0-extra-G4-h Colab data-plane & metric upgrades in `scripts/colab_prep/cola\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "COLAB-KNOWLINE-LAPLACE-EKFAC-1",
-            "kind": "ticked",
-            "sha": "eb2d0db98f2bb529ef046c05676726393c824d51",
-            "text": "[non-inference] Run <1 G4-h Colab calibration & EK-FAC mislabel-pruning pilot on `:8198` `KnowLi\u2026",
             "window_48h": true
           }
         ],
