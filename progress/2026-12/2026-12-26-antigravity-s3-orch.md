@@ -71,3 +71,8 @@
 - Landed `D-RI-CONTAIN` parity fixes (`epyc-orchestrator@3aa547665`, `159/159` child-lane tests PASS, `4/4` wiring PASS; `D-RI-CONTAIN-T3` remains open pending host cgroup delegation).
 - Landed `CH-28d` canonical path-independent `scripts/build/build_store.sh` recipe + offline tests (`epyc-root@3d629d54d`, `7 passed`; stays open solely pending next live twice-built `fold_gate.py mode=exact`).
 - Closed `[x] V141-JEPA-SWM-RETRIEVAL-WIRE-1` (`epyc-orchestrator@a1500e2d0`, permanent `/mnt/raid0/llm/models/jepa-swm-ranker/student_ranker.pt` SHA-256 `431fbc84...` verified, default-OFF `jepa_swm_retrieval`, `_should_escalate` untouched, `127 passed`, `4/4` wiring PASS, `FOLD: wired@a1500e2d0`).
+
+### A2 Solo Run 2 (`:8074` `DS41F-1214` `1/3` stratified) Archived (`EIR@46670b1d6`)
+- `T1` (`34/34`, 100% clean, 0 leaks): `q=1.825` (95% CI `[1.50, 2.12]`), `50.4%`, `25.1 q/h`, `rel=82.4%`, `88.0m`.
+- `T2` (`167/167`, 100% clean, 0 leaks): **`q=2.186`** (95% CI `[2.01, 2.36]`), `63.3%`, **`28.7 q/h`** (`goodput=18.2 q/h`), `rel=86.8%`, `351.2m` (`+0.265` over `Qwen3.8-27B` `1.921`).
+- `T3` (`38/54` `circuit_open`) & `T4` (`54/60` `circuit_open`): invalidated by `:8000` `default_failure_threshold=3` circuit breaker cascade after 600s timeouts (`:8074` `PID 2162747` remained healthy); updated `dashboard/static/autopilot.html` (`DS41F-1214 (1/3 strat. measured)`) and escalated Option A vs B to S0.
