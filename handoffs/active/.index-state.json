@@ -464,22 +464,22 @@
       "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 23,
-        "churn_7d": 26,
+        "churn_48h": 24,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 15,
+        "closed_48h": 14,
+        "closed_7d": 16,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -487,6 +487,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "7e2a55a0667221a6fab4257ddc4b2f03035e4e03",
+            "text": "W3e \u2014 retire the tier-cost axis from dominance [operator-decision] (deferred out of W3). The ori\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -548,15 +557,6 @@
             "kind": "ticked",
             "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
             "text": "[operator-decision] **Flags to set in the launcher env at release (operator decision 2026-11-09;\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
-            "text": "W8 \u2014 promotion evals [operator-decision] (impl 2.4, ~1 day wiring): confirmed candidates trigger\u2026",
             "window_48h": true
           }
         ],
