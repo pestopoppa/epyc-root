@@ -529,3 +529,14 @@
       · done when: the candidate reproduces the KLD gain and measures its CPU decode cost against the uncorrected path.
 - [ ] **V141-GGML-LEVER-REGISTRY-HYGIENE**: [non-inference] Reconcile `ggml-lever-registry.def` with `GGML_CPU_FA_SPLIT_KV_FIXED_CHUNKS` and the 11 unindexed HIP winners.
       · done when: each entry matches its implemented default and scope, and registry validation passes.
+
+### Research intake 2026-12-26 (`intake-20261226-dec26`)
+
+- [ ] **V141-FLYDSL-GFX90A-A16W16-PROBE-1** [inference] Probe `ROCm/FlyDSL` `convert-gpu-to-rocdl{chipset=gfx90a}` + wave64 FP16/BF16 MFMA lowering with `ColfaxResearch/layout-categories` layout oracle on MI210 dense prefill GEMM (`intake-2703`, `intake-4711`, `intake-4792`) — done when: either a bit/tolerance-verified gfx90a GEMM beats stock rocBLAS/HIP by >=2% on M,N,K>=2048 or stops under the <2% futility rule with compiler-gap receipt.
+      · done when: either a bit/tolerance-verified gfx90a GEMM beats stock rocBLAS/HIP by >=2% on M,N,K>=2048 or stops under the <2% futility rule with compiler-gap receipt.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_flydsl.md` `research/deep-dives/intake-20261226-dec26/k1_layout_olive.md`
+      · tier: opus
+- [ ] **V141-HIP-VARSHAPE-VRAM-LEAK-AUDIT-1** [inference] Audit `llama.cpp` HIP backend for per-shape/per-ubatch buffer and HIP-graph cache retention across variable prompt/decode lengths (per `vLLM-Ascend PR #27801` pattern) and add long-run variable-shape MI210 VRAM growth regression test (`intake-4717`) — done when: 200-request variable-shape replay holds MI210 RSS/VRAM slope <=0 MiB drift after warmup with zero per-shape leaks.
+      · done when: 200-request variable-shape replay holds MI210 RSS/VRAM slope <=0 MiB drift after warmup with zero per-shape leaks.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_gcc_misc.md`
+      · tier: sonnet

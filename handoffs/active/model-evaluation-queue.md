@@ -536,3 +536,11 @@ Historical notes for PAW-3:
 
 ### Research intake 2026-12-25 (`intake-20261225-dec25`) — M2 GLM-5.4, TokenSpeed-AMD & Hy4.1 Upstream
 - **M2 (`intake-4569`–`4570`, `4629`, `4673`–`4674`, `4679`, `4699`):** Watch `tokenspeed-kernel-amd` (`4674`, currently CDNA3/gfx942+) for `gfx90a` enablement, GLM-5.4 loop KV/index snapshot (`4569`; blog `4570` WAF-waived), and upstream `llama.cpp #32960` (`hy_v4_flash`, superseding closed `#32517`) + `transformers #50903`.
+
+### Research intake 2026-12-26 (`intake-20261226-dec26`)
+
+- [ ] **GPU-LOOP-REVIVAL-CONTROLLER-SCREEN-1** [inference] Revive looped-transformer evaluation harness on MI210/CPU: evaluate training-free confidence (entropy/top-1/margin) + consecutive-loop agreement (`p>=0.9`) controllers, `Altum` zero-training weight edit (`MLP gain x1.1` + `W_U x0.8` hesitation suppression), CDB latency roofline `t(B)=delta+(gamma+alpha*L)*B`, KL effective-depth logit-lens, and `LoopedWSP` float64 + `R/2R/4R` invariance fixtures (`intake-4724`..`4730`, `4775`, `4781`, `4782`, `4809`, `4820`) — done when: controller report settles GPU-LOOP-3 gate (>=97% max-depth acc at <=0.6x compute + RAS 1-SE) on frozen held-out math/code suites.
+      · done when: controller report settles GPU-LOOP-3 gate (>=97% max-depth acc at <=0.6x compute + RAS 1-SE) on frozen held-out math/code suites.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_loop1a.md` `research/deep-dives/intake-20261226-dec26/k0_loop1b.md` `research/deep-dives/intake-20261226-dec26/k0_loop2a.md` `research/deep-dives/intake-20261226-dec26/k0_loop2b.md` `research/deep-dives/intake-20261226-dec26/k0_loop3a.md` `research/deep-dives/intake-20261226-dec26/k1_loop_p1.md`
+      · tier: sonnet
+- **M2 (monitor, no box):** Monitor only until llama.cpp merges Ling-3.3 GGUF architecture support, then schedule EPYC DDR5 comparison vs DS41F. *Monitor-only; trigger: upstream llama.cpp PR merges Ling-3.3 KDA/CSA support.* (Closed as durable monitor M2 with observable upstream llama.cpp trigger.. Ref: `research/deep-dives/intake-20261226-dec26/stage3-plan.md`.)

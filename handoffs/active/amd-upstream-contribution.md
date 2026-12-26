@@ -329,3 +329,10 @@ Produce a small technical brief for `ai_dev_program@amd.com` (project overview, 
 ### Dec 23, 2026 Intake — Knowledge-Only Closure (`K1`, no boxes)
 
 - *(2026-12-23 intake closure K1, no box — `intake-4462`)*: `pestopoppa/llama.cpp` (`The ggml authors` + `licenses/LICENSE-jsonhpp`, ~11,518 commits) MUST remain under upstream MIT while first-party EPYC repos (`epyc-root`, `epyc-orchestrator`, `epyc-inference-research`, `epyc-web`) migrate to `MITNC-1.0` (`LicenseRef-MITNC-1.0`) under `GOV-MITNC-FIRSTPARTY-RELICENSE-1`; OSD Section 5 classifies MITNC-1.0 as source-available (GitHub displays `Other`). Preserving MIT on the fork protects AMD/ggml upstream PR eligibility. Ref: `research/deep-dives/intake-20261223-dec23/w0d.md`.
+
+### Research intake 2026-12-26 (`intake-20261226-dec26`)
+
+- [ ] **INF88-ZNVER5-AMDCLANG-1DAY-AUDIT-1** [non-inference] Run bounded 1-day compiler codegen audit across GCC/Clang/AOCC `-march=znver5` (gather, reduction reassoc, 256-bit/masked stores) and ROCm 6.2 vs newer AMD clang `gfx90a` VGPR/AGPR/`launch_bounds`, filing minimized confirmed reproducers to INF-88 (`intake-4716`) — done when: time-boxed 1-day disassembly/microbench report lists confirmed >=2% codegen regressions as minimized INF-88 reproducers or closes cleanly below 2%.
+      · done when: time-boxed 1-day disassembly/microbench report lists confirmed >=2% codegen regressions as minimized INF-88 reproducers or closes cleanly below 2%.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_gcc_misc.md`
+      · tier: sonnet

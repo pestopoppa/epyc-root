@@ -374,3 +374,10 @@ completed governance history through 2026-06-19 is compacted under
 - **Rule:** `whisper.cpp` (`:9000`) and `qwentts.cpp` (`:9002`) MUST NEVER share `ROCm0` with `:8070` `frontdoor` (`Qwen4-35B-A3B`). Permitted placements: `ROCm1` (`HIP_VISIBLE_DEVICES=1`, `exclusive_on_demand` dynamic slot per `orch@15f627f1:orchestration/stack_topology.yaml`) or CPU-only (`HIP_VISIBLE_DEVICES=-1`; note legacy CPU fallback `0-23`/`24-39` sits on thermally constrained Node 0/1 and remains an open `DIMMA-F` discrepancy — prefer `ROCm1` GPU mode). Edro cooperative HIP memory throttling (`intake-3931`) is **closed as unnecessary** unless a single-GPU co-location SLO breach is reproduced. Receipt: `docs/reports/speech-gpu1-placement-slo-check-2026-12-12.md`.
 ### Dec 13, 2026 Morning Brief — Monitors (`intake-3993`, Stage 4, zero checkboxes)
 - **M4 (`GCPU` warm-turn scheduling monitor):** Reopen warm resident-KV vs `llama-server` slot save/restore HIP graph scheduling only if host scheduling is measured `>10%` of warm multi-turn latency.
+
+### Research intake 2026-12-26 (`intake-20261226-dec26`)
+
+- [ ] **SEC-MODEL-4LAYER-L1L2-ADMISSION-1** [non-inference] Implement Layers 1-2 of the 4-layer open-weight backdoor defense across `epyc-root`, `epyc-orchestrator`, and `graphene-root`: trusted lineage + SHA-256 artifact pins, GGUF static metadata/Jinja template scanner + hard `--chat-template-file` launch override, LoRA weight-delta fingerprint, and Kerkoporta tool-result behavioral canary screen (`intake-4737`, `intake-4738`, `intake-4740`) — done when: CI/admission gate blocks planted 4-line GGUF Jinja backdoor and unpinned SHA artifacts, and behavioral canary harness runs cleanly against served base vs candidate checkpoints.
+      · done when: CI/admission gate blocks planted 4-line GGUF Jinja backdoor and unpinned SHA artifacts, and behavioral canary harness runs cleanly against served base vs candidate checkpoints.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_sec1.md` `research/deep-dives/intake-20261226-dec26/k0_sec2.md`
+      · tier: sonnet

@@ -628,3 +628,14 @@
 
 ### Research intake 2026-12-25 (`intake-20261225-dec25`) — M1 Conditional MI210 Kernel Follow-Ons
 - **M1 (`intake-4555`, `4561`, `4562`, `4587`–`4588`):** Keep `FITQ 2.0` `v_mfma_i32_16x16x16i8` (no 2x CDNA2 throughput bump; trigger only on `P2`+`P14` win), `BFL` 32 KB LDS QKV+RMSNorm+RoPE epilogue & K-concat LoRA, `BitsEvolve` exponential-race tree coupling & PDL overlap, and `FlashCUA` persistent HIP megakernel monitored for post-sprint waves.
+
+### Research intake 2026-12-26 (`intake-20261226-dec26`)
+
+- [ ] **AK-KDA-ISOLATED-JUDGE-1** [non-inference] Implement KDA-style isolated pass/fail judge with hidden holdout shapes, secret-seeded inputs, Stage-4 perturbed-input HIP-graph replay (anti-output-caching), type-matched per-output tolerances, 5-10s MI210 thermal settle, and compact gfx90a/znver5 hardware-note skills (`intake-4712`, `intake-4772`, `intake-4773`, `intake-4796`..`4798`) — done when: isolated judge rejects planted cached-output/hardcoded-shape canaries on 100% of synthetic negatives and passes clean baseline kernels across MI210/Zen 5.
+      · done when: isolated judge rejects planted cached-output/hardcoded-shape canaries on 100% of synthetic negatives and passes clean baseline kernels across MI210/Zen 5.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_kda.md` `research/deep-dives/intake-20261226-dec26/k1_subcuber_kda.md` `research/deep-dives/intake-20261226-dec26/k1_lean1.md`
+      · tier: sonnet
+- [ ] **AK-AGENTV-FORUM-LINEAGE-1** [non-inference] Add run-scoped shared investigation forum, demand-sensitive GPU-credit accounting (charging verification runs), and Git-ancestry verified-record rewards to standalone AutoKernel campaigns (`intake-4710`, `intake-4765`) — done when: unit/replay tests verify credit conservation, verification debiting, and monotonic lineage reward attribution.
+      · done when: unit/replay tests verify credit conservation, verification debiting, and monotonic lineage reward attribution.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_flydsl.md` `research/deep-dives/intake-20261226-dec26/k0_inline1.md`
+      · tier: sonnet

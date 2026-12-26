@@ -565,3 +565,10 @@ Historical notes for EV-31:
 
 ### Research intake 2026-12-25 (`intake-20261225-dec25`) — K4 Custody, Quarantined Inline & Waived Unavailable Sources
 - **K4 (`intake-4559`, `4560`, `4570`, `4586`, `4591`, `4598`, `4609`, `4624`):** Preserved strict `stage1-unverified` custody on 3 FULL-read PDFs (`4559`, `4560`, `4591`), 3 inline pastes (`4586`, `4598`, `4609`), and 2 cryptographically waived WAF/403 URLs (`4570` Alibaba WAF, `4624` OpenReview 403) with zero unanchored numeric claims promoted, plus logged 3 HTTP 404/401 Wave-1 skips (`glm_loop.md`, `nvidia/FuseSpec-*`) and 4 KB-duplicate skips (`4329`, `2999`, `2437`).
+
+### Research intake 2026-12-26 (`intake-20261226-dec26`)
+
+- [ ] **EV-GOODHART-PR-TAU-PPI-1** [non-inference] Add anti-Goodhart verifier diagnostics to EvalTower: stratified Oracle-adjudicated `P/R/tau` + per-candidate `R_i/P_i` audit, Goodhart-mirage proxy-vs-Oracle halt monitor, per-item weighted rubric scoring (replacing unweighted All-Pass / AND-stacked dual judges), 5-20% Oracle PPI++ leaderboard debiasing, and offline comparison of `Keel` `zlib <15%` repetition detector against `_detect_streaming_repetition` (`intake-4741`, `intake-4776`) — done when: unit/replay suite verifies `R_i/P_i` distortion detection, PPI++ CI calibration, and repetition-loop F1 on frozen traces.
+      · done when: unit/replay suite verifies `R_i/P_i` distortion detection, PPI++ CI calibration, and repetition-loop F1 on frozen traces.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_goodhart.md` `research/deep-dives/intake-20261226-dec26/k1_loop_p2.md`
+      · tier: sonnet

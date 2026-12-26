@@ -1183,3 +1183,12 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
       · done when: the candidate has a live KLD receipt against a matched baseline and a fold decision.
 - [ ] **V141-SEMANTIC-INT4-PAGEMEAN**: [inference] Integrate the semantic INT4 page-mean KV path behind an experimental switch (`EIR@d8f16d990`, 16/16 layers).
       · done when: candidate runs verify coverage, quality, and memory use against the existing KV path.
+
+### Research intake 2026-12-26 (`intake-20261226-dec26`)
+
+- [ ] **KV-STRIDEKV-S2-QSA-DS41F-1** [inference] Prototype `StrideKV` batch-shared periodic selection reuse (`W_t = Retrieve(q_t) if t mod s == 0 else W_{t-1}`, `s=2`, recent set always appended) with CPU-executable stride schedule unit tests and stock-vs-modified token-id MD5 exactness harness on Qwen4-35B-A3B QSA (MI210) and DS41F lightning indexer (CPU) (`intake-4721`, `intake-4774`, `intake-4804`) — done when: B=1 and B=4..16 long-context screen reports speedup and KLD/recall delta against stock baseline under predeclared >=5% speedup / zero-KLD-regression gate.
+      · done when: B=1 and B=4..16 long-context screen reports speedup and KLD/recall delta against stock baseline under predeclared >=5% speedup / zero-KLD-regression gate.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_kv_offload.md` `research/deep-dives/intake-20261226-dec26/k1_subcuber_kda.md` `research/deep-dives/intake-20261226-dec26/k2_merc_fish.md`
+      · tier: sonnet
+- **M1 (monitor, no box):** Monitor only; materialize DDR5-host-tier prefetch task if long-context host-KV miss latency dominates after P4. *Monitor-only; trigger: Qwen4 DDR5 KV offload miss latency >25% of decode step after P4 lands.* (Closed as durable monitor M1; immediate StrideKV path prioritized in P4 and raw NVMe overwrite declined in D5.. Ref: `research/deep-dives/intake-20261226-dec26/stage3-plan.md`.)
+- **M4 (monitor, no box):** Monitor only; zero Merc handoff work authorized (only generic token-id MD5 check borrowed into P4). *Monitor-only; trigger: independent third-party reproduction passes >=90% 1M+ needle recall with exact parity.* (Closed as strict unverified watchlist M4 per operator steering #11.. Ref: `research/deep-dives/intake-20261226-dec26/stage3-plan.md`.)

@@ -626,3 +626,7 @@
       · done when: the MI210 candidate passes parity and compares matched prefill and decode against the existing kernel.
 - [ ] **V141-Q4K-HESSIAN-SCALE-REFIT**: [inference] Integrate Hessian scale refitting for `Q4_K` at identical artifact bytes (`EIR@77317ebd8`).
       · done when: a matched quantization verifies byte size, measures reconstruction error and held-out model quality, and records the adoption decision.
+
+### Research intake 2026-12-26 (`intake-20261226-dec26`)
+
+- **M5 (monitor, no box):** Monitor only; materialize bounded task when an ONNX auxiliary bottleneck, FITQ 2.0 gfx90a release, OR-scheduling demand, or RecurSearch paper lands. *Monitor-only; triggers: ONNX auxiliary latency bottleneck, FITQ 2.0 wave64 fix, local OR-solver need, or RecurSearch arXiv release.* (Closed as durable monitor M5 covering Clusters 8, 14 (RecurSearch), and 15 (local alternative to Orion).. Ref: `research/deep-dives/intake-20261226-dec26/stage3-plan.md`.)

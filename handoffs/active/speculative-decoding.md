@@ -673,3 +673,7 @@
       · done when: the MI210 candidate passes greedy parity and reports drafting acceptance and served decode versus the incumbent.
 - [ ] **V141-DRAFTPORT-QWEN4-BRIDGE**: [inference] Close the Qwen4 DraftPort serving gap (`EIR@143622730`, `PILOT_GO`) with the `10240 -> 2560` FC projection and cross-tokenizer bridge using the existing GGUFs.
       · done when: local MI210 KLD and ABBA characterize quality, acceptance and served decode performance.
+
+### Research intake 2026-12-26 (`intake-20261226-dec26`)
+
+- **M6 (monitor, no box):** Monitor only; write clean-room spec if multi-slot DF2 verifier KV VRAM or HTTP queue backpressure measures >10% overhead. *Monitor-only; trigger: measured multi-slot DF2 verifier KV OOM/overhead or HTTP head-of-line blocking.* (Closed as durable monitor M6 with hard MITNC-1.0 zero-code-reuse firewall.. Ref: `research/deep-dives/intake-20261226-dec26/stage3-plan.md`.)

@@ -496,3 +496,7 @@ Historical notes for M-20:
 ### Dec 22, 2026 Intake — Monitors (`M4`, no boxes)
 
 - *(2026-12-22 intake monitor M4, no box — `intake-4438`, `intake-4439`, `intake-4440`, `intake-4454`, `intake-4457`)*: Monitor SWM structured software-environment map (reopen after `MEM-SWM-LITE-AND-RETRO-FLAG-1` / `EVAL-SERVELEARNBENCH-PILOT-1` skills+facts lift receipt lands), ServeLearnBench exploration-after-failure pressure & upstream Mem0/SkillOpt/CH/Prime method adapters, Inkling-2-Mini middle-block looping + zero-init message gate for future Qwen4 looping, and Moonshiner reasoning-effort step-down judge loop on self-hosted open-weight teachers. Ref: `research/deep-dives/intake-20261222-dec22/stage3-plan.md`.
+
+### Research intake 2026-12-26 (`intake-20261226-dec26`)
+
+- **K1 (knowledge-only, no box):** Knowledge-only archival in intake_index.yaml and design reference notes. *Knowledge-only; no active checkbox or execution trigger.* (Closed as knowledge-only K1 with clear cross-reference to P5/P11.. Ref: `research/deep-dives/intake-20261226-dec26/stage3-plan.md`.)

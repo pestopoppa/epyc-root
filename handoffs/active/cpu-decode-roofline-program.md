@@ -636,3 +636,10 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
 
 - `M1` (`llama.cpp#34472` re-encounter): still open, no `tiled-kernel.cpp` in fork, no Linux GCC gain reported.
 - *(2026-12-19 intake monitor M3, no box)*: `02-pte-tuning` (`intake-4304`, `intake-4320`) 4 KiB `MAP_SHARED` page-pair swaps work only on immutable BF16 weights; quantized GGUF/repack breaks row alignment, so DECLINED for quantized production. Re-check only if a multi-tenant immutable-BF16 CPU serving workload is adopted.
+
+### Research intake 2026-12-26 (`intake-20261226-dec26`)
+
+- [ ] **CPU-LEANNATIVE-NARROW-ACC-SCREEN-1** [inference] Screen range-certified delayed integer widening (`vpmaddwd` packing bounds on `Q4_K`/`IQ4`/`Q8_0` x `Q8_K`) on Zen 5 AVX-512 with SMT overflow/equivalence checks, rotating benchmark order, and packed int16 VALU vs int8 MFMA MI210 design note (`intake-4713`..`4715`, `intake-4799`..`4801`) — done when: bit/KLD-exact candidate achieves >=2% Zen 5 dot-kernel speedup over incumbent or cleanly stops at <2%.
+      · done when: bit/KLD-exact candidate achieves >=2% Zen 5 dot-kernel speedup over incumbent or cleanly stops at <2%.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_lean_gcc.md` `research/deep-dives/intake-20261226-dec26/k1_lean2.md`
+      · tier: opus
