@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T17:25:27Z",
-  "head_sha": "f4d5e7a4c78d9f5d05d4966241be1f4cdcc71771",
+  "generated_at": "2026-12-26T17:33:02Z",
+  "head_sha": "26c2c0870683d90ada5d2abb632a0709a65d1e54",
   "inflow_summary": {
-    "churn_48h": 200,
-    "churn_7d": 418,
+    "churn_48h": 201,
+    "churn_7d": 419,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 15,
-      "ticked": 185,
+      "ticked": 186,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 109,
-      "ticked": 309,
+      "ticked": 310,
       "transferred_folded": 0
     },
-    "closed_48h": 185,
-    "closed_7d": 309,
+    "closed_48h": 186,
+    "closed_7d": 310,
     "followup_48h": 29,
     "followup_7d": 90,
     "intake_48h": 52,
@@ -3382,43 +3382,52 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 29,
-      "dispatchable": 5,
+      "closed": 30,
+      "dispatchable": 4,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 20,
+        "churn_48h": 11,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 19,
+        "closed_48h": 10,
+        "closed_7d": 20,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 9,
         "intake_7d": 16,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "COLAB-JEPA-PILOT-B-AUX-SFT-1",
+            "kind": "ticked",
+            "sha": "26c2c0870683d90ada5d2abb632a0709a65d1e54",
+            "text": "[non-inference] Run +2-8 G4-h Colab JEPA Pilot B adding auxiliary cosine `LLM-JEPA` loss (`galil\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -3480,15 +3489,6 @@
             "kind": "ticked",
             "sha": "34ae3008899a063e50326c5ff86cbffe2c5f1fca",
             "text": "[non-inference] After QUANT-FITQ2-ZEN5-DECODE-BENCH-1 clears its Zen 5 decode speed gate, execut\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "COLAB-SELECTOR-FIT-1",
-            "kind": "ticked",
-            "sha": "e5a1212a2789d6c1825551219a22fe55e2da798e",
-            "text": "[inference] Colab Ultra 20x Immediate Queue #3: Fit a trained top-16 candidate-lattice re-select\u2026",
             "window_48h": true
           }
         ],
@@ -3573,7 +3573,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 5,
+      "open": 4,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
