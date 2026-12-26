@@ -76,3 +76,7 @@
 - `T1` (`34/34`, 100% clean, 0 leaks): `q=1.825` (95% CI `[1.50, 2.12]`), `50.4%`, `25.1 q/h`, `rel=82.4%`, `88.0m`.
 - `T2` (`167/167`, 100% clean, 0 leaks): **`q=2.186`** (95% CI `[2.01, 2.36]`), `63.3%`, **`28.7 q/h`** (`goodput=18.2 q/h`), `rel=86.8%`, `351.2m` (`+0.265` over `Qwen3.8-27B` `1.921`).
 - `T3` (`38/54` `circuit_open`) & `T4` (`54/60` `circuit_open`): invalidated by `:8000` `default_failure_threshold=3` circuit breaker cascade after 600s timeouts (`:8074` `PID 2162747` remained healthy); updated `dashboard/static/autopilot.html` (`DS41F-1214 (1/3 strat. measured)`) and escalated Option A vs B to S0.
+
+### Wave 7 Wrap-Up: V141-KNOWLINE-TEMP-REFIT-AND-EKFAC-HYGIENE-1 Closed
+- Closed `[x] V141-KNOWLINE-TEMP-REFIT-AND-EKFAC-HYGIENE-1` (`epyc-orchestrator@0cc20af4a`, `epyc-inference-research@a55ae900d`, `57+4 passed`, `4/4` wiring PASS, `FOLD: wired@0cc20af4a`).
+- Also completed all 3 caller-wiring cleanups (`epyc-orchestrator@bb6bbfaaf`, `epyc-inference-research@30112493d`, `epyc-root@9e46ef1ea`) and solo circuit-open recovery backoff (`epyc-orchestrator@7c94ef612`).

@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 152
+      "open": 151
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -3035,8 +3035,8 @@
         "closed_7d": 11,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 3,
-        "intake_7d": 7,
+        "intake_48h": 4,
+        "intake_7d": 8,
         "open_followup_backed": 15,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -3127,6 +3127,18 @@
         "recent_intakes": [
           {
             "date": "2026-12-26",
+            "id": "V141-JEPA-SWM-RETRIEVAL-AB-FLIP-1",
+            "intakes": [
+              "intake-4757",
+              "intake-4755"
+            ],
+            "title": "[inference] Follow-up to `V141-JEPA-SWM-RETRIEVAL-WIRE-1` (`epyc-orchestrator@a1500e2d0`, `EIR@f\u2026",
+            "ts": "2026-12-26T19:57:47+00:00",
+            "via": "handoffs(s5): Zero-Missed-Fold secondary wins \u2014 KnowLine",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-26",
             "id": "V141-JEPA-SWM-RETRIEVAL-WIRE-1",
             "intakes": [
               "intake-4757",
@@ -3173,15 +3185,6 @@
             "title": "[non-inference] Extend swm_lite.py, SkillBank, and muse_engram_cmd_recall.py with a default-OFF \u2026",
             "ts": "2026-12-24T10:12:32+00:00",
             "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "id": "MEM-UCE-GEMMA-CPU-CONTRACT-AND-INDEX-1",
-            "intakes": [],
-            "title": "[non-inference] Verify the :8090 EmbeddingGemma-2 input contract (768-dim vs 256-dim Matryoshka,\u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
             "window_48h": false
           }
         ]
@@ -3919,8 +3922,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 235,
-      "closed_in_file": 50,
+      "closed": 236,
+      "closed_in_file": 51,
       "guarded": 0,
       "inflow": {
         "churn_48h": 11,
@@ -3941,10 +3944,10 @@
         "closed_7d": 20,
         "followup_48h": 2,
         "followup_7d": 4,
-        "intake_48h": 1,
-        "intake_7d": 6,
+        "intake_48h": 2,
+        "intake_7d": 7,
         "open_followup_backed": 24,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -4059,6 +4062,18 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-26",
+            "id": "V141-KNOWLINE-TEMP-REFIT-AND-EKFAC-HYGIENE-1",
+            "intakes": [
+              "intake-4761",
+              "intake-4760"
+            ],
+            "title": "[non-inference] Capture the two actionable secondary wins from `COLAB-KNOWLINE-LAPLACE-EKFAC-1` \u2026",
+            "ts": "2026-12-26T19:57:47+00:00",
+            "via": "handoffs(s5): Zero-Missed-Fold secondary wins \u2014 KnowLine",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-25",
             "id": "HARNESS-SWARMS4SCI-DISCRIMINATING-GATE-1",
             "intakes": [
@@ -4102,22 +4117,11 @@
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-22",
-            "id": "ROUTE-ACT-PROBE-DEADEND-SCREEN-1",
-            "intakes": [
-              "intake-3950"
-            ],
-            "title": "[non-inference] Run Path 3 composable pre-gen and mid-turn activation escalation/dead-end probe \u2026",
-            "ts": "2026-12-22T11:26:34+00:00",
-            "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 35,
+      "open": 34,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
