@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T15:37:54Z",
-  "head_sha": "f019fa53c43ea165f4d58a5e4dbc1463ffd593e1",
+  "generated_at": "2026-12-26T15:41:36Z",
+  "head_sha": "a35881bafc5ff7042dd6c46964c710a907da80ab",
   "inflow_summary": {
     "churn_48h": 186,
     "churn_7d": 402,
@@ -215,8 +215,8 @@
     "closed_7d": 293,
     "followup_48h": 29,
     "followup_7d": 90,
-    "intake_48h": 48,
-    "intake_7d": 115,
+    "intake_48h": 49,
+    "intake_7d": 116,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -4617,8 +4617,8 @@
         "closed_7d": 14,
         "followup_48h": 2,
         "followup_7d": 3,
-        "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_48h": 1,
+        "intake_7d": 3,
         "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -4725,6 +4725,15 @@
           }
         ],
         "recent_intakes": [
+          {
+            "date": "2026-12-26",
+            "id": "INTAKE-INDEX-SHARD-1",
+            "intakes": [],
+            "title": "[non-inference] Shard `research/intake_index.yaml` (now `55.32 MB`, crossing GitHub `GH001` 50 M\u2026",
+            "ts": "2026-12-26T15:38:24+00:00",
+            "via": "chore(hygiene): file INTAKE-INDEX-SHARD-1 + brief to sha",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "id": "GOV-MITNC-THIRD-PARTY-NOTICES-1",
@@ -5252,18 +5261,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 3,
+      "actionable_open": 2,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 396,
-      "closed_in_file": 116,
-      "dispatchable": 60,
+      "closed": 397,
+      "closed_in_file": 117,
+      "dispatchable": 59,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 3,
+        "actionable": 2,
         "dep_blocked": 7,
         "inference_gated": 26,
         "operator_gated": 25
@@ -5293,7 +5302,7 @@
         "intake_48h": 5,
         "intake_7d": 13,
         "open_followup_backed": 46,
-        "open_intake_backed": 15,
+        "open_intake_backed": 14,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -5480,7 +5489,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 61,
+      "open": 60,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

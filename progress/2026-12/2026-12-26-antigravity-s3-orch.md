@@ -41,3 +41,4 @@
   - `T4` (`all`, 179q): `q=1.691`, `pass=52.0%`, `60.2 q/h`, `goodput=31.3 q/h`, `rel=92.2%`, `wall=178.3m`
   - Archived at `artifacts/operator/qwen38_27b_solo_t1_t4_baseline_20261226.json` & EIR `data/2026-12-26/qwen38_27b_solo_t1_t4_baseline_20261226.json`; updated `dashboard/static/autopilot.html` `q38fn` diamond.
 - **Run 2 (`:8074` `DS41F-1214-AD-MXFP4`, calibrated `1/3` stratified `315/939` manifest `epyc-orchestrator@c43efd137`):** Active in parallel (`T1` `34/34` done, `T2` `36/167` running).
+- **`[x] UFH-LINUX-CUA-SANDBOX-HARNESS-1` (`epyc-orchestrator@d56e1ca1b`):** Linux AT-SPI2 sandbox harness wired into `mcp_client.py` & `t3code_evidence_boundary.py` with strict fail-closed CAPTCHA/2captcha/Skypro/shell/plaintext-HTTP refusals (`12/12` PASS, `ruff` clean, `check_runtime_wiring.py` 4/4 PASS).

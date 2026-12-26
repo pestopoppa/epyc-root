@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 64
+      "open": 63
     }
   },
   "duplicates": {},
@@ -1739,8 +1739,8 @@
         "closed_7d": 14,
         "followup_48h": 2,
         "followup_7d": 3,
-        "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_48h": 1,
+        "intake_7d": 3,
         "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -1847,6 +1847,15 @@
           }
         ],
         "recent_intakes": [
+          {
+            "date": "2026-12-26",
+            "id": "INTAKE-INDEX-SHARD-1",
+            "intakes": [],
+            "title": "[non-inference] Shard `research/intake_index.yaml` (now `55.32 MB`, crossing GitHub `GH001` 50 M\u2026",
+            "ts": "2026-12-26T15:38:24+00:00",
+            "via": "chore(hygiene): file INTAKE-INDEX-SHARD-1 + brief to sha",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "id": "GOV-MITNC-THIRD-PARTY-NOTICES-1",
@@ -2077,8 +2086,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 396,
-      "closed_in_file": 116,
+      "closed": 397,
+      "closed_in_file": 117,
       "guarded": 0,
       "inflow": {
         "churn_48h": 12,
@@ -2102,7 +2111,7 @@
         "intake_48h": 5,
         "intake_7d": 13,
         "open_followup_backed": 46,
-        "open_intake_backed": 15,
+        "open_intake_backed": 14,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -2288,7 +2297,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 60,
+      "open": 59,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
