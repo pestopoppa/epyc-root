@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 100
+      "open": 99
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 154
+      "open": 153
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -44,22 +44,22 @@
       "closed": 25,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 33,
+        "churn_48h": 7,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 20,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 13,
+        "closed_48h": 6,
+        "closed_7d": 14,
         "followup_48h": 1,
         "followup_7d": 15,
         "intake_48h": 1,
@@ -67,6 +67,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "INF88-ZNVER5-AMDCLANG-1DAY-AUDIT-1",
+            "kind": "ticked",
+            "sha": "08fdd018913a6853483d6fc9e6b3e5c6cc191c90",
+            "text": "[non-inference] Run bounded 1-day compiler codegen audit across GCC/Clang/AOCC `-march=znver5` (\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -128,15 +137,6 @@
             "kind": "ticked",
             "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
             "text": "AMD-UP-0 \u2014 coordinator: [non-inference] establish current source refs, check existing handoff ov\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
-            "text": "AMD-UP-3 \u2014 library / runtime / compiler scout: [non-inference] inspect current CK, hipBLASLt, RO\u2026",
             "window_48h": false
           }
         ],
@@ -201,7 +201,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -216,33 +216,42 @@
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
-      "closed": 226,
-      "closed_in_file": 73,
+      "closed": 227,
+      "closed_in_file": 74,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 6,
+        "churn_48h": 7,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 6,
+        "closed_48h": 7,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
         "intake_7d": 8,
         "open_followup_backed": 8,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "AK-AGENTV-FORUM-LINEAGE-1",
+            "kind": "ticked",
+            "sha": "08fdd018913a6853483d6fc9e6b3e5c6cc191c90",
+            "text": "[non-inference] Add run-scoped shared investigation forum, demand-sensitive GPU-credit accountin\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -363,8 +372,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
-      "open": 10,
+      "last_advanced": "2026-12-26",
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -477,22 +486,22 @@
       "closed_in_file": 67,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 27,
+        "churn_48h": 7,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 16,
+        "closed_48h": 3,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -500,6 +509,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "AP-RAS-1SE-AND-GEPA-OMNI-1",
+            "kind": "ticked",
+            "sha": "08fdd018913a6853483d6fc9e6b3e5c6cc191c90",
+            "text": "[non-inference] Upgrade `scripts/autopilot/lexicographic_selection.py` (`compare_lexicographic`)\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -561,15 +579,6 @@
             "kind": "removed_declined",
             "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
             "text": "[operator-decision] Registry/launch_manifest lineup final; worker_fast, eval_batch_frontdoor, em\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "W-21",
-            "kind": "ticked",
-            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
-            "text": "[operator-decision] **Flags to set in the launcher env at release (operator decision 2026-11-09;\u2026",
             "window_48h": false
           }
         ],
@@ -1898,22 +1907,22 @@
       "closed_in_file": 62,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 13,
+        "churn_48h": 9,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 10,
+        "closed_48h": 9,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -1921,6 +1930,15 @@
         "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "EV-GOODHART-PR-TAU-PPI-1",
+            "kind": "ticked",
+            "sha": "08fdd018913a6853483d6fc9e6b3e5c6cc191c90",
+            "text": "[non-inference] Add anti-Goodhart verifier diagnostics to EvalTower: stratified Oracle-adjudicat\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1982,15 +2000,6 @@
             "kind": "ticked",
             "sha": "fa2b415d193b9b9eafe8669d9b72c0662240d816",
             "text": "[inference] Offline A/B on an existing labeled set (e.g. the RM-3/RM-5 reviewer corpus, or any s\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "fa2b415d193b9b9eafe8669d9b72c0662240d816",
-            "text": "EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). [inference] EV-9 records productio\u2026",
             "window_48h": true
           }
         ],
@@ -2068,7 +2077,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "open": 14,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -4481,8 +4490,8 @@
     "stack-lifecycle-program.md": {
       "archived_closed": 121,
       "blocked": 0,
-      "closed": 153,
-      "closed_in_file": 32,
+      "closed": 154,
+      "closed_in_file": 33,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -4506,7 +4515,7 @@
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 6,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -4636,7 +4645,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 8,
+      "open": 7,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

@@ -48,3 +48,7 @@
 - Closed `[x] INF88-ZNVER5-AMDCLANG-1DAY-AUDIT-1` (`epyc-inference-research@047ab176a`, `6 passed`, closed cleanly `<2%`, `FOLD: offline-only@047ab176a`).
 - Closed `[x] AK-AGENTV-FORUM-LINEAGE-1` (`epyc-inference-research@78e180805`, `5 passed`, `FOLD: offline-only@78e180805`).
 - Closed `[x] EV-GOODHART-PR-TAU-PPI-1` (`epyc-orchestrator@8c96ddbc6`, `14 passed` + `66` adjacent passed, `4/4` wiring PASS, `FOLD: wired@8c96ddbc6`).
+
+### Stage-4 Lane-1 Batch Wrap-Up (2 More Boxes Closed — 7/8 Done)
+- Closed `[x] AK-KDA-ISOLATED-JUDGE-1` (`epyc-inference-research@4a041fa69`, `29 passed`, `FOLD: offline-only@4a041fa69`).
+- Closed `[x] SEC-MODEL-4LAYER-L1L2-ADMISSION-1` (`epyc-root@8aedce5f4`, `23 passed`, `FOLD: wired@8aedce5f4`).
