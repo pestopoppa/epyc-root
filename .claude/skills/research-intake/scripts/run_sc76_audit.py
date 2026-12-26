@@ -147,9 +147,10 @@ def parse_ids(spec: str) -> list[str]:
 
 
 def load_index(index: Path, ids: list[str]) -> list[dict]:
-    import yaml
-    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
-    data = yaml.load(index.read_text(encoding="utf-8"), Loader=loader)  # noqa: S506 - safe loader
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts" / "research"))
+    import intake_index_io as iio
+
+    data = iio.load_intake_index(index)  # monolithic file or research/intake_index/ shards
     rows = data if isinstance(data, list) else (data or {}).get("entries", [])
     by_id = {str(r.get("id")): r for r in rows if isinstance(r, dict)}
     missing = [i for i in ids if i not in by_id]

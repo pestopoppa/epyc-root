@@ -29,6 +29,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from folded_resolve import dedupe, load_folded, resolve_handoff_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / "scripts" / "research"))
+import intake_index_io as iio
+
 INDEX_PATH = ROOT / "research" / "intake_index.yaml"
 DEFAULT_AUDIT_PATH = (
     ROOT / "artifacts" / "audit" / "intake-disposition-backfill-20260805.json"
@@ -268,7 +271,7 @@ def _classify_manual(intake_id: str) -> str:
 
 def migrate(root: Path, apply: bool, audit_path: Path) -> dict:
     index_path = root / "research" / "intake_index.yaml"
-    original = index_path.read_text()
+    original = iio.read_index_text(index_path)
     loaded = yaml.safe_load(original)
     entries = loaded if isinstance(loaded, list) else loaded.get("entries", [])
     targets = {
@@ -401,7 +404,7 @@ def migrate(root: Path, apply: bool, audit_path: Path) -> dict:
         "entries": records,
     }
     if apply:
-        index_path.write_text(rewritten)
+        iio.write_index_text(index_path, rewritten)
         audit_path.parent.mkdir(parents=True, exist_ok=True)
         audit_path.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
     return audit

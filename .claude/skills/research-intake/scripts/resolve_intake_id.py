@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 try:
-    import yaml
+    import yaml  # noqa: F401 - availability probe; intake_index_io parses the index
 except ImportError:
     print(
         "ERROR: PyYAML is not installed in " + sys.executable + ". Run this script with the "
@@ -40,12 +40,15 @@ except ImportError:
     sys.exit(1)
 
 ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / "scripts" / "research"))
+import intake_index_io as iio
+
 INDEX = ROOT / "research" / "intake_index.yaml"
 MAP = ROOT / "research" / "intake_merge_map.md"
 
 
 def load() -> tuple[dict, dict]:
-    entries = yaml.safe_load(INDEX.read_text()) or []
+    entries = iio.load_entries(INDEX)
     live = {e["id"]: e for e in entries if isinstance(e.get("id"), str)}
     absorbed: dict[str, str] = {}
     for e in entries:

@@ -11,8 +11,12 @@ depend on intake-1043 (2021); the RAMiCS paper depends on the Gradel-Tannen cons
 """
 import re
 import sys
+from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research"))
+import intake_index_io as iio
 
 PATH = "research/intake_index.yaml"
 APPLY = "--apply" in sys.argv
@@ -68,7 +72,7 @@ DECLINED = {
                                   "edge that would carry it points elsewhere",
 }
 
-raw = open(PATH).read()
+raw = iio.read_index_text(PATH)  # monolithic file or research/intake_index/ shards
 before = yaml.safe_load(raw)
 e = {x["id"]: x for x in before}
 for eid, deps in DEPS.items():
@@ -113,7 +117,7 @@ print(f"depends_on authored on {added} entries "
 for (s, t), why in DECLINED.items():
     print(f"  declined {s} -> {t}: {why}")
 if APPLY:
-    open(PATH, "w").write(text)
+    iio.write_index_text(PATH, text)
     print("written")
 else:
     print("(dry run)")

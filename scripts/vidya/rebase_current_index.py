@@ -1,6 +1,10 @@
 """Byte-preserving, bounded intake-index rebase; scratch output only."""
 import argparse,datetime,difflib,hashlib,json,re
+import sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"research"))
+import intake_index_io as iio
+
 
 def sha(b):return hashlib.sha256(b).hexdigest()
 def blocks(raw):
@@ -31,7 +35,7 @@ def validate_rebase_custody(receipt,historical,current,candidate,target_ids):
  return True
 
 def prepare(old_base,reviewed,current,source_manifest,demotion_manifest,out_dir,current_commit):
- old=Path(old_base).read_bytes();review=Path(reviewed).read_bytes();now=Path(current).read_bytes()
+ old=Path(old_base).read_bytes();review=Path(reviewed).read_bytes();now=iio.read_index_bytes(current)
  sm=json.loads(Path(source_manifest).read_text());dm=json.loads(Path(demotion_manifest).read_text())
  ids=set(sm['target_ids'])|{t['entry_id'] for t in dm['targets']}
  if len(ids)!=30:raise ValueError('scope must contain exactly reviewed 30 entries')

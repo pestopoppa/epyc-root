@@ -33,6 +33,8 @@ _YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 _INTAKE_CACHE: dict[tuple[str, int, int], list[dict[str, Any]]] = {}
 
 ROOT = Path(__file__).resolve().parents[4]  # epyc-root
+sys.path.insert(0, str(ROOT / "scripts" / "research"))
+import intake_index_io as iio
 
 # Severity levels
 ERROR = "ERROR"
@@ -78,13 +80,12 @@ def _get_lint_config(config: dict) -> dict:
 
 def _load_intake_entries(index_path: Path) -> list[dict[str, Any]]:
     """Fast cached loader for research/intake_index.yaml using libyaml CSafeLoader when available."""
-    st = index_path.stat()
-    cache_key = (str(index_path.resolve()), st.st_mtime_ns, st.st_size)
+    files = iio.index_files(index_path)  # monolithic file or research/intake_index/ shards
+    cache_key = tuple((str(f.resolve()), f.stat().st_mtime_ns, f.stat().st_size) for f in files)
     cached = _INTAKE_CACHE.get(cache_key)
     if cached is not None:
         return cached
-    with open(index_path, encoding="utf-8") as f:
-        raw = yaml.load(f, Loader=_YAML_LOADER)
+    raw = iio.load_intake_index(index_path, loader=_YAML_LOADER)
     if isinstance(raw, list):
         entries = [e for e in raw if isinstance(e, dict)]
     elif isinstance(raw, dict):
@@ -258,7 +259,7 @@ def check_unactioned_intake(
 ) -> list[Issue]:
     """Pass 4: classify aged actionable intake instead of conflating states."""
     issues: list[Issue] = []
-    if not index_path.exists():
+    if not iio.index_exists(index_path):
         return issues
 
     entries = _load_intake_entries(index_path)
@@ -827,7 +828,7 @@ def check_overturned_intake_citations(
         return [(ERROR, str(wiki_dir), "Wiki directory not found")]
 
     ipath = index_path or (wiki_dir.parent / "research" / "intake_index.yaml")
-    if not ipath.exists():
+    if not iio.index_exists(ipath):
         return [(WARNING, str(ipath), "intake_index.yaml not found; cannot verify overturned citations")]
 
     overturned_map = _index_overturned_intake(ipath)

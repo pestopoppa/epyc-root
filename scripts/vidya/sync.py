@@ -25,6 +25,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from ledger import Ledger  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research"))
+import intake_index_io as iio
 from ledger_home import REPO_ROOT  # noqa: E402
 
 KEEP_SHAS = 40
@@ -102,9 +105,9 @@ def load_index(index_path: Path | None = None, *, from_worktree: bool = False, f
     `from_worktree=True` reads the local file (tests, Stage-1 pre-merge previews).
     """
     if index_path is not None:
-        return Path(index_path).read_bytes(), f"file:{index_path}"
+        return iio.read_index_bytes(index_path), f"file:{index_path}"
     if from_worktree:
-        return (repo / INDEX_REL).read_bytes(), f"worktree:{repo / INDEX_REL}"
+        return iio.read_index_bytes(repo / INDEX_REL), f"worktree:{repo / INDEX_REL}"
     note = "origin/main"
     if fetch:
         try:
@@ -114,11 +117,9 @@ def load_index(index_path: Path | None = None, *, from_worktree: bool = False, f
                 note = "origin/main (fetch FAILED, using last-fetched ref)"
         except (subprocess.TimeoutExpired, OSError):
             note = "origin/main (fetch FAILED, using last-fetched ref)"
-    r = subprocess.run(["git", "show", f"origin/main:{INDEX_REL}"], cwd=repo, capture_output=True,
-                       timeout=60)
-    if r.returncode != 0:
-        raise RuntimeError(f"cannot read origin/main:{INDEX_REL}: {r.stderr.decode()[:200]}")
-    return r.stdout, note
+    # Shards (research/intake_index/part-*.yaml) concatenate to the former monolithic bytes, so the
+    # sha256 freshness marker is unchanged by the INTAKE-INDEX-SHARD-1 layout switch.
+    return iio.read_index_bytes_at_ref(repo, "origin/main", INDEX_REL), note
 
 
 def _facts(data: bytes) -> tuple[str, int, int]:

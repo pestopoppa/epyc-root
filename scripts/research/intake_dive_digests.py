@@ -31,7 +31,8 @@ import re
 import sys
 from pathlib import Path
 
-import yaml
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import intake_index_io as iio
 
 ROOT = Path(__file__).resolve().parents[2]
 INDEX = ROOT / "research" / "intake_index.yaml"
@@ -186,7 +187,7 @@ def main(argv=None) -> int:
     ap.add_argument("--ids", help="only runs overlapping LO-HI")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
-    index = yaml.safe_load(a.index.read_text())
+    index = iio.load_intake_index(a.index)  # monolithic file or research/intake_index/ shards
     docs = build(index)
     if a.ids:
         lo, hi = (int(x) for x in a.ids.split("-"))

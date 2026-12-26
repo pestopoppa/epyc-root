@@ -30,6 +30,8 @@ except ImportError:
     sys.exit(1)
 
 ROOT = Path(__file__).resolve().parents[4]  # epyc-root
+sys.path.insert(0, str(ROOT / "scripts" / "research"))
+import intake_index_io as iio
 
 
 def load_wiki_config() -> dict:
@@ -58,11 +60,10 @@ def _match_score(query_terms: list[str], text: str) -> int:
 def search_intake(index_path: Path, query_terms: list[str],
                   category_filter: str | None, max_results: int) -> list[dict]:
     """Search intake index for matching entries."""
-    if not index_path.exists():
+    if not iio.index_exists(index_path):
         return []
 
-    with open(index_path) as f:
-        entries = yaml.safe_load(f)
+    entries = iio.load_intake_index(index_path)  # monolithic file or research/intake_index/ shards
     if not isinstance(entries, list):
         entries = entries.get("entries", []) if isinstance(entries, dict) else []
 

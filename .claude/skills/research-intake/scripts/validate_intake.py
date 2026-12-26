@@ -25,7 +25,11 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[4]  # epyc-root
 sys.path.insert(0, str(ROOT / "scripts" / "vidya"))
 from intake_assertion_kinds import validate_assertion_kinds as _validated_assertion_kinds  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts" / "research"))
+import intake_index_io as iio
+
 RESEARCH = ROOT / "research"
+# Monolithic path kept for compatibility; iio falls back to the sibling research/intake_index/ shards.
 INDEX_PATH = RESEARCH / "intake_index.yaml"
 CROSS_REFERENCE_MAP_PATH = (
     ROOT / ".claude" / "skills" / "research-intake" / "references" / "cross-reference-map.md"
@@ -205,6 +209,24 @@ def load_yaml(path: Path, dup_errors: list[str] | None = None) -> object:
         finally:
             loader.dispose()
     return data
+
+
+def load_index_yaml(index_path: Path, dup_errors: list[str] | None = None) -> object:
+    """Load the intake index (monolithic file or research/intake_index/ shards) with the
+    duplicate-key loader; per-shard duplicate findings are prefixed with the shard file name."""
+    files = iio.index_files(index_path)
+    if len(files) == 1:
+        return load_yaml(files[0], dup_errors)
+    out: list = []
+    for f in files:
+        errs: list[str] = []
+        data = load_yaml(f, errs)
+        if dup_errors is not None:
+            dup_errors.extend(f"{f.name} {e}" for e in errs)
+        if isinstance(data, dict):
+            data = data.get("entries") or []
+        out.extend(data or [])
+    return out
 
 
 def validate_taxonomy(taxonomy: dict) -> list[str]:
@@ -845,48 +867,10 @@ ANCHOR_CHECKED_NOT_FOUND = ("unknown: quoted span is absent from the extracted o
 
 
 def write_anchor_marks(index_path: Path, findings: list[dict]) -> int:
-    """Insert `anchor_mark` after the anchor's quote_sha256 line (textual, so the 90k-line index is
-    not re-serialised). Only this function emits marks; the author never does."""
-    text = index_path.read_text(encoding="utf-8")
-    lines = text.split("\n")
-    n = 0
-    # One pass over the index, not one per finding; edits then go bottom-up so line numbers stay valid.
-    sha_lines: dict[str, list[int]] = {}
-    for k, ln in enumerate(lines):
-        if "quote_sha256:" in ln:
-            m = re.match(r"^\s*(?:- )?quote_sha256:\s*['\"]?([^\s'\"]+)['\"]?\s*$", ln)
-            if m:
-                sha_lines.setdefault(m.group(1), []).append(k)
-    targets = []
-    for f in findings:
-        hits = sha_lines.get(_find_sha_for(f), []) if f.get("anchor_mark") else []
-        if len(hits) == 1:
-            targets.append((hits[0], f["anchor_mark"]))
-    for at, mark in sorted(targets, key=lambda x: x[0], reverse=True):
-        hits = [at]
-        ln = lines[at]
-        indent = len(ln) - len(ln.lstrip(" "))
-        if ln.lstrip(" ").startswith("- "):
-            indent += 2
-        nxt = hits[0] + 1
-        if nxt < len(lines) and lines[nxt].lstrip().startswith("anchor_mark:"):
-            # A block-style mark (`anchor_mark:` then indented `verifier:` / `source_raw_sha256:` /
-            # `found:` lines) has child lines; deleting only the key line left them orphaned under the
-            # anchor and corrupted the index (733 marks hit on 2026-12-05). Delete every following
-            # line that is more indented than the mark key, then the key itself.
-            mark_indent = len(lines[nxt]) - len(lines[nxt].lstrip(" "))
-            end = nxt + 1
-            while end < len(lines) and lines[end].strip() and \
-                    len(lines[end]) - len(lines[end].lstrip(" ")) > mark_indent:
-                end += 1
-            del lines[nxt:end]
-        raw = mark["source_raw_sha256"]
-        lines.insert(hits[0] + 1, " " * indent + "anchor_mark: {verifier: %s, source_raw_sha256: %s, found: %s}" % (
-            mark["verifier"], raw if raw else "null", "true" if mark["found"] else "false"))
-        n += 1
-    if n:
-        index_path.write_text("\n".join(lines), encoding="utf-8")
-    return n
+    """Insert `anchor_mark` after the anchor's quote_sha256 line (textual, so the index is not
+    re-serialised; only the shard owning each anchor is rewritten). Only this function emits marks;
+    the author never does."""
+    return iio.update_entry_anchor_marks(index_path, findings, sha_for=_find_sha_for)
 
 
 def _find_sha_for(f: dict) -> str:
@@ -1874,7 +1858,7 @@ def main() -> int:
         print("FAILED: stage2 quality gate" if q_errs else "OK: stage2 quality gate passed")
         return 1 if q_errs else 0
     if args.check_anchors or args.check_lane_anchors:
-        raw = load_yaml(INDEX_PATH)
+        raw = load_index_yaml(INDEX_PATH)
         ents = raw if isinstance(raw, list) else raw.get("entries", [])
         rc = 0
         if args.check_anchors:
@@ -1929,7 +1913,7 @@ def main() -> int:
     errors.extend(validate_cross_reference_map(CROSS_REFERENCE_MAP_PATH, crossref_dirs))
 
     # Validate index
-    if not INDEX_PATH.exists():
+    if not iio.index_exists(INDEX_PATH):
         if args.plan_file is not None:
             errors.append("plan/session validation requires the intake index")
         print(f"WARNING: Index not found at {INDEX_PATH} — skipping index validation")
@@ -1941,7 +1925,7 @@ def main() -> int:
         return 0
 
     dup_errors: list[str] = []
-    data = load_yaml(INDEX_PATH, dup_errors=dup_errors)
+    data = load_index_yaml(INDEX_PATH, dup_errors=dup_errors)
     if dup_errors:
         shown = dup_errors[:20]
         for d in shown:

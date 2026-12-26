@@ -728,8 +728,14 @@ def load_and_verify_inputs(run_dir, *, worker_id: str | None = None, inventory_p
     if prior_index_path:
         try:
             pi = Path(prior_index_path)
-            digests[rel(pi)] = _sha_file(pi)
-            data = _load_yaml(pi)
+            if pi.is_file():
+                digests[rel(pi)] = _sha_file(pi)
+                data = _load_yaml(pi)
+            else:  # research/intake_index/ shard dir (or a removed monolithic path beside it)
+                sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts" / "research"))
+                import intake_index_io as iio
+                digests[rel(pi)] = hashlib.sha256(iio.read_index_bytes(pi)).hexdigest()
+                data = iio.load_intake_index(pi)
             rows = data if isinstance(data, list) else (data or {}).get("entries", [])
             prior = {str(r.get("id")): r for r in rows if isinstance(r, dict)}
         except Exception as exc:  # noqa: BLE001

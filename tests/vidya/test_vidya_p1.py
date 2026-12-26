@@ -605,9 +605,11 @@ class TestAnchorNormalization:
 
     def test_the_landed_intake_1038_anchor_matches_its_recorded_hash(self):
         """End-to-end: the real anchor in the index verifies against its own quote."""
-        import yaml
+        root = Path(__file__).resolve().parents[2]
+        sys.path.insert(0, str(root / "scripts" / "research"))
+        import intake_index_io as iio  # monolithic file or research/intake_index/ shards
 
-        idx = Path(__file__).resolve().parents[2] / "research" / "intake_index.yaml"
-        entry = next(e for e in yaml.safe_load(idx.read_text()) if e["id"] == "intake-1038")
+        idx = root / "research" / "intake_index.yaml"
+        entry = next(e for e in iio.iter_intake_entries(idx) if e["id"] == "intake-1038")
         anchor = entry["claim_anchors"][0]
         assert canonical.quote_hash(anchor["quote"]) == anchor["quote_sha256"]

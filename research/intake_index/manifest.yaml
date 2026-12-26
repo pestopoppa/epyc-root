@@ -1,0 +1,67 @@
+schema: epyc.intake_index_shards.v1
+chunk_size: 500
+shard_byte_limit: 15728640
+entry_count: 4831
+note: Range shards of the research intake index; concatenating the parts in order reproduces the former
+  research/intake_index.yaml byte-for-byte. Read/write via scripts/research/intake_index_io.py.
+shards:
+- file: part-0001-0500.yaml
+  first_ordinal: 1
+  entries: 500
+  first_id: intake-001
+  last_id: intake-501
+  bytes: 1437644
+- file: part-0501-1000.yaml
+  first_ordinal: 501
+  entries: 500
+  first_id: intake-502
+  last_id: intake-1004
+  bytes: 3646260
+- file: part-1001-1500.yaml
+  first_ordinal: 1001
+  entries: 500
+  first_id: intake-1005
+  last_id: intake-1504
+  bytes: 9466509
+- file: part-1501-2000.yaml
+  first_ordinal: 1501
+  entries: 500
+  first_id: intake-1505
+  last_id: intake-2004
+  bytes: 5377749
+- file: part-2001-2500.yaml
+  first_ordinal: 2001
+  entries: 500
+  first_id: intake-2005
+  last_id: intake-2504
+  bytes: 6651567
+- file: part-2501-3000.yaml
+  first_ordinal: 2501
+  entries: 500
+  first_id: intake-2505
+  last_id: intake-3004
+  bytes: 5480861
+- file: part-3001-3500.yaml
+  first_ordinal: 3001
+  entries: 500
+  first_id: intake-3005
+  last_id: intake-3504
+  bytes: 6331350
+- file: part-3501-4000.yaml
+  first_ordinal: 3501
+  entries: 500
+  first_id: intake-3505
+  last_id: intake-4004
+  bytes: 5509757
+- file: part-4001-4500.yaml
+  first_ordinal: 4001
+  entries: 500
+  first_id: intake-4005
+  last_id: intake-4504
+  bytes: 6791251
+- file: part-4501-5000.yaml
+  first_ordinal: 4501
+  entries: 331
+  first_id: intake-4505
+  last_id: intake-4835
+  bytes: 7314495

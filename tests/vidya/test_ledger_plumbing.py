@@ -35,7 +35,10 @@ def _frame(i):
 
 
 def _small_index(path, n=3):
-    text = (REPO / "research" / "intake_index.yaml").read_text()
+    sys.path.insert(0, str(REPO / "scripts" / "research"))
+    import intake_index_io as iio  # monolithic file or research/intake_index/ shards
+
+    text = iio.read_index_text(REPO / "research" / "intake_index.yaml")
     starts = [m.start() for m in re.finditer(r"^- id: intake-", text, re.M)]
     path.write_text(text[starts[0]:starts[n]])
     return path

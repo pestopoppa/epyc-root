@@ -24,8 +24,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research"))
 import checkpoint as cp  # noqa: E402
+import intake_index_io as iio
 from canonical import content_hash  # noqa: E402
 from fold import fold  # noqa: E402
 from frames import validate_frame  # noqa: E402
@@ -393,7 +394,7 @@ def cmd_eval_live(args) -> int:
     index_path = Path(args.index) if args.index else REPO_ROOT / "research" / "intake_index.yaml"
     res = run_live(
         [r.frame for r in led.read_all()],
-        yaml.safe_load(index_path.read_text()) or [],
+        iio.load_entries(index_path, loader=yaml.SafeLoader),
         as_of=args.as_of,
         count=args.count,
         floor=args.floor,
@@ -422,7 +423,7 @@ def cmd_alias_candidates(args) -> int:
 
     led = _ledger(args)
     index_path = Path(args.index) if args.index else REPO_ROOT / "research" / "intake_index.yaml"
-    index_entries = yaml.safe_load(index_path.read_text()) or []
+    index_entries = iio.load_entries(index_path, loader=yaml.SafeLoader)
     locators = locator_map(index_entries)
     citations = {}
     for entry in index_entries:

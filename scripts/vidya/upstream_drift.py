@@ -26,6 +26,9 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research"))
+import intake_index_io as iio
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 INDEX = REPO_ROOT / "research" / "intake_index.yaml"
 API = "https://export.arxiv.org/api/query"
@@ -105,7 +108,7 @@ def main() -> int:
     ap.add_argument("--json", help="write the full report here")
     args = ap.parse_args()
 
-    entries = yaml.safe_load(INDEX.read_text()) or []
+    entries = iio.load_entries(INDEX, loader=yaml.SafeLoader)
     report = sweep(entries, limit=args.limit, delay=args.delay)
 
     print(f"checked {report['checked']} arXiv entries: "

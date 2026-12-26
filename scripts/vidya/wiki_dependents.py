@@ -32,6 +32,8 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research"))
+import intake_index_io as iio
 
 REPO = Path(__file__).resolve().parents[2]
 WIKI = REPO / "wiki"
@@ -136,7 +138,7 @@ def merge_redirects() -> dict[str, str]:
     redirects: dict[str, str] = {}
     current: str | None = None
     in_merged = False
-    for raw in INDEX.read_text(encoding="utf-8").splitlines():
+    for raw in iio.read_index_text(INDEX).splitlines():
         m = re.match(r"^- id:\s*intake-(\d+)", raw) or re.match(r"^\s*- id:\s*intake-(\d+)", raw)
         if m:
             current = str(int(m.group(1)))
@@ -157,7 +159,7 @@ def merge_redirects() -> dict[str, str]:
 
 def live_entry_ids() -> set[str]:
     ids = set()
-    for raw in INDEX.read_text(encoding="utf-8").splitlines():
+    for raw in iio.read_index_text(INDEX).splitlines():
         # `id` is not always an entry's first key (15 entries carry it mid-entry at two-space
         # indent); missing those reported live entries as dangling.
         m = re.match(r"^(?:\s*- |  )id:\s*intake-(\d+)", raw)
@@ -166,13 +168,29 @@ def live_entry_ids() -> set[str]:
     return ids
 
 
+_CLAIM_COUNT_CACHE: dict[tuple, dict[str, int | None]] = {}
+
+
 def key_claim_counts(index_path: Path | None = None) -> dict[str, int | None]:
+    """Cached `_key_claim_counts`: the duplicate-key parse of the full index costs tens of seconds,
+    so results are memoised per (file, mtime_ns, size) of every index file (monolith or shards)."""
+    index_path = INDEX if index_path is None else index_path
+    try:
+        key = tuple((str(f), f.stat().st_mtime_ns, f.stat().st_size) for f in iio.index_files(index_path))
+    except OSError:
+        return {}
+    if key not in _CLAIM_COUNT_CACHE:
+        _CLAIM_COUNT_CACHE.clear()
+        _CLAIM_COUNT_CACHE[key] = _key_claim_counts(index_path)
+    return dict(_CLAIM_COUNT_CACHE[key])
+
+
+def _key_claim_counts(index_path: Path) -> dict[str, int | None]:
     """Return exact `key_claims` list lengths; malformed or duplicate rows stay unknown.
 
     PyYAML is optional for callers that only use the stdlib wiki/citation helpers. Without it,
     precise claim-index bounds remain unknown and citation behavior stays backward compatible.
     """
-    index_path = INDEX if index_path is None else index_path
     try:
         import yaml
     except ImportError:
@@ -197,7 +215,7 @@ def key_claim_counts(index_path: Path | None = None) -> dict[str, int | None]:
     UniqueKeyLoader.add_constructor(
         yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, construct_unique_mapping)
     try:
-        raw = index_path.read_bytes()
+        raw = iio.read_index_bytes(index_path)
         entries = yaml.load(raw.decode("utf-8"), Loader=UniqueKeyLoader)
     except (OSError, UnicodeError, yaml.YAMLError):
         return {}

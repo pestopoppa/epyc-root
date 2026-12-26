@@ -31,7 +31,12 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "research"))
 
+try:
+    import intake_index_io as iio  # noqa: E402
+except ImportError:
+    iio = None  # standalone scratch-repo fallback for monolithic YAML files
 import yaml  # noqa: E402
 
 from intake_assertion_kinds import validate_assertion_kinds as _validated_assertion_kinds  # noqa: E402
@@ -539,7 +544,7 @@ def _emit_warrant_correction(
     stamp = datetime.fromisoformat(as_of.replace("Z", "+00:00"))
     if stamp.tzinfo is None:
         raise ValueError("correction timestamp must include a timezone")
-    raw = index_path.read_bytes()
+    raw = iio.read_index_bytes(index_path) if iio is not None else index_path.read_bytes()
     index_digest = hashlib.sha256(raw).hexdigest()
     manifest_digest = hashlib.sha256(json.dumps(
         target_manifest, sort_keys=True, separators=(",", ":"), allow_nan=False,
@@ -730,8 +735,12 @@ def ingest_intake_index(
     dry_run: bool = False,
 ) -> dict[str, Any]:
     """Emit frames for intake entries. Returns a report; appends unless `dry_run`."""
-    with open(index_path) as fh:
-        entries = yaml.safe_load(fh) or []
+    # Monolithic file or research/intake_index/ shards (missing .yaml falls back to the shard dir).
+    if iio is not None:
+        entries = iio.load_intake_index(index_path, loader=yaml.SafeLoader) or []
+    else:
+        with open(index_path) as fh:
+            entries = yaml.safe_load(fh) or []
     if not isinstance(entries, list):
         raise ValueError(f"{index_path}: expected a list of entries")
     if limit is not None:

@@ -170,7 +170,7 @@ def load_valid_categories(taxonomy_path: Path) -> set[str]:
 
 
 def main() -> int:
-    if INDEX_PATH.exists():
+    if INDEX_PATH.exists() or INDEX_PATH.with_suffix("").is_dir():
         print(f"WARNING: {INDEX_PATH} already exists. Remove it first to re-seed.")
         return 1
 
