@@ -701,7 +701,7 @@ Historical notes for AP-55-ARM:
     `goodput_qph` to 0.0. Tests: `tests/unit/test_objective_absent_quality.py` (12) plus one per
     window script; `pytest tests -k "tier_spec or pareto or frontier or objective"` 155 passed /
     0 failed (143 on origin/main, same 0 failures).
-- [ ] **W3e — retire the tier-cost axis from dominance** [operator-decision] (deferred out of W3). The original
+- [x] **W3e — retire the tier-cost axis from dominance** [operator-decision] (deferred out of W3). The original ✅ 2026-12-26 DONE (`epyc-orchestrator@11424ed13`, FOLD: wired@11424ed13): introduced 3D no-cost dominance policy `task_rate_3d_v8_no_cost` (`(quality, rate, reliability)`, reference `(0.0, 0.0, 0.0)`) across `tier_specs.py`, `pareto_archive.py`, `safety_gate.py`, `journal_reconstruction.py`, `journal_snapshot_replay.py`, and `autopilot.py`, preserving 100% lossless replay of `legacy_4d_v1` and `task_rate_4d_v1..v7` with zero golden assertions weakened (`109 passed`, `ruff` clean, `check_runtime_wiring.py` 4/4 PASS, human-only YAML untouched). [no-belief: build/landing]
       W3 scope included dropping `-cost`; that is what made the vector 3-D and is blocked by
       the positional consumers above. Doing it means fixing `safety_gate.py:2303` and
       `pareto_archive.py`'s `[2]`/`[3]` reads to be axis-NAME-driven rather than positional.

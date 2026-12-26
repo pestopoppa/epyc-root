@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 153
+      "open": 152
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -460,8 +460,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 379,
-      "closed_in_file": 65,
+      "closed": 380,
+      "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
         "churn_48h": 23,
@@ -484,7 +484,7 @@
         "followup_7d": 3,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -631,7 +631,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 33,
+      "open": 32,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T01:43:09Z",
-  "head_sha": "0f7dc84bda47392bb4605889e02edb62361dcfa3",
+  "generated_at": "2026-12-26T01:44:52Z",
+  "head_sha": "9a63316e8b4b77a22df1bf496ba5277a0a100c2f",
   "inflow_summary": {
     "churn_48h": 309,
     "churn_7d": 403,
@@ -3772,16 +3772,16 @@
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 379,
-      "closed_in_file": 65,
-      "dispatchable": 33,
+      "closed": 380,
+      "closed_in_file": 66,
+      "dispatchable": 32,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 4,
-        "operator_gated": 22
+        "operator_gated": 21
       },
       "guarded": 0,
       "handoff": "autopilot-program.md",
@@ -3807,7 +3807,7 @@
         "followup_7d": 3,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -3955,7 +3955,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 33,
+      "open": 32,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
