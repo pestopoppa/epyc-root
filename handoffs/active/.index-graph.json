@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T16:24:53Z",
-  "head_sha": "661f305540c2339069cbb83afcaef56d9b38a907",
+  "generated_at": "2026-12-26T16:30:41Z",
+  "head_sha": "eb2d0db98f2bb529ef046c05676726393c824d51",
   "inflow_summary": {
     "churn_48h": 195,
-    "churn_7d": 412,
+    "churn_7d": 413,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 16,
-      "ticked": 179,
+      "removed_declined": 15,
+      "ticked": 180,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 109,
-      "ticked": 303,
+      "ticked": 304,
       "transferred_folded": 0
     },
-    "closed_48h": 179,
-    "closed_7d": 303,
+    "closed_48h": 180,
+    "closed_7d": 304,
     "followup_48h": 29,
     "followup_7d": 90,
     "intake_48h": 49,
@@ -242,11 +242,11 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 14,
+        "churn_48h": 13,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 1,
           "ticked": 12,
           "transferred_folded": 0
         },
@@ -3366,43 +3366,52 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 25,
-      "dispatchable": 8,
+      "closed": 26,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 7
+        "operator_gated": 6
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 16,
+        "churn_48h": 7,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 15,
+        "closed_48h": 6,
+        "closed_7d": 16,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 8,
         "intake_7d": 15,
         "open_followup_backed": 2,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "COLAB-KNOWLINE-LAPLACE-EKFAC-1",
+            "kind": "ticked",
+            "sha": "eb2d0db98f2bb529ef046c05676726393c824d51",
+            "text": "[non-inference] Run <1 G4-h Colab calibration & EK-FAC mislabel-pruning pilot on `:8198` `KnowLi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -3464,15 +3473,6 @@
             "kind": "ticked",
             "sha": "6a8bd6a88af9de7f772776c618e70afd8ca36d44",
             "text": "[non-inference] Execute a bounded 0.5-2 G4-h (~7-30 CU, <1.5% of 2,032.77 CU balance) Colab Blac\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "COLAB-DRAFTPORT-CONTRACT-AND-BRIDGE-1",
-            "kind": "ticked",
-            "sha": "4b00072b0f6d9d91ac4e16eb67695d088fd9e085",
-            "text": "[non-inference] Complete 0-CU offline DraftPort packaging (intake-4508) plus SpecForge target-re\u2026",
             "window_48h": false
           }
         ],
@@ -3556,7 +3556,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 8,
+      "open": 7,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",

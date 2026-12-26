@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 98
+      "open": 97
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -996,32 +996,41 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 25,
+      "closed": 26,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 16,
+        "churn_48h": 7,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 15,
+        "closed_48h": 6,
+        "closed_7d": 16,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 8,
         "intake_7d": 15,
         "open_followup_backed": 2,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "COLAB-KNOWLINE-LAPLACE-EKFAC-1",
+            "kind": "ticked",
+            "sha": "eb2d0db98f2bb529ef046c05676726393c824d51",
+            "text": "[non-inference] Run <1 G4-h Colab calibration & EK-FAC mislabel-pruning pilot on `:8198` `KnowLi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -1083,15 +1092,6 @@
             "kind": "ticked",
             "sha": "6a8bd6a88af9de7f772776c618e70afd8ca36d44",
             "text": "[non-inference] Execute a bounded 0.5-2 G4-h (~7-30 CU, <1.5% of 2,032.77 CU balance) Colab Blac\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "COLAB-DRAFTPORT-CONTRACT-AND-BRIDGE-1",
-            "kind": "ticked",
-            "sha": "4b00072b0f6d9d91ac4e16eb67695d088fd9e085",
-            "text": "[non-inference] Complete 0-CU offline DraftPort packaging (intake-4508) plus SpecForge target-re\u2026",
             "window_48h": false
           }
         ],
@@ -1174,7 +1174,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 8,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3189,11 +3189,11 @@
       "closed_in_file": 61,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
+        "churn_48h": 13,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 1,
           "ticked": 12,
           "transferred_folded": 0
         },
