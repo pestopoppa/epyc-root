@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 97
+      "open": 96
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -996,32 +996,41 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 28,
+      "closed": 29,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 19,
+        "churn_48h": 10,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 18,
+        "closed_48h": 9,
+        "closed_7d": 19,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 9,
         "intake_7d": 16,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "COLAB-LOOP-ADAPTER-INCUMBENT-1",
+            "kind": "ticked",
+            "sha": "f4d5e7a4c78d9f5d05d4966241be1f4cdcc71771",
+            "text": "[non-inference] Run ~4-10 G4-h Colab loop-adapter-on-frozen-incumbent pilot (`~250-300 MB` adapt\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -1083,15 +1092,6 @@
             "kind": "ticked",
             "sha": "e5a1212a2789d6c1825551219a22fe55e2da798e",
             "text": "[inference] Colab Ultra 20x Immediate Queue #3: Fit a trained top-16 candidate-lattice re-select\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "COLAB-DF2-BLOCK16-SWEEP-1",
-            "kind": "ticked",
-            "sha": "aff86ec7f75db0aa99e1dc9a860e8843b4796fa0",
-            "text": "[inference] Colab Ultra 20x Rank #2/#3: Run DF2-BLOCK16 drafter first sweep on Colab Ultra 20x (\u2026",
             "window_48h": true
           }
         ],
@@ -1175,7 +1175,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 6,
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
