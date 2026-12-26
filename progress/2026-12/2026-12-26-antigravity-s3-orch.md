@@ -69,3 +69,4 @@
 ### Wave 2 Final Wrap-Up: INTAKE-INDEX-SHARD-1 Closed & D-RI-CONTAIN Parity Landed
 - Closed `[x] INTAKE-INDEX-SHARD-1` (`epyc-root@ce79f64d7` — `55.32 MB` monolithic index sharded into 10 `<10 MB` range shards with byte-exact SHA-256 reconstruction across all 4,831 entries, 19 callers migrated, `54` acceptance tests PASS, `FOLD: wired@ce79f64d7`).
 - Landed `D-RI-CONTAIN` parity fixes (`epyc-orchestrator@3aa547665`, `159/159` child-lane tests PASS, `4/4` wiring PASS; `D-RI-CONTAIN-T3` remains open pending host cgroup delegation).
+- Landed `CH-28d` canonical path-independent `scripts/build/build_store.sh` recipe + offline tests (`epyc-root@3d629d54d`, `7 passed`; stays open solely pending next live twice-built `fold_gate.py mode=exact`).

@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T16:55:14Z",
-  "head_sha": "ede886e9b7350758e6b85097ddfd08bc2c964ab4",
+  "generated_at": "2026-12-26T16:57:32Z",
+  "head_sha": "3d629d54d74c8ca95892ea949b5b5e7cee038a8b",
   "inflow_summary": {
     "churn_48h": 198,
     "churn_7d": 416,
@@ -215,8 +215,8 @@
     "closed_7d": 307,
     "followup_48h": 29,
     "followup_7d": 90,
-    "intake_48h": 50,
-    "intake_7d": 117,
+    "intake_48h": 52,
+    "intake_7d": 119,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -715,8 +715,8 @@
         "closed_7d": 10,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 2,
-        "intake_7d": 6,
+        "intake_48h": 3,
+        "intake_7d": 7,
         "open_followup_backed": 15,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -806,6 +806,18 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-26",
+            "id": "V141-JEPA-SWM-RETRIEVAL-WIRE-1",
+            "intakes": [
+              "intake-4757",
+              "intake-4755"
+            ],
+            "title": "[non-inference] Triggered by `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` GO_PROMOTE (`EIR@f75528a86`, `ep\u2026",
+            "ts": "2026-12-26T16:55:16+00:00",
+            "via": "handoffs(s5): file V141-JEPA-SWM-RETRIEVAL-WIRE-1 + COLA",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-25",
             "id": "MEM-HATCHERY-REPL-SQL-AND-MEMORAX-SCHEMA-1",
             "intakes": [
@@ -848,15 +860,6 @@
             "id": "MEM-UCE-GEMMA-CPU-CONTRACT-AND-INDEX-1",
             "intakes": [],
             "title": "[non-inference] Verify the :8090 EmbeddingGemma-2 input contract (768-dim vs 256-dim Matryoshka,\u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "id": "MEM-MUSE-ENGRAM-CMD-RECALL-COMPARATOR-1",
-            "intakes": [],
-            "title": "[non-inference] Implement a default-OFF verified-command event adapter and bounded fresh-session\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
             "window_48h": false
@@ -3411,8 +3414,8 @@
         "closed_7d": 18,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 8,
-        "intake_7d": 15,
+        "intake_48h": 9,
+        "intake_7d": 16,
         "open_followup_backed": 2,
         "open_intake_backed": 5,
         "recent_churns": [
@@ -3512,6 +3515,18 @@
         "recent_intakes": [
           {
             "date": "2026-12-26",
+            "id": "COLAB-JEPA-ESCALATION-SIGREG-SWEEP-1",
+            "intakes": [
+              "intake-4757",
+              "intake-4755"
+            ],
+            "title": "[non-inference] Follow-up to `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` (`EIR@f75528a86`: `salt_unreg` l\u2026",
+            "ts": "2026-12-26T16:55:16+00:00",
+            "via": "handoffs(s5): file V141-JEPA-SWM-RETRIEVAL-WIRE-1 + COLA",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-26",
             "id": "COLAB-KNOWLINE-LAPLACE-EKFAC-1",
             "intakes": [
               "intake-4759"
@@ -3550,17 +3565,6 @@
               "intake-4723"
             ],
             "title": "[non-inference] Run ~4-10 G4-h Colab loop-adapter-on-frozen-incumbent pilot (`~250-300 MB` adapt\u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "id": "COLAB-RL-PACKING-AND-NPO-METRICS-1",
-            "intakes": [
-              "intake-4708"
-            ],
-            "title": "[non-inference] Land 0-extra-G4-h Colab data-plane & metric upgrades in `scripts/colab_prep/cola\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
             "window_48h": true
