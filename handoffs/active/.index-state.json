@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 97
+      "open": 98
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 150
+      "open": 151
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -999,29 +999,38 @@
       "closed": 27,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 18,
+        "churn_48h": 9,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 17,
+        "closed_48h": 8,
+        "closed_7d": 18,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 8,
         "intake_7d": 15,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "COLAB-JEPA-PILOT-A-SWM-ENCODER-1",
+            "kind": "ticked",
+            "sha": "ede886e9b7350758e6b85097ddfd08bc2c964ab4",
+            "text": "[non-inference] Run ~2-6 G4-h Colab JEPA Pilot A training a ~100M `LeJEPA/SIGReg` + `SALT` froze\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -1083,15 +1092,6 @@
             "kind": "ticked",
             "sha": "aff86ec7f75db0aa99e1dc9a860e8843b4796fa0",
             "text": "[inference] Colab Ultra 20x Rank #2/#3: Run DF2-BLOCK16 drafter first sweep on Colab Ultra 20x (\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "COLAB-DF2-FT1-REALIGN-PILOT-1",
-            "kind": "ticked",
-            "sha": "aff86ec7f75db0aa99e1dc9a860e8843b4796fa0",
-            "text": "[inference] Colab Ultra 20x Rank #1: Execute DF2-FT-1 (27B DFlash2 KL re-alignment pilot on serv\u2026",
             "window_48h": true
           }
         ],
@@ -1174,7 +1174,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 6,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1183,7 +1183,7 @@
       },
       "row_id": "INF-89",
       "state": "active",
-      "total": 33
+      "total": 34
     },
     "context-and-token-economy.md": {
       "archived_closed": 213,
@@ -3034,7 +3034,7 @@
         "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 15,
-        "open_intake_backed": 5,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -3181,7 +3181,7 @@
       },
       "last_advanced": "2026-12-26",
       "needs_owner": 20,
-      "open": 19,
+      "open": 20,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3193,7 +3193,7 @@
       },
       "row_id": "EVL-10",
       "state": "active",
-      "total": 196
+      "total": 197
     },
     "model-evaluation-queue.md": {
       "archived_closed": 134,

@@ -198,6 +198,11 @@ Immediate Month-1 off-host Colab Ultra 20x jobs with **zero dependency on finali
       · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_subcubic.md` `research/deep-dives/intake-20261226-dec26/k0_npo.md` `research/deep-dives/intake-20261226-dec26/k0_pack_l2wm.md` `research/deep-dives/intake-20261226-dec26/k1_subcuber_kda.md`
       · tier: sonnet
 
+- [ ] **COLAB-JEPA-ESCALATION-SIGREG-SWEEP-1** [non-inference] Follow-up to `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` (`EIR@f75528a86`: `salt_unreg` lifted `_should_escalate` AUROC `+6.87 pp` `0.7202 -> 0.7888` while heavy `salt_sigreg` dipped to `0.6487`): run a bounded <0.25 CU (~5 min L4) intermediate-SIGReg weight sweep (`lambda in {0, 1e-4, 3e-4, 1e-3, 3e-3, 1e-2}`) on the frozen `EIR@f75528a86` split to find a Pareto checkpoint preserving BOTH >=+5 pp escalation AUROC and high effective rank (`erank_ratio >= 0.11`) before any `_should_escalate` wiring (`intake-4755`, `intake-4757`) — done when: sweep receipt identifies a non-collapsed checkpoint clearing >=+5 pp escalation AUROC with `erank_ratio >= 0.11`, or cleanly confirms separate heads (heavy-SIGReg retrieval + low/zero-SIGReg escalation).
+      · done when: Bounded <0.25 CU sweep receipt either identifies a non-collapsed Pareto checkpoint (>=+5 pp escalation AUROC and `erank_ratio >= 0.11`) or settles dual-head separation cleanly.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_jepa1b.md` `research/deep-dives/intake-20261226-dec26/k0_jepa2b.md`
+      · tier: sonnet
+
 ## Track: colab-deferred-and-parked
 
 Deferred jobs waiting on post-lineup-swap fresh `<think>`/tool/code traces or post-autopilot stack finalization, plus parked low-ROI candidates.

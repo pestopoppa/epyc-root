@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T16:53:43Z",
-  "head_sha": "d453a5f607df37928d5b4e18fa5a8cc63cb40c0b",
+  "generated_at": "2026-12-26T16:55:14Z",
+  "head_sha": "ede886e9b7350758e6b85097ddfd08bc2c964ab4",
   "inflow_summary": {
-    "churn_48h": 197,
-    "churn_7d": 415,
+    "churn_48h": 198,
+    "churn_7d": 416,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 15,
-      "ticked": 182,
+      "ticked": 183,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 109,
-      "ticked": 306,
+      "ticked": 307,
       "transferred_folded": 0
     },
-    "closed_48h": 182,
-    "closed_7d": 306,
+    "closed_48h": 183,
+    "closed_7d": 307,
     "followup_48h": 29,
     "followup_7d": 90,
     "intake_48h": 50,
@@ -684,14 +684,14 @@
       "blocked_by": [],
       "closed": 176,
       "closed_in_file": 37,
-      "dispatchable": 19,
+      "dispatchable": 20,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 7,
-        "operator_gated": 11
+        "operator_gated": 12
       },
       "guarded": 0,
       "handoff": "memory-program.md",
@@ -718,7 +718,7 @@
         "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 15,
-        "open_intake_backed": 5,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -865,7 +865,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 20,
+      "open": 21,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -3380,42 +3380,51 @@
         "INF-59"
       ],
       "closed": 27,
-      "dispatchable": 6,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 5
+        "operator_gated": 6
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 18,
+        "churn_48h": 9,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 17,
+        "closed_48h": 8,
+        "closed_7d": 18,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 8,
         "intake_7d": 15,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "COLAB-JEPA-PILOT-A-SWM-ENCODER-1",
+            "kind": "ticked",
+            "sha": "ede886e9b7350758e6b85097ddfd08bc2c964ab4",
+            "text": "[non-inference] Run ~2-6 G4-h Colab JEPA Pilot A training a ~100M `LeJEPA/SIGReg` + `SALT` froze\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -3477,15 +3486,6 @@
             "kind": "ticked",
             "sha": "aff86ec7f75db0aa99e1dc9a860e8843b4796fa0",
             "text": "[inference] Colab Ultra 20x Rank #2/#3: Run DF2-BLOCK16 drafter first sweep on Colab Ultra 20x (\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "COLAB-DF2-FT1-REALIGN-PILOT-1",
-            "kind": "ticked",
-            "sha": "aff86ec7f75db0aa99e1dc9a860e8843b4796fa0",
-            "text": "[inference] Colab Ultra 20x Rank #1: Execute DF2-FT-1 (27B DFlash2 KL re-alignment pilot on serv\u2026",
             "window_48h": true
           }
         ],
@@ -3569,7 +3569,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 6,
+      "open": 7,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
