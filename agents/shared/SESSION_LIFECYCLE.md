@@ -37,6 +37,7 @@ Four things the axiom does not say, and each one is load-bearing:
   task** — `**<parent>.ck-<n>** [non-inference] … · done when: resume — <action>`, the parent gaining
   `· gate: <child>` on a continuation line — they never flip the parent. Do not hand-reproduce that tool's mutation, commit, push,
   receipt, or bus-publication phases.
+- **Zero-Missed-Fold (`GO`-fold provenance & live wiring):** Every `[x]` close carrying `GO`/`ADOPT`/`KEEP`/`PROMOTED` must carry `FOLD: wired@<sha>`, `FOLD: box=<OPEN-ID>`, or `FOLD: superseded|no-code` in the same commit (`scripts/handoffs/index_state.py --check --strict-go-fold --check-staged`). Full 5-rule contract (zero `/tmp/` serving, zero live-vs-`origin/main` drift, master-vs-lean registry parity, verified production wiring): `CLAUDE.md` → *Zero-Missed-Fold Mandatory Rules* and `.agents/rules/zero-missed-fold.md`.
 - **A result tick names its verdict and evidence.** A box ticked on an experimental or measurement
   result states its verdict or number on the same line, not only in a prose block below, plus the
   commit SHA or artifact path (CLAUDE.md → Reset Directive; no belief tag). The dashboard counts the

@@ -95,6 +95,16 @@ Promotion itself is the operator's call.
 - "I invoked the HIP build" is not evidence of a GPU run, and `ldd` cannot prove one. Prove residency:
   `verify_ggml_linkage.sh`, non-zero VRAM sampled DURING the run, KFD process count.
 
+## Zero-Missed-Fold Mandatory Rules
+
+Enforced across all harnesses (full spec: [`.agents/rules/zero-missed-fold.md`](.agents/rules/zero-missed-fold.md)):
+
+- **Atomic `GO`-Fold:** Never close a `[x]` box carrying a `GO`/`ADOPT`/`KEEP`/`PROMOTED` verdict without `FOLD: wired@<sha>`, `FOLD: box=<OPEN-ID>` (open in `handoffs/active/`), or `FOLD: superseded|no-code` in the same commit (`python3 scripts/handoffs/index_state.py --check --strict-go-fold --check-staged`).
+- **Zero `/tmp/` Serving Paths:** Never serve a promoted model, LoRA, or drafter from `/tmp/` or `/mnt/raid0/llm/tmp/`; copy bit-exact with SHA-256 verification into `/mnt/raid0/llm/models/` (`epyc-orchestrator:scripts/ci/check_runtime_wiring.py`).
+- **Zero Live-vs-`origin/main` Drift:** Never mark a promotion complete or start a new AutoPilot wave while live `llama-server` cmdlines or `GET /config` diverge from a clean `origin/main` launch (`epyc-orchestrator:scripts/server/stack_drift_check.py`).
+- **Master-vs-Lean Registry Parity:** Keep canonical `epyc-inference-research:orchestration/model_registry.yaml` and lean `epyc-orchestrator:orchestration/{model_registry,launch_manifest}.yaml` synchronized (`check_runtime_wiring.py`).
+- **No Unit-Test-Only Wiring & `origin/main` Ground Truth:** Verify production call sites (or classify offline tools in `epyc-orchestrator:orchestration/offline_only_modules.yaml`) and always verify state against `origin/main`, never stale local trees.
+
 ## 2026-11-29 Reset Directive (Authoritative Override)
 
 Ratified per the operator-approved 3-month forensic audit:

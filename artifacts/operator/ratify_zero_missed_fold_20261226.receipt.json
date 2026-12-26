@@ -1,0 +1,139 @@
+{
+  "constitution_clause": "MEASUREMENT.md \u00a75 \u2014 Consolidated apply-time ratification: the human signs ONCE over protocol + evidence hashes + validation results + exact state diff; and \u00a75 (2026-08-02) \u2014 evidence must be DURABLE, not merely hashed.",
+  "emitted_at_utc": "2026-12-26T00:43:44Z",
+  "evidence": [],
+  "evidence_durability_checker": {
+    "path": "/mnt/raid0/llm/epyc-inference-research/scripts/validate/check_evidence_durability.py",
+    "sha256": "203ad93a7ef73314705cce3b1b0a884e7f8f03cc942a1d4395233ea7af55f159"
+  },
+  "git_head_at_emit": "1e310d80b8d95aa6dd3f9e11ae1be17f928c3eeb",
+  "git_head_before": "1e310d80b8d95aa6dd3f9e11ae1be17f928c3eeb",
+  "operator": "Daniele",
+  "protocol_id": "RESET-20261129-HUMAN-ONLY",
+  "ratification_id": "RATIFY-20261226-ZERO-MISSED-FOLD",
+  "ratify_script": {
+    "exists": true,
+    "path": "scripts/operator/ratify_zero_missed_fold_20261226.sh",
+    "sha256": "3db5c88811ef217a6b7e9666ccce88d7f5acf4bc532da7d191a465432194b989"
+  },
+  "receipt_version": "1.0",
+  "repo_root": "/mnt/raid0/llm/tmp/wt-ratify-zmf-VLiDYW",
+  "sections": {
+    "coherence": {
+      "data": {
+        "CLAUDE.md": {
+          "declared_restructure": [],
+          "replaced": [],
+          "torn": []
+        },
+        "agents/shared/SESSION_LIFECYCLE.md": {
+          "declared_restructure": [],
+          "replaced": [],
+          "torn": []
+        }
+      },
+      "detail": [],
+      "verdict": "PASS"
+    },
+    "evidence": {
+      "data": null,
+      "detail": [
+        "no evidence cited, declared reason: Operator-directed cross-harness governance rules (Zero-Missed-Fold); no new benchmark measurement"
+      ],
+      "verdict": "PASS"
+    },
+    "operator": {
+      "data": null,
+      "detail": [
+        "typed operator name: Daniele"
+      ],
+      "verdict": "PASS"
+    },
+    "protocol": {
+      "data": null,
+      "detail": [
+        "protocol id RESET-20261129-HUMAN-ONLY is a clause reference, not a registered protocol name; verified via 2 anchor(s) instead",
+        "anchor present in CLAUDE.md, agents/shared/SESSION_LIFECYCLE.md: Zero-Missed-Fold Mandatory Rules",
+        "anchor present in CLAUDE.md, agents/shared/SESSION_LIFECYCLE.md: strict-go-fold"
+      ],
+      "verdict": "PASS"
+    },
+    "state_diff": {
+      "data": null,
+      "detail": [],
+      "verdict": "PASS"
+    },
+    "validation": {
+      "data": null,
+      "detail": [],
+      "verdict": "PASS"
+    }
+  },
+  "state_diff": [
+    {
+      "lines_added": 10,
+      "lines_after": 209,
+      "lines_before": 199,
+      "lines_removed": 0,
+      "path": "CLAUDE.md",
+      "sha256_after": "de51f64e46e56a93e1320b4ffb19558975cffe1e021da2c084c0ebd384859dec",
+      "sha256_before": "145d0e2c9d5fe4e8607e242575d8040dfdb50363216c18271609dc027750bd5e",
+      "unchanged": false,
+      "unified_diff": [
+        "--- a/CLAUDE.md",
+        "+++ b/CLAUDE.md",
+        "@@ -94,6 +94,16 @@",
+        "   API change. The session that owns the inference executes reloads, at its own boundary.",
+        " - \"I invoked the HIP build\" is not evidence of a GPU run, and `ldd` cannot prove one. Prove residency:",
+        "   `verify_ggml_linkage.sh`, non-zero VRAM sampled DURING the run, KFD process count.",
+        "+",
+        "+## Zero-Missed-Fold Mandatory Rules",
+        "+",
+        "+Enforced across all harnesses (full spec: [`.agents/rules/zero-missed-fold.md`](.agents/rules/zero-missed-fold.md)):",
+        "+",
+        "+- **Atomic `GO`-Fold:** Never close a `[x]` box carrying a `GO`/`ADOPT`/`KEEP`/`PROMOTED` verdict without `FOLD: wired@<sha>`, `FOLD: box=<OPEN-ID>` (open in `handoffs/active/`), or `FOLD: superseded|no-code` in the same commit (`python3 scripts/handoffs/index_state.py --check --strict-go-fold --check-staged`).",
+        "+- **Zero `/tmp/` Serving Paths:** Never serve a promoted model, LoRA, or drafter from `/tmp/` or `/mnt/raid0/llm/tmp/`; copy bit-exact with SHA-256 verification into `/mnt/raid0/llm/models/` (`epyc-orchestrator:scripts/ci/check_runtime_wiring.py`).",
+        "+- **Zero Live-vs-`origin/main` Drift:** Never mark a promotion complete or start a new AutoPilot wave while live `llama-server` cmdlines or `GET /config` diverge from a clean `origin/main` launch (`epyc-orchestrator:scripts/server/stack_drift_check.py`).",
+        "+- **Master-vs-Lean Registry Parity:** Keep canonical `epyc-inference-research:orchestration/model_registry.yaml` and lean `epyc-orchestrator:orchestration/{model_registry,launch_manifest}.yaml` synchronized (`check_runtime_wiring.py`).",
+        "+- **No Unit-Test-Only Wiring & `origin/main` Ground Truth:** Verify production call sites (or classify offline tools in `epyc-orchestrator:orchestration/offline_only_modules.yaml`) and always verify state against `origin/main`, never stale local trees.",
+        " ",
+        " ## 2026-11-29 Reset Directive (Authoritative Override)",
+        " "
+      ]
+    },
+    {
+      "lines_added": 1,
+      "lines_after": 227,
+      "lines_before": 226,
+      "lines_removed": 0,
+      "path": "agents/shared/SESSION_LIFECYCLE.md",
+      "sha256_after": "83045acb39e8bdfae7531ffa9bd915169fa43e1fbf51f45bfc91d9810666a8bb",
+      "sha256_before": "962fd19101b5315c2fda36e4ae180b8d82b4ce7deaa9a08d0d27306b837d546b",
+      "unchanged": false,
+      "unified_diff": [
+        "--- a/agents/shared/SESSION_LIFECYCLE.md",
+        "+++ b/agents/shared/SESSION_LIFECYCLE.md",
+        "@@ -37,6 +37,7 @@",
+        "   task** \u2014 `**<parent>.ck-<n>** [non-inference] \u2026 \u00b7 done when: resume \u2014 <action>`, the parent gaining",
+        "   `\u00b7 gate: <child>` on a continuation line \u2014 they never flip the parent. Do not hand-reproduce that tool's mutation, commit, push,",
+        "   receipt, or bus-publication phases.",
+        "+- **Zero-Missed-Fold (`GO`-fold provenance & live wiring):** Every `[x]` close carrying `GO`/`ADOPT`/`KEEP`/`PROMOTED` must carry `FOLD: wired@<sha>`, `FOLD: box=<OPEN-ID>`, or `FOLD: superseded|no-code` in the same commit (`scripts/handoffs/index_state.py --check --strict-go-fold --check-staged`). Full 5-rule contract (zero `/tmp/` serving, zero live-vs-`origin/main` drift, master-vs-lean registry parity, verified production wiring): `CLAUDE.md` \u2192 *Zero-Missed-Fold Mandatory Rules* and `.agents/rules/zero-missed-fold.md`.",
+        " - **A result tick names its verdict and evidence.** A box ticked on an experimental or measurement",
+        "   result states its verdict or number on the same line, not only in a prose block below, plus the",
+        "   commit SHA or artifact path (CLAUDE.md \u2192 Reset Directive; no belief tag). The dashboard counts the"
+      ]
+    }
+  ],
+  "supersedes": null,
+  "validation": [
+    {
+      "command": "python3 scripts/handoffs/index_state.py --check --strict-go-fold",
+      "exit_code": 0,
+      "outcome": "PASS",
+      "output_tail": [
+        "0 problem(s)"
+      ]
+    }
+  ],
+  "verdict": "RATIFIED"
+}
