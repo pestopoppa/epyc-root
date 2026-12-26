@@ -32,3 +32,12 @@
 - **`[x] DHM-11` (`docs/design/dhm11-codex-opencode-hook-coverage-matrix-20261226.md`):** Calibrated 20-class Claude/Codex/OpenCode hook coverage matrix + PORT/DECLINE rulings (incl. absorbed `DHM-10` `pgrep_pattern` decline) + inert draft D9 guard ports & 10-row ratification checklist; zero live hooks touched.
 - **`[x] AP-63` (`epyc-orchestrator@fec3c35c2`):** Default-ON explicit `parent_id`, canonical `run_manifest_sha256` stamping in `JournalEntry.__post_init__`, and `OP-41` `LANE_ARBITER_CONTRACT` (`broker_daemon_allowed=False`) in `start_authority_daemon.py` (`11 passed`, `ruff` clean, `check_runtime_wiring.py` 4/4 PASS).
 - **`[x] W3e` (`epyc-orchestrator@11424ed13`):** Retired `-cost` tier-cost axis from Pareto dominance via `task_rate_3d_v8_no_cost` across archive, safety gate, live admission, and journal/snapshot replay while keeping 100% lossless 4D replay (`109 passed`, `ruff` clean, `check_runtime_wiring.py` 4/4 PASS; human-only YAML untouched).
+
+## A2 Solo `T1-T4` Baselines (`v14@3be46ad2a`, AutoPilot PAUSED)
+- **Run 1 (`:8083` `Qwen3.8-27B-Q8_0 + DFlash2-Q8_0`, full `939q`, `0` route leaks, `epyc-orchestrator@62e962d2a`):**
+  - `T1` (`rot89`, 100q): `q=2.051`, `pass=67.0%`, `108.7 q/h`, `goodput=72.8 q/h`, `rel=98.0%`, `wall=55.2m`
+  - `T2` (500q): `q=1.921`, `pass=60.2%`, `116.7 q/h`, `goodput=70.3 q/h`, `rel=94.0%`, `wall=257.0m`
+  - `T3` (160q): `q=1.766`, `pass=58.1%`, `110.4 q/h`, `goodput=64.2 q/h`, `rel=98.8%`, `wall=87.0m`
+  - `T4` (`all`, 179q): `q=1.691`, `pass=52.0%`, `60.2 q/h`, `goodput=31.3 q/h`, `rel=92.2%`, `wall=178.3m`
+  - Archived at `artifacts/operator/qwen38_27b_solo_t1_t4_baseline_20261226.json` & EIR `data/2026-12-26/qwen38_27b_solo_t1_t4_baseline_20261226.json`; updated `dashboard/static/autopilot.html` `q38fn` diamond.
+- **Run 2 (`:8074` `DS41F-1214-AD-MXFP4`, calibrated `1/3` stratified `315/939` manifest `epyc-orchestrator@c43efd137`):** Active in parallel (`T1` `34/34` done, `T2` `36/167` running).
