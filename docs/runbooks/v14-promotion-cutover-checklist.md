@@ -1,6 +1,6 @@
 # v14 Promotion & Cutover Checklist (`v14@3be46ad2a`)
 
-Status: READY FOR OPERATOR APPROVAL. Date: 2026-12-25.
+Status: LIVE ON v14@3be46ad2a (A1 COMPLETE; AutoPilot PAUSED for A2 solo baselines). Date: 2026-12-26.
 
 **`v13.1` (`b50185a54`) remains LIVE/FROZEN (currently stopped/held) until the operator approves cutover.** All `v14` flags are wired behind default-OFF gates in `epyc-orchestrator/scripts/server/v14_cutover_flags.py` (`8eb21039c`, `86607f9c0`), plus the final Batch A levers below.
 
@@ -24,15 +24,15 @@ Status: READY FOR OPERATOR APPROVAL. Date: 2026-12-25.
 - `AP-63`: `AUTOPILOT_EXPLICIT_PARENT_ID=1`.
 
 ## 4. Round-1 cutover-bundled operator tasks
-- [ ] `PROD-3`
+- [x] `PROD-3` (2026-12-26 live verified)
 - [ ] `ROWFLOW2-SHADOW`
 - [ ] `ROWFLOW2-CUTOVER`
 - [ ] `UFH14-B4a`
-- [ ] `UFH14-B1d`
-- [ ] `UFH14-B4j`
+- [x] `UFH14-B1d` (2026-12-26 live verified)
+- [x] `UFH14-B4j` (2026-12-26 live verified)
 - [ ] `PIP02-PADDLE-STACK-ENTRY`
-- [ ] `HSF-2`
-- [ ] `SEC-ART-POST-f`
+- [x] `HSF-2` (2026-12-26 live verified)
+- [x] `SEC-ART-POST-f` (2026-12-26 live verified)
 
 ## 5. Cutover
 1. Operator approval recorded. 2. Flip `v14_cutover_flags.py` gates ON per port above. 3. Restart ports with the deltas in section 2. 4. Run section 7 verification.

@@ -1,0 +1,28 @@
+# 2026-12-26 — antigravity-s3-orch (`v14@3be46ad2a` Live Cutover & Post-Start Verification)
+
+## Operator-Approved A1 Cutover (`v14@3be46ad2a`) — GREEN
+- **Promoted binaries:** `/mnt/raid0/llm/kernels/production/{gpu,cpu}` -> `gpu-20261226-3be46ad2a-v14` & `cpu-20261226-3be46ad2a-v14` (`verify_kernel_store.sh` 4/4 PASS, `v13.1` archived for rollback).
+- **Clean production deploy worktree:** `/mnt/raid0/llm/deploy/epyc-orchestrator-v14` @ `epyc-orchestrator@62e962d2a` (`EIR@f6587ce97`).
+- **Pre-launch & rebalance commits landed:**
+  - `epyc-orchestrator@0d116bb29`: aligned `ingest_long_context` to `frontdoor:8070` and added `ORCHESTRATOR_V14_DS41F_GPU_MOE_SPLIT`.
+  - `EIR@ace99120a`, `epyc-orchestrator@a617ab49a`, `760e15d76`, `3eb2b1f1a`: pinned 40-hex HF revisions, promoted `:8083` to `Qwen3.8-27B-Q8_0`, recompiled lean registry/priors/descriptors/templates (`stack_change_pipeline.py check --run-promotion-gate` `205/205` PASS, `0` errors), scrubbed `ORCHESTRATOR_V14_*` leak in gate subprocess.
+  - `EIR@f6587ce97`, `epyc-orchestrator@9c0304ea7`, `efbf80d09`: updated `binary_dir` to `v14@3be46ad2a`, fixed `:8070` `--ple` GGUF path, pinned `:8099` and `:8102` to GPU 1.
+  - `epyc-orchestrator@5a59d8c4b`, `62e962d2a`: wired `--metrics` on `:8074` (`HSF-2`) and rebalanced `DS41F_DEFAULT_GPU_MOE_SPLIT` to `(0, 0)` (all dense/attn + MLA KV on `ROCm0+ROCm1`, all 40 routed MoE blocks on 48T NUMA-interleaved CPU) to clear `>=4.5 GiB` VRAM headroom on both GPUs (`64 passed`, `check_runtime_wiring.py` 4/4 PASS).
+- **Live 9/9 port verification (all HTTP 200 `/health` + live 1-turn completions):**
+  - `:8070` (`frontdoor`, `Qwen4-35B-A3B-Q4_K_M` + Q8_0 PLE + DF2-FT1 W4 + CD-OPD): `153.3 ms`, `59.6 t/s`, 'OK'
+  - `:8083` (`architect_critic`/`coder_escalation`, `Qwen3.8-27B-Q8_0` + DFlash2-Q8_0, `--no-cache-idle-slots` verified): `1008.1 ms`, `43.0 t/s`, 'OK'
+  - `:8102` (`worker_fast`, `LFM2.5-1.2B-Instruct-Q8_0`, GPU 1, 16 slots, 131k ctx): `19.2 ms`, `691.3 t/s`, 'OK'
+  - `:8074` (`architect_general`, `DS41F-1214-AD-MXFP4`, `(0,0)` dual-GPU attn + 48T CPU MoE, `--metrics` live): `462.0 ms`, `31.3 t/s`, 'OK'; `/metrics` returns `llamacpp:requests_processing 0` & `llamacpp:requests_deferred 0`
+  - `:8197` (`routing_decider_domain`, `elephant-1-decision.Q8_0`, GPU 0): `69.0 ms`, `156.9 t/s`, 'OK'
+  - `:8198` (`routing_decider_priority`, `KnowLine-4B-Gen5.5` + DM-LoRA v3, GPU 0): `137.6 ms`, `119.8 t/s`, 'OK.'
+  - `:8099` (`embedder_gpu`, GPU 1): `7.3 ms`, `dim=768`
+  - `:8090` (`embedder`, CPU): `15.4 ms`, `dim=768`
+  - `:8000` (`orchestrator` API): HTTP 200, `/config/attest` confirms `exec_containment`, `web_fetch_guard`, `exec_write_flags`, `derived_prefill_timeout`, `decision_model_routing_v2`, and `worker_fast_*` all `true`
+- **Hardware & gate telemetry:**
+  - `rocm-smi` VRAM: `GPU[0]` (`HIP:1`) `54.38/63.98 GiB` (**`9.60 GiB` FREE**, HBM `30-32 C`); `GPU[1]` (`HIP:0`) `57.03/63.98 GiB` (**`6.96 GiB` FREE**, HBM `31-36 C`) — both `>=4.5 GiB` PASS.
+  - CPU temp: `k10temp/Tctl = 44.5 C` (`<80 C` PASS).
+  - `stack_drift_check.py --v14 --json`: `"ok": true`, `argv_drift: []`, `feature_drift: []`, `live_process_count: 8`.
+  - `check_runtime_wiring.py`: `4/4` PASS.
+  - AutoPilot (`pid 3976014/3976016`): confirmed STILL PAUSED pending A2 solo `T1-T4` baselines.
+- **`SEC-EXEC-POST-e3` live containment proof:** `161/161` `test_sec_exec*.py` PASS; live Landlock ABI 6 + seccomp `netdeny` canary confirmed `net_socket=DENIED:EACCES`, scratch `HOME`, `HF_HUB_OFFLINE=1`, and `DENIED:EACCES` on `/home/node/.cache/huggingface/token`, `.claude/settings.json`, `.codex/.personality_migration`, `.config/gh/hosts.yml`, `.ssh/id_ed25519.pub`, and `/proc/<api_pid>/environ`. Flagged follow-ups: (1) `os.path.realpath()` expansion in `credential_paths()` for symlinked `/home/node/.gemini`, (2) `SEC-EXEC-6` warning for `/home/node/.cache/huggingface/token` on host disk.
+- **Closed Round-1 boxes:** `[x] PROD-3`, `[x] HSF-2`, `[x] UFH14-B1d`, `[x] UFH14-B4j`, `[x] SEC-ART-POST-f`, `[x] SEC-EXEC-POST-e3`.

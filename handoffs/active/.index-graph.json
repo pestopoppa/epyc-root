@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T00:45:34Z",
-  "head_sha": "b38bc0095283690940009f370e2fc44f3cd6e686",
+  "generated_at": "2026-12-26T01:27:54Z",
+  "head_sha": "3e2c42e051e4662d1c1de9d458e410189aaf1777",
   "inflow_summary": {
-    "churn_48h": 300,
-    "churn_7d": 394,
+    "churn_48h": 301,
+    "churn_7d": 395,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 81,
-      "ticked": 219,
+      "ticked": 220,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 108,
-      "ticked": 286,
+      "ticked": 287,
       "transferred_folded": 0
     },
-    "closed_48h": 219,
-    "closed_7d": 286,
+    "closed_48h": 220,
+    "closed_7d": 287,
     "followup_48h": 87,
     "followup_7d": 90,
     "intake_48h": 53,
@@ -2078,16 +2078,16 @@
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 225,
-      "closed_in_file": 64,
-      "dispatchable": 2,
+      "closed": 226,
+      "closed_in_file": 65,
+      "dispatchable": 1,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
         "inference_gated": 1,
-        "operator_gated": 1
+        "operator_gated": 0
       },
       "guarded": 0,
       "handoff": "cpu-decode-roofline-program.md",
@@ -2113,7 +2113,7 @@
         "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 2,
-        "open_followup_backed": 1,
+        "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -2227,7 +2227,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 2,
+      "open": 1,
       "priority": 0.5357,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor (this is what remains of OP-37)",
@@ -3320,7 +3320,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -3340,22 +3340,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 15,
+        "churn_48h": 8,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 14,
+        "closed_48h": 7,
+        "closed_7d": 15,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 5,
@@ -3363,6 +3363,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "V141-COLAB-CATALYZED-FT-RECIPE",
+            "kind": "ticked",
+            "sha": "3e2c42e051e4662d1c1de9d458e410189aaf1777",
+            "text": "[non-inference] Carry the Catalyzed Finetuning arm from `COLAB-CATALYZED-FT-4B-PILOT-1` (`EIR@9d\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3425,15 +3434,6 @@
             "sha": "4b00072b0f6d9d91ac4e16eb67695d088fd9e085",
             "text": "[non-inference] Complete 0-CU offline DraftPort packaging (intake-4508) plus SpecForge target-re\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "COLAB-PRL-HARD-CODE-PILOT-1",
-            "kind": "ticked",
-            "sha": "b02a6384036fe9a5a71badbaa2461e5b06bd5664",
-            "text": "[non-inference] Execute a 6-10 G4-h two-arm Colab Blackwell G4 pilot on >=200 all-fail single-tu\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3517,7 +3517,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-26",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
       "open": 4,
       "priority": 0.1071,
@@ -4836,14 +4836,14 @@
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 151,
-      "closed_in_file": 30,
-      "dispatchable": 9,
+      "closed": 153,
+      "closed_in_file": 32,
+      "dispatchable": 7,
       "domain": "routing-and-optimization",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 9,
+        "dep_blocked": 7,
         "inference_gated": 0,
         "operator_gated": 0
       },
@@ -4871,7 +4871,7 @@
         "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 8,
+        "open_followup_backed": 6,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -4990,7 +4990,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
-      "open": 9,
+      "open": 7,
       "priority": 0.7143,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): SEC-ART-POST-f \u2014 Recompile the orchestrator lean registry + stack_priors from the master r",
@@ -5014,16 +5014,16 @@
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 573,
-      "closed_in_file": 123,
-      "dispatchable": 17,
+      "closed": 574,
+      "closed_in_file": 124,
+      "dispatchable": 16,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 5,
         "inference_gated": 6,
-        "operator_gated": 6
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "kv-cache-program.md",
@@ -5050,7 +5050,7 @@
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 12,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -5193,7 +5193,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 17,
+      "open": 16,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
@@ -5217,14 +5217,14 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 394,
-      "closed_in_file": 114,
-      "dispatchable": 60,
+      "closed": 396,
+      "closed_in_file": 116,
+      "dispatchable": 58,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
-        "dep_blocked": 9,
+        "dep_blocked": 7,
         "inference_gated": 26,
         "operator_gated": 25
       },
@@ -5252,7 +5252,7 @@
         "followup_7d": 7,
         "intake_48h": 4,
         "intake_7d": 12,
-        "open_followup_backed": 48,
+        "open_followup_backed": 46,
         "open_intake_backed": 13,
         "recent_churns": [
           {
@@ -5439,7 +5439,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 61,
+      "open": 59,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
