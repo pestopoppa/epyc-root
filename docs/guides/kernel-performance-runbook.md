@@ -658,6 +658,7 @@ Regime A X-ray (§1.1); Phases 3–4 run inside bulk waves (§3.2).
   after any relink; minimal CPU/GPU ABBA vs the frozen predecessor with `LLGUIDANCE=ON` recorded. Public
   distribution Step 0 stays strictly downstream of operator cutover.
 - Promotion to production remains the operator's decision.
+- **Cross-refs (AutoKernel / build tools):** build recipe `scripts/build/build_store.sh` (canonical path-independent `$ORIGIN` RUNPATH + `-ffile/-fmacro/-fdebug-prefix-map` + pre-configure UI-dist pin; flags `--dry-run --src --build-dir --cpuset --jobs --prev-ui-dist`; `scripts/kernel_build/build_store.sh` is a thin shim); KDA isolated Landlock+seccomp judge with anti-output-caching perturbed replay `repos/epyc-inference-research/scripts/kernel_rnd/autokernel/kda_isolated_judge.py`; run-scoped forum, verification-debited GPU-credit ledger and monotonic git-lineage rewards `repos/epyc-inference-research/scripts/kernel_rnd/autokernel/agentv_forum_lineage.py`; MI210 gfx90a + EPYC Zen 5 hardware sheet `repos/epyc-inference-research/scripts/kernel_rnd/autokernel/hardware_notes_gfx90a_znver5.md`.
 
 ### 6.4 Generalisation principles
 

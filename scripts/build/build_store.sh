@@ -7,30 +7,46 @@ fail() {
     exit 1
 }
 
+usage="usage: $0 [--dry-run] [--src DIR] [--build-dir|--out DIR] [--cpuset LIST] [--jobs N] [--prev-ui-dist DIR] gpu|cpu"
 dry_run=false
 target=
-for arg in "$@"; do
-    case "$arg" in
-        --dry-run) dry_run=true ;;
+# Env vars are defaults; CLI flags override. BUILD_STORE_* are legacy kernel_build aliases.
+src_arg=${FOLD_SRC:-}
+out_arg=${FOLD_BUILD_DIR:-}
+cpus=${FOLD_BUILD_CPUS:-${BUILD_STORE_CPUSET:-0-95}}
+jobs=${FOLD_JOBS:-${BUILD_STORE_JOBS:-24}}
+have_prev=false
+prev_arg=
+if [[ -v PREV_CHAMPION_UI_DIST ]]; then have_prev=true; prev_arg=$PREV_CHAMPION_UI_DIST; fi
+need_val() { [[ $# -ge 2 && -n "$2" ]] || fail "$1 needs a value"; }
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --dry-run) dry_run=true; shift ;;
+        --src) need_val "$@"; src_arg=$2; shift 2 ;;
+        --build-dir|--out) need_val "$@"; out_arg=$2; shift 2 ;;
+        --cpuset) need_val "$@"; cpus=$2; shift 2 ;;
+        --jobs) need_val "$@"; jobs=$2; shift 2 ;;
+        --prev-ui-dist) need_val "$@"; have_prev=true; prev_arg=$2; shift 2 ;;
         gpu|cpu)
             [[ -z "$target" ]] || fail "specify a single target"
-            target=$arg
-            ;;
-        *) fail "usage: $0 [--dry-run] gpu|cpu" ;;
+            target=$1; shift ;;
+        *) fail "$usage" ;;
     esac
 done
-[[ -n "$target" ]] || fail "usage: $0 [--dry-run] gpu|cpu"
+[[ -n "$target" ]] || fail "$usage"
+[[ "$jobs" =~ ^[1-9][0-9]*$ ]] || fail "--jobs must be a positive integer"
 
-SRC=$(realpath -e -- "${FOLD_SRC:-/mnt/raid0/llm/tmp/champion-fold-kvu19-20261004/src}")
+SRC=$(realpath -e -- "${src_arg:-/mnt/raid0/llm/tmp/champion-fold-kvu19-20261004/src}")
 [[ "$(git -C "$SRC" rev-parse --show-toplevel)" == "$SRC" ]] || fail "$SRC is not a git worktree root"
 status=$(git -C "$SRC" status --porcelain --untracked-files=all)
 [[ -z "$status" ]] || fail "$SRC dirty"
 sha=$(git -C "$SRC" rev-parse HEAD)
-BUILD_OUT=${FOLD_BUILD_DIR:-/mnt/raid0/llm/kernels/builds/$target-$(date -u +%Y%m%d)-${sha:0:9}}
+BUILD_OUT=${out_arg:-/mnt/raid0/llm/kernels/builds/$target-$(date -u +%Y%m%d)-${sha:0:9}}
 [[ ! -e "$BUILD_OUT" && ! -L "$BUILD_OUT" ]] || fail "$BUILD_OUT exists"
-run=(nice -n 19 ionice -c3 taskset -c "${FOLD_BUILD_CPUS:-0-95}")
+run=(nice -n 19 ionice -c3 taskset -c "$cpus")
 
-prefix_flags="-ffile-prefix-map=${SRC}=. -fmacro-prefix-map=${SRC}=."
+export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-$(git -C "$SRC" log -1 --format=%ct)}
+prefix_flags="-ffile-prefix-map=${SRC}=. -fmacro-prefix-map=${SRC}=. -fdebug-prefix-map=${SRC}=."
 configure=("${run[@]}" cmake -S "$SRC" -B "$BUILD_OUT" -DCMAKE_BUILD_TYPE=Release
     -DGGML_NATIVE=ON "-DCMAKE_C_FLAGS=$prefix_flags" "-DCMAKE_CXX_FLAGS=$prefix_flags"
     -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON)
@@ -44,16 +60,16 @@ case "$target" in
             -DCMAKE_CXX_COMPILER=/usr/bin/g++-15 -DLLAMA_CURL=OFF '-DCMAKE_INSTALL_RPATH=$ORIGIN')
         ;;
 esac
-build=("${run[@]}" cmake --build "$BUILD_OUT" "-j${FOLD_JOBS:-24}")
+build=("${run[@]}" cmake --build "$BUILD_OUT" "-j$jobs")
 
 print_command() {
     printf '%q ' "$@"
     printf '\n'
 }
 
-if [[ -v PREV_CHAMPION_UI_DIST ]]; then
-    [[ -d "$PREV_CHAMPION_UI_DIST" ]] || fail "missing UI dist: $PREV_CHAMPION_UI_DIST"
-    previous_dist=$(realpath -e -- "$PREV_CHAMPION_UI_DIST")
+if "$have_prev"; then
+    [[ -d "$prev_arg" ]] || fail "missing UI dist: $prev_arg"
+    previous_dist=$(realpath -e -- "$prev_arg")
     ui_dir="$SRC/tools/ui"
     dist="$ui_dir/dist"
     [[ "$(realpath -m -- "$ui_dir")" == "$ui_dir" ]] || fail "symlink in UI directory path: $ui_dir"
@@ -85,7 +101,7 @@ fi
 
 "${configure[@]}" > "$BUILD_OUT.configure.log" 2>&1
 mv -- "$BUILD_OUT.configure.log" "$BUILD_OUT/CONFIGURE.log"
-echo "build start $(date -u +%FT%TZ) src=$sha" > "$BUILD_OUT/BUILD.log"
+echo "build start $(date -u +%FT%TZ) src=$sha source_date_epoch=$SOURCE_DATE_EPOCH" > "$BUILD_OUT/BUILD.log"
 "${build[@]}" >> "$BUILD_OUT/BUILD.log" 2>&1
 echo "build end $(date -u +%FT%TZ) rc=0" >> "$BUILD_OUT/BUILD.log"
 (

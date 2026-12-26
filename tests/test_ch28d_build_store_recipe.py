@@ -76,8 +76,70 @@ def run_recipe(fold, *args):
     return subprocess.run([RECIPE, *args], env=fold[3], capture_output=True, text=True)
 
 
+SHIM = RECIPE.parents[1] / "kernel_build/build_store.sh"
+
+
 def test_shell_syntax():
     subprocess.run(["bash", "-n", RECIPE], check=True)
+    subprocess.run(["bash", "-n", SHIM], check=True)
+
+
+def test_shim_delegates_to_canonical():
+    text = SHIM.read_text()
+    assert 'exec "$(cd "$(dirname "$0")/.." && pwd)/build/build_store.sh" "$@"' in text
+    assert os.access(SHIM, os.X_OK)
+
+
+def dry(fold, script, *args):
+    result = subprocess.run(
+        [script, "--dry-run", *args], env=fold[3], capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stderr
+    return result.stdout.splitlines()
+
+
+@pytest.mark.parametrize("script", [RECIPE, SHIM])
+def test_cli_flags_override_env(fold, script, tmp_path):
+    src, _, calls, env = fold
+    env.pop("FOLD_SRC")
+    env.pop("FOLD_BUILD_DIR")
+    cli_out = tmp_path / "cli out"
+    previous = tmp_path / "prev"
+    previous.mkdir()
+    lines = dry(
+        fold, script, "--src", str(src), "--build-dir", str(cli_out), "--cpuset", "20-23",
+        "--jobs", "3", "--prev-ui-dist", str(previous), "cpu",
+    )
+    configure = shlex.split(lines[1])
+    assert configure[7] == "20-23"
+    assert configure[8:13] == ["cmake", "-S", str(src), "-B", str(cli_out)]
+    assert shlex.split(lines[2])[-1] == "-j3"
+    assert not calls.exists() and not cli_out.exists()
+
+
+@pytest.mark.parametrize("script", [RECIPE, SHIM])
+def test_out_alias_and_origin_rpath(fold, script, tmp_path):
+    out = tmp_path / "alias"
+    lines = dry(fold, script, "--out", str(out), "gpu")
+    configure = shlex.split(lines[0])
+    assert str(out) in configure
+    assert "-DCMAKE_INSTALL_RPATH=$ORIGIN;/opt/rocm/lib" in configure
+    assert any(a.startswith("-DCMAKE_HIP_FLAGS=-ffile-prefix-map=") for a in configure)
+
+
+@pytest.mark.parametrize("script", [RECIPE, SHIM])
+def test_dirty_fails_closed_via_each_entry(fold, script):
+    src, out, calls, env = fold
+    (src / "untracked.txt").write_text("dirty")
+    result = subprocess.run([script, "cpu"], env=env, capture_output=True, text=True)
+    assert result.returncode != 0 and "dirty" in result.stderr
+    assert not calls.exists() and not out.exists()
+
+
+def test_bad_flags_rejected(fold):
+    for args in (["--jobs", "x", "cpu"], ["--bogus", "cpu"], ["cpu", "gpu"], ["--cpuset"]):
+        result = run_recipe(fold, *args)
+        assert result.returncode != 0
 
 
 @pytest.mark.parametrize("target", ["gpu", "cpu"])
@@ -95,7 +157,9 @@ def test_dry_run_flags(fold, target):
     configure = shlex.split(actions[1])
     assert configure[:8] == ["nice", "-n", "19", "ionice", "-c3", "taskset", "-c", "24-27"]
     assert configure[8:13] == ["cmake", "-S", str(src), "-B", str(out)]
-    prefix_flags = f"-ffile-prefix-map={src}=. -fmacro-prefix-map={src}=."
+    prefix_flags = (
+        f"-ffile-prefix-map={src}=. -fmacro-prefix-map={src}=. -fdebug-prefix-map={src}=."
+    )
     for language in ("C", "CXX"):
         assert f"-DCMAKE_{language}_FLAGS={prefix_flags}" in configure
     hip_flags = [arg for arg in configure if arg.startswith("-DCMAKE_HIP_FLAGS=")]
