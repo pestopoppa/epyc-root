@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 102
+      "open": 100
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-24",
-      "open": 46
+      "open": 45
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 155
+      "open": 154
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -41,7 +41,7 @@
   "handoffs": {
     "amd-upstream-contribution.md": {
       "blocked": 0,
-      "closed": 24,
+      "closed": 25,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -65,7 +65,7 @@
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 8,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -202,7 +202,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 9,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -216,8 +216,8 @@
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
-      "closed": 225,
-      "closed_in_file": 72,
+      "closed": 226,
+      "closed_in_file": 73,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -241,7 +241,7 @@
         "intake_48h": 6,
         "intake_7d": 8,
         "open_followup_backed": 8,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -364,7 +364,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 11,
+      "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -473,8 +473,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 380,
-      "closed_in_file": 66,
+      "closed": 381,
+      "closed_in_file": 67,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -498,7 +498,7 @@
         "intake_48h": 3,
         "intake_7d": 5,
         "open_followup_backed": 23,
-        "open_intake_backed": 10,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -657,7 +657,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 33,
+      "open": 32,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1894,8 +1894,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 301,
-      "closed_in_file": 61,
+      "closed": 302,
+      "closed_in_file": 62,
       "guarded": 1,
       "inflow": {
         "churn_48h": 8,
@@ -1919,7 +1919,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 12,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2069,7 +2069,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 15,
+      "open": 14,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2090,22 +2090,22 @@
       "closed_in_file": 117,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 28,
+        "churn_48h": 13,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 24,
+        "closed_48h": 13,
+        "closed_7d": 25,
         "followup_48h": 3,
         "followup_7d": 7,
         "intake_48h": 5,
@@ -2113,6 +2113,15 @@
         "open_followup_backed": 46,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "UFH-LINUX-CUA-SANDBOX-HARNESS-1",
+            "kind": "ticked",
+            "sha": "154d070889676d4f129cb7e2be33d9648ca61717",
+            "text": "[non-inference] Build unified Linux CUA & T3/UFH harness adapter combining accessibility-first A\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -2174,15 +2183,6 @@
             "kind": "ticked",
             "sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
             "text": "[non-inference] Specify and unit-test an allowlisted declarative A2UI SSE event contract with ho\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "HARNESS-CODE-MODE-BM25-AND-RLM-RECOVERY-1",
-            "kind": "ticked",
-            "sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
-            "text": "[non-inference] Add a field-weighted BM25 tool selector and durable in-flight REPL program suspe\u2026",
             "window_48h": true
           }
         ],
@@ -3572,12 +3572,12 @@
       "closed_in_file": 77,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
+        "churn_48h": 9,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3586,7 +3586,7 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
+        "closed_48h": 9,
         "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 2,

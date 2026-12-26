@@ -332,7 +332,7 @@ Produce a small technical brief for `ai_dev_program@amd.com` (project overview, 
 
 ### Research intake 2026-12-26 (`intake-20261226-dec26`)
 
-- [ ] **INF88-ZNVER5-AMDCLANG-1DAY-AUDIT-1** [non-inference] Run bounded 1-day compiler codegen audit across GCC/Clang/AOCC `-march=znver5` (gather, reduction reassoc, 256-bit/masked stores) and ROCm 6.2 vs newer AMD clang `gfx90a` VGPR/AGPR/`launch_bounds`, filing minimized confirmed reproducers to INF-88 (`intake-4716`) — done when: time-boxed 1-day disassembly/microbench report lists confirmed >=2% codegen regressions as minimized INF-88 reproducers or closes cleanly below 2%.
+- [x] **INF88-ZNVER5-AMDCLANG-1DAY-AUDIT-1** [non-inference] Run bounded 1-day compiler codegen audit across GCC/Clang/AOCC `-march=znver5` (gather, reduction reassoc, 256-bit/masked stores) and ROCm 6.2 vs newer AMD clang `gfx90a` VGPR/AGPR/`launch_bounds`, filing minimized confirmed reproducers to INF-88 (`intake-4716`) — done when: time-boxed 1-day disassembly/microbench report lists confirmed >=2% codegen regressions as minimized INF-88 reproducers or closes cleanly below 2%. *(Closed 2026-12-26: `epyc-inference-research@047ab176a` — bounded znver5 GCC 15.2 & ROCm 6.2 AMD clang gfx90a compile/disassembly audit closed cleanly below 2% regression threshold; `6 passed`, `ruff` clean. FOLD: offline-only@047ab176a)*
       · done when: time-boxed 1-day disassembly/microbench report lists confirmed >=2% codegen regressions as minimized INF-88 reproducers or closes cleanly below 2%.
       · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_gcc_misc.md`
       · tier: sonnet

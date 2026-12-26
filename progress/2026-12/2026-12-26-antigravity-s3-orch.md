@@ -42,3 +42,9 @@
   - Archived at `artifacts/operator/qwen38_27b_solo_t1_t4_baseline_20261226.json` & EIR `data/2026-12-26/qwen38_27b_solo_t1_t4_baseline_20261226.json`; updated `dashboard/static/autopilot.html` `q38fn` diamond.
 - **Run 2 (`:8074` `DS41F-1214-AD-MXFP4`, calibrated `1/3` stratified `315/939` manifest `epyc-orchestrator@c43efd137`):** Active in parallel (`T1` `34/34` done, `T2` `36/167` running).
 - **`[x] UFH-LINUX-CUA-SANDBOX-HARNESS-1` (`epyc-orchestrator@d56e1ca1b`):** Linux AT-SPI2 sandbox harness wired into `mcp_client.py` & `t3code_evidence_boundary.py` with strict fail-closed CAPTCHA/2captcha/Skypro/shell/plaintext-HTTP refusals (`12/12` PASS, `ruff` clean, `check_runtime_wiring.py` 4/4 PASS).
+
+### Stage-4 Lane-1 Batch Wrap-Up (4 Boxes Closed)
+- Closed `[x] AP-RAS-1SE-AND-GEPA-OMNI-1` (`epyc-orchestrator@475e30b31`, `21 passed`, `4/4` wiring PASS, `FOLD: wired@475e30b31`).
+- Closed `[x] INF88-ZNVER5-AMDCLANG-1DAY-AUDIT-1` (`epyc-inference-research@047ab176a`, `6 passed`, closed cleanly `<2%`, `FOLD: offline-only@047ab176a`).
+- Closed `[x] AK-AGENTV-FORUM-LINEAGE-1` (`epyc-inference-research@78e180805`, `5 passed`, `FOLD: offline-only@78e180805`).
+- Closed `[x] EV-GOODHART-PR-TAU-PPI-1` (`epyc-orchestrator@8c96ddbc6`, `14 passed` + `66` adjacent passed, `4/4` wiring PASS, `FOLD: wired@8c96ddbc6`).

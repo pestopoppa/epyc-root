@@ -635,7 +635,7 @@
       · done when: isolated judge rejects planted cached-output/hardcoded-shape canaries on 100% of synthetic negatives and passes clean baseline kernels across MI210/Zen 5.
       · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_kda.md` `research/deep-dives/intake-20261226-dec26/k1_subcuber_kda.md` `research/deep-dives/intake-20261226-dec26/k1_lean1.md`
       · tier: sonnet
-- [ ] **AK-AGENTV-FORUM-LINEAGE-1** [non-inference] Add run-scoped shared investigation forum, demand-sensitive GPU-credit accounting (charging verification runs), and Git-ancestry verified-record rewards to standalone AutoKernel campaigns (`intake-4710`, `intake-4765`) — done when: unit/replay tests verify credit conservation, verification debiting, and monotonic lineage reward attribution.
+- [x] **AK-AGENTV-FORUM-LINEAGE-1** [non-inference] Add run-scoped shared investigation forum, demand-sensitive GPU-credit accounting (charging verification runs), and Git-ancestry verified-record rewards to standalone AutoKernel campaigns (`intake-4710`, `intake-4765`) — done when: unit/replay tests verify credit conservation, verification debiting, and monotonic lineage reward attribution. *(Closed 2026-12-26: `epyc-inference-research@78e180805` — run-scoped forum, demand-sensitive GPU-credit ledger charging verification runs, and monotonic git-lineage rewards; `5 passed`, `ruff` clean. FOLD: offline-only@78e180805)*
       · done when: unit/replay tests verify credit conservation, verification debiting, and monotonic lineage reward attribution.
       · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_flydsl.md` `research/deep-dives/intake-20261226-dec26/k0_inline1.md`
       · tier: sonnet

@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T15:41:36Z",
-  "head_sha": "a35881bafc5ff7042dd6c46964c710a907da80ab",
+  "generated_at": "2026-12-26T15:44:12Z",
+  "head_sha": "154d070889676d4f129cb7e2be33d9648ca61717",
   "inflow_summary": {
     "churn_48h": 186,
-    "churn_7d": 402,
+    "churn_7d": 403,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
@@ -208,11 +208,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 109,
-      "ticked": 293,
+      "ticked": 294,
       "transferred_folded": 0
     },
     "closed_48h": 170,
-    "closed_7d": 293,
+    "closed_7d": 294,
     "followup_48h": 29,
     "followup_7d": 90,
     "intake_48h": 49,
@@ -884,18 +884,18 @@
       "track": "episodic memory integrity"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 301,
-      "closed_in_file": 61,
-      "dispatchable": 15,
+      "closed": 302,
+      "closed_in_file": 62,
+      "dispatchable": 14,
       "domain": "research-evaluation",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 4,
         "inference_gated": 4,
         "operator_gated": 7
@@ -925,7 +925,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 12,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1076,7 +1076,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 16,
+      "open": 15,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -2668,12 +2668,12 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 10,
+        "churn_48h": 9,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2682,7 +2682,7 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
+        "closed_48h": 9,
         "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 2,
@@ -2868,20 +2868,20 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 225,
-      "closed_in_file": 72,
-      "dispatchable": 11,
+      "closed": 226,
+      "closed_in_file": 73,
+      "dispatchable": 10,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 1,
         "inference_gated": 6,
         "operator_gated": 2
@@ -2911,7 +2911,7 @@
         "intake_48h": 6,
         "intake_7d": 8,
         "open_followup_backed": 8,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3035,7 +3035,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 11,
+      "open": 10,
       "priority": 0.1786,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture hal",
@@ -3143,18 +3143,18 @@
       "track": "v11 promotion checklist"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
       ],
-      "closed": 24,
-      "dispatchable": 9,
+      "closed": 25,
+      "dispatchable": 8,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 0,
         "operator_gated": 2
@@ -3184,7 +3184,7 @@
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 8,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3322,7 +3322,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
-      "open": 9,
+      "open": 8,
       "priority": 0.6786,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): A4 \u2014 native validation. Include standalone tests in `op_tests/`, using existing correctnes",
@@ -3786,18 +3786,18 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 380,
-      "closed_in_file": 66,
-      "dispatchable": 33,
+      "closed": 381,
+      "closed_in_file": 67,
+      "dispatchable": 32,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 4,
         "operator_gated": 21
@@ -3827,7 +3827,7 @@
         "intake_48h": 3,
         "intake_7d": 5,
         "open_followup_backed": 23,
-        "open_intake_backed": 10,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -3987,7 +3987,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 33,
+      "open": 32,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -5281,22 +5281,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 28,
+        "churn_48h": 13,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 24,
+        "closed_48h": 13,
+        "closed_7d": 25,
         "followup_48h": 3,
         "followup_7d": 7,
         "intake_48h": 5,
@@ -5304,6 +5304,15 @@
         "open_followup_backed": 46,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "UFH-LINUX-CUA-SANDBOX-HARNESS-1",
+            "kind": "ticked",
+            "sha": "154d070889676d4f129cb7e2be33d9648ca61717",
+            "text": "[non-inference] Build unified Linux CUA & T3/UFH harness adapter combining accessibility-first A\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -5365,15 +5374,6 @@
             "kind": "ticked",
             "sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
             "text": "[non-inference] Specify and unit-test an allowlisted declarative A2UI SSE event contract with ho\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "HARNESS-CODE-MODE-BM25-AND-RLM-RECOVERY-1",
-            "kind": "ticked",
-            "sha": "bab332917c69254deef434e81a6d2cacf3c18e0a",
-            "text": "[non-inference] Add a field-weighted BM25 tool selector and durable in-flight REPL program suspe\u2026",
             "window_48h": true
           }
         ],
