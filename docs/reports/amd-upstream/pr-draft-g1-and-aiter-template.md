@@ -68,3 +68,10 @@ Source: `CONTRIBUTE.md` and `.github/pull_request_template.md` at AITER `20a190c
 ### Changed op tests
 ```
 **Status:** no AITER operator is selected (scout verdict: all candidates belong in llama.cpp). Open this template only after maintainers answer the gfx90a questions in `aiter-issue-draft.md`.
+
+## v14@3be46ad2a refresh and AI-assistance disclosure (2026-12-26, INTERNAL DRAFT)
+EXTERNAL_PUBLICATION_AUTHORIZED: false
+- **Production stack reference:** v14@3be46ad2a (MI210 + EPYC Zen 5 live cutover complete 2026-12-26, 9/9 endpoints verified). Refresh any stack pin in this draft to it.
+- **Disclosure draft (per operator Round-2 directive; wording needs operator sign-off):**
+  > AI-assisted development disclosure: this change was developed with AI assistance (Claude, Anthropic). The code, measurements and text were reviewed and are submitted by a human contributor, who takes responsibility for them and has signed off under the DCO.
+- **Gate:** external submission is strictly gated on final operator text sign-off plus a human DCO sign-off (`git commit -s` by the operator). Not currently on any branch; nothing is committed, filed or posted.

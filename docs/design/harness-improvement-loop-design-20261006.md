@@ -256,3 +256,9 @@ runs are separate window-guarded follow-ups.
   eligibility, not an assumption, decides which tasks count.
 - **Not built**: role-ablation Shapley credit (gated on a usable ranking and the 1-2 week dependency-edge
   derivation).
+
+## HIL-6 Option B decision record (2026-12-25)
+- **Date:** 2026-12-25. **Decider:** Operator (Round-1 batch approval).
+- **Decision:** **Option B (bounded improvement loop)** selected. The continuous daemon stays **HELD** pending the named loop preconditions (P0.4 acceptance and freeze, applicable protocols, later operational authorization).
+- **Source:** [handoffs/active/harness-program.md](../../handoffs/active/harness-program.md) (`HIL-6` checkbox + `2026-12-25 OPERATOR APPROVED` Round-1 record), plus the implemented non-inference replay/spectrum/guard seams (`src/trace/replay/`, `src/trace/spectrum.py`, `src/trace/spectrum_replay.py`, `epyc-orchestrator@1ae4c77fc`) described above.
+- This entry extends, and does not replace, the 2026-10-22 HIL-6 B decision above. No loop run is authorized by it.

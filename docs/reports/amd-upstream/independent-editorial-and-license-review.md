@@ -53,3 +53,10 @@ Layout and pins in `portable-evidence-bundle.md` are consistent with the sources
 - (a) Operator Round-2 A1 ruling: AI-assisted disclosure is MANDATORY across all public-facing artifacts. The article draft and publication brief now carry an explicit disclosure block.
 - (b) EIR@44ca23fab closes the prior n>=5 re-run and raw-data plot gap (finding 1 and the plot gap) against v14@3be46ad2a: C-2/C-4/C-6 at n=5/arm with `fig1_mi210_kv_head_major_v14_n5.png` and `fig2_mi210_q8q8_vs_q8q4_and_bw_ceiling.png`; G1 `set-rows.cu` 179/179 PASS plus `g1_pr_draft.md`. Findings 2 (stored correctness JSON), 5 (public name), AMD legal clearance and venue AI-policy checks are unchanged and still open.
 - (c) Remaining external-release gate: final human operator text review and sign-off before any external publication or submission. This remains an AI screen, not a human independent review. Nothing has been published.
+
+## 8. v14@3be46ad2a stack reference and disclosure draft (2026-12-26, INTERNAL)
+EXTERNAL_PUBLICATION_AUTHORIZED: false
+- **Stack reference:** v14@3be46ad2a (MI210 + EPYC Zen 5 live cutover complete 2026-12-26, 9/9 endpoints verified).
+- **Disclosure draft (operator Round-2 directive):**
+  > AI-assisted development disclosure: this work was developed with AI assistance (Claude, Anthropic). A human reviewed the text, code and measurements and is responsible for them.
+- **Gate:** any external submission or publication needs final operator text sign-off and a human DCO sign-off. This remains an AI screen, not a human independent review. Nothing has been posted or filed.
