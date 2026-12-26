@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T17:33:02Z",
-  "head_sha": "26c2c0870683d90ada5d2abb632a0709a65d1e54",
+  "generated_at": "2026-12-26T19:53:33Z",
+  "head_sha": "3ad1a90973ebb264bf0cf954feba8f28a80364e7",
   "inflow_summary": {
-    "churn_48h": 201,
-    "churn_7d": 419,
+    "churn_48h": 199,
+    "churn_7d": 420,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 15,
-      "ticked": 186,
+      "ticked": 184,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 109,
-      "ticked": 310,
+      "ticked": 311,
       "transferred_folded": 0
     },
-    "closed_48h": 186,
-    "closed_7d": 310,
+    "closed_48h": 184,
+    "closed_7d": 311,
     "followup_48h": 29,
     "followup_7d": 90,
     "intake_48h": 52,
@@ -2684,12 +2684,12 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 9,
+        "churn_48h": 7,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2698,7 +2698,7 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
+        "closed_48h": 7,
         "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 2,
@@ -2777,7 +2777,7 @@
             "kind": "ticked",
             "sha": "7b6a6b44e9a56a3f7880848b35c40085963c6b72",
             "text": "[inference] Run a bounded DUME closed-form ridge MoE upcycling screen on compatible Llama3-3B do\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3383,42 +3383,51 @@
         "INF-59"
       ],
       "closed": 30,
-      "dispatchable": 4,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 3
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 21,
+        "churn_48h": 12,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 20,
+        "closed_48h": 11,
+        "closed_7d": 21,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 9,
         "intake_7d": 16,
         "open_followup_backed": 2,
-        "open_intake_backed": 2,
+        "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "COLAB-JEPA-ESCALATION-SIGREG-SWEEP-1",
+            "kind": "ticked",
+            "sha": "754d4e34b6623ebd0baba6defdda7464a13558cc",
+            "text": "[non-inference] Follow-up to `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` (`EIR@f75528a86`: `salt_unreg` l\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -3480,15 +3489,6 @@
             "kind": "removed_declined",
             "sha": "8820e4a3c725b4f6a45d7299056fb2a6ea75a7cf",
             "text": "[non-inference] Execute a bounded 1.7B-first (then 4B if GO) Colab Blackwell G4 Catalyzed Finetu\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "COLAB-FITQ2-QWEN4-CALIB-PILOT-1",
-            "kind": "ticked",
-            "sha": "34ae3008899a063e50326c5ff86cbffe2c5f1fca",
-            "text": "[non-inference] After QUANT-FITQ2-ZEN5-DECODE-BENCH-1 clears its Zen 5 decode speed gate, execut\u2026",
             "window_48h": true
           }
         ],
@@ -3573,7 +3573,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 4,
+      "open": 6,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -4257,12 +4257,12 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 11,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4271,7 +4271,7 @@
           "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 20,
         "followup_48h": 2,
         "followup_7d": 4,

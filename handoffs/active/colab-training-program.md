@@ -203,6 +203,15 @@ Immediate Month-1 off-host Colab Ultra 20x jobs with **zero dependency on finali
       · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_jepa1b.md` `research/deep-dives/intake-20261226-dec26/k0_jepa2b.md`
       · tier: sonnet
 
+- [ ] **COLAB-JEPA-ESCALATION-SIGREG-DECADE-1** [non-inference] Operator-approved (`2026-12-26T19:52Z`, <=0.25 CU / ~5 min L4) probe of the untested `[0.03, 0.3]` SIGReg decade (`lambda in {0.03, 0.06, 0.1, 0.2, 0.3}`) on the exact frozen Pilot-A split (`EIR@e05e55903`: `2,575` train / `419` held-out, `2` epochs, frozen `bge-base-en-v1.5`), bridging `1e-2` (AUROC `0.7947`, Recall@1 `39.13%`, `erank_ratio 0.0978`) and `1.0` (`erank_ratio 0.1235`, AUROC `0.6487`) to test whether a single unified head clears BOTH `erank_ratio >= 0.11` and `>= +7 pp` escalation AUROC (`CI > 0`) + `>= +8 pp` Recall@1 (`intake-4755`, `intake-4757`) — done when: bounded <=0.25 CU sweep either saves a non-collapsed unified Pareto checkpoint clearing `erank_ratio >= 0.11` and >=+7 pp escalation AUROC (with shuffled-goal control PASS) or permanently confirms dual-head separation.
+      · done when: Bounded <=0.25 CU L4 sweep either yields a non-collapsed unified checkpoint clearing `erank_ratio >= 0.11` + >=+7 pp escalation AUROC (95% CI > 0) + shuffled-goal control PASS, or permanently closes dual-head separation.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_jepa1b.md` `research/deep-dives/intake-20261226-dec26/k0_jepa2b.md`
+      · tier: sonnet
+- [ ] **COLAB-JEPA-PILOT-B-POWERED-N600-1** [non-inference] Operator-approved (`2026-12-26T19:52Z`, <=1.0 CU / ~10-15 min Blackwell G4) powered `n>=600` confirmation of `COLAB-JEPA-PILOT-B-AUX-SFT-1` (`EIR@1b094777f`: `Qwen/Qwen3-1.7B` `jepa_aux_sft` reached MBPP `30.0%` vs `plain_sft 21.7%` [`+8.33 pp`] and overall `46.67%` vs `43.33%`/`42.22%` at zero PPL penalty/collapse, failing closed only because `n=180` 95% CIs crossed `0`): expand the frozen decontaminated (`0.0000` 13-token overlap) held-out code/QA evaluation suite to `n>=600` (with MBPP/code + QA strata) across all 3 matched arms (`untouched_base` vs `plain_sft` vs `jepa_aux_sft`) with paired bootstrap 95% CIs and rank/PPL guardrails (`intake-4753`, `intake-4754`, `intake-4758`, `intake-4785`) — done when: powered `n>=600` receipt either clears BOTH `jepa_minus_base` and `jepa_minus_sft` lower 95% CIs strictly >0 with >=+3 pp point gain and zero PPL erosion/collapse (`GO_PROMOTE`), or closes `STOP_NO_PROMOTE`.
+      · done when: Powered `n>=600` decontaminated 3-arm receipt either clears strictly positive lower 95% paired bootstrap CIs vs BOTH untouched base and plain SFT (>=+3 pp, zero PPL erosion/collapse) or closes `STOP_NO_PROMOTE`.
+      · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_jepa1a.md` `research/deep-dives/intake-20261226-dec26/k0_jepa2a.md` `research/deep-dives/intake-20261226-dec26/k2_merc_fish.md`
+      · tier: sonnet
+
 ## Track: colab-deferred-and-parked
 
 Deferred jobs waiting on post-lineup-swap fresh `<think>`/tool/code traces or post-autopilot stack finalization, plus parked low-ROI candidates.

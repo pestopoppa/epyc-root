@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 95
+      "open": 97
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -999,29 +999,38 @@
       "closed": 30,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 21,
+        "churn_48h": 12,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 20,
+        "closed_48h": 11,
+        "closed_7d": 21,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 9,
         "intake_7d": 16,
         "open_followup_backed": 2,
-        "open_intake_backed": 2,
+        "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-26",
+            "dest": null,
+            "id": "COLAB-JEPA-ESCALATION-SIGREG-SWEEP-1",
+            "kind": "ticked",
+            "sha": "754d4e34b6623ebd0baba6defdda7464a13558cc",
+            "text": "[non-inference] Follow-up to `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` (`EIR@f75528a86`: `salt_unreg` l\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -1083,15 +1092,6 @@
             "kind": "removed_declined",
             "sha": "8820e4a3c725b4f6a45d7299056fb2a6ea75a7cf",
             "text": "[non-inference] Execute a bounded 1.7B-first (then 4B if GO) Colab Blackwell G4 Catalyzed Finetu\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "COLAB-FITQ2-QWEN4-CALIB-PILOT-1",
-            "kind": "ticked",
-            "sha": "34ae3008899a063e50326c5ff86cbffe2c5f1fca",
-            "text": "[non-inference] After QUANT-FITQ2-ZEN5-DECODE-BENCH-1 clears its Zen 5 decode speed gate, execut\u2026",
             "window_48h": true
           }
         ],
@@ -1175,7 +1175,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 4,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1184,7 +1184,7 @@
       },
       "row_id": "INF-89",
       "state": "active",
-      "total": 34
+      "total": 36
     },
     "context-and-token-economy.md": {
       "archived_closed": 213,
@@ -3607,12 +3607,12 @@
       "closed_in_file": 77,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
+        "churn_48h": 7,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3621,7 +3621,7 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
+        "closed_48h": 7,
         "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 2,
@@ -3700,7 +3700,7 @@
             "kind": "ticked",
             "sha": "7b6a6b44e9a56a3f7880848b35c40085963c6b72",
             "text": "[inference] Run a bounded DUME closed-form ridge MoE upcycling screen on compatible Llama3-3B do\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3920,12 +3920,12 @@
       "closed_in_file": 50,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 11,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3934,7 +3934,7 @@
           "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 20,
         "followup_48h": 2,
         "followup_7d": 4,
