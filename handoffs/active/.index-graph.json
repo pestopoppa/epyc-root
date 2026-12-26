@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T22:22:13Z",
-  "head_sha": "7d062b252c08ee5851464fe5e2ba288c3cf91923",
+  "generated_at": "2026-12-26T23:01:57Z",
+  "head_sha": "e879253f258e12df7af4526e4fb01c71b060a984",
   "inflow_summary": {
-    "churn_48h": 203,
+    "churn_48h": 202,
     "churn_7d": 424,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 187,
+      "ticked": 186,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,12 +211,12 @@
       "ticked": 314,
       "transferred_folded": 0
     },
-    "closed_48h": 187,
+    "closed_48h": 186,
     "closed_7d": 314,
     "followup_48h": 29,
     "followup_7d": 90,
     "intake_48h": 57,
-    "intake_7d": 124,
+    "intake_7d": 123,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -1874,12 +1874,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 11,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1888,7 +1888,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
+        "closed_48h": 10,
         "closed_7d": 15,
         "followup_48h": 9,
         "followup_7d": 11,
@@ -4284,7 +4284,7 @@
         "followup_48h": 2,
         "followup_7d": 4,
         "intake_48h": 2,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 24,
         "open_intake_backed": 10,
         "recent_churns": [
