@@ -42,3 +42,9 @@ index c566e71fc..b599164ed 100644
 Persists in the fork. `common/arg.cpp:2376–2380` parses the flag and `common/common.h:533` defaults it to -1. `src/llama-context.cpp:266` initially takes explicit nonnegative values, but the nonzero-extension block at lines 404–437 overwrites them in both mscale branches. The final model multiplier at line 440 still applies. Confirm on clean upstream HEAD with the two explicit values and a logits comparison before filing.
 
 This conclusion comes from source inspection. The repro and results above are historical. Daniele’s final text sign-off is required before filing. Daniele should author the final external report under upstream’s contribution rules.
+
+## v14@3be46ad2a Internal Refresh Addendum (2026-12-26)
+
+- **Status:** internal staging refreshed post-v14 cutover (2026-12-26); champion build v14@3be46ad2a on MI210 gfx90a + EPYC Zen 5.
+- **AI-assisted disclosure (draft, operator sign-off required):** Analysis, drafting and measurements for this item were AI-assisted (Claude, Anthropic) under operator direction on v14@3be46ad2a. The human author reviewed, reproduced and takes responsibility for every claim before any external use. No text here is final.
+- **EXTERNAL_PUBLICATION_AUTHORIZED: false** — no external GitHub filing until final operator text sign-off (and human DCO sign-off where a PR is involved).

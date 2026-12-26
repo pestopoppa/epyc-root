@@ -196,3 +196,10 @@ E5 is conditional on the local E0 → E1 → E4 path. MI350X results will not be
 ### 3.4 Constraints to settle before accepting hardware (operator)
 
 PCIe lanes and NUMA root, BAR/IOMMU, power headroom and connectors, directed airflow for a passive card, chassis qualification, driver and ROCm support. Do not assume the MI210 cabinet is safe at 450-600 W. No loan terms, shipping details or host changes without operator approval.
+
+## v14@3be46ad2a Internal Refresh Addendum (2026-12-26)
+
+- **Stack anchor (AMD-UP-5 internal staging):** v14@3be46ad2a, 9/9 production ports verified; MI210 (gfx90a) + EPYC Zen 5 hybrid serving.
+- **Reminder:** re-check the ROCm Blogs submission destination and its current requirements before any submission.
+- **AI-assisted disclosure (draft, operator sign-off required):** Analysis, drafting and measurements for this item were AI-assisted (Claude, Anthropic) under operator direction on v14@3be46ad2a. The human author reviewed, reproduced and takes responsibility for every claim before any external use. No text here is final.
+- **EXTERNAL_PUBLICATION_AUTHORIZED: false** — pending final operator text sign-off.

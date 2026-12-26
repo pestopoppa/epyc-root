@@ -43,3 +43,9 @@ index 5167c037d..19d36dcb3 100644
 Patched in the fork. `pos_div` in `src/llama-kv-cells.h:694` adds `pos[i] - p_old`, matching the delta convention of `pos_add`. `set_input_k_shift` in `src/llama-kv-cache.cpp:2665–2685` copies the signed delta into the shift input without negating it, including on the fast path. The copy consumer at line 1069 also preserves the sign. Recheck the historical repro on clean upstream HEAD before filing.
 
 This conclusion comes from source inspection. The repro and results above are historical. Daniele’s final text sign-off is required before filing. Daniele should author the final external report under upstream’s contribution rules.
+
+## v14@3be46ad2a Internal Refresh Addendum (2026-12-26)
+
+- **Status:** internal staging refreshed post-v14 cutover (2026-12-26); champion build v14@3be46ad2a on MI210 gfx90a + EPYC Zen 5.
+- **AI-assisted disclosure (draft, operator sign-off required):** Analysis, drafting and measurements for this item were AI-assisted (Claude, Anthropic) under operator direction on v14@3be46ad2a. The human author reviewed, reproduced and takes responsibility for every claim before any external use. No text here is final.
+- **EXTERNAL_PUBLICATION_AUTHORIZED: false** — no external GitHub filing until final operator text sign-off (and human DCO sign-off where a PR is involved).

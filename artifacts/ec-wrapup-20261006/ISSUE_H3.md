@@ -55,3 +55,9 @@ index 781463e7d..fa34c84cb 100644
 Patched in the fork for the reported non-MLA case. `build_input_k_rot` still sizes the Hadamard matrix from the full head width (`src/llama-kv-cache.cpp:2575–2594`). With active K rotation and quantized K, `build_graph_shift` takes the full-head view when `n_embd_nope == 0` (lines 4100–4131). `build_rope_shift` still rotates only `n_rot` dimensions in RoPE before copying back. CPU `ggml_compute_forward_dup_to_q` still requires a contiguous destination and has an abort branch (`ggml/src/ggml-cpu/ops.cpp:591–682`). MLA with a nonzero offset still takes the narrow view. Recheck the original q8_0 case and scope any MLA report separately on clean upstream HEAD.
 
 This conclusion comes from source inspection. The repro and results above are historical. Daniele’s final text sign-off is required before filing. Daniele should author the final external report under upstream’s contribution rules.
+
+## v14@3be46ad2a Internal Refresh Addendum (2026-12-26)
+
+- **Status:** internal staging refreshed post-v14 cutover (2026-12-26); champion build v14@3be46ad2a on MI210 gfx90a + EPYC Zen 5.
+- **AI-assisted disclosure (draft, operator sign-off required):** Analysis, drafting and measurements for this item were AI-assisted (Claude, Anthropic) under operator direction on v14@3be46ad2a. The human author reviewed, reproduced and takes responsibility for every claim before any external use. No text here is final.
+- **EXTERNAL_PUBLICATION_AUTHORIZED: false** — no external GitHub filing until final operator text sign-off (and human DCO sign-off where a PR is involved).
