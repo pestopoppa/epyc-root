@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 150
+      "open": 152
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1017,8 +1017,8 @@
         "closed_7d": 21,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 9,
-        "intake_7d": 16,
+        "intake_48h": 11,
+        "intake_7d": 18,
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -1118,6 +1118,31 @@
         "recent_intakes": [
           {
             "date": "2026-12-26",
+            "id": "COLAB-JEPA-ESCALATION-SIGREG-DECADE-1",
+            "intakes": [
+              "intake-4757",
+              "intake-4755"
+            ],
+            "title": "[non-inference] Operator-approved (`2026-12-26T19:52Z`, <=0.25 CU / ~5 min L4) probe of the unte\u2026",
+            "ts": "2026-12-26T19:53:35+00:00",
+            "via": "handoffs(s5): file operator-approved COLAB-JEPA-ESCALATI",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-26",
+            "id": "COLAB-JEPA-PILOT-B-POWERED-N600-1",
+            "intakes": [
+              "intake-4785",
+              "intake-4758",
+              "intake-4754"
+            ],
+            "title": "[non-inference] Operator-approved (`2026-12-26T19:52Z`, <=1.0 CU / ~10-15 min Blackwell G4) powe\u2026",
+            "ts": "2026-12-26T19:53:35+00:00",
+            "via": "handoffs(s5): file operator-approved COLAB-JEPA-ESCALATI",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-26",
             "id": "COLAB-JEPA-ESCALATION-SIGREG-SWEEP-1",
             "intakes": [
               "intake-4757",
@@ -1146,28 +1171,6 @@
               "intake-4753"
             ],
             "title": "[non-inference] Run ~2-6 G4-h Colab JEPA Pilot A training a ~100M `LeJEPA/SIGReg` + `SALT` froze\u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "id": "COLAB-JEPA-PILOT-B-AUX-SFT-1",
-            "intakes": [
-              "intake-4753"
-            ],
-            "title": "[non-inference] Run +2-8 G4-h Colab JEPA Pilot B adding auxiliary cosine `LLM-JEPA` loss (`galil\u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "id": "COLAB-LOOP-ADAPTER-INCUMBENT-1",
-            "intakes": [
-              "intake-4723"
-            ],
-            "title": "[non-inference] Run ~4-10 G4-h Colab loop-adapter-on-frozen-incumbent pilot (`~250-300 MB` adapt\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
             "window_48h": true
@@ -3035,7 +3038,7 @@
         "intake_48h": 3,
         "intake_7d": 7,
         "open_followup_backed": 15,
-        "open_intake_backed": 5,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -3185,7 +3188,7 @@
       },
       "last_advanced": "2026-12-26",
       "needs_owner": 20,
-      "open": 19,
+      "open": 20,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3197,7 +3200,7 @@
       },
       "row_id": "EVL-10",
       "state": "active",
-      "total": 197
+      "total": 198
     },
     "model-evaluation-queue.md": {
       "archived_closed": 134,
@@ -3941,7 +3944,7 @@
         "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 24,
-        "open_intake_backed": 10,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -4114,7 +4117,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 34,
+      "open": 35,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4123,7 +4126,7 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 269
+      "total": 270
     },
     "speculative-decoding.md": {
       "archived_closed": 336,

@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T19:53:33Z",
-  "head_sha": "3ad1a90973ebb264bf0cf954feba8f28a80364e7",
+  "generated_at": "2026-12-26T19:57:45Z",
+  "head_sha": "8acf824e9be12caafc5bb6085127c69065395035",
   "inflow_summary": {
     "churn_48h": 199,
     "churn_7d": 420,
@@ -215,8 +215,8 @@
     "closed_7d": 311,
     "followup_48h": 29,
     "followup_7d": 90,
-    "intake_48h": 52,
-    "intake_7d": 119,
+    "intake_48h": 54,
+    "intake_7d": 121,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -684,12 +684,12 @@
       "blocked_by": [],
       "closed": 177,
       "closed_in_file": 38,
-      "dispatchable": 19,
+      "dispatchable": 20,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 2,
+        "dep_blocked": 3,
         "inference_gated": 7,
         "operator_gated": 11
       },
@@ -718,7 +718,7 @@
         "intake_48h": 3,
         "intake_7d": 7,
         "open_followup_backed": 15,
-        "open_intake_backed": 5,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -868,7 +868,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 20,
+      "open": 21,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -3414,8 +3414,8 @@
         "closed_7d": 21,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 9,
-        "intake_7d": 16,
+        "intake_48h": 11,
+        "intake_7d": 18,
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -3515,6 +3515,31 @@
         "recent_intakes": [
           {
             "date": "2026-12-26",
+            "id": "COLAB-JEPA-ESCALATION-SIGREG-DECADE-1",
+            "intakes": [
+              "intake-4757",
+              "intake-4755"
+            ],
+            "title": "[non-inference] Operator-approved (`2026-12-26T19:52Z`, <=0.25 CU / ~5 min L4) probe of the unte\u2026",
+            "ts": "2026-12-26T19:53:35+00:00",
+            "via": "handoffs(s5): file operator-approved COLAB-JEPA-ESCALATI",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-26",
+            "id": "COLAB-JEPA-PILOT-B-POWERED-N600-1",
+            "intakes": [
+              "intake-4785",
+              "intake-4758",
+              "intake-4754"
+            ],
+            "title": "[non-inference] Operator-approved (`2026-12-26T19:52Z`, <=1.0 CU / ~10-15 min Blackwell G4) powe\u2026",
+            "ts": "2026-12-26T19:53:35+00:00",
+            "via": "handoffs(s5): file operator-approved COLAB-JEPA-ESCALATI",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-26",
             "id": "COLAB-JEPA-ESCALATION-SIGREG-SWEEP-1",
             "intakes": [
               "intake-4757",
@@ -3543,28 +3568,6 @@
               "intake-4753"
             ],
             "title": "[non-inference] Run ~2-6 G4-h Colab JEPA Pilot A training a ~100M `LeJEPA/SIGReg` + `SALT` froze\u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "id": "COLAB-JEPA-PILOT-B-AUX-SFT-1",
-            "intakes": [
-              "intake-4753"
-            ],
-            "title": "[non-inference] Run +2-8 G4-h Colab JEPA Pilot B adding auxiliary cosine `LLM-JEPA` loss (`galil\u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "id": "COLAB-LOOP-ADAPTER-INCUMBENT-1",
-            "intakes": [
-              "intake-4723"
-            ],
-            "title": "[non-inference] Run ~4-10 G4-h Colab loop-adapter-on-frozen-incumbent pilot (`~250-300 MB` adapt\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
             "window_48h": true
@@ -4244,14 +4247,14 @@
       "blocked_by": [],
       "closed": 235,
       "closed_in_file": 50,
-      "dispatchable": 34,
+      "dispatchable": 35,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 10,
-        "operator_gated": 17
+        "operator_gated": 18
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -4278,7 +4281,7 @@
         "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 24,
-        "open_intake_backed": 10,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -4452,7 +4455,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 34,
+      "open": 35,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
