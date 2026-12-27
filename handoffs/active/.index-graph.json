@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T14:57:01Z",
-  "head_sha": "f24428254e1b6a97ec24cc796e377ae7b619c460",
+  "generated_at": "2026-12-27T14:57:46Z",
+  "head_sha": "851e7918f29c82d3c8bca203587225289f1a0f2b",
   "inflow_summary": {
     "churn_48h": 103,
     "churn_7d": 435,
@@ -1852,18 +1852,18 @@
       "track": "yarn context extension research"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 399,
-      "closed_in_file": 63,
-      "dispatchable": 16,
+      "closed": 400,
+      "closed_in_file": 64,
+      "dispatchable": 15,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 13,
         "operator_gated": 1
@@ -1892,7 +1892,7 @@
         "followup_7d": 11,
         "intake_48h": 5,
         "intake_7d": 6,
-        "open_followup_backed": 12,
+        "open_followup_backed": 11,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -2083,7 +2083,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 16,
+      "open": 15,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
