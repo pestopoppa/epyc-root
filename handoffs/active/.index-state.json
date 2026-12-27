@@ -220,12 +220,12 @@
       "closed_in_file": 74,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -234,7 +234,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -304,7 +304,7 @@
             "kind": "ticked",
             "sha": "60d6f22c763563861201823a0a4c413446de53af",
             "text": "[inference] Prototype a register-resident FP16 MFMA dequantization variant for EXL3/MXFP4 on MI2\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2110,8 +2110,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 399,
-      "closed_in_file": 119,
+      "closed": 400,
+      "closed_in_file": 120,
       "guarded": 0,
       "inflow": {
         "churn_48h": 12,
@@ -2329,11 +2329,11 @@
         "evidence": null
       },
       "refused": {
-        "459": "dep"
+        "460": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 458
+      "total": 459
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
@@ -3438,12 +3438,12 @@
       "closed_in_file": 9,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 3,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 3,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3452,7 +3452,7 @@
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 1,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 5,
@@ -3495,7 +3495,7 @@
             "kind": "ticked",
             "sha": "139c9a6a11feb2ac6d547e0be549225739056023",
             "text": "(2) Per-role capacity curve \u2014 tok/s = f(np, context_depth) per role x shape. [inference]",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3504,7 +3504,7 @@
             "kind": "ticked",
             "sha": "139c9a6a11feb2ac6d547e0be549225739056023",
             "text": "[inference] Fit per role x shape. Retain the raw measured points as attestation _(2026-12-24 tri\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -4141,12 +4141,12 @@
       "closed_in_file": 86,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 4,
         "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4155,7 +4155,7 @@
           "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 4,
         "closed_7d": 22,
         "followup_48h": 3,
         "followup_7d": 3,
@@ -4207,7 +4207,7 @@
             "kind": "ticked",
             "sha": "f01be0a1cec78dc2626b039881e213c1dbd41ea2",
             "text": "[inference] Audit pinned amd/AMD-PACE STeP code and license, build an isolated EPYC+MI210 FFN-pr\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -4216,7 +4216,7 @@
             "kind": "ticked",
             "sha": "f69891ccaf515df39f5899a8e6485c718131112b",
             "text": "[inference] Run an offline Qwen4/DS41F router-union replay (`LuckySpec`, `intake-4184`) comparin\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",

@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T02:40:41Z",
-  "head_sha": "eeca1ef609d16ec4a353ffc50079c88588be14dc",
+  "generated_at": "2026-12-27T03:14:41Z",
+  "head_sha": "b19da5ee2001ae41023f0784e5dffe73b46ea96f",
   "inflow_summary": {
-    "churn_48h": 155,
+    "churn_48h": 150,
     "churn_7d": 425,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 14,
-      "ticked": 141,
+      "ticked": 136,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 315,
       "transferred_folded": 0
     },
-    "closed_48h": 141,
+    "closed_48h": 136,
     "closed_7d": 315,
     "followup_48h": 29,
     "followup_7d": 90,
@@ -1232,12 +1232,12 @@
       "handoff": "numa-placement-and-contention.md",
       "id": "INF-45",
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 3,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 3,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1246,7 +1246,7 @@
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 1,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 5,
@@ -1289,7 +1289,7 @@
             "kind": "ticked",
             "sha": "139c9a6a11feb2ac6d547e0be549225739056023",
             "text": "(2) Per-role capacity curve \u2014 tok/s = f(np, context_depth) per role x shape. [inference]",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1298,7 +1298,7 @@
             "kind": "ticked",
             "sha": "139c9a6a11feb2ac6d547e0be549225739056023",
             "text": "[inference] Fit per role x shape. Retain the raw measured points as attestation _(2026-12-24 tri\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -1431,12 +1431,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 4,
         "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1445,7 +1445,7 @@
           "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 4,
         "closed_7d": 22,
         "followup_48h": 3,
         "followup_7d": 3,
@@ -1497,7 +1497,7 @@
             "kind": "ticked",
             "sha": "f01be0a1cec78dc2626b039881e213c1dbd41ea2",
             "text": "[inference] Audit pinned amd/AMD-PACE STeP code and license, build an isolated EPYC+MI210 FFN-pr\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1506,7 +1506,7 @@
             "kind": "ticked",
             "sha": "f69891ccaf515df39f5899a8e6485c718131112b",
             "text": "[inference] Run an offline Qwen4/DS41F router-union replay (`LuckySpec`, `intake-4184`) comparin\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2909,12 +2909,12 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2923,7 +2923,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2993,7 +2993,7 @@
             "kind": "ticked",
             "sha": "60d6f22c763563861201823a0a4c413446de53af",
             "text": "[inference] Prototype a register-resident FP16 MFMA dequantization variant for EXL3/MXFP4 on MI2\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -5310,8 +5310,8 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 399,
-      "closed_in_file": 119,
+      "closed": 400,
+      "closed_in_file": 120,
       "dispatchable": 58,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
