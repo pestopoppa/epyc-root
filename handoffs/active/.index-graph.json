@@ -194,24 +194,24 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T14:37:37Z",
-  "head_sha": "e834fdb88c93c7e46901caba4954fac9f3f2a97e",
+  "generated_at": "2026-12-27T14:46:10Z",
+  "head_sha": "10b7e60631d87a208084f18a2261ead67aba50ce",
   "inflow_summary": {
     "churn_48h": 102,
-    "churn_7d": 433,
+    "churn_7d": 434,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 12,
-      "ticked": 90,
+      "removed_declined": 13,
+      "ticked": 89,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 110,
+      "removed_declined": 111,
       "ticked": 323,
       "transferred_folded": 0
     },
-    "closed_48h": 90,
+    "closed_48h": 89,
     "closed_7d": 323,
     "followup_48h": 28,
     "followup_7d": 91,
@@ -678,7 +678,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -697,17 +697,17 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 13,
+        "churn_48h": 7,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 2,
           "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 3,
           "ticked": 11,
           "transferred_folded": 0
         },
@@ -720,6 +720,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "MEM-TMEM-SUPERSESSION-AND-CONFIDENCE-1",
+            "kind": "removed_declined",
+            "sha": "fb8f89a30167dcc05e3dc02f26ab5b1e1cbc266c",
+            "text": "[non-inference] Implement offline `T-MEM` scoped semantic-slot supersession in `orchestration/re\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -781,15 +790,6 @@
             "kind": "ticked",
             "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
             "text": "[non-inference] Expose a read-only SQL/FTS5 threads.query handle over raw event logs inside epyc\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "EVAL-TRACEBENCH-MORAINE-AND-WORKSTREAM-GRAPH-1",
-            "kind": "ticked",
-            "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
-            "text": "[non-inference] Add TraceBench closed-loop fork/arrival serving replay and SLO goodput accountin\u2026",
             "window_48h": false
           }
         ],
@@ -868,7 +868,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-27",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
       "open": 21,
       "priority": 0.3214,
@@ -2489,12 +2489,12 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2503,7 +2503,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -2555,7 +2555,7 @@
             "kind": "ticked",
             "sha": "cf39855020488eb6a18ae2b3f0e55667209fe3d6",
             "text": "[inference] Run an isolated EPYC 9655 CPU benchmark of Pokka 1.0 (421M Q8 Rust CPU-SIMD multilin\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
