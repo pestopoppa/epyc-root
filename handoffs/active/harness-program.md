@@ -1079,6 +1079,7 @@ Historical notes for HARNESS-EXPLICIT-GIVEUP-TOOL-1:
 
 - [ ] **V141-UFH14-A7-GENCKPT**: [inference] Forward-port the isolated gen-checkpoint candidate at `28b4bb2f4` and compare against upstream `--checkpoint-after-gen`.
       · done when: the isolated A/B records continuation correctness and checkpoint and resume costs on matched inputs.
+      · 2026-12-27 pre-staged (S2, offline CPU build+unit tests PASS, box remains [ ] pending live Cool-48T/server bench): `fork/experimental/v14.1-ufh14-a7-genckpt-20261227@8a62144d1` (forward-port of `28b4bb2f4` onto `v14@3be46ad2a`, 0 GPU libs across `test-kpf-gen-boundary-ckpt` & `llama-server`; templated sorted-insert in `server-gen-ckpt.h` supporting v14 plain-value checkpoints w/ `pinned` guard; zero CLI clash w/ `--checkpoint-after-gen`; `test-kpf-gen-boundary-ckpt` `ALL 5 SUITES PASSED`, `llama-server` built cleanly).
 - [ ] **V141-THINKINGLESS-Q4KM-8070-SMOKE**: [inference] After v14 cutover, smoke-test Thinkingless LoRA on `:8070` with `Qwen4-35B-A3B-Q4_K_M`. Use `EIR@e52d91be1` as the Q8_0 reference.
       · done when: the smoke proves the requested adapter reaches the backend, checks output with the adapter off and on, and records the toggle disposition.
 

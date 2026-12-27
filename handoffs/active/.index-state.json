@@ -1746,12 +1746,12 @@
       "closed_in_file": 79,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1760,7 +1760,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 15,
         "followup_48h": 2,
         "followup_7d": 3,
@@ -1830,7 +1830,7 @@
             "kind": "ticked",
             "sha": "bbe1427d546dc6ccf5d9c713ecbddfcee9a00890",
             "text": "[non-inference] D10: AutoKernel remaining structure (controller, evaluator, execution, schemas, \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",

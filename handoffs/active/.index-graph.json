@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T16:15:37Z",
-  "head_sha": "476ece67b16cfc6bb3cd92075a432c8dc8fdc263",
+  "generated_at": "2026-12-27T16:31:10Z",
+  "head_sha": "6baf6c287ebd073610677fd28b1b28e5101ab692",
   "inflow_summary": {
-    "churn_48h": 103,
+    "churn_48h": 102,
     "churn_7d": 439,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 13,
-      "ticked": 90,
+      "ticked": 89,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 328,
       "transferred_folded": 0
     },
-    "closed_48h": 90,
+    "closed_48h": 89,
     "closed_7d": 328,
     "followup_48h": 28,
     "followup_7d": 91,
@@ -4642,12 +4642,12 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4656,7 +4656,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 15,
         "followup_48h": 2,
         "followup_7d": 3,
@@ -4726,7 +4726,7 @@
             "kind": "ticked",
             "sha": "bbe1427d546dc6ccf5d9c713ecbddfcee9a00890",
             "text": "[non-inference] D10: AutoKernel remaining structure (controller, evaluator, execution, schemas, \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
