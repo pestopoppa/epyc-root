@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 100
+      "open": 98
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -220,12 +220,12 @@
       "closed_in_file": 74,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 4,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -234,11 +234,11 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 4,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 6,
+        "intake_48h": 2,
         "intake_7d": 8,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
@@ -286,7 +286,7 @@
             "kind": "ticked",
             "sha": "05705b48593e3b3413d94203605424167d10d2b7",
             "text": "[inference] Prototype HyperHadamard compile-time commutative FWHT butterfly reordering (intake-4\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -295,7 +295,7 @@
             "kind": "ticked",
             "sha": "62d90220911bcee2a86b0dc07e1ec7bef5f02885",
             "text": "[non-inference] Harden the AutoKernel correctness and keep-gate harness using NoCompiler's contr\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -353,7 +353,7 @@
             "title": "[inference] Execute a clean-room adaptation of nocompiler-dev/NoCompiler (Apache-2.0, intake-455\u2026",
             "ts": "2026-12-25T12:33:23+00:00",
             "via": "docs+handoffs(s5): add UFH-ANDROID-INTRANET-APK-1, AK-IS",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -366,7 +366,7 @@
             "title": "[non-inference] Harden the AutoKernel correctness and keep-gate harness using NoCompiler's contr\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -377,7 +377,7 @@
             "title": "[inference] Prototype HyperHadamard compile-time commutative FWHT butterfly reordering (intake-4\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -996,11 +996,11 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 34,
+      "closed": 36,
       "guarded": 0,
       "inflow": {
         "churn_48h": 13,
-        "churn_7d": 26,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -1010,17 +1010,17 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 24,
+          "ticked": 23,
           "transferred_folded": 0
         },
         "closed_48h": 11,
-        "closed_7d": 24,
+        "closed_7d": 23,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 14,
+        "intake_48h": 11,
         "intake_7d": 21,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -1181,7 +1181,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 5,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1447,7 +1447,7 @@
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 0,
         "open_intake_backed": 2,
@@ -1558,7 +1558,7 @@
             "title": "[inference] Run a bounded EPYC 9655 NPS4 measurement (strictly within 48T Nodes 2+3 cooling enve\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -1592,12 +1592,12 @@
       "closed_in_file": 132,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1606,11 +1606,11 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 1,
         "open_intake_backed": 2,
@@ -1640,7 +1640,7 @@
             "kind": "ticked",
             "sha": "2f6d3f8ba0eb87491941aad9a62f2bd9634da4e0",
             "text": "[inference] Run a paired DeepSeek-V4.1-Flash hybrid ABBA (48T Nodes 2+3 + 2x MI210) testing Stra\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1699,7 +1699,7 @@
             "title": "[inference] Run a paired DeepSeek-V4.1-Flash hybrid ABBA (48T Nodes 2+3 + 2x MI210) testing Stra\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -1923,12 +1923,12 @@
       "closed_in_file": 62,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1937,11 +1937,11 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 5,
         "open_followup_backed": 12,
         "open_intake_backed": 3,
@@ -1989,7 +1989,7 @@
             "kind": "ticked",
             "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
             "text": "[non-inference] Add an item-level 2PL IRT latent capability index with non-monotone and leave-on\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2054,7 +2054,7 @@
             "title": "[non-inference] Add an item-level 2PL IRT latent capability index with non-monotone and leave-on\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-23",
@@ -2115,29 +2115,38 @@
       "closed_in_file": 122,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 31,
+        "churn_48h": 10,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 27,
+          "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 27,
-        "followup_48h": 3,
+        "closed_48h": 10,
+        "closed_7d": 28,
+        "followup_48h": 2,
         "followup_7d": 7,
-        "intake_48h": 6,
+        "intake_48h": 3,
         "intake_7d": 13,
         "open_followup_backed": 45,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "UFH-ANDROID-INTRANET-APK-1",
+            "kind": "ticked",
+            "sha": "af8ddf3d50890da2504a89423a05b5b5ef0a8314",
+            "text": "[non-inference] Build a minimal, sideloadable Android APK for Daniele's phone over the local int\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -2200,15 +2209,6 @@
             "sha": "34d588342cc6461373dabc79b484944738190f91",
             "text": "REPL-EMB-R1 - retrain irt_scorer / build_irt_prompt_embeddings on EG2@256. [inference] Ridge fro\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "34d588342cc6461373dabc79b484944738190f91",
-            "text": "REPL-EMB-R2 - rebuild the soft-label router dataset and retrain via train_graph_router. [inferen\u2026",
-            "window_48h": true
           }
         ],
         "recent_followups": [
@@ -2237,7 +2237,7 @@
             "title": "[non-inference] Build a minimal, sideloadable Android APK for Daniele's phone over the local int\u2026",
             "ts": "2026-12-25T12:33:23+00:00",
             "via": "docs+handoffs(s5): add UFH-ANDROID-INTRANET-APK-1, AK-IS",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -2304,7 +2304,7 @@
             "title": "[non-inference] Specify and unit-test an allowlisted declarative A2UI SSE event contract with ho\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2317,7 +2317,7 @@
             "title": "[non-inference] Add a field-weighted BM25 tool selector and durable in-flight REPL program suspe\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2571,12 +2571,12 @@
       "closed_in_file": 2,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2585,11 +2585,11 @@
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 1,
         "open_intake_backed": 1,
@@ -2601,7 +2601,7 @@
             "kind": "ticked",
             "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
             "text": "[non-inference] Prototype DecKER's masked-relation planning plus calibrated top-score/margin hyb\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2617,7 +2617,7 @@
             "title": "[non-inference] Prototype DecKER's masked-relation planning plus calibrated top-score/margin hyb\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2659,7 +2659,7 @@
         "closed_7d": 5,
         "followup_48h": 3,
         "followup_7d": 4,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 12,
         "open_intake_backed": 6,
@@ -2810,7 +2810,7 @@
             "title": "[inference] Run a bounded rocprofv3 HBM2e/L2 bank-conflict screen evaluating llama.cpp PR #35769\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2833,11 +2833,11 @@
       "closed_in_file": 46,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 4,
           "transferred_folded": 0
         },
@@ -2899,7 +2899,7 @@
             "kind": "removed_declined",
             "sha": "e7655759383fc5b2d96445557afeb7aea4c2ce75",
             "text": "DS-F1 \u2014 KVCOMM feasibility fork [inference]: after [attention-matching-kv-compaction.md](long-co\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3022,12 +3022,12 @@
       "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 6,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3036,11 +3036,11 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 5,
         "closed_7d": 11,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 5,
+        "intake_48h": 3,
         "intake_7d": 9,
         "open_followup_backed": 15,
         "open_intake_backed": 7,
@@ -3106,7 +3106,7 @@
             "kind": "ticked",
             "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
             "text": "[non-inference] Expose a read-only SQL/FTS5 threads.query handle over raw event logs inside epyc\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3115,7 +3115,7 @@
             "kind": "ticked",
             "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
             "text": "[non-inference] Add TraceBench closed-loop fork/arrival serving replay and SLO goodput accountin\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3176,7 +3176,7 @@
             "title": "[non-inference] Expose a read-only SQL/FTS5 threads.query handle over raw event logs inside epyc\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3189,7 +3189,7 @@
             "title": "[non-inference] Add TraceBench closed-loop fork/arrival serving replay and SLO goodput accountin\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -3216,12 +3216,12 @@
       "closed_in_file": 61,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3230,11 +3230,11 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 7,
-        "intake_48h": 5,
+        "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 1,
         "open_intake_backed": 6,
@@ -3282,7 +3282,7 @@
             "kind": "ticked",
             "sha": "e7655759383fc5b2d96445557afeb7aea4c2ce75",
             "text": "[inference] Phase 3: full delta-mem GGML op + cross-session persistent bank (gated on Phase 2)",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3381,7 +3381,7 @@
             "title": "[inference] Evaluate the 72 KB Apache-2.0 Qwen4-35B-A3B Thinkingless rank-1 GGUF LoRA (--lora-sc\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3392,7 +3392,7 @@
             "title": "[inference] Evaluate released Nested-MoE intact-expert prefix checkpoints for Qwen4-35B-A3B, Qwe\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3404,7 +3404,7 @@
             "title": "[inference] Execute a scoped 3-way low-effort frontdoor benchmark comparing Mistral-5-Nano MXFP4\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3417,7 +3417,7 @@
             "title": "[inference] Port and build upstream llama.cpp PR #32765 (rectangular GDN states [S_k, S_v, H_v, \u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -3440,11 +3440,11 @@
       "closed_in_file": 9,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 1,
           "ticked": 0,
           "transferred_folded": 0
         },
@@ -3479,7 +3479,7 @@
             "kind": "removed_declined",
             "sha": "416ef7a048936f828bf95b2d481e7a69709b0390",
             "text": "[inference] [decision-grade] Sweep CPU NUMA placement topologies (`96T --interleave=all` vs `96T\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3617,12 +3617,12 @@
       "closed_in_file": 79,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3631,11 +3631,11 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 15,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 6,
+        "intake_48h": 4,
         "intake_7d": 9,
         "open_followup_backed": 4,
         "open_intake_backed": 4,
@@ -3674,7 +3674,7 @@
             "kind": "ticked",
             "sha": "62d90220911bcee2a86b0dc07e1ec7bef5f02885",
             "text": "[non-inference] Adopt copy-preserving binary GGUF LoRA merging (merge-gguf frozen-scale SR vs SR\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3788,7 +3788,7 @@
             "title": "[inference] Port FITQ 2.0's ~150-line Apache-2.0 C99 LUT-free 32-bit integer trellis decoder plu\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -3812,7 +3812,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3822,11 +3822,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3869,15 +3869,6 @@
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "[inference] Run one bounded diagnostic on the 48-row A1 slice with the incumbent A1 reviewer: ar\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-20",
-            "dest": null,
-            "id": "ORCH-KSTAR-DIVERSITY-TELEMETRY-1",
-            "kind": "ticked",
-            "sha": "17b5fcc830a3b9d7f32983822dec379a8410f043",
-            "text": "[non-inference] Implement offline label-free K* effective-channel diversity telemetry (N* = exp(\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3913,12 +3904,12 @@
       "closed_in_file": 51,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
+        "churn_48h": 10,
         "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3927,11 +3918,11 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
+        "closed_48h": 10,
         "closed_7d": 21,
         "followup_48h": 2,
         "followup_7d": 4,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 24,
         "open_intake_backed": 10,
@@ -4069,7 +4060,7 @@
             "title": "[non-inference] Enforce Swarms4Sci's discriminating-test verification gate (intake-4599) on proa\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -4126,12 +4117,12 @@
       "closed_in_file": 87,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4140,11 +4131,11 @@
           "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 23,
         "followup_48h": 3,
         "followup_7d": 3,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 9,
         "open_followup_backed": 3,
         "open_intake_backed": 1,
@@ -4174,7 +4165,7 @@
             "kind": "ticked",
             "sha": "62d90220911bcee2a86b0dc07e1ec7bef5f02885",
             "text": "[non-inference] Author and unit-test a zero-extra-KV shared sparse-KV + selected-index drafter o\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -4284,7 +4275,7 @@
             "title": "[inference] Implement FuseSpec's zero-training online latency-calibrated EMA draft-budget contro\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -4296,7 +4287,7 @@
             "title": "[non-inference] Author and unit-test a zero-extra-KV shared sparse-KV + selected-index drafter o\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -4331,12 +4322,12 @@
       "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4345,11 +4336,11 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
-        "intake_48h": 3,
+        "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 21,
         "open_intake_backed": 8,
@@ -4406,7 +4397,7 @@
             "kind": "ticked",
             "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
             "text": "[non-inference] Adopt FlashCUA's Apache-2.0 Real-time Interaction Language (RIL) compact <10-tok\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -4479,7 +4470,7 @@
             "title": "[non-inference] Adopt FlashCUA's Apache-2.0 Real-time Interaction Language (RIL) compact <10-tok\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -4490,7 +4481,7 @@
             "title": "[inference] Run an isolated EPYC 9655 CPU benchmark of Pokka 1.0 (421M Q8 Rust CPU-SIMD multilin\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-23",
