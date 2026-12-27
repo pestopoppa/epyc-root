@@ -999,12 +999,12 @@
       "closed": 33,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
+        "churn_48h": 13,
         "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 13,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1013,7 +1013,7 @@
           "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
+        "closed_48h": 11,
         "closed_7d": 23,
         "followup_48h": 2,
         "followup_7d": 2,
@@ -1591,12 +1591,12 @@
       "closed_in_file": 132,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
+        "churn_48h": 9,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1605,7 +1605,7 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
+        "closed_48h": 9,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2114,12 +2114,12 @@
       "closed_in_file": 119,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2128,7 +2128,7 @@
           "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
+        "closed_48h": 12,
         "closed_7d": 26,
         "followup_48h": 3,
         "followup_7d": 7,
@@ -2343,7 +2343,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 19,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2353,11 +2353,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 15,
+        "closed_7d": 16,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 3,
@@ -2365,6 +2365,15 @@
         "open_followup_backed": 12,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-SUBCUBER-GFX90A-FP16-PREFILL-1",
+            "kind": "ticked",
+            "sha": "dda05bae02a3e22b7438a453e47a38e67c756ac9",
+            "text": "[inference] Triggered by `COLAB-RL-PACKING-AND-NPO-METRICS-1` GO (`EIR@50a37cb1c`: `microsoft/su\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2399,7 +2408,7 @@
             "kind": "ticked",
             "sha": "cfb38fc5785912e1ff42b843345bbe9717b559d7",
             "text": "[inference] When next touching `ggml-cuda/topk-moe.cu:201-204` on the experimental v14 branch, p\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2426,15 +2435,6 @@
             "kind": "ticked",
             "sha": "397ff9a60900b8a8b4e63cbfbe9b5104a410c130",
             "text": "[inference] On the experimental v14 branch, (1) implement and unit-test a bitwise E4M3FN decode/\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "HIP-FA-SPLITKV-MERGE-AND-LAYOUT-1",
-            "kind": "removed_declined",
-            "sha": "8025f5f6d471d1d8012f2a404b0dce8d1bec4f9c",
-            "text": "[inference] After inspecting ROCm `vllm` `csrc/rocm` RDNA attention source directly (`vllm#67445\u2026",
             "window_48h": false
           }
         ],
@@ -2547,7 +2547,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-27",
       "open": 14,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -4141,12 +4141,12 @@
       "closed_in_file": 86,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
+        "churn_48h": 14,
         "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4155,7 +4155,7 @@
           "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
+        "closed_48h": 14,
         "closed_7d": 22,
         "followup_48h": 3,
         "followup_7d": 3,
