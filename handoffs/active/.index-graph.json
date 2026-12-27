@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T16:31:10Z",
-  "head_sha": "6baf6c287ebd073610677fd28b1b28e5101ab692",
+  "generated_at": "2026-12-27T17:23:10Z",
+  "head_sha": "3b0a3c8f302cec2ddb2cc5dbd62ce4fabc88311e",
   "inflow_summary": {
-    "churn_48h": 102,
+    "churn_48h": 99,
     "churn_7d": 439,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 13,
-      "ticked": 89,
+      "ticked": 86,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 328,
       "transferred_folded": 0
     },
-    "closed_48h": 89,
+    "closed_48h": 86,
     "closed_7d": 328,
     "followup_48h": 28,
     "followup_7d": 91,
@@ -682,14 +682,14 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 179,
-      "closed_in_file": 40,
-      "dispatchable": 19,
+      "closed": 180,
+      "closed_in_file": 41,
+      "dispatchable": 18,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 3,
+        "dep_blocked": 2,
         "inference_gated": 7,
         "operator_gated": 10
       },
@@ -718,7 +718,7 @@
         "intake_48h": 3,
         "intake_7d": 9,
         "open_followup_backed": 15,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -870,7 +870,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 20,
+      "open": 19,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -1430,12 +1430,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1444,7 +1444,7 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 24,
         "followup_48h": 3,
         "followup_7d": 3,
@@ -1478,7 +1478,7 @@
             "kind": "ticked",
             "sha": "8240a97673c51344b85c6413de407e2661494603",
             "text": "[inference] Implement FuseSpec's zero-training online latency-calibrated EMA draft-budget contro\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2489,12 +2489,12 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2503,7 +2503,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -2528,7 +2528,7 @@
             "kind": "ticked",
             "sha": "e717090a79603baf8f7fa8e77a5cc45edadd25cf",
             "text": "CS-22.L1 \u2014 end-of-speech to STT-final latency with WER per streaming setting, measured with a fo\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -4642,12 +4642,12 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4656,7 +4656,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 15,
         "followup_48h": 2,
         "followup_7d": 3,
@@ -4717,7 +4717,7 @@
             "kind": "ticked",
             "sha": "099a64c5ff048722220138bda93ff9594dbb6e2c",
             "text": "[non-inference] K4: AutoKernel regrowth guard and CI repair (operator decision 2026-10-24) [C2-0\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -5307,15 +5307,15 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 402,
-      "closed_in_file": 122,
-      "dispatchable": 57,
+      "closed": 403,
+      "closed_in_file": 123,
+      "dispatchable": 56,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
-        "inference_gated": 26,
+        "inference_gated": 25,
         "operator_gated": 25
       },
       "guarded": 0,
@@ -5342,7 +5342,7 @@
         "followup_7d": 7,
         "intake_48h": 3,
         "intake_7d": 13,
-        "open_followup_backed": 45,
+        "open_followup_backed": 44,
         "open_intake_backed": 13,
         "recent_churns": [
           {
@@ -5530,7 +5530,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 58,
+      "open": 57,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

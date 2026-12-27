@@ -28,13 +28,13 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 150
+      "open": 149
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 61
+      "open": 60
     }
   },
   "duplicates": {},
@@ -1746,12 +1746,12 @@
       "closed_in_file": 79,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1760,7 +1760,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 15,
         "followup_48h": 2,
         "followup_7d": 3,
@@ -1821,7 +1821,7 @@
             "kind": "ticked",
             "sha": "099a64c5ff048722220138bda93ff9594dbb6e2c",
             "text": "[non-inference] K4: AutoKernel regrowth guard and CI repair (operator decision 2026-10-24) [C2-0\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2111,8 +2111,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 402,
-      "closed_in_file": 122,
+      "closed": 403,
+      "closed_in_file": 123,
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
@@ -2135,7 +2135,7 @@
         "followup_7d": 7,
         "intake_48h": 3,
         "intake_7d": 13,
-        "open_followup_backed": 45,
+        "open_followup_backed": 44,
         "open_intake_backed": 13,
         "recent_churns": [
           {
@@ -2322,7 +2322,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 57,
+      "open": 56,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3018,8 +3018,8 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 179,
-      "closed_in_file": 40,
+      "closed": 180,
+      "closed_in_file": 41,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -3043,7 +3043,7 @@
         "intake_48h": 3,
         "intake_7d": 9,
         "open_followup_backed": 15,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -3195,7 +3195,7 @@
       },
       "last_advanced": "2026-12-27",
       "needs_owner": 19,
-      "open": 19,
+      "open": 18,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4126,12 +4126,12 @@
       "closed_in_file": 88,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4140,7 +4140,7 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 24,
         "followup_48h": 3,
         "followup_7d": 3,
@@ -4174,7 +4174,7 @@
             "kind": "ticked",
             "sha": "8240a97673c51344b85c6413de407e2661494603",
             "text": "[inference] Implement FuseSpec's zero-training online latency-calibrated EMA draft-budget contro\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -4331,12 +4331,12 @@
       "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4345,7 +4345,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -4370,7 +4370,7 @@
             "kind": "ticked",
             "sha": "e717090a79603baf8f7fa8e77a5cc45edadd25cf",
             "text": "CS-22.L1 \u2014 end-of-speech to STT-final latency with WER per streaming setting, measured with a fo\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
