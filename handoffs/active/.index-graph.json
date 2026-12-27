@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T14:32:30Z",
-  "head_sha": "7ae3bc8180dfe8cd9099a0ddf3cc861d14d782ab",
+  "generated_at": "2026-12-27T14:37:37Z",
+  "head_sha": "e834fdb88c93c7e46901caba4954fac9f3f2a97e",
   "inflow_summary": {
-    "churn_48h": 101,
-    "churn_7d": 432,
+    "churn_48h": 102,
+    "churn_7d": 433,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 12,
-      "ticked": 89,
+      "ticked": 90,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 110,
-      "ticked": 322,
+      "ticked": 323,
       "transferred_folded": 0
     },
-    "closed_48h": 89,
-    "closed_7d": 322,
+    "closed_48h": 90,
+    "closed_7d": 323,
     "followup_48h": 28,
     "followup_7d": 91,
     "intake_48h": 43,
@@ -677,18 +677,18 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 177,
-      "closed_in_file": 38,
-      "dispatchable": 21,
+      "closed": 178,
+      "closed_in_file": 39,
+      "dispatchable": 20,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 3,
         "inference_gated": 7,
         "operator_gated": 11
@@ -718,7 +718,7 @@
         "intake_48h": 3,
         "intake_7d": 9,
         "open_followup_backed": 15,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -870,7 +870,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 22,
+      "open": 21,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -4236,7 +4236,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -4255,22 +4255,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 24,
+        "churn_48h": 11,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 21,
+        "closed_48h": 11,
+        "closed_7d": 22,
         "followup_48h": 3,
         "followup_7d": 5,
         "intake_48h": 1,
@@ -4278,6 +4278,15 @@
         "open_followup_backed": 24,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-DM-LORA-V4-T4-HOLDOUT-PROMOTE-1",
+            "kind": "ticked",
+            "sha": "e834fdb88c93c7e46901caba4954fac9f3f2a97e",
+            "text": "[inference] Run clean head-to-head `:8198` `KnowLine-4B-Gen5.5` DM-LoRA `v4` (`KnowLine-4B-Gen5.\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -4339,15 +4348,6 @@
             "kind": "ticked",
             "sha": "1cd0bdda1258c790b444933c6156f39f7f4ed51c",
             "text": "[operator-decision] EPD-1b \u2014 **(operator-gated, live store)** backfill historical labels: `UPDAT\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "34d588342cc6461373dabc79b484944738190f91",
-            "text": "TD-30c \u2014 embedder-based excerpt option for the judge (operator suggestion, 2026-10-04). [inferen\u2026",
             "window_48h": true
           }
         ],
@@ -4458,7 +4458,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-27",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
       "open": 34,
       "priority": 0.5714,

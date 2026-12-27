@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 153
+      "open": 152
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -3018,8 +3018,8 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 177,
-      "closed_in_file": 38,
+      "closed": 178,
+      "closed_in_file": 39,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -3043,7 +3043,7 @@
         "intake_48h": 3,
         "intake_7d": 9,
         "open_followup_backed": 15,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -3195,7 +3195,7 @@
       },
       "last_advanced": "2026-12-26",
       "needs_owner": 20,
-      "open": 21,
+      "open": 20,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3904,22 +3904,22 @@
       "closed_in_file": 52,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 24,
+        "churn_48h": 11,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 21,
+        "closed_48h": 11,
+        "closed_7d": 22,
         "followup_48h": 3,
         "followup_7d": 5,
         "intake_48h": 1,
@@ -3927,6 +3927,15 @@
         "open_followup_backed": 24,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-DM-LORA-V4-T4-HOLDOUT-PROMOTE-1",
+            "kind": "ticked",
+            "sha": "e834fdb88c93c7e46901caba4954fac9f3f2a97e",
+            "text": "[inference] Run clean head-to-head `:8198` `KnowLine-4B-Gen5.5` DM-LoRA `v4` (`KnowLine-4B-Gen5.\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -3988,15 +3997,6 @@
             "kind": "ticked",
             "sha": "1cd0bdda1258c790b444933c6156f39f7f4ed51c",
             "text": "[operator-decision] EPD-1b \u2014 **(operator-gated, live store)** backfill historical labels: `UPDAT\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "34d588342cc6461373dabc79b484944738190f91",
-            "text": "TD-30c \u2014 embedder-based excerpt option for the judge (operator suggestion, 2026-10-04). [inferen\u2026",
             "window_48h": true
           }
         ],
@@ -4107,7 +4107,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-27",
       "open": 34,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
