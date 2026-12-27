@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T20:44:00Z",
-  "head_sha": "1263bafde0f9210f1b919c973ed67c05844297a0",
+  "generated_at": "2026-12-27T20:51:24Z",
+  "head_sha": "740105d24a52859b64ed3aa1ad93f5ff26745286",
   "inflow_summary": {
-    "churn_48h": 95,
-    "churn_7d": 463,
+    "churn_48h": 96,
+    "churn_7d": 464,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 7,
-      "ticked": 88,
+      "ticked": 89,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 352,
+      "ticked": 353,
       "transferred_folded": 0
     },
-    "closed_48h": 88,
-    "closed_7d": 352,
+    "closed_48h": 89,
+    "closed_7d": 353,
     "followup_48h": 27,
     "followup_7d": 91,
     "intake_48h": 46,
@@ -1864,22 +1864,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 32,
+        "churn_48h": 14,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 28,
+          "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 28,
+        "closed_48h": 14,
+        "closed_7d": 29,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
@@ -1887,6 +1887,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-MOE-TOPR",
+            "kind": "ticked",
+            "sha": "740105d24a52859b64ed3aa1ad93f5ff26745286",
+            "text": "[inference] Fold MoE top-r correction from `experimental/cpu-lane-moe-topr-kld-probe-20261206@e6\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -1948,15 +1957,6 @@
             "kind": "ticked",
             "sha": "e88400ac0521fccac14ad717accffa3df212e853",
             "text": "[inference] Forward-port the KPF checkpoint and rollback correctness series at `6d5698f0d`, `160\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-CH18B-FOLD",
-            "kind": "ticked",
-            "sha": "36d9c3effeeb28671b2a5ecbbc4047c999a1f341",
-            "text": "[inference] Fold SWA prompt reuse from `s2-v14-ch18b-swa-reuse-20261225@f8a8d0b0f` using `ch18b_\u2026",
             "window_48h": true
           }
         ],
@@ -4246,20 +4246,20 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 238,
-      "closed_in_file": 53,
+      "closed": 239,
+      "closed_in_file": 54,
       "dispatchable": 35,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 7,
-        "inference_gated": 10,
+        "inference_gated": 11,
         "operator_gated": 17
       },
       "guarded": 0,
@@ -4286,8 +4286,8 @@
         "followup_7d": 5,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 24,
-        "open_intake_backed": 11,
+        "open_followup_backed": 25,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-27",
