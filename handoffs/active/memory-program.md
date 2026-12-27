@@ -508,6 +508,7 @@ Historical notes for M-20:
       · done when: Post-v14 warm-stack A/B receipt including mandatory `UTM-M9` `no_memory` control clears retrieval/task gate and flips `ORCHESTRATOR_JEPA_SWM_RETRIEVAL` default-ON, or closes cleanly `KEEP_OFF`.
       · gate: post-v14 AutoPilot resume        · inputs: `research/deep-dives/intake-20261226-dec26/k0_jepa1b.md` `research/deep-dives/intake-20261226-dec26/k0_jepa2b.md`
       · tier: sonnet
+  - 2026-12-27 (S3 offline 3-arm A/B harness pre-staged — `epyc-orchestrator@a7a54a621`, `40 passed`, `ruff` clean, `test_runtime_wiring_passes_on_repository` 0 violations; box kept OPEN pending live warm-stack run): Landed `scripts/benchmark/jepa_swm_retrieval_ab_flip.py` + `tests/unit/test_jepa_swm_retrieval_ab_flip.py` contrasting `no_memory` (`UTM-M9`), `baseline_cosine`, and `jepa_reranker` (`ORCHESTRATOR_JEPA_SWM_RETRIEVAL=1`) with `--offline-replay` / `--self-test`, seeded paired bootstrap 95% CIs, Precision@1/Recall@1, p50/p95 overhead deltas, and `PROMOTE_DEFAULT_ON`/`KEEP_OFF` verdict JSON (`schema v141.jepa_swm_retrieval_ab_flip.v1`).
 
 ### Research intake 2026-12-27 (`intake-20261227-dec27`)
 
