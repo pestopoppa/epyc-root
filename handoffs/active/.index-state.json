@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 152
+      "open": 151
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -491,8 +491,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 381,
-      "closed_in_file": 67,
+      "closed": 382,
+      "closed_in_file": 68,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -515,7 +515,7 @@
         "followup_7d": 3,
         "intake_48h": 3,
         "intake_7d": 5,
-        "open_followup_backed": 23,
+        "open_followup_backed": 22,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -675,7 +675,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 32,
+      "open": 31,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2343,22 +2343,22 @@
       "closed_in_file": 64,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 20,
+        "churn_48h": 2,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 16,
+        "closed_48h": 2,
+        "closed_7d": 17,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
@@ -2366,6 +2366,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-GGML-LEVER-REGISTRY-HYGIENE",
+            "kind": "ticked",
+            "sha": "cb060a790f5911ba6099ccabd9021a89f96c3518",
+            "text": "[non-inference] Reconcile `ggml-lever-registry.def` with `GGML_CPU_FA_SPLIT_KV_FIXED_CHUNKS` and\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -2427,15 +2436,6 @@
             "kind": "ticked",
             "sha": "6198e0b559b005208ea1a2fdc1ee05f51ecfd9dc",
             "text": "[inference] Profile live v13.1 GDN prefill triangular-inversion dispatch on MI210, then compare \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "HIP-E4M3FN-AND-GDP-SKINNY-PROBE-1",
-            "kind": "ticked",
-            "sha": "397ff9a60900b8a8b4e63cbfbe9b5104a410c130",
-            "text": "[inference] On the experimental v14 branch, (1) implement and unit-test a bitwise E4M3FN decode/\u2026",
             "window_48h": false
           }
         ],
