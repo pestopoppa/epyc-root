@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T14:58:57Z",
-  "head_sha": "cb060a790f5911ba6099ccabd9021a89f96c3518",
+  "generated_at": "2026-12-27T15:09:35Z",
+  "head_sha": "2fbd2d4aacc61da9054dc6384431d3e5a2e207d0",
   "inflow_summary": {
     "churn_48h": 104,
-    "churn_7d": 436,
+    "churn_7d": 437,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 13,
@@ -208,11 +208,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 325,
+      "ticked": 326,
       "transferred_folded": 0
     },
     "closed_48h": 91,
-    "closed_7d": 325,
+    "closed_7d": 326,
     "followup_48h": 28,
     "followup_7d": 91,
     "intake_48h": 43,
@@ -2489,12 +2489,12 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2503,7 +2503,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -2546,7 +2546,7 @@
             "kind": "ticked",
             "sha": "af0227f7707a83f60fcabf4d049c905c48460dd2",
             "text": "CS-22.A1 \u2014 streaming STT runner acceptance before any endpointing run (deterministic checks). [i\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3820,7 +3820,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -3839,22 +3839,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 28,
+        "churn_48h": 8,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 17,
+        "closed_48h": 4,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -3862,6 +3862,15 @@
         "open_followup_backed": 22,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "W-33",
+            "kind": "ticked",
+            "sha": "206a78c3c8b5d13b4ef8cc3982dc9ab9d2e5b9e1",
+            "text": "[non-inference] P0.2 P2 amendment bundle signed (rate-axis era-fence first) + discriminability g\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -3924,15 +3933,6 @@
             "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
             "text": "AP-58 \u2014 decide whether to reseed the speed axis on ANY eligible in-era frontier measurement [ope\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "W-14",
-            "kind": "removed_declined",
-            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
-            "text": "[operator-decision] Registry/launch_manifest lineup final; worker_fast, eval_batch_frontdoor, em\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4018,7 +4018,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-27",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
       "open": 31,
       "priority": 0.2857,

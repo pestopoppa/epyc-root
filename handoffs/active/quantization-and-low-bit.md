@@ -624,6 +624,7 @@
 
 - [ ] **V141-EXL3-6-V3**: [inference] Forward-port the EXL3-6 V3 zero-LDS `reg_fwht128` path using `EXL3-6-STAGE2-MFMA-ZERO-LDS-FWHT128-V3.patch` (`EIR@23c0ce6d9`).
       · done when: the MI210 candidate passes parity and compares matched prefill and decode against the existing kernel.
+      · progress (2026-12-27 zero-GPU `gfx90a` compile-only pre-stage DONE — `fork/experimental/v14.1-exl3-6-v3-20261227@41f03dbf4` atop `3be46ad2a`, `EIR@6f377ec61`, frozen `v14@3be46ad2a` untouched; box stays `[ ]` OPEN for live MI210 parity + ABBA): applied `EXL3-6-STAGE2-MFMA-ZERO-LDS-FWHT128-V3.patch` (`exl3.cu`) + registered `GGML_HIP_EXL3_REG_FWHT` (`default_on=1`, `MI210`, `359` levers); all `20` new `REG=true` `stage2_mfma` kernels verified at `0 B` `sh.out` LDS (`16,384 B` `sh.w` tile staging only), `VGPR in {82,84,116,118}`, `0` AGPR / `0` scratch / `0` spills, Occ `4` waves/SIMD; `40/40` existing `REG=false` kernels unchanged + `122/122` non-stage2 matched (`0` violations); CPU `test-lever-registry` (`359` levers) PASS, wave64 & sprawl lint `rc=0`.
 - [ ] **V141-Q4K-HESSIAN-SCALE-REFIT**: [inference] Integrate Hessian scale refitting for `Q4_K` at identical artifact bytes (`EIR@77317ebd8`).
       · done when: a matched quantization verifies byte size, measures reconstruction error and held-out model quality, and records the adoption decision.
 
