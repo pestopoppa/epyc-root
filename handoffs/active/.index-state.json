@@ -220,12 +220,12 @@
       "closed_in_file": 74,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -234,7 +234,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -277,7 +277,7 @@
             "kind": "ticked",
             "sha": "a3c2ea005385e7cac76d7cad57cf17a4bc9a167f",
             "text": "[inference] Prototype BitsEvolve/Harmony post-routing device-side distinct-expert-count branchin\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -999,29 +999,47 @@
       "closed": 36,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 25,
+        "churn_48h": 15,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 11,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 23,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 23,
-        "followup_48h": 2,
+        "closed_48h": 13,
+        "closed_7d": 25,
+        "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 11,
         "intake_7d": 21,
         "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "COLAB-OPENFRONTIER-10K-SFT-PILOT-1",
+            "kind": "ticked",
+            "sha": "1b77ab23c4d063bf514108b05625a6a7a4e21d9a",
+            "text": "[non-inference] Build a reasoning-preserving OpenFrontier-10K LoRA SFT/RL pilot (<=5 G4-h / ~50-\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "COLAB-OPENFRONTIER-GEMINI-REPILOT-AND-SYMPY-1",
+            "kind": "ticked",
+            "sha": "1b77ab23c4d063bf514108b05625a6a7a4e21d9a",
+            "text": "[non-inference] Resolve open `COLAB-OPENFRONTIER-10K-SFT-PILOT-1` (`NO_GO` `think_integrity=0.15\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -1075,24 +1093,6 @@
             "sha": "26c2c0870683d90ada5d2abb632a0709a65d1e54",
             "text": "[non-inference] Run +2-8 G4-h Colab JEPA Pilot B adding auxiliary cosine `LLM-JEPA` loss (`galil\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "COLAB-LOOP-ADAPTER-INCUMBENT-1",
-            "kind": "ticked",
-            "sha": "f4d5e7a4c78d9f5d05d4966241be1f4cdcc71771",
-            "text": "[non-inference] Run ~4-10 G4-h Colab loop-adapter-on-frozen-incumbent pilot (`~250-300 MB` adapt\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "COLAB-JEPA-PILOT-A-SWM-ENCODER-1",
-            "kind": "ticked",
-            "sha": "ede886e9b7350758e6b85097ddfd08bc2c964ab4",
-            "text": "[non-inference] Run ~2-6 G4-h Colab JEPA Pilot A training a ~100M `LeJEPA/SIGReg` + `SALT` froze\u2026",
-            "window_48h": true
           }
         ],
         "recent_followups": [
@@ -1112,7 +1112,7 @@
             "title": "[inference] Train and locally verify a compact 5-layer dense LLM_ARCH_DFLASH (DFlash2) drafter f\u2026",
             "ts": "2026-12-25T13:12:37+00:00",
             "via": "handoffs(s5): add operator-approved COLAB-DS41F-1214-DFL",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -1429,12 +1429,12 @@
       "closed_in_file": 65,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1443,7 +1443,7 @@
           "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -1477,7 +1477,7 @@
             "kind": "ticked",
             "sha": "9a84364cdf359f61310bcd8d9cc0b752625258df",
             "text": "[inference] Run a bounded EPYC 9655 NPS4 measurement (strictly within 48T Nodes 2+3 cooling enve\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -2641,12 +2641,12 @@
       "closed_in_file": 124,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2655,7 +2655,7 @@
           "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 5,
         "followup_48h": 3,
         "followup_7d": 4,
@@ -2680,7 +2680,7 @@
             "kind": "ticked",
             "sha": "64ae8d0daa34d12c5922ef85d4386e4aaace489b",
             "text": "[inference] Run a bounded rocprofv3 HBM2e/L2 bank-conflict screen evaluating llama.cpp PR #35769\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3216,12 +3216,12 @@
       "closed_in_file": 61,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3230,7 +3230,7 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 7,
@@ -3273,7 +3273,7 @@
             "kind": "ticked",
             "sha": "47bcbaac3f21dc677232967eb13c5a2c111afaae",
             "text": "[inference] Evaluate the 72 KB Apache-2.0 Qwen4-35B-A3B Thinkingless rank-1 GGUF LoRA (--lora-sc\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3617,12 +3617,12 @@
       "closed_in_file": 79,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3631,7 +3631,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 15,
         "followup_48h": 2,
         "followup_7d": 2,
@@ -3665,7 +3665,7 @@
             "kind": "ticked",
             "sha": "59044ca905ef4286d3be3a6c9784f238859c3069",
             "text": "[inference] Port FITQ 2.0's ~150-line Apache-2.0 C99 LUT-free 32-bit integer trellis decoder plu\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
