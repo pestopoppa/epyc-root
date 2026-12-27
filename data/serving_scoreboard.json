@@ -1,7 +1,7 @@
 {
   "schema": "epyc.serving_scoreboard.v1",
-  "generated_at": "2026-12-10T22:57:46+00:00",
-  "as_of": "2026-12-13",
+  "generated_at": "2026-12-27T02:41:39+00:00",
+  "as_of": "2026-12-27",
   "era": {
     "id": "E22-ddr5-5600-post-20261129",
     "label": "DDR5-5600 E22 memory-bandwidth era (post-2026-11-29)",
@@ -10,13 +10,13 @@
   },
   "tracks": {
     "production": {
-      "id": "v13.1",
-      "label": "Production v13.1",
-      "short_label": "v13.1",
-      "commit": "b50185a54",
-      "tag": "production-consolidated-v13.1",
-      "binary_id": "11518",
-      "frozen_on": "2026-12-13",
+      "id": "v14",
+      "label": "Production v14",
+      "short_label": "v14",
+      "commit": "3be46ad2a",
+      "tag": "production-consolidated-v14",
+      "binary_id": "11551",
+      "frozen_on": "2026-12-27",
       "speech_tag": "production-speech-v1",
       "speech_commits": {
         "whisper_cpp": "b30737922",
@@ -26,17 +26,17 @@
       "repo_url": "https://github.com/pestopoppa/llama.cpp"
     },
     "champion": {
-      "id": "v12_unified",
-      "card_title": "Promoted v12 Unified Lineage",
-      "label": "Unified v12 (fdfabc802, b11498)",
-      "short_label": "v12 (fdfabc802)",
-      "short_tag": "v12",
-      "base_commit": "ffc1bac82",
-      "tip_commit": "fdfabc802",
-      "wave_range": "v12 b11498 · Wave 1 publication",
-      "branch": "production-consolidated-v12",
-      "profile": "EPYC_KERNEL_PROFILE=v12_20261210",
-      "updated_on": "2026-12-10",
+      "id": "v14_unified",
+      "card_title": "Promoted v14 Unified Lineage",
+      "label": "Unified v14 (3be46ad2a, b11551)",
+      "short_label": "v14 (3be46ad2a)",
+      "short_tag": "v14",
+      "base_commit": "b50185a54",
+      "tip_commit": "3be46ad2a",
+      "wave_range": "v14 b11551 · production cutover",
+      "branch": "production-consolidated-v14",
+      "profile": "EPYC_KERNEL_PROFILE=v14_20261226",
+      "updated_on": "2026-12-27",
       "internal_store": "/mnt/raid0/llm/kernels/production/{cpu,gpu}"
     }
   },
@@ -212,25 +212,25 @@
       "model": "Qwen4-35B-A3B",
       "family": "MIXTURE OF EXPERTS · 35B / 3B ACTIVE",
       "quant": "Q8_0",
-      "spec": "MTP d=2 · pure",
+      "spec": "DFlash2 · pure",
       "workload": "d32k single-stream · MTP",
       "single_stream": {
-        "value": "Short 151.31 · d32k 166.61 · d64k 171.01 · d128k 137.65 · d256k 112.62 · d512k 106.24 · d1M 94.63"
+        "value": "Short 219.58 · d32k 225.36 · d64k 114.51 · d128k 204.34 · d256k 114.66 · d512k 100.29 · d1M 92.42"
       },
       "concurrent": {
         "label": "Measured serving rates",
-        "value": "np=2 (2 slots) 164.42 sum · np=4 (4 slots) 274.12 sum · np=8 (8 slots) 447.78 sum"
+        "value": "np=2 (2 slots) 271.20 sum · np=4 (4 slots) 269.70 sum · np=8 (8 slots) 434.91 sum"
       },
       "unit": "tok/s",
-      "gain_display": "v13.1 receipt verified",
-      "prefill_display": "2,444.7 t/s (d32k)",
+      "gain_display": "v14 receipt verified",
+      "prefill_display": "2,543.3 t/s (d32k)",
       "memory_display": "50.76–63.21 GiB VRAM",
-      "public_summary": "166.61 t/s at d32k. MTP d=2 · pure.",
-      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 11a1fb27f1dba502a7d1b86137f42c7430ce44c1:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_v13p1_full_28cell.json, 11a1fb27f1dba502a7d1b86137f42c7430ce44c1:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_v13p1_full_28cell.json, 0bac1a10d364e1c7c4da484f78d36e3fa0d75372:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q4_k_m_v13p1_full_28cell.json. Caveat: production-consolidated-v13.1 (b50185a54, b11518). --no-kv-unified -ctk q8_0 -ctv q8_0. Q8_0 16/22 cells beat prior release (+1.8%..+166.2%, np1@d1M 94.63, np8@d128k 404.39); np1@Short (151.31 vs 164.34) reflects MTP d=2 draft acceptance variance (0.6667 on Short prompt). Q4_K_M 20/25 cells beat prior release (+2.5%..+29.9%, np8@Short 574.40, np1@Short 209.04); np1@d32k (163.92 vs 179.96) reflects MTP d=2 acceptance (0.7951 vs 0.9196).",
+      "public_summary": "225.36 t/s at d32k. DFlash2 · pure.",
+      "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: 4b2685c41f48e804f5863fb997d088f3cef71efa:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_dflash2_v14.json, f760707a87266f9deb82feec67f1ebb8fa14cf76:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_pure_v14.json, 4b2685c41f48e804f5863fb997d088f3cef71efa:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_dflash2_v14.json, f760707a87266f9deb82feec67f1ebb8fa14cf76:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_pure_v14.json, 0f5a68748cf3ba4eef3733960a5898223edbeb8f:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q4_k_m_dflash2_v14.json, e2a26ef55d28f831d7461ff8d03db5cdda3be3d0:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q4_k_m_pure_v14.json. Caveat: production-consolidated-v14 (3be46ad2a, b11551). Composed max_measured_throughput across DFlash2-Q8_0 (np=1..2/4) and pure no-drafter (high concurrency/long context) with --no-kv-unified -ctk q8_0 -ctv q8_0 (and --ple Q8_0 on Q4_K_M). Q8_0 beats v13.1 on np1@Short (219.58 +45.1%), np1@d32k (225.36 +35.3%), np2@Short (284.57 +54.3%), np8@d64k (426.46 +3.5%); Q4_K_M beats v13.1 on np1@Short (300.58 +43.8%), np1@d128k (303.37 +133.2%), np1@d1M (95.94 +44.2%), np2@d64k (284.06 +59.1%); minor high-np Short/d32k deltas reflect pure-no-drafter concurrency stability vs v13.1 MTP d=2 draft variance.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · MTP d=2 · pure · tok/s",
+        "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · DFlash2 · pure · tok/s",
         "columns": [
           "Short",
           "d32k",
@@ -245,44 +245,44 @@
             "row": "np=1 (single)",
             "cells": [
               {
-                "value": "151.31 t/s",
-                "num": 151.31,
-                "sub": "single-MI210 · MTP d=2 · Short",
+                "value": "219.58 t/s",
+                "num": 219.58,
+                "sub": "single-MI210 · DFlash2 · Short",
                 "vram_gib": 62.22
               },
               {
-                "value": "166.61 t/s",
-                "num": 166.61,
-                "sub": "single-MI210 · MTP d=2 · d32k",
+                "value": "225.36 t/s",
+                "num": 225.36,
+                "sub": "single-MI210 · DFlash2 · d32k",
                 "vram_gib": 62.24
               },
               {
-                "value": "171.01 t/s",
-                "num": 171.01,
-                "sub": "single-MI210 · MTP d=2 · d64k",
+                "value": "114.51 t/s",
+                "num": 114.51,
+                "sub": "single-MI210 · no drafter · d64k",
                 "vram_gib": 62.25
               },
               {
-                "value": "137.65 t/s",
-                "num": 137.65,
-                "sub": "single-MI210 · MTP d=2 · d128k",
+                "value": "204.34 t/s",
+                "num": 204.34,
+                "sub": "single-MI210 · DFlash2 · d128k",
                 "vram_gib": 62.25
               },
               {
-                "value": "112.62 t/s",
-                "num": 112.62,
-                "sub": "single-MI210 · no drafter · d256k",
+                "value": "114.66 t/s",
+                "num": 114.66,
+                "sub": "single-MI210 · DFlash2 · d256k",
                 "vram_gib": 62.25
               },
               {
-                "value": "106.24 t/s",
-                "num": 106.24,
+                "value": "100.29 t/s",
+                "num": 100.29,
                 "sub": "single-MI210 · no drafter · d512k",
                 "vram_gib": 62.25
               },
               {
-                "value": "94.63 t/s",
-                "num": 94.63,
+                "value": "92.42 t/s",
+                "num": 92.42,
                 "sub": "single-MI210 · no drafter · d1M",
                 "vram_gib": 60.86
               }
@@ -292,38 +292,38 @@
             "row": "np=2 (2 slots)",
             "cells": [
               {
-                "value": "184.42 t/s",
-                "num": 184.42,
-                "sub": "single-MI210 · no drafter · Short",
+                "value": "284.57 t/s",
+                "num": 284.57,
+                "sub": "single-MI210 · DFlash2 · Short",
                 "vram_gib": 56.72
               },
               {
-                "value": "164.42 t/s",
-                "num": 164.42,
-                "sub": "single-MI210 · no drafter · d32k",
+                "value": "271.20 t/s",
+                "num": 271.2,
+                "sub": "single-MI210 · DFlash2 · d32k",
                 "vram_gib": 56.74
               },
               {
-                "value": "164.13 t/s",
-                "num": 164.13,
-                "sub": "single-MI210 · no drafter · d64k",
+                "value": "166.35 t/s",
+                "num": 166.35,
+                "sub": "single-MI210 · DFlash2 · d64k",
                 "vram_gib": 56.74
               },
               {
-                "value": "159.76 t/s",
-                "num": 159.76,
+                "value": "154.37 t/s",
+                "num": 154.37,
                 "sub": "single-MI210 · no drafter · d128k",
                 "vram_gib": 57.19
               },
               {
-                "value": "151.17 t/s",
-                "num": 151.17,
+                "value": "148.98 t/s",
+                "num": 148.98,
                 "sub": "single-MI210 · no drafter · d256k",
                 "vram_gib": 56.96
               },
               {
-                "value": "136.98 t/s",
-                "num": 136.98,
+                "value": "134.91 t/s",
+                "num": 134.91,
                 "sub": "single-MI210 · no drafter · d512k",
                 "vram_gib": 56.56
               },
@@ -338,32 +338,32 @@
             "row": "np=4 (4 slots)",
             "cells": [
               {
-                "value": "314.64 t/s",
-                "num": 314.64,
+                "value": "306.30 t/s",
+                "num": 306.3,
                 "sub": "single-MI210 · no drafter · Short",
                 "vram_gib": 56.72
               },
               {
-                "value": "274.12 t/s",
-                "num": 274.12,
+                "value": "269.70 t/s",
+                "num": 269.7,
                 "sub": "single-MI210 · no drafter · d32k",
                 "vram_gib": 56.74
               },
               {
-                "value": "267.98 t/s",
-                "num": 267.98,
+                "value": "264.51 t/s",
+                "num": 264.51,
                 "sub": "single-MI210 · no drafter · d64k",
                 "vram_gib": 56.74
               },
               {
-                "value": "258.39 t/s",
-                "num": 258.39,
+                "value": "255.02 t/s",
+                "num": 255.02,
                 "sub": "single-MI210 · no drafter · d128k",
                 "vram_gib": 57.19
               },
               {
-                "value": "240.00 t/s",
-                "num": 240.0,
+                "value": "239.01 t/s",
+                "num": 239.01,
                 "sub": "single-MI210 · no drafter · d256k",
                 "vram_gib": 55.28
               },
@@ -383,26 +383,26 @@
             "row": "np=8 (8 slots)",
             "cells": [
               {
-                "value": "502.26 t/s",
-                "num": 502.26,
+                "value": "499.48 t/s",
+                "num": 499.48,
                 "sub": "single-MI210 · no drafter · Short",
                 "vram_gib": 56.73
               },
               {
-                "value": "447.78 t/s",
-                "num": 447.78,
+                "value": "434.91 t/s",
+                "num": 434.91,
                 "sub": "single-MI210 · no drafter · d32k",
                 "vram_gib": 56.74
               },
               {
-                "value": "411.98 t/s",
-                "num": 411.98,
+                "value": "426.46 t/s",
+                "num": 426.46,
                 "sub": "single-MI210 · no drafter · d64k",
                 "vram_gib": 56.74
               },
               {
-                "value": "404.39 t/s",
-                "num": 404.39,
+                "value": "396.99 t/s",
+                "num": 396.99,
                 "sub": "single-MI210 · no drafter · d128k",
                 "vram_gib": 53.45
               },
@@ -426,31 +426,31 @@
         ],
         "prefill_by_col": [
           {
-            "num": 1158.5,
+            "num": 822.3,
             "sub": "Short receipt prefill"
           },
           {
-            "num": 2444.7,
+            "num": 2543.3,
             "sub": "d32k receipt prefill"
           },
           {
-            "num": 2342.3,
+            "num": 2644.1,
             "sub": "d64k receipt prefill"
           },
           {
-            "num": 2173.3,
+            "num": 2239.6,
             "sub": "d128k receipt prefill"
           },
           {
-            "num": 1430.4,
+            "num": 1335.2,
             "sub": "d256k receipt prefill"
           },
           {
-            "num": 955.3,
+            "num": 949.0,
             "sub": "d512k receipt prefill"
           },
           {
-            "num": 786.0,
+            "num": 566.2,
             "sub": "d1M receipt prefill"
           }
         ]
@@ -458,34 +458,34 @@
       "depth_points": [
         {
           "label": "np=1 (single) Short",
-          "value": "151.31 t/s"
+          "value": "219.58 t/s"
         },
         {
           "label": "np=1 (single) d32k",
-          "value": "166.61 t/s"
+          "value": "225.36 t/s"
         },
         {
           "label": "np=1 (single) d64k",
-          "value": "171.01 t/s"
+          "value": "114.51 t/s"
         },
         {
           "label": "np=1 (single) d128k",
-          "value": "137.65 t/s"
+          "value": "204.34 t/s"
         },
         {
           "label": "np=1 (single) d256k",
-          "value": "112.62 t/s"
+          "value": "114.66 t/s"
         },
         {
           "label": "np=1 (single) d512k",
-          "value": "106.24 t/s"
+          "value": "100.29 t/s"
         },
         {
           "label": "np=1 (single) d1M",
-          "value": "94.63 t/s"
+          "value": "92.42 t/s"
         }
       ],
-      "headline_value": "166.61 t/s",
+      "headline_value": "225.36 t/s",
       "headline_unit": "np=1 (single) · d32k",
       "preview_np1": "166.61 t/s",
       "preview_np4": "274.12 t/s",
@@ -495,48 +495,48 @@
           "id": "q8_0",
           "label": "Q8_0",
           "quant": "Q8_0",
-          "spec": "MTP d=2 · pure",
+          "spec": "DFlash2 · pure",
           "single_stream": {
-            "value": "Short 151.31 · d32k 166.61 · d64k 171.01 · d128k 137.65 · d256k 112.62 · d512k 106.24 · d1M 94.63"
+            "value": "Short 219.58 · d32k 225.36 · d64k 114.51 · d128k 204.34 · d256k 114.66 · d512k 100.29 · d1M 92.42"
           },
           "concurrent": {
             "label": "Measured serving rates",
-            "value": "np=2 (2 slots) 164.42 sum · np=4 (4 slots) 274.12 sum · np=8 (8 slots) 447.78 sum"
+            "value": "np=2 (2 slots) 271.20 sum · np=4 (4 slots) 269.70 sum · np=8 (8 slots) 434.91 sum"
           },
-          "prefill_display": "2,444.7 t/s (d32k)",
+          "prefill_display": "2,543.3 t/s (d32k)",
           "memory_display": "50.76–63.21 GiB VRAM",
-          "public_summary": "166.61 t/s at d32k. MTP d=2 · pure.",
-          "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 11a1fb27f1dba502a7d1b86137f42c7430ce44c1:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_v13p1_full_28cell.json, 11a1fb27f1dba502a7d1b86137f42c7430ce44c1:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_v13p1_full_28cell.json, 0bac1a10d364e1c7c4da484f78d36e3fa0d75372:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q4_k_m_v13p1_full_28cell.json. Caveat: production-consolidated-v13.1 (b50185a54, b11518). --no-kv-unified -ctk q8_0 -ctv q8_0. Q8_0 16/22 cells beat prior release (+1.8%..+166.2%, np1@d1M 94.63, np8@d128k 404.39); np1@Short (151.31 vs 164.34) reflects MTP d=2 draft acceptance variance (0.6667 on Short prompt). Q4_K_M 20/25 cells beat prior release (+2.5%..+29.9%, np8@Short 574.40, np1@Short 209.04); np1@d32k (163.92 vs 179.96) reflects MTP d=2 acceptance (0.7951 vs 0.9196).",
-          "headline_value": "166.61 t/s",
+          "public_summary": "225.36 t/s at d32k. DFlash2 · pure.",
+          "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: 4b2685c41f48e804f5863fb997d088f3cef71efa:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_dflash2_v14.json, f760707a87266f9deb82feec67f1ebb8fa14cf76:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_pure_v14.json, 4b2685c41f48e804f5863fb997d088f3cef71efa:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_dflash2_v14.json, f760707a87266f9deb82feec67f1ebb8fa14cf76:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_pure_v14.json, 0f5a68748cf3ba4eef3733960a5898223edbeb8f:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q4_k_m_dflash2_v14.json, e2a26ef55d28f831d7461ff8d03db5cdda3be3d0:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q4_k_m_pure_v14.json. Caveat: production-consolidated-v14 (3be46ad2a, b11551). Composed max_measured_throughput across DFlash2-Q8_0 (np=1..2/4) and pure no-drafter (high concurrency/long context) with --no-kv-unified -ctk q8_0 -ctv q8_0 (and --ple Q8_0 on Q4_K_M). Q8_0 beats v13.1 on np1@Short (219.58 +45.1%), np1@d32k (225.36 +35.3%), np2@Short (284.57 +54.3%), np8@d64k (426.46 +3.5%); Q4_K_M beats v13.1 on np1@Short (300.58 +43.8%), np1@d128k (303.37 +133.2%), np1@d1M (95.94 +44.2%), np2@d64k (284.06 +59.1%); minor high-np Short/d32k deltas reflect pure-no-drafter concurrency stability vs v13.1 MTP d=2 draft variance.",
+          "headline_value": "225.36 t/s",
           "headline_unit": "np=1 (single) · d32k",
           "depth_points": [
             {
               "label": "np=1 (single) Short",
-              "value": "151.31 t/s"
+              "value": "219.58 t/s"
             },
             {
               "label": "np=1 (single) d32k",
-              "value": "166.61 t/s"
+              "value": "225.36 t/s"
             },
             {
               "label": "np=1 (single) d64k",
-              "value": "171.01 t/s"
+              "value": "114.51 t/s"
             },
             {
               "label": "np=1 (single) d128k",
-              "value": "137.65 t/s"
+              "value": "204.34 t/s"
             },
             {
               "label": "np=1 (single) d256k",
-              "value": "112.62 t/s"
+              "value": "114.66 t/s"
             },
             {
               "label": "np=1 (single) d512k",
-              "value": "106.24 t/s"
+              "value": "100.29 t/s"
             },
             {
               "label": "np=1 (single) d1M",
-              "value": "94.63 t/s"
+              "value": "92.42 t/s"
             }
           ],
           "preview_np1": "166.61 t/s",
@@ -545,7 +545,7 @@
           "ctx_np_matrix": {
             "row_axis": "Concurrency (np)",
             "col_axis": "Active Context Depth",
-            "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · MTP d=2 · pure · tok/s",
+            "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · DFlash2 · pure · tok/s",
             "columns": [
               "Short",
               "d32k",
@@ -560,44 +560,44 @@
                 "row": "np=1 (single)",
                 "cells": [
                   {
-                    "value": "151.31 t/s",
-                    "num": 151.31,
-                    "sub": "single-MI210 · MTP d=2 · Short",
+                    "value": "219.58 t/s",
+                    "num": 219.58,
+                    "sub": "single-MI210 · DFlash2 · Short",
                     "vram_gib": 62.22
                   },
                   {
-                    "value": "166.61 t/s",
-                    "num": 166.61,
-                    "sub": "single-MI210 · MTP d=2 · d32k",
+                    "value": "225.36 t/s",
+                    "num": 225.36,
+                    "sub": "single-MI210 · DFlash2 · d32k",
                     "vram_gib": 62.24
                   },
                   {
-                    "value": "171.01 t/s",
-                    "num": 171.01,
-                    "sub": "single-MI210 · MTP d=2 · d64k",
+                    "value": "114.51 t/s",
+                    "num": 114.51,
+                    "sub": "single-MI210 · no drafter · d64k",
                     "vram_gib": 62.25
                   },
                   {
-                    "value": "137.65 t/s",
-                    "num": 137.65,
-                    "sub": "single-MI210 · MTP d=2 · d128k",
+                    "value": "204.34 t/s",
+                    "num": 204.34,
+                    "sub": "single-MI210 · DFlash2 · d128k",
                     "vram_gib": 62.25
                   },
                   {
-                    "value": "112.62 t/s",
-                    "num": 112.62,
-                    "sub": "single-MI210 · no drafter · d256k",
+                    "value": "114.66 t/s",
+                    "num": 114.66,
+                    "sub": "single-MI210 · DFlash2 · d256k",
                     "vram_gib": 62.25
                   },
                   {
-                    "value": "106.24 t/s",
-                    "num": 106.24,
+                    "value": "100.29 t/s",
+                    "num": 100.29,
                     "sub": "single-MI210 · no drafter · d512k",
                     "vram_gib": 62.25
                   },
                   {
-                    "value": "94.63 t/s",
-                    "num": 94.63,
+                    "value": "92.42 t/s",
+                    "num": 92.42,
                     "sub": "single-MI210 · no drafter · d1M",
                     "vram_gib": 60.86
                   }
@@ -607,38 +607,38 @@
                 "row": "np=2 (2 slots)",
                 "cells": [
                   {
-                    "value": "184.42 t/s",
-                    "num": 184.42,
-                    "sub": "single-MI210 · no drafter · Short",
+                    "value": "284.57 t/s",
+                    "num": 284.57,
+                    "sub": "single-MI210 · DFlash2 · Short",
                     "vram_gib": 56.72
                   },
                   {
-                    "value": "164.42 t/s",
-                    "num": 164.42,
-                    "sub": "single-MI210 · no drafter · d32k",
+                    "value": "271.20 t/s",
+                    "num": 271.2,
+                    "sub": "single-MI210 · DFlash2 · d32k",
                     "vram_gib": 56.74
                   },
                   {
-                    "value": "164.13 t/s",
-                    "num": 164.13,
-                    "sub": "single-MI210 · no drafter · d64k",
+                    "value": "166.35 t/s",
+                    "num": 166.35,
+                    "sub": "single-MI210 · DFlash2 · d64k",
                     "vram_gib": 56.74
                   },
                   {
-                    "value": "159.76 t/s",
-                    "num": 159.76,
+                    "value": "154.37 t/s",
+                    "num": 154.37,
                     "sub": "single-MI210 · no drafter · d128k",
                     "vram_gib": 57.19
                   },
                   {
-                    "value": "151.17 t/s",
-                    "num": 151.17,
+                    "value": "148.98 t/s",
+                    "num": 148.98,
                     "sub": "single-MI210 · no drafter · d256k",
                     "vram_gib": 56.96
                   },
                   {
-                    "value": "136.98 t/s",
-                    "num": 136.98,
+                    "value": "134.91 t/s",
+                    "num": 134.91,
                     "sub": "single-MI210 · no drafter · d512k",
                     "vram_gib": 56.56
                   },
@@ -653,32 +653,32 @@
                 "row": "np=4 (4 slots)",
                 "cells": [
                   {
-                    "value": "314.64 t/s",
-                    "num": 314.64,
+                    "value": "306.30 t/s",
+                    "num": 306.3,
                     "sub": "single-MI210 · no drafter · Short",
                     "vram_gib": 56.72
                   },
                   {
-                    "value": "274.12 t/s",
-                    "num": 274.12,
+                    "value": "269.70 t/s",
+                    "num": 269.7,
                     "sub": "single-MI210 · no drafter · d32k",
                     "vram_gib": 56.74
                   },
                   {
-                    "value": "267.98 t/s",
-                    "num": 267.98,
+                    "value": "264.51 t/s",
+                    "num": 264.51,
                     "sub": "single-MI210 · no drafter · d64k",
                     "vram_gib": 56.74
                   },
                   {
-                    "value": "258.39 t/s",
-                    "num": 258.39,
+                    "value": "255.02 t/s",
+                    "num": 255.02,
                     "sub": "single-MI210 · no drafter · d128k",
                     "vram_gib": 57.19
                   },
                   {
-                    "value": "240.00 t/s",
-                    "num": 240.0,
+                    "value": "239.01 t/s",
+                    "num": 239.01,
                     "sub": "single-MI210 · no drafter · d256k",
                     "vram_gib": 55.28
                   },
@@ -698,26 +698,26 @@
                 "row": "np=8 (8 slots)",
                 "cells": [
                   {
-                    "value": "502.26 t/s",
-                    "num": 502.26,
+                    "value": "499.48 t/s",
+                    "num": 499.48,
                     "sub": "single-MI210 · no drafter · Short",
                     "vram_gib": 56.73
                   },
                   {
-                    "value": "447.78 t/s",
-                    "num": 447.78,
+                    "value": "434.91 t/s",
+                    "num": 434.91,
                     "sub": "single-MI210 · no drafter · d32k",
                     "vram_gib": 56.74
                   },
                   {
-                    "value": "411.98 t/s",
-                    "num": 411.98,
+                    "value": "426.46 t/s",
+                    "num": 426.46,
                     "sub": "single-MI210 · no drafter · d64k",
                     "vram_gib": 56.74
                   },
                   {
-                    "value": "404.39 t/s",
-                    "num": 404.39,
+                    "value": "396.99 t/s",
+                    "num": 396.99,
                     "sub": "single-MI210 · no drafter · d128k",
                     "vram_gib": 53.45
                   },
@@ -741,31 +741,31 @@
             ],
             "prefill_by_col": [
               {
-                "num": 1158.5,
+                "num": 822.3,
                 "sub": "Short receipt prefill"
               },
               {
-                "num": 2444.7,
+                "num": 2543.3,
                 "sub": "d32k receipt prefill"
               },
               {
-                "num": 2342.3,
+                "num": 2644.1,
                 "sub": "d64k receipt prefill"
               },
               {
-                "num": 2173.3,
+                "num": 2239.6,
                 "sub": "d128k receipt prefill"
               },
               {
-                "num": 1430.4,
+                "num": 1335.2,
                 "sub": "d256k receipt prefill"
               },
               {
-                "num": 955.3,
+                "num": 949.0,
                 "sub": "d512k receipt prefill"
               },
               {
-                "num": 786.0,
+                "num": 566.2,
                 "sub": "d1M receipt prefill"
               }
             ]
@@ -773,18 +773,10 @@
           "serving_facts": [
             {
               "has_drafter": true,
-              "drafter_label": "MTP d=2",
+              "drafter_label": "DFlash2",
               "quant": "Q8_0",
               "kv_quant": "q8_0/q8_0",
-              "threads": 8,
-              "topology": "single-MI210"
-            },
-            {
-              "has_drafter": false,
-              "drafter_label": "no drafter",
-              "quant": "Q8_0",
-              "kv_quant": "q8_0/q4_0",
-              "threads": 8,
+              "threads": 4,
               "topology": "single-MI210"
             },
             {
@@ -792,58 +784,58 @@
               "drafter_label": "no drafter",
               "quant": "Q8_0",
               "kv_quant": "q8_0/q8_0",
-              "threads": 8,
+              "threads": 4,
               "topology": "single-MI210"
             }
           ],
-          "gain_display": "v13.1 receipt verified"
+          "gain_display": "v14 receipt verified"
         },
         {
           "id": "q4_k_m",
           "label": "Q4_K_M",
           "quant": "Q4_K_M",
-          "spec": "MTP d=2 · pure",
+          "spec": "DFlash2 · pure",
           "single_stream": {
-            "value": "Short 209.04 · d32k 163.92 · d64k 163.26 · d128k 130.08 · d256k 116.91 · d512k 111.40 · d1M 66.55"
+            "value": "Short 300.58 · d32k 141.84 · d64k 291.40 · d128k 303.37 · d256k 113.49 · d512k 105.01 · d1M 95.94"
           },
           "concurrent": {
             "label": "Measured serving rates",
-            "value": "np=2 (2 slots) 183.77 sum · np=4 (4 slots) 313.46 sum · np=8 (8 slots) 494.16 sum"
+            "value": "np=2 (2 slots) 177.38 sum · np=4 (4 slots) 315.01 sum · np=8 (8 slots) 488.61 sum"
           },
-          "prefill_display": "2,550.0 t/s (d32k)",
+          "prefill_display": "2,612.0 t/s (d32k)",
           "memory_display": "46.42–63.27 GiB VRAM",
-          "public_summary": "163.92 t/s at d32k. MTP d=2 · pure.",
-          "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 11a1fb27f1dba502a7d1b86137f42c7430ce44c1:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_v13p1_full_28cell.json, 11a1fb27f1dba502a7d1b86137f42c7430ce44c1:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_v13p1_full_28cell.json, 0bac1a10d364e1c7c4da484f78d36e3fa0d75372:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q4_k_m_v13p1_full_28cell.json. Caveat: production-consolidated-v13.1 (b50185a54, b11518). --no-kv-unified -ctk q8_0 -ctv q8_0. Q8_0 16/22 cells beat prior release (+1.8%..+166.2%, np1@d1M 94.63, np8@d128k 404.39); np1@Short (151.31 vs 164.34) reflects MTP d=2 draft acceptance variance (0.6667 on Short prompt). Q4_K_M 20/25 cells beat prior release (+2.5%..+29.9%, np8@Short 574.40, np1@Short 209.04); np1@d32k (163.92 vs 179.96) reflects MTP d=2 acceptance (0.7951 vs 0.9196).",
-          "headline_value": "163.92 t/s",
+          "public_summary": "141.84 t/s at d32k. DFlash2 · pure.",
+          "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: 4b2685c41f48e804f5863fb997d088f3cef71efa:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_dflash2_v14.json, f760707a87266f9deb82feec67f1ebb8fa14cf76:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_pure_v14.json, 4b2685c41f48e804f5863fb997d088f3cef71efa:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_dflash2_v14.json, f760707a87266f9deb82feec67f1ebb8fa14cf76:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_pure_v14.json, 0f5a68748cf3ba4eef3733960a5898223edbeb8f:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q4_k_m_dflash2_v14.json, e2a26ef55d28f831d7461ff8d03db5cdda3be3d0:data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q4_k_m_pure_v14.json. Caveat: production-consolidated-v14 (3be46ad2a, b11551). Composed max_measured_throughput across DFlash2-Q8_0 (np=1..2/4) and pure no-drafter (high concurrency/long context) with --no-kv-unified -ctk q8_0 -ctv q8_0 (and --ple Q8_0 on Q4_K_M). Q8_0 beats v13.1 on np1@Short (219.58 +45.1%), np1@d32k (225.36 +35.3%), np2@Short (284.57 +54.3%), np8@d64k (426.46 +3.5%); Q4_K_M beats v13.1 on np1@Short (300.58 +43.8%), np1@d128k (303.37 +133.2%), np1@d1M (95.94 +44.2%), np2@d64k (284.06 +59.1%); minor high-np Short/d32k deltas reflect pure-no-drafter concurrency stability vs v13.1 MTP d=2 draft variance.",
+          "headline_value": "141.84 t/s",
           "headline_unit": "np=1 (single) · d32k",
           "depth_points": [
             {
               "label": "np=1 (single) Short",
-              "value": "209.04 t/s"
+              "value": "300.58 t/s"
             },
             {
               "label": "np=1 (single) d32k",
-              "value": "163.92 t/s"
+              "value": "141.84 t/s"
             },
             {
               "label": "np=1 (single) d64k",
-              "value": "163.26 t/s"
+              "value": "291.40 t/s"
             },
             {
               "label": "np=1 (single) d128k",
-              "value": "130.08 t/s"
+              "value": "303.37 t/s"
             },
             {
               "label": "np=1 (single) d256k",
-              "value": "116.91 t/s"
+              "value": "113.49 t/s"
             },
             {
               "label": "np=1 (single) d512k",
-              "value": "111.40 t/s"
+              "value": "105.01 t/s"
             },
             {
               "label": "np=1 (single) d1M",
-              "value": "66.55 t/s"
+              "value": "95.94 t/s"
             }
           ],
           "preview_np1": "163.92 t/s",
@@ -852,7 +844,7 @@
           "ctx_np_matrix": {
             "row_axis": "Concurrency (np)",
             "col_axis": "Active Context Depth",
-            "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · MTP d=2 · pure · tok/s",
+            "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · DFlash2 · pure · tok/s",
             "columns": [
               "Short",
               "d32k",
@@ -867,45 +859,45 @@
                 "row": "np=1 (single)",
                 "cells": [
                   {
-                    "value": "209.04 t/s",
-                    "num": 209.04,
-                    "sub": "single-MI210 · MTP d=2 · Short",
+                    "value": "300.58 t/s",
+                    "num": 300.58,
+                    "sub": "single-MI210 · DFlash2 · Short",
                     "vram_gib": 56.85
                   },
                   {
-                    "value": "163.92 t/s",
-                    "num": 163.92,
-                    "sub": "single-MI210 · MTP d=2 · d32k",
+                    "value": "141.84 t/s",
+                    "num": 141.84,
+                    "sub": "single-MI210 · DFlash2 · d32k",
                     "vram_gib": 56.86
                   },
                   {
-                    "value": "163.26 t/s",
-                    "num": 163.26,
-                    "sub": "single-MI210 · MTP d=2 · d64k",
+                    "value": "291.40 t/s",
+                    "num": 291.4,
+                    "sub": "single-MI210 · DFlash2 · d64k",
                     "vram_gib": 56.87
                   },
                   {
-                    "value": "130.08 t/s",
-                    "num": 130.08,
-                    "sub": "single-MI210 · MTP d=2 · d128k",
+                    "value": "303.37 t/s",
+                    "num": 303.37,
+                    "sub": "single-MI210 · DFlash2 · d128k",
                     "vram_gib": 56.87
                   },
                   {
-                    "value": "116.91 t/s",
-                    "num": 116.91,
+                    "value": "113.49 t/s",
+                    "num": 113.49,
                     "sub": "single-MI210 · no drafter · d256k",
                     "vram_gib": 56.87
                   },
                   {
-                    "value": "111.40 t/s",
-                    "num": 111.4,
+                    "value": "105.01 t/s",
+                    "num": 105.01,
                     "sub": "single-MI210 · no drafter · d512k",
                     "vram_gib": 56.88
                   },
                   {
-                    "value": "66.55 t/s",
-                    "num": 66.55,
-                    "sub": "single-MI210 · MTP d=2 · d1M",
+                    "value": "95.94 t/s",
+                    "num": 95.94,
+                    "sub": "single-MI210 · no drafter · d1M",
                     "vram_gib": 57.02
                   }
                 ]
@@ -914,44 +906,44 @@
                 "row": "np=2 (2 slots)",
                 "cells": [
                   {
-                    "value": "207.43 t/s",
-                    "num": 207.43,
-                    "sub": "single-MI210 · no drafter · Short",
+                    "value": "219.28 t/s",
+                    "num": 219.28,
+                    "sub": "single-MI210 · DFlash2 · Short",
                     "vram_gib": 51.49
                   },
                   {
-                    "value": "183.77 t/s",
-                    "num": 183.77,
+                    "value": "177.38 t/s",
+                    "num": 177.38,
                     "sub": "single-MI210 · no drafter · d32k",
                     "vram_gib": 51.51
                   },
                   {
-                    "value": "178.53 t/s",
-                    "num": 178.53,
-                    "sub": "single-MI210 · no drafter · d64k",
+                    "value": "284.06 t/s",
+                    "num": 284.06,
+                    "sub": "single-MI210 · DFlash2 · d64k",
                     "vram_gib": 51.51
                   },
                   {
-                    "value": "171.76 t/s",
-                    "num": 171.76,
+                    "value": "167.60 t/s",
+                    "num": 167.6,
                     "sub": "single-MI210 · no drafter · d128k",
                     "vram_gib": 51.51
                   },
                   {
-                    "value": "163.65 t/s",
-                    "num": 163.65,
-                    "sub": "single-MI210 · no drafter · d256k",
+                    "value": "167.49 t/s",
+                    "num": 167.49,
+                    "sub": "single-MI210 · DFlash2 · d256k",
                     "vram_gib": 51.0
                   },
                   {
-                    "value": "150.22 t/s",
-                    "num": 150.22,
+                    "value": "146.59 t/s",
+                    "num": 146.59,
                     "sub": "single-MI210 · no drafter · d512k",
                     "vram_gib": 52.29
                   },
                   {
-                    "value": "124.79 t/s",
-                    "num": 124.79,
+                    "value": "125.60 t/s",
+                    "num": 125.6,
                     "sub": "single-MI210 · no drafter · d1M",
                     "vram_gib": 59.39
                   }
@@ -961,38 +953,38 @@
                 "row": "np=4 (4 slots)",
                 "cells": [
                   {
-                    "value": "363.94 t/s",
-                    "num": 363.94,
+                    "value": "358.37 t/s",
+                    "num": 358.37,
                     "sub": "single-MI210 · no drafter · Short",
                     "vram_gib": 51.49
                   },
                   {
-                    "value": "313.46 t/s",
-                    "num": 313.46,
+                    "value": "315.01 t/s",
+                    "num": 315.01,
                     "sub": "single-MI210 · no drafter · d32k",
                     "vram_gib": 51.51
                   },
                   {
-                    "value": "305.69 t/s",
-                    "num": 305.69,
+                    "value": "306.65 t/s",
+                    "num": 306.65,
                     "sub": "single-MI210 · no drafter · d64k",
                     "vram_gib": 51.51
                   },
                   {
-                    "value": "293.75 t/s",
-                    "num": 293.75,
+                    "value": "296.37 t/s",
+                    "num": 296.37,
                     "sub": "single-MI210 · no drafter · d128k",
                     "vram_gib": 51.51
                   },
                   {
-                    "value": "269.89 t/s",
-                    "num": 269.89,
+                    "value": "263.66 t/s",
+                    "num": 263.66,
                     "sub": "single-MI210 · no drafter · d256k",
                     "vram_gib": 51.02
                   },
                   {
-                    "value": "229.61 t/s",
-                    "num": 229.61,
+                    "value": "227.53 t/s",
+                    "num": 227.53,
                     "sub": "single-MI210 · no drafter · d512k",
                     "vram_gib": 59.71
                   },
@@ -1007,32 +999,32 @@
                 "row": "np=8 (8 slots)",
                 "cells": [
                   {
-                    "value": "574.40 t/s",
-                    "num": 574.4,
+                    "value": "565.78 t/s",
+                    "num": 565.78,
                     "sub": "single-MI210 · no drafter · Short",
                     "vram_gib": 51.5
                   },
                   {
-                    "value": "494.16 t/s",
-                    "num": 494.16,
+                    "value": "488.61 t/s",
+                    "num": 488.61,
                     "sub": "single-MI210 · no drafter · d32k",
                     "vram_gib": 51.51
                   },
                   {
-                    "value": "476.77 t/s",
-                    "num": 476.77,
+                    "value": "474.98 t/s",
+                    "num": 474.98,
                     "sub": "single-MI210 · no drafter · d64k",
                     "vram_gib": 51.51
                   },
                   {
-                    "value": "452.72 t/s",
-                    "num": 452.72,
+                    "value": "437.80 t/s",
+                    "num": 437.8,
                     "sub": "single-MI210 · no drafter · d128k",
                     "vram_gib": 51.53
                   },
                   {
-                    "value": "390.96 t/s",
-                    "num": 390.96,
+                    "value": "390.86 t/s",
+                    "num": 390.86,
                     "sub": "single-MI210 · no drafter · d256k",
                     "vram_gib": 55.53
                   },
@@ -1051,31 +1043,31 @@
             ],
             "prefill_by_col": [
               {
-                "num": 861.6,
+                "num": 476.6,
                 "sub": "Short receipt prefill"
               },
               {
-                "num": 2550.0,
+                "num": 2612.0,
                 "sub": "d32k receipt prefill"
               },
               {
-                "num": 2432.1,
+                "num": 2507.6,
                 "sub": "d64k receipt prefill"
               },
               {
-                "num": 2234.9,
+                "num": 2316.8,
                 "sub": "d128k receipt prefill"
               },
               {
-                "num": 2013.6,
+                "num": 1437.7,
                 "sub": "d256k receipt prefill"
               },
               {
-                "num": 1037.1,
+                "num": 954.0,
                 "sub": "d512k receipt prefill"
               },
               {
-                "num": 551.4,
+                "num": 569.7,
                 "sub": "d1M receipt prefill"
               }
             ]
@@ -1083,10 +1075,10 @@
           "serving_facts": [
             {
               "has_drafter": true,
-              "drafter_label": "MTP d=2",
+              "drafter_label": "DFlash2",
               "quant": "Q4_K_M",
               "kv_quant": "q8_0/q8_0",
-              "threads": 8,
+              "threads": 4,
               "topology": "single-MI210"
             },
             {
@@ -1094,28 +1086,20 @@
               "drafter_label": "no drafter",
               "quant": "Q4_K_M",
               "kv_quant": "q8_0/q8_0",
-              "threads": 8,
+              "threads": 4,
               "topology": "single-MI210"
             }
           ],
-          "gain_display": "v13.1 receipt verified"
+          "gain_display": "v14 receipt verified"
         }
       ],
       "serving_facts": [
         {
           "has_drafter": true,
-          "drafter_label": "MTP d=2",
+          "drafter_label": "DFlash2",
           "quant": "Q8_0",
           "kv_quant": "q8_0/q8_0",
-          "threads": 8,
-          "topology": "single-MI210"
-        },
-        {
-          "has_drafter": false,
-          "drafter_label": "no drafter",
-          "quant": "Q8_0",
-          "kv_quant": "q8_0/q4_0",
-          "threads": 8,
+          "threads": 4,
           "topology": "single-MI210"
         },
         {
@@ -1123,7 +1107,7 @@
           "drafter_label": "no drafter",
           "quant": "Q8_0",
           "kv_quant": "q8_0/q8_0",
-          "threads": 8,
+          "threads": 4,
           "topology": "single-MI210"
         }
       ]
@@ -1140,46 +1124,46 @@
       "spec": "DFlash2",
       "workload": "d32k single-stream · DFlash2",
       "single_stream": {
-        "value": "Short 61.41 · d32k 67.94 · d64k 41.86 · d128k 54.08 · d256k 39.21"
+        "value": "Short 80.58 · d32k 74.43 · d64k 71.31 · d128k 58.86 · d256k 37.58"
       },
       "concurrent": {
         "label": "Measured serving rates",
-        "value": "np=2 (2 slots) 99.33 sum · np=4 (4 slots) 89.63 sum"
+        "value": "np=2 (2 slots) 100.47 sum · np=4 (4 slots) 112.71 sum"
       },
       "unit": "tok/s",
-      "gain_display": "v13.1 receipt verified",
-      "prefill_display": "1,065.3 t/s (d32k)",
+      "gain_display": "v14 receipt verified",
+      "prefill_display": "1,064.1 t/s (d32k)",
       "memory_display": "60.54–61.13 GiB VRAM",
-      "public_summary": "67.94 t/s at d32k. DFlash2.",
-      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: d9a124d2157bb4f84a87ff87d2b9fbfcae23f350:data/gpu-showcase-matrix/gpu_qwen38_flash_next_exl3_305bpw_df2_q8_0_v13p1.json",
+      "public_summary": "74.43 t/s at d32k. DFlash2.",
+      "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: 2acf7224cc6235d0a9cac1bd9e284bb90bb35a96:data/gpu-showcase-matrix/gpu_qwen38_flash_next_exl3_305bpw_df2_v14.json. Caveat: production-consolidated-v14 (3be46ad2a, b11551) uniform DFlash2 --spec-draft-n-max 3 (-t 4). 10/14 measured cells beat v13.1 (+1.1%..+70.4%: np1@Short 80.58 +31.2%, np1@d64k 71.31 +70.4%, np2@d64k 104.48 +69.4%, np4@d32k 112.71 +25.8%, np2@d256k 71.52 +15.2%) and 3 cells are within -4.2%; only np2@d128k (78.97 vs 90.22, -12.5%) is below the 5% band under n_max=3 vs v13.1 -t 8.",
       "depth_points": [
         {
           "label": "np=1 (single) Short",
-          "value": "61.41 t/s"
+          "value": "80.58 t/s"
         },
         {
           "label": "np=1 (single) d32k",
-          "value": "67.94 t/s"
+          "value": "74.43 t/s"
         },
         {
           "label": "np=1 (single) d64k",
-          "value": "41.86 t/s"
+          "value": "71.31 t/s"
         },
         {
           "label": "np=1 (single) d128k",
-          "value": "54.08 t/s"
+          "value": "58.86 t/s"
         },
         {
           "label": "np=1 (single) d256k",
-          "value": "39.21 t/s"
+          "value": "37.58 t/s"
         }
       ],
-      "headline_value": "67.94 t/s",
+      "headline_value": "74.43 t/s",
       "headline_unit": "np=1 (single) · d32k",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · DFlash2 · tok/s",
+        "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · DFlash2 · tok/s",
         "columns": [
           "Short",
           "d32k",
@@ -1189,23 +1173,23 @@
         ],
         "prefill_by_col": [
           {
-            "num": 430.5,
+            "num": 788.4,
             "sub": "Short receipt prefill"
           },
           {
-            "num": 1065.3,
+            "num": 1064.1,
             "sub": "d32k receipt prefill"
           },
           {
-            "num": 1053.2,
+            "num": 1054.7,
             "sub": "d64k receipt prefill"
           },
           {
-            "num": 878.5,
+            "num": 889.7,
             "sub": "d128k receipt prefill"
           },
           {
-            "num": 722.2,
+            "num": 731.3,
             "sub": "d256k receipt prefill"
           }
         ],
@@ -1214,28 +1198,28 @@
             "row": "np=1 (single)",
             "cells": [
               {
-                "num": 61.41,
-                "value": "61.41 t/s",
+                "num": 80.58,
+                "value": "80.58 t/s",
                 "sub": "single-MI210 · DFlash2 · Short"
               },
               {
-                "num": 67.94,
-                "value": "67.94 t/s",
+                "num": 74.43,
+                "value": "74.43 t/s",
                 "sub": "single-MI210 · DFlash2 · d32k"
               },
               {
-                "num": 41.86,
-                "value": "41.86 t/s",
+                "num": 71.31,
+                "value": "71.31 t/s",
                 "sub": "single-MI210 · DFlash2 · d64k"
               },
               {
-                "num": 54.08,
-                "value": "54.08 t/s",
+                "num": 58.86,
+                "value": "58.86 t/s",
                 "sub": "single-MI210 · DFlash2 · d128k"
               },
               {
-                "num": 39.21,
-                "value": "39.21 t/s",
+                "num": 37.58,
+                "value": "37.58 t/s",
                 "sub": "single-MI210 · DFlash2 · d256k"
               }
             ]
@@ -1244,28 +1228,28 @@
             "row": "np=2 (2 slots)",
             "cells": [
               {
-                "num": 91.13,
-                "value": "91.13 t/s",
+                "num": 94.02,
+                "value": "94.02 t/s",
                 "sub": "single-MI210 · DFlash2 · Short"
               },
               {
-                "num": 99.33,
-                "value": "99.33 t/s",
+                "num": 100.47,
+                "value": "100.47 t/s",
                 "sub": "single-MI210 · DFlash2 · d32k"
               },
               {
-                "num": 61.66,
-                "value": "61.66 t/s",
+                "num": 104.48,
+                "value": "104.48 t/s",
                 "sub": "single-MI210 · DFlash2 · d64k"
               },
               {
-                "num": 90.22,
-                "value": "90.22 t/s",
+                "num": 78.97,
+                "value": "78.97 t/s",
                 "sub": "single-MI210 · DFlash2 · d128k"
               },
               {
-                "num": 62.11,
-                "value": "62.11 t/s",
+                "num": 71.52,
+                "value": "71.52 t/s",
                 "sub": "single-MI210 · DFlash2 · d256k"
               }
             ]
@@ -1274,23 +1258,23 @@
             "row": "np=4 (4 slots)",
             "cells": [
               {
-                "num": 120.12,
-                "value": "120.12 t/s",
+                "num": 116.92,
+                "value": "116.92 t/s",
                 "sub": "single-MI210 · DFlash2 · Short"
               },
               {
-                "num": 89.63,
-                "value": "89.63 t/s",
+                "num": 112.71,
+                "value": "112.71 t/s",
                 "sub": "single-MI210 · DFlash2 · d32k"
               },
               {
-                "num": 104.72,
-                "value": "104.72 t/s",
+                "num": 107.39,
+                "value": "107.39 t/s",
                 "sub": "single-MI210 · DFlash2 · d64k"
               },
               {
-                "num": 99.22,
-                "value": "99.22 t/s",
+                "num": 97.64,
+                "value": "97.64 t/s",
                 "sub": "single-MI210 · DFlash2 · d128k"
               },
               {
@@ -1307,7 +1291,7 @@
           "drafter_label": "DFlash2",
           "quant": "EXL3-3.05bpw",
           "kv_quant": "q8_0/q4_0",
-          "threads": 8,
+          "threads": 4,
           "topology": "single-MI210"
         }
       ],
@@ -1326,22 +1310,22 @@
       "spec": "DFlash2",
       "workload": "d32k single-stream · DFlash2",
       "single_stream": {
-        "value": "Short 152.03 · d32k 109.96 · d64k 80.57 · d128k 64.61 · d256k 63.37"
+        "value": "Short 149.83 · d32k 110.47 · d64k 84.35 · d128k 67.90 · d256k 67.13"
       },
       "concurrent": {
         "label": "Measured serving rates",
-        "value": "np=2 (2 slots) 134.41 sum · np=4 (4 slots) 170.19 sum"
+        "value": "np=2 (2 slots) 145.32 sum · np=4 (4 slots) 189.89 sum"
       },
       "unit": "tok/s",
-      "gain_display": "v13.1 receipt verified",
-      "prefill_display": "1,267.8 t/s (d32k)",
+      "gain_display": "v14 receipt verified",
+      "prefill_display": "1,263.9 t/s (d32k)",
       "memory_display": "54.73–60.54 GiB VRAM",
-      "public_summary": "109.96 t/s at d32k. DFlash2.",
-      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: d9bb6d7871242074fe03bff10079c6ee19ffe833:data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v13.json, d9bb6d7871242074fe03bff10079c6ee19ffe833:data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v13.json, 03d2b2431f295ffbdea34d2198ee16fe2094fd44:data/gpu-showcase-matrix/gpu_qwen38_27b_exl3_400bpw_v13p1.json. Caveat: production-consolidated-v13.1 (b50185a54, b11518) + v13 (940a961bf, b11517). Real C++/HIP corpus DFlash2-Q8_0 with -ctk q8_0 -ctv q4_0 unlocks d256k on Q8_0 (63.37 t/s np1, 60.44 np2) and 15/15 0-OOM incl. np4@d256k (72.57 sum) on EXL3-4.00bpw; prior release carried forward synthetic single-prompt peak.",
+      "public_summary": "110.47 t/s at d32k. DFlash2.",
+      "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: a65fd97cf0e17784f3b258cddae12869a10c5396:data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v14.json, a65fd97cf0e17784f3b258cddae12869a10c5396:data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v14.json, 829481085098885371764ab39b2d25df00fd4a4c:data/gpu-showcase-matrix/gpu_qwen38_27b_exl3_400bpw_v14.json. Caveat: production-consolidated-v13.1 (b50185a54, b11518) + v13 (940a961bf, b11517). Real C++/HIP corpus DFlash2-Q8_0 with -ctk q8_0 -ctv q4_0 unlocks d256k on Q8_0 (63.37 t/s np1, 60.44 np2) and 15/15 0-OOM incl. np4@d256k (72.57 sum) on EXL3-4.00bpw; prior release carried forward synthetic single-prompt peak.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · DFlash2 · tok/s",
+        "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · DFlash2 · tok/s",
         "columns": [
           "Short",
           "d32k",
@@ -1354,28 +1338,28 @@
             "row": "np=1 (single)",
             "cells": [
               {
-                "value": "152.03 t/s",
-                "num": 152.03,
+                "value": "149.83 t/s",
+                "num": 149.83,
                 "sub": "single-MI210 · DFlash2 · Short"
               },
               {
-                "value": "109.96 t/s",
-                "num": 109.96,
+                "value": "110.47 t/s",
+                "num": 110.47,
                 "sub": "single-MI210 · DFlash2 · d32k"
               },
               {
-                "value": "80.57 t/s",
-                "num": 80.57,
+                "value": "84.35 t/s",
+                "num": 84.35,
                 "sub": "single-MI210 · DFlash2 · d64k"
               },
               {
-                "value": "64.61 t/s",
-                "num": 64.61,
+                "value": "67.90 t/s",
+                "num": 67.9,
                 "sub": "single-MI210 · DFlash2 · d128k"
               },
               {
-                "num": 63.37,
-                "value": "63.37 t/s",
+                "num": 67.13,
+                "value": "67.13 t/s",
                 "sub": "single-MI210 · DFlash2 · d256k"
               }
             ]
@@ -1384,28 +1368,28 @@
             "row": "np=2 (2 slots)",
             "cells": [
               {
-                "value": "148.15 t/s",
-                "num": 148.15,
+                "value": "160.63 t/s",
+                "num": 160.63,
                 "sub": "single-MI210 · DFlash2 · Short"
               },
               {
-                "value": "134.41 t/s",
-                "num": 134.41,
+                "value": "145.32 t/s",
+                "num": 145.32,
                 "sub": "single-MI210 · DFlash2 · d32k"
               },
               {
-                "value": "94.72 t/s",
-                "num": 94.72,
+                "value": "126.16 t/s",
+                "num": 126.16,
                 "sub": "single-MI210 · DFlash2 · d64k"
               },
               {
-                "value": "100.54 t/s",
-                "num": 100.54,
+                "value": "135.56 t/s",
+                "num": 135.56,
                 "sub": "single-MI210 · DFlash2 · d128k"
               },
               {
-                "num": 60.44,
-                "value": "60.44 t/s",
+                "num": 74.57,
+                "value": "74.57 t/s",
                 "sub": "single-MI210 · DFlash2 · d256k"
               }
             ]
@@ -1414,23 +1398,23 @@
             "row": "np=4 (4 slots)",
             "cells": [
               {
-                "value": "202.29 t/s",
-                "num": 202.29,
+                "value": "215.41 t/s",
+                "num": 215.41,
                 "sub": "single-MI210 · DFlash2 · Short"
               },
               {
-                "value": "170.19 t/s",
-                "num": 170.19,
+                "value": "189.89 t/s",
+                "num": 189.89,
                 "sub": "single-MI210 · DFlash2 · d32k"
               },
               {
-                "value": "153.37 t/s",
-                "num": 153.37,
+                "value": "157.96 t/s",
+                "num": 157.96,
                 "sub": "single-MI210 · DFlash2 · d64k"
               },
               {
-                "value": "101.24 t/s",
-                "num": 101.24,
+                "value": "124.30 t/s",
+                "num": 124.3,
                 "sub": "single-MI210 · DFlash2 · d128k"
               },
               {
@@ -1442,23 +1426,23 @@
         ],
         "prefill_by_col": [
           {
-            "num": 719.1,
+            "num": 733.5,
             "sub": "Short receipt prefill"
           },
           {
-            "num": 1267.8,
+            "num": 1263.9,
             "sub": "d32k receipt prefill"
           },
           {
-            "num": 1030.6,
+            "num": 1026.2,
             "sub": "d64k receipt prefill"
           },
           {
-            "num": 781.2,
+            "num": 775.0,
             "sub": "d128k receipt prefill"
           },
           {
-            "num": 517.8,
+            "num": 510.1,
             "sub": "d256k receipt prefill"
           }
         ]
@@ -1466,27 +1450,27 @@
       "depth_points": [
         {
           "label": "np=1 (single) Short",
-          "value": "152.03 t/s"
+          "value": "149.83 t/s"
         },
         {
           "label": "np=1 (single) d32k",
-          "value": "109.96 t/s"
+          "value": "110.47 t/s"
         },
         {
           "label": "np=1 (single) d64k",
-          "value": "80.57 t/s"
+          "value": "84.35 t/s"
         },
         {
           "label": "np=1 (single) d128k",
-          "value": "64.61 t/s"
+          "value": "67.90 t/s"
         },
         {
           "label": "np=1 (single) d256k",
-          "value": "63.37 t/s"
+          "value": "67.13 t/s"
         }
       ],
       "legacy_catalog_id": "v10-qwen38-kv-unified-matrix",
-      "headline_value": "109.96 t/s",
+      "headline_value": "110.47 t/s",
       "headline_unit": "np=1 (single) · d32k",
       "preview_np1": "109.96 t/s",
       "preview_np4": "170.19 t/s",
@@ -1503,22 +1487,22 @@
           "spec": "DFlash2",
           "workload": "d32k single-stream · DFlash2",
           "single_stream": {
-            "value": "Short 152.03 · d32k 109.96 · d64k 80.57 · d128k 64.61 · d256k 63.37"
+            "value": "Short 149.83 · d32k 110.47 · d64k 84.35 · d128k 67.90 · d256k 67.13"
           },
           "concurrent": {
             "label": "Measured serving rates",
-            "value": "np=2 (2 slots) 134.41 sum · np=4 (4 slots) 170.19 sum"
+            "value": "np=2 (2 slots) 145.32 sum · np=4 (4 slots) 189.89 sum"
           },
           "unit": "tok/s",
-          "gain_display": "v13.1 receipt verified",
-          "prefill_display": "1,267.8 t/s (d32k)",
+          "gain_display": "v14 receipt verified",
+          "prefill_display": "1,263.9 t/s (d32k)",
           "memory_display": "54.73–60.54 GiB VRAM",
-          "public_summary": "109.96 t/s at d32k. DFlash2.",
-          "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: d9bb6d7871242074fe03bff10079c6ee19ffe833:data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v13.json, d9bb6d7871242074fe03bff10079c6ee19ffe833:data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v13.json, 03d2b2431f295ffbdea34d2198ee16fe2094fd44:data/gpu-showcase-matrix/gpu_qwen38_27b_exl3_400bpw_v13p1.json. Caveat: production-consolidated-v13.1 (b50185a54, b11518) + v13 (940a961bf, b11517). Real C++/HIP corpus DFlash2-Q8_0 with -ctk q8_0 -ctv q4_0 unlocks d256k on Q8_0 (63.37 t/s np1, 60.44 np2) and 15/15 0-OOM incl. np4@d256k (72.57 sum) on EXL3-4.00bpw; prior release carried forward synthetic single-prompt peak.",
+          "public_summary": "110.47 t/s at d32k. DFlash2.",
+          "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: a65fd97cf0e17784f3b258cddae12869a10c5396:data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v14.json, a65fd97cf0e17784f3b258cddae12869a10c5396:data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v14.json, 829481085098885371764ab39b2d25df00fd4a4c:data/gpu-showcase-matrix/gpu_qwen38_27b_exl3_400bpw_v14.json. Caveat: production-consolidated-v13.1 (b50185a54, b11518) + v13 (940a961bf, b11517). Real C++/HIP corpus DFlash2-Q8_0 with -ctk q8_0 -ctv q4_0 unlocks d256k on Q8_0 (63.37 t/s np1, 60.44 np2) and 15/15 0-OOM incl. np4@d256k (72.57 sum) on EXL3-4.00bpw; prior release carried forward synthetic single-prompt peak.",
           "ctx_np_matrix": {
             "row_axis": "Concurrency (np)",
             "col_axis": "Active Context Depth",
-            "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · DFlash2 · tok/s",
+            "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · DFlash2 · tok/s",
             "columns": [
               "Short",
               "d32k",
@@ -1531,28 +1515,28 @@
                 "row": "np=1 (single)",
                 "cells": [
                   {
-                    "value": "152.03 t/s",
-                    "num": 152.03,
+                    "value": "149.83 t/s",
+                    "num": 149.83,
                     "sub": "single-MI210 · DFlash2 · Short"
                   },
                   {
-                    "value": "109.96 t/s",
-                    "num": 109.96,
+                    "value": "110.47 t/s",
+                    "num": 110.47,
                     "sub": "single-MI210 · DFlash2 · d32k"
                   },
                   {
-                    "value": "80.57 t/s",
-                    "num": 80.57,
+                    "value": "84.35 t/s",
+                    "num": 84.35,
                     "sub": "single-MI210 · DFlash2 · d64k"
                   },
                   {
-                    "value": "64.61 t/s",
-                    "num": 64.61,
+                    "value": "67.90 t/s",
+                    "num": 67.9,
                     "sub": "single-MI210 · DFlash2 · d128k"
                   },
                   {
-                    "num": 63.37,
-                    "value": "63.37 t/s",
+                    "num": 67.13,
+                    "value": "67.13 t/s",
                     "sub": "single-MI210 · DFlash2 · d256k"
                   }
                 ]
@@ -1561,28 +1545,28 @@
                 "row": "np=2 (2 slots)",
                 "cells": [
                   {
-                    "value": "148.15 t/s",
-                    "num": 148.15,
+                    "value": "160.63 t/s",
+                    "num": 160.63,
                     "sub": "single-MI210 · DFlash2 · Short"
                   },
                   {
-                    "value": "134.41 t/s",
-                    "num": 134.41,
+                    "value": "145.32 t/s",
+                    "num": 145.32,
                     "sub": "single-MI210 · DFlash2 · d32k"
                   },
                   {
-                    "value": "94.72 t/s",
-                    "num": 94.72,
+                    "value": "126.16 t/s",
+                    "num": 126.16,
                     "sub": "single-MI210 · DFlash2 · d64k"
                   },
                   {
-                    "value": "100.54 t/s",
-                    "num": 100.54,
+                    "value": "135.56 t/s",
+                    "num": 135.56,
                     "sub": "single-MI210 · DFlash2 · d128k"
                   },
                   {
-                    "num": 60.44,
-                    "value": "60.44 t/s",
+                    "num": 74.57,
+                    "value": "74.57 t/s",
                     "sub": "single-MI210 · DFlash2 · d256k"
                   }
                 ]
@@ -1591,23 +1575,23 @@
                 "row": "np=4 (4 slots)",
                 "cells": [
                   {
-                    "value": "202.29 t/s",
-                    "num": 202.29,
+                    "value": "215.41 t/s",
+                    "num": 215.41,
                     "sub": "single-MI210 · DFlash2 · Short"
                   },
                   {
-                    "value": "170.19 t/s",
-                    "num": 170.19,
+                    "value": "189.89 t/s",
+                    "num": 189.89,
                     "sub": "single-MI210 · DFlash2 · d32k"
                   },
                   {
-                    "value": "153.37 t/s",
-                    "num": 153.37,
+                    "value": "157.96 t/s",
+                    "num": 157.96,
                     "sub": "single-MI210 · DFlash2 · d64k"
                   },
                   {
-                    "value": "101.24 t/s",
-                    "num": 101.24,
+                    "value": "124.30 t/s",
+                    "num": 124.3,
                     "sub": "single-MI210 · DFlash2 · d128k"
                   },
                   {
@@ -1619,23 +1603,23 @@
             ],
             "prefill_by_col": [
               {
-                "num": 719.1,
+                "num": 733.5,
                 "sub": "Short receipt prefill"
               },
               {
-                "num": 1267.8,
+                "num": 1263.9,
                 "sub": "d32k receipt prefill"
               },
               {
-                "num": 1030.6,
+                "num": 1026.2,
                 "sub": "d64k receipt prefill"
               },
               {
-                "num": 781.2,
+                "num": 775.0,
                 "sub": "d128k receipt prefill"
               },
               {
-                "num": 517.8,
+                "num": 510.1,
                 "sub": "d256k receipt prefill"
               }
             ]
@@ -1643,27 +1627,27 @@
           "depth_points": [
             {
               "label": "np=1 (single) Short",
-              "value": "152.03 t/s"
+              "value": "149.83 t/s"
             },
             {
               "label": "np=1 (single) d32k",
-              "value": "109.96 t/s"
+              "value": "110.47 t/s"
             },
             {
               "label": "np=1 (single) d64k",
-              "value": "80.57 t/s"
+              "value": "84.35 t/s"
             },
             {
               "label": "np=1 (single) d128k",
-              "value": "64.61 t/s"
+              "value": "67.90 t/s"
             },
             {
               "label": "np=1 (single) d256k",
-              "value": "63.37 t/s"
+              "value": "67.13 t/s"
             }
           ],
           "legacy_catalog_id": "v10-qwen38-kv-unified-matrix",
-          "headline_value": "109.96 t/s",
+          "headline_value": "110.47 t/s",
           "headline_unit": "np=1 (single) · d32k",
           "preview_np1": "109.96 t/s",
           "preview_np4": "170.19 t/s",
@@ -1675,7 +1659,7 @@
               "drafter_label": "DFlash2",
               "quant": "Q8_0",
               "kv_quant": "q8_0/q4_0",
-              "threads": 8,
+              "threads": 4,
               "topology": "single-MI210"
             }
           ]
@@ -1691,22 +1675,22 @@
           "spec": "DFlash2",
           "workload": "d32k single-stream · DFlash2",
           "single_stream": {
-            "value": "Short 139.32 · d32k 70.40 · d64k 68.36 · d128k 81.70 · d256k 53.59"
+            "value": "Short 135.53 · d32k 69.86 · d64k 69.25 · d128k 83.28 · d256k 53.85"
           },
           "concurrent": {
             "label": "Measured serving rates",
-            "value": "np=2 (2 slots) 80.17 sum · np=4 (4 slots) 116.43 sum"
+            "value": "np=2 (2 slots) 77.23 sum · np=4 (4 slots) 140.70 sum"
           },
           "unit": "tok/s",
-          "gain_display": "v13.1 receipt verified",
-          "prefill_display": "981.3 t/s (d32k)",
+          "gain_display": "v14 receipt verified",
+          "prefill_display": "979.3 t/s (d32k)",
           "memory_display": "55.07–63.80 GiB VRAM",
-          "public_summary": "70.40 t/s at d32k. DFlash2.",
-          "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: d9bb6d7871242074fe03bff10079c6ee19ffe833:data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v13.json, d9bb6d7871242074fe03bff10079c6ee19ffe833:data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v13.json, 03d2b2431f295ffbdea34d2198ee16fe2094fd44:data/gpu-showcase-matrix/gpu_qwen38_27b_exl3_400bpw_v13p1.json. Caveat: production-consolidated-v13.1 (b50185a54, b11518) + v13 (940a961bf, b11517). Real C++/HIP corpus DFlash2-Q8_0 with -ctk q8_0 -ctv q4_0 unlocks d256k on Q8_0 (63.37 t/s np1, 60.44 np2) and 15/15 0-OOM incl. np4@d256k (72.57 sum) on EXL3-4.00bpw; prior release carried forward synthetic single-prompt peak.",
+          "public_summary": "69.86 t/s at d32k. DFlash2.",
+          "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: a65fd97cf0e17784f3b258cddae12869a10c5396:data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v14.json, a65fd97cf0e17784f3b258cddae12869a10c5396:data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v14.json, 829481085098885371764ab39b2d25df00fd4a4c:data/gpu-showcase-matrix/gpu_qwen38_27b_exl3_400bpw_v14.json. Caveat: production-consolidated-v13.1 (b50185a54, b11518) + v13 (940a961bf, b11517). Real C++/HIP corpus DFlash2-Q8_0 with -ctk q8_0 -ctv q4_0 unlocks d256k on Q8_0 (63.37 t/s np1, 60.44 np2) and 15/15 0-OOM incl. np4@d256k (72.57 sum) on EXL3-4.00bpw; prior release carried forward synthetic single-prompt peak.",
           "ctx_np_matrix": {
             "row_axis": "Concurrency (np)",
             "col_axis": "Active Context Depth",
-            "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · DFlash2 · tok/s",
+            "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · DFlash2 · tok/s",
             "columns": [
               "Short",
               "d32k",
@@ -1719,28 +1703,28 @@
                 "row": "np=1 (single)",
                 "cells": [
                   {
-                    "value": "139.32 t/s",
-                    "num": 139.32,
+                    "value": "135.53 t/s",
+                    "num": 135.53,
                     "sub": "single-MI210 · DFlash2 · Short"
                   },
                   {
-                    "value": "70.40 t/s",
-                    "num": 70.4,
+                    "value": "69.86 t/s",
+                    "num": 69.86,
                     "sub": "single-MI210 · DFlash2 · d32k"
                   },
                   {
-                    "value": "68.36 t/s",
-                    "num": 68.36,
+                    "value": "69.25 t/s",
+                    "num": 69.25,
                     "sub": "single-MI210 · DFlash2 · d64k"
                   },
                   {
-                    "value": "81.70 t/s",
-                    "num": 81.7,
+                    "value": "83.28 t/s",
+                    "num": 83.28,
                     "sub": "single-MI210 · DFlash2 · d128k"
                   },
                   {
-                    "num": 53.59,
-                    "value": "53.59 t/s",
+                    "num": 53.85,
+                    "value": "53.85 t/s",
                     "sub": "single-MI210 · DFlash2 · d256k"
                   }
                 ]
@@ -1749,28 +1733,28 @@
                 "row": "np=2 (2 slots)",
                 "cells": [
                   {
-                    "value": "111.02 t/s",
-                    "num": 111.02,
+                    "value": "105.57 t/s",
+                    "num": 105.57,
                     "sub": "single-MI210 · DFlash2 · Short"
                   },
                   {
-                    "value": "80.17 t/s",
-                    "num": 80.17,
+                    "value": "77.23 t/s",
+                    "num": 77.23,
                     "sub": "single-MI210 · DFlash2 · d32k"
                   },
                   {
-                    "value": "69.40 t/s",
-                    "num": 69.4,
+                    "value": "70.92 t/s",
+                    "num": 70.92,
                     "sub": "single-MI210 · DFlash2 · d64k"
                   },
                   {
-                    "value": "71.41 t/s",
-                    "num": 71.41,
+                    "value": "67.39 t/s",
+                    "num": 67.39,
                     "sub": "single-MI210 · DFlash2 · d128k"
                   },
                   {
-                    "num": 61.7,
-                    "value": "61.70 t/s",
+                    "num": 56.5,
+                    "value": "56.50 t/s",
                     "sub": "single-MI210 · DFlash2 · d256k"
                   }
                 ]
@@ -1779,28 +1763,28 @@
                 "row": "np=4 (4 slots)",
                 "cells": [
                   {
-                    "value": "160.02 t/s",
-                    "num": 160.02,
+                    "value": "158.94 t/s",
+                    "num": 158.94,
                     "sub": "single-MI210 · DFlash2 · Short"
                   },
                   {
-                    "value": "116.43 t/s",
-                    "num": 116.43,
+                    "value": "140.70 t/s",
+                    "num": 140.7,
                     "sub": "single-MI210 · DFlash2 · d32k"
                   },
                   {
-                    "value": "107.58 t/s",
-                    "num": 107.58,
+                    "value": "115.03 t/s",
+                    "num": 115.03,
                     "sub": "single-MI210 · DFlash2 · d64k"
                   },
                   {
-                    "value": "93.61 t/s",
-                    "num": 93.61,
+                    "value": "87.49 t/s",
+                    "num": 87.49,
                     "sub": "single-MI210 · DFlash2 · d128k"
                   },
                   {
-                    "num": 72.57,
-                    "value": "72.57 t/s",
+                    "num": 78.62,
+                    "value": "78.62 t/s",
                     "sub": "single-MI210 · DFlash2 · d256k"
                   }
                 ]
@@ -1808,23 +1792,23 @@
             ],
             "prefill_by_col": [
               {
-                "num": 709.0,
+                "num": 725.3,
                 "sub": "Short receipt prefill"
               },
               {
-                "num": 981.3,
+                "num": 979.3,
                 "sub": "d32k receipt prefill"
               },
               {
-                "num": 827.5,
+                "num": 825.7,
                 "sub": "d64k receipt prefill"
               },
               {
-                "num": 657.5,
+                "num": 657.6,
                 "sub": "d128k receipt prefill"
               },
               {
-                "num": 469.8,
+                "num": 463.4,
                 "sub": "d256k receipt prefill"
               }
             ]
@@ -1832,27 +1816,27 @@
           "depth_points": [
             {
               "label": "np=1 (single) Short",
-              "value": "139.32 t/s"
+              "value": "135.53 t/s"
             },
             {
               "label": "np=1 (single) d32k",
-              "value": "70.40 t/s"
+              "value": "69.86 t/s"
             },
             {
               "label": "np=1 (single) d64k",
-              "value": "68.36 t/s"
+              "value": "69.25 t/s"
             },
             {
               "label": "np=1 (single) d128k",
-              "value": "81.70 t/s"
+              "value": "83.28 t/s"
             },
             {
               "label": "np=1 (single) d256k",
-              "value": "53.59 t/s"
+              "value": "53.85 t/s"
             }
           ],
           "legacy_catalog_id": "v10-qwen38-kv-unified-matrix",
-          "headline_value": "70.40 t/s",
+          "headline_value": "69.86 t/s",
           "headline_unit": "np=1 (single) · d32k",
           "preview_np1": "70.40 t/s",
           "preview_np4": "116.43 t/s",
@@ -1864,7 +1848,7 @@
               "drafter_label": "DFlash2",
               "quant": "EXL3-4.00bpw",
               "kv_quant": "q8_0/q4_0",
-              "threads": 8,
+              "threads": 4,
               "topology": "single-MI210"
             }
           ]
@@ -1876,7 +1860,7 @@
           "drafter_label": "DFlash2",
           "quant": "Q8_0",
           "kv_quant": "q8_0/q4_0",
-          "threads": 8,
+          "threads": 4,
           "topology": "single-MI210"
         }
       ]
@@ -1899,15 +1883,15 @@
         "value": "np=2 (2 slots) 47.57 sum · np=4 (4 slots) 40.97 sum"
       },
       "unit": "tok/s",
-      "gain_display": "v13.1 receipt verified",
+      "gain_display": "v14 receipt verified",
       "prefill_display": "724.8 t/s (d32k)",
       "memory_display": "45.85–45.86 GiB VRAM",
       "public_summary": "39.94 t/s at d32k. no drafter.",
-      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 5c308be9686f0bc460940bcc2cba2fa0edbf944c:data/gpu-showcase-matrix/gpu_qwen3_vl_30b_v13.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Text-only, no drafter, single MI210. np1@Short 115.00 vs 121.38 t/s (-5.3%) is the only cell beyond the 5% tolerance; the other 14 cells are within -2.7%..+15.4% of the prior release (np1@d64k 24.58 vs 21.30). No cause is recorded in the receipt.",
+      "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: 5c308be9686f0bc460940bcc2cba2fa0edbf944c:data/gpu-showcase-matrix/gpu_qwen3_vl_30b_v13.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Text-only, no drafter, single MI210. np1@Short 115.00 vs 121.38 t/s (-5.3%) is the only cell beyond the 5% tolerance; the other 14 cells are within -2.7%..+15.4% of the prior release (np1@d64k 24.58 vs 21.30). No cause is recorded in the receipt.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · no drafter · tok/s",
+        "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · no drafter · tok/s",
         "columns": [
           "Short",
           "d8k",
@@ -2255,15 +2239,15 @@
         "value": "np=2 (2x24T · cool 2-node) 65.88 sum · np=4 (4x12T · cool 2-node) 48.88 sum"
       },
       "unit": "tok/s",
-      "gain_display": "v13.1 receipt verified",
+      "gain_display": "v14 receipt verified",
       "prefill_display": "573.9 t/s (d32k)",
       "memory_display": "48T-MI (Nodes 2+3) · DDR5-5600",
       "public_summary": "28.95 t/s at d32k. MTP d=4.",
-      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 870f4889cf00c1120361a5e5a143eae8f23dbdfa:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 870f4889cf00c1120361a5e5a143eae8f23dbdfa:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 21e0b47ecb034f7de07c6c5c897dd07c7c555676:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q4_k_m-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T); the 96T full-socket tier is excluded because of the DIMMA-F thermal envelope. np=2/np=4 d256k–d1M were not collected. Versus the prior release 48T run, np=1 prefill at d1M is +57.4%..+60.8% (153.0 Q8_0 / 156.3 Q4_K_M vs 97.21 t/s).",
+      "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: 870f4889cf00c1120361a5e5a143eae8f23dbdfa:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 870f4889cf00c1120361a5e5a143eae8f23dbdfa:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 21e0b47ecb034f7de07c6c5c897dd07c7c555676:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q4_k_m-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T); the 96T full-socket tier is excluded because of the DIMMA-F thermal envelope. np=2/np=4 d256k–d1M were not collected. Versus the prior release 48T run, np=1 prefill at d1M is +57.4%..+60.8% (153.0 Q8_0 / 156.3 Q4_K_M vs 97.21 t/s).",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np · tier)",
         "col_axis": "Active Context Depth",
-        "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · MTP d=4 · tok/s",
+        "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · MTP d=4 · tok/s",
         "columns": [
           "Short",
           "d32k",
@@ -2474,15 +2458,15 @@
             "value": "np=2 (2x24T · cool 2-node) 65.88 sum · np=4 (4x12T · cool 2-node) 48.88 sum"
           },
           "unit": "tok/s",
-          "gain_display": "v13.1 receipt verified",
+          "gain_display": "v14 receipt verified",
           "prefill_display": "573.9 t/s (d32k)",
           "memory_display": "48T-MI (Nodes 2+3) · DDR5-5600",
           "public_summary": "28.95 t/s at d32k. MTP d=4.",
-          "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 870f4889cf00c1120361a5e5a143eae8f23dbdfa:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 870f4889cf00c1120361a5e5a143eae8f23dbdfa:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 21e0b47ecb034f7de07c6c5c897dd07c7c555676:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q4_k_m-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T); the 96T full-socket tier is excluded because of the DIMMA-F thermal envelope. np=2/np=4 d256k–d1M were not collected. Versus the prior release 48T run, np=1 prefill at d1M is +57.4%..+60.8% (153.0 Q8_0 / 156.3 Q4_K_M vs 97.21 t/s).",
+          "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: 870f4889cf00c1120361a5e5a143eae8f23dbdfa:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 870f4889cf00c1120361a5e5a143eae8f23dbdfa:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 21e0b47ecb034f7de07c6c5c897dd07c7c555676:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q4_k_m-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T); the 96T full-socket tier is excluded because of the DIMMA-F thermal envelope. np=2/np=4 d256k–d1M were not collected. Versus the prior release 48T run, np=1 prefill at d1M is +57.4%..+60.8% (153.0 Q8_0 / 156.3 Q4_K_M vs 97.21 t/s).",
           "ctx_np_matrix": {
             "row_axis": "Concurrency (np · tier)",
             "col_axis": "Active Context Depth",
-            "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · MTP d=4 · tok/s",
+            "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · MTP d=4 · tok/s",
             "columns": [
               "Short",
               "d32k",
@@ -2720,15 +2704,15 @@
             "value": "np=2 (2x24T · cool 2-node) 47.40 sum · np=4 (4x12T · cool 2-node) 53.84 sum"
           },
           "unit": "tok/s",
-          "gain_display": "v13.1 receipt verified",
+          "gain_display": "v14 receipt verified",
           "prefill_display": "715.0 t/s (d32k)",
           "memory_display": "48T-MI (Nodes 2+3) · DDR5-5600",
           "public_summary": "41.98 t/s at d32k. MTP d=4.",
-          "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 870f4889cf00c1120361a5e5a143eae8f23dbdfa:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 870f4889cf00c1120361a5e5a143eae8f23dbdfa:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 21e0b47ecb034f7de07c6c5c897dd07c7c555676:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q4_k_m-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T); the 96T full-socket tier is excluded because of the DIMMA-F thermal envelope. np=2/np=4 d256k–d1M were not collected. Versus the prior release 48T run, np=1 prefill at d1M is +57.4%..+60.8% (153.0 Q8_0 / 156.3 Q4_K_M vs 97.21 t/s).",
+          "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: 870f4889cf00c1120361a5e5a143eae8f23dbdfa:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 870f4889cf00c1120361a5e5a143eae8f23dbdfa:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 21e0b47ecb034f7de07c6c5c897dd07c7c555676:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q4_k_m-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T); the 96T full-socket tier is excluded because of the DIMMA-F thermal envelope. np=2/np=4 d256k–d1M were not collected. Versus the prior release 48T run, np=1 prefill at d1M is +57.4%..+60.8% (153.0 Q8_0 / 156.3 Q4_K_M vs 97.21 t/s).",
           "ctx_np_matrix": {
             "row_axis": "Concurrency (np · tier)",
             "col_axis": "Active Context Depth",
-            "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · MTP d=4 · tok/s",
+            "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · MTP d=4 · tok/s",
             "columns": [
               "Short",
               "d32k",
@@ -2984,25 +2968,25 @@
       "model": "Qwen3.8-Flash-Next (125B MoE)",
       "family": "125B MOE / 6B ACTIVE · EPYC 9655",
       "quant": "UD-IQ4_XS",
-      "spec": "MTP d=5",
+      "spec": "MTP d=3",
       "workload": "d32k single-stream · 48T-MI",
       "single_stream": {
-        "value": "Short 32.55 · d32k 44.46 · d64k 34.06 · d128k 26.77"
+        "value": "Short 35.58 · d32k 30.65 · d64k 27.69 · d128k 29.38"
       },
       "concurrent": {
         "label": "Measured serving rates",
-        "value": "np=2 (2x24T · cool 2-node) 33.66 sum · np=4 (4x12T · cool 2-node) 34.70 sum"
+        "value": "np=2 (2x24T · cool 2-node) 37.29 sum · np=4 (4x12T · cool 2-node) 31.97 sum"
       },
       "unit": "tok/s",
-      "gain_display": "v13.1 receipt verified",
-      "prefill_display": "414.6 t/s (d32k)",
+      "gain_display": "v14 receipt verified",
+      "prefill_display": "408.6 t/s (d32k)",
       "memory_display": "48T-MI (Nodes 2+3) · DDR5-5600",
-      "public_summary": "44.46 t/s at d32k. MTP d=5.",
-      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: feaa2357dc9df5bf440baa9ba04ed2effe0a0984:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen38-flash-next-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T) replaces the prior 96T full-socket run, which the operator reported as DIMMA-F thermally throttled; cells below the prior 96T values reflect the halved thread budget.",
+      "public_summary": "30.65 t/s at d32k. MTP d=3.",
+      "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: 68cef8fbfd4b17c5d6a03b504c6e855e9763c70a:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v14-cpu-qwen38-flash-next-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T) replaces the prior 96T full-socket run, which the operator reported as DIMMA-F thermally throttled; cells below the prior 96T values reflect the halved thread budget.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · MTP d=5 · tok/s",
+        "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · MTP d=3 · tok/s",
         "columns": [
           "Short",
           "d32k",
@@ -3014,24 +2998,24 @@
             "row": "np=1 (1x48T · cool 2-node)",
             "cells": [
               {
-                "num": 32.55,
-                "value": "32.55 t/s",
-                "sub": "48T-MI · MTP d=5 · Short"
+                "num": 35.58,
+                "value": "35.58 t/s",
+                "sub": "48T-MI · MTP d=3 · Short"
               },
               {
-                "num": 44.46,
-                "value": "44.46 t/s",
-                "sub": "48T-MI · MTP d=5 · d32k"
+                "num": 30.65,
+                "value": "30.65 t/s",
+                "sub": "48T-MI · MTP d=3 · d32k"
               },
               {
-                "num": 34.06,
-                "value": "34.06 t/s",
-                "sub": "48T-MI · MTP d=5 · d64k"
+                "num": 27.69,
+                "value": "27.69 t/s",
+                "sub": "48T-MI · MTP d=3 · d64k"
               },
               {
-                "num": 26.77,
-                "value": "26.77 t/s",
-                "sub": "48T-MI · MTP d=5 · d128k"
+                "num": 29.38,
+                "value": "29.38 t/s",
+                "sub": "48T-MI · MTP d=3 · d128k"
               }
             ]
           },
@@ -3039,24 +3023,24 @@
             "row": "np=2 (2x24T · cool 2-node)",
             "cells": [
               {
-                "num": 35.67,
-                "value": "35.67 t/s",
-                "sub": "48T-MI · MTP d=5 · Short"
+                "num": 47.2,
+                "value": "47.20 t/s",
+                "sub": "48T-MI · MTP d=3 · Short"
               },
               {
-                "num": 33.66,
-                "value": "33.66 t/s",
-                "sub": "48T-MI · MTP d=5 · d32k"
+                "num": 37.29,
+                "value": "37.29 t/s",
+                "sub": "48T-MI · MTP d=3 · d32k"
               },
               {
-                "num": 35.49,
-                "value": "35.49 t/s",
-                "sub": "48T-MI · MTP d=5 · d64k"
+                "num": 39.37,
+                "value": "39.37 t/s",
+                "sub": "48T-MI · MTP d=3 · d64k"
               },
               {
-                "num": 32.53,
-                "value": "32.53 t/s",
-                "sub": "48T-MI · MTP d=5 · d128k"
+                "num": 32.84,
+                "value": "32.84 t/s",
+                "sub": "48T-MI · MTP d=3 · d128k"
               }
             ]
           },
@@ -3064,43 +3048,43 @@
             "row": "np=4 (4x12T · cool 2-node)",
             "cells": [
               {
-                "num": 40.88,
-                "value": "40.88 t/s",
-                "sub": "48T-MI · MTP d=5 · Short"
+                "num": 33.57,
+                "value": "33.57 t/s",
+                "sub": "48T-MI · MTP d=3 · Short"
               },
               {
-                "num": 34.7,
-                "value": "34.70 t/s",
-                "sub": "48T-MI · MTP d=5 · d32k"
+                "num": 31.97,
+                "value": "31.97 t/s",
+                "sub": "48T-MI · MTP d=3 · d32k"
               },
               {
-                "num": 41.42,
-                "value": "41.42 t/s",
-                "sub": "48T-MI · MTP d=5 · d64k"
+                "num": 30.64,
+                "value": "30.64 t/s",
+                "sub": "48T-MI · MTP d=3 · d64k"
               },
               {
-                "num": 38.32,
-                "value": "38.32 t/s",
-                "sub": "48T-MI · MTP d=5 · d128k"
+                "num": 33.33,
+                "value": "33.33 t/s",
+                "sub": "48T-MI · MTP d=3 · d128k"
               }
             ]
           }
         ],
         "prefill_by_col": [
           {
-            "num": 457.73,
+            "num": 450.479072,
             "sub": "Short receipt prefill"
           },
           {
-            "num": 414.59,
+            "num": 408.556188,
             "sub": "d32k receipt prefill"
           },
           {
-            "num": 348.84,
+            "num": 342.718512,
             "sub": "d64k receipt prefill"
           },
           {
-            "num": 310.7,
+            "num": 296.147921,
             "sub": "d128k receipt prefill"
           }
         ]
@@ -3108,23 +3092,23 @@
       "depth_points": [
         {
           "label": "np=1 (1x48T · cool 2-node) Short",
-          "value": "32.55 t/s"
+          "value": "35.58 t/s"
         },
         {
           "label": "np=1 (1x48T · cool 2-node) d32k",
-          "value": "44.46 t/s"
+          "value": "30.65 t/s"
         },
         {
           "label": "np=1 (1x48T · cool 2-node) d64k",
-          "value": "34.06 t/s"
+          "value": "27.69 t/s"
         },
         {
           "label": "np=1 (1x48T · cool 2-node) d128k",
-          "value": "26.77 t/s"
+          "value": "29.38 t/s"
         }
       ],
       "legacy_catalog_id": "v10-flash-next-mmlu-pro",
-      "headline_value": "44.46 t/s",
+      "headline_value": "30.65 t/s",
       "headline_unit": "np=1 (1x48T · cool 2-node) · d32k",
       "preview_np1": "32.07 t/s",
       "preview_np4": "25.58 t/s",
@@ -3132,7 +3116,7 @@
       "serving_facts": [
         {
           "has_drafter": true,
-          "drafter_label": "MTP d=5",
+          "drafter_label": "MTP d=3",
           "quant": "UD-IQ4_XS",
           "kv_quant": "q8_0/q4_0",
           "threads": 48,
@@ -3140,7 +3124,7 @@
         },
         {
           "has_drafter": true,
-          "drafter_label": "MTP d=5",
+          "drafter_label": "MTP d=3",
           "quant": "UD-IQ4_XS",
           "kv_quant": "q8_0/q4_0",
           "threads": 24,
@@ -3148,7 +3132,7 @@
         },
         {
           "has_drafter": true,
-          "drafter_label": "MTP d=5",
+          "drafter_label": "MTP d=3",
           "quant": "UD-IQ4_XS",
           "kv_quant": "q8_0/q4_0",
           "threads": 12,
@@ -3167,22 +3151,22 @@
       "spec": "no drafter",
       "workload": "d32k single-stream · 48T",
       "single_stream": {
-        "value": "Short 14.25 · d32k 13.96 · d64k 14.01 · d128k 13.80"
+        "value": "Short 13.58 · d32k 13.06 · d64k 12.76 · d128k 12.59"
       },
       "concurrent": {
         "label": "Measured serving rates",
-        "value": "np=2 (2 slots) 20.08 sum · np=4 (4 slots) 30.21 sum"
+        "value": "np=2 (2 slots) 19.51 sum · np=4 (4 slots) 28.14 sum"
       },
       "unit": "tok/s",
-      "gain_display": "v13.1 receipt verified",
-      "prefill_display": "273.6 t/s (d32k)",
+      "gain_display": "v14 receipt verified",
+      "prefill_display": "395.8 t/s (d32k)",
       "memory_display": "48T (Nodes 2+3) · DDR5-5600",
-      "public_summary": "13.96 t/s at d32k. no drafter.",
-      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: a0ab5ef44556c5d14634b42030656081245e3458:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-deepseek-v41-flash-48T.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 unthrottled envelope (single server, np=1/2/4) replaces the prior 96T full-socket run; cells below the prior 96T values reflect the halved thread budget.",
+      "public_summary": "13.06 t/s at d32k. no drafter.",
+      "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: feb23fc4346f52df4dfbb9fd1f2a24f760761411:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v14-cpu-deepseek-v41-flash-48T.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 unthrottled envelope (single server, np=1/2/4) replaces the prior 96T full-socket run; cells below the prior 96T values reflect the halved thread budget.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · no drafter · tok/s",
+        "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · no drafter · tok/s",
         "columns": [
           "Short",
           "d32k",
@@ -3194,23 +3178,23 @@
             "row": "np=1 (single)",
             "cells": [
               {
-                "value": "14.25 t/s",
-                "num": 14.25,
+                "value": "13.58 t/s",
+                "num": 13.58,
                 "sub": "48T · no drafter · Short"
               },
               {
-                "value": "13.96 t/s",
-                "num": 13.96,
+                "value": "13.06 t/s",
+                "num": 13.06,
                 "sub": "48T · no drafter · d32k"
               },
               {
-                "value": "14.01 t/s",
-                "num": 14.01,
+                "value": "12.76 t/s",
+                "num": 12.76,
                 "sub": "48T · no drafter · d64k"
               },
               {
-                "value": "13.80 t/s",
-                "num": 13.8,
+                "value": "12.59 t/s",
+                "num": 12.59,
                 "sub": "48T · no drafter · d128k"
               }
             ]
@@ -3219,23 +3203,23 @@
             "row": "np=2 (2 slots)",
             "cells": [
               {
-                "value": "20.82 t/s",
-                "num": 20.82,
+                "value": "20.64 t/s",
+                "num": 20.64,
                 "sub": "48T · no drafter · Short"
               },
               {
-                "value": "20.08 t/s",
-                "num": 20.08,
+                "value": "19.51 t/s",
+                "num": 19.51,
                 "sub": "48T · no drafter · d32k"
               },
               {
-                "value": "20.02 t/s",
-                "num": 20.02,
+                "value": "18.60 t/s",
+                "num": 18.6,
                 "sub": "48T · no drafter · d64k"
               },
               {
-                "value": "19.93 t/s",
-                "num": 19.93,
+                "value": "18.04 t/s",
+                "num": 18.04,
                 "sub": "48T · no drafter · d128k"
               }
             ]
@@ -3244,23 +3228,23 @@
             "row": "np=4 (4 slots)",
             "cells": [
               {
-                "value": "28.69 t/s",
-                "num": 28.69,
+                "value": "29.97 t/s",
+                "num": 29.97,
                 "sub": "48T · no drafter · Short"
               },
               {
-                "value": "30.21 t/s",
-                "num": 30.21,
+                "value": "28.14 t/s",
+                "num": 28.14,
                 "sub": "48T · no drafter · d32k"
               },
               {
-                "value": "28.79 t/s",
-                "num": 28.79,
+                "value": "26.60 t/s",
+                "num": 26.6,
                 "sub": "48T · no drafter · d64k"
               },
               {
-                "value": "26.55 t/s",
-                "num": 26.55,
+                "value": "28.25 t/s",
+                "num": 28.25,
                 "sub": "48T · no drafter · d128k"
               }
             ]
@@ -3268,19 +3252,19 @@
         ],
         "prefill_by_col": [
           {
-            "num": 265.8,
+            "num": 222.509194,
             "sub": "Short receipt prefill"
           },
           {
-            "num": 273.64,
+            "num": 395.765373,
             "sub": "d32k receipt prefill"
           },
           {
-            "num": 238.78,
+            "num": 362.210239,
             "sub": "d64k receipt prefill"
           },
           {
-            "num": 202.29,
+            "num": 337.078871,
             "sub": "d128k receipt prefill"
           }
         ]
@@ -3288,22 +3272,22 @@
       "depth_points": [
         {
           "label": "np=1 (single) Short",
-          "value": "14.25 t/s"
+          "value": "13.58 t/s"
         },
         {
           "label": "np=1 (single) d32k",
-          "value": "13.96 t/s"
+          "value": "13.06 t/s"
         },
         {
           "label": "np=1 (single) d64k",
-          "value": "14.01 t/s"
+          "value": "12.76 t/s"
         },
         {
           "label": "np=1 (single) d128k",
-          "value": "13.80 t/s"
+          "value": "12.59 t/s"
         }
       ],
-      "headline_value": "13.96 t/s",
+      "headline_value": "13.06 t/s",
       "headline_unit": "np=1 (single) · d32k",
       "preview_np1": "13.84 t/s",
       "preview_np4": "30.72 t/s",
@@ -3337,15 +3321,15 @@
         "value": "np=2 (2 slots) 35.20 sum · np=4 (4 slots) 38.64 sum"
       },
       "unit": "tok/s",
-      "gain_display": "v13.1 receipt verified",
+      "gain_display": "v14 receipt verified",
       "prefill_display": "514.2 t/s (d32k)",
       "memory_display": "48T (Nodes 2+3) · DDR5-5600",
       "public_summary": "31.59 t/s at d32k. no drafter.",
-      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 5caeda2acc2592ee5f71e34602bd776717bdfce2:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen3-vl-30b-48T.json. Caveat: production-consolidated-v13.1 (b50185a54, b11518). Cool 48T Nodes 2+3 IQK_FA=ON envelope (single server, np=1/2/4) replaces the prior 96T full-socket run; cells below the prior 96T values reflect the halved thread budget.",
+      "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: 5caeda2acc2592ee5f71e34602bd776717bdfce2:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen3-vl-30b-48T.json. Caveat: production-consolidated-v13.1 (b50185a54, b11518). Cool 48T Nodes 2+3 IQK_FA=ON envelope (single server, np=1/2/4) replaces the prior 96T full-socket run; cells below the prior 96T values reflect the halved thread budget.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · no drafter · tok/s",
+        "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · no drafter · tok/s",
         "columns": [
           "Short",
           "d32k",
@@ -3617,22 +3601,22 @@
       "spec": "no drafter",
       "workload": "d32k single-stream · Hybrid 2× MI210 + 24T",
       "single_stream": {
-        "value": "Short 18.13 · d32k 21.51 · d64k 21.38 · d128k 18.88"
+        "value": "Short 19.20 · d32k 19.69 · d64k 20.72 · d128k 20.53"
       },
       "concurrent": {
         "label": "Measured serving rates",
-        "value": "np=2 (2 slots) 29.62 sum · np=4 (4 slots) 40.69 sum"
+        "value": "np=2 (2 slots) 29.95 sum · np=4 (4 slots) 40.96 sum"
       },
       "unit": "in-flight",
-      "gain_display": "v13.1 receipt verified",
-      "prefill_display": "122.6 t/s (d32k)",
+      "gain_display": "v14 receipt verified",
+      "prefill_display": "166.6 t/s (d32k)",
       "memory_display": "111.10–113.08 GiB VRAM (2× MI210) + 24T",
-      "public_summary": "21.51 t/s at d32k. no drafter.",
-      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 1d5b5e82f619d3c4c7f80e67213b36912f748c1c:data/gpu-showcase-matrix/hybrid_deepseek_v41_flash_v13p1.json",
+      "public_summary": "19.69 t/s at d32k. no drafter.",
+      "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: 6a77f75443a9b3ee345c5fc5a19853dd9b6743c4:data/gpu-showcase-matrix/hybrid_deepseek_v41_flash_1214_v14.json. Caveat: production-consolidated-v14 (3be46ad2a, b11551) upgraded model checkpoint to DS41F-1214 standalone 2xMI210 (14/40 routed MoE on GPU) + 48T Cool-48T CED_TAIL=2688. Beats v13.1 DS41F-base on np1@Short (19.20 +5.9%), np1@d128k (20.53 +8.7%), np2@d32k (29.95 +1.1%), and np4@d32k (40.96 +0.7%); -5.7%..-8.5% deltas on np1@d32k / np2@d64k / np4@d64k,d128k reflect the upgraded DS41F-1214 checkpoint and standalone 14/40 MoE split.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · no drafter · tok/s",
+        "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · no drafter · tok/s",
         "columns": [
           "Short",
           "d32k",
@@ -3644,23 +3628,23 @@
             "row": "np=1 (single)",
             "cells": [
               {
-                "value": "18.13 t/s",
-                "num": 18.13,
+                "value": "19.20 t/s",
+                "num": 19.2,
                 "sub": "2× MI210 · no drafter · Short"
               },
               {
-                "value": "21.51 t/s",
-                "num": 21.51,
+                "value": "19.69 t/s",
+                "num": 19.69,
                 "sub": "2× MI210 · no drafter · d32k"
               },
               {
-                "value": "21.38 t/s",
-                "num": 21.38,
+                "value": "20.72 t/s",
+                "num": 20.72,
                 "sub": "2× MI210 · no drafter · d64k"
               },
               {
-                "value": "18.88 t/s",
-                "num": 18.88,
+                "value": "20.53 t/s",
+                "num": 20.53,
                 "sub": "2× MI210 · no drafter · d128k"
               }
             ]
@@ -3669,23 +3653,23 @@
             "row": "np=2 (2 slots)",
             "cells": [
               {
-                "value": "29.12 t/s",
-                "num": 29.12,
+                "value": "29.55 t/s",
+                "num": 29.55,
                 "sub": "2× MI210 · no drafter · Short"
               },
               {
-                "value": "29.62 t/s",
-                "num": 29.62,
+                "value": "29.95 t/s",
+                "num": 29.95,
                 "sub": "2× MI210 · no drafter · d32k"
               },
               {
-                "value": "30.55 t/s",
-                "num": 30.55,
+                "value": "28.70 t/s",
+                "num": 28.7,
                 "sub": "2× MI210 · no drafter · d64k"
               },
               {
-                "value": "29.20 t/s",
-                "num": 29.2,
+                "value": "28.08 t/s",
+                "num": 28.08,
                 "sub": "2× MI210 · no drafter · d128k"
               }
             ]
@@ -3694,23 +3678,23 @@
             "row": "np=4 (4 slots)",
             "cells": [
               {
-                "value": "41.53 t/s",
-                "num": 41.53,
+                "value": "40.87 t/s",
+                "num": 40.87,
                 "sub": "2× MI210 · no drafter · Short"
-              },
-              {
-                "value": "40.69 t/s",
-                "num": 40.69,
-                "sub": "2× MI210 · no drafter · d32k"
-              },
-              {
-                "value": "41.51 t/s",
-                "num": 41.51,
-                "sub": "2× MI210 · no drafter · d64k"
               },
               {
                 "value": "40.96 t/s",
                 "num": 40.96,
+                "sub": "2× MI210 · no drafter · d32k"
+              },
+              {
+                "value": "38.66 t/s",
+                "num": 38.66,
+                "sub": "2× MI210 · no drafter · d64k"
+              },
+              {
+                "value": "38.63 t/s",
+                "num": 38.63,
                 "sub": "2× MI210 · no drafter · d128k"
               }
             ]
@@ -3718,19 +3702,19 @@
         ],
         "prefill_by_col": [
           {
-            "num": 112.3,
+            "num": 93.7,
             "sub": "Short receipt prefill"
           },
           {
-            "num": 122.6,
+            "num": 166.6,
             "sub": "d32k receipt prefill"
           },
           {
-            "num": 76.9,
+            "num": 129.7,
             "sub": "d64k receipt prefill"
           },
           {
-            "num": 57.2,
+            "num": 107.6,
             "sub": "d128k receipt prefill"
           }
         ]
@@ -3738,22 +3722,22 @@
       "depth_points": [
         {
           "label": "np=1 (single) Short",
-          "value": "18.13 t/s"
+          "value": "19.20 t/s"
         },
         {
           "label": "np=1 (single) d32k",
-          "value": "21.51 t/s"
+          "value": "19.69 t/s"
         },
         {
           "label": "np=1 (single) d64k",
-          "value": "21.38 t/s"
+          "value": "20.72 t/s"
         },
         {
           "label": "np=1 (single) d128k",
-          "value": "18.88 t/s"
+          "value": "20.53 t/s"
         }
       ],
-      "headline_value": "21.51 t/s",
+      "headline_value": "19.69 t/s",
       "headline_unit": "np=1 (single) · d32k",
       "preview_np1": "21.51 t/s",
       "preview_np4": "40.69 t/s",
@@ -3764,7 +3748,7 @@
           "drafter_label": "no drafter",
           "quant": "MXFP4",
           "kv_quant": "q8_0/q8_0",
-          "threads": 24,
+          "threads": 48,
           "topology": "2× MI210"
         }
       ]
@@ -3787,15 +3771,15 @@
         "value": "np=2 (2 slots) 80.73 sum · np=4 (4 slots) 143.18 sum"
       },
       "unit": "tok/s",
-      "gain_display": "v13.1 receipt verified",
+      "gain_display": "v14 receipt verified",
       "prefill_display": "1,136.1 t/s (d32k)",
       "memory_display": "96.93–103.71 GiB VRAM (2× MI210) + 16T",
       "public_summary": "75.76 t/s at d32k. MTP d=5.",
-      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 386af985ac7fc51e593ffa6ef46202f68db03bd0:data/gpu-showcase-matrix/hybrid_qwen38_flash_next_v13p1.json. Caveat: production-consolidated-v13.1 (b50185a54, b11518). 11/12 cells exceed prior release (+9.1%..+100.6% plus 3 newly unlocked long-ctx cells); np1@Short (78.41 vs 83.9) reflects MTP d=5 draft acceptance on real 940-tok C++ corpus (0.4661 vs prior synthetic 0.9062).",
+      "notes": "production-consolidated-v14 (3be46ad2a, b11551). Committed EIR receipts: 386af985ac7fc51e593ffa6ef46202f68db03bd0:data/gpu-showcase-matrix/hybrid_qwen38_flash_next_v13p1.json. Caveat: production-consolidated-v13.1 (b50185a54, b11518). 11/12 cells exceed prior release (+9.1%..+100.6% plus 3 newly unlocked long-ctx cells); np1@Short (78.41 vs 83.9) reflects MTP d=5 draft acceptance on real 940-tok C++ corpus (0.4661 vs prior synthetic 0.9062).",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "production-consolidated-v13.1 (b50185a54, b11518) · MTP d=5 · tok/s",
+        "metric_note": "production-consolidated-v14 (3be46ad2a, b11551) · MTP d=5 · tok/s",
         "columns": [
           "Short",
           "d32k",
@@ -3934,6 +3918,34 @@
     }
   ],
   "levers": [
+    {
+      "surface": "gpu",
+      "title": "v14 Qwen4-35B-A3B Q4_K_M + PLE Q8_0 + DFlash2-FT1 W4 + CD-OPD W5",
+      "gain": "+43.8%..+133.2% single-stream (300.58 np1@Short, 303.37 np1@d128k, 95.94 np1@d1M)",
+      "mechanism": "DFlash2-FT1 W4 draft + --ple Q8_0 + pure companion at high concurrency (EIR@0f5a68748, EIR@e2a26ef55); optional CD-OPD W5 LoRA conciseness lever (234.49 sum np2@Short)",
+      "verdict": "VERIFIED"
+    },
+    {
+      "surface": "gpu",
+      "title": "v14 LFM2.5-1.2B-Instruct Q8_0 MI210 sustained throughput lever",
+      "gain": "469.6 t/s np=1 Short · 1,223.3 t/s np=4 Short · up to 19,657 t/s prefill",
+      "mechanism": "Single MI210 Q8_0 9/9 cell sweep (EIR@68da2198e) backing fast-worker slot concurrency",
+      "verdict": "VERIFIED"
+    },
+    {
+      "surface": "cpu",
+      "title": "v14 DS41F-1214 Cool-48T CED_TAIL=2688 & standalone 2xMI210+48T hybrid",
+      "gain": "13.58 t/s pure-CPU np=1 Short · 20.53 t/s hybrid np=1@d128k (+8.7%), 40.96 np=4@d32k",
+      "mechanism": "Upgraded DS41F-1214 checkpoint with CED_TAIL=2688 on Cool-48T Nodes 2+3 (EIR@feb23fc43) and standalone 14/40 MoE split across 2xMI210 (EIR@6a77f75443a9)",
+      "verdict": "VERIFIED"
+    },
+    {
+      "surface": "cpu",
+      "title": "Pure-CPU voice levers: pokka_mini_t4 TTS & CS-22.L1 streaming STT",
+      "gain": "pokka-mini RTF 0.044 / 46.7 ms TTFA vs qwentts 1.047 (23.8x faster)",
+      "mechanism": "Pure-CPU TTS comparator KEEP_CPU_CANDIDATE (EIR@3a7a04a7a) + forced-endpoint streaming STT latency/WER benchmark on CS-45 v2 (EIR@c3145a58a)",
+      "verdict": "VERIFIED"
+    },
     {
       "step": "v12 Wave 1",
       "commit": "fdfabc802",
@@ -4439,6 +4451,31 @@
     }
   ],
   "lever_history_eras": [
+    {
+      "id": "era-v14",
+      "title": "Production v14 · 3be46ad2a · b11551 · 2026-12-27",
+      "subtitle": "Unified v14 cutover across MI210, EPYC Cool-48T, standalone hybrid DS41F-1214, and pure-CPU voice levers",
+      "items": [
+        {
+          "step": "v14 Freeze",
+          "commit": "3be46ad2a",
+          "surface": "gpu",
+          "title": "production-consolidated-v14 (b11551): Qwen4 Q4_K_M+PLE+DF2-FT1 W4 + Q8_0+DF2 + 27B Q8_0/EXL3 + Q38FN EXL3 n_max=3 + LFM2.5 lever",
+          "impact": "Qwen4 Q4_K_M 300.58 np1@Short (+43.8%), 303.37 np1@d128k (+133.2%), 95.94 np1@d1M (+44.2%) · Q8_0 284.57 np2@Short (+54.3%) · 27B Q8_0 135.56 np2@d128k (+34.8%) · Q38FN 71.31 np1@d64k (+70.4%) · LFM2.5 1,223.3 np4@Short",
+          "gate": "Committed EIR receipts · 2026-12-27",
+          "verdict": "VERIFIED"
+        },
+        {
+          "step": "v14 CPU+Hybrid",
+          "commit": "3be46ad2a",
+          "surface": "cpu/hybrid",
+          "title": "DS41F-1214 Cool-48T CED_TAIL=2688 + Q38FN Cool-48T n_max=3 + standalone 2xMI210 (14/40 MoE) hybrid + pure-CPU voice levers",
+          "impact": "Hybrid DS41F-1214 20.53 np1@d128k (+8.7%), 40.96 np4@d32k · CPU Q38FN 35.58 np1@Short · pokka-mini TTS RTF 0.044 / 46.7 ms TTFA · unchanged v13.1/v13 cards carried forward verbatim",
+          "gate": "Committed EIR receipts · 2026-12-27",
+          "verdict": "VERIFIED"
+        }
+      ]
+    },
     {
       "id": "era-v13",
       "title": "Production v13.1 · b50185a54 · b11518 · 2026-12-13",

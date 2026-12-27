@@ -11,13 +11,7 @@ const dialog = document.querySelector("dialog");
 const detail = document.querySelector("[data-detail]");
 
 const DEFAULT_HEADLINE_LEVERS = 6;
-const FALLBACK_PRODUCTION_TAG = "production-consolidated-v13.1";
-const KERNEL_REPO_BASE = "https://github.com/pestopoppa/llama.cpp/tree/";
-const KERNEL_REPO_URL = KERNEL_REPO_BASE + FALLBACK_PRODUCTION_TAG;
-const activeProductionTag = () => {
-  const prod = (typeof catalog !== "undefined" && catalog && catalog.tracks && catalog.tracks.production) || {};
-  return prod.tag ? String(prod.tag) : FALLBACK_PRODUCTION_TAG;
-};
+const KERNEL_REPO_URL = "https://github.com/pestopoppa/llama.cpp";
 
 const esc = (value) =>
   String(value == null ? "" : value).replace(
@@ -87,17 +81,17 @@ const pickProdValue = (item, fallback) => {
 
 const productionTrackInfo = () => {
   const prod = (catalog && catalog.tracks && catalog.tracks.production) || {};
-  const rawLabel = prod.short_label
-    ? String(prod.short_label).replace(/^Production\s+/i, "")
-    : "v13.1";
-  const commit = prod.commit ? String(prod.commit) : "fdfabc802";
-  const rawBuild = prod.binary_id ? String(prod.binary_id) : "b11498";
+  const rawLabel = String(prod.short_label || prod.id || "v14").replace(/^Production\s+/i, "");
+  const commit = prod.commit ? String(prod.commit) : "3be46ad2a";
+  const rawBuild = prod.binary_id ? String(prod.binary_id) : "b11551";
   const build = rawBuild.startsWith("b") ? rawBuild : "b" + rawBuild;
-  const tag = prod.tag ? String(prod.tag) : FALLBACK_PRODUCTION_TAG;
+  const tag = prod.tag ? String(prod.tag) : "production-consolidated-v14";
   const releaseUrl = prod.release_url
     ? String(prod.release_url)
     : "https://github.com/pestopoppa/llama.cpp/releases/tag/" + tag;
-  return { rawLabel, commit, build, tag, releaseUrl, repoUrl: prod.repo_url || KERNEL_REPO_URL };
+  const repoUrl = prod.repo_url || KERNEL_REPO_URL;
+  const treeUrl = repoUrl + "/tree/" + encodeURIComponent(tag);
+  return { rawLabel, commit, build, tag, releaseUrl, repoUrl, treeUrl };
 };
 
 const facts = (pairs) =>
@@ -558,49 +552,6 @@ function renderCatalog() {
     .join("");
 }
 
-function chainTimelineSvg(ct) {
-  if (!ct || !ct.before || !ct.after) return "";
-  const W = 720, L = 70, R = 10, barH = 22, top = 24;
-  const span = Math.max(ct.before.span_us, ct.after.span_us, 1);
-  const sx = (W - L - R) / span;
-  const palette = ["#4c78a8", "#f58518", "#54a24b", "#e45756", "#72b7b2", "#b279a2", "#9d755d", "#eeca3b", "#79706e", "#ff9da6", "#bab0ac"];
-  const colorOf = {};
-  ct.before.kernels.concat(ct.after.kernels).forEach((k) => {
-    if (!(k.name in colorOf)) colorOf[k.name] = palette[Object.keys(colorOf).length % palette.length];
-  });
-  const lane = (data, y, label) => {
-    let out = '<text x="0" y="' + (y + 15) + '" class="ct-label">' + esc(label) + "</text>";
-    data.kernels.forEach((k) => {
-      out +=
-        '<rect x="' + (L + k.start_us * sx).toFixed(1) + '" y="' + y + '" width="' +
-        Math.max(k.dur_us * sx, 0.5).toFixed(1) + '" height="' + barH + '" fill="' + colorOf[k.name] +
-        '"><title>' + esc(k.name) + " \u00b7 " + k.dur_us.toFixed(0) + " us \u00b7 " + k.launches + " launches</title></rect>";
-    });
-    return out;
-  };
-  const yA = top + barH + 18;
-  const xb = L + ct.after.span_us * sx;
-  const xe = L + ct.before.span_us * sx;
-  let svg =
-    '<svg class="chain-timeline" viewBox="0 0 ' + W + " " + (yA + barH + 26) +
-    '" role="img" aria-label="Measured kernel time before vs after">' +
-    lane(ct.before, top, "Before") + lane(ct.after, yA, "After") +
-    '<path d="M' + xb.toFixed(1) + " " + (yA + barH + 6) + "v6H" + xe.toFixed(1) + "v-6" +
-    '" fill="none" stroke="currentColor"/>' +
-    '<text x="' + ((xb + xe) / 2).toFixed(1) + '" y="' + (yA + barH + 24) +
-    '" text-anchor="middle" class="ct-label">saved ' + (ct.saved_us / 1000).toFixed(1) + " ms</text></svg>";
-  const legend = ct.before.kernels
-    .map((k) => '<span><i style="background:' + colorOf[k.name] + '"></i>' + esc(k.name) + "</span>")
-    .join("");
-  return (
-    '<div class="chain-timeline-wrap">' + svg +
-    '<div class="ct-meta">n_windows=' + esc(ct.n_windows) + " (" + esc(ct.window) + ") \u00b7 launches " +
-    ct.before.launches + " \u2192 " + ct.after.launches + " \u00b7 span " + (ct.before.span_us / 1000).toFixed(1) +
-    " \u2192 " + (ct.after.span_us / 1000).toFixed(1) + " ms (measured kernel GPU time)</div>" +
-    '<div class="ct-legend">' + legend + "</div></div>"
-  );
-}
-
 function renderLeverRows(list) {
   return list
     .map(
@@ -626,16 +577,14 @@ function renderLeverRows(list) {
           "<td>" +
           esc(l.gate) +
           "</td>" +
-        "</tr>" +
-        (l.chain_timeline
-          ? '<tr class="chain-timeline-row"><td colspan="6">' + chainTimelineSvg(l.chain_timeline) + "</td></tr>"
-          : ""),
+        "</tr>",
     )
     .join("");
 }
 
 function renderLevers() {
   if (!leversBody) return;
+  const { tag: prodTag, treeUrl } = productionTrackInfo();
   const totalMilestones = leverEras.reduce(
     (sum, era) => sum + ((era.items && era.items.length) || 0),
     0,
@@ -690,7 +639,7 @@ function renderLevers() {
               " eras)",
       ) +
       ' · <a class="inline-link" href="' +
-      esc(KERNEL_REPO_BASE + activeProductionTag()) +
+      esc(treeUrl) +
       '" target="_blank" rel="noopener noreferrer">View commits on GitHub ↗</a>';
   }
 
@@ -714,7 +663,7 @@ function renderLevers() {
         historyStage === 0
           ? "Latest highlights shown — expand for full campaign history or browse source commits on GitHub."
           : hasMore
-            ? "Step back progressively from " + activeProductionTag() + " through v11 → C27 → C25 → v10 → v1."
+            ? `Step back progressively from ${prodTag} through earlier eras to v1.`
             : "Full kernel improvement timeline displayed back to v1.",
       ) +
       "</span>" +
@@ -742,7 +691,7 @@ function renderLevers() {
             "</button>"
           : "") +
         '<a class="ghost-btn" href="' +
-        esc(KERNEL_REPO_BASE + activeProductionTag()) +
+        esc(treeUrl) +
         '" target="_blank" rel="noopener noreferrer">Kernel GitHub ↗</a>' +
       "</div>";
   }
@@ -1049,6 +998,7 @@ function openModelPopup(modelId) {
 function renderDetail() {
   if (!selected) return;
   const { view, activeId } = applyQuantVariant(selected, quantVariant);
+  const { rawLabel, treeUrl } = productionTrackInfo();
   const panelHtml =
     renderCtxNpMatrix(view, renderQuantToggle(selected, activeId)) +
     renderBandwidthStrip(view) +
@@ -1072,8 +1022,10 @@ function renderDetail() {
       "</strong> · " +
       esc(view.spec) +
       ' · <a class="inline-link" href="' +
-      esc(KERNEL_REPO_BASE + activeProductionTag()) +
-      '" target="_blank" rel="noopener noreferrer">' + esc(productionTrackInfo().rawLabel) + ' on GitHub ↗</a>' +
+      esc(treeUrl) +
+      '" target="_blank" rel="noopener noreferrer">' +
+      esc(rawLabel) +
+      " on GitHub ↗</a>" +
       "</div>" +
       (view.public_summary
         ? '<details class="detail-accordion compact"><summary>Detailed model summary</summary><p>' +

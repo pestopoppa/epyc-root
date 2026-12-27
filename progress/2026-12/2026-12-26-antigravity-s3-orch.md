@@ -81,3 +81,7 @@
 - Closed `[x] V141-KNOWLINE-TEMP-REFIT-AND-EKFAC-HYGIENE-1` (`epyc-orchestrator@0cc20af4a`, `epyc-inference-research@a55ae900d`, `57+4 passed`, `4/4` wiring PASS, `FOLD: wired@0cc20af4a`).
 - Also completed all 3 caller-wiring cleanups (`epyc-orchestrator@bb6bbfaaf`, `epyc-inference-research@30112493d`, `epyc-root@9e46ef1ea`) and solo circuit-open recovery backoff (`epyc-orchestrator@7c94ef612`).
 - Closed `[x] V141-COLAB-JEPA-AUX-SFT-RECIPE-1` (`epyc-inference-research@1c1ce40b5`, permanent `/mnt/raid0/llm/models/lora/jepa-aux-sft-qwen3-1p7b-n600/` SHA-256 `168075a6...` verified, `98 passed` + `40` subtests, `ruff` clean, `FOLD: wired@1c1ce40b5`).
+
+### Phase 1 Published: `epyc-web` `v14@3be46ad2a` (`b11551`) (`epyc-web@7b5c39a`)
+- Compiled all 6 fresh `v14@3be46ad2a` GPU/Hybrid + 2 Cool-48T CPU cards (`4b2685c41`, `f760707a8`, `0f5a68748`, `e2a26ef55`, `a65fd97cf`, `829481085`, `2acf7224c`, `6a77f7544`, `68cef8fbf`, `feb23fc43`) + carried-forward unchanged `v13.1`/`v13` cards via `allowed_releases`.
+- Refreshed `data/serving_scoreboard.json` (`era-v14` prepended preserving all 15 historical eras + `LFM2.5-1.2B`, `CD-OPD W5`, `pokka_mini_t4`, `CS-22.L1` levers), synced `dashboard/static/amd-ai-lab/`, passed `verify_web_release.py` **`G1..G5 PASS`** + full scoreboard/web pipeline pytest (`75 passed`, `0 failed`).

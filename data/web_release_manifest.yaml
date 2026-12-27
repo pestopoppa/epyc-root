@@ -1,9 +1,11 @@
-release_id: v13.1
-branch: production-consolidated-v13.1
-commit: b50185a54
-build: b11518
+release_id: v14
+branch: production-consolidated-v14
+commit: 3be46ad2a
+build: b11551
 release_url: https://github.com/pestopoppa/llama.cpp/tree/production-consolidated
 allowed_releases:
+- commit: b50185a54
+  build: b11518
 - commit: 940a961bf
   build: b11517
 forbidden_prior_tokens:
@@ -33,24 +35,34 @@ cards:
   - d512k
   - d1M
   receipts:
-  - path: data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_v13p1_full_28cell.json
-    sha: 11a1fb27f1dba502a7d1b86137f42c7430ce44c1
-    rows:
+  - path: data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_dflash2_v14.json
+    sha: 4b2685c41f48e804f5863fb997d088f3cef71efa
+    rows: &id001
       np=1 (single): 1
       np=2 (2 slots): 2
       np=4 (4 slots): 4
       np=8 (8 slots): 8
     variant: default
-  - path: data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_v13p1_full_28cell.json
-    sha: 11a1fb27f1dba502a7d1b86137f42c7430ce44c1
+  - path: data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_pure_v14.json
+    sha: f760707a87266f9deb82feec67f1ebb8fa14cf76
+    rows: *id001
+    variant: default
+  - path: data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_dflash2_v14.json
+    sha: 4b2685c41f48e804f5863fb997d088f3cef71efa
+    rows: *id001
+    variant: q8_0
+  - path: data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q8_0_pure_v14.json
+    sha: f760707a87266f9deb82feec67f1ebb8fa14cf76
+    rows: *id001
+    variant: q8_0
+  - path: data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q4_k_m_dflash2_v14.json
+    sha: 0f5a68748cf3ba4eef3733960a5898223edbeb8f
     rows:
       np=1 (single): 1
       np=2 (2 slots): 2
-      np=4 (4 slots): 4
-      np=8 (8 slots): 8
-    variant: q8_0
-  - path: data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q4_k_m_v13p1_full_28cell.json
-    sha: 0bac1a10d364e1c7c4da484f78d36e3fa0d75372
+    variant: q4_k_m
+  - path: data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_q4_k_m_pure_v14.json
+    sha: e2a26ef55d28f831d7461ff8d03db5cdda3be3d0
     rows:
       np=1 (single): 1
       np=2 (2 slots): 2
@@ -61,11 +73,12 @@ cards:
   - q8_0
   - q4_k_m
   default_quant_variant: q8_0
-  allow_regression_reason: production-consolidated-v13.1 (b50185a54, b11518). --no-kv-unified -ctk q8_0
-    -ctv q8_0. Q8_0 16/22 cells beat prior release (+1.8%..+166.2%, np1@d1M 94.63, np8@d128k 404.39);
-    np1@Short (151.31 vs 164.34) reflects MTP d=2 draft acceptance variance (0.6667 on Short prompt).
-    Q4_K_M 20/25 cells beat prior release (+2.5%..+29.9%, np8@Short 574.40, np1@Short 209.04); np1@d32k
-    (163.92 vs 179.96) reflects MTP d=2 acceptance (0.7951 vs 0.9196).
+  allow_regression_reason: production-consolidated-v14 (3be46ad2a, b11551). Composed max_measured_throughput
+    across DFlash2-Q8_0 (np=1..2/4) and pure no-drafter (high concurrency/long context) with --no-kv-unified
+    -ctk q8_0 -ctv q8_0 (and --ple Q8_0 on Q4_K_M). Q8_0 beats v13.1 on np1@Short (219.58 +45.1%), np1@d32k
+    (225.36 +35.3%), np2@Short (284.57 +54.3%), np8@d64k (426.46 +3.5%); Q4_K_M beats v13.1 on np1@Short
+    (300.58 +43.8%), np1@d128k (303.37 +133.2%), np1@d1M (95.94 +44.2%), np2@d64k (284.06 +59.1%); minor
+    high-np Short/d32k deltas reflect pure-no-drafter concurrency stability vs v13.1 MTP d=2 draft variance.
 - id: gpu-qwen38-flash-next
   selection_policy: max_measured_throughput
   columns:
@@ -75,12 +88,16 @@ cards:
   - d128k
   - d256k
   receipts:
-  - path: data/gpu-showcase-matrix/gpu_qwen38_flash_next_exl3_305bpw_df2_q8_0_v13p1.json
-    sha: d9a124d2157bb4f84a87ff87d2b9fbfcae23f350
+  - path: data/gpu-showcase-matrix/gpu_qwen38_flash_next_exl3_305bpw_df2_v14.json
+    sha: 2acf7224cc6235d0a9cac1bd9e284bb90bb35a96
     rows:
       np=1 (single): 1
       np=2 (2 slots): 2
       np=4 (4 slots): 4
+  allow_regression_reason: 'production-consolidated-v14 (3be46ad2a, b11551) uniform DFlash2 --spec-draft-n-max
+    3 (-t 4). 10/14 measured cells beat v13.1 (+1.1%..+70.4%: np1@Short 80.58 +31.2%, np1@d64k 71.31 +70.4%,
+    np2@d64k 104.48 +69.4%, np4@d32k 112.71 +25.8%, np2@d256k 71.52 +15.2%) and 3 cells are within -4.2%;
+    only np2@d128k (78.97 vs 90.22, -12.5%) is below the 5% band under n_max=3 vs v13.1 -t 8.'
 - id: gpu-qwen38-27b
   selection_policy: max_measured_throughput
   columns:
@@ -90,22 +107,22 @@ cards:
   - d128k
   - d256k
   receipts:
-  - path: data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v13.json
-    sha: d9bb6d7871242074fe03bff10079c6ee19ffe833
+  - path: data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v14.json
+    sha: a65fd97cf0e17784f3b258cddae12869a10c5396
     rows:
       np=1 (single): 1
       np=2 (2 slots): 2
       np=4 (4 slots): 4
     variant: default
-  - path: data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v13.json
-    sha: d9bb6d7871242074fe03bff10079c6ee19ffe833
+  - path: data/gpu-showcase-matrix/gpu_qwen38_27b_q8_0_v14.json
+    sha: a65fd97cf0e17784f3b258cddae12869a10c5396
     rows:
       np=1 (single): 1
       np=2 (2 slots): 2
       np=4 (4 slots): 4
     variant: q8_0
-  - path: data/gpu-showcase-matrix/gpu_qwen38_27b_exl3_400bpw_v13p1.json
-    sha: 03d2b2431f295ffbdea34d2198ee16fe2094fd44
+  - path: data/gpu-showcase-matrix/gpu_qwen38_27b_exl3_400bpw_v14.json
+    sha: 829481085098885371764ab39b2d25df00fd4a4c
     rows:
       np=1 (single): 1
       np=2 (2 slots): 2
@@ -238,8 +255,8 @@ cards:
   - d64k
   - d128k
   receipts:
-  - path: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen38-flash-next-48T-MI.json
-    sha: feaa2357dc9df5bf440baa9ba04ed2effe0a0984
+  - path: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v14-cpu-qwen38-flash-next-48T-MI.json
+    sha: 68cef8fbfd4b17c5d6a03b504c6e855e9763c70a
     rows:
       np=1 (1x48T · cool 2-node): 1
       np=2 (2x24T · cool 2-node): 2
@@ -255,8 +272,8 @@ cards:
   - d64k
   - d128k
   receipts:
-  - path: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-deepseek-v41-flash-48T.json
-    sha: a0ab5ef44556c5d14634b42030656081245e3458
+  - path: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v14-cpu-deepseek-v41-flash-48T.json
+    sha: feb23fc4346f52df4dfbb9fd1f2a24f760761411
     rows:
       np=1 (single): 1
       np=2 (2 slots): 2
@@ -304,12 +321,17 @@ cards:
   - d64k
   - d128k
   receipts:
-  - path: data/gpu-showcase-matrix/hybrid_deepseek_v41_flash_v13p1.json
-    sha: 1d5b5e82f619d3c4c7f80e67213b36912f748c1c
+  - path: data/gpu-showcase-matrix/hybrid_deepseek_v41_flash_1214_v14.json
+    sha: 6a77f75443a9b3ee345c5fc5a19853dd9b6743c4
     rows:
       np=1 (single): 1
       np=2 (2 slots): 2
       np=4 (4 slots): 4
+  allow_regression_reason: production-consolidated-v14 (3be46ad2a, b11551) upgraded model checkpoint to
+    DS41F-1214 standalone 2xMI210 (14/40 routed MoE on GPU) + 48T Cool-48T CED_TAIL=2688. Beats v13.1
+    DS41F-base on np1@Short (19.20 +5.9%), np1@d128k (20.53 +8.7%), np2@d32k (29.95 +1.1%), and np4@d32k
+    (40.96 +0.7%); -5.7%..-8.5% deltas on np1@d32k / np2@d64k / np4@d64k,d128k reflect the upgraded DS41F-1214
+    checkpoint and standalone 14/40 MoE split.
 - id: hybrid-qwen38-flash-next
   selection_policy: max_measured_throughput
   columns:

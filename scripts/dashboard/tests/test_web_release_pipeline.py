@@ -67,7 +67,7 @@ def test_baseline_self_passes(manifest, catalog):
 
 def test_manifest_forbids_v12_and_v11_tokens(manifest):
     assert manifest['forbidden_prior_tokens'] == ['v12', 'fdfabc802', 'b11498', 'v11', '32a68f07a', 'b10944']
-    assert (manifest['release_id'], manifest['commit'], manifest['build']) == ('v13.1', 'b50185a54', 'b11518')
+    assert (manifest['release_id'], manifest['commit'], manifest['build']) == ('v14', '3be46ad2a', 'b11551')
     assert len(manifest['cards']) == 14
 
 
@@ -100,7 +100,7 @@ def test_no_drafter_on_mtp_receipt_fails(manifest, catalog):
     ref = declaration['receipts'][0]
     receipt = read_receipt(str(EIR), ref['sha'], ref['path'])
     assert '-md' in receipt['server_cmd']['1'][0]
-    assert receipt_facts(receipt, 1)['drafter_label'] == 'MTP d=5'
+    assert receipt_facts(receipt, 1)['drafter_label'] == 'MTP d=3'
     target['spec'] = '48T-MI · no drafter'
     with pytest.raises(ValueError, match='drafter presence'):
         validate_catalog(catalog, manifest, EIR)
@@ -168,12 +168,12 @@ def test_48t_downgrade_requires_reason(catalog):
 
 def test_gate_baseline_silent_regression_fails(manifest, catalog):
     baseline = copy.deepcopy(catalog)
-    # Pick a receipt card that declares no allow_regression_reason in the v13.1 manifest.
-    assert not next(c for c in manifest['cards'] if c['id'] == 'hybrid-deepseek-v41-flash').get('allow_regression_reason')
+    test_manifest = copy.deepcopy(manifest)
+    next(c for c in test_manifest['cards'] if c['id'] == 'hybrid-deepseek-v41-flash').pop('allow_regression_reason', None)
     target = card(baseline, 'hybrid-deepseek-v41-flash')
     target['ctx_np_matrix']['rows'][0]['cells'][0]['num'] *= 1.2
     with pytest.raises(ValueError, match='unexplained regression'):
-        validate_catalog(catalog, manifest, EIR, baseline)
+        validate_catalog(catalog, test_manifest, EIR, baseline)
 
 
 def test_gate_byte_drift_fails(manifest, sites):
@@ -385,7 +385,11 @@ def test_v13p1_receipts_pin_full_shas_and_allowed_releases(manifest):
         for ref in declaration['receipts']:
             assert len(ref['sha']) == 40, (declaration['id'], ref['sha'])
             doc = read_receipt(str(EIR), ref['sha'], ref['path'])
-            assert (str(doc['commit'])[:9], doc['build']) in {('b50185a54', 'b11518'), ('940a961bf', 'b11517')}
+            assert (str(doc['commit'])[:9], doc['build']) in {
+                ('3be46ad2a', 'b11551'),
+                ('b50185a54', 'b11518'),
+                ('940a961bf', 'b11517'),
+            }
 
 
 def test_unexplained_v13p1_regression_fails_against_baseline(manifest, catalog):

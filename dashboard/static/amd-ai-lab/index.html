@@ -7,7 +7,7 @@
     <title>PestoPoppa Inference Lab · Independent EPYC 9655 + Instinct MI210 Status &amp; Benchmarks</title>
     <meta
       name="description"
-      content="Outward-facing status and verified serving speeds for AMD EPYC 9655 + Instinct MI210 on the production-consolidated-v13.1 (b50185a54, b11518) kernel release."
+      content="Outward-facing status and verified serving speeds for AMD EPYC 9655 + Instinct MI210 on the production-consolidated-v14 (3be46ad2a, b11551) kernel release."
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -34,7 +34,7 @@
             href="https://github.com/pestopoppa/llama.cpp/tree/production-consolidated"
             target="_blank"
             rel="noopener noreferrer"
-            >v13.1 on GitHub ↗</a
+            >v14 on GitHub ↗</a
           >
         </nav>
       </header>
@@ -46,8 +46,8 @@
           <h1>More EPYC AI.<br /><em>From your AMD hardware.</em></h1>
           <p>
             Verified local inference on one AMD EPYC 9655 (96C/192T NPS4 DDR5-5600 <code>E22</code>) and two
-            64 GiB HBM2e Instinct MI210 GPUs (PCIe Gen4 x16, NUMA 1 + NUMA 2) running our unified <strong>production-consolidated-v13.1</strong>
-            release (<code>b50185a54</code>, <code>b11518</code>, <code>-DLLAMA_LLGUIDANCE=ON</code>, 2026-12-13). Every benchmark uses
+            64 GiB HBM2e Instinct MI210 GPUs (PCIe Gen4 x16, NUMA 1 + NUMA 2) running our unified <strong>production-consolidated-v14</strong>
+            release (<code>3be46ad2a</code>, <code>b11551</code>, <code>-DLLAMA_LLGUIDANCE=ON</code>, 2026-12-27). Every benchmark uses
             reproducible paired prompts and separates physical wire ceilings, realized streaming
             GB/s, and speculative apparent GB/s (<a href="#cuda-refs">CUDA reference footnotes</a>)
             — and we help teams bring these Zen 5 CPU and ROCm/HIP recipes to their own stacks.
@@ -64,7 +64,7 @@
                 href="https://github.com/pestopoppa/llama.cpp/tree/production-consolidated"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Production: v13.1 (b50185a54 · b11518) ↗</a
+                >Production: v14 (3be46ad2a · b11551) ↗</a
               >
             </div>
           </div>
@@ -218,7 +218,7 @@
           >Independent benchmarks on AMD EPYC 9655 + Instinct MI210 hardware · Not affiliated with or endorsed by AMD · AMD, EPYC and Instinct are trademarks of Advanced Micro Devices, Inc. · Model weights downloaded separately.</span
         >
         <div class="footer-links">
-          <a href="https://github.com/pestopoppa/llama.cpp/tree/production-consolidated" target="_blank" rel="noopener noreferrer">v13.1 on GitHub ↗</a>
+          <a href="https://github.com/pestopoppa/llama.cpp/tree/production-consolidated" target="_blank" rel="noopener noreferrer">v14 on GitHub ↗</a>
           <a href="#cuda-refs">CUDA Ref Sources</a>
           <a href="data/catalog.json">Evidence JSON ↗</a>
           <a href="mailto:daniele@0xside.quest">Contact</a>
