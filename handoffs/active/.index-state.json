@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 94
+      "open": 93
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2339,33 +2339,42 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 402,
-      "closed_in_file": 66,
+      "closed": 403,
+      "closed_in_file": 67,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 22,
+        "churn_48h": 4,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 18,
+        "closed_48h": 4,
+        "closed_7d": 19,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
         "intake_7d": 6,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-ASTRA-AUDIT-1-2-FITQ2",
+            "kind": "ticked",
+            "sha": "3f5d7cd0637cd377310ae84959c4d3e4cb43d558",
+            "text": "[inference] Fold Zen 5 FITQ 2.0 `NB=2` (`28dc7b4fc`, +16.16% at 48T, `EIR@967e0d78f`) and the 0-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -2427,15 +2436,6 @@
             "kind": "ticked",
             "sha": "cfb38fc5785912e1ff42b843345bbe9717b559d7",
             "text": "[inference] When next touching `ggml-cuda/topk-moe.cu:201-204` on the experimental v14 branch, p\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "HIP-VERIFY-DEDUP-AND-UNFUSED-GATE-1",
-            "kind": "ticked",
-            "sha": "de7081cb7f417f374c3926d5695e5a666fec356c",
-            "text": "[inference] Audit live HIP paired/dense verify dispatch on MI210 for any remaining duplicated we\u2026",
             "window_48h": false
           }
         ],
@@ -2553,7 +2553,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 13,
+      "open": 12,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3925,7 +3925,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 11,
-        "churn_7d": 26,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3935,11 +3935,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 23,
+          "ticked": 22,
           "transferred_folded": 0
         },
         "closed_48h": 11,
-        "closed_7d": 23,
+        "closed_7d": 22,
         "followup_48h": 3,
         "followup_7d": 5,
         "intake_48h": 3,
