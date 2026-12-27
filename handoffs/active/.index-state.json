@@ -22,13 +22,13 @@
       "blocked": 0,
       "handoffs": 1,
       "oldest_advance": "2026-12-23",
-      "open": 12
+      "open": 13
     },
     "routing-and-optimization-index.md": {
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 149
+      "open": 151
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -999,12 +999,12 @@
       "closed": 36,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
+        "churn_48h": 14,
         "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1013,7 +1013,7 @@
           "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
+        "closed_48h": 12,
         "closed_7d": 25,
         "followup_48h": 1,
         "followup_7d": 2,
@@ -2115,22 +2115,22 @@
       "closed_in_file": 123,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 32,
+        "churn_48h": 11,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 28,
+          "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 28,
+        "closed_48h": 11,
+        "closed_7d": 29,
         "followup_48h": 2,
         "followup_7d": 7,
         "intake_48h": 3,
@@ -2138,6 +2138,15 @@
         "open_followup_backed": 44,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-THINKINGLESS-Q4KM-8070-SMOKE",
+            "kind": "ticked",
+            "sha": "7472efca33bc2dae01d62a5f97ba0dcf20c5ddb0",
+            "text": "[inference] After v14 cutover, smoke-test Thinkingless LoRA on `:8070` with `Qwen4-35B-A3B-Q4_K_\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -2199,15 +2208,6 @@
             "kind": "ticked",
             "sha": "a9e6c071f2e2e405087f6772d75a1284883dae3c",
             "text": "UFH14-B1h \u2014 enable decision for provisional_answer (UFH14-B1e). [inference] (filed 2026-12-01, f\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "34d588342cc6461373dabc79b484944738190f91",
-            "text": "REPL-EMB-R1 - retrain irt_scorer / build_irt_prompt_embeddings on EG2@256. [inference] Ridge fro\u2026",
             "window_48h": true
           }
         ],
@@ -2833,12 +2833,12 @@
       "closed_in_file": 46,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2847,7 +2847,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -2890,7 +2890,7 @@
             "kind": "ticked",
             "sha": "fff436532fb4514607187055e5d5c1b3435fded0",
             "text": "[inference] Inside `QSA-GVR-TOPK-1`'s existing `LLAMA_QSA_TOPK_SCORE_DUMP` replay (zero extra GP\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3022,22 +3022,22 @@
       "closed_in_file": 41,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 15,
+        "churn_48h": 8,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 12,
+        "closed_48h": 6,
+        "closed_7d": 13,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 3,
@@ -3045,6 +3045,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-JEPA-SWM-RETRIEVAL-AB-FLIP-1",
+            "kind": "ticked",
+            "sha": "7472efca33bc2dae01d62a5f97ba0dcf20c5ddb0",
+            "text": "[inference] Follow-up to `V141-JEPA-SWM-RETRIEVAL-WIRE-1` (`epyc-orchestrator@a1500e2d0`, `EIR@f\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -3107,15 +3116,6 @@
             "sha": "9d20112a1274a26aa33787466327fa859a5f77c5",
             "text": "UTM-V4 \u2014 Test answer-time evidence distillation independently of memory writing. [inference] Pre\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "c3799d5b655f0b809a0bd073fe5e2e3b9e865b23",
-            "text": "M-12b \u2014 BEAM 128K second, abstention EXCLUDED from the headline [inference] (intake-1330#record)\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3832,7 +3832,7 @@
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 10,
-        "open_intake_backed": 2,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-23",
@@ -3886,7 +3886,7 @@
       },
       "last_advanced": "2026-12-23",
       "needs_owner": 12,
-      "open": 12,
+      "open": 13,
       "owner_index": "reviewer-control-plane-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3895,7 +3895,7 @@
       },
       "row_id": "REV-02",
       "state": "active",
-      "total": 134
+      "total": 135
     },
     "routing-program.md": {
       "archived_closed": 185,
@@ -3925,7 +3925,7 @@
         "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 24,
-        "open_intake_backed": 10,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -4108,7 +4108,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 34,
+      "open": 36,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4117,7 +4117,7 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 271
+      "total": 273
     },
     "speculative-decoding.md": {
       "archived_closed": 336,

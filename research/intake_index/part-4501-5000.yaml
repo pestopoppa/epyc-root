@@ -126900,3 +126900,91 @@
   - 'K1 attribution correction: local-inference-lab/vllm#720 has 0 occurrences of AdaptiveVerificationManager (covers DS4
     Vision + fixed model-specific spec depth); physical graph-cost & multimodal placeholder/KV invariants folded into P4 &
     P10.'
+- id: intake-4886
+  arxiv_id: null
+  url: inline:innoloop-decision-model-review-2026-12-27
+  source_type: blog
+  title: 'Peer review of ''Training Decision Models for InnoLoop'' v1.0: rules-engine-first split, evidence-first schema,
+    runtime evidence verification, calibrated escalation thresholds'
+  authors:
+  - Peer T3 / InnoLoop author (v1.0 guide)
+  - Peer-review session b5ea58a0
+  categories:
+  - routing_intelligence
+  - safety
+  - benchmark_methodology
+  novelty: high
+  relevance: high
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_patterns
+  credibility_score: 3
+  ingested_date: '2026-12-27'
+  verification: stage1-unverified
+  read_depth: FULL
+  key_claims:
+  - The T3 pilot fine-tuned Qwen3-1.7B with LoRA r=8, alpha=16 on q/v only (1.6M params, 3 epochs, greedy, max 80 tokens)
+    on synthetic software task routing.
+  - Scaling the pilot from 40 to 1,000 template variations raised exact routing plans from 28/50 (56%) to 44/50 (88%).
+  - In the same scaling step, valid format dipped from 49/50 to 48/50 and required escalations were still omitted in 3/14
+    cases (21.4%).
+  - The proposed pilot gates are >=99% validity, >=95% routing, 0 missed critical escalations and 0 unsupported readiness
+    claims.
+  - The reviewer argues the Page 5 worked example (P-042 rev 3, no matched_receipt_E1 -> hold_for_verification routed to bookkeeping)
+    is a deterministic rule/state-machine check, not a machine learning problem.
+  - The reviewer proposes a Deterministic Policy Engine layer responsible for structured hard gates, with the LLM emitting
+    structured signals and evidence citations that feed into, and can never bypass, the deterministic gates.
+  - The reviewer recommends reordering the JSON schema so evidence and missing are emitted before recommendation and owner,
+    because causal LLMs generate left-to-right.
+  - The reviewer recommends emitting a proceed / ready for handoff recommendation only when P(proceed) >= tau (for example
+    0.95+ tuned on the dev set), otherwise routing to hold_for_verification or an explicit abstain / policy_review outcome.
+  - The reviewer recommends a runtime post-inference verifier that, given an explicit manifest of valid artifact IDs in the
+    prompt snapshot, verifies every ID listed in evidence exists in the snapshot and rejects or downgrades the output to hold_for_verification
+    if any cited ID is hallucinated.
+  - The reviewer recommends enforcing in application code that untrusted free text can trigger a hold or reconciliation request
+    but can never satisfy a verified payment or approval requirement.
+  - The reviewer notes that zero misses out of 20 cases still leaves a ~14% upper bound on true miss rate at 95% confidence,
+    and recommends Wilson/Clopper-Pearson intervals plus an oversampled critical/adversarial regression suite.
+  - The reviewer recommends gating the expansion from 100 to 1,000 dual-labeled cases on Cohen's kappa between the two reviewers
+    (e.g. >=0.85 on owner + recommendation) and periodically hiding the model's recommendation on a random 5-10% of live cases
+    during Phase 05 to measure whether staff catch errors independently vs. anchoring on the model.
+  claim_anchors: []
+  techniques: []
+  reported_results: []
+  cross_references:
+    chapters: []
+    handoffs: &id001
+    - handoffs/active/reviewer-control-plane.md
+    - handoffs/active/routing-program.md
+    experiments: []
+    intake_entries:
+    - intake-4499
+  handoffs_updated: *id001
+  handoffs_created: []
+  notes: 'Read 100% of text/intake-4886.txt (14939/14939 chars, chunk sha256 d400a966b9891b8e, receipt receipts/k0_innoloop_reads.json;
+    byte-identical to manifest inline_text). An earlier scratch .jsonl receipt named manifest.json because that --read-batch
+    argument pointed at the manifest; the authoritative .json receipt re-reads the text path. Inline peer-review source under
+    External Content Quarantine: every pilot number (28/50->44/50, 48/50 valid, 3/14 omitted escalations) is author-reported
+    on synthetic software-routing data, and nothing in the source was reproduced here. The source is text and tables only;
+    it has one table (Section 2 layer split) and one JSON code block, which is why figure_reviews is empty. Grounded delta:
+    most mechanisms are already live in epyc-orchestrator@0d86f4409. The deterministic precedence is policy_reducer.reduce_decision
+    with HG-3 classify_protected_action. Calibrated logprob gates are transition_gates plus URE-1 TemperatureCalibrator. Point-in-time
+    immutability is the URE-2 IMMUTABLE_AUDIT_FIELDS plus the SQLite trigger. Trusted/untrusted separation is the CP3 CANDIDATE_DATA
+    quarantine plus server-owned approval in t3code authorize_action. Pressure-to-skip is covered by the HG-5 suppression
+    fail-closed tests on all 5 HG-3 classes. epyc-inference-research@5326d03eb already has all-linear LoRA targets, a multitask
+    adapter, cluster-disjoint splits, and Wilson/Clopper-Pearson in HG-4. Three gaps were verified: (1) policy_reducer._grounded_from_dict
+    treats any truthy evidence_refs/evidence_ref as grounded without resolving IDs against a manifest; (2) URE-2 outcome_history
+    carries only free-text note, with no 4-way disagreement_cause enum in src/tests or the HG-4 protocol; (3) td_order_audit_20261215
+    probes only invariance (must-not-flip) for :8198, and no must-flip single-fact sensitivity probe for DM-LoRA v4 was found.
+    epyc-root@dceae0eca handoffs carry no box overlapping these three.'
+  stage2_quality_sha256: bf9260cfc3072b9086f0ac3112c3558b7354ebfeb7186cb09043eee24d28e922
+  sc76_audit_sha256: 15e4d050de3e7ba71dea5b02033bc5218c863383efef109f0cd973f241cab8e6
+  integration_disposition: integrated
+  disposition_evidence:
+  - P1 RCP-EVIDENCE-REF-RESOLVE-1 (policy_reducer._grounded_from_dict manifest resolution + prompt-pressure boundary), P2
+    URE-2-DISAGREEMENT-CAUSE-1 (zero-migration 4-way enum in outcome_history + HG-4 counts + model_error-only filter), P3
+    TD-DM-SINGLE-FACT-SENSITIVITY-1 (must-flip minimal-pair sensitivity probe + Wilson 95% CIs on :8198 DM-LoRA v4); M1-M4
+    monitors, K1 HG-3/HG-5 coverage receipt, D1-D2 explicit declines.
+  locator_note: inline:peer-review-2026-12-27-innoloop-decision-model (peer-review artifact of colleague 8-page v1.0 Implementation
+    Guide 'Training decision models for InnoLoop', Dec 2026 — same peer T3 ecosystem as intake-4499; author/peer claims under
+    External Content Quarantine)

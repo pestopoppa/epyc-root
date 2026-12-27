@@ -1,7 +1,7 @@
 schema: epyc.intake_index_shards.v1
 chunk_size: 500
 shard_byte_limit: 15728640
-entry_count: 4881
+entry_count: 4882
 note: Range shards of the research intake index; concatenating the parts in order reproduces the former
   research/intake_index.yaml byte-for-byte. Read/write via scripts/research/intake_index_io.py.
 shards:
@@ -61,7 +61,7 @@ shards:
   bytes: 6791251
 - file: part-4501-5000.yaml
   first_ordinal: 4501
-  entries: 381
+  entries: 382
   first_id: intake-4505
-  last_id: intake-4885
-  bytes: 8114670
+  last_id: intake-4886
+  bytes: 8121170
