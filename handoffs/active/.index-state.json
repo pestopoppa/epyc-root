@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 151
+      "open": 150
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -3018,8 +3018,8 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 178,
-      "closed_in_file": 39,
+      "closed": 179,
+      "closed_in_file": 40,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -3043,7 +3043,7 @@
         "intake_48h": 3,
         "intake_7d": 9,
         "open_followup_backed": 15,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -3194,8 +3194,8 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "needs_owner": 20,
-      "open": 20,
+      "needs_owner": 19,
+      "open": 19,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3203,7 +3203,7 @@
         "evidence": null
       },
       "refused": {
-        "375": "dep"
+        "376": "dep"
       },
       "row_id": "EVL-10",
       "state": "active",
