@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 62
+      "open": 61
     }
   },
   "duplicates": {},
@@ -1592,12 +1592,12 @@
       "closed_in_file": 132,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1606,7 +1606,7 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1649,7 +1649,7 @@
             "kind": "ticked",
             "sha": "1b6c3714d6c310178ad28571b9f21e3879f0c771",
             "text": "[inference] Download ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF IQ1_M (121.04 GB) plus En\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2111,33 +2111,42 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 401,
-      "closed_in_file": 121,
+      "closed": 402,
+      "closed_in_file": 122,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 30,
+        "churn_48h": 13,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 26,
+          "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 26,
+        "closed_48h": 13,
+        "closed_7d": 27,
         "followup_48h": 3,
         "followup_7d": 7,
         "intake_48h": 6,
-        "intake_7d": 14,
-        "open_followup_backed": 46,
+        "intake_7d": 13,
+        "open_followup_backed": 45,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "UFH-QWENDIVE-DUPLEX-GESTURE-SCHEMA-1",
+            "kind": "ticked",
+            "sha": "df5be34be41ef3fc5e777ab12fa228994f7177c4",
+            "text": "[non-inference] Extend `epyc-orchestrator/src/cua/linux_sandbox_harness.py` (`ac86af640`) with `\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -2199,15 +2208,6 @@
             "kind": "ticked",
             "sha": "34d588342cc6461373dabc79b484944738190f91",
             "text": "REPL-EMB-R2 - rebuild the soft-label router dataset and retrain via train_graph_router. [inferen\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "c7a500f96192a91540779722246a122ed6307d17",
-            "text": "REPL-EMB-2.11-APP-IMPACT \u2014 analyze actual memory retrieval query-capture insertion points. [infe\u2026",
             "window_48h": true
           }
         ],
@@ -2322,7 +2322,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 58,
+      "open": 57,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2362,7 +2362,7 @@
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 12,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -2660,7 +2660,7 @@
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 3,
-        "intake_7d": 4,
+        "intake_7d": 3,
         "open_followup_backed": 12,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -2811,19 +2811,6 @@
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-20",
-            "id": "MI210-KV-F16-VS-Q8-DEPTH-CURVE-1",
-            "intakes": [
-              "intake-4379",
-              "intake-4378",
-              "intake-4355"
-            ],
-            "title": "[non-inference] Build an isolated single-process-per-cell MI210 KV depth-curve A/B harness (`int\u2026",
-            "ts": "2026-12-20T11:20:53+00:00",
-            "via": "research(intake): Dec 20 intake (intake-4342..4388 + 110",
-            "window_48h": false
           }
         ]
       },
@@ -3229,12 +3216,12 @@
       "closed_in_file": 61,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3243,12 +3230,12 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 5,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 1,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -3304,7 +3291,7 @@
             "kind": "ticked",
             "sha": "a3f7f401e1229cc295d369dfb2ac7ab11772d076",
             "text": "Phase 2 depth probe [inference] \u2014 tool-using planning (multi-step, stateful) on Qwen3.8-27B (arc\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3630,22 +3617,22 @@
       "closed_in_file": 79,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 13,
+        "churn_48h": 4,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 13,
+        "closed_48h": 4,
+        "closed_7d": 15,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 6,
@@ -3653,6 +3640,24 @@
         "open_followup_backed": 4,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "OCTA-LICENSE-PROVENANCE-GATE-1",
+            "kind": "ticked",
+            "sha": "df5be34be41ef3fc5e777ab12fa228994f7177c4",
+            "text": "[non-inference] Execute file- and artifact-level provenance & license audit separating MIT runti\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "INF80-DEEP-REASONING-COLLAPSE-GUARD-1",
+            "kind": "ticked",
+            "sha": "df5be34be41ef3fc5e777ab12fa228994f7177c4",
+            "text": "[non-inference] Extend `scripts/benchmark/quant_loopchk.py::evaluate_reasoning_accuracy_guard` (\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3678,7 +3683,7 @@
             "kind": "ticked",
             "sha": "3660b635e1975e9622b48d263561ffbd73dd9f79",
             "text": "[inference] Record the cross-model RCO tensor-allocation priors from DS41F (intake-4500) and GLM\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3705,24 +3710,6 @@
             "kind": "ticked",
             "sha": "796fa8fdd7e936bef16ec69c4983bc52913b9509",
             "text": "[inference] (offline v14 port 100% done llama.cpp@c7d0fd087; awaits Kernel Sprint MI210 leg) For\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "QWEN4-PLE-OFFLOAD-AND-Q8-AB-1",
-            "kind": "ticked",
-            "sha": "359cd4074fc548c169e90126e0fd27d3b85bec0d",
-            "text": "[inference] Audit live `:8070` Qwen4-35B-A3B `Q4_K_M` launch (shard-2 `per_layer_token_embd` `IQ\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "MOE-DUME-UPCYCLE-AND-UNLEARN-1",
-            "kind": "ticked",
-            "sha": "7b6a6b44e9a56a3f7880848b35c40085963c6b72",
-            "text": "[inference] Run a bounded DUME closed-form ridge MoE upcycling screen on compatible Llama3-3B do\u2026",
             "window_48h": false
           }
         ],
@@ -3805,7 +3792,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-27",
       "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -3843,7 +3830,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 10,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -3902,19 +3889,6 @@
             "title": "[non-inference] Specify and test the trial evidence boundary for t3code-driven sessions: export \u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-20",
-            "id": "ORCH-KSTAR-DIVERSITY-TELEMETRY-1",
-            "intakes": [
-              "intake-4381",
-              "intake-4380",
-              "intake-4357"
-            ],
-            "title": "[non-inference] Implement offline label-free K* effective-channel diversity telemetry (N* = exp(\u2026",
-            "ts": "2026-12-20T11:20:53+00:00",
-            "via": "research(intake): Dec 20 intake (intake-4342..4388 + 110",
             "window_48h": false
           }
         ]
@@ -4357,22 +4331,22 @@
       "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 18,
+        "churn_48h": 6,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 14,
+        "closed_48h": 6,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -4380,6 +4354,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "MM-VISION-RESERVE-CAPS-AND-QWEN4-PARITY-1",
+            "kind": "ticked",
+            "sha": "df5be34be41ef3fc5e777ab12fa228994f7177c4",
+            "text": "[non-inference] Audit live vision/OCR server launch configs so worst-case encoder/compute memory\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -4441,15 +4424,6 @@
             "kind": "ticked",
             "sha": "5cf6cff3bda4057cb514aa564fb270501f5626af",
             "text": "MM-1 \u2014 Repoint experiment. [inference] Set DASHSCOPE_BASE_URL \u2192 http://127.0.0.1:8087/v1, supply\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "846172020275eda9ad78272992703412cca8a6ed",
-            "text": "CS-8.STT8 \u2014 Scratch upstream audio build and end-to-end speech-model STT arms (intake-2552#recor\u2026",
             "window_48h": false
           }
         ],
@@ -4529,7 +4503,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-27",
       "open": 27,
       "owner_index": "inference-research-index.md",
       "prune": {
