@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 88
+      "open": 87
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2343,22 +2343,22 @@
       "closed_in_file": 72,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 28,
+        "churn_48h": 10,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 24,
+        "closed_48h": 10,
+        "closed_7d": 25,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
@@ -2366,6 +2366,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-HIP-VARSHAPE-VRAM-LEAK-AUDIT-1",
+            "kind": "ticked",
+            "sha": "2074a104c3159d49b52d53d10cb7477c80301a0c",
+            "text": "[inference] Audit `llama.cpp` HIP backend for per-shape/per-ubatch buffer and HIP-graph cache re\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -2427,15 +2436,6 @@
             "kind": "ticked",
             "sha": "5a5554b05b7ab30ffa4ee33cdd5d0bbc0e1d0136",
             "text": "[inference] Probe `ROCm/FlyDSL` `convert-gpu-to-rocdl{chipset=gfx90a}` + wave64 FP16/BF16 MFMA l\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-GGML-LEVER-REGISTRY-HYGIENE",
-            "kind": "ticked",
-            "sha": "cb060a790f5911ba6099ccabd9021a89f96c3518",
-            "text": "[non-inference] Reconcile `ggml-lever-registry.def` with `GGML_CPU_FA_SPLIT_KV_FIXED_CHUNKS` and\u2026",
             "window_48h": true
           }
         ],
@@ -3613,8 +3613,8 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 151,
-      "closed_in_file": 79,
+      "closed": 152,
+      "closed_in_file": 80,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -3637,7 +3637,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 4,
+        "open_followup_backed": 3,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -3793,7 +3793,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 8,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
