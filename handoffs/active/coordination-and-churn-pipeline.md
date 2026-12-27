@@ -58,7 +58,7 @@
       · Audit 2026-12-07: all 7 tmp paths in `scripts/hooks/destructive_scratch_pins.json` (latest pin commit `bf0442d58`) are now missing on disk rather than hash-drifted; operator decides whether to retire/prune those 7 missing pin entries.
       · gate: none
       · owner: pipeline-mgmt
-- [ ] **PM-REPLAN-C-SOAK** [inference] Soak re-planning scheduler C (REPLAN_MODE=shadow) and enforce when docs/design/rowflow-replanning-scheduler.md criteria hold: 0 violations, solver p99 <1 s, weighted work ≥ greedy, urgent wait ≤0.7× greedy, ≤1 build-lane collision/day, no row past the 12 h pin (operator 2026-11-24; reservation B stays RESERVATION_MODE=shadow; intake-2942, intake-2952) ✅ 2026-12-25 OPERATOR APPROVED (Round-1: shadow-soak scheduler C -> enforce on objective criteria)
+- [ ] **PM-REPLAN-C-SOAK** [non-inference] Soak re-planning scheduler C (REPLAN_MODE=shadow) and enforce when docs/design/rowflow-replanning-scheduler.md criteria hold: 0 violations, solver p99 <1 s, weighted work ≥ greedy, urgent wait ≤0.7× greedy, ≤1 build-lane collision/day, no row past the 12 h pin (operator 2026-11-24; reservation B stays RESERVATION_MODE=shadow; intake-2942, intake-2952) ✅ 2026-12-25 OPERATOR APPROVED (Round-1: shadow-soak scheduler C -> enforce on objective criteria)
       · done when: a soak report shows 7 shadow days meeting all six criteria of docs/design/rowflow-replanning-scheduler.md section 11, and rowflow.py on origin/main has REPLAN_MODE = "enforce" with the live keeper start time after that deploy
       · gate: none        · inputs: `docs/design/rowflow-replanning-scheduler.md` `scripts/coordination/rowflow/rowflow.py`
       · owner: pipeline-mgmt
