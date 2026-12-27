@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T01:15:37Z",
-  "head_sha": "dda05bae02a3e22b7438a453e47a38e67c756ac9",
+  "generated_at": "2026-12-27T02:40:41Z",
+  "head_sha": "eeca1ef609d16ec4a353ffc50079c88588be14dc",
   "inflow_summary": {
-    "churn_48h": 171,
+    "churn_48h": 155,
     "churn_7d": 425,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 14,
-      "ticked": 157,
+      "ticked": 141,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 315,
       "transferred_folded": 0
     },
-    "closed_48h": 157,
+    "closed_48h": 141,
     "closed_7d": 315,
     "followup_48h": 29,
     "followup_7d": 90,
@@ -1431,12 +1431,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 14,
+        "churn_48h": 6,
         "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1445,7 +1445,7 @@
           "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
+        "closed_48h": 6,
         "closed_7d": 22,
         "followup_48h": 3,
         "followup_7d": 3,
@@ -1515,7 +1515,7 @@
             "kind": "ticked",
             "sha": "ac96f6f77101bf0ffb0d21361178445d6b7ab08d",
             "text": "[inference] Prepare experimental target-graph sparse feature accumulators and distinct post-resi\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1524,7 +1524,7 @@
             "kind": "ticked",
             "sha": "c5170772a2403e119f684887c7fd8a0115a8adf8",
             "text": "[inference] Extend `common/speculative.cpp:1738` cost-aware SpecFit stopping (preserving sunk dr\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1661,12 +1661,12 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1675,7 +1675,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -1754,7 +1754,7 @@
             "kind": "ticked",
             "sha": "4d7c336768be5bbf09f947e763a8a14926e79d2a",
             "text": "[inference] If LSA-COVERAGE-PROXY-SCREEN-1 clears GO, add a default-OFF per-head coverage gate t\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1874,12 +1874,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 2,
         "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1888,7 +1888,7 @@
           "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 2,
         "closed_7d": 16,
         "followup_48h": 9,
         "followup_7d": 11,
@@ -1922,7 +1922,7 @@
             "kind": "ticked",
             "sha": "98ae10eb34780f23887d9943168e3d6a4ddc1fdf",
             "text": "[inference] Plan an experimental `lfm3` architecture forward-port (required upstream `b12128+`; \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1931,7 +1931,7 @@
             "kind": "ticked",
             "sha": "3d284b4ca978782105f039dce2642e386012d692",
             "text": "[inference] Verify HIP topk-moe fusion still fires on MI210 gfx90a at r==k_train (zero regressio\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2309,12 +2309,12 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 9,
+        "churn_48h": 8,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2323,7 +2323,7 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
+        "closed_48h": 8,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2687,12 +2687,12 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 4,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2701,7 +2701,7 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 4,
         "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 2,
@@ -2753,7 +2753,7 @@
             "kind": "ticked",
             "sha": "3d284b4ca978782105f039dce2642e386012d692",
             "text": "[inference] Specify a standalone 24-dim Leech Lattice VQ (LLVQ) CPU reference codec and effectiv\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2762,7 +2762,7 @@
             "kind": "ticked",
             "sha": "796fa8fdd7e936bef16ec69c4983bc52913b9509",
             "text": "[inference] (offline v14 port 100% done llama.cpp@c7d0fd087; awaits Kernel Sprint MI210 leg) For\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -2909,12 +2909,12 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2923,7 +2923,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 7,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3002,7 +3002,7 @@
             "kind": "ticked",
             "sha": "b61a85499c9628d9d8b87ac135711e27c8164182",
             "text": "[inference] Close the two shared GSQ-RCO kernel gaps affecting both DeepSeek-V4.1-Flash-1214 (in\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3399,12 +3399,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3413,7 +3413,7 @@
           "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
+        "closed_48h": 10,
         "closed_7d": 23,
         "followup_48h": 2,
         "followup_7d": 2,
