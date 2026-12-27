@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T20:22:38Z",
-  "head_sha": "db400ba856c58c31fab9d768d08afd3d7e1c3721",
+  "generated_at": "2026-12-27T20:24:40Z",
+  "head_sha": "2d4c7f78967a1454924d3537e8cdcbe9092e5929",
   "inflow_summary": {
-    "churn_48h": 87,
-    "churn_7d": 455,
+    "churn_48h": 88,
+    "churn_7d": 456,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 7,
-      "ticked": 80,
+      "ticked": 81,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 344,
+      "ticked": 345,
       "transferred_folded": 0
     },
-    "closed_48h": 80,
-    "closed_7d": 344,
+    "closed_48h": 81,
+    "closed_7d": 345,
     "followup_48h": 27,
     "followup_7d": 91,
     "intake_48h": 46,
@@ -1415,15 +1415,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 425,
-      "closed_in_file": 89,
-      "dispatchable": 2,
+      "closed": 426,
+      "closed_in_file": 90,
+      "dispatchable": 1,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 0
       },
       "guarded": 0,
@@ -1450,7 +1450,7 @@
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 9,
-        "open_followup_backed": 2,
+        "open_followup_backed": 1,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1618,7 +1618,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 2,
+      "open": 1,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -5114,44 +5114,53 @@
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 576,
-      "closed_in_file": 126,
-      "dispatchable": 16,
+      "closed": 577,
+      "closed_in_file": 127,
+      "dispatchable": 15,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 5,
-        "inference_gated": 6,
+        "inference_gated": 5,
         "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 11,
+        "churn_48h": 3,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 6,
+        "closed_48h": 3,
+        "closed_7d": 7,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 2,
         "intake_7d": 3,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-KVQ-SEALKV-FOLD",
+            "kind": "ticked",
+            "sha": "2d4c7f78967a1454924d3537e8cdcbe9092e5929",
+            "text": "[inference] Run the bounded live SealKV KLD check and qualify the KVQ fold (`EIR@4a4133418`).",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -5213,15 +5222,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "HSF-1 \u2014 Write a launch-phase receipt on every production GPU launch; it is the measured swap cos\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "V11-FA-4 \u2014 in v11, carry rocWMMA FA as an in-binary arm until TILE/MMA is at least as fast on ev\u2026",
             "window_48h": false
           }
         ],
@@ -5304,7 +5304,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 16,
+      "open": 15,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
