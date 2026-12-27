@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 149
+      "open": 148
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -2637,8 +2637,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 0,
-      "closed": 575,
-      "closed_in_file": 125,
+      "closed": 576,
+      "closed_in_file": 126,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -2661,7 +2661,7 @@
         "followup_7d": 4,
         "intake_48h": 2,
         "intake_7d": 3,
-        "open_followup_backed": 11,
+        "open_followup_backed": 10,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -2815,7 +2815,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 17,
+      "open": 16,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3617,22 +3617,22 @@
       "closed_in_file": 81,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 16,
+        "churn_48h": 4,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 16,
+        "closed_48h": 4,
+        "closed_7d": 17,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -3640,6 +3640,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-Q4K-HESSIAN-SCALE-REFIT",
+            "kind": "ticked",
+            "sha": "db400ba856c58c31fab9d768d08afd3d7e1c3721",
+            "text": "[inference] Integrate Hessian scale refitting for `Q4_K` at identical artifact bytes (`EIR@77317\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -3701,15 +3710,6 @@
             "kind": "ticked",
             "sha": "70985df7f53f06fbd31130cf449e2a4f48606a11",
             "text": "[inference] Emit a calibration-free llama-quantize --tensor-type override map (IQ2_XXS..IQ4_XS p\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QUANT-LLVQ-CODEC-AND-GEMV-1",
-            "kind": "ticked",
-            "sha": "3d284b4ca978782105f039dce2642e386012d692",
-            "text": "[inference] Specify a standalone 24-dim Leech Lattice VQ (LLVQ) CPU reference codec and effectiv\u2026",
             "window_48h": false
           }
         ],
@@ -4147,22 +4147,22 @@
       "closed_in_file": 89,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 24,
+        "churn_48h": 3,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 24,
+        "closed_48h": 3,
+        "closed_7d": 25,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -4170,6 +4170,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "INF50-QKNORM-BATCH-INVAR-PARITY-1",
+            "kind": "ticked",
+            "sha": "db400ba856c58c31fab9d768d08afd3d7e1c3721",
+            "text": "[inference] Implement clean-room batch-size-invariance fixtures and regression tests (zero `MITN\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -4231,15 +4240,6 @@
             "kind": "ticked",
             "sha": "f01be0a1cec78dc2626b039881e213c1dbd41ea2",
             "text": "[inference] Audit pinned amd/AMD-PACE STeP code and license, build an isolated EPYC+MI210 FFN-pr\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "SPEC-LUCKYSPEC-COPRUNE-REPLAY-1",
-            "kind": "ticked",
-            "sha": "f69891ccaf515df39f5899a8e6485c718131112b",
-            "text": "[inference] Run an offline Qwen4/DS41F router-union replay (`LuckySpec`, `intake-4184`) comparin\u2026",
             "window_48h": false
           }
         ],

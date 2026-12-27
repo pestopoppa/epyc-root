@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T20:20:38Z",
-  "head_sha": "f091e2811b6add06b0155a9ca2aa30f9739a6999",
+  "generated_at": "2026-12-27T20:22:38Z",
+  "head_sha": "db400ba856c58c31fab9d768d08afd3d7e1c3721",
   "inflow_summary": {
-    "churn_48h": 85,
-    "churn_7d": 453,
+    "churn_48h": 87,
+    "churn_7d": 455,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 7,
-      "ticked": 78,
+      "ticked": 80,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 342,
+      "ticked": 344,
       "transferred_folded": 0
     },
-    "closed_48h": 78,
-    "closed_7d": 342,
+    "closed_48h": 80,
+    "closed_7d": 344,
     "followup_48h": 27,
     "followup_7d": 91,
     "intake_48h": 46,
@@ -1430,22 +1430,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 24,
+        "churn_48h": 3,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 24,
+        "closed_48h": 3,
+        "closed_7d": 25,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -1453,6 +1453,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "INF50-QKNORM-BATCH-INVAR-PARITY-1",
+            "kind": "ticked",
+            "sha": "db400ba856c58c31fab9d768d08afd3d7e1c3721",
+            "text": "[inference] Implement clean-room batch-size-invariance fixtures and regression tests (zero `MITN\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -1514,15 +1523,6 @@
             "kind": "ticked",
             "sha": "f01be0a1cec78dc2626b039881e213c1dbd41ea2",
             "text": "[inference] Audit pinned amd/AMD-PACE STeP code and license, build an isolated EPYC+MI210 FFN-pr\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "SPEC-LUCKYSPEC-COPRUNE-REPLAY-1",
-            "kind": "ticked",
-            "sha": "f69891ccaf515df39f5899a8e6485c718131112b",
-            "text": "[inference] Run an offline Qwen4/DS41F router-union replay (`LuckySpec`, `intake-4184`) comparin\u2026",
             "window_48h": false
           }
         ],
@@ -2702,22 +2702,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 16,
+        "churn_48h": 4,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 16,
+        "closed_48h": 4,
+        "closed_7d": 17,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -2725,6 +2725,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-Q4K-HESSIAN-SCALE-REFIT",
+            "kind": "ticked",
+            "sha": "db400ba856c58c31fab9d768d08afd3d7e1c3721",
+            "text": "[inference] Integrate Hessian scale refitting for `Q4_K` at identical artifact bytes (`EIR@77317\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -2786,15 +2795,6 @@
             "kind": "ticked",
             "sha": "70985df7f53f06fbd31130cf449e2a4f48606a11",
             "text": "[inference] Emit a calibration-free llama-quantize --tensor-type override map (IQ2_XXS..IQ4_XS p\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QUANT-LLVQ-CODEC-AND-GEMV-1",
-            "kind": "ticked",
-            "sha": "3d284b4ca978782105f039dce2642e386012d692",
-            "text": "[inference] Specify a standalone 24-dim Leech Lattice VQ (LLVQ) CPU reference codec and effectiv\u2026",
             "window_48h": false
           }
         ],
@@ -5114,15 +5114,15 @@
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 575,
-      "closed_in_file": 125,
-      "dispatchable": 17,
+      "closed": 576,
+      "closed_in_file": 126,
+      "dispatchable": 16,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 5,
-        "inference_gated": 7,
+        "inference_gated": 6,
         "operator_gated": 5
       },
       "guarded": 0,
@@ -5149,7 +5149,7 @@
         "followup_7d": 4,
         "intake_48h": 2,
         "intake_7d": 3,
-        "open_followup_backed": 11,
+        "open_followup_backed": 10,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -5304,7 +5304,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 17,
+      "open": 16,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
