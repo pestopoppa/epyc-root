@@ -515,3 +515,4 @@ Historical notes for M-20:
       · done when: offline transition/kb_rag fixtures achieve `0` false supersessions on held-out coexisting facts and paired MemoryAgentBench reduces stale-answer rate by `>=5 pp` with `<=2 pp` answerability loss (or stops cleanly retaining incumbent).
       · gate: none        · inputs: `research/deep-dives/intake-20261227-dec27/k0_tmem.md`
       · tier: sonnet
+  - 2026-12-27 (S3 offline phase landed — `epyc-orchestrator@a5bd882aa`, `96 passed`, `ruff` clean, `FOLD: wired@a5bd882aa`): Landed `src/retrieval/tmem_supersession.py` (`ScopedSlotLineageStore`, `ClaimFamilyValiditySidecar`, `FourFactorConfidenceScorer`), wired into `orchestration/repl_memory/skill_evolution.py::scoped_lineage_store` and `src/retrieval/kb_rag.py::query`, with 60-microhistory zero-false-supersession suite in `tests/unit/test_mem_tmem_supersession.py`. Live 60-item warm-stack probe held until active 29-item DS41F retry completes.

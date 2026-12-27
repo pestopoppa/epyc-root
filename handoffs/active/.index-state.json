@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 105
+      "open": 104
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1017,8 +1017,8 @@
         "closed_7d": 23,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 12,
-        "intake_7d": 19,
+        "intake_48h": 14,
+        "intake_7d": 21,
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -1117,6 +1117,30 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-27",
+            "id": "COLAB-TORCHSPEC-REPLAY-AND-TAP-CONTRACT-1",
+            "intakes": [
+              "intake-4855"
+            ],
+            "title": "[non-inference] Upgrade Colab drafter dump/trainer pipeline (`df2_dump_format.py`, `DF2-FT-1`, `\u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-27",
+            "id": "COLAB-OPENFRONTIER-GEMINI-REPILOT-AND-SYMPY-1",
+            "intakes": [
+              "intake-4847",
+              "intake-4846",
+              "intake-4608"
+            ],
+            "title": "[non-inference] Resolve open `COLAB-OPENFRONTIER-10K-SFT-PILOT-1` (`NO_GO` `think_integrity=0.15\u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-26",
             "id": "V141-COLAB-JEPA-AUX-SFT-RECIPE-1",
             "intakes": [
@@ -1152,29 +1176,6 @@
             "title": "[non-inference] Operator-approved (`2026-12-26T19:52Z`, <=1.0 CU / ~10-15 min Blackwell G4) powe\u2026",
             "ts": "2026-12-26T19:53:35+00:00",
             "via": "handoffs(s5): file operator-approved COLAB-JEPA-ESCALATI",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "id": "COLAB-JEPA-ESCALATION-SIGREG-SWEEP-1",
-            "intakes": [
-              "intake-4757",
-              "intake-4755"
-            ],
-            "title": "[non-inference] Follow-up to `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` (`EIR@f75528a86`: `salt_unreg` l\u2026",
-            "ts": "2026-12-26T16:55:16+00:00",
-            "via": "handoffs(s5): file V141-JEPA-SWM-RETRIEVAL-WIRE-1 + COLA",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "id": "COLAB-KNOWLINE-LAPLACE-EKFAC-1",
-            "intakes": [
-              "intake-4759"
-            ],
-            "title": "[non-inference] Run <1 G4-h Colab calibration & EK-FAC mislabel-pruning pilot on `:8198` `KnowLi\u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
             "window_48h": true
           }
         ]
@@ -2132,8 +2133,8 @@
         "closed_7d": 26,
         "followup_48h": 3,
         "followup_7d": 7,
-        "intake_48h": 5,
-        "intake_7d": 13,
+        "intake_48h": 6,
+        "intake_7d": 14,
         "open_followup_backed": 46,
         "open_intake_backed": 14,
         "recent_churns": [
@@ -2259,6 +2260,18 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-27",
+            "id": "UFH-QWENDIVE-DUPLEX-GESTURE-SCHEMA-1",
+            "intakes": [
+              "intake-4870",
+              "intake-4848"
+            ],
+            "title": "[non-inference] Extend `epyc-orchestrator/src/cua/linux_sandbox_harness.py` (`ac86af640`) with `\u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-26",
             "id": "SEC-MODEL-4LAYER-L3L4-MONTY-1",
             "intakes": [
@@ -2305,18 +2318,6 @@
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "id": "HARNESS-TML-PRE-EXEC-MONITOR-AND-ALDERSON-1",
-            "intakes": [
-              "intake-4610",
-              "intake-4604"
-            ],
-            "title": "[non-inference] Wire Taming Reward Seeking's deterministic synchronous pre-execution tool-call m\u2026",
-            "ts": "2026-12-25T12:19:41+00:00",
-            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
           }
         ]
       },
@@ -2360,8 +2361,8 @@
         "closed_7d": 16,
         "followup_48h": 9,
         "followup_7d": 11,
-        "intake_48h": 3,
-        "intake_7d": 5,
+        "intake_48h": 5,
+        "intake_7d": 7,
         "open_followup_backed": 12,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -2487,6 +2488,32 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-27",
+            "id": "V141-HIP-GDN-VEC3-AND-CAPTURE-SAFE-1",
+            "intakes": [
+              "intake-4860",
+              "intake-4842",
+              "intake-4841"
+            ],
+            "title": "[inference] Port `llama.cpp #35618` (`a08d6ab72`, MIT) single 3-wide interleaved wave64 DPP redu\u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-27",
+            "id": "V141-HIP-INFERSSD-MMQ-MMVQ-MXFP4-1",
+            "intakes": [
+              "intake-4861",
+              "intake-4859",
+              "intake-4858"
+            ],
+            "title": "[inference] Port Apache-2.0 `InferSSD` PRs `#990`/`#1016`/`#988` onto `gfx90a` experimental v14.\u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-26",
             "id": "V141-SUBCUBER-GFX90A-FP16-PREFILL-1",
             "intakes": [
@@ -2522,28 +2549,6 @@
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "id": "KERN-V14-HIP-FP8-LDEXPF-AB-1",
-            "intakes": [],
-            "title": "[inference] On the experimental v14 sprint branch (398afd2, never frozen v13.1), hand-port the U\u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-20",
-            "id": "HIP-CDNA2-MMQ-STREAMK-AND-IQ4NL-1",
-            "intakes": [
-              "intake-4374",
-              "intake-4373",
-              "intake-4372"
-            ],
-            "title": "[non-inference] On the experimental v14 branch, port two default-off arms from davetha/llama.cpp\u2026",
-            "ts": "2026-12-20T11:20:53+00:00",
-            "via": "research(intake): Dec 20 intake (intake-4342..4388 + 110",
-            "window_48h": false
           }
         ]
       },
@@ -2654,8 +2659,8 @@
         "closed_7d": 5,
         "followup_48h": 3,
         "followup_7d": 4,
-        "intake_48h": 2,
-        "intake_7d": 3,
+        "intake_48h": 3,
+        "intake_7d": 4,
         "open_followup_backed": 12,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -2771,6 +2776,17 @@
           }
         ],
         "recent_intakes": [
+          {
+            "date": "2026-12-27",
+            "id": "KV-HKV-STAGGER-LAYERWISE-FADV-1",
+            "intakes": [
+              "intake-4844"
+            ],
+            "title": "[inference] Port HorizonKV's three EPYC/MI210-transferable primitives into `KVU-20` and `DS41F`:\u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "id": "KV-STRIDEKV-S2-QSA-DS41F-1",
@@ -3037,8 +3053,8 @@
         "closed_7d": 11,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 4,
-        "intake_7d": 8,
+        "intake_48h": 5,
+        "intake_7d": 9,
         "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -3128,6 +3144,17 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-27",
+            "id": "MEM-TMEM-SUPERSESSION-AND-CONFIDENCE-1",
+            "intakes": [
+              "intake-4845"
+            ],
+            "title": "[non-inference] Implement offline `T-MEM` scoped semantic-slot supersession in `orchestration/re\u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-26",
             "id": "V141-JEPA-SWM-RETRIEVAL-AB-FLIP-1",
             "intakes": [
@@ -3176,18 +3203,6 @@
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "id": "MEM-MEMAP-NSI-EXEC-SELECTOR-1",
-            "intakes": [
-              "intake-4535",
-              "intake-4513"
-            ],
-            "title": "[non-inference] Extend swm_lite.py, SkillBank, and muse_engram_cmd_recall.py with a default-OFF \u2026",
-            "ts": "2026-12-24T10:12:32+00:00",
-            "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
-            "window_48h": false
           }
         ]
       },
@@ -3214,12 +3229,12 @@
       "closed_in_file": 61,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3228,7 +3243,7 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 7,
@@ -3298,7 +3313,7 @@
             "kind": "ticked",
             "sha": "ef36cd96630da01c35112ce0cdd45a481663cb9f",
             "text": "EVL-EVALPERF \u2014 Run EvalPerf against our local endpoint [inference] \u2014 lowest friction in the clus\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3633,8 +3648,8 @@
         "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 2,
-        "intake_7d": 5,
+        "intake_48h": 6,
+        "intake_7d": 9,
         "open_followup_backed": 4,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -3733,6 +3748,51 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-27",
+            "id": "OCTA-LICENSE-PROVENANCE-GATE-1",
+            "intakes": [
+              "intake-4836"
+            ],
+            "title": "[non-inference] Execute file- and artifact-level provenance & license audit separating MIT runti\u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-27",
+            "id": "OCTA-QWEN4-GFX90A-ZEN5-INF80-SCREEN-1",
+            "intakes": [
+              "intake-4836"
+            ],
+            "title": "[inference] Strictly gated behind `OCTA-LICENSE-PROVENANCE-GATE-1` clearance: verify scalar form\u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-27",
+            "id": "INF80-DEEP-REASONING-COLLAPSE-GUARD-1",
+            "intakes": [
+              "intake-4857",
+              "intake-4839"
+            ],
+            "title": "[non-inference] Extend `scripts/benchmark/quant_loopchk.py::evaluate_reasoning_accuracy_guard` (\u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-27",
+            "id": "TERNARY-T3P5-ZEN5-GFX90A-SCREEN-1",
+            "intakes": [
+              "intake-4839"
+            ],
+            "title": "[inference] Build MIT `TernaryNet/llama.cpp@4fa92f14` on EPYC 9655 (`test-fork-vec-dot` 480/480 \u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-25",
             "id": "QUANT-FITQ2-ZEN5-DECODE-BENCH-1",
             "intakes": [
@@ -3742,55 +3802,6 @@
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "id": "QUANT-MERGE-GGUF-SR-STAY-AND-Q4K-CODEC-1",
-            "intakes": [
-              "intake-4607",
-              "intake-4606",
-              "intake-4564"
-            ],
-            "title": "[non-inference] Adopt copy-preserving binary GGUF LoRA merging (merge-gguf frozen-scale SR vs SR\u2026",
-            "ts": "2026-12-25T12:19:41+00:00",
-            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "id": "QUANT-RCO-PRIOR-AND-Q38FN-CODER-1",
-            "intakes": [
-              "intake-4550",
-              "intake-4515",
-              "intake-4500"
-            ],
-            "title": "[inference] Record the cross-model RCO tensor-allocation priors from DS41F (intake-4500) and GLM\u2026",
-            "ts": "2026-12-24T10:12:32+00:00",
-            "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": "KVQ-KEEPL0-FUNCAL-AND-KVTUNER-1",
-            "intakes": [
-              "intake-4529",
-              "intake-4510"
-            ],
-            "title": "[non-inference] Run an offline CPU functional-calibration sweep on LLAMA_DUMP_POST_ROPE_KQ_DIR c\u2026",
-            "ts": "2026-12-24T10:12:32+00:00",
-            "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-22",
-            "id": "QUANT-LOYAL-TQ1-FWHT-PORT-1",
-            "intakes": [
-              "intake-4447"
-            ],
-            "title": "[non-inference] Forward-port LoyalAI/loyal-6gb explicit-post signed Hadamard metadata/graph (int\u2026",
-            "ts": "2026-12-22T11:26:34+00:00",
-            "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": false
           }
         ]
       },
@@ -4137,8 +4148,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 422,
-      "closed_in_file": 86,
+      "closed": 423,
+      "closed_in_file": 87,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -4159,10 +4170,10 @@
         "closed_7d": 22,
         "followup_48h": 3,
         "followup_7d": 3,
-        "intake_48h": 2,
-        "intake_7d": 7,
+        "intake_48h": 4,
+        "intake_7d": 9,
         "open_followup_backed": 3,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -4268,6 +4279,29 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-27",
+            "id": "INF50-QKNORM-BATCH-INVAR-PARITY-1",
+            "intakes": [
+              "intake-4843"
+            ],
+            "title": "[inference] Implement clean-room batch-size-invariance fixtures and regression tests (zero `MITN\u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-27",
+            "id": "INF50-DF2-VERIFIER-SUPPORT-AND-GRAPHCOST-1",
+            "intakes": [
+              "intake-4885",
+              "intake-4884"
+            ],
+            "title": "[non-inference] Audit `epyc-llama` `common/speculative.cpp:2546-2608` and `src/models/dflash.cpp\u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-25",
             "id": "SPEC-FUSESPEC-EMA-DRAFT-BUDGET-1",
             "intakes": [
@@ -4301,35 +4335,11 @@
             "ts": "2026-12-24T10:12:32+00:00",
             "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": "SPEC-GDN-NEUMANN-SIM-AND-SPECULATORS-1",
-            "intakes": [
-              "intake-4544",
-              "intake-4507"
-            ],
-            "title": "[non-inference] Implement an FP32 CPU reference simulator comparing PASTree's inverse-free depth\u2026",
-            "ts": "2026-12-24T10:12:32+00:00",
-            "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-22",
-            "id": "SPEC-NS-ROLLBACK-AND-PADBLOCK-DET-1",
-            "intakes": [
-              "intake-4433",
-              "intake-4432"
-            ],
-            "title": "[non-inference] Port NeuralSplice rollback and determinism test patterns (intake-4432, intake-44\u2026",
-            "ts": "2026-12-22T11:26:34+00:00",
-            "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 5,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4365,8 +4375,8 @@
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 3,
-        "intake_48h": 2,
-        "intake_7d": 3,
+        "intake_48h": 3,
+        "intake_7d": 4,
         "open_followup_backed": 21,
         "open_intake_backed": 9,
         "recent_churns": [
@@ -4473,6 +4483,19 @@
           }
         ],
         "recent_intakes": [
+          {
+            "date": "2026-12-27",
+            "id": "MM-VISION-RESERVE-CAPS-AND-QWEN4-PARITY-1",
+            "intakes": [
+              "intake-4885",
+              "intake-4877",
+              "intake-4876"
+            ],
+            "title": "[non-inference] Audit live vision/OCR server launch configs so worst-case encoder/compute memory\u2026",
+            "ts": "2026-12-27T10:04:07+00:00",
+            "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "id": "HARNESS-FLASHCUA-RIL-AND-XVFB-1",
