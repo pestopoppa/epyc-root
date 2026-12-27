@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T18:26:51Z",
-  "head_sha": "5324d5db49840b33ee1af49a36ac3d12b8ee4a18",
+  "generated_at": "2026-12-27T18:27:38Z",
+  "head_sha": "ad147e5fedd358556494d81179403999e16d1f06",
   "inflow_summary": {
-    "churn_48h": 99,
-    "churn_7d": 441,
+    "churn_48h": 100,
+    "churn_7d": 442,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 13,
-      "ticked": 86,
+      "ticked": 87,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 330,
+      "ticked": 331,
       "transferred_folded": 0
     },
-    "closed_48h": 86,
-    "closed_7d": 330,
+    "closed_48h": 87,
+    "closed_7d": 331,
     "followup_48h": 28,
     "followup_7d": 91,
     "intake_48h": 46,
@@ -3703,20 +3703,20 @@
       "track": "internal kb rag"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 4,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
         "INF-77"
       ],
-      "closed": 122,
-      "closed_in_file": 20,
-      "dispatchable": 13,
+      "closed": 123,
+      "closed_in_file": 21,
+      "dispatchable": 12,
       "domain": "reviewer-control-plane",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 0,
         "inference_gated": 11,
         "operator_gated": 1
@@ -3746,7 +3746,7 @@
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 10,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-23",
@@ -3811,7 +3811,7 @@
       },
       "last_advanced": "2026-12-23",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
-      "open": 13,
+      "open": 12,
       "priority": 0.0714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (O): HG-4 \u2014 Escalation-precision human-audit protocol [non-inference]: sampling rate + operator",
@@ -4266,22 +4266,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 25,
+        "churn_48h": 12,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 22,
+        "closed_48h": 12,
+        "closed_7d": 23,
         "followup_48h": 3,
         "followup_7d": 5,
         "intake_48h": 3,
@@ -4289,6 +4289,15 @@
         "open_followup_backed": 24,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "URE-2-DISAGREEMENT-CAUSE-1",
+            "kind": "ticked",
+            "sha": "ad147e5fedd358556494d81179403999e16d1f06",
+            "text": "[non-inference] Add an optional validated 4-way `disagreement_cause` enum (`missing_context`, `p\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -4350,15 +4359,6 @@
             "kind": "ticked",
             "sha": "ba0bc98724fab3ba9bbb34e19086dde0ba00d318",
             "text": "TD-17 \u2014 Frozen OOD calibration slice. [inference] [too-big: source landed; per-model inference-g\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "EPD-1b",
-            "kind": "ticked",
-            "sha": "1cd0bdda1258c790b444933c6156f39f7f4ed51c",
-            "text": "[operator-decision] EPD-1b \u2014 **(operator-gated, live store)** backfill historical labels: `UPDAT\u2026",
             "window_48h": true
           }
         ],
