@@ -216,6 +216,18 @@ Immediate Month-1 off-host Colab Ultra 20x jobs with **zero dependency on finali
       · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_jepa1a.md` `research/deep-dives/intake-20261226-dec26/k0_jepa2a.md`
       · tier: sonnet
 
+
+### Research intake 2026-12-27 (`intake-20261227-dec27`) — Operator-Approved Colab Work (`P5`–`P6`)
+
+- [ ] **COLAB-TORCHSPEC-REPLAY-AND-TAP-CONTRACT-1** [non-inference] Upgrade Colab drafter dump/trainer pipeline (`df2_dump_format.py`, `DF2-FT-1`, `COLAB-DS41F-1214-DFLASH2-DRAFTER-1` v2): (a) capture-once/replay-many offline hidden-state store with per-record CRC32C fail-closed verification, alternating-span packed assistant-only loss masks, fixed anchors, and `E(S-R)>=P` break-even `P`/`R`/`S` instrumentation; (b) enforce declared `fc_norm` + `aux_hidden_stream` (`prefix` for Qwen; `attn_res` for AttnRes targets) startup assertions and pre-split incremental-projection stand-down when `fc_norm=True`; (c) build stratified target-regenerated prompt manifest from Apache-2.0 `kimi-mtp-dataset` (discarding Kimi responses, remapping tool tokens to Qwen/DS templates); and (d) add configurable 4×SWA(4096)+1×full-attention hybrid drafter & DSpark loss (`gamma=4.0`, CE 0.1/L1 0.9, Markov rank 256) arms (`intake-4855`, `4856`, `4868`, `4869`, `4873`, `4874`) — done when: CRC32C/packed-mask/capture-contract unit tests pass `100%`, PyTorch-to-`llama.cpp` `fc_norm` feature parity stays `<=1e-2` bf16 on 8 prompts, and `P/R/S` budget sheet + clean prompt manifest unblock DS41F-DF2 v2 and multi-epoch DF2 replay.
+      · done when: CRC32C/packed-mask/capture-contract unit tests pass `100%`, PyTorch-to-`llama.cpp` `fc_norm` feature parity stays `<=1e-2` bf16 on 8 prompts, and `P/R/S` budget sheet + clean prompt manifest unblock DS41F-DF2 v2 and multi-epoch DF2 replay.
+      · gate: none        · inputs: `research/deep-dives/intake-20261227-dec27/k0_torchspec.md` `research/deep-dives/intake-20261227-dec27/k1_torchspec.md` `research/deep-dives/intake-20261227-dec27/k2_torchspec.md`
+      · tier: sonnet
+- [ ] **COLAB-OPENFRONTIER-GEMINI-REPILOT-AND-SYMPY-1** [non-inference] Resolve open `COLAB-OPENFRONTIER-10K-SFT-PILOT-1` (`NO_GO` `think_integrity=0.15`, `EIR@0bcf13b55`): (a) implement CPU normalize-then-SymPy math equivalence re-verifier (reproducing `>=38/184` `math_mismatch` flips and all 5 Discussion `#4` Table-1 IDs) gating any DPO/GRPO use; (b) run operator-approved `~2-4 G4-h` (`<=60 CU` of `1,661.82 CU`) 4B Colab re-pilot filtering strictly to `model == antigravity/gemini-4-neon` (`2,542` unsummarized traces, sealed 500-row holdout, Drive-checkpointed, `0 CU/hr` teardown, optional `--jepa-aux-lambda 0.25` anti-forgetting arm); and (c) evaluate at matched `2,048`/`4,096`/`8,192` think budgets alongside local Q8_0 GGUF `Axyndra-4B-R2` PPL/KLD reference on Cool-48T (`intake-4608`, `intake-4846`, `intake-4847`) — done when: SymPy verifier clears Discussion `#4` unit tests AND re-pilot achieves `think_integrity_rate >= 0.9` with zero held-out PPL/KLD regression vs base (or stops cleanly at `<=4 G4-h` with unended-count receipt).
+      · done when: SymPy verifier clears Discussion `#4` unit tests AND re-pilot achieves `think_integrity_rate >= 0.9` with zero held-out PPL/KLD regression vs base (or stops cleanly at `<=4 G4-h` with unended-count receipt).
+      · gate: none        · inputs: `research/deep-dives/intake-20261227-dec27/k0_openfrontier.md`
+      · tier: sonnet
+
 ## Track: colab-deferred-and-parked
 
 Deferred jobs waiting on post-lineup-swap fresh `<think>`/tool/code traces or post-autopilot stack finalization, plus parked low-ROI candidates.

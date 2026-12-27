@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T08:55:48Z",
-  "head_sha": "397e4d00593b1c2f468891d1d595ad1abb1874e0",
+  "generated_at": "2026-12-27T10:04:05Z",
+  "head_sha": "9cba114fc18fe21408cb3c4441743690bc8c31d9",
   "inflow_summary": {
-    "churn_48h": 125,
+    "churn_48h": 119,
     "churn_7d": 425,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 14,
-      "ticked": 111,
+      "ticked": 105,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 315,
       "transferred_folded": 0
     },
-    "closed_48h": 111,
+    "closed_48h": 105,
     "closed_7d": 315,
     "followup_48h": 29,
     "followup_7d": 90,
@@ -242,12 +242,12 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -256,7 +256,7 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 7,
@@ -335,7 +335,7 @@
             "kind": "ticked",
             "sha": "5cf6cff3bda4057cb514aa564fb270501f5626af",
             "text": "WG-LFMI-3 \u2014 The decision-grade bar the original row asked for and never got [inference]: strict \u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -677,18 +677,18 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "actionable_open": 0,
+      "actionable_open": 1,
       "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
       "closed": 177,
       "closed_in_file": 38,
-      "dispatchable": 20,
+      "dispatchable": 21,
       "domain": "routing-and-optimization",
-      "effective_readiness": "inference_only",
+      "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 0,
+        "actionable": 1,
         "dep_blocked": 3,
         "inference_gated": 7,
         "operator_gated": 11
@@ -718,7 +718,7 @@
         "intake_48h": 4,
         "intake_7d": 8,
         "open_followup_backed": 15,
-        "open_intake_backed": 6,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -871,7 +871,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 21,
+      "open": 22,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -1232,12 +1232,12 @@
       "handoff": "numa-placement-and-contention.md",
       "id": "INF-45",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1246,7 +1246,7 @@
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 5,
@@ -1280,7 +1280,7 @@
             "kind": "ticked",
             "sha": "c3a95692580d641aaab030dea5e40e5199b695f5",
             "text": "[inference] Extend HIP-AR-SDMA-AND-LAYOUT-PROXY-1 using AMDResearch/AMD-DMA-Latte (intake-4553/4\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1411,20 +1411,20 @@
       "track": "numa placement and contention program"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 2,
       "age_days": 2,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
       "closed": 422,
       "closed_in_file": 86,
-      "dispatchable": 3,
+      "dispatchable": 5,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 2,
         "dep_blocked": 0,
-        "inference_gated": 2,
+        "inference_gated": 3,
         "operator_gated": 0
       },
       "guarded": 0,
@@ -1452,7 +1452,7 @@
         "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 3,
-        "open_intake_backed": 0,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -1620,7 +1620,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 3,
+      "open": 5,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -1861,13 +1861,13 @@
       "blocked_by": [],
       "closed": 399,
       "closed_in_file": 63,
-      "dispatchable": 14,
+      "dispatchable": 16,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 1,
-        "inference_gated": 11,
+        "inference_gated": 13,
         "operator_gated": 1
       },
       "guarded": 0,
@@ -1895,7 +1895,7 @@
         "intake_48h": 3,
         "intake_7d": 5,
         "open_followup_backed": 12,
-        "open_intake_backed": 2,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -2081,7 +2081,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 14,
+      "open": 16,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
@@ -2309,12 +2309,12 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2323,7 +2323,7 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2375,7 +2375,7 @@
             "kind": "ticked",
             "sha": "5888d890bd1165af3b9bcdedc703067fee21fdab",
             "text": "DS41-CED.2 \u2014 Quality gate for the approximate decoder bounded replay before any default (intake-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2467,18 +2467,18 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "actionable_open": 4,
+      "actionable_open": 5,
       "age_days": 2,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
       "closed": 165,
       "closed_in_file": 44,
-      "dispatchable": 27,
+      "dispatchable": 28,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 4,
+        "actionable": 5,
         "dep_blocked": 8,
         "inference_gated": 8,
         "operator_gated": 9
@@ -2487,12 +2487,12 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 5,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2501,14 +2501,14 @@
           "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 5,
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 21,
-        "open_intake_backed": 8,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2562,7 +2562,7 @@
             "kind": "ticked",
             "sha": "1cccfaf3c3d53686441972de62fb47215d0906e7",
             "text": "CS-8.STT4 \u2014 gfx90a HIP builds of the runners that passed CS-8.STT2, with residency proof and CPU\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2571,7 +2571,7 @@
             "kind": "ticked",
             "sha": "5cf6cff3bda4057cb514aa564fb270501f5626af",
             "text": "MM-1 \u2014 Repoint experiment. [inference] Set DASHSCOPE_BASE_URL \u2192 http://127.0.0.1:8087/v1, supply\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2648,7 +2648,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 29,
+      "open": 30,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -2667,19 +2667,19 @@
       "track": "conversation stack (speech)"
     },
     {
-      "actionable_open": 0,
+      "actionable_open": 2,
       "age_days": 2,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
       "closed": 149,
       "closed_in_file": 77,
-      "dispatchable": 6,
+      "dispatchable": 10,
       "domain": "inference-research",
-      "effective_readiness": "inference_only",
+      "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 0,
-        "dep_blocked": 2,
+        "actionable": 2,
+        "dep_blocked": 4,
         "inference_gated": 2,
         "operator_gated": 2
       },
@@ -2708,7 +2708,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 4,
-        "open_intake_backed": 2,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2868,7 +2868,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 6,
+      "open": 10,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -3386,14 +3386,14 @@
         "INF-59"
       ],
       "closed": 33,
-      "dispatchable": 4,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 3
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -3420,7 +3420,7 @@
         "intake_48h": 12,
         "intake_7d": 19,
         "open_followup_backed": 2,
-        "open_intake_backed": 2,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -3581,7 +3581,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 4,
+      "open": 6,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -4918,12 +4918,12 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4932,7 +4932,7 @@
           "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -4993,7 +4993,7 @@
             "kind": "ticked",
             "sha": "99535154f6f4c2233eb4ff1ccdabaff493d39355",
             "text": "SSU-F16 \u2014 build the architect_critic CRITIC-SUITE instrument and run it on Qwen3.8-Flash-Next. [\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -5096,13 +5096,13 @@
       "blocked_by": [],
       "closed": 574,
       "closed_in_file": 124,
-      "dispatchable": 17,
+      "dispatchable": 18,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 5,
-        "inference_gated": 7,
+        "inference_gated": 8,
         "operator_gated": 5
       },
       "guarded": 0,
@@ -5130,7 +5130,7 @@
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 12,
-        "open_intake_backed": 5,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -5286,7 +5286,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 17,
+      "open": 18,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
@@ -5305,18 +5305,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 2,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
       "closed": 400,
       "closed_in_file": 120,
-      "dispatchable": 58,
+      "dispatchable": 59,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 2,
         "dep_blocked": 7,
         "inference_gated": 26,
         "operator_gated": 25
@@ -5346,7 +5346,7 @@
         "intake_48h": 5,
         "intake_7d": 13,
         "open_followup_backed": 46,
-        "open_intake_backed": 13,
+        "open_intake_backed": 14,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -5533,7 +5533,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 59,
+      "open": 60,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

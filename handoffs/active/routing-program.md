@@ -828,3 +828,7 @@ stays at all; this task only makes it cheaper while it does.
       · done when: Full calibration split validates updated per-edge scalar temperatures in `decision_backend_pin.py` with lower ECE at zero latency overhead (pytest + `check_runtime_wiring.py` PASS), and audited top-16 EK-FAC mislabel prune manifest is committed for DM-LoRA v4.
       · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_kfac2.md` `research/deep-dives/intake-20261226-dec26/k1_laplace_jepa.md`
       · tier: sonnet
+
+### Research intake 2026-12-27 (`intake-20261227-dec27`)
+
+- **M2 (monitor, no box):** Monitor only (0 CU Colab spend); trigger bounded 30-min CPU screen only after full v2 body recovery and verified telemetry forecasting gap. *Monitor-only; trigger: full v2 manuscript recovery + confirmed non-commercial research fit + >=5% MAE gap over persistence/EWMA/linear AR.* (Closed as exploratory monitor M2 per operator steering #10 (0 CU Colab).. Ref: `research/deep-dives/intake-20261227-dec27/stage3-plan.md`.)

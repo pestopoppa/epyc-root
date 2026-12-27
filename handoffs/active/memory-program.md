@@ -508,3 +508,10 @@ Historical notes for M-20:
       · done when: Post-v14 warm-stack A/B receipt including mandatory `UTM-M9` `no_memory` control clears retrieval/task gate and flips `ORCHESTRATOR_JEPA_SWM_RETRIEVAL` default-ON, or closes cleanly `KEEP_OFF`.
       · gate: post-v14 AutoPilot resume        · inputs: `research/deep-dives/intake-20261226-dec26/k0_jepa1b.md` `research/deep-dives/intake-20261226-dec26/k0_jepa2b.md`
       · tier: sonnet
+
+### Research intake 2026-12-27 (`intake-20261227-dec27`)
+
+- [ ] **MEM-TMEM-SUPERSESSION-AND-CONFIDENCE-1** [non-inference] Implement offline `T-MEM` scoped semantic-slot supersession in `orchestration/repl_memory/skill_evolution.py::CompressiveRuleStore` and a claim-family validity sidecar for `src/retrieval/kb_rag.py` (`epyc-orchestrator@ac86af640`): stable entity/predicate/type/scope keys, confirming/coexisting/superseding links with recoverable history, and 4-factor support confidence (calibrated on dev only, compatible with `JEPA` semantic ranker); evaluate on frozen 60-history transition/coexistence fixtures and a 60-item paired Pack 2 v3 MemoryAgentBench probe using local `Qwen4-35B-A3B` and `KnowLine` at fixed `2,523`-token evidence caps (`intake-4845`) — done when: offline transition/kb_rag fixtures achieve `0` false supersessions on held-out coexisting facts and paired MemoryAgentBench reduces stale-answer rate by `>=5 pp` with `<=2 pp` answerability loss (or stops cleanly retaining incumbent).
+      · done when: offline transition/kb_rag fixtures achieve `0` false supersessions on held-out coexisting facts and paired MemoryAgentBench reduces stale-answer rate by `>=5 pp` with `<=2 pp` answerability loss (or stops cleanly retaining incumbent).
+      · gate: none        · inputs: `research/deep-dives/intake-20261227-dec27/k0_tmem.md`
+      · tier: sonnet
