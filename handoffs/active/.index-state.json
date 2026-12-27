@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 92
+      "open": 91
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2339,33 +2339,42 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 404,
-      "closed_in_file": 68,
+      "closed": 405,
+      "closed_in_file": 69,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 24,
+        "churn_48h": 6,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 20,
+        "closed_48h": 6,
+        "closed_7d": 21,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
         "intake_7d": 6,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-CH18B-FOLD",
+            "kind": "ticked",
+            "sha": "36d9c3effeeb28671b2a5ecbbc4047c999a1f341",
+            "text": "[inference] Fold SWA prompt reuse from `s2-v14-ch18b-swa-reuse-20261225@f8a8d0b0f` using `ch18b_\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -2427,15 +2436,6 @@
             "kind": "ticked",
             "sha": "98ae10eb34780f23887d9943168e3d6a4ddc1fdf",
             "text": "[inference] Plan an experimental `lfm3` architecture forward-port (required upstream `b12128+`; \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "MOE-TOKEN-ALPHA-MI210-FUSION-SCREEN-1",
-            "kind": "ticked",
-            "sha": "3d284b4ca978782105f039dce2642e386012d692",
-            "text": "[inference] Verify HIP topk-moe fusion still fires on MI210 gfx90a at r==k_train (zero regressio\u2026",
             "window_48h": false
           }
         ],
@@ -2553,7 +2553,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 11,
+      "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
