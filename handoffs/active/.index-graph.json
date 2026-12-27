@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T15:28:10Z",
-  "head_sha": "0fb6f788948e8594a75c86e3f0aad3d32fd581f5",
+  "generated_at": "2026-12-27T15:52:23Z",
+  "head_sha": "6b7c15437294665e018019ca88833fe37045ac6a",
   "inflow_summary": {
-    "churn_48h": 104,
-    "churn_7d": 437,
+    "churn_48h": 102,
+    "churn_7d": 438,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 13,
-      "ticked": 91,
+      "ticked": 89,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 326,
+      "ticked": 327,
       "transferred_folded": 0
     },
-    "closed_48h": 91,
-    "closed_7d": 326,
+    "closed_48h": 89,
+    "closed_7d": 327,
     "followup_48h": 28,
     "followup_7d": 91,
     "intake_48h": 43,
@@ -698,7 +698,7 @@
       "id": "EVL-10",
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 14,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -708,11 +708,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 11,
+        "closed_7d": 12,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 3,
@@ -720,6 +720,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "f979f8b476bcf960c16c00b29034b0ff2d81f993",
+            "text": "D-RI-CONTAIN \u2014 Add a killable, resource-limited CPython execution lane behind the existing REPL \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -781,15 +790,6 @@
             "kind": "ticked",
             "sha": "c3799d5b655f0b809a0bd073fe5e2e3b9e865b23",
             "text": "M-12b \u2014 BEAM 128K second, abstention EXCLUDED from the headline [inference] (intake-1330#record)\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "MEM-HATCHERY-REPL-SQL-AND-MEMORAX-SCHEMA-1",
-            "kind": "ticked",
-            "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
-            "text": "[non-inference] Expose a read-only SQL/FTS5 threads.query handle over raw event logs inside epyc\u2026",
             "window_48h": false
           }
         ],
@@ -2489,12 +2489,12 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2503,7 +2503,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -2537,7 +2537,7 @@
             "kind": "ticked",
             "sha": "774bfe5812f898544df0e62ef390aa79ee22732a",
             "text": "CS-8.STT7 \u2014 predictions-only benchmark-fitting screen and rank-delta signal for the STT arms (En\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2920,12 +2920,12 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2934,7 +2934,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2968,7 +2968,7 @@
             "kind": "ticked",
             "sha": "550ac863ebc5fe594ac4bbdd6b6b9663c2b94dbb",
             "text": "[inference] Execute a clean-room adaptation of nocompiler-dev/NoCompiler (Apache-2.0, intake-455\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",

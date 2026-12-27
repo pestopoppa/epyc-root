@@ -220,12 +220,12 @@
       "closed_in_file": 74,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -234,7 +234,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -268,7 +268,7 @@
             "kind": "ticked",
             "sha": "550ac863ebc5fe594ac4bbdd6b6b9663c2b94dbb",
             "text": "[inference] Execute a clean-room adaptation of nocompiler-dev/NoCompiler (Apache-2.0, intake-455\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3023,7 +3023,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 14,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -3033,11 +3033,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 11,
+        "closed_7d": 12,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 3,
@@ -3045,6 +3045,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "f979f8b476bcf960c16c00b29034b0ff2d81f993",
+            "text": "D-RI-CONTAIN \u2014 Add a killable, resource-limited CPython execution lane behind the existing REPL \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -3106,15 +3115,6 @@
             "kind": "ticked",
             "sha": "c3799d5b655f0b809a0bd073fe5e2e3b9e865b23",
             "text": "M-12b \u2014 BEAM 128K second, abstention EXCLUDED from the headline [inference] (intake-1330#record)\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "MEM-HATCHERY-REPL-SQL-AND-MEMORAX-SCHEMA-1",
-            "kind": "ticked",
-            "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
-            "text": "[non-inference] Expose a read-only SQL/FTS5 threads.query handle over raw event logs inside epyc\u2026",
             "window_48h": false
           }
         ],
@@ -4331,12 +4331,12 @@
       "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4345,7 +4345,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -4379,7 +4379,7 @@
             "kind": "ticked",
             "sha": "774bfe5812f898544df0e62ef390aa79ee22732a",
             "text": "CS-8.STT7 \u2014 predictions-only benchmark-fitting screen and rank-delta signal for the STT arms (En\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
