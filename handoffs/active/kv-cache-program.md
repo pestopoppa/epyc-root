@@ -1184,6 +1184,7 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
       · done when: the candidate has a live KLD receipt against a matched baseline and a fold decision.
 - [ ] **V141-SEMANTIC-INT4-PAGEMEAN**: [inference] Integrate the semantic INT4 page-mean KV path behind an experimental switch (`EIR@d8f16d990`, 16/16 layers).
       · done when: candidate runs verify coverage, quality, and memory use against the existing KV path.
+      · progress (2026-12-27 zero-GPU CPU + `gfx90a` compile-only pre-stage DONE — `fork/experimental/v14.1-semantic-int4-pagemean-20261227@f361ea9d7` atop `3be46ad2a`, `EIR@10320bd04`, frozen `v14@3be46ad2a` untouched; box stays `[ ]` OPEN for live MI210 bench): implemented `ggml/src/ggml-cpu/kv-semantic-int4-pagemean.h` (`grp4_int4` `168 B/row`, `q4_0_pagemean` `176 B/row` at `d=256, page=16`, optional WHT, online causal page assignment, factored dot) + `ggml/src/ggml-cuda/kv-semantic-int4-pagemean-gfx90a.cuh` + `tests/test-kv-semantic-int4-pagemean.cpp` behind opt-in `GGML_KV_SEMANTIC_INT4_PAGEMEAN` (`default_on=0`, `Hybrid`, `359` levers); CTest `2/2` PASS (`16/16` synthetic layers beating chrono + plain Q4_0 on `rel_l2` & `KLD`, factored dot `<=1e-5`, `KVQ-CAUSAL-LEAK-GATE-1` bitwise `0` delta); `gfx90a` probe `grp4_int4` `26 VGPR` / `q4_0_pagemean` `28 VGPR`, both `16 SGPR`, `0` AGPR/`0` LDS/`0` scratch/`0` spills, Occ `8`; wave64 (`0` viol/`0` adv) & sprawl lint `rc=0`.
 
 ### Research intake 2026-12-26 (`intake-20261226-dec26`)
 
