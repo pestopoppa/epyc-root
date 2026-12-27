@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 89
+      "open": 88
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2339,33 +2339,42 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 407,
-      "closed_in_file": 71,
+      "closed": 408,
+      "closed_in_file": 72,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 27,
+        "churn_48h": 9,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 23,
+        "closed_48h": 9,
+        "closed_7d": 24,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
         "intake_7d": 6,
         "open_followup_backed": 5,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-ASTRA-AUDIT-4",
+            "kind": "ticked",
+            "sha": "7976d707e7634e3429955ef6de4d2b697f15a135",
+            "text": "[inference] Integrate `D=512` MLA `Q8_0` SDWA byte conversion (`mla_d512_sdwa_byte_cvt.patch`, `\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -2427,15 +2436,6 @@
             "kind": "ticked",
             "sha": "cb060a790f5911ba6099ccabd9021a89f96c3518",
             "text": "[non-inference] Reconcile `ggml-lever-registry.def` with `GGML_CPU_FA_SPLIT_KV_FIXED_CHUNKS` and\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-SUBCUBER-GFX90A-FP16-PREFILL-1",
-            "kind": "ticked",
-            "sha": "dda05bae02a3e22b7438a453e47a38e67c756ac9",
-            "text": "[inference] Triggered by `COLAB-RL-PACKING-AND-NPO-METRICS-1` GO (`EIR@50a37cb1c`: `microsoft/su\u2026",
             "window_48h": true
           }
         ],
@@ -2553,7 +2553,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 8,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T19:57:58Z",
-  "head_sha": "40d846842b1454688363e840bf33a608186eb649",
+  "generated_at": "2026-12-27T20:01:56Z",
+  "head_sha": "7976d707e7634e3429955ef6de4d2b697f15a135",
   "inflow_summary": {
-    "churn_48h": 83,
-    "churn_7d": 448,
+    "churn_48h": 84,
+    "churn_7d": 449,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 8,
-      "ticked": 75,
+      "ticked": 76,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 337,
+      "ticked": 338,
       "transferred_folded": 0
     },
-    "closed_48h": 75,
-    "closed_7d": 337,
+    "closed_48h": 76,
+    "closed_7d": 338,
     "followup_48h": 27,
     "followup_7d": 91,
     "intake_48h": 46,
@@ -1857,44 +1857,53 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 407,
-      "closed_in_file": 71,
-      "dispatchable": 8,
+      "closed": 408,
+      "closed_in_file": 72,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 6,
+        "inference_gated": 5,
         "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 27,
+        "churn_48h": 9,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 23,
+        "closed_48h": 9,
+        "closed_7d": 24,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
         "intake_7d": 6,
         "open_followup_backed": 5,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-ASTRA-AUDIT-4",
+            "kind": "ticked",
+            "sha": "7976d707e7634e3429955ef6de4d2b697f15a135",
+            "text": "[inference] Integrate `D=512` MLA `Q8_0` SDWA byte conversion (`mla_d512_sdwa_byte_cvt.patch`, `\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -1956,15 +1965,6 @@
             "kind": "ticked",
             "sha": "cb060a790f5911ba6099ccabd9021a89f96c3518",
             "text": "[non-inference] Reconcile `ggml-lever-registry.def` with `GGML_CPU_FA_SPLIT_KV_FIXED_CHUNKS` and\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-SUBCUBER-GFX90A-FP16-PREFILL-1",
-            "kind": "ticked",
-            "sha": "dda05bae02a3e22b7438a453e47a38e67c756ac9",
-            "text": "[inference] Triggered by `COLAB-RL-PACKING-AND-NPO-METRICS-1` GO (`EIR@50a37cb1c`: `microsoft/su\u2026",
             "window_48h": true
           }
         ],
@@ -2083,7 +2083,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 8,
+      "open": 7,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
