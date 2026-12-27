@@ -667,8 +667,12 @@
 
 ### Post-v14 follow-ups
 
-- [ ] **V141-DF2-QWEN4-VOCAB-EXPORT**: [non-inference] Forward-port the DF2 Qwen4 converter fix from `fork/fix/df2-qwen4-vocab-export-pr34791@1435a4ceb`.
+- [x] **V141-DF2-QWEN4-VOCAB-EXPORT**: [non-inference] Forward-port the DF2 Qwen4 converter fix from `fork/fix/df2-qwen4-vocab-export-pr34791@1435a4ceb`.
       · done when: the candidate passes converter regressions and verifies the exported Qwen4 vocabulary against its tokenizer.
+      · 2026-12-27 closure (S2 DONE, GO/wired, `FOLD: wired@epyc-llama@822047611`):
+        - Branch: `fork/experimental/v14.1-df2-qwen4-vocab-export-20261227@822047611` (base `v14@3be46ad2a`; forward-port of `fork/fix/df2-qwen4-vocab-export-pr34791@1435a4ceb` plus Qwen3MoeModel -> `TextModel.set_vocab` routing fix).
+        - Converter regressions: `tests/test_dflash_vocab_export.py` 28/28 PASS + `tests/test_exl3_convert.py` 30/30 PASS (58/58, CPU-only `llama-gguf-convert` venv, `ruff` clean on new test, zero production serving binary touch, zero GPU / `48-95` touch).
+        - Qwen4-35B-A3B real-tokenizer parity (`/mnt/raid0/llm/models/Qwen/Qwen4-35B-A3B-meta`): `Qwen4ExpTextModel` and `DFlashModel` both match 248,077/248,077 tokens by ID and 247,587/247,587 ordered merges (`pre=qwen4`, `model=gpt2`, EOS `248046`, PAD `248044`, 27 control IDs `248044-248059` & `248066-248076`, DFlash `mask_token_id=2`).
 - [ ] **V141-HIDRAFT-FOLD**: [inference] Integrate HiDraft in an experimental GPU build from `EIR@636833eee`.
       · done when: the MI210 candidate passes greedy parity and reports drafting acceptance and served decode versus the incumbent.
 - [ ] **V141-DRAFTPORT-QWEN4-BRIDGE**: [inference] Close the Qwen4 DraftPort serving gap (`EIR@143622730`, `PILOT_GO`) with the `10240 -> 2560` FC projection and cross-tokenizer bridge using the existing GGUFs.
