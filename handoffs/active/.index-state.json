@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 93
+      "open": 92
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2339,33 +2339,42 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 403,
-      "closed_in_file": 67,
+      "closed": 404,
+      "closed_in_file": 68,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 23,
+        "churn_48h": 5,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 19,
+        "closed_48h": 5,
+        "closed_7d": 20,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
         "intake_7d": 6,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-CPU-FA-PREFETCH-HEADMAJOR",
+            "kind": "ticked",
+            "sha": "6456d4b6c3bcb51daa36c99f52b67103eda763f1",
+            "text": "[inference] Integrate CPU flash-attention prefetch and head-major KV (`EIR@07a239427`).",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -2427,15 +2436,6 @@
             "kind": "ticked",
             "sha": "3d284b4ca978782105f039dce2642e386012d692",
             "text": "[inference] Verify HIP topk-moe fusion still fires on MI210 gfx90a at r==k_train (zero regressio\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "HIP-TOPK-MOE-BITPACK-SHUFFLE-1",
-            "kind": "ticked",
-            "sha": "cfb38fc5785912e1ff42b843345bbe9717b559d7",
-            "text": "[inference] When next touching `ggml-cuda/topk-moe.cu:201-204` on the experimental v14 branch, p\u2026",
             "window_48h": false
           }
         ],
@@ -2553,7 +2553,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 12,
+      "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
