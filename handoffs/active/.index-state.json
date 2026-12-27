@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 151
+      "open": 150
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -3829,8 +3829,8 @@
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_48h": 1,
+        "intake_7d": 2,
         "open_followup_backed": 10,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -3874,6 +3874,17 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-27",
+            "id": "RCP-EVIDENCE-REF-RESOLVE-1",
+            "intakes": [
+              "intake-4886"
+            ],
+            "title": "[non-inference] Harden `epyc-orchestrator@0d86f4409` `src/proactive_delegation/policy_reducer.py\u2026",
+            "ts": "2026-12-27T18:20:51+00:00",
+            "via": "feat(intake): land InnoLoop peer-review Stage 4 (intake-",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-23",
             "id": "REV-T3CODE-EVIDENCE-BOUNDARY-1",
             "intakes": [],
@@ -3900,8 +3911,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 237,
-      "closed_in_file": 52,
+      "closed": 238,
+      "closed_in_file": 53,
       "guarded": 0,
       "inflow": {
         "churn_48h": 11,
@@ -3922,10 +3933,10 @@
         "closed_7d": 22,
         "followup_48h": 3,
         "followup_7d": 5,
-        "intake_48h": 1,
-        "intake_7d": 6,
+        "intake_48h": 3,
+        "intake_7d": 8,
         "open_followup_backed": 24,
-        "open_intake_backed": 12,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -4049,6 +4060,28 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-27",
+            "id": "URE-2-DISAGREEMENT-CAUSE-1",
+            "intakes": [
+              "intake-4886"
+            ],
+            "title": "[non-inference] Add an optional validated 4-way `disagreement_cause` enum (`missing_context`, `p\u2026",
+            "ts": "2026-12-27T18:20:51+00:00",
+            "via": "feat(intake): land InnoLoop peer-review Stage 4 (intake-",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-27",
+            "id": "TD-DM-SINGLE-FACT-SENSITIVITY-1",
+            "intakes": [
+              "intake-4886"
+            ],
+            "title": "[non-inference] Build a deterministic must-flip single-fact minimal-pair sensitivity harness (`n\u2026",
+            "ts": "2026-12-27T18:20:51+00:00",
+            "via": "feat(intake): land InnoLoop peer-review Stage 4 (intake-",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-26",
             "id": "V141-KNOWLINE-TEMP-REFIT-AND-EKFAC-HYGIENE-1",
             "intakes": [
@@ -4083,32 +4116,11 @@
             "ts": "2026-12-24T10:12:32+00:00",
             "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": "ORCH-CARTA-PLAN-AND-AISIM-MATRIX-1",
-            "intakes": [
-              "intake-4526",
-              "intake-4524"
-            ],
-            "title": "[non-inference] Prototype CARTA's pending token-span compaction plan (token ranges, first edited\u2026",
-            "ts": "2026-12-24T10:12:32+00:00",
-            "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "id": "ROUTE-PATH3-VERIFIER-OUTCOME-SCHEMA-1",
-            "intakes": [],
-            "title": "[non-inference] Extend the Path 3 ROUTE-ACT-PROBE-DEADEND-SCREEN-1 label schema and pre-screen f\u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 36,
+      "open": 35,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
