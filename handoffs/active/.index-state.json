@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 60
+      "open": 59
     }
   },
   "duplicates": {},
@@ -2111,8 +2111,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 403,
-      "closed_in_file": 123,
+      "closed": 404,
+      "closed_in_file": 124,
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
@@ -2135,7 +2135,7 @@
         "followup_7d": 7,
         "intake_48h": 3,
         "intake_7d": 13,
-        "open_followup_backed": 44,
+        "open_followup_backed": 43,
         "open_intake_backed": 13,
         "recent_churns": [
           {
@@ -2322,7 +2322,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 56,
+      "open": 55,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2343,22 +2343,22 @@
       "closed_in_file": 69,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 25,
+        "churn_48h": 7,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 21,
+        "closed_48h": 7,
+        "closed_7d": 22,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
@@ -2366,6 +2366,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-KPF-3BRANCH",
+            "kind": "ticked",
+            "sha": "e88400ac0521fccac14ad717accffa3df212e853",
+            "text": "[inference] Forward-port the KPF checkpoint and rollback correctness series at `6d5698f0d`, `160\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -2427,15 +2436,6 @@
             "kind": "ticked",
             "sha": "78342f4bcf5ff52e33b2e8def9392c4dac1e7d4a",
             "text": "CH-18.b-IMPLEMENT \u2014 implement and validate the bounded SWA reuse optimization [inference] after \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "LLAMA-LFM3-ARCH-FORWARD-PORT-PLAN-1",
-            "kind": "ticked",
-            "sha": "98ae10eb34780f23887d9943168e3d6a4ddc1fdf",
-            "text": "[inference] Plan an experimental `lfm3` architecture forward-port (required upstream `b12128+`; \u2026",
             "window_48h": false
           }
         ],
