@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T20:40:12Z",
-  "head_sha": "6723a18a48b2e41a98a0df76f64b338a03632f0f",
+  "generated_at": "2026-12-27T20:44:00Z",
+  "head_sha": "1263bafde0f9210f1b919c973ed67c05844297a0",
   "inflow_summary": {
-    "churn_48h": 93,
-    "churn_7d": 461,
+    "churn_48h": 95,
+    "churn_7d": 463,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 7,
-      "ticked": 86,
+      "ticked": 88,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 350,
+      "ticked": 352,
       "transferred_folded": 0
     },
-    "closed_48h": 86,
-    "closed_7d": 350,
+    "closed_48h": 88,
+    "closed_7d": 352,
     "followup_48h": 27,
     "followup_7d": 91,
     "intake_48h": 46,
@@ -1849,44 +1849,62 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 411,
-      "closed_in_file": 75,
-      "dispatchable": 4,
+      "closed": 412,
+      "closed_in_file": 76,
+      "dispatchable": 3,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 30,
+        "churn_48h": 13,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 26,
+          "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 26,
+        "closed_48h": 13,
+        "closed_7d": 28,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
         "intake_7d": 6,
-        "open_followup_backed": 4,
+        "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-HIP-GDN-VEC3-AND-CAPTURE-SAFE-1",
+            "kind": "ticked",
+            "sha": "1263bafde0f9210f1b919c973ed67c05844297a0",
+            "text": "[inference] Port `llama.cpp #35618` (`a08d6ab72`, MIT) single 3-wide interleaved wave64 DPP redu\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-HIP-INFERSSD-MMQ-MMVQ-MXFP4-1",
+            "kind": "ticked",
+            "sha": "1263bafde0f9210f1b919c973ed67c05844297a0",
+            "text": "[inference] Port Apache-2.0 `InferSSD` PRs `#990`/`#1016`/`#988` onto `gfx90a` experimental v14.\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -1939,24 +1957,6 @@
             "kind": "ticked",
             "sha": "36d9c3effeeb28671b2a5ecbbc4047c999a1f341",
             "text": "[inference] Fold SWA prompt reuse from `s2-v14-ch18b-swa-reuse-20261225@f8a8d0b0f` using `ch18b_\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-CPU-FA-PREFETCH-HEADMAJOR",
-            "kind": "ticked",
-            "sha": "6456d4b6c3bcb51daa36c99f52b67103eda763f1",
-            "text": "[inference] Integrate CPU flash-attention prefetch and head-major KV (`EIR@07a239427`).",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-ASTRA-AUDIT-1-2-FITQ2",
-            "kind": "ticked",
-            "sha": "3f5d7cd0637cd377310ae84959c4d3e4cb43d558",
-            "text": "[inference] Fold Zen 5 FITQ 2.0 `NB=2` (`28dc7b4fc`, +16.16% at 48T, `EIR@967e0d78f`) and the 0-\u2026",
             "window_48h": true
           }
         ],
@@ -2075,7 +2075,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 4,
+      "open": 3,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",

@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 79
+      "open": 78
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2339,33 +2339,51 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 411,
-      "closed_in_file": 75,
+      "closed": 412,
+      "closed_in_file": 76,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 30,
+        "churn_48h": 13,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 26,
+          "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 26,
+        "closed_48h": 13,
+        "closed_7d": 28,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
         "intake_7d": 6,
-        "open_followup_backed": 4,
+        "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-HIP-GDN-VEC3-AND-CAPTURE-SAFE-1",
+            "kind": "ticked",
+            "sha": "1263bafde0f9210f1b919c973ed67c05844297a0",
+            "text": "[inference] Port `llama.cpp #35618` (`a08d6ab72`, MIT) single 3-wide interleaved wave64 DPP redu\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-HIP-INFERSSD-MMQ-MMVQ-MXFP4-1",
+            "kind": "ticked",
+            "sha": "1263bafde0f9210f1b919c973ed67c05844297a0",
+            "text": "[inference] Port Apache-2.0 `InferSSD` PRs `#990`/`#1016`/`#988` onto `gfx90a` experimental v14.\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -2418,24 +2436,6 @@
             "kind": "ticked",
             "sha": "36d9c3effeeb28671b2a5ecbbc4047c999a1f341",
             "text": "[inference] Fold SWA prompt reuse from `s2-v14-ch18b-swa-reuse-20261225@f8a8d0b0f` using `ch18b_\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-CPU-FA-PREFETCH-HEADMAJOR",
-            "kind": "ticked",
-            "sha": "6456d4b6c3bcb51daa36c99f52b67103eda763f1",
-            "text": "[inference] Integrate CPU flash-attention prefetch and head-major KV (`EIR@07a239427`).",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-ASTRA-AUDIT-1-2-FITQ2",
-            "kind": "ticked",
-            "sha": "3f5d7cd0637cd377310ae84959c4d3e4cb43d558",
-            "text": "[inference] Fold Zen 5 FITQ 2.0 `NB=2` (`28dc7b4fc`, +16.16% at 48T, `EIR@967e0d78f`) and the 0-\u2026",
             "window_48h": true
           }
         ],
@@ -2553,7 +2553,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 4,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
