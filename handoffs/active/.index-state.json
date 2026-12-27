@@ -21,7 +21,7 @@
     "reviewer-control-plane-index.md": {
       "blocked": 0,
       "handoffs": 1,
-      "oldest_advance": "2026-12-23",
+      "oldest_advance": "2026-12-27",
       "open": 12
     },
     "routing-and-optimization-index.md": {
@@ -3811,22 +3811,22 @@
       "closed_in_file": 21,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_48h": 1,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_48h": 1,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3834,6 +3834,15 @@
         "open_followup_backed": 10,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "RCP-EVIDENCE-REF-RESOLVE-1",
+            "kind": "ticked",
+            "sha": "0bb9cb1cb0f0e059435fefc66a8b41ae623ee78f",
+            "text": "[non-inference] Harden `epyc-orchestrator@0d86f4409` `src/proactive_delegation/policy_reducer.py\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -3895,7 +3904,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-23",
+      "last_advanced": "2026-12-27",
       "needs_owner": 12,
       "open": 12,
       "owner_index": "reviewer-control-plane-index.md",

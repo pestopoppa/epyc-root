@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T18:27:38Z",
-  "head_sha": "ad147e5fedd358556494d81179403999e16d1f06",
+  "generated_at": "2026-12-27T18:32:22Z",
+  "head_sha": "0bb9cb1cb0f0e059435fefc66a8b41ae623ee78f",
   "inflow_summary": {
-    "churn_48h": 100,
-    "churn_7d": 442,
+    "churn_48h": 101,
+    "churn_7d": 443,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 13,
-      "ticked": 87,
+      "ticked": 88,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 331,
+      "ticked": 332,
       "transferred_folded": 0
     },
-    "closed_48h": 87,
-    "closed_7d": 331,
+    "closed_48h": 88,
+    "closed_7d": 332,
     "followup_48h": 28,
     "followup_7d": 91,
     "intake_48h": 46,
@@ -3704,7 +3704,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 0,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3725,22 +3725,22 @@
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_48h": 1,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_48h": 1,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3748,6 +3748,15 @@
         "open_followup_backed": 10,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "RCP-EVIDENCE-REF-RESOLVE-1",
+            "kind": "ticked",
+            "sha": "0bb9cb1cb0f0e059435fefc66a8b41ae623ee78f",
+            "text": "[non-inference] Harden `epyc-orchestrator@0d86f4409` `src/proactive_delegation/policy_reducer.py\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-23",
             "dest": null,
@@ -3809,7 +3818,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-23",
+      "last_advanced": "2026-12-27",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
       "open": 12,
       "priority": 0.0714,
