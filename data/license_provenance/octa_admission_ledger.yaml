@@ -1,0 +1,999 @@
+# Null upstream identifiers are unavailable in the reports. Evidence hashes identify local report bytes.
+schema: epyc.octa-admission.v1
+ggml_types:
+  47: E8P12
+  48: QTIP-2.5
+  49: QTIP-3.0
+  50: S4_K
+strata_codes:
+  9: E8-2bit
+  10: E8-3bit
+  11: E8P12
+  12: QTIP-2.5
+  13: QTIP-3.0
+  4: S4_K
+sources:
+  k0_octaquanta:
+    path: research/deep-dives/intake-20261227-dec27/k0_octaquanta.md
+    sha256: 6cc1d9b7e945ee5f2ff52510825e6e5eba8b52194a3b1d105aac8af598b40cdf
+  k1_octa_a:
+    path: research/deep-dives/intake-20261227-dec27/k1_octa_a.md
+    sha256: 5cf87cab7d7f8048b539c96ac2a9faf44e76c9e5ab9b836a366a9139199b46fd
+  k1_octa_b:
+    path: research/deep-dives/intake-20261227-dec27/k1_octa_b.md
+    sha256: 51809daec5636f60945ad9036d5c33cd2fd742e4bab3df508c272cae9c1517c4
+  k2_strata:
+    path: research/deep-dives/intake-20261227-dec27/k2_strata.md
+    sha256: 16fe686323dc89a0c6fd511f35f0203ab9e6474dcd341e08d55fa28bc66510a6
+  k2_octa_commits:
+    path: research/deep-dives/intake-20261227-dec27/k2_octa_commits.md
+    sha256: 6e3ab0be71519584ae0564f243d35a2be641cbb03c647c1bc2f6773af8eafe61
+artifacts:
+  llama-license-branch:
+    repository: mhndayesh/octaquanta-llama.cpp
+    path: LICENSE
+    kind: license-notice
+    revision: null
+    artifact_digest: sha256:94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+    license: MIT
+    copyright_notice: ggml authors (attribution in retained MIT grant).
+    license_sha256: 94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+    snapshot_sha256: null
+    evidence: k0_octaquanta
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    rationale: Retained MIT license bytes are identified. The branch report does not bind LICENSE to the inspected code commit.
+  llama-tree-branch:
+    repository: mhndayesh/octaquanta-llama.cpp
+    path: '**'
+    kind: unverified-scope
+    revision: 19eb3c2e52ee1a4e622063ea7f1eaddf3b61a967
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: ggml authors. Individual source headers unavailable.'
+    license_sha256: 94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+    snapshot_sha256: null
+    evidence: k0_octaquanta
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Entire executable source tree held. The reports lack a complete file manifest and file-level
+      independent origin and header evidence.
+  llama-license-release:
+    repository: mhndayesh/octaquanta-llama.cpp
+    path: LICENSE
+    kind: license-notice
+    revision: 30f4cde90a03285ce2531f05b536d6fafee5fbe7
+    artifact_digest: sha256:94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+    license: MIT
+    copyright_notice: ggml authors (attribution in retained MIT grant).
+    license_sha256: 94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+    snapshot_sha256: null
+    evidence: k2_octa_commits
+    disposition: CLEARED
+    clearance: license-text-only
+    stages:
+    - S0
+    rationale: Retained MIT notice with notice retention. Documentary use only.
+  llama-tree-release:
+    repository: mhndayesh/octaquanta-llama.cpp
+    path: '**'
+    kind: unverified-scope
+    revision: 30f4cde90a03285ce2531f05b536d6fafee5fbe7
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: ggml authors. Individual source headers unavailable.'
+    license_sha256: 94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+    snapshot_sha256: null
+    evidence: k2_octa_commits
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Entire executable source tree held. The reports lack a complete file manifest and file-level
+      independent origin and header evidence.
+  llama-odce8-cu:
+    repository: mhndayesh/octaquanta-llama.cpp
+    path: ggml/src/ggml-cuda/odce8.cu
+    kind: runtime-file
+    revision: 19eb3c2e52ee1a4e622063ea7f1eaddf3b61a967
+    artifact_digest: git-blob:f7d67431c2968c26e112c1f7a5311158c74fd8a3
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: ggml authors. Individual source headers unavailable.'
+    license_sha256: 94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+    snapshot_sha256: null
+    evidence: k0_octaquanta
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Pinned blob inspection establishes code identity. Code and embedded or generated table origins
+      remain unresolved.
+  llama-qtip25-pair-lut:
+    repository: mhndayesh/octaquanta-llama.cpp
+    path: QTIP-2.5 8192-entry uint16 pair table
+    kind: lookup
+    revision: null
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: ggml authors. Individual source headers unavailable.'
+    license_sha256: 94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+    snapshot_sha256: c5bb599437641056c5a64ead9f9152c5608f679a5f5468b2869866c935bbd0f0
+    evidence: k2_octa_commits
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: No independent source or generator chain and no table digest. Runtime license does not resolve
+      toolkit or Atom flow-down.
+  llama-qtip-gaussian-lut:
+    repository: mhndayesh/octaquanta-llama.cpp
+    path: 256-byte Gaussian table used by QTIP
+    kind: lookup
+    revision: null
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: ggml authors. Individual source headers unavailable.'
+    license_sha256: 94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+    snapshot_sha256: c5bb599437641056c5a64ead9f9152c5608f679a5f5468b2869866c935bbd0f0
+    evidence: k2_octa_commits
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: No independent source or generator chain and no table digest. Runtime license does not resolve
+      toolkit or Atom flow-down.
+  llama-e8p12-lut:
+    repository: mhndayesh/octaquanta-llama.cpp
+    path: E8P12 decode lookup table
+    kind: lookup
+    revision: null
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: ggml authors. Individual source headers unavailable.'
+    license_sha256: 94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+    snapshot_sha256: c5bb599437641056c5a64ead9f9152c5608f679a5f5468b2869866c935bbd0f0
+    evidence: k2_octa_commits
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: No independent source or generator chain and no table digest. Runtime license does not resolve
+      toolkit or Atom flow-down.
+  llama-lut-headers:
+    repository: mhndayesh/octaquanta-llama.cpp
+    path: Unenumerated table headers and generated codec tables
+    kind: lookup
+    revision: null
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: ggml authors. Individual source headers unavailable.'
+    license_sha256: 94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+    snapshot_sha256: c5bb599437641056c5a64ead9f9152c5608f679a5f5468b2869866c935bbd0f0
+    evidence: k2_octa_commits
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: No independent source or generator chain and no table digest. Runtime license does not resolve
+      toolkit or Atom flow-down.
+  llama-comparison-source:
+    repository: mhndayesh/octaquanta-llama.cpp
+    path: Enum, block layouts, CPU operations, CUDA/HIP, GGML traits, graph/model and launchers
+    kind: unverified-scope
+    revision: null
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: ggml authors. Individual source headers unavailable.'
+    license_sha256: 94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+    snapshot_sha256: c5bb599437641056c5a64ead9f9152c5608f679a5f5468b2869866c935bbd0f0
+    evidence: k2_octa_commits
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Comparison digest identifies evidence only. Head commit, full file inventory and file-level
+      origins are unavailable.
+  strata-license:
+    repository: mhndayesh/octaquanta-Strata
+    path: LICENSE
+    kind: license-notice
+    revision: null
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: Niko1221 and Strata contributors. Individual source
+      headers unavailable.'
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_a
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    rationale: MIT attribution is reported. The odce8-q4lite commit and artifact digest are absent, and file
+      or generator provenance is unverified.
+  strata-tree:
+    repository: mhndayesh/octaquanta-Strata
+    path: '**'
+    kind: unverified-scope
+    revision: null
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: Niko1221 and Strata contributors. Individual source
+      headers unavailable.'
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_a
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: MIT attribution is reported. The odce8-q4lite commit and artifact digest are absent, and file
+      or generator provenance is unverified.
+  strata-serve-wrapper:
+    repository: mhndayesh/octaquanta-Strata
+    path: terminal/serve/server.py
+    kind: runtime-file
+    revision: null
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: Niko1221 and Strata contributors. Individual source
+      headers unavailable.'
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: MIT attribution is reported. The odce8-q4lite commit and artifact digest are absent, and file
+      or generator provenance is unverified.
+  strata-qtip25-pair-lut:
+    repository: mhndayesh/octaquanta-Strata
+    path: QTIP-2.5 pair LUT
+    kind: lookup
+    revision: null
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: Niko1221 and Strata contributors. Individual source
+      headers unavailable.'
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_a
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: MIT attribution is reported. The odce8-q4lite commit and artifact digest are absent, and file
+      or generator provenance is unverified.
+  strata-qtip-gaussian-lut:
+    repository: mhndayesh/octaquanta-Strata
+    path: 256-byte QTIP table
+    kind: lookup
+    revision: null
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: Niko1221 and Strata contributors. Individual source
+      headers unavailable.'
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_a
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: MIT attribution is reported. The odce8-q4lite commit and artifact digest are absent, and file
+      or generator provenance is unverified.
+  strata-e8p12-lut:
+    repository: mhndayesh/octaquanta-Strata
+    path: E8P12 codebook and lookup
+    kind: lookup
+    revision: null
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: Niko1221 and Strata contributors. Individual source
+      headers unavailable.'
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_a
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: MIT attribution is reported. The odce8-q4lite commit and artifact digest are absent, and file
+      or generator provenance is unverified.
+  strata-lut-headers:
+    repository: mhndayesh/octaquanta-Strata
+    path: Unenumerated LUT headers and generated tables
+    kind: lookup
+    revision: null
+    artifact_digest: null
+    license: MIT
+    copyright_notice: 'Repository LICENSE attribution: Niko1221 and Strata contributors. Individual source
+      headers unavailable.'
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_a
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: MIT attribution is reported. The odce8-q4lite commit and artifact digest are absent, and file
+      or generator provenance is unverified.
+  intake-4838:
+    repository: mhndayesh/OctaQuanta
+    path: '**'
+    kind: restricted
+    revision: null
+    artifact_digest: null
+    license: LicenseRef-MITNC-1.0
+    copyright_notice: Mohannad Ayesh (attribution in the matching retained custom license).
+    license_sha256: d6b7d1b0704f2918e0d189efc43066074f1067b4ef02f7bcbbcc73876d82cc9d
+    snapshot_sha256: null
+    evidence: k0_octaquanta
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: "Firewall covers code, weights and derivatives. Sections 1\u20132 impose notice and party-exclusion\
+      \ flow-down. Work revision and artifact hashes are unavailable."
+  intake-4864:
+    repository: mhndayesh/AtomODM-on-demand-construct
+    path: '**'
+    kind: restricted
+    revision: null
+    artifact_digest: null
+    license: LicenseRef-MITNC-1.0
+    copyright_notice: Mohannad Ayesh (attribution in the matching retained custom license).
+    license_sha256: d6b7d1b0704f2918e0d189efc43066074f1067b4ef02f7bcbbcc73876d82cc9d
+    snapshot_sha256: null
+    evidence: k1_octa_a
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: "Firewall covers code, weights and derivatives. Sections 1\u20132 impose notice and party-exclusion\
+      \ flow-down. Work revision and artifact hashes are unavailable."
+  intake-4881:
+    repository: mhndayesh/AtomODC-on-demand-construct
+    path: '**'
+    kind: restricted
+    revision: null
+    artifact_digest: null
+    license: LicenseRef-MITNC-1.0
+    copyright_notice: Mohannad Ayesh (attribution in the matching retained custom license).
+    license_sha256: d6b7d1b0704f2918e0d189efc43066074f1067b4ef02f7bcbbcc73876d82cc9d
+    snapshot_sha256: null
+    evidence: k2_octa_commits
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: "Firewall covers code, weights and derivatives. Sections 1\u20132 impose notice and party-exclusion\
+      \ flow-down. Work revision and artifact hashes are unavailable."
+  gguf-e8p12-1:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_e8p12/qwen4_v5_e8p12-00001-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published active model with blk.40 shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-e8p12-2:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_e8p12/qwen4_v5_e8p12-00002-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published host-mapped Q4_0 PLE/Engram shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-e8p12_mtp25-1:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_e8p12_mtp25/qwen4_v5_e8p12_mtp25-00001-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published active model with blk.40 shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-e8p12_mtp25-2:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_e8p12_mtp25/qwen4_v5_e8p12_mtp25-00002-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published host-mapped Q4_0 PLE/Engram shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-fast_mix-1:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_fast_mix/qwen4_v5_fast_mix-00001-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published active model with blk.40 shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-fast_mix-2:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_fast_mix/qwen4_v5_fast_mix-00002-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published host-mapped Q4_0 PLE/Engram shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-mix_e8p12_qtip30-1:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_mix_e8p12_qtip30/qwen4_v5_mix_e8p12_qtip30-00001-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published active model with blk.40 shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-mix_e8p12_qtip30-2:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_mix_e8p12_qtip30/qwen4_v5_mix_e8p12_qtip30-00002-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published host-mapped Q4_0 PLE/Engram shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-mix_e8p12_qtip30_mtp25-1:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_mix_e8p12_qtip30_mtp25/qwen4_v5_mix_e8p12_qtip30_mtp25-00001-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published active model with blk.40 shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-mix_e8p12_qtip30_mtp25-2:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_mix_e8p12_qtip30_mtp25/qwen4_v5_mix_e8p12_qtip30_mtp25-00002-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published host-mapped Q4_0 PLE/Engram shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-qtip25-1:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_qtip25/qwen4_v5_qtip25-00001-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published active model with blk.40 shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-qtip25-2:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_qtip25/qwen4_v5_qtip25-00002-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published host-mapped Q4_0 PLE/Engram shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-qtip25_mtp25-1:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_qtip25_mtp25/qwen4_v5_qtip25_mtp25-00001-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published active model with blk.40 shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-qtip25_mtp25-2:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_qtip25_mtp25/qwen4_v5_qtip25_mtp25-00002-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published host-mapped Q4_0 PLE/Engram shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-qtip30-1:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_qtip30/qwen4_v5_qtip30-00001-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published active model with blk.40 shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-qtip30-2:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_qtip30/qwen4_v5_qtip30-00002-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published host-mapped Q4_0 PLE/Engram shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-qtip30_mtp25-1:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_qtip30_mtp25/qwen4_v5_qtip30_mtp25-00001-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published active model with blk.40 shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-qtip30_mtp25-2:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_qtip30_mtp25/qwen4_v5_qtip30_mtp25-00002-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published host-mapped Q4_0 PLE/Engram shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-ultra-1:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_ultra/qwen4_v5_ultra-00001-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published active model with blk.40 shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-ultra-2:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_ultra/qwen4_v5_ultra-00002-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published host-mapped Q4_0 PLE/Engram shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-ultra_lite-1:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_ultra_lite/qwen4_v5_ultra_lite-00001-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published active model with blk.40 shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  gguf-ultra_lite-2:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-GGUF
+    path: qwen4_v5_ultra_lite/qwen4_v5_ultra_lite-00002-of-00002.gguf
+    kind: gguf
+    revision: 735b887bae87ea454e2154a49046dc3d4f1a422e
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Published host-mapped Q4_0 PLE/Engram shard. API pins membership. No byte hash, producer revision,
+      independent export chain, or base-weight/embedded-content grant established.
+  strata-e8p12:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-Strata
+    path: qwen4_v5_e8p12.strata
+    kind: model-pack
+    revision: 9ee6750447327ede1a32b2c5d58acbb1ca3a7b3c
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: API pins membership. No byte hash, producer revision, independent export chain, or base-weight/embedded-content
+      grant established.
+  strata-fast_mix:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-Strata
+    path: qwen4_v5_fast_mix.strata
+    kind: model-pack
+    revision: 9ee6750447327ede1a32b2c5d58acbb1ca3a7b3c
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: API pins membership. No byte hash, producer revision, independent export chain, or base-weight/embedded-content
+      grant established.
+  strata-mix_e8p12_qtip30:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-Strata
+    path: qwen4_v5_mix_e8p12_qtip30.strata
+    kind: model-pack
+    revision: 9ee6750447327ede1a32b2c5d58acbb1ca3a7b3c
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: API pins membership. No byte hash, producer revision, independent export chain, or base-weight/embedded-content
+      grant established.
+  strata-qtip25:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-Strata
+    path: qwen4_v5_qtip25.strata
+    kind: model-pack
+    revision: 9ee6750447327ede1a32b2c5d58acbb1ca3a7b3c
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: API pins membership. No byte hash, producer revision, independent export chain, or base-weight/embedded-content
+      grant established.
+  strata-qtip30:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-Strata
+    path: qwen4_v5_qtip30.strata
+    kind: model-pack
+    revision: 9ee6750447327ede1a32b2c5d58acbb1ca3a7b3c
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: API pins membership. No byte hash, producer revision, independent export chain, or base-weight/embedded-content
+      grant established.
+  strata-ultra:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-Strata
+    path: qwen4_v5_ultra.strata
+    kind: model-pack
+    revision: 9ee6750447327ede1a32b2c5d58acbb1ca3a7b3c
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: API pins membership. No byte hash, producer revision, independent export chain, or base-weight/embedded-content
+      grant established.
+  strata-ultra_lite:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-Strata
+    path: qwen4_v5_ultra_lite.strata
+    kind: model-pack
+    revision: 9ee6750447327ede1a32b2c5d58acbb1ca3a7b3c
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: API pins membership. No byte hash, producer revision, independent export chain, or base-weight/embedded-content
+      grant established.
+  strata-ple:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-Strata
+    path: Qwen4-35B-A3B-PLE-Q4_0.gguf
+    kind: gguf
+    revision: 9ee6750447327ede1a32b2c5d58acbb1ca3a7b3c
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Shared companion. API pins membership. No byte hash, producer revision, independent export chain,
+      or companion-specific rights established.
+  strata-mtp:
+    repository: mhndayesh/Qwen4-35B-A3B-OctaQuanta-Strata
+    path: Qwen4-35B-A3B-MTP.strata
+    kind: model-pack
+    revision: 9ee6750447327ede1a32b2c5d58acbb1ca3a7b3c
+    artifact_digest: null
+    license: Apache-2.0
+    copyright_notice: No artifact-level copyright notice or grant captured.
+    license_sha256: null
+    snapshot_sha256: null
+    evidence: k1_octa_b
+    disposition: HELD
+    clearance: null
+    stages:
+    - S0
+    - S1
+    - S2
+    rationale: Shared companion. API pins membership. No byte hash, producer revision, independent export chain,
+      or companion-specific rights established.

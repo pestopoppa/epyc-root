@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 103
+      "open": 100
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 63
+      "open": 62
     }
   },
   "duplicates": {},
@@ -999,22 +999,22 @@
       "closed": 34,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 25,
+        "churn_48h": 13,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 23,
+        "closed_48h": 11,
+        "closed_7d": 24,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 14,
@@ -1022,6 +1022,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "COLAB-TORCHSPEC-REPLAY-AND-TAP-CONTRACT-1",
+            "kind": "ticked",
+            "sha": "56f5faa918f0af863a8a2b4cca6dec2cdc75acd9",
+            "text": "[non-inference] Upgrade Colab drafter dump/trainer pipeline (`df2_dump_format.py`, `DF2-FT-1`, `\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -1083,15 +1092,6 @@
             "kind": "ticked",
             "sha": "ede886e9b7350758e6b85097ddfd08bc2c964ab4",
             "text": "[non-inference] Run ~2-6 G4-h Colab JEPA Pilot A training a ~100M `LeJEPA/SIGReg` + `SALT` froze\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "COLAB-RL-PACKING-AND-NPO-METRICS-1",
-            "kind": "ticked",
-            "sha": "4e949fbc602ba6f933bd02c406a8f43428b2b175",
-            "text": "[non-inference] Land 0-extra-G4-h Colab data-plane & metric upgrades in `scripts/colab_prep/cola\u2026",
             "window_48h": true
           }
         ],
@@ -1180,7 +1180,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-27",
       "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2111,8 +2111,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 400,
-      "closed_in_file": 120,
+      "closed": 401,
+      "closed_in_file": 121,
       "guarded": 0,
       "inflow": {
         "churn_48h": 12,
@@ -2136,7 +2136,7 @@
         "intake_48h": 6,
         "intake_7d": 14,
         "open_followup_backed": 46,
-        "open_intake_backed": 14,
+        "open_intake_backed": 13,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -2322,7 +2322,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 59,
+      "open": 58,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3626,8 +3626,8 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 149,
-      "closed_in_file": 77,
+      "closed": 151,
+      "closed_in_file": 79,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -3651,7 +3651,7 @@
         "intake_48h": 6,
         "intake_7d": 9,
         "open_followup_backed": 4,
-        "open_intake_backed": 6,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3806,7 +3806,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 10,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4353,8 +4353,8 @@
     "speech-and-multimodal.md": {
       "archived_closed": 121,
       "blocked": 2,
-      "closed": 165,
-      "closed_in_file": 44,
+      "closed": 166,
+      "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -4378,7 +4378,7 @@
         "intake_48h": 3,
         "intake_7d": 4,
         "open_followup_backed": 21,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -4530,7 +4530,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 28,
+      "open": 27,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
