@@ -856,7 +856,7 @@ def find_by_text(row: str) -> list[tuple[Path, int, str, str, str]]:
     return hits
 
 
-def box_at(path: Path, lineno: int) -> Optional[tuple[int, str, str, str]]:
+def box_at(path: Path, lineno: int) -> tuple[int, str, str, str] | None:
     """The checkbox at `lineno` in `path`, or None when that line is not one.
 
     Public single-box resolution for consumers that hold their own anchor

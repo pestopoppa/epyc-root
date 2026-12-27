@@ -446,7 +446,7 @@ def lint_file(path, as_json=False):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a and a[0] == '--audit':
-        import task_audit  # noqa: driver lives beside this file
+        import task_audit  # (driver lives beside this file)
         task_audit.main(a[1])
         sys.exit(0)
     js = '--json' in a
