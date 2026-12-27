@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-26T23:32:31Z",
-  "head_sha": "3e8750178794eab683a05cf9ccfa8c8c433032db",
+  "generated_at": "2026-12-27T00:12:59Z",
+  "head_sha": "9215190f8c4ed142f4f0b1db762e480e4c53ae83",
   "inflow_summary": {
-    "churn_48h": 191,
+    "churn_48h": 176,
     "churn_7d": 424,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 16,
-      "ticked": 175,
+      "removed_declined": 14,
+      "ticked": 162,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 314,
       "transferred_folded": 0
     },
-    "closed_48h": 175,
+    "closed_48h": 162,
     "closed_7d": 314,
     "followup_48h": 29,
     "followup_7d": 90,
@@ -223,7 +223,7 @@
   "nodes": [
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
@@ -469,7 +469,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -678,7 +678,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -891,7 +891,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -1102,7 +1102,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -1213,7 +1213,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -1412,7 +1412,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1431,12 +1431,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 18,
+        "churn_48h": 15,
         "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1445,7 +1445,7 @@
           "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 18,
+        "closed_48h": 15,
         "closed_7d": 22,
         "followup_48h": 3,
         "followup_7d": 3,
@@ -1642,7 +1642,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1661,12 +1661,12 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 10,
+        "churn_48h": 8,
         "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1675,7 +1675,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
+        "closed_48h": 7,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -1855,7 +1855,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1874,12 +1874,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 4,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 7,
+          "removed_declined": 0,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1888,7 +1888,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 4,
         "closed_7d": 15,
         "followup_48h": 9,
         "followup_7d": 11,
@@ -1940,7 +1940,7 @@
             "kind": "ticked",
             "sha": "de7081cb7f417f374c3926d5695e5a666fec356c",
             "text": "[inference] Audit live HIP paired/dense verify dispatch on MI210 for any remaining duplicated we\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1949,7 +1949,7 @@
             "kind": "ticked",
             "sha": "6198e0b559b005208ea1a2fdc1ee05f51ecfd9dc",
             "text": "[inference] Profile live v13.1 GDN prefill triangular-inversion dispatch on MI210, then compare \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -1958,7 +1958,7 @@
             "kind": "ticked",
             "sha": "397ff9a60900b8a8b4e63cbfbe9b5104a410c130",
             "text": "[inference] On the experimental v14 branch, (1) implement and unit-test a bitwise E4M3FN decode/\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -1967,7 +1967,7 @@
             "kind": "removed_declined",
             "sha": "8025f5f6d471d1d8012f2a404b0dce8d1bec4f9c",
             "text": "[inference] After inspecting ROCm `vllm` `csrc/rocm` RDNA attention source directly (`vllm#67445\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -2103,7 +2103,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -2122,12 +2122,12 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 3,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2136,7 +2136,7 @@
           "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 2,
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -2179,7 +2179,7 @@
             "kind": "ticked",
             "sha": "8f21835d84f586c3bf76437818fb8c81c9c75f52",
             "text": "[inference] Add an equal-budget k in {4, 6} CASE contribution-aware expert ranking arm (combinin\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -2188,7 +2188,7 @@
             "kind": "ticked",
             "sha": "b8fa24205240e3de9438ae8a763aa1ed3a62d147",
             "text": "[inference] Implement env-gated LLAMA_MOE_TOKEN_ALPHA_KTRAIN token-level routing mass rescale (a\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -2197,7 +2197,7 @@
             "kind": "ticked",
             "sha": "e5d852d0ebba1539f7682367e8a18254d4237417",
             "text": "[inference] Inspect Linux GCC/Clang disassembly of v13.1 ggml/src/ggml-cpu/arch/x86/quants.c AVX\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -2206,7 +2206,7 @@
             "kind": "ticked",
             "sha": "c86f5d98ea9b08a8db798ae723a8d74bcd7051ba",
             "text": "[inference] Generalize the fork's `n==5` single-pass `gemm4xN` (`0d270f99b` in `ggml/src/ggml-cp\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -2215,7 +2215,7 @@
             "kind": "ticked",
             "sha": "cb5edda2ccb31ad6cb71b0aa5fc279b636b6d203",
             "text": "[inference] Audit served orchestrator/server sampler chains for top_p/min_p without top_k at V=2\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -2290,7 +2290,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -2468,7 +2468,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -2668,7 +2668,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -2888,7 +2888,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -3092,7 +3092,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 5,
+      "age_days": 6,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [],
@@ -3181,7 +3181,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -3379,7 +3379,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -3601,7 +3601,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [],
@@ -3692,7 +3692,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3830,7 +3830,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -4050,7 +4050,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -4246,7 +4246,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -4481,7 +4481,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -4624,7 +4624,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -4820,7 +4820,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -4899,7 +4899,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -5090,7 +5090,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -5109,11 +5109,11 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 3,
           "transferred_folded": 0
         },
@@ -5166,7 +5166,7 @@
             "kind": "removed_declined",
             "sha": "619133d828265cc7d23e388e22bb216743d23e7a",
             "text": "[inference] Build an isolated single-process-per-cell MI210 KV depth-curve A/B harness (`intake-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -5306,7 +5306,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -5553,7 +5553,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 25,
+      "age_days": 26,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
