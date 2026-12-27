@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T18:32:22Z",
-  "head_sha": "0bb9cb1cb0f0e059435fefc66a8b41ae623ee78f",
+  "generated_at": "2026-12-27T19:36:17Z",
+  "head_sha": "2896225225afc0ecf6097e04ebc4c1bcb152fee5",
   "inflow_summary": {
-    "churn_48h": 101,
+    "churn_48h": 91,
     "churn_7d": 443,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 13,
-      "ticked": 88,
+      "ticked": 78,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 332,
       "transferred_folded": 0
     },
-    "closed_48h": 88,
+    "closed_48h": 78,
     "closed_7d": 332,
     "followup_48h": 28,
     "followup_7d": 91,
@@ -242,12 +242,12 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -256,7 +256,7 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 7,
@@ -290,7 +290,7 @@
             "kind": "ticked",
             "sha": "9933e6f40d5478f099983e8a2cd9c980dc06fc62",
             "text": "[inference] Port and build upstream llama.cpp PR #32765 (rectangular GDN states [S_k, S_v, H_v, \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1659,12 +1659,12 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 0,
         "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1673,7 +1673,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 0,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -1689,7 +1689,7 @@
             "kind": "ticked",
             "sha": "3cf5912455ceb267a59c80f4962ae70df98d19d7",
             "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1698,7 +1698,7 @@
             "kind": "ticked",
             "sha": "3cf5912455ceb267a59c80f4962ae70df98d19d7",
             "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1707,7 +1707,7 @@
             "kind": "ticked",
             "sha": "bd47dfd557b7ce5123b8ad6ac5ee517f8d392902",
             "text": "[inference] Screen eviction-and-selection variants on the hybrid 27B with the AM-PORT-2B 60-item\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3211,12 +3211,12 @@
       "handoff": "amd-upstream-contribution.md",
       "id": "INF-88",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 3,
         "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3225,7 +3225,7 @@
           "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 2,
         "closed_7d": 14,
         "followup_48h": 1,
         "followup_7d": 15,
@@ -3268,7 +3268,7 @@
             "kind": "ticked",
             "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
             "text": "[inference] Establish first two evidence packages and portable scripts. Derive requested GPU-hou\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3277,7 +3277,7 @@
             "kind": "ticked",
             "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
             "text": "[inference] Stage scripts and inputs in isolated, license-compliant environments without credent\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3286,7 +3286,7 @@
             "kind": "ticked",
             "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
             "text": "[inference] Create claim ledger: sentence/figure \u2192 exact receipt \u2192 model+recipe+SHA \u2192 protocol a\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3295,7 +3295,7 @@
             "kind": "ticked",
             "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
             "text": "[inference] One selected patch or correctness fix prepared against actual upstream HEAD in a sep\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -4275,12 +4275,12 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 11,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4289,7 +4289,7 @@
           "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 23,
         "followup_48h": 3,
         "followup_7d": 5,
@@ -5343,12 +5343,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 11,
+        "churn_48h": 10,
         "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -5357,7 +5357,7 @@
           "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
+        "closed_48h": 10,
         "closed_7d": 29,
         "followup_48h": 2,
         "followup_7d": 7,
