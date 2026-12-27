@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 86
+      "open": 84
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1199,12 +1199,12 @@
       "closed_in_file": 26,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1213,7 +1213,7 @@
           "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 4,
@@ -1238,7 +1238,7 @@
             "kind": "ticked",
             "sha": "568fd1281bc6c0e761227d26f15b461a86feb6f3",
             "text": "[inference] Evaluate a 2-3B local judge against the main model as the TOC-CMP-3g post-fold gate \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -2343,22 +2343,22 @@
       "closed_in_file": 73,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 29,
+        "churn_48h": 11,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 25,
+        "closed_48h": 11,
+        "closed_7d": 26,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
@@ -2366,6 +2366,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-AK-ISA-GFX90A-E4M3FN",
+            "kind": "ticked",
+            "sha": "f091e2811b6add06b0155a9ca2aa30f9739a6999",
+            "text": "[inference] Integrate ggml paths from `AK-ISA-ASM-SUPEROPT`, `AK-GFX90A-REG-DEQUANT-MFMA-1` (`EI\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -2427,15 +2436,6 @@
             "kind": "ticked",
             "sha": "3f5d7cd0637cd377310ae84959c4d3e4cb43d558",
             "text": "[inference] Fold Zen 5 FITQ 2.0 `NB=2` (`28dc7b4fc`, +16.16% at 48T, `EIR@967e0d78f`) and the 0-\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-FLYDSL-GFX90A-A16W16-PROBE-1",
-            "kind": "ticked",
-            "sha": "5a5554b05b7ab30ffa4ee33cdd5d0bbc0e1d0136",
-            "text": "[inference] Probe `ROCm/FlyDSL` `convert-gpu-to-rocdl{chipset=gfx90a}` + wave64 FP16/BF16 MFMA l\u2026",
             "window_48h": true
           }
         ],
@@ -2641,22 +2641,22 @@
       "closed_in_file": 125,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_48h": 2,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 5,
+        "closed_48h": 2,
+        "closed_7d": 6,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 2,
@@ -2664,6 +2664,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-SEMANTIC-INT4-PAGEMEAN",
+            "kind": "ticked",
+            "sha": "f091e2811b6add06b0155a9ca2aa30f9739a6999",
+            "text": "[inference] Integrate the semantic INT4 page-mean KV path behind an experimental switch (`EIR@d8\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -2725,15 +2734,6 @@
             "kind": "removed_declined",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "V11-FA-4 \u2014 in v11, carry rocWMMA FA as an in-binary arm until TILE/MMA is at least as fast on ev\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "KVU-16i-v11 \u2014 at the v11 promotion, re-measure :8083's runtime term on the v11 build and lower i\u2026",
             "window_48h": false
           }
         ],
@@ -2814,7 +2814,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-27",
       "open": 17,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -3613,8 +3613,8 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 152,
-      "closed_in_file": 80,
+      "closed": 153,
+      "closed_in_file": 81,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -3637,7 +3637,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -3793,7 +3793,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 7,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4143,8 +4143,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 424,
-      "closed_in_file": 88,
+      "closed": 425,
+      "closed_in_file": 89,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -4168,7 +4168,7 @@
         "intake_48h": 2,
         "intake_7d": 9,
         "open_followup_backed": 2,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -4334,7 +4334,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 3,
+      "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

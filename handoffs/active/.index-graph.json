@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T20:15:47Z",
-  "head_sha": "4e931052da342c37a89e4696b45c39d80425f5aa",
+  "generated_at": "2026-12-27T20:20:38Z",
+  "head_sha": "f091e2811b6add06b0155a9ca2aa30f9739a6999",
   "inflow_summary": {
-    "churn_48h": 84,
-    "churn_7d": 451,
+    "churn_48h": 85,
+    "churn_7d": 453,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 7,
-      "ticked": 77,
+      "ticked": 78,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 340,
+      "ticked": 342,
       "transferred_folded": 0
     },
-    "closed_48h": 77,
-    "closed_7d": 340,
+    "closed_48h": 78,
+    "closed_7d": 342,
     "followup_48h": 27,
     "followup_7d": 91,
     "intake_48h": 46,
@@ -1415,15 +1415,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 424,
-      "closed_in_file": 88,
-      "dispatchable": 3,
+      "closed": 425,
+      "closed_in_file": 89,
+      "dispatchable": 2,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 3,
+        "inference_gated": 2,
         "operator_gated": 0
       },
       "guarded": 0,
@@ -1451,7 +1451,7 @@
         "intake_48h": 2,
         "intake_7d": 9,
         "open_followup_backed": 2,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -1618,7 +1618,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 3,
+      "open": 2,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -1872,22 +1872,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 29,
+        "churn_48h": 11,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 25,
+        "closed_48h": 11,
+        "closed_7d": 26,
         "followup_48h": 9,
         "followup_7d": 11,
         "intake_48h": 5,
@@ -1895,6 +1895,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-AK-ISA-GFX90A-E4M3FN",
+            "kind": "ticked",
+            "sha": "f091e2811b6add06b0155a9ca2aa30f9739a6999",
+            "text": "[inference] Integrate ggml paths from `AK-ISA-ASM-SUPEROPT`, `AK-GFX90A-REG-DEQUANT-MFMA-1` (`EI\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -1956,15 +1965,6 @@
             "kind": "ticked",
             "sha": "3f5d7cd0637cd377310ae84959c4d3e4cb43d558",
             "text": "[inference] Fold Zen 5 FITQ 2.0 `NB=2` (`28dc7b4fc`, +16.16% at 48T, `EIR@967e0d78f`) and the 0-\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-FLYDSL-GFX90A-A16W16-PROBE-1",
-            "kind": "ticked",
-            "sha": "5a5554b05b7ab30ffa4ee33cdd5d0bbc0e1d0136",
-            "text": "[inference] Probe `ROCm/FlyDSL` `convert-gpu-to-rocdl{chipset=gfx90a}` + wave64 FP16/BF16 MFMA l\u2026",
             "window_48h": true
           }
         ],
@@ -2687,15 +2687,15 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 152,
-      "closed_in_file": 80,
-      "dispatchable": 7,
+      "closed": 153,
+      "closed_in_file": 81,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 3,
+        "inference_gated": 2,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -2722,7 +2722,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -2879,7 +2879,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 7,
+      "open": 6,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -4079,12 +4079,12 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4093,7 +4093,7 @@
           "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 4,
@@ -4118,7 +4118,7 @@
             "kind": "ticked",
             "sha": "568fd1281bc6c0e761227d26f15b461a86feb6f3",
             "text": "[inference] Evaluate a 2-3B local judge against the main model as the TOC-CMP-3g post-fold gate \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -5110,7 +5110,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -5129,22 +5129,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_48h": 2,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 5,
+        "closed_48h": 2,
+        "closed_7d": 6,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 2,
@@ -5152,6 +5152,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-SEMANTIC-INT4-PAGEMEAN",
+            "kind": "ticked",
+            "sha": "f091e2811b6add06b0155a9ca2aa30f9739a6999",
+            "text": "[inference] Integrate the semantic INT4 page-mean KV path behind an experimental switch (`EIR@d8\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -5213,15 +5222,6 @@
             "kind": "removed_declined",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "V11-FA-4 \u2014 in v11, carry rocWMMA FA as an in-binary arm until TILE/MMA is at least as fast on ev\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "KVU-16i-v11 \u2014 at the v11 promotion, re-measure :8083's runtime term on the v11 build and lower i\u2026",
             "window_48h": false
           }
         ],
@@ -5302,7 +5302,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-27",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
       "open": 17,
       "priority": 0.9643,
