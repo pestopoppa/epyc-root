@@ -4126,22 +4126,22 @@
       "closed_in_file": 88,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 23,
+        "churn_48h": 3,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 23,
+        "closed_48h": 3,
+        "closed_7d": 24,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -4149,6 +4149,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-DF2-QWEN4-VOCAB-EXPORT",
+            "kind": "ticked",
+            "sha": "4a3ca1f22a6b07be4b2cf3ad6d5a526bffb16426",
+            "text": "[non-inference] Forward-port the DF2 Qwen4 converter fix from `fork/fix/df2-qwen4-vocab-export-p\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -4210,15 +4219,6 @@
             "kind": "ticked",
             "sha": "f69891ccaf515df39f5899a8e6485c718131112b",
             "text": "[inference] Run an offline Qwen4/DS41F router-union replay (`LuckySpec`, `intake-4184`) comparin\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "DF2-SLOTMIX-CAPTURE-CONTRACT-1",
-            "kind": "ticked",
-            "sha": "ac96f6f77101bf0ffb0d21361178445d6b7ab08d",
-            "text": "[inference] Prepare experimental target-graph sparse feature accumulators and distinct post-resi\u2026",
             "window_48h": false
           }
         ],
