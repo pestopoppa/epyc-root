@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T20:37:43Z",
-  "head_sha": "161000eb1d3050aefd87985e1915ba18767e28cc",
+  "generated_at": "2026-12-27T20:40:12Z",
+  "head_sha": "6723a18a48b2e41a98a0df76f64b338a03632f0f",
   "inflow_summary": {
-    "churn_48h": 91,
-    "churn_7d": 459,
+    "churn_48h": 93,
+    "churn_7d": 461,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 7,
-      "ticked": 84,
+      "ticked": 86,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 348,
+      "ticked": 350,
       "transferred_folded": 0
     },
-    "closed_48h": 84,
-    "closed_7d": 348,
+    "closed_48h": 86,
+    "closed_7d": 350,
     "followup_48h": 27,
     "followup_7d": 91,
     "intake_48h": 46,
@@ -1430,22 +1430,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 26,
+        "churn_48h": 5,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 26,
+          "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 26,
+        "closed_48h": 5,
+        "closed_7d": 27,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -1453,6 +1453,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-DRAFTPORT-QWEN4-BRIDGE",
+            "kind": "ticked",
+            "sha": "6723a18a48b2e41a98a0df76f64b338a03632f0f",
+            "text": "[inference] Close the Qwen4 DraftPort serving gap (`EIR@143622730`, `PILOT_GO`) with the `10240 \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -1514,15 +1523,6 @@
             "kind": "ticked",
             "sha": "9cca4564265817cb2141d5e2e99996360bc4768c",
             "text": "DF2-EXL3 \u2014 Integrate speculative serving only after the EXL3 target passes codec-only CPU/HIP ga\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "SPEC-NS-ROLLBACK-AND-PADBLOCK-DET-1",
-            "kind": "ticked",
-            "sha": "c68bf82305062d69f4d4c51dfcbd30752fbdd20a",
-            "text": "[inference] Port NeuralSplice rollback and determinism test patterns (intake-4432, intake-4433):\u2026",
             "window_48h": false
           }
         ],
@@ -1849,15 +1849,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 409,
-      "closed_in_file": 73,
-      "dispatchable": 6,
+      "closed": 411,
+      "closed_in_file": 75,
+      "dispatchable": 4,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 4,
+        "inference_gated": 2,
         "operator_gated": 1
       },
       "guarded": 0,
@@ -1885,7 +1885,7 @@
         "intake_48h": 5,
         "intake_7d": 6,
         "open_followup_backed": 4,
-        "open_intake_backed": 2,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -2075,7 +2075,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 6,
+      "open": 4,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
@@ -2694,22 +2694,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 17,
+        "churn_48h": 5,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 17,
+        "closed_48h": 5,
+        "closed_7d": 18,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -2717,6 +2717,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "TERNARY-T3P5-ZEN5-GFX90A-SCREEN-1",
+            "kind": "ticked",
+            "sha": "6723a18a48b2e41a98a0df76f64b338a03632f0f",
+            "text": "[inference] Build MIT `TernaryNet/llama.cpp@4fa92f14` on EPYC 9655 (`test-fork-vec-dot` 480/480 \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -2778,15 +2787,6 @@
             "kind": "ticked",
             "sha": "3660b635e1975e9622b48d263561ffbd73dd9f79",
             "text": "[inference] Record the cross-model RCO tensor-allocation priors from DS41F (intake-4500) and GLM\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QUANT-ALPHAQ-MOE-MAP-1",
-            "kind": "ticked",
-            "sha": "70985df7f53f06fbd31130cf449e2a4f48606a11",
-            "text": "[inference] Emit a calibration-free llama-quantize --tensor-type override map (IQ2_XXS..IQ4_XS p\u2026",
             "window_48h": false
           }
         ],

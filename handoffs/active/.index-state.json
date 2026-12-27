@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 81
+      "open": 79
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2339,8 +2339,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 409,
-      "closed_in_file": 73,
+      "closed": 411,
+      "closed_in_file": 75,
       "guarded": 0,
       "inflow": {
         "churn_48h": 11,
@@ -2364,7 +2364,7 @@
         "intake_48h": 5,
         "intake_7d": 6,
         "open_followup_backed": 4,
-        "open_intake_backed": 2,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -2553,7 +2553,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 6,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3617,22 +3617,22 @@
       "closed_in_file": 82,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 17,
+        "churn_48h": 5,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 17,
+        "closed_48h": 5,
+        "closed_7d": 18,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -3640,6 +3640,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "TERNARY-T3P5-ZEN5-GFX90A-SCREEN-1",
+            "kind": "ticked",
+            "sha": "6723a18a48b2e41a98a0df76f64b338a03632f0f",
+            "text": "[inference] Build MIT `TernaryNet/llama.cpp@4fa92f14` on EPYC 9655 (`test-fork-vec-dot` 480/480 \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -3701,15 +3710,6 @@
             "kind": "ticked",
             "sha": "3660b635e1975e9622b48d263561ffbd73dd9f79",
             "text": "[inference] Record the cross-model RCO tensor-allocation priors from DS41F (intake-4500) and GLM\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QUANT-ALPHAQ-MOE-MAP-1",
-            "kind": "ticked",
-            "sha": "70985df7f53f06fbd31130cf449e2a4f48606a11",
-            "text": "[inference] Emit a calibration-free llama-quantize --tensor-type override map (IQ2_XXS..IQ4_XS p\u2026",
             "window_48h": false
           }
         ],
@@ -4147,22 +4147,22 @@
       "closed_in_file": 91,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 26,
+        "churn_48h": 5,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 26,
+          "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 26,
+        "closed_48h": 5,
+        "closed_7d": 27,
         "followup_48h": 3,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -4170,6 +4170,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-27",
+            "dest": null,
+            "id": "V141-DRAFTPORT-QWEN4-BRIDGE",
+            "kind": "ticked",
+            "sha": "6723a18a48b2e41a98a0df76f64b338a03632f0f",
+            "text": "[inference] Close the Qwen4 DraftPort serving gap (`EIR@143622730`, `PILOT_GO`) with the `10240 \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -4231,15 +4240,6 @@
             "kind": "ticked",
             "sha": "9cca4564265817cb2141d5e2e99996360bc4768c",
             "text": "DF2-EXL3 \u2014 Integrate speculative serving only after the EXL3 target passes codec-only CPU/HIP ga\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "SPEC-NS-ROLLBACK-AND-PADBLOCK-DET-1",
-            "kind": "ticked",
-            "sha": "c68bf82305062d69f4d4c51dfcbd30752fbdd20a",
-            "text": "[inference] Port NeuralSplice rollback and determinism test patterns (intake-4432, intake-4433):\u2026",
             "window_48h": false
           }
         ],
