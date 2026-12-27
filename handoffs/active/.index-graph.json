@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T03:14:41Z",
-  "head_sha": "b19da5ee2001ae41023f0784e5dffe73b46ea96f",
+  "generated_at": "2026-12-27T08:55:48Z",
+  "head_sha": "397e4d00593b1c2f468891d1d595ad1abb1874e0",
   "inflow_summary": {
-    "churn_48h": 150,
+    "churn_48h": 125,
     "churn_7d": 425,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 14,
-      "ticked": 136,
+      "ticked": 111,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 315,
       "transferred_folded": 0
     },
-    "closed_48h": 136,
+    "closed_48h": 111,
     "closed_7d": 315,
     "followup_48h": 29,
     "followup_7d": 90,
@@ -242,12 +242,12 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 8,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -256,7 +256,7 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 7,
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 7,
@@ -910,12 +910,12 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 5,
         "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -924,7 +924,7 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 5,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -985,7 +985,7 @@
             "kind": "ticked",
             "sha": "5f573cea5c4f408dcc8b8b594b411c402286fa3d",
             "text": "[inference] Adopt Apache-2.0 Infini-AI-Lab/ServeLearnBench@57aa919 (intake-4454, intake-4457) vi\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -994,7 +994,7 @@
             "kind": "ticked",
             "sha": "3906602a8073ddc926a2a923dc7d583b6c1f68ac",
             "text": "[inference] **2d. LCB contamination-window refresh.** The cached LCB snapshot spans 2023-05\u21922024\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -1121,12 +1121,12 @@
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 0,
         "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1135,7 +1135,7 @@
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 0,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1151,7 +1151,7 @@
             "kind": "ticked",
             "sha": "06335728026fd5db0e8b0fbdd8b6cdc910cde502",
             "text": "[inference] Build a default-off device stochastic accept for temperature > 0 speculative verify \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1160,7 +1160,7 @@
             "kind": "ticked",
             "sha": "0c028fbdc5e1c3676845d541fdc659919074ee5a",
             "text": "[inference] On an experimental branch off v13.1 once the AK-TF2 witness parser clears, extend G5\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-21",
@@ -1431,12 +1431,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 2,
         "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1445,7 +1445,7 @@
           "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 2,
         "closed_7d": 22,
         "followup_48h": 3,
         "followup_7d": 3,
@@ -1479,7 +1479,7 @@
             "kind": "ticked",
             "sha": "9cca4564265817cb2141d5e2e99996360bc4768c",
             "text": "DF2-EXL3 \u2014 Integrate speculative serving only after the EXL3 target passes codec-only CPU/HIP ga\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1488,7 +1488,7 @@
             "kind": "ticked",
             "sha": "c68bf82305062d69f4d4c51dfcbd30752fbdd20a",
             "text": "[inference] Port NeuralSplice rollback and determinism test patterns (intake-4432, intake-4433):\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1661,12 +1661,12 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 5,
         "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1675,7 +1675,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 4,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -1736,7 +1736,7 @@
             "kind": "ticked",
             "sha": "cba390726a9b93b518cf856df03a8e1c7ec1df92",
             "text": "[inference] Extend QSA-GVR-TOPK-1 (top-k.cu and ops.cpp) with adaptive dual-rank self-sampling +\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1745,7 +1745,7 @@
             "kind": "ticked",
             "sha": "732f86ffd975b4626af2034f18db96a0f5e9f6fc",
             "text": "[inference] Add per-residue needle-offset probes (t mod 4 with In-sequence Padding + r vs r+S re\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1874,12 +1874,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1888,7 +1888,7 @@
           "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 16,
         "followup_48h": 9,
         "followup_7d": 11,
@@ -1913,7 +1913,7 @@
             "kind": "ticked",
             "sha": "78342f4bcf5ff52e33b2e8def9392c4dac1e7d4a",
             "text": "CH-18.b-IMPLEMENT \u2014 implement and validate the bounded SWA reuse optimization [inference] after \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2309,12 +2309,12 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 5,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2323,7 +2323,7 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 5,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2384,7 +2384,7 @@
             "kind": "ticked",
             "sha": "24a8894c76e75a46f7a4a38a185d3df0ddd9f06a",
             "text": "DS41-CED.1 \u2014 CED-aware prefill spike on the experimental DS41 port (intake-2117#record, intake-2\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2393,7 +2393,7 @@
             "kind": "ticked",
             "sha": "ca4bc8572cb24d9ddce28b8cd3055e6c22ba1d9a",
             "text": "[inference] DS41-C60 \u2014 **The ~20 \u00b5s on-CPU hc-norm gap in serving.** Thread-0 compute on the hc \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2402,7 +2402,7 @@
             "kind": "ticked",
             "sha": "5862e2725ba5124c070c52e9d13c416ca343d27d",
             "text": "DS41-C123.1 \u2014 Gather-form final attention for decode (intake-2116#record, intake-2122#record). [\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2487,12 +2487,12 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 7,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2501,7 +2501,7 @@
           "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 7,
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -2580,7 +2580,7 @@
             "kind": "ticked",
             "sha": "846172020275eda9ad78272992703412cca8a6ed",
             "text": "CS-8.STT8 \u2014 Scratch upstream audio build and end-to-end speech-model STT arms (intake-2552#recor\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -2687,12 +2687,12 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2701,7 +2701,7 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 13,
         "followup_48h": 2,
         "followup_7d": 2,
@@ -2744,7 +2744,7 @@
             "kind": "ticked",
             "sha": "70985df7f53f06fbd31130cf449e2a4f48606a11",
             "text": "[inference] Emit a calibration-free llama-quantize --tensor-type override map (IQ2_XXS..IQ4_XS p\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -4265,12 +4265,12 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 11,
         "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4279,7 +4279,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 21,
         "followup_48h": 2,
         "followup_7d": 4,
@@ -5109,12 +5109,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -5123,7 +5123,7 @@
           "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 5,
         "followup_48h": 3,
         "followup_7d": 4,
@@ -5157,7 +5157,7 @@
             "kind": "ticked",
             "sha": "6790a726c41fc8000607ee2ab2ac51a019920bfb",
             "text": "KVU-20 \u2014 cross-slot prefix fork anchored on recurrent checkpoints, plus trunk-first dispatch. [i\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -5306,7 +5306,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -5531,7 +5531,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-27",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
       "open": 59,
       "priority": 0.8214,
