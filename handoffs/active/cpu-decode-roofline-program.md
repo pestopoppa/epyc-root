@@ -643,3 +643,10 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       · done when: bit/KLD-exact candidate achieves >=2% Zen 5 dot-kernel speedup over incumbent or cleanly stops at <2%.
       · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_lean_gcc.md` `research/deep-dives/intake-20261226-dec26/k1_lean2.md`
       · tier: opus
+
+### Research intake 2026-12-28 (`intake-20261228-dec28`)
+
+- [ ] **FTLC-ZEN5-AVX512-AND-JSON-DIAG-PROBE-1** [non-inference] On an isolated standalone source-complete GGML CPU kernel harness (zero hipcc/production touch, MIT+runtime exception `intake-4895`, `4896`, `4942`, `4957`), screen `rysana-os/ftlc` on Zen 5 EPYC for (a) 8 representative AVX2/AVX-512/VNNI/BF16 kernel correctness & disassembly vs GCC/Clang, (b) `--diagnostics-format=json` parser contract (exits `0/1` JSON lines vs `2/4` plain-text compiler faults, 6 diagnostic + 3 `--diff-opt` cases), and (c) `<=20` paired single-edit compile-plus-test latency loops vs Cool-48T `-j48` GCC/Clang (never running 96T) — done when: compatibility, disassembly, and JSON diagnostic matrices are recorded, and FTLC either passes exact correctness with `>=20%` faster edit-test loop (`<=5%` runtime regression) or stops cleanly on first semantic/ISA failure.
+      · done when: compatibility, disassembly, and JSON diagnostic matrices are recorded, and FTLC either passes exact correctness with `>=20%` faster edit-test loop (`<=5%` runtime regression) or stops cleanly on first semantic/ISA failure.
+      · gate: none        · inputs: `research/deep-dives/intake-20261228-dec28/k0_ftlc.md` `research/deep-dives/intake-20261228-dec28/k1_harness_table_ftlc.md` `research/deep-dives/intake-20261228-dec28/k2_ocd_rhe_ftlc.md`
+      · tier: sonnet

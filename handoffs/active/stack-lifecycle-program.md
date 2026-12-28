@@ -381,3 +381,10 @@ completed governance history through 2026-06-19 is compacted under
       · done when: CI/admission gate blocks planted 4-line GGUF Jinja backdoor and unpinned SHA artifacts, and behavioral canary harness runs cleanly against served base vs candidate checkpoints.
       · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_sec1.md` `research/deep-dives/intake-20261226-dec26/k0_sec2.md`
       · tier: sonnet
+
+### Research intake 2026-12-28 (`intake-20261228-dec28`)
+
+- [ ] **TS-HARDENING-FUNNEL-AND-GITOPS-AUDIT-1** [non-inference] Execute a Tailscale tailnet security audit for the EPYC/MI210 host and UFH Android Tailscale Funnel gateway (`intake-4924`..`4927`; grounding `src/api/routes/passthrough.py:209` `tailscale-` headers and `src/api/dashboard_cors.py:80`): enumerate the additive union of Grants + legacy ACLs (removing default allow-all), verify Funnel targets strictly the loopback gateway with unauthenticated protected routes rejected, inventory subnet-router CIDR/SNAT/exit-node isolation & Android network modes, and commit sanitized HuJSON policy + `tests` blocks + read-only drift-hash health check (zero write-scoped tokens stored on host) — done when: effective-union matrix, Funnel boundary matrix, and subnet isolation report show zero unauthorized host/model/speech port exposure and CI policy tests fail closed on broken/overbroad rules.
+      · done when: effective-union matrix, Funnel boundary matrix, and subnet isolation report show zero unauthorized host/model/speech port exposure and CI policy tests fail closed on broken/overbroad rules.
+      · gate: none        · inputs: `research/deep-dives/intake-20261228-dec28/k0_tailscale_a.md` `research/deep-dives/intake-20261228-dec28/k0_tailscale_mem_kanban.md`
+      · tier: sonnet
