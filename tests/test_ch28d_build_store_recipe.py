@@ -73,7 +73,7 @@ esac
 
 
 def run_recipe(fold, *args):
-    return subprocess.run([RECIPE, *args], env=fold[3], capture_output=True, text=True)
+    return subprocess.run([RECIPE, *args], check=False, env=fold[3], capture_output=True, text=True)
 
 
 SHIM = RECIPE.parents[1] / "kernel_build/build_store.sh"
@@ -92,7 +92,7 @@ def test_shim_delegates_to_canonical():
 
 def dry(fold, script, *args):
     result = subprocess.run(
-        [script, "--dry-run", *args], env=fold[3], capture_output=True, text=True
+        [script, "--dry-run", *args], check=False, env=fold[3], capture_output=True, text=True
     )
     assert result.returncode == 0, result.stderr
     return result.stdout.splitlines()
@@ -131,7 +131,7 @@ def test_out_alias_and_origin_rpath(fold, script, tmp_path):
 def test_dirty_fails_closed_via_each_entry(fold, script):
     src, out, calls, env = fold
     (src / "untracked.txt").write_text("dirty")
-    result = subprocess.run([script, "cpu"], env=env, capture_output=True, text=True)
+    result = subprocess.run([script, "cpu"], check=False, env=env, capture_output=True, text=True)
     assert result.returncode != 0 and "dirty" in result.stderr
     assert not calls.exists() and not out.exists()
 
@@ -170,6 +170,7 @@ def test_dry_run_flags(fold, target):
     assert "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON" in configure
     assert "-DLLAMA_BUILD_TESTS=OFF" in configure
     assert "-DLLAMA_BUILD_EXAMPLES=OFF" in configure
+    assert ("-DGGML_IQK_FLASH_ATTENTION=ON" in configure) == (target == "cpu")
     assert shlex.split(actions[2])[-4:] == ["cmake", "--build", str(out), "-j2"]
     assert not calls.exists()
     assert not out.exists()

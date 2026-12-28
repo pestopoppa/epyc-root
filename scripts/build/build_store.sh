@@ -56,7 +56,7 @@ case "$target" in
             "-DCMAKE_HIP_FLAGS=$prefix_flags" '-DCMAKE_INSTALL_RPATH=$ORIGIN;/opt/rocm/lib')
         ;;
     cpu)
-        configure+=(-DGGML_HIP=OFF -DGGML_OPENMP=ON -DCMAKE_C_COMPILER=/usr/bin/gcc-15
+        configure+=(-DGGML_HIP=OFF -DGGML_OPENMP=ON -DGGML_IQK_FLASH_ATTENTION=ON -DCMAKE_C_COMPILER=/usr/bin/gcc-15
             -DCMAKE_CXX_COMPILER=/usr/bin/g++-15 -DLLAMA_CURL=OFF '-DCMAKE_INSTALL_RPATH=$ORIGIN')
         ;;
 esac
