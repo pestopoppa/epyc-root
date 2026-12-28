@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T16:53:57Z",
-  "head_sha": "f63a965d2e43018bc4b75aa563aa8644f69a464e",
+  "generated_at": "2026-12-28T17:08:05Z",
+  "head_sha": "c6f7915744bcf452dd11b5dad55c84d9fd715a59",
   "inflow_summary": {
-    "churn_48h": 167,
+    "churn_48h": 166,
     "churn_7d": 568,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 140,
+      "ticked": 139,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,11 +211,11 @@
       "ticked": 433,
       "transferred_folded": 0
     },
-    "closed_48h": 140,
+    "closed_48h": 139,
     "closed_7d": 433,
     "followup_48h": 3,
     "followup_7d": 93,
-    "intake_48h": 42,
+    "intake_48h": 40,
     "intake_7d": 147,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -697,12 +697,12 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 11,
+        "churn_48h": 10,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -711,11 +711,11 @@
           "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
+        "closed_48h": 8,
         "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 4,
+        "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 10,
         "open_intake_backed": 3,
@@ -849,7 +849,7 @@
             "title": "[non-inference] Triggered by `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` GO_PROMOTE (`EIR@f75528a86`, `ep\u2026",
             "ts": "2026-12-26T16:55:16+00:00",
             "via": "handoffs(s5): file V141-JEPA-SWM-RETRIEVAL-WIRE-1 + COLA",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2451,44 +2451,53 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 183,
-      "closed_in_file": 62,
-      "dispatchable": 11,
+      "closed": 184,
+      "closed_in_file": 63,
+      "dispatchable": 10,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 8,
-        "inference_gated": 3,
+        "inference_gated": 2,
         "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 17,
-        "churn_7d": 35,
+        "churn_48h": 18,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 30,
+          "ticked": 31,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
-        "closed_7d": 30,
+        "closed_48h": 17,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 6,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "c6f7915744bcf452dd11b5dad55c84d9fd715a59",
+            "text": "CS-22.V1 \u2014 VAD gate-arm grid at matched operating points (Silero from CS-22.V0, TEN VAD, FireRed\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2550,15 +2559,6 @@
             "kind": "ticked",
             "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
             "text": "CS-31 \u2014 port speech output to ggml with streaming. [non-inference]",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
-            "text": "CS-32 \u2014 prove numerics parity against the PyTorch reference (CS-5). [inference]",
             "window_48h": true
           }
         ],
@@ -2651,7 +2651,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 13,
+      "open": 12,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -3397,25 +3397,25 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 30,
+        "churn_48h": 13,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 28,
+          "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 28,
+        "closed_48h": 12,
+        "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 9,
+        "intake_48h": 8,
         "intake_7d": 23,
         "open_followup_backed": 2,
         "open_intake_backed": 0,
