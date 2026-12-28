@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T15:28:05Z",
-  "head_sha": "0194f93e40cafa6567ab0280542a8a18046063b0",
+  "generated_at": "2026-12-28T15:42:48Z",
+  "head_sha": "90e9c43a44de3af38cdc442d59f41c0c0ab290e2",
   "inflow_summary": {
     "churn_48h": 173,
     "churn_7d": 566,
@@ -215,7 +215,7 @@
     "closed_7d": 431,
     "followup_48h": 3,
     "followup_7d": 93,
-    "intake_48h": 62,
+    "intake_48h": 43,
     "intake_7d": 148,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -260,7 +260,7 @@
         "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 7,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 8,
         "open_followup_backed": 1,
         "open_intake_backed": 3,
@@ -395,7 +395,7 @@
             "title": "[inference] Revive looped-transformer evaluation harness on MI210/CPU: evaluate training-free co\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -925,7 +925,7 @@
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 4,
         "open_followup_backed": 11,
         "open_intake_backed": 3,
@@ -1025,7 +1025,7 @@
             "title": "[non-inference] Add anti-Goodhart verifier diagnostics to EvalTower: stratified Oracle-adjudicat\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1846,7 +1846,7 @@
         "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 11,
-        "intake_48h": 8,
+        "intake_48h": 6,
         "intake_7d": 9,
         "open_followup_backed": 2,
         "open_intake_backed": 0,
@@ -2095,7 +2095,7 @@
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 0,
         "open_intake_backed": 2,
@@ -2206,7 +2206,7 @@
             "title": "[inference] Screen range-certified delayed integer widening (`vpmaddwd` packing bounds on `Q4_K`\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2926,7 +2926,7 @@
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 8,
         "open_followup_backed": 2,
         "open_intake_backed": 0,
@@ -3017,7 +3017,7 @@
             "title": "[non-inference] Implement KDA-style isolated pass/fail judge with hidden holdout shapes, secret-\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-26",
@@ -3029,7 +3029,7 @@
             "title": "[non-inference] Add run-scoped shared investigation forum, demand-sensitive GPU-credit accountin\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3217,7 +3217,7 @@
         "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 15,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 5,
         "open_intake_backed": 0,
@@ -3352,7 +3352,7 @@
             "title": "[non-inference] Run bounded 1-day compiler codegen audit across GCC/Clang/AOCC `-march=znver5` (\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -3415,7 +3415,7 @@
         "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 14,
+        "intake_48h": 9,
         "intake_7d": 24,
         "open_followup_backed": 2,
         "open_intake_backed": 0,
@@ -3879,7 +3879,7 @@
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 3,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 18,
         "open_intake_backed": 8,
@@ -4020,7 +4020,7 @@
             "title": "[non-inference] Upgrade `scripts/autopilot/lexicographic_selection.py` (`compare_lexicographic`)\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -4713,7 +4713,7 @@
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 6,
         "open_intake_backed": 0,
@@ -4828,7 +4828,7 @@
             "title": "[non-inference] Shard `research/intake_index.yaml` (now `55.32 MB`, crossing GitHub `GH001` 50 M\u2026",
             "ts": "2026-12-26T15:38:24+00:00",
             "via": "chore(hygiene): file INTAKE-INDEX-SHARD-1 + brief to sha",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-23",
@@ -4988,7 +4988,7 @@
         "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 3,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 5,
         "open_intake_backed": 0,
@@ -5118,7 +5118,7 @@
             "title": "[non-inference] Implement Layers 1-2 of the 4-layer open-weight backdoor defense across `epyc-ro\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-23",
@@ -5190,7 +5190,7 @@
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 4,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 2,
         "open_intake_backed": 3,
@@ -5340,7 +5340,7 @@
             "title": "[inference] Prototype `StrideKV` batch-shared periodic selection reuse (`W_t = Retrieve(q_t) if \u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -5415,7 +5415,7 @@
         "closed_7d": 40,
         "followup_48h": 1,
         "followup_7d": 8,
-        "intake_48h": 5,
+        "intake_48h": 3,
         "intake_7d": 15,
         "open_followup_backed": 36,
         "open_intake_backed": 10,
@@ -5586,7 +5586,7 @@
             "title": "[non-inference] Implement Layers 3-4 runtime containment in `epyc-orchestrator`: harden `src/sec\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-26",
@@ -5597,7 +5597,7 @@
             "title": "[non-inference] Build unified Linux CUA & T3/UFH harness adapter combining accessibility-first A\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
