@@ -19,21 +19,21 @@ import subprocess
 import sys
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from ledger import Ledger  # noqa: E402
+from ledger import Ledger
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research"))
 import intake_index_io as iio
-from ledger_home import REPO_ROOT  # noqa: E402
+from ledger_home import REPO_ROOT
 
 KEEP_SHAS = 40
 FETCH_TIMEOUT = 60
 INDEX_REL = "research/intake_index.yaml"
-_ID_RE = re.compile(r"^- id: intake-(\d+)", re.M)
+_ID_RE = re.compile(r"^- id: intake-(\d+)", re.MULTILINE)
 # VB-CC-3: the committed-conclusion register rides the same rails (own sidecar marker over its
 # digest, so the intake marker's contract is untouched). Folded only in origin/main mode.
 CC_REGISTER_REL = "data/belief/committed_conclusions.jsonl"
@@ -45,7 +45,7 @@ def cc_marker_path(ledger_path: Path) -> Path:
 
 def load_cc_register(*, repo: Path = REPO_ROOT) -> bytes | None:
     """origin/main's register bytes (already fetched by load_index), or None when absent."""
-    r = subprocess.run(["git", "show", f"origin/main:{CC_REGISTER_REL}"], cwd=repo,
+    r = subprocess.run(["git", "show", f"origin/main:{CC_REGISTER_REL}"], check=False, cwd=repo,
                        capture_output=True, timeout=60)
     return r.stdout if r.returncode == 0 else None
 
@@ -62,7 +62,7 @@ def cc_status(ledger_path: Path, data: bytes | None) -> dict:
 
 
 def _fold_cc(led, ledger_path: Path, data: bytes, stamp: str) -> int:
-    from ingest_sources import ingest as ingest_source  # noqa: PLC0415
+    from ingest_sources import ingest as ingest_source
 
     with tempfile.TemporaryDirectory() as tdir:
         reg = Path(tdir) / "committed_conclusions.jsonl"
@@ -105,20 +105,19 @@ def load_index(index_path: Path | None = None, *, from_worktree: bool = False, f
     `from_worktree=True` reads the local file (tests, Stage-1 pre-merge previews).
     """
     if index_path is not None:
-        return iio.read_index_bytes(index_path), f"file:{index_path}"
+        return iio.read_index_bytes(index_path, scope_anchors=True), f"file:{index_path}"
     if from_worktree:
-        return iio.read_index_bytes(repo / INDEX_REL), f"worktree:{repo / INDEX_REL}"
+        return iio.read_index_bytes(repo / INDEX_REL, scope_anchors=True), f"worktree:{repo / INDEX_REL}"
     note = "origin/main"
     if fetch:
         try:
-            r = subprocess.run(["git", "fetch", "-q", "origin"], cwd=repo, capture_output=True,
+            r = subprocess.run(["git", "fetch", "-q", "origin"], check=False, cwd=repo, capture_output=True,
                                text=True, timeout=FETCH_TIMEOUT)
             if r.returncode != 0:
                 note = "origin/main (fetch FAILED, using last-fetched ref)"
         except (subprocess.TimeoutExpired, OSError):
             note = "origin/main (fetch FAILED, using last-fetched ref)"
-    # Shards (research/intake_index/part-*.yaml) concatenate to the former monolithic bytes, so the
-    # sha256 freshness marker is unchanged by the INTAKE-INDEX-SHARD-1 layout switch.
+    # Anchor-free shards retain their original bytes for the SHA-256 freshness marker.
     return iio.read_index_bytes_at_ref(repo, "origin/main", INDEX_REL), note
 
 
@@ -152,7 +151,7 @@ def status(ledger_path: Path, index_path: Path | None = None, *, from_worktree: 
     return {**cc, "intake_fresh": intake_fresh,
         "ledger": str(ledger_path),
         "ledger_exists": exists,
-        "ledger_mtime": (datetime.fromtimestamp(ledger_path.stat().st_mtime, timezone.utc)
+        "ledger_mtime": (datetime.fromtimestamp(ledger_path.stat().st_mtime, UTC)
                          .strftime("%Y-%m-%dT%H:%M:%SZ") if exists else None),
         "index": note,
         "index_sha256": sha,
@@ -168,7 +167,7 @@ def status(ledger_path: Path, index_path: Path | None = None, *, from_worktree: 
 def sync(ledger_path: Path, index_path: Path | None = None, *, as_of: str | None = None,
          force: bool = False, from_worktree: bool = False, fetch: bool = True) -> dict:
     """Fold the current (origin/main by default) intake index into the ledger if not yet folded."""
-    from adapters.research_intake import ingest_intake_index  # noqa: PLC0415
+    from adapters.research_intake import ingest_intake_index
 
     ledger_path = Path(ledger_path)
     loaded = _load_all(index_path, from_worktree=from_worktree, fetch=fetch)
@@ -184,7 +183,7 @@ def sync(ledger_path: Path, index_path: Path | None = None, *, as_of: str | None
         st = status(ledger_path, _loaded=loaded)  # another writer may have synced while we waited
         if st["fresh"] and not force:
             return {**st, "action": "skipped-fresh-after-wait", "frames_emitted": 0}
-        stamp = as_of or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        stamp = as_of or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
         if force or not st["intake_fresh"]:
             with tempfile.NamedTemporaryFile("wb", suffix=".yaml", delete=False) as tf:
                 tf.write(data)

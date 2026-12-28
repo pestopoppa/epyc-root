@@ -16,7 +16,7 @@ shards:
   entries: 500
   first_id: intake-502
   last_id: intake-1004
-  bytes: 3646260
+  bytes: 3646388
 - file: part-1001-1500.yaml
   first_ordinal: 1001
   entries: 500
@@ -64,4 +64,4 @@ shards:
   entries: 382
   first_id: intake-4505
   last_id: intake-4886
-  bytes: 8121170
+  bytes: 8121227

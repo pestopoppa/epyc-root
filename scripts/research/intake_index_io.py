@@ -44,6 +44,11 @@ MONOLITHIC = "monolithic"
 SHARDED = "sharded"
 
 
+class NoAliasSafeDumper(yaml.SafeDumper):
+    def ignore_aliases(self, data: Any) -> bool:
+        return True
+
+
 # ----------------------------------------------------------------------------------------------
 # Location
 # ----------------------------------------------------------------------------------------------
@@ -104,8 +109,52 @@ def read_index_text(path: str | os.PathLike | None = None) -> str:
     return "".join(f.read_text(encoding="utf-8") for f in index_files(path))
 
 
-def read_index_bytes(path: str | os.PathLike | None = None) -> bytes:
-    return b"".join(f.read_bytes() for f in index_files(path))
+def _yaml_references(text: str) -> Iterator[yaml.AnchorToken | yaml.AliasToken]:
+    if "&" in text or "*" in text:
+        for token in yaml.scan(text, Loader=_LOADER):
+            if isinstance(token, (yaml.AnchorToken, yaml.AliasToken)):
+                yield token
+
+
+def _join_shard_bytes(parts: list[bytes]) -> bytes:
+    """Scope legacy anchors only when their names collide across shards."""
+    seen = set()
+    collision = False
+    references = {}
+    for ordinal, data in enumerate(parts):
+        if b"&" not in data and b"*" not in data:
+            continue
+        tokens = list(_yaml_references(data.decode("utf-8")))
+        if tokens:
+            references[ordinal] = tokens
+            names = {token.value for token in tokens if isinstance(token, yaml.AnchorToken)}
+            collision |= bool(seen & names)
+            seen.update(names)
+    if not collision:
+        return b"".join(parts)
+
+    for ordinal, tokens in references.items():
+        text = parts[ordinal].decode("utf-8")
+        # Scanner marks are character offsets. Insert the prefix after the token's & or *,
+        # leaving comments, quoted values and block scalars intact.
+        segments = []
+        at = 0
+        for token in tokens:
+            name_start = token.start_mark.index + 1
+            segments.extend((text[at:name_start], f"shard{ordinal}_"))
+            at = name_start
+        segments.append(text[at:])
+        parts[ordinal] = "".join(segments).encode("utf-8")
+    return b"".join(parts)
+
+
+def read_index_bytes(path: str | os.PathLike | None = None, *, scope_anchors: bool = False) -> bytes:
+    """Read the raw index bytes, optionally scoping legacy anchors for single-document parsing."""
+    kind, p = resolve_index_location(path)
+    if kind == MONOLITHIC:
+        return p.read_bytes()
+    parts = [f.read_bytes() for f in shard_files(p)]
+    return _join_shard_bytes(parts) if scope_anchors else b"".join(parts)
 
 
 def _load_file(f: Path, loader: Any = None) -> Any:
@@ -203,6 +252,12 @@ def _write_atomic(path: Path, text: str) -> None:
     os.replace(tmp, path)
 
 
+def _reject_yaml_references(text: str) -> None:
+    token = next(_yaml_references(text), None)
+    if token is not None:
+        raise ValueError(f"YAML anchors and aliases are forbidden in intake writes (line {token.start_mark.line + 1})")
+
+
 def _plan_shards(chunks: list[str], chunk_size: int, soft_bytes: int) -> list[list[str]]:
     groups: list[list[str]] = []
     cur: list[str] = []
@@ -221,6 +276,7 @@ def _plan_shards(chunks: list[str], chunk_size: int, soft_bytes: int) -> list[li
 
 def _write_shards(dst: Path, preamble: str, chunks: list[str], chunk_size: int,
                   soft_bytes: int = SOFT_SHARD_BYTES) -> list[Path]:
+    _reject_yaml_references(preamble + "".join(chunks))
     dst.mkdir(parents=True, exist_ok=True)
     for old in shard_files(dst):
         old.unlink()
@@ -262,7 +318,7 @@ def write_manifest(directory: Path, *, chunk_size: int | None = None) -> Path:
                    "reproduces the former research/intake_index.yaml byte-for-byte. Read/write via "
                    "scripts/research/intake_index_io.py.",
            "shards": shards}
-    _write_atomic(mpath, yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=100))
+    _write_atomic(mpath, yaml.dump(doc, Dumper=NoAliasSafeDumper, sort_keys=False, allow_unicode=True, width=100))
     return mpath
 
 
@@ -292,6 +348,7 @@ def write_index_text(path: str | os.PathLike | None, text: str) -> list[Path]:
     Sharded: the existing shard boundaries are kept when the entry count per shard still lines up;
     otherwise the directory is re-sharded with the manifest's chunk size.
     """
+    _reject_yaml_references(text)
     kind, p = resolve_index_location(path)
     if kind == MONOLITHIC:
         _write_atomic(p, text)
@@ -356,6 +413,7 @@ def append_entries_text(path: str | os.PathLike | None, yaml_text: str) -> list[
     """
     if not yaml_text.strip():
         return []
+    _reject_yaml_references(yaml_text)
     pre, chunks = split_entry_chunks(yaml_text)
     if pre.strip() and not pre.lstrip().startswith("#"):
         raise ValueError("append_entries_text expects top-level `- id:` list items")
@@ -366,6 +424,7 @@ def append_entries_text(path: str | os.PathLike | None, yaml_text: str) -> list[
     kind, p = resolve_index_location(path)
     if kind == MONOLITHIC:
         cur = p.read_text(encoding="utf-8")
+        _reject_yaml_references(cur)
         sep = "" if not cur or cur.endswith("\n") else "\n"
         _write_atomic(p, cur + sep + "".join(chunks) + ("" if chunks[-1].endswith("\n") else "\n"))
         return [p]
@@ -375,6 +434,7 @@ def append_entries_text(path: str | os.PathLike | None, yaml_text: str) -> list[
     if files:
         last = files[-1]
         cur_text = last.read_text(encoding="utf-8")
+        _reject_yaml_references(cur_text)
         cur_n = len(split_entry_chunks(cur_text)[1])
         first_ord = int(_PART_RE.match(last.name).group(1))
     else:
@@ -427,6 +487,7 @@ def update_entry_anchor_marks(path: str | os.PathLike | None, findings: list[dic
         if len(hits) == 1:
             targets.setdefault(hits[0][0], []).append((hits[0][1], fd["anchor_mark"]))
     n = 0
+    changed = {}
     for f, tg in targets.items():
         lines = split[f]
         for at, mark in sorted(tg, key=lambda x: x[0], reverse=True):
@@ -449,7 +510,10 @@ def update_entry_anchor_marks(path: str | os.PathLike | None, findings: list[dic
             n += 1
         new = "\n".join(lines)
         if new != texts[f]:
-            _write_atomic(f, new)
+            _reject_yaml_references(new)
+            changed[f] = new
+    for f, body in changed.items():
+        _write_atomic(f, body)
     if targets and len(files) > 1:
         write_manifest(files[0].parent)
     return n
@@ -461,8 +525,10 @@ def update_entry_anchor_marks(path: str | os.PathLike | None, findings: list[dic
 
 def read_index_bytes_at_ref(repo: str | os.PathLike, ref: str = "origin/main",
                             rel: str = "research/intake_index.yaml", timeout: int = 60) -> bytes:
-    """Index bytes as of a git ref: the shard dir (``rel`` minus ``.yaml``) concatenated in order,
-    else the monolithic ``rel`` file. Identical bytes either way, so content digests are stable."""
+    """Read the index at a git ref, scoping legacy anchors before concatenating shards.
+
+    Without cross-shard anchor collisions, the original bytes are preserved for content digests.
+    """
     import subprocess
 
     shard_rel = rel.removesuffix(".yaml")
@@ -478,7 +544,7 @@ def read_index_bytes_at_ref(repo: str | os.PathLike, ref: str = "origin/main",
             if s.returncode != 0:
                 raise RuntimeError(f"cannot read {ref}:{shard_rel}/{n}: {s.stderr.decode()[:200]}")
             out.append(s.stdout)
-        return b"".join(out)
+        return _join_shard_bytes(out)
     s = subprocess.run(["git", "show", f"{ref}:{rel}"], check=False, cwd=repo, capture_output=True, timeout=timeout)
     if s.returncode != 0:
         raise RuntimeError(f"cannot read {ref}:{rel} or {ref}:{shard_rel}/: {s.stderr.decode()[:200]}")

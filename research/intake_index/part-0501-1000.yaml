@@ -14468,9 +14468,7 @@
   notes: 'User-provided research-intake batch 2026-06-19 (25 URLs + 1 Phase-3 expansion). Phase 4 handoff writes intentionally SKIPPED per operator instruction (''don''t write handoffs without my permission''); proposed handoff updates are captured in recommended_actions as operator-review candidates. Sibling: intake-711 (the OKF reference repo).'
   discovered_via: input
   ingested_date: '2026-06-19'
-  handoffs_updated: &id001
-  - wiki/SCHEMA.md
-  - .claude/skills/research-intake/references/intake-schema.md
+  handoffs_updated: [wiki/SCHEMA.md, .claude/skills/research-intake/references/intake-schema.md]
   handoffs_created: []
 - id: intake-711
   arxiv_id: null
@@ -14520,7 +14518,7 @@
   notes: 'User-provided research-intake batch 2026-06-19 (25 URLs + 1 Phase-3 expansion). Phase 4 handoff writes intentionally SKIPPED per operator instruction (''don''t write handoffs without my permission''); proposed handoff updates are captured in recommended_actions as operator-review candidates. Sibling: intake-710 (the OKF announcement blog).'
   discovered_via: input
   ingested_date: '2026-06-19'
-  handoffs_updated: *id001
+  handoffs_updated: [wiki/SCHEMA.md, .claude/skills/research-intake/references/intake-schema.md]
   handoffs_created: []
 - id: intake-712
   arxiv_id: null
@@ -14572,9 +14570,7 @@
   notes: 'User-provided research-intake batch 2026-06-19 (25 URLs + 1 Phase-3 expansion). Phase 4 handoff writes intentionally SKIPPED per operator instruction (''don''t write handoffs without my permission''); proposed handoff updates are captured in recommended_actions as operator-review candidates. Sibling: intake-714 (the fusion server-tool docs).'
   discovered_via: input
   ingested_date: '2026-06-19'
-  handoffs_updated: &id002
-  - research/deep-dives/optillm-test-time-techniques.md
-  - routing-and-optimization-index.md
+  handoffs_updated: [research/deep-dives/optillm-test-time-techniques.md, routing-and-optimization-index.md]
   handoffs_created: []
 - id: intake-713
   arxiv_id: '2602.11685'
@@ -14689,7 +14685,7 @@
   notes: 'User-provided research-intake batch 2026-06-19 (25 URLs + 1 Phase-3 expansion). Phase 4 handoff writes intentionally SKIPPED per operator instruction (''don''t write handoffs without my permission''); proposed handoff updates are captured in recommended_actions as operator-review candidates. Sibling: intake-712 (the fusion product page).'
   discovered_via: input
   ingested_date: '2026-06-19'
-  handoffs_updated: *id002
+  handoffs_updated: [research/deep-dives/optillm-test-time-techniques.md, routing-and-optimization-index.md]
   handoffs_created: []
 - id: intake-715
   arxiv_id: '2605.22721'

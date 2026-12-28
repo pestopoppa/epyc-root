@@ -126953,13 +126953,11 @@
   reported_results: []
   cross_references:
     chapters: []
-    handoffs: &id001
-    - handoffs/active/reviewer-control-plane.md
-    - handoffs/active/routing-program.md
+    handoffs: [handoffs/active/reviewer-control-plane.md, handoffs/active/routing-program.md]
     experiments: []
     intake_entries:
     - intake-4499
-  handoffs_updated: *id001
+  handoffs_updated: [handoffs/active/reviewer-control-plane.md, handoffs/active/routing-program.md]
   handoffs_created: []
   notes: 'Read 100% of text/intake-4886.txt (14939/14939 chars, chunk sha256 d400a966b9891b8e, receipt receipts/k0_innoloop_reads.json;
     byte-identical to manifest inline_text). An earlier scratch .jsonl receipt named manifest.json because that --read-batch
