@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T16:01:32Z",
-  "head_sha": "ef22d1c0e22972b53485002dc9ee7324a65f9876",
+  "generated_at": "2026-12-28T16:04:32Z",
+  "head_sha": "36af02cd54ebe0358c19da0402ac245362ab1383",
   "inflow_summary": {
     "churn_48h": 165,
-    "churn_7d": 567,
+    "churn_7d": 568,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
@@ -208,11 +208,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 432,
+      "ticked": 433,
       "transferred_folded": 0
     },
     "closed_48h": 139,
-    "closed_7d": 432,
+    "closed_7d": 433,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 43,
@@ -697,22 +697,22 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 22,
+        "churn_48h": 11,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 18,
+        "closed_48h": 9,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -720,6 +720,15 @@
         "open_followup_backed": 10,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "36af02cd54ebe0358c19da0402ac245362ab1383",
+            "text": "UTM-V6 \u2014 Run a complete memory evaluation matrix with a mandatory no-memory control. _(2026-12-2\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -781,15 +790,6 @@
             "kind": "ticked",
             "sha": "7472efca33bc2dae01d62a5f97ba0dcf20c5ddb0",
             "text": "[inference] Follow-up to `V141-JEPA-SWM-RETRIEVAL-WIRE-1` (`epyc-orchestrator@a1500e2d0`, `EIR@f\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "f979f8b476bcf960c16c00b29034b0ff2d81f993",
-            "text": "D-RI-CONTAIN \u2014 Add a killable, resource-limited CPython execution lane behind the existing REPL \u2026",
             "window_48h": true
           }
         ],
@@ -4298,12 +4298,12 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 17,
+        "churn_48h": 16,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 16,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4312,7 +4312,7 @@
           "ticked": 34,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
+        "closed_48h": 15,
         "closed_7d": 34,
         "followup_48h": 2,
         "followup_7d": 6,
