@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 113
+      "open": 112
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -3990,33 +3990,51 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 249,
-      "closed_in_file": 64,
+      "closed": 250,
+      "closed_in_file": 65,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 34,
+        "churn_48h": 15,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 30,
+          "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 30,
+        "closed_48h": 14,
+        "closed_7d": 32,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 16,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "ba5641353a42beb8fe0b417fc12f6309cd3f346a",
+            "text": "TD-1d.4 \u2014 to clear the bar honestly, handle the 8 multi-token choice questions natively [inferen\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "ba5641353a42beb8fe0b417fc12f6309cd3f346a",
+            "text": "TD-13 \u2014 Contamination between the operation head and its conditional heads. [inference] Before T\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4069,24 +4087,6 @@
             "kind": "ticked",
             "sha": "650ce3c4c09b45f5dc6e1b2987b742edab7efbc0",
             "text": "TD-29.M0a \u2014 Report prefill tokens on the /completion lane. [inference] (filed 2026-10-01) Popula\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "650ce3c4c09b45f5dc6e1b2987b742edab7efbc0",
-            "text": "TD-29.M3 \u2014 Trim the JSON-mode output. [inference] In shadow mode emit no confidence fields, and \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "632c7b38e56c667cf27e79b0cb59df206166ecf0",
-            "text": "RI-24 \u2014 cut the route stage cost (197 ms p50 / 529 ms p95 on live /chat, RI-16). [inference] (fi\u2026",
             "window_48h": true
           }
         ],
@@ -4199,7 +4199,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 25,
+      "open": 24,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

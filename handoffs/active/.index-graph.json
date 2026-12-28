@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T14:27:34Z",
-  "head_sha": "45617e71941d02cc6961ceeda2f0eb17052fb311",
+  "generated_at": "2026-12-28T14:30:21Z",
+  "head_sha": "ba5641353a42beb8fe0b417fc12f6309cd3f346a",
   "inflow_summary": {
-    "churn_48h": 159,
-    "churn_7d": 554,
+    "churn_48h": 161,
+    "churn_7d": 556,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 133,
+      "ticked": 135,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 419,
+      "ticked": 421,
       "transferred_folded": 0
     },
-    "closed_48h": 133,
-    "closed_7d": 419,
+    "closed_48h": 135,
+    "closed_7d": 421,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 62,
@@ -4317,44 +4317,62 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 249,
-      "closed_in_file": 64,
-      "dispatchable": 25,
+      "closed": 250,
+      "closed_in_file": 65,
+      "dispatchable": 24,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 8,
-        "operator_gated": 11
+        "operator_gated": 10
       },
       "guarded": 0,
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 34,
+        "churn_48h": 15,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 30,
+          "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 30,
+        "closed_48h": 14,
+        "closed_7d": 32,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 16,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "ba5641353a42beb8fe0b417fc12f6309cd3f346a",
+            "text": "TD-1d.4 \u2014 to clear the bar honestly, handle the 8 multi-token choice questions natively [inferen\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "ba5641353a42beb8fe0b417fc12f6309cd3f346a",
+            "text": "TD-13 \u2014 Contamination between the operation head and its conditional heads. [inference] Before T\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4407,24 +4425,6 @@
             "kind": "ticked",
             "sha": "650ce3c4c09b45f5dc6e1b2987b742edab7efbc0",
             "text": "TD-29.M0a \u2014 Report prefill tokens on the /completion lane. [inference] (filed 2026-10-01) Popula\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "650ce3c4c09b45f5dc6e1b2987b742edab7efbc0",
-            "text": "TD-29.M3 \u2014 Trim the JSON-mode output. [inference] In shadow mode emit no confidence fields, and \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "632c7b38e56c667cf27e79b0cb59df206166ecf0",
-            "text": "RI-24 \u2014 cut the route stage cost (197 ms p50 / 529 ms p95 on live /chat, RI-16). [inference] (fi\u2026",
             "window_48h": true
           }
         ],
@@ -4538,7 +4538,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 25,
+      "open": 24,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
