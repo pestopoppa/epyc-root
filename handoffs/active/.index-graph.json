@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T22:06:52Z",
-  "head_sha": "d4428bc0ac9995033d316891932219a1904cf5dc",
+  "generated_at": "2026-12-28T22:19:31Z",
+  "head_sha": "a3ae031976444415857819736e5d0b88ac0b269e",
   "inflow_summary": {
-    "churn_48h": 188,
-    "churn_7d": 589,
+    "churn_48h": 189,
+    "churn_7d": 590,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 161,
+      "ticked": 162,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 131,
-      "ticked": 458,
+      "ticked": 459,
       "transferred_folded": 0
     },
-    "closed_48h": 161,
-    "closed_7d": 458,
+    "closed_48h": 162,
+    "closed_7d": 459,
     "followup_48h": 5,
     "followup_7d": 94,
     "intake_48h": 35,
@@ -473,15 +473,15 @@
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 96,
-      "closed_in_file": 21,
-      "dispatchable": 15,
+      "closed": 97,
+      "closed_in_file": 22,
+      "dispatchable": 14,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 7,
+        "inference_gated": 6,
         "operator_gated": 6
       },
       "guarded": 0,
@@ -508,7 +508,7 @@
         "followup_7d": 7,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 12,
+        "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -658,7 +658,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-DTAP-2-CRM-PAIR (TU-MH-1 & TU-LED-1 closed)",
-      "open": 15,
+      "open": 14,
       "priority": 0.4286,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): CJ-3d. Wire a representative sample [inference] \u2014 note that the orchestrator's production ",
@@ -3745,22 +3745,22 @@
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 11,
+        "churn_48h": 8,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 10,
+        "closed_48h": 8,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3768,6 +3768,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "a3ae031976444415857819736e5d0b88ac0b269e",
+            "text": "HG-9 \u2014 Detect/repair split topology (operator idea 2026-09-17) [inference]: small models REVIEW \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3830,15 +3839,6 @@
             "sha": "0bb9cb1cb0f0e059435fefc66a8b41ae623ee78f",
             "text": "[non-inference] Harden `epyc-orchestrator@0d86f4409` `src/proactive_delegation/policy_reducer.py\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
-            "text": "HG-4 \u2014 Escalation-precision human-audit protocol [non-inference]: sampling rate + operator caden\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
