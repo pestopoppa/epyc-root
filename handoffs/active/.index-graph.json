@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T13:36:15Z",
-  "head_sha": "10789a8dc1beb765b03e7bcd48a3a3559bde36ed",
+  "generated_at": "2026-12-28T13:38:08Z",
+  "head_sha": "d7e885ccea7d6c418f1dd800f07e81c869ceb8c5",
   "inflow_summary": {
-    "churn_48h": 109,
-    "churn_7d": 504,
+    "churn_48h": 110,
+    "churn_7d": 505,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 106,
+      "ticked": 107,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 392,
+      "ticked": 393,
       "transferred_folded": 0
     },
-    "closed_48h": 106,
-    "closed_7d": 392,
+    "closed_48h": 107,
+    "closed_7d": 393,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 62,
@@ -4125,22 +4125,22 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 11,
+        "churn_48h": 2,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 6,
+        "closed_48h": 2,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 1,
@@ -4148,6 +4148,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d7e885ccea7d6c418f1dd800f07e81c869ceb8c5",
+            "text": "CF-AKV-0 \u2014 Zero-inference screen: how much resident context old tool results hold (intake-2590#r\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4209,15 +4218,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "CF-AM-1 \u2014 Compare parallel small-model gist extraction with current folding and lossless raw",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "EVL-34 natural-delegation rerun (filed 2026-10-29, ws58 filer B): rerun with a model that actual\u2026",
             "window_48h": false
           }
         ],
