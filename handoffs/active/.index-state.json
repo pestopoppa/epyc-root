@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 107
+      "open": 106
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1950,22 +1950,22 @@
       "closed_in_file": 64,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 14,
+        "churn_48h": 2,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 10,
+        "closed_48h": 1,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -1973,6 +1973,15 @@
         "open_followup_backed": 10,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "ef22d1c0e22972b53485002dc9ee7324a65f9876",
+            "text": "EV-13b \u2014 run leg (INFERENCE \u2192 batch-manifest entry) [operator-decision]: source Augment-v1 145-b\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2034,15 +2043,6 @@
             "kind": "ticked",
             "sha": "5f573cea5c4f408dcc8b8b594b411c402286fa3d",
             "text": "[inference] Adopt Apache-2.0 Infini-AI-Lab/ServeLearnBench@57aa919 (intake-4454, intake-4457) vi\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "EV-35",
-            "kind": "ticked",
-            "sha": "3906602a8073ddc926a2a923dc7d583b6c1f68ac",
-            "text": "[inference] **2d. LCB contamination-window refresh.** The cached LCB snapshot spans 2023-05\u21922024\u2026",
             "window_48h": false
           }
         ],
@@ -2127,12 +2127,12 @@
       "closed_in_file": 137,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 18,
+        "churn_48h": 17,
         "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2141,7 +2141,7 @@
           "ticked": 40,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
+        "closed_48h": 14,
         "closed_7d": 40,
         "followup_48h": 1,
         "followup_7d": 8,
@@ -3056,16 +3056,16 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 186,
-      "closed_in_file": 47,
+      "closed": 187,
+      "closed_in_file": 48,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
+        "churn_48h": 10,
         "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3074,13 +3074,13 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
+        "closed_48h": 8,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 10,
-        "open_followup_backed": 11,
+        "open_followup_backed": 10,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -3230,8 +3230,8 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "needs_owner": 14,
-      "open": 13,
+      "needs_owner": 13,
+      "open": 12,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
