@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T06:16:42Z",
-  "head_sha": "845952e769171add388383024090774145d9ce33",
+  "generated_at": "2026-12-28T06:28:09Z",
+  "head_sha": "e897d88783501ae0a740bbdae10da09066591748",
   "inflow_summary": {
     "churn_48h": 67,
     "churn_7d": 466,
@@ -5105,16 +5105,16 @@
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 579,
-      "closed_in_file": 129,
-      "dispatchable": 13,
+      "closed": 580,
+      "closed_in_file": 130,
+      "dispatchable": 12,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
         "inference_gated": 4,
-        "operator_gated": 5
+        "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "kv-cache-program.md",
@@ -5140,7 +5140,7 @@
         "followup_7d": 4,
         "intake_48h": 2,
         "intake_7d": 3,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -5295,7 +5295,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 13,
+      "open": 12,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
