@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T18:54:17Z",
-  "head_sha": "0ea5ed332eb88856785ce510e04fa5d550ee74c5",
+  "generated_at": "2026-12-28T18:55:08Z",
+  "head_sha": "9e9564f70abfbdc44cc689d1e1be159dbb723aea",
   "inflow_summary": {
-    "churn_48h": 179,
-    "churn_7d": 584,
+    "churn_48h": 180,
+    "churn_7d": 585,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 151,
+      "ticked": 152,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 448,
+      "ticked": 449,
       "transferred_folded": 0
     },
-    "closed_48h": 151,
-    "closed_7d": 448,
+    "closed_48h": 152,
+    "closed_7d": 449,
     "followup_48h": 5,
     "followup_7d": 94,
     "intake_48h": 40,
@@ -227,15 +227,15 @@
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 198,
-      "closed_in_file": 64,
-      "dispatchable": 4,
+      "closed": 199,
+      "closed_in_file": 65,
+      "dispatchable": 3,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 4,
+        "inference_gated": 3,
         "operator_gated": 0
       },
       "guarded": 0,
@@ -263,7 +263,7 @@
         "intake_48h": 0,
         "intake_7d": 8,
         "open_followup_backed": 1,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -449,7 +449,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 4,
+      "open": 3,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -4118,22 +4118,22 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 16,
+        "churn_48h": 7,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 8,
+        "closed_48h": 4,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 1,
@@ -4141,6 +4141,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "9e9564f70abfbdc44cc689d1e1be159dbb723aea",
+            "text": "DCP-12 \u2014 DCP-6 power prerequisite. [inference] Before any DCP-6 rerun: \u22652 identical-arm reruns o\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4202,15 +4211,6 @@
             "kind": "ticked",
             "sha": "a819f95d6a02974738988ef727abc0547d838c97",
             "text": "RC-XLLM-PREFILL-1 \u2014 Execute the smallest released, bound native teacher/student endpoint-prefill\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "TOC-CMP-SMALL-JUDGE",
-            "kind": "ticked",
-            "sha": "568fd1281bc6c0e761227d26f15b461a86feb6f3",
-            "text": "[inference] Evaluate a 2-3B local judge against the main model as the TOC-CMP-3g post-fold gate \u2026",
             "window_48h": false
           }
         ],
