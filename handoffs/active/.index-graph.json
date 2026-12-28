@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T08:38:59Z",
-  "head_sha": "9c9bc2b5bef23303a67d7022d195b9f8cef8a267",
+  "generated_at": "2026-12-28T08:45:04Z",
+  "head_sha": "21c99d8ad74475414da83803b781812f7e1edfee",
   "inflow_summary": {
-    "churn_48h": 85,
-    "churn_7d": 484,
+    "churn_48h": 86,
+    "churn_7d": 485,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 83,
+      "ticked": 84,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 373,
+      "ticked": 374,
       "transferred_folded": 0
     },
-    "closed_48h": 83,
-    "closed_7d": 373,
+    "closed_48h": 84,
+    "closed_7d": 374,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 62,
@@ -473,15 +473,15 @@
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 87,
-      "closed_in_file": 12,
-      "dispatchable": 24,
+      "closed": 88,
+      "closed_in_file": 13,
+      "dispatchable": 23,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
-        "inference_gated": 14,
+        "inference_gated": 13,
         "operator_gated": 7
       },
       "guarded": 0,
@@ -508,7 +508,7 @@
         "followup_7d": 7,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 20,
+        "open_followup_backed": 19,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -658,7 +658,7 @@
       },
       "last_advanced": "2026-12-24",
       "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-DTAP-2-CRM-PAIR (TU-MH-1 & TU-LED-1 closed)",
-      "open": 24,
+      "open": 23,
       "priority": 0.4286,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): CJ-3d. Wire a representative sample [inference] \u2014 note that the orchestrator's production ",
@@ -682,15 +682,15 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 182,
-      "closed_in_file": 43,
-      "dispatchable": 17,
+      "closed": 183,
+      "closed_in_file": 44,
+      "dispatchable": 16,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 6,
+        "inference_gated": 5,
         "operator_gated": 10
       },
       "guarded": 0,
@@ -717,7 +717,7 @@
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 10,
-        "open_followup_backed": 14,
+        "open_followup_backed": 13,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -868,7 +868,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 18,
+      "open": 17,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -2289,18 +2289,18 @@
       "track": "cpu decode roofline program"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 3,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 244,
-      "closed_in_file": 132,
-      "dispatchable": 4,
+      "closed": 245,
+      "closed_in_file": 133,
+      "dispatchable": 3,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 1,
         "operator_gated": 1
@@ -2330,7 +2330,7 @@
         "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 1,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -2459,7 +2459,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 4,
+      "open": 3,
       "priority": 0.75,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): DS41-W8b \u2014 in-place / mmap-friendly MXFP4 CPU repack (non-AK engineering). The repack copi",
@@ -5413,22 +5413,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 36,
+        "churn_48h": 9,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 32,
+        "closed_48h": 9,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 5,
@@ -5436,6 +5436,15 @@
         "open_followup_backed": 42,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "21c99d8ad74475414da83803b781812f7e1edfee",
+            "text": "HS-TD-1 \u2014 Pre-dispatch classification (risk/intent over a closed set). [inference] One typed dec\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5497,15 +5506,6 @@
             "kind": "ticked",
             "sha": "7fdfdffaf8749efa0b95ac64283062afe3031ef4",
             "text": "[non-inference] Implement Layers 3-4 runtime containment in `epyc-orchestrator`: harden `src/sec\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "UFH-LINUX-CUA-SANDBOX-HARNESS-1",
-            "kind": "ticked",
-            "sha": "154d070889676d4f129cb7e2be33d9648ca61717",
-            "text": "[non-inference] Build unified Linux CUA & T3/UFH harness adapter combining accessibility-first A\u2026",
             "window_48h": true
           }
         ],
