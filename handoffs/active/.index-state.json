@@ -2697,7 +2697,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 19,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2707,11 +2707,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "closed_48h": 9,
-        "closed_7d": 14,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 3,
@@ -2900,7 +2900,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 24,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2910,15 +2910,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 21,
+          "ticked": 20,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 21,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
-        "intake_7d": 6,
+        "intake_7d": 5,
         "open_followup_backed": 13,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -4212,7 +4212,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 27,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4222,15 +4222,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 27,
+          "ticked": 26,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 27,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
-        "intake_7d": 9,
+        "intake_7d": 7,
         "open_followup_backed": 0,
         "open_intake_backed": 0,
         "recent_churns": [
