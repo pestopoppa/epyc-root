@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-28",
-      "open": 33
+      "open": 32
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -677,8 +677,8 @@
     "benchmark-suites.md": {
       "archived_closed": 75,
       "blocked": 0,
-      "closed": 93,
-      "closed_in_file": 18,
+      "closed": 94,
+      "closed_in_file": 19,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -701,7 +701,7 @@
         "followup_7d": 7,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 14,
+        "open_followup_backed": 13,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -850,8 +850,8 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "needs_owner": 18,
-      "open": 18,
+      "needs_owner": 17,
+      "open": 17,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1941,22 +1941,22 @@
       "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 16,
+        "churn_48h": 4,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 12,
+        "closed_48h": 3,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -1964,6 +1964,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "f7bf4eb985553f1fecb7b23527ac49441869aed8",
+            "text": "RCP-W2 \u2014 RD-12 paired shadow replay [inference] (feeds LB-1 + TM-8 + first review_ledger rows): \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2025,15 +2034,6 @@
             "kind": "ticked",
             "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
             "text": "EV-14b \u2014 Decide whether the measured band should BLOCK. [operator-decision] The only measured in\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "EVAL-IRT-2PL-LADDER-AND-DECOUPLING-1",
-            "kind": "ticked",
-            "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
-            "text": "[non-inference] Add an item-level 2PL IRT latent capability index with non-monotone and leave-on\u2026",
             "window_48h": false
           }
         ],

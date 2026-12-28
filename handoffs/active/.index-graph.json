@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T18:16:40Z",
-  "head_sha": "a2629354e414de0e544cddd2fdb71f09fdb3c7bb",
+  "generated_at": "2026-12-28T18:25:08Z",
+  "head_sha": "f7bf4eb985553f1fecb7b23527ac49441869aed8",
   "inflow_summary": {
-    "churn_48h": 169,
-    "churn_7d": 574,
+    "churn_48h": 170,
+    "churn_7d": 575,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 141,
+      "ticked": 142,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 438,
+      "ticked": 439,
       "transferred_folded": 0
     },
-    "closed_48h": 141,
-    "closed_7d": 438,
+    "closed_48h": 142,
+    "closed_7d": 439,
     "followup_48h": 3,
     "followup_7d": 92,
     "intake_48h": 40,
@@ -473,16 +473,16 @@
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 93,
-      "closed_in_file": 18,
-      "dispatchable": 18,
+      "closed": 94,
+      "closed_in_file": 19,
+      "dispatchable": 17,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 9,
-        "operator_gated": 7
+        "operator_gated": 6
       },
       "guarded": 0,
       "handoff": "benchmark-suites.md",
@@ -508,7 +508,7 @@
         "followup_7d": 7,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 14,
+        "open_followup_backed": 13,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -658,7 +658,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-DTAP-2-CRM-PAIR (TU-MH-1 & TU-LED-1 closed)",
-      "open": 18,
+      "open": 17,
       "priority": 0.4286,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): CJ-3d. Wire a representative sample [inference] \u2014 note that the orchestrator's production ",
@@ -907,22 +907,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 16,
+        "churn_48h": 4,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 12,
+        "closed_48h": 3,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -930,6 +930,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "f7bf4eb985553f1fecb7b23527ac49441869aed8",
+            "text": "RCP-W2 \u2014 RD-12 paired shadow replay [inference] (feeds LB-1 + TM-8 + first review_ledger rows): \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -991,15 +1000,6 @@
             "kind": "ticked",
             "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
             "text": "EV-14b \u2014 Decide whether the measured band should BLOCK. [operator-decision] The only measured in\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "EVAL-IRT-2PL-LADDER-AND-DECOUPLING-1",
-            "kind": "ticked",
-            "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
-            "text": "[non-inference] Add an item-level 2PL IRT latent capability index with non-monotone and leave-on\u2026",
             "window_48h": false
           }
         ],
