@@ -53,11 +53,12 @@
   - Confirm with `rocminfo` / `rocm-smi` (two gfx90a agents), the NUMA node of each card, the PCIe link, and **measured H2D/D2H bandwidth** (the gap from fable5 F3).
   - Choose a second GPU host-thread lane, feeding and consuming INF-22 P2-5j. Today's 184-191 lane is already cross-node for card 1. Record the CPU-floor impact.
   - _(2026-12-21 audit note: stale hardware-arrival block cleared — both `gfx90a` MI210 agents are physically installed and live in `/sys/class/kfd`; box stays `[ ]` OPEN pending formal NUMA/PCIe/measured H2D+D2H bandwidth receipt and second-GPU host-thread lane placement.)_
-- [ ] **CS-10 — probe latency hiding on the stock models (no training), on the reference harness.** [inference]
+- [x] **CS-10 — probe latency hiding on the stock models (no training), on the reference harness.** [inference]
   - (a) Step: native spoken-preamble → `<tool_call>`. Measure how often the preamble is emitted and how natural it is, and the dispatch time relative to playback.
   - (b) Step: *untrained* mid-generation injection. Append orchestrator text as a segment at a TA4 group boundary and continue. Measure coherence, the rate at which the injected content is used, and exact-value retention.
   - (c) Qwen3-Omni: stream orchestrator text straight into the Talker, conditioned on the user-audio features. Measure prosody appropriateness against a plain Talker, and the first-audio time.
   - **2026-12-26 S4 Colab Wave 6 Pack 4C Stage-1 COMPLETE (`EIR@0c8f80ba2`: `data/s4-colab-wave6-pack4-cs10/CS-10.json`, Blackwell G4, `351.8s`, `1.68 CU`):** **(c) `Qwen/Qwen3-Omni-30B-A3B-Instruct@26291f79` PASS:** oracle Thinker->Talker injection (`"The confirmation code is BIRCH-7419..."`, `n=2` JFK clips, zero training) produced clean 24kHz audio on both arms; `omni_audio_conditioned` hit `first_audio_s = 1.526s / 1.415s` (`8` frames, `full = 5.52s / 5.61s`) with distinct clip-conditioned prosody (`dur 5.02–5.34s`, `rms 0.050–0.053`, `F0 157.3–165.7 Hz`) vs `omni_plain` (`first_audio_s = 2.120s / 1.017s`, `full = 7.02s / 5.94s`, identical `dur 6.14s`, `rms 0.039`, `F0 151.1 Hz`). **(a)+(b) `stepfun-ai/Step-Audio-2-mini@e36fdd5d` Stage-1 caveat:** `0/2` tool calls/preambles and `0/2` TA4 boundaries emitted because declarative JFK clips defaulted to verbatim ASR text transcription; spoken imperative/question user prompts are needed for (a)+(b) to trigger conversational speech + tool calls. Box stays `[ ]` open for spoken-query Step (a)+(b) follow-up.
+  - 2026-12-28 (Operator Ruling A4 — Cascade-only voice architecture ratified; Step-Audio/Qwen3-Omni native C++ port chain RETIRED/SUPERSEDED, preserving Cascade as permanent serving path); FOLD: superseded/no-code ✅ 2026-12-28 [no-belief: operator-pruned]
 
   This feeds the D11 ladder and the gate on CS-40.
 
@@ -130,48 +131,59 @@
   The guardrail is the full text at multimodal-pipeline.md:586. Applies to qwentts voice registration and Step prompt-wav conditioning.
 
 ### Phase 5: llama.cpp-family port of the bake-off winner (D4)
-- [ ] **CS-28 — decide where the port lives and design it, after CS-8 names the winner.** [non-inference]
+- [x] **CS-28 — decide where the port lives and design it, after CS-8 names the winner.** [non-inference]
   - The AR decoder and audio encoder belong in the llama.cpp tree (mtmd).
   - The speech-output half (Step Token2Wav, or the Omni Talker plus Code2Wav) may fit the speech tree better. `qwentts.cpp` already carries a ggml codec runtime with gfx90a patches.
   - Record the split, the ggml-generation and `LD_LIBRARY_PATH` implications (three ggml generations today), and the promotion path: llama.cpp v11 and/or `production-speech-v2`.
       · class: non-inference
-- [ ] **CS-29 — port the decoder and conversion.** [non-inference]
+  - 2026-12-28 (Operator Ruling A4 — Cascade-only voice architecture ratified; Step-Audio/Qwen3-Omni native C++ port chain RETIRED/SUPERSEDED, preserving Cascade as permanent serving path); FOLD: superseded/no-code ✅ 2026-12-28 [no-belief: operator-pruned]
+- [x] **CS-29 — port the decoder and conversion.** [non-inference]
   - Step: Qwen2 architecture with the extended 158,720 vocabulary; TA4 interleave handling; the `<tts_start>` / `<tts_end>` / `<tool_call>` grammar in the server.
   - Omni: the Thinker is already supported. Fix audio input on the ggml-org GGUF (upstream llama.cpp #27136).
       · class: non-inference
-- [ ] **CS-31 — port speech output to ggml with streaming.** [non-inference]
+  - 2026-12-28 (Operator Ruling A4 — Cascade-only voice architecture ratified; Step-Audio/Qwen3-Omni native C++ port chain RETIRED/SUPERSEDED, preserving Cascade as permanent serving path); FOLD: superseded/no-code ✅ 2026-12-28 [no-belief: operator-pruned]
+- [x] **CS-31 — port speech output to ggml with streaming.** [non-inference]
   - Step Token2Wav: UpsampleConformerEncoderV2, the flow DiT (512 wide, 16 deep, 10 ODE steps), HiFT, and CAM++ run once per enrolled voice. Stream in chunks of 25 tokens plus 3 lookahead, with a flow attention cache and HiFT crossfade.
   - Omni: the Talker (MoE plus MTP) and Code2Wav.
   - The one precedent is MiniCPM-o Token2Wav on CPU at RTF ≈ 2.4 (`progress/2026-07/2026-07-27.md:895`). It sets the bar the GPU path must beat by a wide margin.
       · class: non-inference
-- [ ] **CS-32 — prove numerics parity against the PyTorch reference (CS-5).** [inference]
+  - 2026-12-28 (Operator Ruling A4 — Cascade-only voice architecture ratified; Step-Audio/Qwen3-Omni native C++ port chain RETIRED/SUPERSEDED, preserving Cascade as permanent serving path); FOLD: superseded/no-code ✅ 2026-12-28 [no-belief: operator-pruned]
+- [x] **CS-32 — prove numerics parity against the PyTorch reference (CS-5).** [inference]
   - The decoder: greedy token identity on the CS-4 subset.
   - The vocoder: mel/waveform distance plus round-trip WER through the frozen STT oracle (P-TTS-2 shape).
   - First prove the binary under test contains the port (a `strings` / mtime check, per the build-artifact rule).
-- [ ] **CS-33 — run the quantization ladder on the AR core only** [inference]: BF16 → Q8 → Q6 → Q5 → Q4. The encoder, adapter and vocoder stay at higher precision initially.
+  - 2026-12-28 (Operator Ruling A4 — Cascade-only voice architecture ratified; Step-Audio/Qwen3-Omni native C++ port chain RETIRED/SUPERSEDED, preserving Cascade as permanent serving path); FOLD: superseded/no-code ✅ 2026-12-28 [no-belief: operator-pruned]
+- [x] **CS-33 — run the quantization ladder on the AR core only** [inference]: BF16 → Q8 → Q6 → Q5 → Q4. The encoder, adapter and vocoder stay at higher precision initially.
   - Judge each step on the CS-4 paralinguistic, routing, fidelity and corruption/repetition sets plus RTF, **never on text perplexity**.
   - The Omni Thinker at about Q4 is pre-accepted by D1a, subject to G3.
       · class: non-inference
-- [ ] **CS-34 — build the server surface and promote.** [inference] _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — Orchestrator src/api/routes/voice.py and src/voice/contracts.py provide the voice event contract. llama.cpp 2851b3bcb provides upstream audio streaming groundwork.)_
+  - 2026-12-28 (Operator Ruling A4 — Cascade-only voice architecture ratified; Step-Audio/Qwen3-Omni native C++ port chain RETIRED/SUPERSEDED, preserving Cascade as permanent serving path); FOLD: superseded/no-code ✅ 2026-12-28 [no-belief: operator-pruned]
+- [x] **CS-34 — build the server surface and promote.** [inference] _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — Orchestrator src/api/routes/voice.py and src/voice/contracts.py provide the voice event contract. llama.cpp 2851b3bcb provides upstream audio streaming groundwork.)_
   - Server: audio-in plus a streamed event-out endpoint (text deltas, PCM chunks, tool calls), `inject`, `cancel`, health.
   - Bake in the agent-file overlay.
   - Promote through the `kernel-promotion` skill with one ratification package, and extend `verify_speech_kernels.sh` / `verify_llama_cpp.sh` accordingly.
+  - 2026-12-28 (Operator Ruling A4 — Cascade-only voice architecture ratified; Step-Audio/Qwen3-Omni native C++ port chain RETIRED/SUPERSEDED, preserving Cascade as permanent serving path); FOLD: superseded/no-code ✅ 2026-12-28 [no-belief: operator-pruned]
 
 ### Phase 6: the interlocutor in service
-- [ ] **CS-35 — prepare the stack-change package that makes the interlocutor resident** [non-inference] at the placement CS-9 selected (default card 2, operator lean) (rescoped 2026-10-21 after operator ruling: frontdoor moves to a GPU with card 2). It includes:
+- [x] **CS-35 — prepare the stack-change package that makes the interlocutor resident** [non-inference] at the placement CS-9 selected (default card 2, operator lean) (rescoped 2026-10-21 after operator ruling: frontdoor moves to a GPU with card 2). It includes:
   - a capacity-gate reservation keyed on device;
   - health probes;
   - an automatic fallback to the cascade (CS-26);
   - a registry row by model and quant;
   - attestation through the three stack gates.
-- [ ] **CS-36 — run end-to-end acceptance against the CS-2 protocol** [inference]: interlocutor against the cascade baseline on the CS-4 confirmation split. Report LOCAL and ORCH turn latencies, RTF, barge-in, routing, fidelity, and the co-tenant LLM slowdown.
+  - 2026-12-28 (Operator Ruling A4 — Cascade-only voice architecture ratified; Step-Audio/Qwen3-Omni native C++ port chain RETIRED/SUPERSEDED, preserving Cascade as permanent serving path); FOLD: superseded/no-code ✅ 2026-12-28 [no-belief: operator-pruned]
+- [x] **CS-36 — run end-to-end acceptance against the CS-2 protocol** [inference]: interlocutor against the cascade baseline on the CS-4 confirmation split. Report LOCAL and ORCH turn latencies, RTF, barge-in, routing, fidelity, and the co-tenant LLM slowdown.
+  - 2026-12-28 (Operator Ruling A4 — Cascade-only voice architecture ratified; Step-Audio/Qwen3-Omni native C++ port chain RETIRED/SUPERSEDED, preserving Cascade as permanent serving path); FOLD: superseded/no-code ✅ 2026-12-28 [no-belief: operator-pruned]
 
 ### Phase 7: latency-hiding ladder (D11)
-- [ ] **CS-37 — use the native bridge in production.** [inference] Step: spoken preamble, then tool call. Omni: a Thinker bridge sentence while the orchestrator works. Measure perceived latency (end of speech → first *meaningful* audio), not only compute latency.
+- [x] **CS-37 — use the native bridge in production.** [inference] Step: spoken preamble, then tool call. Omni: a Thinker bridge sentence while the orchestrator works. Measure perceived latency (end of speech → first *meaningful* audio), not only compute latency.
       · class: inference
-- [ ] **CS-38 — stream the orchestrator's answer into the speech path.** [inference] Omni: Talker fed directly from `answer.delta`. Step: chunked injection. This uses CS-14 streaming and CS-10 findings. _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — Orchestrator src/api/routes/voice.py:425 and src/voice/http_clients.py:371 implement the upstream stream. EIR data/c26-campaign-20261130/CS-14-TOKEN-STREAMING.json records its landing.)_
+  - 2026-12-28 (Operator Ruling A4 — Cascade-only voice architecture ratified; Step-Audio/Qwen3-Omni native C++ port chain RETIRED/SUPERSEDED, preserving Cascade as permanent serving path); FOLD: superseded/no-code ✅ 2026-12-28 [no-belief: operator-pruned]
+- [x] **CS-38 — stream the orchestrator's answer into the speech path.** [inference] Omni: Talker fed directly from `answer.delta`. Step: chunked injection. This uses CS-14 streaming and CS-10 findings. _(2026-12-24 triage: offline code/Colab done; awaits local inference/validation — Orchestrator src/api/routes/voice.py:425 and src/voice/http_clients.py:371 implement the upstream stream. EIR data/c26-campaign-20261130/CS-14-TOKEN-STREAMING.json records its landing.)_
   - 2026-12-28 live Cascade leg DONE (**box stays `[ ]` OPEN solely for Omni Talker half blocked on `CS-34`**; `EIR@f184f7f734d5`, `data/2026-12-28/CS-38-CASCADE-LIVE-9002.json`): `71/71` offline voice tests PASS; paired `12/12` live Cascade streaming run (`CascadeBackend(incremental_tts=True vs False)` + `QwenTtsHttpSynthesizer.stream_pcm` -> `:9002` Qwen3-TTS fed from live `:8102` LFM2.5 streaming deltas, `12/12` valid PCM) cut TTFA from **`325.72 ms` (`p95 428.98 ms`)** full-answer wait down to **`185.61 ms` (`p95 200.63 ms`)** (**`-140.1 ms` / `-43.0%` TTFA**; LLM first token `13.64 ms p50`, first clause ready `68.19 ms p50`). [belief: cc]
-- [ ] **CS-39 — implement untrained mid-generation injection in our runtime.** [non-inference] KV-append the oracle text at TA4 group boundaries in the CS-34 server, taking over from CS-10(b) once the port exists. Measure how often content is used and exact-value retention.
+  - 2026-12-28 (Operator Ruling A4 — Cascade-only ratified; Omni Talker half RETIRED/SUPERSEDED; Cascade streaming leg preserved @ EIR@f184f7f734d5, -43.0% TTFA 185.61 ms); FOLD: superseded/no-code ✅ 2026-12-28 [no-belief: operator-pruned]
+- [x] **CS-39 — implement untrained mid-generation injection in our runtime.** [non-inference] KV-append the oracle text at TA4 group boundaries in the CS-34 server, taking over from CS-10(b) once the port exists. Measure how often content is used and exact-value retention.
+  - 2026-12-28 (Operator Ruling A4 — Cascade-only voice architecture ratified; Step-Audio/Qwen3-Omni native C++ port chain RETIRED/SUPERSEDED, preserving Cascade as permanent serving path); FOLD: superseded/no-code ✅ 2026-12-28 [no-belief: operator-pruned]
 - [ ] **CS-40 — test speculative orchestration (SHANKS-like).** [inference] Launch the orchestrator call from a *partial* user turn once intent is clear, then refine or cancel at end of turn. Measure the hit rate, the wasted cognition compute, and the perceived-latency gain. This needs streaming partial transcription from the interlocutor or cascade.
       · class: inference
 

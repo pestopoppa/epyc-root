@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T14:18:49Z",
-  "head_sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
+  "generated_at": "2026-12-28T14:20:59Z",
+  "head_sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
   "inflow_summary": {
-    "churn_48h": 119,
-    "churn_7d": 514,
+    "churn_48h": 138,
+    "churn_7d": 533,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 8,
-      "ticked": 111,
+      "removed_declined": 26,
+      "ticked": 112,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 117,
-      "ticked": 397,
+      "removed_declined": 135,
+      "ticked": 398,
       "transferred_folded": 0
     },
-    "closed_48h": 111,
-    "closed_7d": 397,
+    "closed_48h": 112,
+    "closed_7d": 398,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 62,
@@ -227,16 +227,16 @@
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 195,
-      "closed_in_file": 61,
-      "dispatchable": 7,
+      "closed": 198,
+      "closed_in_file": 64,
+      "dispatchable": 4,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 6,
-        "operator_gated": 1
+        "inference_gated": 4,
+        "operator_gated": 0
       },
       "guarded": 0,
       "handoff": "model-evaluation-queue.md",
@@ -263,7 +263,7 @@
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 1,
-        "open_intake_backed": 6,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -449,7 +449,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 7,
+      "open": 4,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -488,17 +488,17 @@
       "handoff": "benchmark-suites.md",
       "id": "EVL-08",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 12,
+        "churn_48h": 4,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 3,
           "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 7,
+          "removed_declined": 10,
           "ticked": 5,
           "transferred_folded": 0
         },
@@ -511,6 +511,33 @@
         "open_followup_backed": 16,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "CJ-1e. Verify discrimination across \u22652 fleet models [inference] \u2014 vendor keys already span the f\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "CJ-3e. Verify discrimination across \u22652 fleet models [inference] \u2014 this is the highest-value fix \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "CJ-6e. Record the noise floor BEFORE wiring, not after the first false alarm. [inference] At n=3\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -554,33 +581,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "CJ-5a. Record every result under an explicit benchmark key in the",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CJ-6a. Acquire the corpus \u2014 allenai/IFBench, Apache-2.0 code, ODC-BY data. 300 prompts / Steps (\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CJ-6e. Record the noise floor BEFORE wiring, not after the first false alarm. At n=300: one",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CJ-GATE. Which suites to adopt is an OPERATOR decision, not the executor's. Once CJ-1\u2026CJ-4 The p\u2026",
             "window_48h": false
           }
         ],
@@ -888,7 +888,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -907,17 +907,17 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 14,
+        "churn_48h": 2,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
+          "removed_declined": 4,
           "ticked": 11,
           "transferred_folded": 0
         },
@@ -930,6 +930,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "P3",
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "[non-inference] bulk-campaign \u2014 DS-E1, A7, XMAS, hermes, kbrag, langgraph, ODLB-W3-01/02; K-ROPE\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -991,15 +1000,6 @@
             "kind": "ticked",
             "sha": "3906602a8073ddc926a2a923dc7d583b6c1f68ac",
             "text": "[inference] **2d. LCB contamination-window refresh.** The cached LCB snapshot spans 2023-05\u21922024\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "EV-29",
-            "kind": "ticked",
-            "sha": "fa2b415d193b9b9eafe8669d9b72c0662240d816",
-            "text": "[inference] Offline A/B on an existing labeled set (e.g. the RM-3/RM-5 reviewer corpus, or any s\u2026",
             "window_48h": false
           }
         ],
@@ -1077,7 +1077,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-28",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 14,
       "priority": 0.2143,
@@ -1630,7 +1630,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1649,17 +1649,17 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 23,
+        "churn_48h": 2,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 2,
           "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
+          "removed_declined": 5,
           "ticked": 20,
           "transferred_folded": 0
         },
@@ -1672,6 +1672,24 @@
         "open_followup_backed": 12,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "YARN-CPU-512k \u2014 finish CY2 from 323K to 512K in a later dedicated CPU block. [inference] (filed \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "LSA-SCREEN-1 \u2014 Build a disabled-by-default flat D-LSA reference selector for the sixteen Qwen3.8\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1724,24 +1742,6 @@
             "kind": "ticked",
             "sha": "cba390726a9b93b518cf856df03a8e1c7ec1df92",
             "text": "[inference] Extend QSA-GVR-TOPK-1 (top-k.cu and ops.cpp) with adaptive dual-rank self-sampling +\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QSA-PHASE-RESIDUE-AND-HEAD-PROBE-1",
-            "kind": "ticked",
-            "sha": "732f86ffd975b4626af2034f18db96a0f5e9f6fc",
-            "text": "[inference] Add per-residue needle-offset probes (t mod 4 with In-sequence Padding + r vs r+S re\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "LSA-CPU-COVERAGE-GATE-1",
-            "kind": "ticked",
-            "sha": "4d7c336768be5bbf09f947e763a8a14926e79d2a",
-            "text": "[inference] If LSA-COVERAGE-PROXY-SCREEN-1 clears GO, add a default-OFF per-head coverage gate t\u2026",
             "window_48h": false
           }
         ],
@@ -1819,7 +1819,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-28",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
       "open": 13,
       "priority": 0.4643,
@@ -2309,22 +2309,22 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 14,
+        "churn_48h": 2,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 14,
+        "closed_48h": 2,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2332,6 +2332,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "DS41-W8b \u2014 in-place / mmap-friendly MXFP4 CPU repack (non-AK engineering). [operator-decision] T\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2393,15 +2402,6 @@
             "kind": "ticked",
             "sha": "24a8894c76e75a46f7a4a38a185d3df0ddd9f06a",
             "text": "DS41-CED.1 \u2014 CED-aware prefill spike on the experimental DS41 port (intake-2117#record, intake-2\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "DS41-W-27",
-            "kind": "ticked",
-            "sha": "ca4bc8572cb24d9ddce28b8cd3055e6c22ba1d9a",
-            "text": "[inference] DS41-C60 \u2014 **The ~20 \u00b5s on-CPU hc-norm gap in serving.** Thread-0 compute on the hc \u2026",
             "window_48h": false
           }
         ],
@@ -2480,21 +2480,21 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "actionable_open": 4,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 167,
-      "closed_in_file": 46,
-      "dispatchable": 27,
+      "closed": 179,
+      "closed_in_file": 58,
+      "dispatchable": 15,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 4,
+        "actionable": 0,
         "dep_blocked": 8,
-        "inference_gated": 8,
-        "operator_gated": 9
+        "inference_gated": 4,
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
@@ -2520,7 +2520,7 @@
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 21,
+        "open_followup_backed": 9,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -2685,7 +2685,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 29,
+      "open": 17,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -2921,7 +2921,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2942,17 +2942,17 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 8,
+        "churn_48h": 9,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 7,
           "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 7,
           "ticked": 8,
           "transferred_folded": 0
         },
@@ -2966,6 +2966,69 @@
         "open_intake_backed": 0,
         "recent_churns": [
           {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture half land\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "AKX-ALL-4 (C1): long-context surface with prefill-once. [inference] Branch feat/ak-longctx-surfa\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "AKX-ALL-6 (C1): noise floor at depth, per target. [inference] 24 process-unit pairs per target (\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "AKX-ALL-9 (C2): cpu_fa_schedule route (bit-exact). [inference] Branch feat/ak-cpu-fa-route. \u00b7 do\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "AKX-ALL-13: runtime arms at depth. [inference] Admit -ub, -ctk/-ctv and the FA knobs as runtime-\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "AKX-ALL-21: first CPU attention campaign round at depth. [inference] After AKX-ALL-4/6/7/9/10/17\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "AKX-ALL-LB3 \u2014 Seed and pre-measure the CPU long-context attention lane from the mainline-vs-iqk \u2026",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-26",
             "dest": null,
             "id": "AK-KDA-ISOLATED-JUDGE-1",
@@ -2973,69 +3036,6 @@
             "sha": "8674dd4329c66fb7bffa1128acd4966a10d207cf",
             "text": "[non-inference] Implement KDA-style isolated pass/fail judge with hidden holdout shapes, secret-\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "AK-AGENTV-FORUM-LINEAGE-1",
-            "kind": "ticked",
-            "sha": "08fdd018913a6853483d6fc9e6b3e5c6cc191c90",
-            "text": "[non-inference] Add run-scoped shared investigation forum, demand-sensitive GPU-credit accountin\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "AK-ISA-ASM-SUPEROPT-PILOT-1",
-            "kind": "ticked",
-            "sha": "550ac863ebc5fe594ac4bbdd6b6b9663c2b94dbb",
-            "text": "[inference] Execute a clean-room adaptation of nocompiler-dev/NoCompiler (Apache-2.0, intake-455\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "KERNEL-MMID-ADAPTIVE-WAVES-LDS-1",
-            "kind": "ticked",
-            "sha": "a3c2ea005385e7cac76d7cad57cf17a4bc9a167f",
-            "text": "[inference] Prototype BitsEvolve/Harmony post-routing device-side distinct-expert-count branchin\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "KERNEL-HYPERHADAMARD-GFX90A-MFMA-1",
-            "kind": "ticked",
-            "sha": "05705b48593e3b3413d94203605424167d10d2b7",
-            "text": "[inference] Prototype HyperHadamard compile-time commutative FWHT butterfly reordering (intake-4\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "AK-NOCOMPILER-CERT-AND-FP64-ORACLE-1",
-            "kind": "ticked",
-            "sha": "62d90220911bcee2a86b0dc07e1ec7bef5f02885",
-            "text": "[non-inference] Harden the AutoKernel correctness and keep-gate harness using NoCompiler's contr\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "AK-GFX90A-REG-DEQUANT-MFMA-1",
-            "kind": "ticked",
-            "sha": "60d6f22c763563861201823a0a4c413446de53af",
-            "text": "[inference] Prototype a register-resident FP16 MFMA dequantization variant for EXL3/MXFP4 on MI2\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "AK-IQ1M-GFX90A-MMQ-AND-Q10-IQK-1",
-            "kind": "ticked",
-            "sha": "b61a85499c9628d9d8b87ac135711e27c8164182",
-            "text": "[inference] Close the two shared GSQ-RCO kernel gaps affecting both DeepSeek-V4.1-Flash-1214 (in\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3103,7 +3103,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-28",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 2,
       "priority": 0.1786,
@@ -4125,17 +4125,17 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 12,
+        "churn_48h": 5,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 3,
           "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 5,
+          "removed_declined": 8,
           "ticked": 7,
           "transferred_folded": 0
         },
@@ -4148,6 +4148,33 @@
         "open_followup_backed": 18,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "TOC-CMP-3i \u2014 Qualify a separately sealed evaluator-rubric candidate on paraphrase, operative con\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "CF-3c-B2 \u2014 Run and file the separately sealed binding-archive continuation diagnostic. [inferenc\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "TOC-MP-4 \u2014 Exact-value needle screen across arms 1-3 before the full A/B (correctness-class infe\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4191,33 +4218,6 @@
             "kind": "ticked",
             "sha": "fa2b415d193b9b9eafe8669d9b72c0662240d816",
             "text": "E-6b \u2014 retest budget-cap on a NON-saturated suite. [inference] E-6 ran on gpqa_diamond_cot (~85\u2013\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "TOC-CMP-8",
-            "kind": "ticked",
-            "sha": "faa80405275ad02f976d74c00938fe777ff52026",
-            "text": "[non-inference] Evaluate adopting OOLONG as a suite adapter (source/licence check first), sized \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CF-3c live quality-monitor validation: validate CompactionQualityMonitor on real traffic/telemet\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CF-AM-1 \u2014 Compare parallel small-model gist extraction with current folding and lossless raw",
             "window_48h": false
           }
         ],
@@ -5206,17 +5206,17 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 19,
+        "churn_48h": 12,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 2,
           "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 5,
+          "removed_declined": 7,
           "ticked": 14,
           "transferred_folded": 0
         },
@@ -5229,6 +5229,24 @@
         "open_followup_backed": 3,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "KPF-42: P4 gate, A/B vs KVU-19b. [inference] Run on the KVU-18 cells (0/1/2/3 neighbours), 4\u00d716k\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+            "text": "KVU-14 \u2014 session-keyed admission hold on shared-pool servers (DESIGN; opens only if dynamic-stac\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5281,24 +5299,6 @@
             "kind": "ticked",
             "sha": "16eb420ddfc5f3c440c014ced9d1a150982e072e",
             "text": "[inference] Backport upstream `llama.cpp` PR `#26756` (`b0539c43e`: replace all-stream `kv_csa/k\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "KV-HKV-STAGGER-LAYERWISE-FADV-1",
-            "kind": "ticked",
-            "sha": "161000eb1d3050aefd87985e1915ba18767e28cc",
-            "text": "[inference] Port HorizonKV's three EPYC/MI210-transferable primitives into `KVU-20` and `DS41F`:\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-FLASHHEAD-QWEN4-GATHER",
-            "kind": "ticked",
-            "sha": "fa5e5c18220664d4507442ac93d61f47029b31d7",
-            "text": "[inference] Integrate the FlashHead Qwen4 C++ gather kernel from the centroids and offline proto\u2026",
             "window_48h": true
           }
         ],
