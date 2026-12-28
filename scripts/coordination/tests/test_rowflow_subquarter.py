@@ -28,6 +28,72 @@ def cand(rid, opts, rank=1):
             "options": opts, "window_s": 600}
 
 
+def floating_candidate(rid, width, quarters="q1", **fields):
+    row = {"id": rid, "declared_shape": "sub-quarter", "declared_threads": width, "regions": f"any-of {quarters}"}
+    with mock.patch.object(rf, "engine_contract_lock", return_value=True):
+        contract = rf.contract_of(row, {"class": "cpu"})
+    return dict(cand(rid, contract["options"]), floating_width=contract.get("floating_width"),
+                shape=contract["shape"], threads=width, **fields)
+
+
+class FloatingPacking(unittest.TestCase):
+    def test_packs_full_quarter_in_decreasing_width_order(self):
+        for widths in ((8, 8, 8), (4, 8, 12)):
+            with self.subTest(widths=widths):
+                rows = [floating_candidate(str(i), width, "q0,q1,q2,q3") for i, width in enumerate(widths)]
+                out, _, pending = rf.plan(ALL, rows, 1000)
+                self.assertEqual(pending, [])
+                self.assertEqual([len(o.intersection(rf.CORES)) for _, o in out], sorted(widths, reverse=True))
+                self.assertEqual(set.union(*(set(o) for _, o in out)), rf.qcores("q1") | rf.qthreads("q1", 24))
+
+    def test_partly_used_quarter_is_preferred_and_can_pack_across_holes(self):
+        held = rf.cpu_tokens("49,52,55,58,61,64")
+        free = ALL - held
+        row = floating_candidate("holes", 8, "q2,q3")
+        out, _, pending = rf.plan(free, [row], 1000)
+        self.assertEqual(pending, [])
+        self.assertEqual(len(out[0][1].intersection(rf.qcores("q2"))), 8)
+        self.assertFalse(out[0][1] & held)
+
+    def test_q0_smoke_pocket_stays_free(self):
+        rows = [floating_candidate(str(i), width, "q0") for i, width in enumerate((12, 8, 4))]
+        out, _, pending = rf.plan(ALL, rows, 1000)
+        self.assertEqual([c["id"] for c in pending], ["2"])
+        self.assertEqual(set.union(*(set(o) for _, o in out)), rf.cpu_tokens("0-19"))
+
+    def test_pinned_whole_row_keeps_its_quarter(self):
+        small = floating_candidate("small", 8, "q0,q2")
+        whole = cand("whole", [frozenset({"q0"})], rank=10)
+        out, _, pending = rf.plan({"q0", "q2"}, [small, whole], 1000)
+        self.assertEqual(pending, [])
+        self.assertEqual({c["id"]: o for c, o in out}["whole"], {"q0"})
+        self.assertTrue(out[0][1].intersection(rf.qcores("q2")))
+
+    def test_two_whole_rows_keep_their_shared_alternatives(self):
+        small = floating_candidate("small", 8, "q0,q2,q3")
+        options = [frozenset({"q0"}), frozenset({"q2"})]
+        whole = [cand(rid, options, rank=10) for rid in ("whole-a", "whole-b")]
+        out, _, pending = rf.plan({"q0", "q2", "q3"}, [small, *whole], 1000)
+        self.assertEqual(pending, [])
+        self.assertTrue(out[0][1].intersection(rf.qcores("q3")))
+
+    def test_floating_requires_explicit_width_and_contract_lock(self):
+        row = {"declared_shape": "sub-quarter", "declared_threads": 8, "regions": "any-of q2"}
+        launcher = {"class": "cpu", "threads": 8}
+        self.assertEqual(rf.contract_of(row, launcher)["options"], [frozenset({"q2"})])
+        with mock.patch.object(rf, "engine_contract_lock", return_value=True):
+            self.assertIsNone(rf.contract_of({"regions": "any-of q2"}, launcher)["floating_width"])
+            self.assertIsNone(rf.contract_of(dict(row, gib=rf.QUARTER_RAM_GIB + 1), launcher)["floating_width"])
+
+    def test_gpu_waiters_and_ram_limit_still_gate_placement(self):
+        rows = [floating_candidate(str(i), 8, gib=40) for i in range(3)]
+        out, _, _ = rf.plan(ALL, rows, 1000, gpu_queued=True)
+        self.assertEqual(len(out), 2)
+        self.assertTrue(all(not (o & rf.Q1_GUARD) for _, o in out))
+        out, _, _ = rf.plan(ALL, rows, rf.RAM_MARGIN_GIB + 40)
+        self.assertEqual(len(out), 1)
+
+
 class SubQuarter(unittest.TestCase):
     def test_small_claim_holds_only_its_cores(self):
         (o,) = shape("0-3")

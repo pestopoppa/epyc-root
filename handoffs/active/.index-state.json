@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 128
+      "open": 127
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -44,22 +44,22 @@
       "closed": 28,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 36,
+        "churn_48h": 4,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 20,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 16,
+        "closed_48h": 4,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 15,
         "intake_48h": 1,
@@ -67,6 +67,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "04a89bf080c731aade1171e436155960f9c7d0c9",
+            "text": "AMD-UP-5 \u2014 publications / collaboration: [non-inference] prepare evidence-linked articles, a sho\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -128,15 +137,6 @@
             "kind": "ticked",
             "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
             "text": "[inference] Stage scripts and inputs in isolated, license-compliant environments without credent\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
-            "text": "[inference] Create claim ledger: sentence/figure \u2192 exact receipt \u2192 model+recipe+SHA \u2192 protocol a\u2026",
             "window_48h": false
           }
         ],
@@ -887,8 +887,8 @@
     "churn-pipeline.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 145,
-      "closed_in_file": 43,
+      "closed": 146,
+      "closed_in_file": 44,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -911,7 +911,7 @@
         "followup_7d": 2,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -993,7 +993,7 @@
       },
       "last_advanced": "2026-12-24",
       "needs_owner": 1,
-      "open": 3,
+      "open": 2,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2155,22 +2155,22 @@
       "closed_in_file": 130,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 39,
+        "churn_48h": 12,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 35,
+          "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 35,
+        "closed_48h": 12,
+        "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 5,
@@ -2178,6 +2178,15 @@
         "open_followup_backed": 41,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "04a89bf080c731aade1171e436155960f9c7d0c9",
+            "text": "HIL-15a \u2014 Flag-on trace generation run for the dependency AUC table (needs an inference window).\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2239,15 +2248,6 @@
             "kind": "ticked",
             "sha": "7472efca33bc2dae01d62a5f97ba0dcf20c5ddb0",
             "text": "[inference] After v14 cutover, smoke-test Thinkingless LoRA on `:8070` with `Qwen4-35B-A3B-Q4_K_\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "UFH-ANDROID-INTRANET-APK-1",
-            "kind": "ticked",
-            "sha": "af8ddf3d50890da2504a89423a05b5b5ef0a8314",
-            "text": "[non-inference] Build a minimal, sideloadable Android APK for Daniele's phone over the local int\u2026",
             "window_48h": true
           }
         ],

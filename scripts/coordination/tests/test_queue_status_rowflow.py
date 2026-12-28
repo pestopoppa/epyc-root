@@ -6,6 +6,8 @@ import os
 import sys
 import tempfile
 import unittest
+from datetime import UTC, datetime
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", ".claude", "skills", "inference-backlog-scheduling", "scripts"))
@@ -16,6 +18,89 @@ def w(path, text=""):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         f.write(text if isinstance(text, str) else json.dumps(text))
+
+
+def packing_status(flags, rf, widths, *, occupied=False, declared=True):
+    """Run the planner, locked grant writer and queue status against a fixed snapshot."""
+    now = datetime(2026, 12, 28, 12, tzinfo=UTC)
+    engine = os.path.join(flags, "filler_run15.sh")
+    launcher = os.path.join(flags, "launch.sh")
+    w(engine, "#!/bin/bash\n# CONTRACT_LOCK\n")
+    w(launcher, "#!/bin/bash\n")
+    manifest = {}
+    cands = []
+    for i, width in enumerate(widths):
+        rid = f"row-{i}"
+        row = {"schema": rf.SCHEMA, "id": rid, "owner": "test", "lane": "cpu",
+               "declared_shape": "sub-quarter", "declared_threads": width, "regions": "any-of q1",
+               "launcher": {"path": launcher}, "priority_rank": 10}
+        if not declared:
+            row.pop("declared_shape")
+        contract = rf.contract_of(row, {"class": "cpu", "engine": engine}, flags=flags)
+        manifest[rid] = dict(row, shape=contract["shape"])
+        w(f"{flags}/ready/{rid}.json", manifest[rid])
+        w(f"{flags}/dryrun/{rid}/PASS.json", {"launcher_sha256": rf.sha256(launcher)})
+        cands.append(dict(contract, id=rid, kind="grant", rank=10, lane_count=0, lane="cpu", gib=0, window_s=600))
+
+    available = rf.expand({"q1"}) | rf.qthreads("q1", 24)
+    original_hold = rf.cpu_tokens("24-31") if occupied else set()
+    with mock.patch.object(rf, "grant_start", return_value=now):
+        if original_hold:
+            rf.write_row_grant_locked(flags, "prior", rf.tokens_cpus(original_hold), original_hold, 600)
+        assigned, _, _ = rf.plan(available - original_hold, cands, 1000, now=now.timestamp())
+        for cand, option in assigned:
+            rid = cand["id"]
+            regions = rf.grant_regions(manifest[rid], option)
+            line, clash = rf.write_row_grant_locked(flags, rid, regions, option, 600, rf.lock_cpus(option))
+            assert line and clash is None
+
+    grants = rf.open_grants(flags)
+    busy, free, holders = rf.host_snapshot(flags, grants, rl={})
+    idle = rf.idle_partial_quarters(flags, free & available, busy, grants, holders)
+    log = ["2026-12-28T12:00:00Z SNAPSHOT free=- busy=-"]
+    log.extend(f"2026-12-28T12:00:00Z IDLE-WHY {q}: {why}" for q, why in sorted(idle.items()))
+    w(os.path.join(flags, qs.KEEPER_LOG), "\n".join(log) + "\n")
+
+    with (mock.patch.object(qs, "_rowflow", return_value=rf),
+          mock.patch.object(qs, "datetime", wraps=datetime) as clock,
+          mock.patch.object(qs, "measure_util", return_value=None),
+          mock.patch.object(qs, "keeper_stale", return_value=None)):
+        clock.now.return_value = now
+        rendered = []
+        for extra in (["--json"], []):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                assert qs.main(["--flags", flags, *extra]) == 0
+            rendered.append(buf.getvalue())
+    status = json.loads(rendered[0])
+    running = status["buckets"]["RUNNING"]
+    queued = status["buckets"]["GRANTABLE"]
+    cores = busy.intersection(rf.qcores("q1"))
+    return {
+        "running": len(running),
+        "queued": len(queued),
+        "packable_cores_free": 24 - len(cores),
+        "declared_cores_running": sum(manifest[x["id"]]["declared_threads"] for x in running),
+        "assignments": {x["id"]: x["regions"] for x in running},
+        "idle": status["idle"],
+        "text": rendered[1],
+    }
+
+
+class PackingStatus(unittest.TestCase):
+    def test_packed_grants_and_idle_cores_render(self):
+        with tempfile.TemporaryDirectory() as flags:
+            before = packing_status(flags, qs._rowflow(), (8, 8), occupied=True, declared=False)
+        with tempfile.TemporaryDirectory() as flags:
+            result = packing_status(flags, qs._rowflow(), (8, 8), occupied=True)
+        self.assertEqual((before["running"], before["queued"], before["packable_cores_free"]), (0, 2, 16))
+        self.assertIn("16 cores free for packing", before["text"])
+        self.assertEqual((result["running"], result["queued"], result["packable_cores_free"]), (2, 0, 0))
+        self.assertEqual(len(result["assignments"]), 2)
+        self.assertIn("0 cores free", result["idle"]["q1"])
+        self.assertIn("RUNNING (2)", result["text"])
+        self.assertIn("GRANTABLE/QUEUED (0)", result["text"])
+        self.assertIn("0 cores free for packing", result["text"])
 
 
 class Fixture(unittest.TestCase):
@@ -69,7 +154,6 @@ class Fixture(unittest.TestCase):
         self.assertEqual(r["keeper"]["idle_why"], {"q2": "nothing fits"})
 
     def test_deferred_host_is_visible_in_queue(self):
-        from unittest import mock
         rf = qs._rowflow()
         real_contract = rf.contract_of
         def contract(row, **kw):

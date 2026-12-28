@@ -2228,6 +2228,23 @@ def _sub_blocks(within=QUARTERS):
     return out
 
 
+def packable_cores(q):
+    """Physical cores available to floating CPU rows, before runtime holds."""
+    return qcores(q) - {f"c{n - 96}" for n in SMOKE_POCKETS.get(q, ())}
+
+
+def _floating_cpu_options(width, quarters):
+    """Contiguous slices with exact sibling holds, including GPU-host conflicts."""
+    for q in quarters:
+        lo = int(q[1]) * 24
+        pool = packable_cores(q)
+        for start in range(lo, lo + 25 - width):
+            cores = range(start, start + width)
+            primary = {f"c{n}" for n in cores}
+            if primary <= pool:
+                yield frozenset(primary | {f"t{n + 96}" for n in cores})
+
+
 def contract_of(d, o=None, flags=None):
     """THE resource contract of a row (keeper class fix 2026-11-05, operator "fix it"), derived from evidence only:
     launcher argv (--class, --claim-cpus, --gpu-quiet, --no-fold-siblings, --role), the job's threads (-t/--threads/
@@ -2280,7 +2297,14 @@ def contract_of(d, o=None, flags=None):
     if dshape in ("half-gpu", "half-cpu") and (honours or len(quarters_of(cc, fold=True)) <= 2) and (threads or 0) <= 48 and gib <= 2 * QUARTER_RAM_GIB:
         whole = False
     gpu_tok = {GPU} if (gpu_row or gq == "exclusive" or gpu_touch(d, o)) and not cpu_declared(d, o) else set()
+    allowed = QUARTERS if not regs.startswith("any-of") else [
+        q for q in QUARTERS if q in regs[len("any-of"):].replace(" ", "").split(",")]
+    floating = (abstract and dshape == "sub-quarter" and honours and not gpu_row and not gpu_tok
+                and not timing and not d.get("timing") and not d.get("bandwidth_heavy")
+                and not o.get("claim_cpus") and not o.get("self_claim")
+                and gib <= QUARTER_RAM_GIB and rt is not None and 1 <= rt < 24)
     lock_tokens, floored, cpu_only = set(), False, False
+    floating_width = None
     if gpu_use and not whole:
         # DUAL-HALF PACKING (D9-ack 2026-11-30): half-gpu holds q0+q1 (0-47) + mi210_0 + host threads 136-143,
         # co-running cleanly beside half-cpu on q2+q3 (48-95).
@@ -2331,6 +2355,9 @@ def contract_of(d, o=None, flags=None):
             else:
                 opts = [frozenset(HALF_CPU_QUARTERS), frozenset({"q0", "q2"}), frozenset({"q0", "q3"})]
             shape = "half-cpu"
+        elif floating and (slices := list(_floating_cpu_options(rt, allowed))):
+            shape, opts = "sub-quarter", slices
+            floating_width, floored = rt, True
         elif pinned:
             shape, opts = "sub-quarter", [frozenset(cpu_tokens(decl_cpus) | (cpu_tokens(cc) if legacy else set()))]
         elif threads is not None and legacy <= (SUB_CORES if threads <= SUB_CORES else 24 * -(-threads // 24)):
@@ -2422,7 +2449,8 @@ def contract_of(d, o=None, flags=None):
                        f"RAM {gib} GiB > {QUARTER_RAM_GIB} GiB/quarter" if gib > QUARTER_RAM_GIB else "unknown"))
     return {"shape": shape, "options": opts, "bench": gq == "exclusive", "widened": widened, "threads": threads, "gpu_use": gpu_use,
             "timing": timing, "cpu_only": cpu_only, "evidence": evidence, "lock": honours, "need": need_cores, "held": held,
-            "claim": cc if cls != "gpu" else "", "explicit_cpus": decl_cpus if explicit else ""}
+            "claim": cc if cls != "gpu" else "", "explicit_cpus": decl_cpus if explicit else "",
+            "floating_width": floating_width}
 
 
 def shape_of(d, o=None):
@@ -2921,6 +2949,49 @@ def plan_order(c):
     return (1 if int(c.get("arm_fails") or 0) > 0 else 0, min(r, URGENT_RANK), c["lane_count"], r, 0 if c["kind"] == "grant" else 1, c["id"])
 
 
+def _packing_quarter(option):
+    """Only CPU-only, single-quarter partial holds participate in packing."""
+    cores = option.intersection(CORES)
+    if not cores or len(cores) >= 24 or GPU in option or option.intersection(QUARTERS):
+        return None
+    quarters = {int(t[1:]) % 96 // 24 for t in option if t in CORES or t in THREADS}
+    return f"q{next(iter(quarters))}" if len(quarters) == 1 else None
+
+
+def _floating_fits(c, free):
+    """Offer a slice across holes using only cores in the surviving declared options."""
+    width = c.get("floating_width")
+    if not width or not c["options"]:
+        return []
+    usable = set().union(*c["options"]) & free
+    options = []
+    for q in QUARTERS:
+        cores = [n for n in range(int(q[1]) * 24, (int(q[1]) + 1) * 24)
+                 if {f"c{n}", f"t{n + 96}"} <= usable]
+        if len(cores) >= width:
+            options.append(frozenset(t for n in cores[:width] for t in (f"c{n}", f"t{n + 96}")))
+    return options
+
+
+def _whole_quarter_capacity(rows):
+    """Best whole-row count for each occupied quarter set (at most 16 states)."""
+    placements = {frozenset(): 0}
+    for options in rows:
+        masks = {frozenset(o.intersection(QUARTERS)) for o in options}
+        for used, count in tuple(placements.items()):
+            for mask in masks:
+                if not (used & mask):
+                    combined = used | mask
+                    placements[combined] = max(placements.get(combined, 0), count + 1)
+    return placements
+
+
+def _packing_order(c):
+    widths = [len(o.intersection(CORES)) for o in c["options"] if _packing_quarter(o)]
+    width = max(widths, default=0) if len(widths) == len(c["options"]) else 0
+    return (*plan_order(c)[:-1], -width, c["id"])
+
+
 def placeable(x, free, ram, gpu_grant_open=False, held_ports=()):
     """x could be placed on this snapshot: an option fits the free regions and RAM, its ports are not held, and it is
     not failing to arm (cand["arm_fails"] > 0: its last arming/launch attempts since the PASS failed)."""
@@ -2951,14 +3022,6 @@ def drain_blocker(c, pending, free=None, ram=None, gpu_grant_open=False, held_po
     if free is not None:
         better = [x for x in better if placeable(x, free, ram, gpu_grant_open, held_ports)]
     return min(better, key=plan_order) if better else None
-
-
-def _placeable_now(x, free, ram, gpu_grant_open, drain, need_r, now, T):
-    """x has a fitting option this tick that a drain does not refuse it (drain-late rows only take non-drain regions)."""
-    opts = _fits(x, free, ram, gpu_grant_open)
-    if drain_outranks(x, drain) and (now + book_s(x) > T or now + hold_s(x) > T) and not cap_ok(x, now, T):
-        opts = [o for o in opts if not (o & need_r)]
-    return bool(opts)
 
 
 def rank_fragment_ok(c, o, contenders, free, ram, gpu_grant_open, held_ports=(), eff=None):
@@ -3004,6 +3067,9 @@ def stop_reserved(c, contenders, free, stopping, ram, gpu_grant_open, ports, hor
 
 def _fits(c, free, ram, gpu_grant_open):
     opts = [o for o in c["options"] if o and o <= free]
+    opts.extend(o for o in _floating_fits(c, free) if o not in opts)
+    if gpu_grant_open and c.get("floating_width"):
+        opts = [o for o in opts if not (o & Q1_GUARD)]
     if c.get("bench") and gpu_grant_open and not c.get("cpu_only"):   # B1: a CPU-only whole-host row holds q1's 24-35 only
         opts = [o for o in opts if not (o & expand({GPU_HOST_QUARTER}))]
     if ram - float(c.get("gib") or 0) < RAM_MARGIN_GIB:
@@ -3314,7 +3380,7 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
     stopping = expand(set(stopping or ()))
     stop_h = float(bp.get("stopping_horizon_s", 600))
     plan.stop_reserves = []   # [(worse row, better row, regions)]
-    pending = sorted(cands, key=plan_order)
+    pending = sorted(cands, key=_packing_order)
     if not quiet_ok:
         pending = [c for c in pending if c.get("shape") != "quiet-host"]
     free, ram, out = set(free), float(ram_gib), []
@@ -3395,6 +3461,13 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
 
     def _qlate(c):
         return qhead and c is not drain and c.get("loud") and drain_outranks(c, drain) and (now + book_s(c) > T or now + hold_s(c) > T)
+    def _eff(h, hopts):
+        if drain_outranks(h, drain) and (now + book_s(h) > T or now + hold_s(h) > T) and not cap_ok(h, now, T):
+            hopts = [x for x in hopts if not (x & need_r)]
+        if dfr_T is not None and (now + book_s(h) > dfr_T or now + hold_s(h) > dfr_T) and not cap_ok(h, now, dfr_T):
+            hopts = [x for x in hopts if not (x & dfr_r)]
+        return hopts
+
     if drain is not None:  # best fit: the longest backfill that still ends by T goes first, so the gap is packed
         dur = book_s
         pending = [drain] + sorted([c for c in pending if c is not drain], key=lambda c: (drain_outranks(c, drain), now + dur(c) > T, -dur(c)))
@@ -3430,12 +3503,6 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
                 if opts:
                     plan.rank_skips += [(c, h, why) for h, why in skips]
             if opts:   # PM-INVERSION: a worse row never fragments the quarters a better-ranked fitting row needs
-                def _eff(h, hopts):
-                    if drain_outranks(h, drain) and (now + book_s(h) > T or now + hold_s(h) > T) and not cap_ok(h, now, T):
-                        hopts = [x for x in hopts if not (x & need_r)]
-                    if dfr_T is not None and (now + book_s(h) > dfr_T or now + hold_s(h) > dfr_T) and not cap_ok(h, now, dfr_T):
-                        hopts = [x for x in hopts if not (x & dfr_r)]
-                    return hopts
                 opts = [o for o in opts if rank_fragment_ok(c, o, pending + held, free, ram, gpu_grant_open, ports, _eff)]
             if opts and stopping and now + book_s(c) > now + stop_h:   # PM-STOPRES: a better row is waiting on stopping grants
                 for h, res in stop_reserved(c, pending + held, free, stopping, ram, gpu_grant_open, ports, stop_h):
@@ -3444,12 +3511,23 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
                         if (c["id"], h["id"], res) not in [(a["id"], b["id"], r) for a, b, r in plan.stop_reserves]:
                             plan.stop_reserves.append((c, h, res))
                         opts = [o for o in opts if not (o & res)]
-            if opts and not any(t in QUARTERS for x in opts for t in x) and not (plan.gpu_q1_guard and Q1_NARROW in opts):
-                # (GPU-Q1-GUARD: a quarter row's q1-narrow option is its whole-quarter grant, not sub-quarter packing)
-                keep = [x for x in opts if GPU in x or not any(q in free and expand({q}) & x for q in QUARTERS)]
-                wq = sum(1 for x in pending if x is not c and any(t in QUARTERS for o2 in x["options"] for t in o2)
-                         and _placeable_now(x, free, ram, gpu_grant_open, drain, need_r, now, T))
-                opts = keep or (opts if sum(1 for q in QUARTERS if q in free) > wq else [])
+            bins = {o: _packing_quarter(o) for o in opts}
+            narrow = plan.gpu_q1_guard and Q1_NARROW in opts and not c.get("floating_width")
+            packing = bool(bins) and all(bins.values()) and not narrow
+            if packing:
+                whole = []
+                for h in pending:
+                    if h is c or h["id"] in unfit or not placeable(h, free, ram, gpu_grant_open, ports):
+                        continue
+                    fits = [x for x in _eff(h, _fits(h, free, ram, gpu_grant_open)) if x.intersection(QUARTERS)]
+                    if fits and not (_qlate(h) and not cap_ok(h, now, T)):
+                        whole.append(fits)
+                # Preserve a fitting alternative for each whole row, including pinned and multi-quarter rows.
+                opts = [o for o in opts if all(any(not (x & o) for x in fits) for fits in whole)]
+                placements = _whole_quarter_capacity(whole)
+                capacity = max(placements.values())
+                spare = {q for used, count in placements.items() if count == capacity for q in QUARTERS if q not in used}
+                opts = [o for o in opts if bins[o] in spare]
             if not opts:
                 continue
             if plan.gpu_q1_guard and any(not (x & Q1_NARROW and not x & set(QUARTERS)) for x in opts):
@@ -3458,10 +3536,27 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
             # prefer the smallest option, then the one other pending rows want least (keeps their alternatives open)
             demand = {r: sum(1 for x in pending if x is not c for o2 in x["options"] if r in o2) for r in free}
             # Prefer clean quarters (q0, q2, q3) over GPU host quarter q1; half-cpu prefers q2+q3 (leaving q0+q1 open for half-gpu)
-            o = min(opts, key=lambda o: (GPU not in o and bool(o & Q1_GUARD),
+            bin_scores = {}
+            if packing:
+                for q in {bins[o] for o in opts}:
+                    available = sum(c in free and f"t{int(c[1:]) + 96}" in free for c in packable_cores(q))
+                    width = len(opts[0].intersection(CORES))
+                    fills = {width}
+                    if q in free and c.get("floating_width"):
+                        # When opening a bin, prefer one that can fit more of the same priority band.
+                        for h in pending:
+                            other = h.get("floating_width")
+                            if (h is not c and other and plan_order(h)[:-1] == plan_order(c)[:-1]
+                                    and any(o <= free and o & packable_cores(q) for o in h["options"])):
+                                fills |= {n + other for n in fills if n + other <= available}
+                    filled = max(fills)
+                    bin_scores[q] = (q in free, available - filled, -filled)
+            o = min(opts, key=lambda o: (bin_scores[bins[o]] if packing else (),
+                                         GPU not in o and bool(o & Q1_GUARD),
                                          c.get("shape") == "half-cpu" and not (set(HALF_CPU_QUARTERS) <= o),
                                          len(o), not (o & qcores(GPU_HOST_QUARTER)) and not (o & set(QUARTERS)),
-                                         GPU_HOST_QUARTER in o and GPU not in o, sum(demand.get(r, 0) for r in o), sorted(o)))
+                                         GPU_HOST_QUARTER in o and GPU not in o, sum(demand.get(r, 0) for r in o),
+                                         sorted(int(t[1:]) for t in o if t in CORES) if packing else sorted(o)))
             placed = (c, o)
             break
         if not placed:
@@ -3491,7 +3586,11 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
         if reserve and drain is not None and c is not drain and drain_outranks(c, drain):
             plan.backfills.append((c, min(caps) if caps else now + max(book_s(c), hold_s(c)), T,
                                    bool(o & need_r) or bool(_qlate(c))))
-        out.append((c, frozenset(compress(o)))); free -= o; ram -= float(c.get("gib") or 0); pending.remove(c)
+        out.append((c, frozenset(compress(o))))
+        free -= o
+        free -= {q for q in QUARTERS if q in free and not expand({q}) <= free}
+        ram -= float(c.get("gib") or 0)
+        pending.remove(c)
         ports |= {int(x) for x in (c.get("ports") or [])}
     idle = {}
     plan.idle_entries = {}   # {region: (head, [other rows' reasons])}: the keeper appends WAIT-FOR-SMOKE rows
@@ -10355,8 +10454,8 @@ def idle_partial_quarters(flags, free, busy, grants, holders):
         if not toks:
             continue
         who = sorted(set().union(*[owners.get(t, {UNTRACKED_HOLDER}) for t in toks]))
-        nfree = len([c for c in qcores(q) if c in free])
-        out[q] = f"not whole-free: {','.join(compress(set(toks)))} held by {', '.join(who)}; {nfree} cores free"
+        nfree = sum(c in free and f"t{int(c[1:]) + 96}" in free for c in packable_cores(q))
+        out[q] = f"not whole-free: {','.join(compress(set(toks)))} held by {', '.join(who)}; {nfree} cores free for packing"
     return out
 
 
@@ -11196,7 +11295,8 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
                       "book_s": booking, "resumable": bool(d.get("resumable")), "whole_host_need": bool(d.get("whole_host_need")),
                       "since": iso_epoch(since), "ports": list(d.get("ports") or []), "arm_fails": int(sd.get("arm_fails") or 0),
                       "busy_fraction": d.get("busy_fraction"), "lock": k["lock"],
-                      "claim": k["claim"], "threads": k["threads"], "explicit": bool(k["explicit_cpus"]), "cpu_only": bool(k.get("cpu_only"))})
+                      "claim": k["claim"], "threads": k["threads"], "explicit": bool(k["explicit_cpus"]), "cpu_only": bool(k.get("cpu_only")),
+                      "floating_width": k.get("floating_width")})
     log_transition(flags, "superseded-block", sup_blocked, log, persist=not dry)
     log_transition(flags, "vram-budget", resident_lines, log, persist=not dry)
     if admit_hold:
