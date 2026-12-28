@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T16:28:54Z",
-  "head_sha": "3f7f3f8d5ae0300f034ff6de580a6d6020a9e3c0",
+  "generated_at": "2026-12-28T16:38:32Z",
+  "head_sha": "578c2d4a858955785051fb693a97a8eef8ac07e3",
   "inflow_summary": {
-    "churn_48h": 166,
+    "churn_48h": 165,
     "churn_7d": 570,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 140,
+      "ticked": 139,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,11 +211,11 @@
       "ticked": 435,
       "transferred_folded": 0
     },
-    "closed_48h": 140,
+    "closed_48h": 139,
     "closed_7d": 435,
     "followup_48h": 3,
     "followup_7d": 93,
-    "intake_48h": 43,
+    "intake_48h": 42,
     "intake_7d": 147,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -1846,7 +1846,7 @@
         "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 11,
-        "intake_48h": 6,
+        "intake_48h": 5,
         "intake_7d": 9,
         "open_followup_backed": 2,
         "open_intake_backed": 0,
@@ -2451,16 +2451,16 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 180,
-      "closed_in_file": 59,
-      "dispatchable": 14,
+      "closed": 181,
+      "closed_in_file": 60,
+      "dispatchable": 13,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 8,
         "inference_gated": 4,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
@@ -2486,7 +2486,7 @@
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -2651,7 +2651,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 16,
+      "open": 15,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -3397,12 +3397,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 15,
+        "churn_48h": 14,
         "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3411,7 +3411,7 @@
           "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
+        "closed_48h": 13,
         "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 2,
