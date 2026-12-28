@@ -188,3 +188,8 @@ HIGH/CRITICAL flag in the prompt), `approach`/`non_goals` via `parse_text()`. `b
 ## Decisions (resolved 2026-11-20)
 D1 sidecar · D2 deterministic compile only (gitnexus + dry check), with a failed compile sent to worker refresh · D3 auto-accept on literal done-when, otherwise the owner accepts at wrap-up ·
 D4 local only, where a missing brief means self-brief · D5 extractor fix with the taskflow builder. Amendment 2026-11-20: every box needs a brief (see top). **Open:** none. The pilot (P6) needs compute approval when P1–P4 are done.
+
+## 12. Orchestrator worker dispatch verification (2026-12-28)
+- **Date / decider:** 2026-12-28 · `antigravity-s3-orch` (S3)
+- **Disposition:** `WIRED_DEFAULT_OFF_VERIFIED_LIVE_8070` — post-prefix brief injection (`src/proactive_delegation/worker_task_brief.py`) is wired into both sequential (`ProactiveDelegator._execute_with_review`) and wave (`StepExecutor._execute_step`) dispatch behind default-OFF `worker_task_brief` (`epyc-orchestrator@eee3d4ae5`).
+- **Live `:8070` receipt:** `epyc-inference-research@8ce1af554` `data/2026-12-28/WORKER-TASK-BRIEF-LIVE-8070-RECEIPT-20261228.json` (`prefix_byte_identical=True` across `210` prefix bytes + `234` post-prefix suffix bytes; `acceptance_runner_passed=True`, `rc=0`; non-empty `:8070` completions on both arms). Default remains OFF pending S2's paired `r7 vs r6` 8-task comparison.
