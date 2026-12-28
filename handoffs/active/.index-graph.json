@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T06:28:09Z",
-  "head_sha": "e897d88783501ae0a740bbdae10da09066591748",
+  "generated_at": "2026-12-28T07:20:32Z",
+  "head_sha": "0cca1f7ddeefd4332fc5ec5120373b21e89de5a1",
   "inflow_summary": {
-    "churn_48h": 67,
-    "churn_7d": 466,
+    "churn_48h": 68,
+    "churn_7d": 467,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 65,
+      "ticked": 66,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 355,
+      "ticked": 356,
       "transferred_folded": 0
     },
-    "closed_48h": 65,
-    "closed_7d": 355,
+    "closed_48h": 66,
+    "closed_7d": 356,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 44,
@@ -3393,9 +3393,9 @@
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 1,
+        "dep_blocked": 2,
         "inference_gated": 0,
-        "operator_gated": 2
+        "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -5101,7 +5101,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -5120,22 +5120,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 15,
+        "churn_48h": 6,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 10,
+        "closed_48h": 6,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 2,
@@ -5143,6 +5143,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0cca1f7ddeefd4332fc5ec5120373b21e89de5a1",
+            "text": "KVU-11c \u2014 replace the TTS nprocs shim with a real thread flag. [inference] The shim (LD_PRELOAD \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -5204,15 +5213,6 @@
             "kind": "ticked",
             "sha": "64ae8d0daa34d12c5922ef85d4386e4aaace489b",
             "text": "[inference] Run a bounded rocprofv3 HBM2e/L2 bank-conflict screen evaluating llama.cpp PR #35769\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "6790a726c41fc8000607ee2ab2ac51a019920bfb",
-            "text": "KVU-20 \u2014 cross-slot prefix fork anchored on recurrent checkpoints, plus trunk-first dispatch. [i\u2026",
             "window_48h": false
           }
         ],
@@ -5293,7 +5293,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-27",
+      "last_advanced": "2026-12-28",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
       "open": 12,
       "priority": 0.9643,
