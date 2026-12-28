@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T08:02:18Z",
-  "head_sha": "0d551d7a6e39236d26d3e0cb4c45106e52a91973",
+  "generated_at": "2026-12-28T08:11:23Z",
+  "head_sha": "f890600eb0685ec5f2a7341e7a741b936693769b",
   "inflow_summary": {
     "churn_48h": 80,
     "churn_7d": 479,
@@ -2679,16 +2679,16 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 155,
-      "closed_in_file": 83,
-      "dispatchable": 4,
+      "closed": 156,
+      "closed_in_file": 84,
+      "dispatchable": 3,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 1,
-        "operator_gated": 1
+        "operator_gated": 0
       },
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
@@ -2714,7 +2714,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 2,
+        "open_followup_backed": 1,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -2871,7 +2871,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 4,
+      "open": 3,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
