@@ -9,7 +9,7 @@
     "pipeline-integration-index.md": {
       "blocked": 0,
       "handoffs": 1,
-      "oldest_advance": "2026-12-25",
+      "oldest_advance": "2026-12-28",
       "open": 2
     },
     "research-evaluation-index.md": {
@@ -495,22 +495,22 @@
       "closed_in_file": 72,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 32,
+        "churn_48h": 6,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 21,
+        "closed_48h": 6,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -518,6 +518,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "AP-DURABLE-SESSION-AND-TYPED-RETRY-1",
+            "kind": "ticked",
+            "sha": "66a2e0799567f9a7807cc337b8ae86a0b025eb86",
+            "text": "[non-inference] Harden `epyc-orchestrator@4c572018b` `scripts/autopilot/state_store.py:152` and \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -579,15 +588,6 @@
             "kind": "ticked",
             "sha": "0f7dc84bda47392bb4605889e02edb62361dcfa3",
             "text": "[operator-decision] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "a9e6c071f2e2e405087f6772d75a1284883dae3c",
-            "text": "[non-inference] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx \u2705 2026-\u2026",
             "window_48h": false
           }
         ],
@@ -2155,22 +2155,22 @@
       "closed_in_file": 129,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 38,
+        "churn_48h": 11,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 34,
+          "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 34,
+        "closed_48h": 11,
+        "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 5,
@@ -2178,6 +2178,15 @@
         "open_followup_backed": 42,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "SWARM-RELAY-DOV-AND-RESTART-CONTROLS-1",
+            "kind": "ticked",
+            "sha": "66a2e0799567f9a7807cc337b8ae86a0b025eb86",
+            "text": "[non-inference] Implement three empirical swarm-discipline controls in `epyc-orchestrator@4c5720\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2239,15 +2248,6 @@
             "kind": "ticked",
             "sha": "af8ddf3d50890da2504a89423a05b5b5ef0a8314",
             "text": "[non-inference] Build a minimal, sideloadable Android APK for Daniele's phone over the local int\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "UFH-QWENDIVE-DUPLEX-GESTURE-SCHEMA-1",
-            "kind": "ticked",
-            "sha": "df5be34be41ef3fc5e777ab12fa228994f7177c4",
-            "text": "[non-inference] Extend `epyc-orchestrator/src/cua/linux_sandbox_harness.py` (`ac86af640`) with `\u2026",
             "window_48h": true
           }
         ],
@@ -2606,22 +2606,22 @@
       "closed_in_file": 3,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_48h": 1,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 0,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 2,
+          "transferred_folded": 0
+        },
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2629,6 +2629,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "PDFROUTER-TABLEXTRACT-CPU-ADAPTER-1",
+            "kind": "ticked",
+            "sha": "66a2e0799567f9a7807cc337b8ae86a0b025eb86",
+            "text": "[non-inference] Wire an env-gated CPU-only Node subprocess adapter for MIT `@context-dot-dev/tab\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -2667,7 +2676,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-28",
       "needs_owner": 2,
       "open": 2,
       "owner_index": "pipeline-integration-index.md",
@@ -3079,17 +3088,17 @@
       "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 19,
+        "churn_48h": 9,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 2,
           "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
+          "removed_declined": 4,
           "ticked": 16,
           "transferred_folded": 0
         },
@@ -3102,6 +3111,15 @@
         "open_followup_backed": 13,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "MEM-VALIDITY-INTERVAL-AND-EXT-BENCH-1",
+            "kind": "removed_declined",
+            "sha": "66a2e0799567f9a7807cc337b8ae86a0b025eb86",
+            "text": "[non-inference] Grounded in `epyc-orchestrator@4c572018b` `supersedes` lineage (`src/trace/{stor\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3163,15 +3181,6 @@
             "kind": "ticked",
             "sha": "09bec86be7a593dcce452c07ea74bb8c8d2fcc37",
             "text": "[non-inference] Triggered by `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` GO_PROMOTE (`EIR@f75528a86`, `ep\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "e90ce5345f38d82a7b4aba9259075f006a77adf5",
-            "text": "UTM-M9 \u2014 Add a NO-MEMORY control arm to the eval tower for every memory A/B. [non-inference] Six\u2026",
             "window_48h": true
           }
         ],
