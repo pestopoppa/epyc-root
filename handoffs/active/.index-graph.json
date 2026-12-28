@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T14:44:29Z",
-  "head_sha": "00beb79937b24f50bd0dc950fe6155625472edf5",
+  "generated_at": "2026-12-28T14:50:29Z",
+  "head_sha": "cef7ce9038b7cfd56c26768c308191a9090515f4",
   "inflow_summary": {
-    "churn_48h": 169,
-    "churn_7d": 562,
+    "churn_48h": 170,
+    "churn_7d": 563,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 143,
+      "ticked": 144,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 427,
+      "ticked": 428,
       "transferred_folded": 0
     },
-    "closed_48h": 143,
-    "closed_7d": 427,
+    "closed_48h": 144,
+    "closed_7d": 428,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 62,
@@ -473,15 +473,15 @@
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 91,
-      "closed_in_file": 16,
-      "dispatchable": 20,
+      "closed": 92,
+      "closed_in_file": 17,
+      "dispatchable": 19,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 11,
+        "inference_gated": 10,
         "operator_gated": 7
       },
       "guarded": 0,
@@ -508,7 +508,7 @@
         "followup_7d": 7,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 16,
+        "open_followup_backed": 15,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -658,7 +658,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-DTAP-2-CRM-PAIR (TU-MH-1 & TU-LED-1 closed)",
-      "open": 20,
+      "open": 19,
       "priority": 0.4286,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): CJ-3d. Wire a representative sample [inference] \u2014 note that the orchestrator's production ",
@@ -5172,22 +5172,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 22,
+        "churn_48h": 14,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 15,
+        "closed_48h": 12,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 3,
@@ -5195,6 +5195,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "KV-STRIDEKV-S2-QSA-DS41F-1",
+            "kind": "ticked",
+            "sha": "cef7ce9038b7cfd56c26768c308191a9090515f4",
+            "text": "[inference] Prototype `StrideKV` batch-shared periodic selection reuse (`W_t = Retrieve(q_t) if \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5256,15 +5265,6 @@
             "kind": "ticked",
             "sha": "d81e9c6cfdfde012d5281bbb0eec1a1e5f4708e1",
             "text": "KVU-16i \u2014 the capacity gate must carry the RUNTIME peak, not only the load-time vram_non_kv_gib.\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0cca1f7ddeefd4332fc5ec5120373b21e89de5a1",
-            "text": "KVU-11c \u2014 replace the TTS nprocs shim with a real thread flag. [inference] The shim (LD_PRELOAD \u2026",
             "window_48h": true
           }
         ],
