@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 58
+      "open": 57
     }
   },
   "duplicates": {},
@@ -1204,22 +1204,22 @@
       "closed_in_file": 27,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_48h": 1,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 5,
+        "closed_48h": 1,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 1,
@@ -1227,6 +1227,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "CTX-LOCKFILE-LSC-AND-ARCHIVE-COMPACTION-1",
+            "kind": "ticked",
+            "sha": "9be458e107b38ab7b9709e368fab6ee9eb64f207",
+            "text": "[non-inference] Behind default-OFF flags on `epyc-orchestrator@4c572018b` `src/prompt_builders/{\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -1288,15 +1297,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "EVL-34 natural-delegation rerun (filed 2026-10-29, ws58 filer B): rerun with a model that actual\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "TB-6 \u2014 Concurrency-aware admission control (VRAM and BANDWIDTH guard). The router/orchestrator",
             "window_48h": false
           }
         ],
@@ -1370,7 +1370,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-28",
       "open": 30,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -2151,8 +2151,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 407,
-      "closed_in_file": 127,
+      "closed": 408,
+      "closed_in_file": 128,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -2176,7 +2176,7 @@
         "intake_48h": 5,
         "intake_7d": 15,
         "open_followup_backed": 42,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -2360,7 +2360,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 54,
+      "open": 53,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",

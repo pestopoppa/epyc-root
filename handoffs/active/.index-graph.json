@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T08:55:03Z",
-  "head_sha": "69c57d08cfa5260eb4545f904841ff0ef2e7af93",
+  "generated_at": "2026-12-28T08:56:31Z",
+  "head_sha": "9be458e107b38ab7b9709e368fab6ee9eb64f207",
   "inflow_summary": {
-    "churn_48h": 91,
-    "churn_7d": 490,
+    "churn_48h": 92,
+    "churn_7d": 491,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 89,
+      "ticked": 90,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 379,
+      "ticked": 380,
       "transferred_folded": 0
     },
-    "closed_48h": 89,
-    "closed_7d": 379,
+    "closed_48h": 90,
+    "closed_7d": 380,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 62,
@@ -4097,7 +4097,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -4116,22 +4116,22 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_48h": 1,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 5,
+        "closed_48h": 1,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 1,
@@ -4139,6 +4139,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "CTX-LOCKFILE-LSC-AND-ARCHIVE-COMPACTION-1",
+            "kind": "ticked",
+            "sha": "9be458e107b38ab7b9709e368fab6ee9eb64f207",
+            "text": "[non-inference] Behind default-OFF flags on `epyc-orchestrator@4c572018b` `src/prompt_builders/{\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -4200,15 +4209,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "EVL-34 natural-delegation rerun (filed 2026-10-29, ws58 filer B): rerun with a model that actual\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "TB-6 \u2014 Concurrency-aware admission control (VRAM and BANDWIDTH guard). The router/orchestrator",
             "window_48h": false
           }
         ],
@@ -4282,7 +4282,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-28",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
       "open": 30,
       "priority": 0.0,
@@ -5393,18 +5393,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 407,
-      "closed_in_file": 127,
-      "dispatchable": 54,
+      "closed": 408,
+      "closed_in_file": 128,
+      "dispatchable": 53,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 7,
         "inference_gated": 24,
         "operator_gated": 22
@@ -5434,7 +5434,7 @@
         "intake_48h": 5,
         "intake_7d": 15,
         "open_followup_backed": 42,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -5619,7 +5619,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 55,
+      "open": 54,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
