@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T20:34:42Z",
-  "head_sha": "8bfc3a4e7a9965dea99c5f92aadd27b81f948851",
+  "generated_at": "2026-12-28T20:36:49Z",
+  "head_sha": "6ef822cb7a4b485c7b7e0a77b0a60c4fd71cd1c5",
   "inflow_summary": {
-    "churn_48h": 187,
-    "churn_7d": 594,
+    "churn_48h": 188,
+    "churn_7d": 595,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 159,
+      "ticked": 160,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 458,
+      "ticked": 459,
       "transferred_folded": 0
     },
-    "closed_48h": 159,
-    "closed_7d": 458,
+    "closed_48h": 160,
+    "closed_7d": 459,
     "followup_48h": 5,
     "followup_7d": 94,
     "intake_48h": 35,
@@ -1600,15 +1600,15 @@
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 187,
-      "closed_in_file": 49,
-      "dispatchable": 14,
+      "closed": 188,
+      "closed_in_file": 50,
+      "dispatchable": 13,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
-        "inference_gated": 3,
+        "inference_gated": 2,
         "operator_gated": 5
       },
       "guarded": 0,
@@ -1635,7 +1635,7 @@
         "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 5,
-        "open_followup_backed": 13,
+        "open_followup_backed": 12,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -1805,7 +1805,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 14,
+      "open": 13,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -4136,22 +4136,22 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 17,
+        "churn_48h": 8,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 9,
+        "closed_48h": 5,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 1,
@@ -4159,6 +4159,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "CF-AB-A7-PROBE",
+            "kind": "ticked",
+            "sha": "6ef822cb7a4b485c7b7e0a77b0a60c4fd71cd1c5",
+            "text": "[inference] Run a prompt-only exact-recall probe built from our own verbatim session logs (key-v\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4221,15 +4230,6 @@
             "sha": "9be458e107b38ab7b9709e368fab6ee9eb64f207",
             "text": "[non-inference] Behind default-OFF flags on `epyc-orchestrator@4c572018b` `src/prompt_builders/{\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "a819f95d6a02974738988ef727abc0547d838c97",
-            "text": "RC-XLLM-PREFILL-1 \u2014 Execute the smallest released, bound native teacher/student endpoint-prefill\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
