@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T18:25:08Z",
-  "head_sha": "f7bf4eb985553f1fecb7b23527ac49441869aed8",
+  "generated_at": "2026-12-28T18:35:55Z",
+  "head_sha": "32bbc665444bc0ce656b51c5b90a59e750f83586",
   "inflow_summary": {
-    "churn_48h": 170,
-    "churn_7d": 575,
+    "churn_48h": 171,
+    "churn_7d": 576,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 142,
+      "ticked": 143,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 439,
+      "ticked": 440,
       "transferred_folded": 0
     },
-    "closed_48h": 142,
-    "closed_7d": 439,
+    "closed_48h": 143,
+    "closed_7d": 440,
     "followup_48h": 3,
     "followup_7d": 92,
     "intake_48h": 40,
@@ -488,22 +488,22 @@
       "handoff": "benchmark-suites.md",
       "id": "EVL-08",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 17,
+        "churn_48h": 7,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 7,
+        "closed_48h": 4,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
@@ -511,6 +511,15 @@
         "open_followup_backed": 13,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "32bbc665444bc0ce656b51c5b90a59e750f83586",
+            "text": "CJ-6a. Acquire the corpus [inference] \u2014 allenai/IFBench, Apache-2.0 code, ODC-BY data. 300 promp\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -572,15 +581,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "CJ-1e. Verify discrimination across \u22652 fleet models \u2014 vendor keys already span the fleet",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CJ-2e. Verify discrimination across \u22652 fleet models \u2014 the strongest candidate for",
             "window_48h": false
           }
         ],
@@ -682,15 +682,15 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 187,
-      "closed_in_file": 48,
-      "dispatchable": 12,
+      "closed": 188,
+      "closed_in_file": 49,
+      "dispatchable": 11,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 4,
+        "inference_gated": 3,
         "operator_gated": 7
       },
       "guarded": 0,
@@ -717,7 +717,7 @@
         "followup_7d": 1,
         "intake_48h": 3,
         "intake_7d": 10,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -868,7 +868,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 13,
+      "open": 12,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",

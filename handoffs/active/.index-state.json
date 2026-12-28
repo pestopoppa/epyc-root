@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 104
+      "open": 103
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -681,22 +681,22 @@
       "closed_in_file": 19,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 17,
+        "churn_48h": 7,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 7,
+        "closed_48h": 4,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
@@ -704,6 +704,15 @@
         "open_followup_backed": 13,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "32bbc665444bc0ce656b51c5b90a59e750f83586",
+            "text": "CJ-6a. Acquire the corpus [inference] \u2014 allenai/IFBench, Apache-2.0 code, ODC-BY data. 300 promp\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -765,15 +774,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "CJ-1e. Verify discrimination across \u22652 fleet models \u2014 vendor keys already span the fleet",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CJ-2e. Verify discrimination across \u22652 fleet models \u2014 the strongest candidate for",
             "window_48h": false
           }
         ],
@@ -3047,8 +3047,8 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 187,
-      "closed_in_file": 48,
+      "closed": 188,
+      "closed_in_file": 49,
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
@@ -3071,7 +3071,7 @@
         "followup_7d": 1,
         "intake_48h": 3,
         "intake_7d": 10,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -3221,8 +3221,8 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "needs_owner": 13,
-      "open": 12,
+      "needs_owner": 12,
+      "open": 11,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3230,7 +3230,7 @@
         "evidence": null
       },
       "refused": {
-        "378": "dep"
+        "379": "dep"
       },
       "row_id": "EVL-10",
       "state": "active",

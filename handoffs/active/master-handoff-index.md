@@ -56,7 +56,7 @@ Regenerate with `python3 scripts/handoffs/index_state.py`. Per-handoff detail li
 | pipeline-integration | 1 | 2 | 0 | 2026-12-28 |
 | research-evaluation | 3 | 32 | 0 | 2026-12-28 |
 | reviewer-control-plane | 1 | 12 | 0 | 2026-12-27 |
-| routing-and-optimization | 9 | 104 | 1 | 2026-12-25 |
+| routing-and-optimization | 9 | 103 | 1 | 2026-12-25 |
 | user-facing-harness | 2 | 49 | 1 | 2026-12-01 |
 <!-- END GENERATED index_state -->
 
