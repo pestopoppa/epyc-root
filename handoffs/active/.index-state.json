@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 83
+      "open": 82
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1441,8 +1441,8 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 226,
-      "closed_in_file": 65,
+      "closed": 227,
+      "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -1466,7 +1466,7 @@
         "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 0,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -1601,7 +1601,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 3,
+      "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3979,22 +3979,22 @@
       "closed_in_file": 59,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 30,
+        "churn_48h": 10,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 27,
+          "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 27,
+        "closed_48h": 10,
+        "closed_7d": 28,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 3,
@@ -4002,6 +4002,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "7dcc722020ba505dab787ac34055f6c8cec36007",
+            "text": "RI-20 \u2014 close the ## Routing Intelligence prompt-section gap. [inference] The section (prompt_bu\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4063,15 +4072,6 @@
             "kind": "ticked",
             "sha": "e834fdb88c93c7e46901caba4954fac9f3f2a97e",
             "text": "[inference] Run clean head-to-head `:8198` `KnowLine-4B-Gen5.5` DM-LoRA `v4` (`KnowLine-4B-Gen5.\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "V141-KNOWLINE-TEMP-REFIT-AND-EKFAC-HYGIENE-1",
-            "kind": "ticked",
-            "sha": "551499f79b38ad5408a8fdce4e15aae85ccac469",
-            "text": "[non-inference] Capture the two actionable secondary wins from `COLAB-KNOWLINE-LAPLACE-EKFAC-1` \u2026",
             "window_48h": true
           }
         ],
