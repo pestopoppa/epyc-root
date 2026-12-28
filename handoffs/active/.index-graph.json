@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T07:55:16Z",
-  "head_sha": "650ce3c4c09b45f5dc6e1b2987b742edab7efbc0",
+  "generated_at": "2026-12-28T08:01:33Z",
+  "head_sha": "d9967cbf643e6bbfeb9aae35ed06902ed9716473",
   "inflow_summary": {
     "churn_48h": 78,
     "churn_7d": 477,
@@ -4251,16 +4251,16 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 242,
-      "closed_in_file": 57,
-      "dispatchable": 32,
+      "closed": 243,
+      "closed_in_file": 58,
+      "dispatchable": 31,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 8,
         "inference_gated": 10,
-        "operator_gated": 14
+        "operator_gated": 13
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -4286,7 +4286,7 @@
         "followup_7d": 6,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 22,
+        "open_followup_backed": 21,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -4472,7 +4472,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 32,
+      "open": 31,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -5319,16 +5319,16 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 404,
-      "closed_in_file": 124,
-      "dispatchable": 55,
+      "closed": 405,
+      "closed_in_file": 125,
+      "dispatchable": 54,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 24,
-        "operator_gated": 25
+        "operator_gated": 24
       },
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -5355,7 +5355,7 @@
         "intake_48h": 3,
         "intake_7d": 13,
         "open_followup_backed": 43,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -5542,7 +5542,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 56,
+      "open": 55,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
