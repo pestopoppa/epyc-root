@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-28",
-      "open": 36
+      "open": 35
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -677,8 +677,8 @@
     "benchmark-suites.md": {
       "archived_closed": 75,
       "blocked": 0,
-      "closed": 92,
-      "closed_in_file": 17,
+      "closed": 93,
+      "closed_in_file": 18,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -701,7 +701,7 @@
         "followup_7d": 7,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 15,
+        "open_followup_backed": 14,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -850,8 +850,8 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "needs_owner": 19,
-      "open": 19,
+      "needs_owner": 18,
+      "open": 18,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4379,22 +4379,22 @@
       "closed_in_file": 64,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 19,
-        "churn_7d": 37,
+        "churn_48h": 20,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 18,
-        "closed_7d": 32,
+        "closed_48h": 19,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -4402,6 +4402,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "3315fc31dbebbd629c83391e0217e36e01f8d7b3",
+            "text": "CS-8.STT6 \u2014 confirmation run of the advancing STT arms on the private CS-4 confirmation stratum,\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4463,15 +4472,6 @@
             "kind": "ticked",
             "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
             "text": "CS-28 \u2014 decide where the port lives and design it, after CS-8 names the winner. [non-inference]",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
-            "text": "CS-29 \u2014 port the decoder and conversion. [non-inference]",
             "window_48h": true
           }
         ],

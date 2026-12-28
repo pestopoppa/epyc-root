@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T17:13:53Z",
-  "head_sha": "526d24ac5e1bea143d09728e0238a0ccdefb24ed",
+  "generated_at": "2026-12-28T17:20:03Z",
+  "head_sha": "3315fc31dbebbd629c83391e0217e36e01f8d7b3",
   "inflow_summary": {
-    "churn_48h": 167,
-    "churn_7d": 569,
+    "churn_48h": 168,
+    "churn_7d": 570,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 140,
+      "ticked": 141,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 434,
+      "ticked": 435,
       "transferred_folded": 0
     },
-    "closed_48h": 140,
-    "closed_7d": 434,
+    "closed_48h": 141,
+    "closed_7d": 435,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 40,
@@ -473,15 +473,15 @@
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 92,
-      "closed_in_file": 17,
-      "dispatchable": 19,
+      "closed": 93,
+      "closed_in_file": 18,
+      "dispatchable": 18,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 10,
+        "inference_gated": 9,
         "operator_gated": 7
       },
       "guarded": 0,
@@ -508,7 +508,7 @@
         "followup_7d": 7,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 15,
+        "open_followup_backed": 14,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -658,7 +658,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-DTAP-2-CRM-PAIR (TU-MH-1 & TU-LED-1 closed)",
-      "open": 19,
+      "open": 18,
       "priority": 0.4286,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): CJ-3d. Wire a representative sample [inference] \u2014 note that the orchestrator's production ",
@@ -2466,22 +2466,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 19,
-        "churn_7d": 37,
+        "churn_48h": 20,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 18,
-        "closed_7d": 32,
+        "closed_48h": 19,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -2489,6 +2489,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "3315fc31dbebbd629c83391e0217e36e01f8d7b3",
+            "text": "CS-8.STT6 \u2014 confirmation run of the advancing STT arms on the private CS-4 confirmation stratum,\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2550,15 +2559,6 @@
             "kind": "ticked",
             "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
             "text": "CS-28 \u2014 decide where the port lives and design it, after CS-8 names the winner. [non-inference]",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
-            "text": "CS-29 \u2014 port the decoder and conversion. [non-inference]",
             "window_48h": true
           }
         ],
