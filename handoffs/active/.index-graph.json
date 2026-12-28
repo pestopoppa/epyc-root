@@ -194,29 +194,29 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T14:31:46Z",
-  "head_sha": "9ffba65f5ebfec12ca30b0ed5a0cbd6ef2261a4c",
+  "generated_at": "2026-12-28T14:35:17Z",
+  "head_sha": "d2b66f4f8976f7d273d2f1c25df201b5d9467b57",
   "inflow_summary": {
-    "churn_48h": 162,
-    "churn_7d": 557,
+    "churn_48h": 164,
+    "churn_7d": 559,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 136,
+      "ticked": 138,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 422,
+      "ticked": 424,
       "transferred_folded": 0
     },
-    "closed_48h": 136,
-    "closed_7d": 422,
+    "closed_48h": 138,
+    "closed_7d": 424,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 62,
-    "intake_7d": 150,
+    "intake_7d": 148,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -682,44 +682,53 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 185,
-      "closed_in_file": 46,
-      "dispatchable": 14,
+      "closed": 186,
+      "closed_in_file": 47,
+      "dispatchable": 13,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 5,
-        "operator_gated": 8
+        "operator_gated": 7
       },
       "guarded": 0,
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 20,
+        "churn_48h": 10,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 16,
+        "closed_48h": 8,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 10,
-        "open_followup_backed": 12,
+        "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d2b66f4f8976f7d273d2f1c25df201b5d9467b57",
+            "text": "M-27d.1 \u2014 add an interactive/cron source label to the episodic write path, then re-run the 8-que\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -781,15 +790,6 @@
             "kind": "removed_declined",
             "sha": "fb8f89a30167dcc05e3dc02f26ab5b1e1cbc266c",
             "text": "[non-inference] Implement offline `T-MEM` scoped semantic-slot supersession in `orchestration/re\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "V141-JEPA-SWM-RETRIEVAL-WIRE-1",
-            "kind": "ticked",
-            "sha": "09bec86be7a593dcce452c07ea74bb8c8d2fcc37",
-            "text": "[non-inference] Triggered by `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` GO_PROMOTE (`EIR@f75528a86`, `ep\u2026",
             "window_48h": true
           }
         ],
@@ -868,7 +868,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 15,
+      "open": 14,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -926,7 +926,7 @@
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
-        "intake_7d": 5,
+        "intake_7d": 4,
         "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -1062,18 +1062,6 @@
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "id": "EVAL-PASS-POW-K-REPORTING-1",
-            "intakes": [
-              "intake-4431",
-              "intake-4399"
-            ],
-            "title": "[non-inference] (Dec 21 follow-up, Stanford Local AI Lab `intake-4399`/`intake-4431`): Extend `e\u2026",
-            "ts": "2026-12-21T14:34:12+00:00",
-            "via": "research(intake): file Dec 21 operator-approved [non-inf",
-            "window_48h": false
           }
         ]
       },
@@ -1137,7 +1125,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_7d": 0,
         "open_followup_backed": 0,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -1179,20 +1167,7 @@
           }
         ],
         "recent_followups": [],
-        "recent_intakes": [
-          {
-            "date": "2026-12-21",
-            "id": "AK-ADVERSARIAL-BOUNDARY-ORACLE-1",
-            "intakes": [
-              "intake-4410",
-              "intake-4391"
-            ],
-            "title": "[non-inference] (Dec 21 follow-up, F1 Lanyon forensic audit `intake-4391..4397`, `intake-4410..4\u2026",
-            "ts": "2026-12-21T14:34:12+00:00",
-            "via": "research(intake): file Dec 21 operator-approved [non-inf",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-12-25",
       "next_action": "Rebase AK-GAP-1-STOCH-ACCEPT onto champion & run AK-Q38FN-SERVED-CENSUS whole-host",
@@ -3895,22 +3870,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 35,
+        "churn_48h": 9,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 12,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 23,
+        "closed_48h": 8,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -3918,6 +3893,15 @@
         "open_followup_backed": 18,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d2b66f4f8976f7d273d2f1c25df201b5d9467b57",
+            "text": "AP-72 (S3-AP-10) \u2014 metric-event physicality bound in SafetyGate. [inference] A trial whose repor\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3979,15 +3963,6 @@
             "kind": "ticked",
             "sha": "206a78c3c8b5d13b4ef8cc3982dc9ab9d2e5b9e1",
             "text": "[non-inference] P0.2 P2 amendment bundle signed (rate-axis era-fence first) + discriminability g\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "AP-RAS-1SE-AND-GEPA-OMNI-1",
-            "kind": "ticked",
-            "sha": "08fdd018913a6853483d6fc9e6b3e5c6cc191c90",
-            "text": "[non-inference] Upgrade `scripts/autopilot/lexicographic_selection.py` (`compare_lexicographic`)\u2026",
             "window_48h": true
           }
         ],
@@ -5416,16 +5391,16 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 415,
-      "closed_in_file": 135,
-      "dispatchable": 47,
+      "closed": 417,
+      "closed_in_file": 137,
+      "dispatchable": 45,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
-        "inference_gated": 24,
-        "operator_gated": 18
+        "inference_gated": 23,
+        "operator_gated": 17
       },
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -5451,8 +5426,8 @@
         "followup_7d": 8,
         "intake_48h": 5,
         "intake_7d": 15,
-        "open_followup_backed": 37,
-        "open_intake_backed": 11,
+        "open_followup_backed": 36,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -5637,7 +5612,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 48,
+      "open": 46,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

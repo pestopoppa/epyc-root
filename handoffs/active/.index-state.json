@@ -28,13 +28,13 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 110
+      "open": 109
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 51
+      "open": 49
     }
   },
   "duplicates": {},
@@ -419,7 +419,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_7d": 0,
         "open_followup_backed": 0,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -461,20 +461,7 @@
           }
         ],
         "recent_followups": [],
-        "recent_intakes": [
-          {
-            "date": "2026-12-21",
-            "id": "AK-ADVERSARIAL-BOUNDARY-ORACLE-1",
-            "intakes": [
-              "intake-4410",
-              "intake-4391"
-            ],
-            "title": "[non-inference] (Dec 21 follow-up, F1 Lanyon forensic audit `intake-4391..4397`, `intake-4410..4\u2026",
-            "ts": "2026-12-21T14:34:12+00:00",
-            "via": "research(intake): file Dec 21 operator-approved [non-inf",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-12-25",
       "open": 0,
@@ -495,22 +482,22 @@
       "closed_in_file": 75,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 35,
+        "churn_48h": 9,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 12,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 23,
+        "closed_48h": 8,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -518,6 +505,15 @@
         "open_followup_backed": 18,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d2b66f4f8976f7d273d2f1c25df201b5d9467b57",
+            "text": "AP-72 (S3-AP-10) \u2014 metric-event physicality bound in SafetyGate. [inference] A trial whose repor\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -579,15 +575,6 @@
             "kind": "ticked",
             "sha": "206a78c3c8b5d13b4ef8cc3982dc9ab9d2e5b9e1",
             "text": "[non-inference] P0.2 P2 amendment bundle signed (rate-axis era-fence first) + discriminability g\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "AP-RAS-1SE-AND-GEPA-OMNI-1",
-            "kind": "ticked",
-            "sha": "08fdd018913a6853483d6fc9e6b3e5c6cc191c90",
-            "text": "[non-inference] Upgrade `scripts/autopilot/lexicographic_selection.py` (`compare_lexicographic`)\u2026",
             "window_48h": true
           }
         ],
@@ -1991,7 +1978,7 @@
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
-        "intake_7d": 5,
+        "intake_7d": 4,
         "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2127,18 +2114,6 @@
             "ts": "2026-12-22T11:26:34+00:00",
             "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "id": "EVAL-PASS-POW-K-REPORTING-1",
-            "intakes": [
-              "intake-4431",
-              "intake-4399"
-            ],
-            "title": "[non-inference] (Dec 21 follow-up, Stanford Local AI Lab `intake-4399`/`intake-4431`): Extend `e\u2026",
-            "ts": "2026-12-21T14:34:12+00:00",
-            "via": "research(intake): file Dec 21 operator-approved [non-inf",
-            "window_48h": false
           }
         ]
       },
@@ -2157,8 +2132,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 415,
-      "closed_in_file": 135,
+      "closed": 417,
+      "closed_in_file": 137,
       "guarded": 0,
       "inflow": {
         "churn_48h": 17,
@@ -2181,8 +2156,8 @@
         "followup_7d": 8,
         "intake_48h": 5,
         "intake_7d": 15,
-        "open_followup_backed": 37,
-        "open_intake_backed": 11,
+        "open_followup_backed": 36,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -2366,7 +2341,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 47,
+      "open": 45,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3090,33 +3065,42 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 185,
-      "closed_in_file": 46,
+      "closed": 186,
+      "closed_in_file": 47,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 20,
+        "churn_48h": 10,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 16,
+        "closed_48h": 8,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 10,
-        "open_followup_backed": 12,
+        "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d2b66f4f8976f7d273d2f1c25df201b5d9467b57",
+            "text": "M-27d.1 \u2014 add an interactive/cron source label to the episodic write path, then re-run the 8-que\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3178,15 +3162,6 @@
             "kind": "removed_declined",
             "sha": "fb8f89a30167dcc05e3dc02f26ab5b1e1cbc266c",
             "text": "[non-inference] Implement offline `T-MEM` scoped semantic-slot supersession in `orchestration/re\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "V141-JEPA-SWM-RETRIEVAL-WIRE-1",
-            "kind": "ticked",
-            "sha": "09bec86be7a593dcce452c07ea74bb8c8d2fcc37",
-            "text": "[non-inference] Triggered by `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` GO_PROMOTE (`EIR@f75528a86`, `ep\u2026",
             "window_48h": true
           }
         ],
@@ -3264,8 +3239,8 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "needs_owner": 15,
-      "open": 14,
+      "needs_owner": 14,
+      "open": 13,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
