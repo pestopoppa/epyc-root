@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 102
+      "open": 101
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -469,8 +469,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 390,
-      "closed_in_file": 76,
+      "closed": 391,
+      "closed_in_file": 77,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -494,7 +494,7 @@
         "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 17,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -663,7 +663,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 25,
+      "open": 24,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3087,7 +3087,7 @@
         "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 10,
         "open_followup_backed": 9,
         "open_intake_backed": 3,
@@ -3209,7 +3209,7 @@
             "title": "[inference] Follow-up to `V141-JEPA-SWM-RETRIEVAL-WIRE-1` (`epyc-orchestrator@a1500e2d0`, `EIR@f\u2026",
             "ts": "2026-12-26T19:57:47+00:00",
             "via": "handoffs(s5): Zero-Missed-Fold secondary wins \u2014 KnowLine",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-26",
@@ -3856,22 +3856,22 @@
       "closed_in_file": 27,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 9,
+        "churn_48h": 7,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 8,
+        "closed_48h": 7,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3879,6 +3879,24 @@
         "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "2ca69c14451a77b0739c57417e2c5c5e620b8a22",
+            "text": "LB-4 \u2014 Paired throughput A/B per policy [inference] under P-AB-1 + P-SPEED-OBJ (task-rate axis, \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "2ca69c14451a77b0739c57417e2c5c5e620b8a22",
+            "text": "LB-7 \u2014 M3 baseline floor measurement [inference]: full plane (shadow\u2192enforce candidate config) v\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3931,24 +3949,6 @@
             "kind": "ticked",
             "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "HG-4 \u2014 Escalation-precision human-audit protocol [non-inference]: sampling rate + operator caden\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
-            "text": "LB-6 \u2014 THE BUDGET GATE [non-inference] \u2014 \u23f3 metric + decision procedure DRAFTED \u2705 2026-07-17 (see\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "dest": null,
-            "id": "REV-T3CODE-EVIDENCE-BOUNDARY-1",
-            "kind": "ticked",
-            "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
-            "text": "[non-inference] Specify and test the trial evidence boundary for t3code-driven sessions: export \u2026",
             "window_48h": false
           }
         ],
@@ -4014,7 +4014,7 @@
         "closed_7d": 33,
         "followup_48h": 2,
         "followup_7d": 6,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 8,
         "open_followup_backed": 15,
         "open_intake_backed": 8,
@@ -4172,7 +4172,7 @@
             "title": "[non-inference] Capture the two actionable secondary wins from `COLAB-KNOWLINE-LAPLACE-EKFAC-1` \u2026",
             "ts": "2026-12-26T19:57:47+00:00",
             "via": "handoffs(s5): Zero-Missed-Fold secondary wins \u2014 KnowLine",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
