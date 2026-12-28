@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T08:11:23Z",
-  "head_sha": "f890600eb0685ec5f2a7341e7a741b936693769b",
+  "generated_at": "2026-12-28T08:15:59Z",
+  "head_sha": "cf509361d24988a0c2c882ac60f3cd7a94328b3a",
   "inflow_summary": {
-    "churn_48h": 80,
-    "churn_7d": 479,
+    "churn_48h": 81,
+    "churn_7d": 480,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 78,
+      "ticked": 79,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 368,
+      "ticked": 369,
       "transferred_folded": 0
     },
-    "closed_48h": 78,
-    "closed_7d": 368,
+    "closed_48h": 79,
+    "closed_7d": 369,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 44,
@@ -2694,22 +2694,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 19,
+        "churn_48h": 7,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 19,
+        "closed_48h": 7,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -2717,6 +2717,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "NEW-16",
+            "kind": "ticked",
+            "sha": "cf509361d24988a0c2c882ac60f3cd7a94328b3a",
+            "text": "[inference] Prototype faithful ChunkKV only on a fresh `llama.cpp-experimental` tree after an \u2705 \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2778,15 +2787,6 @@
             "kind": "ticked",
             "sha": "59044ca905ef4286d3be3a6c9784f238859c3069",
             "text": "[inference] Port FITQ 2.0's ~150-line Apache-2.0 C99 LUT-free 32-bit integer trellis decoder plu\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QUANT-MERGE-GGUF-SR-STAY-AND-Q4K-CODEC-1",
-            "kind": "ticked",
-            "sha": "62d90220911bcee2a86b0dc07e1ec7bef5f02885",
-            "text": "[non-inference] Adopt copy-preserving binary GGUF LoRA merging (merge-gguf frozen-scale SR vs SR\u2026",
             "window_48h": false
           }
         ],
@@ -4258,9 +4258,9 @@
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 8,
+        "dep_blocked": 9,
         "inference_gated": 10,
-        "operator_gated": 13
+        "operator_gated": 12
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -5326,9 +5326,9 @@
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 7,
+        "dep_blocked": 8,
         "inference_gated": 24,
-        "operator_gated": 24
+        "operator_gated": 23
       },
       "guarded": 0,
       "handoff": "harness-program.md",
