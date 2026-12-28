@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T08:17:58Z",
-  "head_sha": "81a777d097b4d5faa521abeb8e55a5128bd67b75",
+  "generated_at": "2026-12-28T08:23:25Z",
+  "head_sha": "6142c38fe740e043020d85aa4260a0fdd854139f",
   "inflow_summary": {
-    "churn_48h": 81,
-    "churn_7d": 480,
+    "churn_48h": 82,
+    "churn_7d": 481,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 79,
+      "ticked": 80,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 369,
+      "ticked": 370,
       "transferred_folded": 0
     },
-    "closed_48h": 79,
-    "closed_7d": 369,
+    "closed_48h": 80,
+    "closed_7d": 370,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 44,
@@ -3835,14 +3835,14 @@
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 383,
-      "closed_in_file": 69,
-      "dispatchable": 30,
+      "closed": 384,
+      "closed_in_file": 70,
+      "dispatchable": 29,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 7,
+        "dep_blocked": 6,
         "inference_gated": 4,
         "operator_gated": 19
       },
@@ -3870,7 +3870,7 @@
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 5,
-        "open_followup_backed": 21,
+        "open_followup_backed": 20,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -4031,7 +4031,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 30,
+      "open": 29,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -5334,22 +5334,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 35,
+        "churn_48h": 8,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 31,
+          "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 31,
+        "closed_48h": 8,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 3,
@@ -5357,6 +5357,15 @@
         "open_followup_backed": 43,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "HARNESS-REPL-PURE-STDLIB-ARM-1",
+            "kind": "ticked",
+            "sha": "6142c38fe740e043020d85aa4260a0fdd854139f",
+            "text": "[inference] Add a default-OFF `pure_stdlib` tool-surface arm (hiding redundant predefined file/B\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5419,15 +5428,6 @@
             "sha": "154d070889676d4f129cb7e2be33d9648ca61717",
             "text": "[non-inference] Build unified Linux CUA & T3/UFH harness adapter combining accessibility-first A\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "48afb309173dcf17598df48757f564eba82b2220",
-            "text": "UFH14-B1d \u2014 STACKCHANGE: per-role request timeouts cannot cover a full-context prefill. [inferen\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
