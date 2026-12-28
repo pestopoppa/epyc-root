@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T14:35:17Z",
-  "head_sha": "d2b66f4f8976f7d273d2f1c25df201b5d9467b57",
+  "generated_at": "2026-12-28T14:37:01Z",
+  "head_sha": "fc0312593616cea40f1bed76a16ffc1cb67186a6",
   "inflow_summary": {
-    "churn_48h": 164,
-    "churn_7d": 559,
+    "churn_48h": 167,
+    "churn_7d": 562,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 138,
+      "ticked": 141,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 424,
+      "ticked": 427,
       "transferred_folded": 0
     },
-    "closed_48h": 138,
-    "closed_7d": 424,
+    "closed_48h": 141,
+    "closed_7d": 427,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 62,
@@ -697,22 +697,22 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 21,
+        "churn_48h": 11,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 17,
+        "closed_48h": 9,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -720,6 +720,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "fc0312593616cea40f1bed76a16ffc1cb67186a6",
+            "text": "M-20 \u2014 telemetry and evaluation for the model-initiated recall() / route_advice() REPL tools [in\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -781,15 +790,6 @@
             "kind": "ticked",
             "sha": "f979f8b476bcf960c16c00b29034b0ff2d81f993",
             "text": "D-RI-CONTAIN \u2014 Add a killable, resource-limited CPython execution lane behind the existing REPL \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "MEM-TMEM-SUPERSESSION-AND-CONFIDENCE-1",
-            "kind": "removed_declined",
-            "sha": "fb8f89a30167dcc05e3dc02f26ab5b1e1cbc266c",
-            "text": "[non-inference] Implement offline `T-MEM` scoped semantic-slot supersession in `orchestration/re\u2026",
             "window_48h": true
           }
         ],
@@ -4292,15 +4292,15 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 250,
-      "closed_in_file": 65,
-      "dispatchable": 24,
+      "closed": 251,
+      "closed_in_file": 66,
+      "dispatchable": 23,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
-        "inference_gated": 8,
+        "inference_gated": 7,
         "operator_gated": 10
       },
       "guarded": 0,
@@ -4327,7 +4327,7 @@
         "followup_7d": 6,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 16,
+        "open_followup_backed": 15,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -4513,7 +4513,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 24,
+      "open": 23,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -5406,22 +5406,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 17,
-        "churn_7d": 45,
+        "churn_48h": 19,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 14,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 38,
+          "ticked": 40,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 38,
+        "closed_48h": 16,
+        "closed_7d": 40,
         "followup_48h": 1,
         "followup_7d": 8,
         "intake_48h": 5,
@@ -5429,6 +5429,24 @@
         "open_followup_backed": 36,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "fc0312593616cea40f1bed76a16ffc1cb67186a6",
+            "text": "WP-15.3 \u2014 capture two dispatch.v1 frontdoor windows (fit + holdout) after the next stack start, \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "fc0312593616cea40f1bed76a16ffc1cb67186a6",
+            "text": "WP-15 \u2014 Replay-score KV-length-aware instance selection on the frontdoor fleet (intake-2119#reco\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5481,24 +5499,6 @@
             "kind": "ticked",
             "sha": "04a89bf080c731aade1171e436155960f9c7d0c9",
             "text": "HIL-15a \u2014 Flag-on trace generation run for the dependency AUC table (needs an inference window).\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "SWARM-RELAY-DOV-AND-RESTART-CONTROLS-1",
-            "kind": "ticked",
-            "sha": "66a2e0799567f9a7807cc337b8ae86a0b025eb86",
-            "text": "[non-inference] Implement three empirical swarm-discipline controls in `epyc-orchestrator@4c5720\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "UFH-CUA-BOUNDED-EVENTS-AND-GUARDS-1",
-            "kind": "ticked",
-            "sha": "b45de0463739b47b7344551756ae05a2e07d5b5d",
-            "text": "[non-inference] Extend `epyc-orchestrator@4c572018b` `src/cua/linux_sandbox_harness.py:21,39,126\u2026",
             "window_48h": true
           }
         ],
