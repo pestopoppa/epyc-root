@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T17:08:05Z",
-  "head_sha": "c6f7915744bcf452dd11b5dad55c84d9fd715a59",
+  "generated_at": "2026-12-28T17:13:53Z",
+  "head_sha": "526d24ac5e1bea143d09728e0238a0ccdefb24ed",
   "inflow_summary": {
-    "churn_48h": 166,
-    "churn_7d": 568,
+    "churn_48h": 167,
+    "churn_7d": 569,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 139,
+      "ticked": 140,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 433,
+      "ticked": 434,
       "transferred_folded": 0
     },
-    "closed_48h": 139,
-    "closed_7d": 433,
+    "closed_48h": 140,
+    "closed_7d": 434,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 40,
@@ -2451,14 +2451,14 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 184,
-      "closed_in_file": 63,
-      "dispatchable": 10,
+      "closed": 185,
+      "closed_in_file": 64,
+      "dispatchable": 9,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 8,
+        "dep_blocked": 7,
         "inference_gated": 2,
         "operator_gated": 2
       },
@@ -2466,29 +2466,38 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 18,
-        "churn_7d": 36,
+        "churn_48h": 19,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 31,
+          "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 17,
-        "closed_7d": 31,
+        "closed_48h": 18,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 6,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "526d24ac5e1bea143d09728e0238a0ccdefb24ed",
+            "text": "CS-22.T1 \u2014 text-only end-of-turn arm: a three-state prompt on a resident-class LLM over the stre\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2550,15 +2559,6 @@
             "kind": "ticked",
             "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
             "text": "CS-29 \u2014 port the decoder and conversion. [non-inference]",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
-            "text": "CS-31 \u2014 port speech output to ggml with streaming. [non-inference]",
             "window_48h": true
           }
         ],
@@ -2651,7 +2651,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 12,
+      "open": 11,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
