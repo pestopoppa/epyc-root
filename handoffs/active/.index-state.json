@@ -3203,7 +3203,7 @@
         "evidence": null
       },
       "refused": {
-        "376": "dep"
+        "377": "dep"
       },
       "row_id": "EVL-10",
       "state": "active",
@@ -3924,22 +3924,22 @@
       "closed_in_file": 57,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 27,
+        "churn_48h": 8,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 24,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 24,
+        "closed_48h": 8,
+        "closed_7d": 26,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 3,
@@ -3947,6 +3947,24 @@
         "open_followup_backed": 22,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "650ce3c4c09b45f5dc6e1b2987b742edab7efbc0",
+            "text": "TD-29.M0a \u2014 Report prefill tokens on the /completion lane. [inference] (filed 2026-10-01) Popula\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "650ce3c4c09b45f5dc6e1b2987b742edab7efbc0",
+            "text": "TD-29.M3 \u2014 Trim the JSON-mode output. [inference] In shadow mode emit no confidence fields, and \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4000,24 +4018,6 @@
             "sha": "661f305540c2339069cbb83afcaef56d9b38a907",
             "text": "TD-1d.0 \u2014 OWNER/OPERATOR: re-settle the acceptance. [non-inference] Either re-run the 09-17 arms\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "018552901c753852c13f3c024b543c9a6aea08d3",
-            "text": "TD-14 \u2014 Per-candidate descriptions on Question: live no-harm acceptance. [inference] Optional al\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "V141-ROUTE-MOER-FEATURES",
-            "kind": "ticked",
-            "sha": "e448430f4a9ebe67d717a94e36bfd8b877674470",
-            "text": "[non-inference] Wire prefill MoER features into router shadow ingestion using `ROUTE-MOER-SHADOW\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
