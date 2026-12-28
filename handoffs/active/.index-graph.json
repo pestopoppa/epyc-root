@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T09:00:08Z",
-  "head_sha": "d116b5b82c3fd0215f9093358887a2936734ae0f",
+  "generated_at": "2026-12-28T09:00:56Z",
+  "head_sha": "210ae0794fbe2e461c7b3ed8e532eb16bb766f4a",
   "inflow_summary": {
     "churn_48h": 96,
     "churn_7d": 495,
@@ -682,16 +682,16 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 183,
-      "closed_in_file": 44,
-      "dispatchable": 16,
+      "closed": 184,
+      "closed_in_file": 45,
+      "dispatchable": 15,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 5,
-        "operator_gated": 10
+        "operator_gated": 9
       },
       "guarded": 0,
       "handoff": "memory-program.md",
@@ -718,7 +718,7 @@
         "intake_48h": 4,
         "intake_7d": 10,
         "open_followup_backed": 13,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -868,7 +868,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 17,
+      "open": 16,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -3628,18 +3628,18 @@
       "track": "colab ultra 20x training program"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 3,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 151,
-      "closed_in_file": 2,
-      "dispatchable": 3,
+      "closed": 152,
+      "closed_in_file": 3,
+      "dispatchable": 2,
       "domain": "pipeline-integration",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 0,
         "inference_gated": 1,
         "operator_gated": 1
@@ -3669,7 +3669,7 @@
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 1,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3711,7 +3711,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run PIP02-PADDLE-STACK-ENTRY post-v11 before Autopilot relaunch (WIKI-LINT-NONVIDYA-STALENESS-1 e9ac4c98f closed); AEI-KB-BREADCRUMB-AB",
-      "open": 3,
+      "open": 2,
       "priority": 0.25,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AEI-KB-BREADCRUMB-AB [inference] Build a side kb-search index whose encoded chunk text is ",
@@ -3866,18 +3866,18 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 385,
-      "closed_in_file": 71,
-      "dispatchable": 30,
+      "closed": 386,
+      "closed_in_file": 72,
+      "dispatchable": 29,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 4,
         "operator_gated": 19
@@ -3907,7 +3907,7 @@
         "intake_48h": 3,
         "intake_7d": 7,
         "open_followup_backed": 20,
-        "open_intake_backed": 10,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -4077,7 +4077,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 30,
+      "open": 29,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -5393,18 +5393,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 408,
-      "closed_in_file": 128,
-      "dispatchable": 53,
+      "closed": 409,
+      "closed_in_file": 129,
+      "dispatchable": 52,
       "domain": "user-facing-harness",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 24,
         "operator_gated": 22
@@ -5434,7 +5434,7 @@
         "intake_48h": 5,
         "intake_7d": 15,
         "open_followup_backed": 42,
-        "open_intake_backed": 12,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -5619,7 +5619,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 54,
+      "open": 53,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
