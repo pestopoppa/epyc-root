@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T19:18:23Z",
-  "head_sha": "7a90094888a1f94c625023e5df3d21d585c40280",
+  "generated_at": "2026-12-28T19:19:25Z",
+  "head_sha": "8741beae8251ebdde49c79fd485bfd80ddecbddb",
   "inflow_summary": {
-    "churn_48h": 181,
-    "churn_7d": 586,
+    "churn_48h": 182,
+    "churn_7d": 587,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 153,
+      "ticked": 154,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 450,
+      "ticked": 451,
       "transferred_folded": 0
     },
-    "closed_48h": 153,
-    "closed_7d": 450,
+    "closed_48h": 154,
+    "closed_7d": 451,
     "followup_48h": 5,
     "followup_7d": 94,
     "intake_48h": 40,
@@ -488,22 +488,22 @@
       "handoff": "benchmark-suites.md",
       "id": "EVL-08",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 19,
+        "churn_48h": 9,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 9,
+        "closed_48h": 6,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
@@ -511,6 +511,15 @@
         "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "8741beae8251ebdde49c79fd485bfd80ddecbddb",
+            "text": "MF-RR-1 \u2014 Reasoning-runaway repair. [inference] When a turn hits the token cap with no code/tool\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -572,15 +581,6 @@
             "kind": "removed_declined",
             "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
             "text": "CJ-6e. Record the noise floor BEFORE wiring, not after the first false alarm. [inference] At n=3\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "CJ-19",
-            "kind": "ticked",
-            "sha": "4fa3e3a179ce9d24ba2b28407b25e6e602706eeb",
-            "text": "[inference] Test Qwen3-0.6B as drafter for HC-8B (tokenizer-compatible, vanilla Qwen3) One compa\u2026",
             "window_48h": true
           }
         ],
@@ -3730,15 +3730,15 @@
       "blocked_by": [
         "INF-77"
       ],
-      "closed": 124,
-      "closed_in_file": 22,
-      "dispatchable": 11,
+      "closed": 125,
+      "closed_in_file": 23,
+      "dispatchable": 10,
       "domain": "reviewer-control-plane",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 10,
+        "inference_gated": 9,
         "operator_gated": 1
       },
       "guarded": 0,
@@ -3765,7 +3765,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -3849,7 +3849,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
-      "open": 11,
+      "open": 10,
       "priority": 0.0714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (O): HG-4 \u2014 Escalation-precision human-audit protocol [non-inference]: sampling rate + operator",
