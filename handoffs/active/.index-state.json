@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 136
+      "open": 135
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1200,8 +1200,8 @@
     "context-and-token-economy.md": {
       "archived_closed": 213,
       "blocked": 0,
-      "closed": 239,
-      "closed_in_file": 26,
+      "closed": 240,
+      "closed_in_file": 27,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -1225,7 +1225,7 @@
         "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 20,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -1371,7 +1371,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 31,
+      "open": 30,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1445,22 +1445,22 @@
       "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_48h": 1,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 7,
+        "closed_48h": 1,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -1468,6 +1468,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "FTLC-ZEN5-AVX512-AND-JSON-DIAG-PROBE-1",
+            "kind": "ticked",
+            "sha": "69c57d08cfa5260eb4545f904841ff0ef2e7af93",
+            "text": "[non-inference] On an isolated standalone source-complete GGML CPU kernel harness (zero hipcc/pr\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -1530,15 +1539,6 @@
             "sha": "c86f5d98ea9b08a8db798ae723a8d74bcd7051ba",
             "text": "[inference] Generalize the fork's `n==5` single-pass `gemm4xN` (`0d270f99b` in `ggml/src/ggml-cp\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "CPU-TOPP-PREFILTER-BENCH-1",
-            "kind": "ticked",
-            "sha": "cb5edda2ccb31ad6cb71b0aa5fc279b636b6d203",
-            "text": "[inference] Audit served orchestrator/server sampler chains for top_p/min_p without top_k at V=2\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1600,7 +1600,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-28",
       "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
