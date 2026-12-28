@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 80
+      "open": 79
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1006,7 +1006,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 36,
+      "closed": 37,
       "guarded": 0,
       "inflow": {
         "churn_48h": 12,
@@ -1030,7 +1030,7 @@
         "intake_48h": 14,
         "intake_7d": 24,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -1186,7 +1186,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 6,
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2381,22 +2381,22 @@
       "closed_in_file": 78,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 34,
+        "churn_48h": 16,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 30,
+          "ticked": 31,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
-        "closed_7d": 30,
+        "closed_48h": 16,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 8,
@@ -2404,6 +2404,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "V141-HIPGRAPH-BOUNDARY-AND-KV-OVERLAP-1",
+            "kind": "ticked",
+            "sha": "c9ae1c7dd004cf8ef3b8b068e4f5fb9914f9ec41",
+            "text": "[inference] On the experimental v14.1 HIP branch (never mutating sealed v14), port ESPA/LUMI att\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2465,15 +2474,6 @@
             "kind": "ticked",
             "sha": "7976d707e7634e3429955ef6de4d2b697f15a135",
             "text": "[inference] Integrate `D=512` MLA `Q8_0` SDWA byte conversion (`mla_d512_sdwa_byte_cvt.patch`, `\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-TPOOL-NSEQ-GUARD",
-            "kind": "ticked",
-            "sha": "40d846842b1454688363e840bf33a608186eb649",
-            "text": "[inference] Make `s2-tpool-nseq-guard-v13.1@d09dcd78b` the first `v14.1` cherry-pick on the expe\u2026",
             "window_48h": true
           }
         ],
