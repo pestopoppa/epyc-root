@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-27T23:35:30Z",
-  "head_sha": "4714bae9f03991f28e568dcce4a9ec680b1759ef",
+  "generated_at": "2026-12-28T06:16:42Z",
+  "head_sha": "845952e769171add388383024090774145d9ce33",
   "inflow_summary": {
-    "churn_48h": 79,
+    "churn_48h": 67,
     "churn_7d": 466,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 3,
-      "ticked": 76,
+      "removed_declined": 2,
+      "ticked": 65,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 355,
       "transferred_folded": 0
     },
-    "closed_48h": 76,
+    "closed_48h": 65,
     "closed_7d": 355,
     "followup_48h": 2,
     "followup_7d": 92,
@@ -223,7 +223,7 @@
   "nodes": [
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
@@ -242,12 +242,12 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -256,7 +256,7 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 7,
@@ -272,7 +272,7 @@
             "kind": "ticked",
             "sha": "5931ab026f1cbe6af37ba292fde45d6e640a005a",
             "text": "[inference] Gate 2 MemoryAgentBench accuracy reproduction - GPU-only (CPU-infeasible)",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -469,7 +469,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -678,7 +678,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -697,11 +697,11 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 1,
           "ticked": 4,
           "transferred_folded": 0
         },
@@ -772,7 +772,7 @@
             "kind": "removed_declined",
             "sha": "704998f7dcbedd4ab6ff8455605218c25d330426",
             "text": "DHM-11 \u2014 Hook coverage for Codex and opencode in general. [non-inference] Both are harness_uncov\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -890,7 +890,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -1101,7 +1101,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -1212,7 +1212,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -1411,7 +1411,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1632,7 +1632,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1845,7 +1845,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -2097,7 +2097,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -2116,12 +2116,12 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2130,7 +2130,7 @@
           "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -2146,7 +2146,7 @@
             "kind": "ticked",
             "sha": "48afb309173dcf17598df48757f564eba82b2220",
             "text": "PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor [inference] (this is what remains of \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -2284,7 +2284,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -2462,7 +2462,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -2675,7 +2675,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -2891,7 +2891,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -3095,7 +3095,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 6,
+      "age_days": 7,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [],
@@ -3184,7 +3184,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -3382,7 +3382,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-59"
@@ -3401,12 +3401,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3415,7 +3415,7 @@
           "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -3604,7 +3604,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [],
@@ -3695,7 +3695,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3831,7 +3831,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -3850,12 +3850,12 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 2,
         "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3864,7 +3864,7 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 2,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -3898,7 +3898,7 @@
             "kind": "ticked",
             "sha": "7e2a55a0667221a6fab4257ddc4b2f03035e4e03",
             "text": "W3e \u2014 retire the tier-cost axis from dominance [operator-decision] (deferred out of W3). The ori\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-26",
@@ -3907,7 +3907,7 @@
             "kind": "ticked",
             "sha": "0f7dc84bda47392bb4605889e02edb62361dcfa3",
             "text": "[operator-decision] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -4051,7 +4051,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -4070,12 +4070,12 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4084,7 +4084,7 @@
           "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 4,
@@ -4100,7 +4100,7 @@
             "kind": "ticked",
             "sha": "a819f95d6a02974738988ef727abc0547d838c97",
             "text": "RC-XLLM-PREFILL-1 \u2014 Execute the smallest released, bound native teacher/student endpoint-prefill\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -4247,7 +4247,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -4258,8 +4258,8 @@
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 7,
-        "inference_gated": 11,
+        "dep_blocked": 8,
+        "inference_gated": 10,
         "operator_gated": 17
       },
       "guarded": 0,
@@ -4492,7 +4492,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -4635,7 +4635,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -4831,7 +4831,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -4910,7 +4910,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -4929,12 +4929,12 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 1,
         "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4943,7 +4943,7 @@
           "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 1,
         "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -4968,7 +4968,7 @@
             "kind": "ticked",
             "sha": "48afb309173dcf17598df48757f564eba82b2220",
             "text": "SEC-ART-POST-f \u2014 Recompile the orchestrator lean registry + stack_priors from the master registr\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-26",
@@ -4977,7 +4977,7 @@
             "kind": "ticked",
             "sha": "48afb309173dcf17598df48757f564eba82b2220",
             "text": "SEC-EXEC-POST-e3 \u2014 Step 3: exec_containment ON. [inference] Same one-line override, apply at the\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -5101,7 +5101,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -5120,12 +5120,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -5134,7 +5134,7 @@
           "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 4,
@@ -5195,7 +5195,7 @@
             "kind": "ticked",
             "sha": "48afb309173dcf17598df48757f564eba82b2220",
             "text": "HSF-2 \u2014 Add --metrics to CPU llama-server launch argv in the next stack-change package. [inferen\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -5315,7 +5315,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -5334,12 +5334,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 6,
         "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -5348,7 +5348,7 @@
           "ticked": 30,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 6,
         "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 7,
@@ -5418,7 +5418,7 @@
             "kind": "ticked",
             "sha": "48afb309173dcf17598df48757f564eba82b2220",
             "text": "UFH14-B1d \u2014 STACKCHANGE: per-role request timeouts cannot cover a full-context prefill. [inferen\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-26",
@@ -5427,7 +5427,7 @@
             "kind": "ticked",
             "sha": "48afb309173dcf17598df48757f564eba82b2220",
             "text": "UFH14-B4j \u2014 stack change: --no-cache-idle-slots on :8083, as a PFX-SEL-1 field. [inference] (fil\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -5562,7 +5562,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 26,
+      "age_days": 27,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
