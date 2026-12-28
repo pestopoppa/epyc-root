@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T08:23:25Z",
-  "head_sha": "6142c38fe740e043020d85aa4260a0fdd854139f",
+  "generated_at": "2026-12-28T08:29:39Z",
+  "head_sha": "d1f2c8e30959419eda7f470bcc2e00ca3bcac8af",
   "inflow_summary": {
-    "churn_48h": 82,
-    "churn_7d": 481,
+    "churn_48h": 83,
+    "churn_7d": 482,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 80,
+      "ticked": 81,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 370,
+      "ticked": 371,
       "transferred_folded": 0
     },
-    "closed_48h": 80,
-    "closed_7d": 370,
+    "closed_48h": 81,
+    "closed_7d": 371,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 44,
@@ -3850,22 +3850,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 30,
+        "churn_48h": 4,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 19,
+        "closed_48h": 4,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -3873,6 +3873,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d1f2c8e30959419eda7f470bcc2e00ca3bcac8af",
+            "text": "DCP-6-AP \u2014 deploy attestation + inference gate: [inference] launch-code provenance is satisfied \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3934,15 +3943,6 @@
             "kind": "removed_declined",
             "sha": "1cd0bdda1258c790b444933c6156f39f7f4ed51c",
             "text": "[operator-decision] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "W-24",
-            "kind": "removed_declined",
-            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
-            "text": "[operator-decision] **Decide the lineup status of `worker_fast` (8102), `eval_batch_frontdoor` (\u2026",
             "window_48h": false
           }
         ],
@@ -4914,14 +4914,14 @@
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 154,
-      "closed_in_file": 33,
-      "dispatchable": 7,
+      "closed": 156,
+      "closed_in_file": 35,
+      "dispatchable": 5,
       "domain": "routing-and-optimization",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 7,
+        "dep_blocked": 5,
         "inference_gated": 0,
         "operator_gated": 0
       },
@@ -4949,8 +4949,8 @@
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 6,
-        "open_intake_backed": 1,
+        "open_followup_backed": 5,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -5081,7 +5081,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
-      "open": 7,
+      "open": 5,
       "priority": 0.7143,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): SEC-ART-POST-f \u2014 Recompile the orchestrator lean registry + stack_priors from the master r",
