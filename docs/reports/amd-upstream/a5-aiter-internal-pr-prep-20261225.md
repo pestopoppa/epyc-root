@@ -61,3 +61,9 @@ Isolated build needs a ROCm >= 6.3 container; building it is operator-gated (hos
 - [ ] Operator creates the fork branch, opens the PR, and answers review. No auto-submission; no external publication.
 - [ ] Duplicate PR/issue sweep (`is:open`, gfx90a/MI210/MMVQ - the MMVQ PR query was incomplete) re-run at submission.
 - [ ] Every unticked box in the PR template reflects a run that did not happen.
+
+## 5. 2026-12-28 Baseline & Tooling Verification Addendum (INTERNAL ONLY)
+- **EXTERNAL_PUBLICATION_AUTHORIZED:** `false` (zero upstream `git push`, PR opening, or external outreach).
+- **Internal baseline anchor:** production `v14@3be46ad2a` (untouched) and staged pure-CPU/unified candidate `fork:experimental/v14.1-rc2@3c53936fc` (`v14.1-rc1@f3dc98099` + `dflash.fc_norm@e123eac2d`, `lint_lever_sprawl rc=0`, `414` levers, `0` `Co-Authored-By:` trailers in `f3dc98099..3c53936fc`; `Assisted-by:` trailer convention ready for operator submission).
+- **Host formatter/lint census (2026-12-28):** `ruff 0.17.4` present (`/usr/local/bin/ruff`); `black` and `clang-format-18` `NOT_FOUND` on production host -> must execute inside the operator-gated isolated ROCm `>= 6.3` container prior to external PR opening (never modify production host ROCm 6.2.0).
+- **Remaining external/human-only gates (tracked separately under `[ ] A3`, `[ ] A4`, and operator D2/D3):** ROCm `>= 6.3` isolated build + `op_tests/` execution (`A3`/`A4`), maintainer response to gfx90a issue draft, operator personal DCO `git commit -s`, and operator-authored AI disclosure wording (`D2`).

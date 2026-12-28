@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T11:11:49Z",
-  "head_sha": "1c4eea0db3885e54ba966a9deb08ee469834580c",
+  "generated_at": "2026-12-28T13:32:42Z",
+  "head_sha": "d9e7b85e0856e0b3ffbbfc0bcc58a61695112cba",
   "inflow_summary": {
-    "churn_48h": 106,
+    "churn_48h": 107,
     "churn_7d": 502,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 103,
+      "ticked": 104,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 390,
       "transferred_folded": 0
     },
-    "closed_48h": 103,
+    "closed_48h": 104,
     "closed_7d": 390,
     "followup_48h": 2,
     "followup_7d": 92,
@@ -3219,15 +3219,15 @@
       "blocked_by": [
         "INF-70"
       ],
-      "closed": 25,
-      "dispatchable": 8,
+      "closed": 27,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 0,
-        "operator_gated": 2
+        "operator_gated": 0
       },
       "guarded": 0,
       "handoff": "amd-upstream-contribution.md",
@@ -3253,7 +3253,7 @@
         "followup_7d": 15,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 8,
+        "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -3392,7 +3392,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
-      "open": 8,
+      "open": 6,
       "priority": 0.6786,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): A4 \u2014 native validation. Include standalone tests in `op_tests/`, using existing correctnes",
@@ -3431,12 +3431,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 14,
         "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3445,7 +3445,7 @@
           "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 13,
         "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -3454,6 +3454,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "COLAB-LASTKV-CPT-AND-GGUF-PILOT-1",
+            "kind": "ticked",
+            "sha": "d9e7b85e0856e0b3ffbbfc0bcc58a61695112cba",
+            "text": "[inference] Budget-capped **`~2\u20134 G4-h` (`<=50 CU`)** Colab pilot (approved per Dec 8 decision; \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3515,15 +3524,6 @@
             "kind": "ticked",
             "sha": "67938f009569b453cc6541f60d4cfe5207baa4d0",
             "text": "[non-inference] Operator-approved (`2026-12-26T19:52Z`, <=1.0 CU / ~10-15 min Blackwell G4) powe\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "COLAB-JEPA-ESCALATION-SIGREG-SWEEP-1",
-            "kind": "ticked",
-            "sha": "754d4e34b6623ebd0baba6defdda7464a13558cc",
-            "text": "[non-inference] Follow-up to `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` (`EIR@f75528a86`: `salt_unreg` l\u2026",
             "window_48h": true
           }
         ],

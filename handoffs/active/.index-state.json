@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 76
+      "open": 74
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -41,7 +41,7 @@
   "handoffs": {
     "amd-upstream-contribution.md": {
       "blocked": 0,
-      "closed": 25,
+      "closed": 27,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -64,7 +64,7 @@
         "followup_7d": 15,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 8,
+        "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -202,7 +202,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 8,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1009,12 +1009,12 @@
       "closed": 38,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 14,
         "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1023,7 +1023,7 @@
           "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 13,
         "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -1032,6 +1032,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "COLAB-LASTKV-CPT-AND-GGUF-PILOT-1",
+            "kind": "ticked",
+            "sha": "d9e7b85e0856e0b3ffbbfc0bcc58a61695112cba",
+            "text": "[inference] Budget-capped **`~2\u20134 G4-h` (`<=50 CU`)** Colab pilot (approved per Dec 8 decision; \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -1093,15 +1102,6 @@
             "kind": "ticked",
             "sha": "67938f009569b453cc6541f60d4cfe5207baa4d0",
             "text": "[non-inference] Operator-approved (`2026-12-26T19:52Z`, <=1.0 CU / ~10-15 min Blackwell G4) powe\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "COLAB-JEPA-ESCALATION-SIGREG-SWEEP-1",
-            "kind": "ticked",
-            "sha": "754d4e34b6623ebd0baba6defdda7464a13558cc",
-            "text": "[non-inference] Follow-up to `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` (`EIR@f75528a86`: `salt_unreg` l\u2026",
             "window_48h": true
           }
         ],
