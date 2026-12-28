@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T16:39:21Z",
-  "head_sha": "c608b5231e07adb4c948aabbd8da0e6e0001d4c2",
+  "generated_at": "2026-12-28T16:48:09Z",
+  "head_sha": "3ed21f878d8350bdbac1159504ec0970e5e5dd74",
   "inflow_summary": {
-    "churn_48h": 166,
-    "churn_7d": 569,
+    "churn_48h": 167,
+    "churn_7d": 567,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 139,
+      "ticked": 140,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 434,
+      "ticked": 432,
       "transferred_folded": 0
     },
-    "closed_48h": 139,
-    "closed_7d": 434,
+    "closed_48h": 140,
+    "closed_7d": 432,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 42,
@@ -1829,7 +1829,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 18,
-        "churn_7d": 37,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1839,11 +1839,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 33,
+          "ticked": 32,
           "transferred_folded": 0
         },
         "closed_48h": 18,
-        "closed_7d": 33,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 5,
@@ -2451,15 +2451,15 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 181,
-      "closed_in_file": 60,
-      "dispatchable": 13,
+      "closed": 182,
+      "closed_in_file": 61,
+      "dispatchable": 12,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 8,
-        "inference_gated": 4,
+        "inference_gated": 3,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -2486,7 +2486,7 @@
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -2651,7 +2651,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 15,
+      "open": 14,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -3861,22 +3861,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 36,
+        "churn_48h": 9,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 12,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 24,
+        "closed_48h": 8,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -3884,6 +3884,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "W-29",
+            "kind": "ticked",
+            "sha": "3ed21f878d8350bdbac1159504ec0970e5e5dd74",
+            "text": "[non-inference] **OPERATOR EDIT NEEDED \u2014 `human_only_paths.yaml` still calls safety gates unenfo\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3945,15 +3954,6 @@
             "kind": "ticked",
             "sha": "d81e9c6cfdfde012d5281bbb0eec1a1e5f4708e1",
             "text": "W6 \u2014 rotating audit block [inference] (impl 2.2, 1 day): +10 fresh stratified pool questions/tri\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "W-33",
-            "kind": "ticked",
-            "sha": "206a78c3c8b5d13b4ef8cc3982dc9ab9d2e5b9e1",
-            "text": "[non-inference] P0.2 P2 amendment bundle signed (rate-axis era-fence first) + discriminability g\u2026",
             "window_48h": true
           }
         ],
@@ -4299,7 +4299,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 16,
-        "churn_7d": 38,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -4309,11 +4309,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 34,
+          "ticked": 33,
           "transferred_folded": 0
         },
         "closed_48h": 15,
-        "closed_7d": 34,
+        "closed_7d": 33,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 3,
@@ -4546,7 +4546,7 @@
       "id": "RTG-100",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4556,11 +4556,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 0,
@@ -4620,15 +4620,6 @@
             "kind": "removed_declined",
             "sha": "c5a39e7c173d5e88dd2d90ce246432b3fbbf0886",
             "text": "[non-inference] [operator-decision] Operator decides the owner-roles proposal (coordinator, pipe\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "HITL-R12-LANE-CONFLICT",
-            "kind": "ticked",
-            "sha": "2efd97142c916cdf39712c67836da2ad3e3cd0ff",
-            "text": "[non-inference] REPORT.md R12: when two rows block on one grant, keep the running step-resumable\u2026",
             "window_48h": false
           }
         ],
