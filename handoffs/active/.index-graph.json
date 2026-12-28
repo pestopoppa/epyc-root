@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T08:56:31Z",
-  "head_sha": "9be458e107b38ab7b9709e368fab6ee9eb64f207",
+  "generated_at": "2026-12-28T08:58:17Z",
+  "head_sha": "6db7049e7df9ac351b31c6a5cad93458f1483832",
   "inflow_summary": {
-    "churn_48h": 92,
-    "churn_7d": 491,
+    "churn_48h": 93,
+    "churn_7d": 492,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 90,
+      "ticked": 91,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 380,
+      "ticked": 381,
       "transferred_folded": 0
     },
-    "closed_48h": 90,
-    "closed_7d": 380,
+    "closed_48h": 91,
+    "closed_7d": 381,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 62,
@@ -3866,18 +3866,18 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 384,
-      "closed_in_file": 70,
-      "dispatchable": 31,
+      "closed": 385,
+      "closed_in_file": 71,
+      "dispatchable": 30,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 6,
         "inference_gated": 4,
         "operator_gated": 19
@@ -3907,7 +3907,7 @@
         "intake_48h": 3,
         "intake_7d": 7,
         "open_followup_backed": 20,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -4077,7 +4077,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 31,
+      "open": 30,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -4971,14 +4971,14 @@
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 156,
-      "closed_in_file": 35,
-      "dispatchable": 6,
+      "closed": 157,
+      "closed_in_file": 36,
+      "dispatchable": 5,
       "domain": "routing-and-optimization",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 6,
+        "dep_blocked": 5,
         "inference_gated": 0,
         "operator_gated": 0
       },
@@ -5007,7 +5007,7 @@
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 5,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -5149,7 +5149,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
-      "open": 6,
+      "open": 5,
       "priority": 0.7143,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): SEC-ART-POST-f \u2014 Recompile the orchestrator lean registry + stack_priors from the master r",
@@ -5168,18 +5168,18 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 582,
-      "closed_in_file": 132,
-      "dispatchable": 11,
+      "closed": 583,
+      "closed_in_file": 133,
+      "dispatchable": 10,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 4,
         "inference_gated": 4,
         "operator_gated": 2
@@ -5209,7 +5209,7 @@
         "intake_48h": 3,
         "intake_7d": 4,
         "open_followup_backed": 5,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -5374,7 +5374,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 11,
+      "open": 10,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
@@ -5413,22 +5413,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 37,
+        "churn_48h": 10,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 33,
+          "ticked": 34,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 33,
+        "closed_48h": 10,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 5,
@@ -5436,6 +5436,15 @@
         "open_followup_backed": 42,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "UFH-CUA-BOUNDED-EVENTS-AND-GUARDS-1",
+            "kind": "ticked",
+            "sha": "b45de0463739b47b7344551756ae05a2e07d5b5d",
+            "text": "[non-inference] Extend `epyc-orchestrator@4c572018b` `src/cua/linux_sandbox_harness.py:21,39,126\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5497,15 +5506,6 @@
             "kind": "ticked",
             "sha": "df5be34be41ef3fc5e777ab12fa228994f7177c4",
             "text": "[non-inference] Extend `epyc-orchestrator/src/cua/linux_sandbox_harness.py` (`ac86af640`) with `\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "SEC-MODEL-4LAYER-L3L4-MONTY-1",
-            "kind": "ticked",
-            "sha": "7fdfdffaf8749efa0b95ac64283062afe3031ef4",
-            "text": "[non-inference] Implement Layers 3-4 runtime containment in `epyc-orchestrator`: harden `src/sec\u2026",
             "window_48h": true
           }
         ],

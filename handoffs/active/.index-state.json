@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 135
+      "open": 132
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -491,8 +491,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 384,
-      "closed_in_file": 70,
+      "closed": 385,
+      "closed_in_file": 71,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -516,7 +516,7 @@
         "intake_48h": 3,
         "intake_7d": 7,
         "open_followup_backed": 20,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -685,7 +685,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 31,
+      "open": 30,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2155,22 +2155,22 @@
       "closed_in_file": 128,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 37,
+        "churn_48h": 10,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 33,
+          "ticked": 34,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 33,
+        "closed_48h": 10,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 5,
@@ -2178,6 +2178,15 @@
         "open_followup_backed": 42,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "UFH-CUA-BOUNDED-EVENTS-AND-GUARDS-1",
+            "kind": "ticked",
+            "sha": "b45de0463739b47b7344551756ae05a2e07d5b5d",
+            "text": "[non-inference] Extend `epyc-orchestrator@4c572018b` `src/cua/linux_sandbox_harness.py:21,39,126\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2239,15 +2248,6 @@
             "kind": "ticked",
             "sha": "df5be34be41ef3fc5e777ab12fa228994f7177c4",
             "text": "[non-inference] Extend `epyc-orchestrator/src/cua/linux_sandbox_harness.py` (`ac86af640`) with `\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "SEC-MODEL-4LAYER-L3L4-MONTY-1",
-            "kind": "ticked",
-            "sha": "7fdfdffaf8749efa0b95ac64283062afe3031ef4",
-            "text": "[non-inference] Implement Layers 3-4 runtime containment in `epyc-orchestrator`: harden `src/sec\u2026",
             "window_48h": true
           }
         ],
@@ -2683,8 +2683,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 0,
-      "closed": 582,
-      "closed_in_file": 132,
+      "closed": 583,
+      "closed_in_file": 133,
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
@@ -2708,7 +2708,7 @@
         "intake_48h": 3,
         "intake_7d": 4,
         "open_followup_backed": 5,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -2872,7 +2872,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 11,
+      "open": 10,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4609,8 +4609,8 @@
     "stack-lifecycle-program.md": {
       "archived_closed": 121,
       "blocked": 0,
-      "closed": 156,
-      "closed_in_file": 35,
+      "closed": 157,
+      "closed_in_file": 36,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -4634,7 +4634,7 @@
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 5,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -4775,7 +4775,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 6,
+      "open": 5,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
