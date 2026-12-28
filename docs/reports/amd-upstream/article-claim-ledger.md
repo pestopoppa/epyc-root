@@ -1,3 +1,6 @@
+> **INTERNAL STAGING ONLY — EXTERNAL SUBMISSION HELD PENDING OPERATOR TEXT SIGN-OFF.**
+> **AI-assisted disclosure (mandatory, retain in every external version):** drafting and benchmark automation were AI-assisted (Claude, Codex); a human operator governs, verifies and holds final authorship review.
+
 # Claim ledger: "Optimizing Low-Batch LLM Decoding on an AMD Instinct MI210 (CDNA2)"
 
 Upgraded 2026-12-21. Part 0 below is the sentence-to-receipt map used by `first-mi210-article-draft.md`. Parts A-E (retained verbatim from the 2026-12-04 audit) hold the detail it points to. No `[PENDING LINK]` placeholders remain in this file; items needing external action are marked `EXTERNAL-OPEN`.
@@ -227,3 +230,9 @@ To make a true upstream headline the work needed is a measurement, not a search:
 1. No unmodified-upstream measurement on this MI210 (B).
 2. No protocol id and n unrecorded or n=2/arm on every headline receipt; the published np x ctx matrices (A7, A8) have no raw per-cell receipt that I could find.
 3. Published roofline text ("practical stream 1,500-1,600 GB/s", "1,118/1,200 GB/s v11") disagrees with the measured 1433.34 GB/s probe and with its own derivation.
+
+## 2026-12-28 internal staging refresh (AMD-UP-5)
+- **Route check (read-only, 2026-12-28 13:33 UTC):** https://raw.githubusercontent.com/ROCm/rocm-blogs/release/README.md returned HTTP 200. It carries a scheduled-migration notice (archive window 2026-08-07, already past) pointing to an AMD Confluence page for submission process and metadata. The destination and the frontmatter field set are therefore **still unverified**; recheck before any submission. No AMD contact or posting was made.
+- **Receipts (all verified to exist in git on 2026-12-28):** stack v14@3be46ad2a (epyc-llama); EIR@44ca23fab (n=5/arm C-2/C-4/C-6, G1 179/179); EIR@8a760c730 (Wave 39 P-UPSTREAM-CPU-1, CPU, 3-rep ABC/CBA/ABC vs upstream 0a59041a3); EIR@651d3eb9d (Wave 40 P-UPSTREAM-GPU-1, 22/22 cells, ROCm 6.4.1 upstream arm vs ROCm 6.2.0 arms); EIR@4c4245c55 (AMD-UP-4 Q8_0 SET_ROWS, n=8/arm, no protocol id).
+- **Scope:** Wave 39/40 are observations on this host and fork, not AMD-validated claims. EIR@90c836be1 (DM-LoRA v5 vs v4, :8198) is orchestrator routing context only and is excluded from every article and MI350P claim.
+- **Held:** AMD legal clearance (X-2), human independent review and operator text sign-off remain open. Nothing here is submitted.

@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T13:38:08Z",
-  "head_sha": "d7e885ccea7d6c418f1dd800f07e81c869ceb8c5",
+  "generated_at": "2026-12-28T13:40:16Z",
+  "head_sha": "5ea93aa5be677377c6d82e2d89e63a34a7920919",
   "inflow_summary": {
     "churn_48h": 110,
     "churn_7d": 505,
@@ -3219,13 +3219,13 @@
       "blocked_by": [
         "INF-70"
       ],
-      "closed": 27,
-      "dispatchable": 6,
+      "closed": 28,
+      "dispatchable": 5,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 6,
+        "dep_blocked": 5,
         "inference_gated": 0,
         "operator_gated": 0
       },
@@ -3253,7 +3253,7 @@
         "followup_7d": 15,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -3392,7 +3392,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
-      "open": 6,
+      "open": 5,
       "priority": 0.6786,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): A4 \u2014 native validation. Include standalone tests in `op_tests/`, using existing correctnes",
@@ -5407,16 +5407,16 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 409,
-      "closed_in_file": 129,
-      "dispatchable": 52,
+      "closed": 410,
+      "closed_in_file": 130,
+      "dispatchable": 51,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 24,
-        "operator_gated": 22
+        "operator_gated": 21
       },
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -5442,7 +5442,7 @@
         "followup_7d": 7,
         "intake_48h": 5,
         "intake_7d": 15,
-        "open_followup_backed": 42,
+        "open_followup_backed": 41,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -5628,7 +5628,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 53,
+      "open": 52,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

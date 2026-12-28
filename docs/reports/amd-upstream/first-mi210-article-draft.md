@@ -1,3 +1,6 @@
+> **INTERNAL STAGING ONLY — EXTERNAL SUBMISSION HELD PENDING OPERATOR TEXT SIGN-OFF.**
+> **AI-assisted disclosure (mandatory, retain in every external version):** drafting and benchmark automation were AI-assisted (Claude, Codex); a human operator governs, verifies and holds final authorship review.
+
 STATUS: INTERNAL DRAFT REFRESHED AGAINST v14@3be46ad2a (2026-12-25) — DO NOT PUBLISH WITHOUT OPERATOR FINAL TEXT SIGN-OFF
 
 # Article draft: Long-Context Decode on an AMD Instinct MI210: When a Per-Head KV Layout Helps, and When It Does Not
@@ -62,3 +65,9 @@ Opt-in, default off. Shorter depths do not benefit. n=2/arm, protocol-free, one 
 
 ## AI-Assisted Content Disclosure (operator Round-2 A1 policy: MANDATORY)
 This draft was produced with AI assistance: drafting, benchmark automation (campaign runner, ABBA harness) and arithmetic cross-checks were done by AI agents (Claude, Codex). A human operator governs the work, verifies the receipts, and holds final authorship and text review. Nothing here is published; the AI-assisted disclosure must be retained in any external version.
+
+## 2026-12-28 internal staging refresh (AMD-UP-5)
+- **Route check (read-only, 2026-12-28 13:33 UTC):** https://raw.githubusercontent.com/ROCm/rocm-blogs/release/README.md returned HTTP 200. It carries a scheduled-migration notice (archive window 2026-08-07, already past) pointing to an AMD Confluence page for submission process and metadata. The destination and the frontmatter field set are therefore **still unverified**; recheck before any submission. No AMD contact or posting was made.
+- **Receipts (all verified to exist in git on 2026-12-28):** stack v14@3be46ad2a (epyc-llama); EIR@44ca23fab (n=5/arm C-2/C-4/C-6, G1 179/179); EIR@8a760c730 (Wave 39 P-UPSTREAM-CPU-1, CPU, 3-rep ABC/CBA/ABC vs upstream 0a59041a3); EIR@651d3eb9d (Wave 40 P-UPSTREAM-GPU-1, 22/22 cells, ROCm 6.4.1 upstream arm vs ROCm 6.2.0 arms); EIR@4c4245c55 (AMD-UP-4 Q8_0 SET_ROWS, n=8/arm, no protocol id).
+- **Scope:** Wave 39/40 are observations on this host and fork, not AMD-validated claims. EIR@90c836be1 (DM-LoRA v5 vs v4, :8198) is orchestrator routing context only and is excluded from every article and MI350P claim.
+- **Held:** AMD legal clearance (X-2), human independent review and operator text sign-off remain open. Nothing here is submitted.
