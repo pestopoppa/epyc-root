@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 38
+      "open": 37
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -45,7 +45,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 37,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -54,7 +54,7 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 20,
+          "removed_declined": 15,
           "ticked": 17,
           "transferred_folded": 0
         },
@@ -987,12 +987,12 @@
       "closed": 40,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1001,7 +1001,7 @@
           "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 7,
         "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -1080,7 +1080,7 @@
             "kind": "ticked",
             "sha": "268dd5efe03b35cd4053c1fb226d1d2250c00ae3",
             "text": "[non-inference] Triggered by `COLAB-JEPA-PILOT-B-POWERED-N600-1` `GO_PROMOTE` (`EIR@3594021a0`, \u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1765,7 +1765,7 @@
       "guarded": 1,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 17,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1775,11 +1775,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -2119,7 +2119,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 18,
-        "churn_7d": 47,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -2129,11 +2129,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 40,
+          "ticked": 39,
           "transferred_folded": 0
         },
         "closed_48h": 15,
-        "closed_7d": 40,
+        "closed_7d": 39,
         "followup_48h": 1,
         "followup_7d": 7,
         "intake_48h": 3,
@@ -2345,7 +2345,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 18,
-        "churn_7d": 36,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2355,11 +2355,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 32,
+          "ticked": 31,
           "transferred_folded": 0
         },
         "closed_48h": 18,
-        "closed_7d": 32,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 5,
@@ -2858,8 +2858,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 188,
-      "closed_in_file": 50,
+      "closed": 189,
+      "closed_in_file": 51,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -2882,7 +2882,7 @@
         "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 5,
-        "open_followup_backed": 12,
+        "open_followup_backed": 11,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3051,7 +3051,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 13,
+      "open": 12,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
