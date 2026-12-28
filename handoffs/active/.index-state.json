@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 39
+      "open": 40
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1597,22 +1597,22 @@
       "closed_in_file": 135,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 15,
+        "churn_48h": 3,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 15,
+        "closed_48h": 3,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1620,6 +1620,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "DS41-W-52",
+            "kind": "ticked",
+            "sha": "30e8024b00598257dd484985f2feba7d34de874b",
+            "text": "[inference] DS41-T3 \u2014 **Reference parity**: logits/top-k tokens vs the official `inference/` ref\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -1681,15 +1690,6 @@
             "kind": "ticked",
             "sha": "5888d890bd1165af3b9bcdedc703067fee21fdab",
             "text": "DS41-CED.2 \u2014 Quality gate for the approximate decoder bounded replay before any default (intake-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "24a8894c76e75a46f7a4a38a185d3df0ddd9f06a",
-            "text": "DS41-CED.1 \u2014 CED-aware prefill spike on the experimental DS41 port (intake-2117#record, intake-2\u2026",
             "window_48h": false
           }
         ],
@@ -2858,8 +2858,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 186,
-      "closed_in_file": 48,
+      "closed": 187,
+      "closed_in_file": 49,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -2882,7 +2882,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 5,
-        "open_followup_backed": 12,
+        "open_followup_backed": 13,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3033,7 +3033,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 13,
+      "open": 14,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3042,7 +3042,7 @@
       },
       "row_id": "INF-59",
       "state": "active",
-      "total": 199
+      "total": 201
     },
     "memory-program.md": {
       "archived_closed": 139,
