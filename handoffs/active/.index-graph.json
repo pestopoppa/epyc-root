@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T13:53:32Z",
-  "head_sha": "0ebc17b452c81f968767bd5f5250a22a3779a78c",
+  "generated_at": "2026-12-28T14:17:01Z",
+  "head_sha": "a2eae1d307689d3ae099f97661b5abd2c559ad25",
   "inflow_summary": {
-    "churn_48h": 114,
-    "churn_7d": 509,
+    "churn_48h": 115,
+    "churn_7d": 510,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 4,
-      "ticked": 110,
+      "ticked": 111,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 113,
-      "ticked": 396,
+      "ticked": 397,
       "transferred_folded": 0
     },
-    "closed_48h": 110,
-    "closed_7d": 396,
+    "closed_48h": 111,
+    "closed_7d": 397,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 62,
@@ -3880,16 +3880,16 @@
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 387,
-      "closed_in_file": 73,
-      "dispatchable": 28,
+      "closed": 388,
+      "closed_in_file": 74,
+      "dispatchable": 27,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 4,
-        "operator_gated": 18
+        "operator_gated": 17
       },
       "guarded": 0,
       "handoff": "autopilot-program.md",
@@ -3915,7 +3915,7 @@
         "followup_7d": 3,
         "intake_48h": 3,
         "intake_7d": 7,
-        "open_followup_backed": 19,
+        "open_followup_backed": 18,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -4086,7 +4086,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 28,
+      "open": 27,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -4317,15 +4317,15 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 244,
-      "closed_in_file": 59,
-      "dispatchable": 30,
+      "closed": 245,
+      "closed_in_file": 60,
+      "dispatchable": 29,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 8,
-        "inference_gated": 10,
+        "inference_gated": 9,
         "operator_gated": 12
       },
       "guarded": 0,
@@ -4352,7 +4352,7 @@
         "followup_7d": 6,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 20,
+        "open_followup_backed": 19,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -4538,7 +4538,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 30,
+      "open": 29,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -5206,22 +5206,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 18,
+        "churn_48h": 10,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 13,
+        "closed_48h": 10,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 3,
@@ -5229,6 +5229,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "a2eae1d307689d3ae099f97661b5abd2c559ad25",
+            "text": "KVU-15b \u2014 measure cache-credit misses on the serving records. [inference] (filed 2026-10-03, wor\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5290,15 +5299,6 @@
             "kind": "ticked",
             "sha": "fa5e5c18220664d4507442ac93d61f47029b31d7",
             "text": "[inference] Integrate the FlashHead Qwen4 C++ gather kernel from the centroids and offline proto\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-KVQ-SEALKV-FOLD",
-            "kind": "ticked",
-            "sha": "2d4c7f78967a1454924d3537e8cdcbe9092e5929",
-            "text": "[inference] Run the bounded live SealKV KLD check and qualify the KVQ fold (`EIR@4a4133418`).",
             "window_48h": true
           }
         ],
@@ -5416,16 +5416,16 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 410,
-      "closed_in_file": 130,
-      "dispatchable": 51,
+      "closed": 413,
+      "closed_in_file": 133,
+      "dispatchable": 49,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 24,
-        "operator_gated": 21
+        "operator_gated": 19
       },
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -5451,7 +5451,7 @@
         "followup_7d": 8,
         "intake_48h": 5,
         "intake_7d": 15,
-        "open_followup_backed": 41,
+        "open_followup_backed": 39,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -5637,7 +5637,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 52,
+      "open": 50,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

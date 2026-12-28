@@ -28,13 +28,13 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 126
+      "open": 124
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 55
+      "open": 53
     }
   },
   "duplicates": {},
@@ -491,8 +491,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 387,
-      "closed_in_file": 73,
+      "closed": 388,
+      "closed_in_file": 74,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -515,7 +515,7 @@
         "followup_7d": 3,
         "intake_48h": 3,
         "intake_7d": 7,
-        "open_followup_backed": 19,
+        "open_followup_backed": 18,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -685,7 +685,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 28,
+      "open": 27,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2160,8 +2160,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 410,
-      "closed_in_file": 130,
+      "closed": 413,
+      "closed_in_file": 133,
       "guarded": 0,
       "inflow": {
         "churn_48h": 13,
@@ -2184,7 +2184,7 @@
         "followup_7d": 8,
         "intake_48h": 5,
         "intake_7d": 15,
-        "open_followup_backed": 41,
+        "open_followup_backed": 39,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -2369,7 +2369,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 51,
+      "open": 49,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2377,11 +2377,11 @@
         "evidence": null
       },
       "refused": {
-        "460": "dep"
+        "461": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 462
+      "total": 463
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
@@ -2705,22 +2705,22 @@
       "closed_in_file": 134,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 18,
+        "churn_48h": 10,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 13,
+        "closed_48h": 10,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 3,
@@ -2728,6 +2728,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "a2eae1d307689d3ae099f97661b5abd2c559ad25",
+            "text": "KVU-15b \u2014 measure cache-credit misses on the serving records. [inference] (filed 2026-10-03, wor\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2789,15 +2798,6 @@
             "kind": "ticked",
             "sha": "fa5e5c18220664d4507442ac93d61f47029b31d7",
             "text": "[inference] Integrate the FlashHead Qwen4 C++ gather kernel from the centroids and offline proto\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-KVQ-SEALKV-FOLD",
-            "kind": "ticked",
-            "sha": "2d4c7f78967a1454924d3537e8cdcbe9092e5929",
-            "text": "[inference] Run the bounded live SealKV KLD check and qualify the KVQ fold (`EIR@4a4133418`).",
             "window_48h": true
           }
         ],
@@ -3993,8 +3993,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 244,
-      "closed_in_file": 59,
+      "closed": 245,
+      "closed_in_file": 60,
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
@@ -4017,7 +4017,7 @@
         "followup_7d": 6,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 20,
+        "open_followup_backed": 19,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -4202,7 +4202,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 30,
+      "open": 29,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
