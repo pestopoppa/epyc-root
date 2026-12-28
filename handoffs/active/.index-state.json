@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 112
+      "open": 110
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -491,8 +491,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 388,
-      "closed_in_file": 74,
+      "closed": 389,
+      "closed_in_file": 75,
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
@@ -516,7 +516,7 @@
         "intake_48h": 3,
         "intake_7d": 7,
         "open_followup_backed": 18,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -685,7 +685,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 27,
+      "open": 26,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3090,8 +3090,8 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 184,
-      "closed_in_file": 45,
+      "closed": 185,
+      "closed_in_file": 46,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -3114,7 +3114,7 @@
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 10,
-        "open_followup_backed": 13,
+        "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -3264,8 +3264,8 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "needs_owner": 16,
-      "open": 15,
+      "needs_owner": 15,
+      "open": 14,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3994,22 +3994,22 @@
       "closed_in_file": 65,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 36,
+        "churn_48h": 16,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 32,
+        "closed_48h": 15,
+        "closed_7d": 33,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 3,
@@ -4017,6 +4017,15 @@
         "open_followup_backed": 16,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "9ffba65f5ebfec12ca30b0ed5a0cbd6ef2261a4c",
+            "text": "TD-1d.3 \u2014 Build and compare checkpoint-safe isolated question branches over one shared state pre\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4078,15 +4087,6 @@
             "kind": "ticked",
             "sha": "0d551d7a6e39236d26d3e0cb4c45106e52a91973",
             "text": "TD-31 \u2014 prefill optimisation for typed decisions generally. [inference] (filed 2026-10-04, works\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "650ce3c4c09b45f5dc6e1b2987b742edab7efbc0",
-            "text": "TD-29.M0a \u2014 Report prefill tokens on the /completion lane. [inference] (filed 2026-10-01) Popula\u2026",
             "window_48h": true
           }
         ],

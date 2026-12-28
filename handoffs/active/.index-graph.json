@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T14:30:21Z",
-  "head_sha": "ba5641353a42beb8fe0b417fc12f6309cd3f346a",
+  "generated_at": "2026-12-28T14:31:46Z",
+  "head_sha": "9ffba65f5ebfec12ca30b0ed5a0cbd6ef2261a4c",
   "inflow_summary": {
-    "churn_48h": 161,
-    "churn_7d": 556,
+    "churn_48h": 162,
+    "churn_7d": 557,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 135,
+      "ticked": 136,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 421,
+      "ticked": 422,
       "transferred_folded": 0
     },
-    "closed_48h": 135,
-    "closed_7d": 421,
+    "closed_48h": 136,
+    "closed_7d": 422,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 62,
@@ -682,16 +682,16 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 184,
-      "closed_in_file": 45,
-      "dispatchable": 15,
+      "closed": 185,
+      "closed_in_file": 46,
+      "dispatchable": 14,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 5,
-        "operator_gated": 9
+        "operator_gated": 8
       },
       "guarded": 0,
       "handoff": "memory-program.md",
@@ -717,7 +717,7 @@
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 10,
-        "open_followup_backed": 13,
+        "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -868,7 +868,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 16,
+      "open": 15,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -3880,16 +3880,16 @@
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 388,
-      "closed_in_file": 74,
-      "dispatchable": 27,
+      "closed": 389,
+      "closed_in_file": 75,
+      "dispatchable": 26,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 4,
-        "operator_gated": 17
+        "operator_gated": 16
       },
       "guarded": 0,
       "handoff": "autopilot-program.md",
@@ -3916,7 +3916,7 @@
         "intake_48h": 3,
         "intake_7d": 7,
         "open_followup_backed": 18,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -4086,7 +4086,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 27,
+      "open": 26,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -4332,22 +4332,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 36,
+        "churn_48h": 16,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 32,
+        "closed_48h": 15,
+        "closed_7d": 33,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 3,
@@ -4355,6 +4355,15 @@
         "open_followup_backed": 16,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "9ffba65f5ebfec12ca30b0ed5a0cbd6ef2261a4c",
+            "text": "TD-1d.3 \u2014 Build and compare checkpoint-safe isolated question branches over one shared state pre\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4416,15 +4425,6 @@
             "kind": "ticked",
             "sha": "0d551d7a6e39236d26d3e0cb4c45106e52a91973",
             "text": "TD-31 \u2014 prefill optimisation for typed decisions generally. [inference] (filed 2026-10-04, works\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "650ce3c4c09b45f5dc6e1b2987b742edab7efbc0",
-            "text": "TD-29.M0a \u2014 Report prefill tokens on the /completion lane. [inference] (filed 2026-10-01) Popula\u2026",
             "window_48h": true
           }
         ],
