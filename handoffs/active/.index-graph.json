@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T14:20:59Z",
-  "head_sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
+  "generated_at": "2026-12-28T14:21:54Z",
+  "head_sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
   "inflow_summary": {
-    "churn_48h": 138,
-    "churn_7d": 533,
+    "churn_48h": 153,
+    "churn_7d": 548,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 112,
+      "ticked": 127,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 398,
+      "ticked": 413,
       "transferred_folded": 0
     },
-    "closed_48h": 112,
-    "closed_7d": 398,
+    "closed_48h": 127,
+    "closed_7d": 413,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 62,
@@ -223,7 +223,7 @@
   "nodes": [
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
@@ -242,22 +242,22 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 38,
+        "churn_48h": 3,
+        "churn_7d": 41,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 14,
-          "ticked": 24,
+          "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 24,
+        "closed_48h": 3,
+        "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 1,
@@ -265,6 +265,33 @@
         "open_followup_backed": 1,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
+            "text": "GPU-PLT-1 \u2014 LoopCoder-v2 (7.6B PLT coder, Apache-2.0) quality screen on the MI210 through transf\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
+            "text": "PAW-3 \u2014 Evaluate compiled programs on FuzzyBench (internal, unlicensed). [inference] Build the e\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "GPU-LOOP-REVIVAL-CONTROLLER-SCREEN-1",
+            "kind": "ticked",
+            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
+            "text": "[inference] Revive looped-transformer evaluation harness on MI210/CPU: evaluate training-free co\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -308,33 +335,6 @@
             "kind": "ticked",
             "sha": "e7655759383fc5b2d96445557afeb7aea4c2ce75",
             "text": "[inference] Phase 3: full delta-mem GGML op + cross-session persistent bank (gated on Phase 2)",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "a3f7f401e1229cc295d369dfb2ac7ab11772d076",
-            "text": "Phase 2 depth probe [inference] \u2014 tool-using planning (multi-step, stateful) on Qwen3.8-27B (arc\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ef36cd96630da01c35112ce0cdd45a481663cb9f",
-            "text": "EVL-EVALPERF \u2014 Run EvalPerf against our local endpoint [inference] \u2014 lowest friction in the clus\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5cf6cff3bda4057cb514aa564fb270501f5626af",
-            "text": "WG-LFMI-3 \u2014 The decision-grade bar the original row asked for and never got [inference]: strict \u2026",
             "window_48h": false
           }
         ],
@@ -447,7 +447,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-28",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
       "open": 4,
       "priority": 0.3571,
@@ -2500,22 +2500,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 20,
+        "churn_48h": 14,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 16,
+          "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 16,
+        "closed_48h": 14,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -2526,74 +2526,74 @@
           {
             "date": "2026-12-28",
             "dest": null,
-            "id": "PIX-MI210-ROCM62-PREFLIGHT-AND-SCREEN-1",
+            "id": null,
             "kind": "ticked",
-            "sha": "450001e5ca4389d34b726a7bf5afc2caa5e172ba",
-            "text": "[inference] Isolated ROCm 6.2 compatibility preflight (`torch 2.5.1+rocm6.2` vs `2.6.0+rocm6.2.4\u2026",
+            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
+            "text": "CS-10 \u2014 probe latency hiding on the stock models (no training), on the reference harness. [infer\u2026",
             "window_48h": true
           },
           {
-            "date": "2026-12-27",
+            "date": "2026-12-28",
             "dest": null,
-            "id": "MM-VISION-RESERVE-CAPS-AND-QWEN4-PARITY-1",
+            "id": null,
             "kind": "ticked",
-            "sha": "df5be34be41ef3fc5e777ab12fa228994f7177c4",
-            "text": "[non-inference] Audit live vision/OCR server launch configs so worst-case encoder/compute memory\u2026",
+            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
+            "text": "CS-28 \u2014 decide where the port lives and design it, after CS-8 names the winner. [non-inference]",
             "window_48h": true
           },
           {
-            "date": "2026-12-25",
+            "date": "2026-12-28",
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "e717090a79603baf8f7fa8e77a5cc45edadd25cf",
-            "text": "CS-22.L1 \u2014 end-of-speech to STT-final latency with WER per streaming setting, measured with a fo\u2026",
-            "window_48h": false
+            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
+            "text": "CS-29 \u2014 port the decoder and conversion. [non-inference]",
+            "window_48h": true
           },
           {
-            "date": "2026-12-25",
+            "date": "2026-12-28",
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "774bfe5812f898544df0e62ef390aa79ee22732a",
-            "text": "CS-8.STT7 \u2014 predictions-only benchmark-fitting screen and rank-delta signal for the STT arms (En\u2026",
-            "window_48h": false
+            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
+            "text": "CS-31 \u2014 port speech output to ggml with streaming. [non-inference]",
+            "window_48h": true
           },
           {
-            "date": "2026-12-25",
+            "date": "2026-12-28",
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "af0227f7707a83f60fcabf4d049c905c48460dd2",
-            "text": "CS-22.A1 \u2014 streaming STT runner acceptance before any endpointing run (deterministic checks). [i\u2026",
-            "window_48h": false
+            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
+            "text": "CS-32 \u2014 prove numerics parity against the PyTorch reference (CS-5). [inference]",
+            "window_48h": true
           },
           {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "SPEECH-POKKA-10-CPU-TTS-COMPARATOR-1",
-            "kind": "ticked",
-            "sha": "cf39855020488eb6a18ae2b3f0e55667209fe3d6",
-            "text": "[inference] Run an isolated EPYC 9655 CPU benchmark of Pokka 1.0 (421M Q8 Rust CPU-SIMD multilin\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "HARNESS-FLASHCUA-RIL-AND-XVFB-1",
-            "kind": "ticked",
-            "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
-            "text": "[non-inference] Adopt FlashCUA's Apache-2.0 Real-time Interaction Language (RIL) compact <10-tok\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
+            "date": "2026-12-28",
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "1cccfaf3c3d53686441972de62fb47215d0906e7",
-            "text": "CS-8.STT4 \u2014 gfx90a HIP builds of the runners that passed CS-8.STT2, with residency proof and CPU\u2026",
-            "window_48h": false
+            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
+            "text": "CS-33 \u2014 run the quantization ladder on the AR core only [inference]: BF16 \u2192 Q8 \u2192 Q6 \u2192 Q5 \u2192 Q4. T\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
+            "text": "CS-34 \u2014 build the server surface and promote. [inference] _(2026-12-24 triage: offline code/Cola\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
+            "text": "CS-35 \u2014 prepare the stack-change package that makes the interlocutor resident [non-inference] at\u2026",
+            "window_48h": true
           }
         ],
         "recent_followups": [
@@ -4317,16 +4317,16 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 245,
-      "closed_in_file": 60,
-      "dispatchable": 29,
+      "closed": 246,
+      "closed_in_file": 61,
+      "dispatchable": 28,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 8,
         "inference_gated": 9,
-        "operator_gated": 12
+        "operator_gated": 11
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -4352,7 +4352,7 @@
         "followup_7d": 6,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 19,
+        "open_followup_backed": 18,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -4538,7 +4538,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 29,
+      "open": 28,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -5191,16 +5191,16 @@
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 586,
-      "closed_in_file": 136,
-      "dispatchable": 7,
+      "closed": 587,
+      "closed_in_file": 137,
+      "dispatchable": 6,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
         "inference_gated": 2,
-        "operator_gated": 2
+        "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "kv-cache-program.md",
@@ -5226,7 +5226,7 @@
         "followup_7d": 4,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -5392,7 +5392,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 7,
+      "open": 6,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
@@ -5416,16 +5416,16 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 413,
-      "closed_in_file": 133,
-      "dispatchable": 49,
+      "closed": 414,
+      "closed_in_file": 134,
+      "dispatchable": 48,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 24,
-        "operator_gated": 19
+        "operator_gated": 18
       },
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -5451,7 +5451,7 @@
         "followup_7d": 8,
         "intake_48h": 5,
         "intake_7d": 15,
-        "open_followup_backed": 39,
+        "open_followup_backed": 38,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -5637,7 +5637,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 50,
+      "open": 49,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
