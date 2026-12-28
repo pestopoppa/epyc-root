@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T18:50:50Z",
-  "head_sha": "1b72753d1d9bd8f2da322dcff10b1caa8a17f432",
+  "generated_at": "2026-12-28T18:54:17Z",
+  "head_sha": "0ea5ed332eb88856785ce510e04fa5d550ee74c5",
   "inflow_summary": {
-    "churn_48h": 178,
-    "churn_7d": 583,
+    "churn_48h": 179,
+    "churn_7d": 584,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 150,
+      "ticked": 151,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 447,
+      "ticked": 448,
       "transferred_folded": 0
     },
-    "closed_48h": 150,
-    "closed_7d": 447,
+    "closed_48h": 151,
+    "closed_7d": 448,
     "followup_48h": 5,
     "followup_7d": 94,
     "intake_48h": 40,
@@ -3724,7 +3724,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3745,22 +3745,22 @@
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 5,
+        "churn_48h": 2,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_48h": 2,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3768,6 +3768,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0ea5ed332eb88856785ce510e04fa5d550ee74c5",
+            "text": "RC-8 \u2014 Baseline run [inference]: current self-review (architect alias) in shadow on corpus v1 \u2014 \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -3838,7 +3847,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-27",
+      "last_advanced": "2026-12-28",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
       "open": 11,
       "priority": 0.0714,
@@ -4094,15 +4103,15 @@
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 245,
-      "closed_in_file": 32,
-      "dispatchable": 25,
+      "closed": 246,
+      "closed_in_file": 33,
+      "dispatchable": 24,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 11,
-        "inference_gated": 8,
+        "inference_gated": 7,
         "operator_gated": 6
       },
       "guarded": 0,
@@ -4130,7 +4139,7 @@
         "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 17,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -4277,7 +4286,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
-      "open": 25,
+      "open": 24,
       "priority": 0.0,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): DCP-6 \u2014 Eval. Measure on a delegation-heavy workload: prefill tokens, end-to-end latency, ",

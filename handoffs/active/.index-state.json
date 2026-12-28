@@ -21,14 +21,14 @@
     "reviewer-control-plane-index.md": {
       "blocked": 0,
       "handoffs": 1,
-      "oldest_advance": "2026-12-27",
+      "oldest_advance": "2026-12-28",
       "open": 11
     },
     "routing-and-optimization-index.md": {
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 103
+      "open": 102
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1178,8 +1178,8 @@
     "context-and-token-economy.md": {
       "archived_closed": 213,
       "blocked": 0,
-      "closed": 245,
-      "closed_in_file": 32,
+      "closed": 246,
+      "closed_in_file": 33,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -1203,7 +1203,7 @@
         "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 17,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -1349,7 +1349,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 25,
+      "open": 24,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3856,22 +3856,22 @@
       "closed_in_file": 22,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 5,
+        "churn_48h": 2,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_48h": 2,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3879,6 +3879,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0ea5ed332eb88856785ce510e04fa5d550ee74c5",
+            "text": "RC-8 \u2014 Baseline run [inference]: current self-review (architect alias) in shadow on corpus v1 \u2014 \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -3949,7 +3958,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-27",
+      "last_advanced": "2026-12-28",
       "needs_owner": 11,
       "open": 11,
       "owner_index": "reviewer-control-plane-index.md",
