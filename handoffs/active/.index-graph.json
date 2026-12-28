@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T07:44:20Z",
-  "head_sha": "d81e9c6cfdfde012d5281bbb0eec1a1e5f4708e1",
+  "generated_at": "2026-12-28T07:47:43Z",
+  "head_sha": "632c7b38e56c667cf27e79b0cb59df206166ecf0",
   "inflow_summary": {
-    "churn_48h": 73,
-    "churn_7d": 472,
+    "churn_48h": 74,
+    "churn_7d": 473,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 71,
+      "ticked": 72,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 361,
+      "ticked": 362,
       "transferred_folded": 0
     },
-    "closed_48h": 71,
-    "closed_7d": 361,
+    "closed_48h": 72,
+    "closed_7d": 362,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 44,
@@ -1216,15 +1216,15 @@
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 257,
-      "closed_in_file": 9,
-      "dispatchable": 3,
+      "closed": 258,
+      "closed_in_file": 10,
+      "dispatchable": 2,
       "domain": "inference-research",
-      "effective_readiness": "inference_only",
+      "effective_readiness": "operator_gated",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 1,
+        "inference_gated": 0,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -1251,7 +1251,7 @@
         "followup_7d": 5,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1391,7 +1391,7 @@
       },
       "last_advanced": "2026-12-25",
       "next_action": "Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml",
-      "open": 3,
+      "open": 2,
       "priority": 0.6071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): P2-2. Establish production anchors for the three roles that have none.",
@@ -4247,7 +4247,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -4266,22 +4266,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 26,
+        "churn_48h": 6,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 23,
+        "closed_48h": 6,
+        "closed_7d": 24,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 3,
@@ -4289,6 +4289,15 @@
         "open_followup_backed": 24,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "632c7b38e56c667cf27e79b0cb59df206166ecf0",
+            "text": "RI-24 \u2014 cut the route stage cost (197 ms p50 / 529 ms p95 on live /chat, RI-16). [inference] (fi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -4350,15 +4359,6 @@
             "kind": "ticked",
             "sha": "e448430f4a9ebe67d717a94e36bfd8b877674470",
             "text": "[non-inference] Wire prefill MoER features into router shadow ingestion using `ROUTE-MOER-SHADOW\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "31cac611250956241f01c62cd17bc81f3e63ff31",
-            "text": "TD-1d.2b \u2014 reconcile the GPU inference lock documentation with verified fan-out. [non-inference]\u2026",
             "window_48h": false
           }
         ],
@@ -4470,7 +4470,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-27",
+      "last_advanced": "2026-12-28",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
       "open": 34,
       "priority": 0.5714,

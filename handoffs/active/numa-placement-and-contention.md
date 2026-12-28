@@ -120,12 +120,13 @@ Historical notes for POST1129-NUMA-TOPOLOGY:
       · tier: sonnet
 
 ### SESSION APPEND 2026-07-31 (20:00–21:00Z) — W3 LANDED AND LIVE; W1 BLOCKED ON A BINARY PATH
-- [ ] **Propagate the `dual-half-negative` supersession to the LIVE strategy store.** [inference] [too-big: live strategy-store seeding requires the embedder service owner] The YAML is the
+- [x] **Propagate the `dual-half-negative` supersession to the LIVE strategy store.** [inference] [too-big: live strategy-store seeding requires the embedder service owner] The YAML is the
   record (blocked on N25 stack-up: embedder :8090 down); `orchestration/repl_memory/strategies/strategies.db` is what AutoPilot reads. Until
   `scripts/autopilot/seed_operator_strategies.py --apply` runs (dry run: 1 insert, 47 skipped) a
   restarted AutoPilot still reads the stale quarter-granularity prior. Needs a live BGE embedder, so it
   belongs to whoever owns that service. **Time-sensitive for the same reason P1-3 was.**
   - 2026-11-22 (pipeline-mgmt, box stays open): re-checked — `seed_operator_strategies.py --dry-run` still reports 1 would-insert / 47 skipped, and the BGE embedder on :8090 is not answering (the store fails closed on hash-fallback vectors). Run `--apply` at stack-up; queued with the STACK-UP reload items. [no-belief: precondition check, not a result]
+  - **2026-12-28 (S2 Wave 2 DONE — CLOSED `[x]`, `FOLD: wired@EIR@d43b92cb9`, `EIR@d43b92cb9:data/2026-12-28/NUMA-DUAL-HALF-LIVE-STRATEGY-SEED.json`):** Applied `opseed-guardrail-halves-supersede-dual-half-negative` to live `orchestration/repl_memory/strategies/strategies.db` against exclusive live `:8090` (`embeddinggemma-2-BF16.gguf`, `dim=256`, `EPYC_EMBEDDING_TRUNCATE_DIM=256`, hash fallback rejected, AutoPilot paused). Counts: `1431 -> 1432` (`1` inserted, `47` skipped existing, `0` remaining missing), `sqlite_fts5_count=1432`, `faiss_ntotal=1432` (`faiss_dim=256`, `faiss_id_map_len=1432`), post-write semantic retrieval rank-1 hit confirmed (`opseed-guardrail-halves-supersede-dual-half-negative`). Flagged `StrategyStore.__init__(embedding_dim=LEGACY_EMBEDDING_DIM)` default mismatch vs `effective_embedding_dim()` to S3 for `epyc-orchestrator` fix.
 
 ## Track: batched-decode-measurement
 
