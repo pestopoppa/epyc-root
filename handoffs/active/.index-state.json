@@ -996,22 +996,22 @@
       "closed": 39,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 28,
+        "churn_48h": 15,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 26,
+          "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 26,
+        "closed_48h": 14,
+        "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 14,
@@ -1019,6 +1019,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "COLAB-DSPRUCE-CORRECTION-HEAD-PILOT-1",
+            "kind": "ticked",
+            "sha": "08a24f6ea06530075587011182efa3ae2ef0c671",
+            "text": "[inference] Capped `5-15 G4-h` Colab Qwen4-35B-A3B `DSpruce` shortlist-restricted serial correct\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -1080,15 +1089,6 @@
             "kind": "removed_declined",
             "sha": "1f162bb61319945e286fbf3867d0371152f784d5",
             "text": "[non-inference] Operator-approved (`2026-12-26T19:52Z`, <=0.25 CU / ~5 min L4) probe of the unte\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "COLAB-JEPA-PILOT-B-POWERED-N600-1",
-            "kind": "ticked",
-            "sha": "67938f009569b453cc6541f60d4cfe5207baa4d0",
-            "text": "[non-inference] Operator-approved (`2026-12-26T19:52Z`, <=1.0 CU / ~10-15 min Blackwell G4) powe\u2026",
             "window_48h": true
           }
         ],
