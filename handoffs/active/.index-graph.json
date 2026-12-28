@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T13:32:42Z",
-  "head_sha": "d9e7b85e0856e0b3ffbbfc0bcc58a61695112cba",
+  "generated_at": "2026-12-28T13:36:15Z",
+  "head_sha": "10789a8dc1beb765b03e7bcd48a3a3559bde36ed",
   "inflow_summary": {
-    "churn_48h": 107,
-    "churn_7d": 502,
+    "churn_48h": 109,
+    "churn_7d": 504,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 104,
+      "ticked": 106,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 390,
+      "ticked": 392,
       "transferred_folded": 0
     },
-    "closed_48h": 104,
-    "closed_7d": 390,
+    "closed_48h": 106,
+    "closed_7d": 392,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 62,
@@ -3214,7 +3214,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -3233,22 +3233,22 @@
       "handoff": "amd-upstream-contribution.md",
       "id": "INF-88",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 34,
+        "churn_48h": 3,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 20,
-          "ticked": 14,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 14,
+        "closed_48h": 3,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 15,
         "intake_48h": 1,
@@ -3256,6 +3256,24 @@
         "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "10789a8dc1beb765b03e7bcd48a3a3559bde36ed",
+            "text": "A5 \u2014 prepare PR. [non-inference] Follow one-backend-per-PR rule (separate/stack dependent change\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "10789a8dc1beb765b03e7bcd48a3a3559bde36ed",
+            "text": "A6 \u2014 reviewer readiness. [non-inference] The guide at review date requires self-review and basel\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -3308,24 +3326,6 @@
             "kind": "ticked",
             "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
             "text": "[inference] Create claim ledger: sentence/figure \u2192 exact receipt \u2192 model+recipe+SHA \u2192 protocol a\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
-            "text": "[inference] One selected patch or correctness fix prepared against actual upstream HEAD in a sep\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4900512b1aedf06ec7563bc1407aeea1c3d7ac2b",
-            "text": "AMD-UP-0 \u2014 coordinator: [non-inference] establish current source refs, check existing handoff ov\u2026",
             "window_48h": false
           }
         ],
@@ -3390,7 +3390,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-28",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
       "open": 6,
       "priority": 0.6786,
@@ -4110,14 +4110,14 @@
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 240,
-      "closed_in_file": 27,
-      "dispatchable": 30,
+      "closed": 241,
+      "closed_in_file": 28,
+      "dispatchable": 29,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 14,
+        "dep_blocked": 13,
         "inference_gated": 10,
         "operator_gated": 6
       },
@@ -4146,7 +4146,7 @@
         "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 20,
-        "open_intake_backed": 10,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -4293,7 +4293,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
-      "open": 30,
+      "open": 29,
       "priority": 0.0,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): DCP-6 \u2014 Eval. Measure on a delegation-heavy workload: prefill tokens, end-to-end latency, ",
