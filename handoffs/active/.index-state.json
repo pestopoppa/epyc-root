@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 49
+      "open": 48
     }
   },
   "duplicates": {},
@@ -2114,8 +2114,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 417,
-      "closed_in_file": 137,
+      "closed": 418,
+      "closed_in_file": 138,
       "guarded": 0,
       "inflow": {
         "churn_48h": 17,
@@ -2138,7 +2138,7 @@
         "followup_7d": 7,
         "intake_48h": 3,
         "intake_7d": 15,
-        "open_followup_backed": 36,
+        "open_followup_backed": 35,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -2323,7 +2323,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 45,
+      "open": 44,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2862,29 +2862,38 @@
       "closed_in_file": 49,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 25,
+        "churn_48h": 3,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 20,
-        "followup_48h": 0,
-        "followup_7d": 1,
+        "closed_48h": 1,
+        "closed_7d": 21,
+        "followup_48h": 2,
+        "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 5,
         "open_followup_backed": 13,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "KVC-GDN-SCORER-REPLAY-1",
+            "kind": "ticked",
+            "sha": "309855d1108834f33520a83b992f0dfa55517403",
+            "text": "[inference] Replay the released GateSight scorer for Qwen3.8-27B against the deployed Expected-A\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2947,18 +2956,27 @@
             "sha": "e7655759383fc5b2d96445557afeb7aea4c2ce75",
             "text": "DS-F1 \u2014 KVCOMM feasibility fork [inference]: after [attention-matching-kv-compaction.md](long-co\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QSA-GVR-SELF-SAMPLE-TOPK-1",
-            "kind": "ticked",
-            "sha": "cba390726a9b93b518cf856df03a8e1c7ec1df92",
-            "text": "[inference] Extend QSA-GVR-TOPK-1 (top-k.cu and ops.cpp) with adaptive dual-rank self-sampling +\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
+          {
+            "date": "2026-12-28",
+            "id": "KVC-GATESIGHT-FUSED-EXTRACT-1",
+            "intakes": [],
+            "title": "[inference] (Promoted 2026-12-28 from `M10` after `KVC-GDN-SCORER-REPLAY-1` `60/60 @ keep=0.5` `\u2026",
+            "ts": "2026-12-28T18:38:44+00:00",
+            "via": "handoffs(long-context): close KVC-GDN-SCORER-REPLAY-1 (6",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "id": "KVC-GATESIGHT-QWEN4-ESTIMATOR-1",
+            "intakes": [],
+            "title": "[colab-training] (Promoted 2026-12-28 from `M10` after `KVC-GDN-SCORER-REPLAY-1` `60/60 @ keep=0\u2026",
+            "ts": "2026-12-28T18:38:44+00:00",
+            "via": "handoffs(long-context): close KVC-GDN-SCORER-REPLAY-1 (6",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "id": null,

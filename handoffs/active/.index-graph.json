@@ -194,27 +194,27 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T18:38:43Z",
-  "head_sha": "30e8024b00598257dd484985f2feba7d34de874b",
+  "generated_at": "2026-12-28T18:39:29Z",
+  "head_sha": "309855d1108834f33520a83b992f0dfa55517403",
   "inflow_summary": {
-    "churn_48h": 173,
-    "churn_7d": 578,
+    "churn_48h": 174,
+    "churn_7d": 579,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 145,
+      "ticked": 146,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 442,
+      "ticked": 443,
       "transferred_folded": 0
     },
-    "closed_48h": 145,
-    "closed_7d": 442,
-    "followup_48h": 3,
-    "followup_7d": 92,
+    "closed_48h": 146,
+    "closed_7d": 443,
+    "followup_48h": 5,
+    "followup_7d": 94,
     "intake_48h": 40,
     "intake_7d": 147,
     "retired_churn_48h": [],
@@ -1615,29 +1615,38 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 25,
+        "churn_48h": 3,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 20,
-        "followup_48h": 0,
-        "followup_7d": 1,
+        "closed_48h": 1,
+        "closed_7d": 21,
+        "followup_48h": 2,
+        "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 5,
         "open_followup_backed": 13,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "KVC-GDN-SCORER-REPLAY-1",
+            "kind": "ticked",
+            "sha": "309855d1108834f33520a83b992f0dfa55517403",
+            "text": "[inference] Replay the released GateSight scorer for Qwen3.8-27B against the deployed Expected-A\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -1700,18 +1709,27 @@
             "sha": "e7655759383fc5b2d96445557afeb7aea4c2ce75",
             "text": "DS-F1 \u2014 KVCOMM feasibility fork [inference]: after [attention-matching-kv-compaction.md](long-co\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QSA-GVR-SELF-SAMPLE-TOPK-1",
-            "kind": "ticked",
-            "sha": "cba390726a9b93b518cf856df03a8e1c7ec1df92",
-            "text": "[inference] Extend QSA-GVR-TOPK-1 (top-k.cu and ops.cpp) with adaptive dual-rank self-sampling +\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
+          {
+            "date": "2026-12-28",
+            "id": "KVC-GATESIGHT-FUSED-EXTRACT-1",
+            "intakes": [],
+            "title": "[inference] (Promoted 2026-12-28 from `M10` after `KVC-GDN-SCORER-REPLAY-1` `60/60 @ keep=0.5` `\u2026",
+            "ts": "2026-12-28T18:38:44+00:00",
+            "via": "handoffs(long-context): close KVC-GDN-SCORER-REPLAY-1 (6",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "id": "KVC-GATESIGHT-QWEN4-ESTIMATOR-1",
+            "intakes": [],
+            "title": "[colab-training] (Promoted 2026-12-28 from `M10` after `KVC-GDN-SCORER-REPLAY-1` `60/60 @ keep=0\u2026",
+            "ts": "2026-12-28T18:38:44+00:00",
+            "via": "handoffs(long-context): close KVC-GDN-SCORER-REPLAY-1 (6",
+            "window_48h": true
+          },
           {
             "date": "2026-12-24",
             "id": null,
@@ -5373,16 +5391,16 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 417,
-      "closed_in_file": 137,
-      "dispatchable": 45,
+      "closed": 418,
+      "closed_in_file": 138,
+      "dispatchable": 44,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 23,
-        "operator_gated": 17
+        "operator_gated": 16
       },
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -5408,7 +5426,7 @@
         "followup_7d": 7,
         "intake_48h": 3,
         "intake_7d": 15,
-        "open_followup_backed": 36,
+        "open_followup_backed": 35,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -5594,7 +5612,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 46,
+      "open": 45,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
