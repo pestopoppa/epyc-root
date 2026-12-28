@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T16:18:15Z",
-  "head_sha": "44e87a82703bdebf000b14681abbb4e804d1f3a3",
+  "generated_at": "2026-12-28T16:28:54Z",
+  "head_sha": "3f7f3f8d5ae0300f034ff6de580a6d6020a9e3c0",
   "inflow_summary": {
     "churn_48h": 166,
-    "churn_7d": 569,
+    "churn_7d": 570,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
@@ -208,15 +208,15 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 434,
+      "ticked": 435,
       "transferred_folded": 0
     },
     "closed_48h": 140,
-    "closed_7d": 434,
+    "closed_7d": 435,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 43,
-    "intake_7d": 148,
+    "intake_7d": 147,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -3397,12 +3397,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 16,
+        "churn_48h": 15,
         "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3411,12 +3411,12 @@
           "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
+        "closed_48h": 14,
         "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 9,
-        "intake_7d": 24,
+        "intake_7d": 23,
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -4970,22 +4970,22 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 15,
+        "churn_48h": 4,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 12,
+        "closed_48h": 4,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -4993,6 +4993,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "3f7f3f8d5ae0300f034ff6de580a6d6020a9e3c0",
+            "text": "SEC-ART-POST-d \u2014 Live launch proof. [inference] On the next real role launch after pins_strict i\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5054,15 +5063,6 @@
             "kind": "ticked",
             "sha": "a9e6c071f2e2e405087f6772d75a1284883dae3c",
             "text": "SEC-EXEC-POST-e1 \u2014 Step 1: exec_write_flags ON. [inference] Orch branch f8/exec-guards-step1 @ a\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
-            "text": "SEC-ART-POST-b.1 \u2014 epyc-qwen3x-v2 chat template without the tool-result SYSTEM WARNING injection\u2026",
             "window_48h": false
           }
         ],
