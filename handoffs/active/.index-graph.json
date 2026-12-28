@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T17:53:34Z",
-  "head_sha": "4b5d505970066dd26f2b91dbadac70f17e394bcc",
+  "generated_at": "2026-12-28T18:16:40Z",
+  "head_sha": "a2629354e414de0e544cddd2fdb71f09fdb3c7bb",
   "inflow_summary": {
-    "churn_48h": 168,
-    "churn_7d": 573,
+    "churn_48h": 169,
+    "churn_7d": 574,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 140,
+      "ticked": 141,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 437,
+      "ticked": 438,
       "transferred_folded": 0
     },
-    "closed_48h": 140,
-    "closed_7d": 437,
+    "closed_48h": 141,
+    "closed_7d": 438,
     "followup_48h": 3,
     "followup_7d": 92,
     "intake_48h": 40,
@@ -892,44 +892,53 @@
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 305,
-      "closed_in_file": 65,
-      "dispatchable": 12,
+      "closed": 306,
+      "closed_in_file": 66,
+      "dispatchable": 11,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
         "inference_gated": 3,
-        "operator_gated": 6
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 15,
+        "churn_48h": 3,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 11,
+        "closed_48h": 2,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 4,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "a2629354e414de0e544cddd2fdb71f09fdb3c7bb",
+            "text": "2b-agentic-smoke. LIVE smoke of the agentic harness (parent session, GPU-gated). [inference] One\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -991,15 +1000,6 @@
             "kind": "ticked",
             "sha": "d901b319ca8099007d5f3585b63a3d8e49365dca",
             "text": "[non-inference] Add an item-level 2PL IRT latent capability index with non-monotone and leave-on\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "EVAL-SERVELEARNBENCH-PILOT-1",
-            "kind": "ticked",
-            "sha": "5f573cea5c4f408dcc8b8b594b411c402286fa3d",
-            "text": "[inference] Adopt Apache-2.0 Infini-AI-Lab/ServeLearnBench@57aa919 (intake-4454, intake-4457) vi\u2026",
             "window_48h": false
           }
         ],
@@ -1067,7 +1067,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 12,
+      "open": 11,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
