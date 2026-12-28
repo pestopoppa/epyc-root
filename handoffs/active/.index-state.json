@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 48
+      "open": 47
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -4384,8 +4384,8 @@
     "speech-and-multimodal.md": {
       "archived_closed": 121,
       "blocked": 2,
-      "closed": 179,
-      "closed_in_file": 58,
+      "closed": 180,
+      "closed_in_file": 59,
       "guarded": 0,
       "inflow": {
         "churn_48h": 14,
@@ -4408,7 +4408,7 @@
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -4572,7 +4572,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 15,
+      "open": 14,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4580,7 +4580,7 @@
         "evidence": null
       },
       "refused": {
-        "191": "dep",
+        "192": "dep",
         "38": "dep"
       },
       "row_id": "INF-79",
