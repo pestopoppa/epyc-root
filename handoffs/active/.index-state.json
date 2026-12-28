@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-28",
-      "open": 31
+      "open": 30
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -677,8 +677,8 @@
     "benchmark-suites.md": {
       "archived_closed": 75,
       "blocked": 0,
-      "closed": 94,
-      "closed_in_file": 19,
+      "closed": 95,
+      "closed_in_file": 20,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -701,7 +701,7 @@
         "followup_7d": 7,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 13,
+        "open_followup_backed": 12,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -850,8 +850,8 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "needs_owner": 17,
-      "open": 17,
+      "needs_owner": 16,
+      "open": 16,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1941,22 +1941,22 @@
       "closed_in_file": 67,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 17,
+        "churn_48h": 5,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 13,
+        "closed_48h": 4,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -1964,6 +1964,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "61a9a99fd8ff2eb100dd5b960983a0f40962ea02",
+            "text": "RCP-W1 \u2014 Reference-lineup relaunch + preflight [inference]: orchestrator_stack.py relaunch under\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2025,15 +2034,6 @@
             "kind": "ticked",
             "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
             "text": "[operator-decision] Operator-review candidate (EV, judge validity): adopt an **anchor rule** \u2014 a\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
-            "text": "EV-14b \u2014 Decide whether the measured band should BLOCK. [operator-decision] The only measured in\u2026",
             "window_48h": false
           }
         ],

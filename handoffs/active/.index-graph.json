@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T18:40:48Z",
-  "head_sha": "a6859d3b1f72fddb0f2c1714ebee962420eb91c6",
+  "generated_at": "2026-12-28T18:44:41Z",
+  "head_sha": "61a9a99fd8ff2eb100dd5b960983a0f40962ea02",
   "inflow_summary": {
-    "churn_48h": 175,
-    "churn_7d": 580,
+    "churn_48h": 176,
+    "churn_7d": 581,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 147,
+      "ticked": 148,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 444,
+      "ticked": 445,
       "transferred_folded": 0
     },
-    "closed_48h": 147,
-    "closed_7d": 444,
+    "closed_48h": 148,
+    "closed_7d": 445,
     "followup_48h": 5,
     "followup_7d": 94,
     "intake_48h": 40,
@@ -473,15 +473,15 @@
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 94,
-      "closed_in_file": 19,
-      "dispatchable": 17,
+      "closed": 95,
+      "closed_in_file": 20,
+      "dispatchable": 16,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 9,
+        "inference_gated": 8,
         "operator_gated": 6
       },
       "guarded": 0,
@@ -508,7 +508,7 @@
         "followup_7d": 7,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 13,
+        "open_followup_backed": 12,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -658,7 +658,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-DTAP-2-CRM-PAIR (TU-MH-1 & TU-LED-1 closed)",
-      "open": 17,
+      "open": 16,
       "priority": 0.4286,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): CJ-3d. Wire a representative sample [inference] \u2014 note that the orchestrator's production ",
@@ -907,22 +907,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 17,
+        "churn_48h": 5,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 13,
+        "closed_48h": 4,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -930,6 +930,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "61a9a99fd8ff2eb100dd5b960983a0f40962ea02",
+            "text": "RCP-W1 \u2014 Reference-lineup relaunch + preflight [inference]: orchestrator_stack.py relaunch under\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -991,15 +1000,6 @@
             "kind": "ticked",
             "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
             "text": "[operator-decision] Operator-review candidate (EV, judge validity): adopt an **anchor rule** \u2014 a\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
-            "text": "EV-14b \u2014 Decide whether the measured band should BLOCK. [operator-decision] The only measured in\u2026",
             "window_48h": false
           }
         ],
