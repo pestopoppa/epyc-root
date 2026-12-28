@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T16:38:32Z",
-  "head_sha": "578c2d4a858955785051fb693a97a8eef8ac07e3",
+  "generated_at": "2026-12-28T16:39:21Z",
+  "head_sha": "c608b5231e07adb4c948aabbd8da0e6e0001d4c2",
   "inflow_summary": {
-    "churn_48h": 165,
-    "churn_7d": 570,
+    "churn_48h": 166,
+    "churn_7d": 569,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 26,
+      "removed_declined": 27,
       "ticked": 139,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 435,
+      "ticked": 434,
       "transferred_folded": 0
     },
     "closed_48h": 139,
-    "closed_7d": 435,
+    "closed_7d": 434,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 42,
@@ -2466,17 +2466,17 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 33,
+        "churn_48h": 16,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 4,
+          "removed_declined": 5,
           "ticked": 29,
           "transferred_folded": 0
         },
@@ -2489,6 +2489,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "c608b5231e07adb4c948aabbd8da0e6e0001d4c2",
+            "text": "SP2-FOLLOW-1 - threadpool follow-ons. [inference] (1) whisper's own per-token / mel-front-end st\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2550,15 +2559,6 @@
             "kind": "ticked",
             "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
             "text": "CS-33 \u2014 run the quantization ladder on the AR core only [inference]: BF16 \u2192 Q8 \u2192 Q6 \u2192 Q5 \u2192 Q4. T\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
-            "text": "CS-34 \u2014 build the server surface and promote. [inference] _(2026-12-24 triage: offline code/Cola\u2026",
             "window_48h": true
           }
         ],
@@ -3846,16 +3846,16 @@
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 389,
-      "closed_in_file": 75,
-      "dispatchable": 26,
+      "closed": 390,
+      "closed_in_file": 76,
+      "dispatchable": 25,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 4,
-        "operator_gated": 16
+        "operator_gated": 15
       },
       "guarded": 0,
       "handoff": "autopilot-program.md",
@@ -3881,7 +3881,7 @@
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 7,
-        "open_followup_backed": 18,
+        "open_followup_backed": 17,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -4052,7 +4052,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 26,
+      "open": 25,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -5173,7 +5173,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 14,
-        "churn_7d": 23,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -5182,7 +5182,7 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 7,
+          "removed_declined": 6,
           "ticked": 16,
           "transferred_folded": 0
         },
@@ -5398,7 +5398,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 17,
-        "churn_7d": 47,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -5408,11 +5408,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 40,
+          "ticked": 39,
           "transferred_folded": 0
         },
         "closed_48h": 14,
-        "closed_7d": 40,
+        "closed_7d": 39,
         "followup_48h": 1,
         "followup_7d": 8,
         "intake_48h": 3,
