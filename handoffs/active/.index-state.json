@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 139
+      "open": 138
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -2637,8 +2637,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 0,
-      "closed": 581,
-      "closed_in_file": 131,
+      "closed": 582,
+      "closed_in_file": 132,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -2661,7 +2661,7 @@
         "followup_7d": 4,
         "intake_48h": 2,
         "intake_7d": 3,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -2815,7 +2815,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 11,
+      "open": 10,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3440,22 +3440,22 @@
       "closed_in_file": 10,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_48h": 1,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_48h": 1,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 5,
         "intake_48h": 0,
@@ -3463,6 +3463,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "8cbdedf807f2f9862c44e0430aa56a25361c6cce",
+            "text": "Propagate the dual-half-negative supersession to the LIVE strategy store. [inference] [too-big: \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -3524,15 +3533,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "Fit per role x shape. Retain the raw measured points as attestation",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Propagate the dual-half-negative supersession to the LIVE strategy store. [too-big: live strateg\u2026",
             "window_48h": false
           }
         ],
@@ -3598,7 +3598,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-28",
       "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {

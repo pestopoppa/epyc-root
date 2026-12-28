@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T07:47:43Z",
-  "head_sha": "632c7b38e56c667cf27e79b0cb59df206166ecf0",
+  "generated_at": "2026-12-28T07:51:40Z",
+  "head_sha": "8cbdedf807f2f9862c44e0430aa56a25361c6cce",
   "inflow_summary": {
-    "churn_48h": 74,
-    "churn_7d": 473,
+    "churn_48h": 75,
+    "churn_7d": 474,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 72,
+      "ticked": 73,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 362,
+      "ticked": 363,
       "transferred_folded": 0
     },
-    "closed_48h": 72,
-    "closed_7d": 362,
+    "closed_48h": 73,
+    "closed_7d": 363,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 44,
@@ -1212,7 +1212,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -1231,22 +1231,22 @@
       "handoff": "numa-placement-and-contention.md",
       "id": "INF-45",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_48h": 1,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_48h": 1,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 5,
         "intake_48h": 0,
@@ -1254,6 +1254,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "8cbdedf807f2f9862c44e0430aa56a25361c6cce",
+            "text": "Propagate the dual-half-negative supersession to the LIVE strategy store. [inference] [too-big: \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -1315,15 +1324,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "Fit per role x shape. Retain the raw measured points as attestation",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Propagate the dual-half-negative supersession to the LIVE strategy store. [too-big: live strateg\u2026",
             "window_48h": false
           }
         ],
@@ -1389,7 +1389,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-25",
+      "last_advanced": "2026-12-28",
       "next_action": "Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml",
       "open": 2,
       "priority": 0.6071,
@@ -5105,16 +5105,16 @@
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 581,
-      "closed_in_file": 131,
-      "dispatchable": 11,
+      "closed": 582,
+      "closed_in_file": 132,
+      "dispatchable": 10,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
         "inference_gated": 4,
-        "operator_gated": 3
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "kv-cache-program.md",
@@ -5140,7 +5140,7 @@
         "followup_7d": 4,
         "intake_48h": 2,
         "intake_7d": 3,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -5295,7 +5295,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 11,
+      "open": 10,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
