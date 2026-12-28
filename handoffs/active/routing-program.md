@@ -286,7 +286,7 @@ Historical notes for RTG-RETRAIN-1:
       · tier: luna
 
 ### Learned Routing Controller: MLP Distillation from Episodic Memory
-- [ ] **EP-5** [blocked-external] EP-5 — **Re-run the probe only after the `outcome` label defects below are fixed.** The current
+- [x] **EP-5** [blocked-external] EP-5 — ✅ 2026-12-28 DONE (unblocked by `[x] EPD-1b` `EIR@9767e2c84`; `EIR@da570d7af` `data/2026-12-28/EP5-POST-EPD1B-PROBE-RECEIPT-20261228.json`): Re-ran stratified 5-fold CV linear outcome probe on live `EG2@256` `embeddings.faiss` (`69,723/69,723` valid rows) post-`EPD-1b` backfill (`0` mismatched labels): `all_post_epd1b` (`n_eval=20,000`) **`AUROC 0.838987`** (`+0.3286` over shuffled `0.5104`, acc `0.8424`), `update_count>0` (`n=8,194`) **`AUROC 0.769004`** (`+0.2765`), `post_2026_09_24_era` (`n=5,331`) **`AUROC 0.881982`** (`+0.3627`); within-action probes (zero writer-path confound): `frontdoor` `0.90782`, `worker_general` `0.834717`, `coder_escalation` `0.787661`, `architect_general` `0.769134`. [belief: cc] FOLD: no-promote. **Re-run the probe only after the `outcome` label defects below are fixed.** The current
   - 2026-11-09 audit: SV + UNDERSPECIFIED. The EPD-1 fix landed forward-only (orch `24b43990`, 2026-09-23). State the input: either rows written after that commit, or the post-EPD-1b backfill. Post-v11 the store is re-embedded (EPD-3 fold), so run the probe on EG2@256 vectors after the re-embed, not on BGE now. Zero inference once the input is chosen.
       label cannot support this question; a repeat on the same label would reproduce the same
       artifact.

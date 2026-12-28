@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T14:22:58Z",
-  "head_sha": "40742e41fc5c5e2cbc9842736db6ac435dfe83c8",
+  "generated_at": "2026-12-28T14:24:33Z",
+  "head_sha": "931ab01c8687c373cfde1a23f9128912bbd19f3e",
   "inflow_summary": {
     "churn_48h": 156,
     "churn_7d": 551,
@@ -4110,14 +4110,14 @@
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 244,
-      "closed_in_file": 31,
-      "dispatchable": 26,
+      "closed": 245,
+      "closed_in_file": 32,
+      "dispatchable": 25,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 12,
+        "dep_blocked": 11,
         "inference_gated": 8,
         "operator_gated": 6
       },
@@ -4145,7 +4145,7 @@
         "followup_7d": 4,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 18,
+        "open_followup_backed": 17,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -4293,7 +4293,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
-      "open": 26,
+      "open": 25,
       "priority": 0.0,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): DCP-6 \u2014 Eval. Measure on a delegation-heavy workload: prefill tokens, end-to-end latency, ",
@@ -4317,14 +4317,14 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 246,
-      "closed_in_file": 61,
-      "dispatchable": 28,
+      "closed": 247,
+      "closed_in_file": 62,
+      "dispatchable": 27,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 8,
+        "dep_blocked": 7,
         "inference_gated": 9,
         "operator_gated": 11
       },
@@ -4352,7 +4352,7 @@
         "followup_7d": 6,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 18,
+        "open_followup_backed": 17,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -4538,7 +4538,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 28,
+      "open": 27,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -5416,14 +5416,14 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 414,
-      "closed_in_file": 134,
-      "dispatchable": 48,
+      "closed": 415,
+      "closed_in_file": 135,
+      "dispatchable": 47,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 7,
+        "dep_blocked": 6,
         "inference_gated": 24,
         "operator_gated": 18
       },
@@ -5451,7 +5451,7 @@
         "followup_7d": 8,
         "intake_48h": 5,
         "intake_7d": 15,
-        "open_followup_backed": 38,
+        "open_followup_backed": 37,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -5637,7 +5637,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 49,
+      "open": 48,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
