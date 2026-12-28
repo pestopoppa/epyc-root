@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T07:27:45Z",
-  "head_sha": "d15cf33454bcde7752ddb3f5f0c48ba3af582ffd",
+  "generated_at": "2026-12-28T07:39:39Z",
+  "head_sha": "dc4afefc7a8d55acdb163446ef51875a800a07f9",
   "inflow_summary": {
     "churn_48h": 68,
     "churn_7d": 467,
@@ -682,16 +682,16 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 180,
-      "closed_in_file": 41,
-      "dispatchable": 18,
+      "closed": 182,
+      "closed_in_file": 43,
+      "dispatchable": 16,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 7,
-        "operator_gated": 10
+        "inference_gated": 6,
+        "operator_gated": 9
       },
       "guarded": 0,
       "handoff": "memory-program.md",
@@ -717,8 +717,8 @@
         "followup_7d": 1,
         "intake_48h": 3,
         "intake_7d": 9,
-        "open_followup_backed": 15,
-        "open_intake_backed": 4,
+        "open_followup_backed": 14,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -870,7 +870,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 19,
+      "open": 17,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -2679,16 +2679,16 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 154,
-      "closed_in_file": 82,
-      "dispatchable": 5,
+      "closed": 155,
+      "closed_in_file": 83,
+      "dispatchable": 4,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 1,
-        "operator_gated": 2
+        "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
@@ -2715,7 +2715,7 @@
         "intake_48h": 4,
         "intake_7d": 9,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -2871,7 +2871,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 5,
+      "open": 4,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
