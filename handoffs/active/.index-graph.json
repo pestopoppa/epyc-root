@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T08:33:15Z",
-  "head_sha": "d85e9e97122e9cbbc5acaab07372047babbe5f87",
+  "generated_at": "2026-12-28T08:34:55Z",
+  "head_sha": "abbc29b2fd76efeff198f21116953cd3d47e583e",
   "inflow_summary": {
     "churn_48h": 85,
     "churn_7d": 484,
@@ -812,7 +812,7 @@
               "intake-4928"
             ],
             "title": "[non-inference] Grounded in `epyc-orchestrator@4c572018b` `supersedes` lineage (`src/trace/{stor\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -2014,7 +2014,7 @@
               "intake-4887"
             ],
             "title": "[inference] On the experimental v14.1 HIP branch (never mutating sealed v14), port ESPA/LUMI att\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -2025,7 +2025,7 @@
               "intake-4894"
             ],
             "title": "[inference] Port `llama.cpp` commit `fa786e7e9` (`#33975`, MIT, `intake-4894`) `--act-type bf16`\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -2036,7 +2036,7 @@
               "intake-4892"
             ],
             "title": "[inference] Clean-room implementation ONLY (ZERO `alesha-pro/llm.asm` code/kernel reuse; `MITNC-\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -2226,7 +2226,7 @@
               "intake-4895"
             ],
             "title": "[non-inference] On an isolated standalone source-complete GGML CPU kernel harness (zero hipcc/pr\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -2416,7 +2416,7 @@
               "intake-4887"
             ],
             "title": "[non-inference] Extend `epyc-inference-research@b21779911` `scripts/benchmark/moe_cache_keep_eld\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -2633,7 +2633,7 @@
               "intake-4916"
             ],
             "title": "[inference] Isolated ROCm 6.2 compatibility preflight (`torch 2.5.1+rocm6.2` vs `2.6.0+rocm6.2.4\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -3555,7 +3555,7 @@
               "intake-4907"
             ],
             "title": "[inference] Budget-capped **`<=1 G4-h` (`<=15 CU`)** Colab pilot (approved per Dec 8 decision; `\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -3566,7 +3566,7 @@
               "intake-4903"
             ],
             "title": "[non-inference] Zero-CU (`0.00 CU` Colab) local verification & harness port from Apache-2.0 `NVl\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -3577,7 +3577,7 @@
               "intake-4912"
             ],
             "title": "[inference] Budget-capped **`~2\u20134 G4-h` (`<=50 CU`)** Colab pilot (approved per Dec 8 decision; \u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -3690,7 +3690,7 @@
               "intake-4920"
             ],
             "title": "[non-inference] Wire an env-gated CPU-only Node subprocess adapter for MIT `@context-dot-dev/tab\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -4019,7 +4019,7 @@
               "intake-4902"
             ],
             "title": "[non-inference] Harden `epyc-orchestrator@4c572018b` `scripts/autopilot/state_store.py:152` and \u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -4030,7 +4030,7 @@
               "intake-4911"
             ],
             "title": "[non-inference] Behind default-OFF feature flags in `epyc-orchestrator@4c572018b` `scripts/autop\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -4258,7 +4258,7 @@
               "intake-4887"
             ],
             "title": "[non-inference] Behind default-OFF flags on `epyc-orchestrator@4c572018b` `src/prompt_builders/{\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -5119,7 +5119,7 @@
               "intake-4924"
             ],
             "title": "[non-inference] Execute a Tailscale tailnet security audit for the EPYC/MI210 host and UFH Andro\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -5330,7 +5330,7 @@
               "intake-4893"
             ],
             "title": "[non-inference] Clean-room implementation ONLY (ZERO `alesha-pro/llm.asm` code reuse; `MITNC-1.0\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -5564,7 +5564,7 @@
               "intake-4897"
             ],
             "title": "[non-inference] Implement three empirical swarm-discipline controls in `epyc-orchestrator@4c5720\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },
@@ -5576,7 +5576,7 @@
               "intake-4905"
             ],
             "title": "[non-inference] Extend `epyc-orchestrator@4c572018b` `src/cua/linux_sandbox_harness.py:21,39,126\u2026",
-            "ts": "2026-12-28T08:32:20+00:00",
+            "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
           },

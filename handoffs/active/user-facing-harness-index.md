@@ -31,3 +31,10 @@ Edges to other domains go in the `Deps` column as bare IDs (e.g. `RTG-12`). Do *
 ## Reporting
 
 After changing any row: run `python3 scripts/handoffs/index_state.py` to refresh generated state, then `--check` before committing.
+
+### Research intake 2026-12-28 (`intake-20261228-dec28`)
+
+- [ ] **DASH-SOFTWARE-FACTORY-CREW-KANBAN-1** [non-inference] Add an OpenBot Software-Factory inspired read-only Kanban & Crew view to `epyc-root@0cca1f7dd` `dashboard/server.py` (`:8100`, `intake-4930`, External Content Quarantine) composed strictly from existing read-only APIs (`/api/bus`, `/api/queue`, `/api/handoff_board`, `/api/handoff_timeline`, `/api/pipeline`): `Todo`/`Working`/`Ready`/`Shipped` columns, 16-slot Crew grid with live card-ID badges, Working phase/progress bars, Ready `Tests pass` + diff stats + read-only operator token-queue link, Shipped timestamps, and agent-vs-user Cards Moved chart — done when: view renders cleanly with freshness envelopes from existing artifacts, zero mutating endpoints are added, and `dashboard/tests/` passes.
+      · done when: view renders cleanly with freshness envelopes from existing artifacts, zero mutating endpoints are added, and `dashboard/tests/` passes.
+      · gate: none        · inputs: `research/deep-dives/intake-20261228-dec28/k0_tailscale_mem_kanban.md`
+      · tier: sonnet
