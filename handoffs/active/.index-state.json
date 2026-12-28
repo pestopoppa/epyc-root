@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-24",
-      "open": 142
+      "open": 140
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -491,8 +491,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 382,
-      "closed_in_file": 68,
+      "closed": 383,
+      "closed_in_file": 69,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -515,7 +515,7 @@
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 5,
-        "open_followup_backed": 22,
+        "open_followup_backed": 21,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -675,7 +675,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 31,
+      "open": 30,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2637,8 +2637,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 0,
-      "closed": 580,
-      "closed_in_file": 130,
+      "closed": 581,
+      "closed_in_file": 131,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -2661,7 +2661,7 @@
         "followup_7d": 4,
         "intake_48h": 2,
         "intake_7d": 3,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -2815,7 +2815,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 12,
+      "open": 11,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3022,22 +3022,22 @@
       "closed_in_file": 43,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 16,
+        "churn_48h": 7,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 13,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 13,
+        "closed_48h": 6,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 3,
@@ -3045,6 +3045,24 @@
         "open_followup_backed": 14,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "59ad58727572dac8c905d58bcb4935da3f866b23",
+            "text": "DHM-5 \u2014 Measure the always-on prefix (CLAUDE.md plus the MEMORY.md index) in tokens per turn fro\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "59ad58727572dac8c905d58bcb4935da3f866b23",
+            "text": "DHM-5.2 \u2014 paired first-call probe for Codex subagent and opencode [inference] (filed 2026-10-24,\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -3097,24 +3115,6 @@
             "kind": "removed_declined",
             "sha": "704998f7dcbedd4ab6ff8455605218c25d330426",
             "text": "DHM-11 \u2014 Hook coverage for Codex and opencode in general. [non-inference] Both are harness_uncov\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "e2eaba00c13ed46494fb46b19c7ffa32ba787cf2",
-            "text": "UTM-V4-WIRE-1 \u2014 Wire answer-time evidence distillation into orchestrator memory-read path behind\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "9d20112a1274a26aa33787466327fa859a5f77c5",
-            "text": "UTM-V4 \u2014 Test answer-time evidence distillation independently of memory writing. [inference] Pre\u2026",
             "window_48h": false
           }
         ],
@@ -3193,7 +3193,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-27",
+      "last_advanced": "2026-12-28",
       "needs_owner": 17,
       "open": 16,
       "owner_index": "routing-and-optimization-index.md",
@@ -3617,22 +3617,22 @@
       "closed_in_file": 83,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 18,
+        "churn_48h": 6,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 18,
+        "closed_48h": 6,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -3640,6 +3640,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "59ad58727572dac8c905d58bcb4935da3f866b23",
+            "text": "EXL3-10 \u2014 Build the complete regression and promotion package. [inference] Run existing-quant CP\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -3701,15 +3710,6 @@
             "kind": "ticked",
             "sha": "62d90220911bcee2a86b0dc07e1ec7bef5f02885",
             "text": "[non-inference] Adopt copy-preserving binary GGUF LoRA merging (merge-gguf frozen-scale SR vs SR\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QUANT-RCO-PRIOR-AND-Q38FN-CODER-1",
-            "kind": "ticked",
-            "sha": "3660b635e1975e9622b48d263561ffbd73dd9f79",
-            "text": "[inference] Record the cross-model RCO tensor-allocation priors from DS41F (intake-4500) and GLM\u2026",
             "window_48h": false
           }
         ],
@@ -3792,7 +3792,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-27",
+      "last_advanced": "2026-12-28",
       "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
