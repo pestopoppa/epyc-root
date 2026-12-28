@@ -48,7 +48,7 @@ run=(nice -n 19 ionice -c3 taskset -c "$cpus")
 export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-$(git -C "$SRC" log -1 --format=%ct)}
 prefix_flags="-ffile-prefix-map=${SRC}=. -fmacro-prefix-map=${SRC}=. -fdebug-prefix-map=${SRC}=."
 configure=("${run[@]}" cmake -S "$SRC" -B "$BUILD_OUT" -DCMAKE_BUILD_TYPE=Release
-    -DGGML_NATIVE=ON "-DCMAKE_C_FLAGS=$prefix_flags" "-DCMAKE_CXX_FLAGS=$prefix_flags"
+    -DGGML_NATIVE=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF "-DCMAKE_C_FLAGS=$prefix_flags" "-DCMAKE_CXX_FLAGS=$prefix_flags"
     -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON)
 case "$target" in
     gpu)

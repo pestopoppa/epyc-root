@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T14:37:01Z",
-  "head_sha": "fc0312593616cea40f1bed76a16ffc1cb67186a6",
+  "generated_at": "2026-12-28T14:39:19Z",
+  "head_sha": "2c6f1c2f85b09b9ba77ee4be22cf4f9837a376d7",
   "inflow_summary": {
-    "churn_48h": 167,
-    "churn_7d": 562,
+    "churn_48h": 168,
+    "churn_7d": 563,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 141,
+      "ticked": 142,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 427,
+      "ticked": 428,
       "transferred_folded": 0
     },
-    "closed_48h": 141,
-    "closed_7d": 427,
+    "closed_48h": 142,
+    "closed_7d": 428,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 62,
@@ -1822,16 +1822,16 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 415,
-      "closed_in_file": 79,
-      "dispatchable": 3,
+      "closed": 416,
+      "closed_in_file": 80,
+      "dispatchable": 2,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 1,
-        "operator_gated": 1
+        "operator_gated": 0
       },
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
@@ -1857,7 +1857,7 @@
         "followup_7d": 11,
         "intake_48h": 8,
         "intake_7d": 9,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -2045,7 +2045,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 3,
+      "open": 2,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
@@ -4307,22 +4307,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 37,
+        "churn_48h": 17,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 33,
+          "ticked": 34,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
-        "closed_7d": 33,
+        "closed_48h": 16,
+        "closed_7d": 34,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 3,
@@ -4330,6 +4330,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "2c6f1c2f85b09b9ba77ee4be22cf4f9837a376d7",
+            "text": "TD-29.M4 \u2014 Confirm prompt-prefix cache reuse between the tool call and the typed call. [inferenc\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4391,15 +4400,6 @@
             "kind": "ticked",
             "sha": "7dcc722020ba505dab787ac34055f6c8cec36007",
             "text": "RI-20 \u2014 close the ## Routing Intelligence prompt-section gap. [inference] The section (prompt_bu\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0d551d7a6e39236d26d3e0cb4c45106e52a91973",
-            "text": "TD-31 \u2014 prefill optimisation for typed decisions generally. [inference] (filed 2026-10-04, works\u2026",
             "window_48h": true
           }
         ],

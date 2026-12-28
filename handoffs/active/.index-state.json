@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 51
+      "open": 50
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2358,8 +2358,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 415,
-      "closed_in_file": 79,
+      "closed": 416,
+      "closed_in_file": 80,
       "guarded": 0,
       "inflow": {
         "churn_48h": 17,
@@ -2382,7 +2382,7 @@
         "followup_7d": 11,
         "intake_48h": 8,
         "intake_7d": 9,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -2569,7 +2569,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 3,
+      "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3969,22 +3969,22 @@
       "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 37,
+        "churn_48h": 17,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 33,
+          "ticked": 34,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
-        "closed_7d": 33,
+        "closed_48h": 16,
+        "closed_7d": 34,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 3,
@@ -3992,6 +3992,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "2c6f1c2f85b09b9ba77ee4be22cf4f9837a376d7",
+            "text": "TD-29.M4 \u2014 Confirm prompt-prefix cache reuse between the tool call and the typed call. [inferenc\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4053,15 +4062,6 @@
             "kind": "ticked",
             "sha": "7dcc722020ba505dab787ac34055f6c8cec36007",
             "text": "RI-20 \u2014 close the ## Routing Intelligence prompt-section gap. [inference] The section (prompt_bu\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0d551d7a6e39236d26d3e0cb4c45106e52a91973",
-            "text": "TD-31 \u2014 prefill optimisation for typed decisions generally. [inference] (filed 2026-10-04, works\u2026",
             "window_48h": true
           }
         ],

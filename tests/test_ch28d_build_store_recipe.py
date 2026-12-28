@@ -168,6 +168,8 @@ def test_dry_run_flags(fold, target):
     assert f"-DCMAKE_INSTALL_RPATH={rpath}" in configure
     assert "-DCMAKE_BUILD_RPATH_USE_ORIGIN=ON" in configure
     assert "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON" in configure
+    assert "-DLLAMA_BUILD_TESTS=OFF" in configure
+    assert "-DLLAMA_BUILD_EXAMPLES=OFF" in configure
     assert shlex.split(actions[2])[-4:] == ["cmake", "--build", str(out), "-j2"]
     assert not calls.exists()
     assert not out.exists()
