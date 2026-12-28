@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 108
+      "open": 107
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -401,7 +401,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -411,11 +411,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -448,15 +448,6 @@
             "kind": "removed_declined",
             "sha": "d06498f7d3458056863571a7931f007f7038c491",
             "text": "AK-Q38FN-SERVED-CENSUS \u2014 Q38FN CPU census on the SERVED shape (architect_general :8074 argv, dra\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "AK-ADVERSARIAL-BOUNDARY-ORACLE-1",
-            "kind": "ticked",
-            "sha": "7ab857e357e8f065563bf948ca2dc851b0dbd501",
-            "text": "[non-inference] (Dec 21 follow-up, F1 Lanyon forensic audit `intake-4391..4397`, `intake-4410..4\u2026",
             "window_48h": false
           }
         ],
@@ -1960,7 +1951,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 15,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1970,11 +1961,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -2362,22 +2353,22 @@
       "closed_in_file": 80,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 17,
-        "churn_7d": 36,
+        "churn_48h": 18,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 17,
-        "closed_7d": 32,
+        "closed_48h": 18,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 8,
@@ -2385,6 +2376,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "00beb79937b24f50bd0dc950fe6155625472edf5",
+            "text": "CH-28d - adopt path-independent builds in the fold recipe (proposal, needs operator OK to touch \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2446,15 +2446,6 @@
             "kind": "ticked",
             "sha": "f091e2811b6add06b0155a9ca2aa30f9739a6999",
             "text": "[inference] Integrate ggml paths from `AK-ISA-ASM-SUPEROPT`, `AK-GFX90A-REG-DEQUANT-MFMA-1` (`EI\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-HIP-VARSHAPE-VRAM-LEAK-AUDIT-1",
-            "kind": "ticked",
-            "sha": "2074a104c3159d49b52d53d10cb7477c80301a0c",
-            "text": "[inference] Audit `llama.cpp` HIP backend for per-shape/per-ubatch buffer and HIP-graph cache re\u2026",
             "window_48h": true
           }
         ],
@@ -2673,8 +2664,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 0,
-      "closed": 587,
-      "closed_in_file": 137,
+      "closed": 588,
+      "closed_in_file": 138,
       "guarded": 0,
       "inflow": {
         "churn_48h": 13,
@@ -2698,7 +2689,7 @@
         "intake_48h": 3,
         "intake_7d": 4,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -2862,7 +2853,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 6,
+      "open": 5,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
