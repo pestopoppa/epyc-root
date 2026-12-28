@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T14:21:54Z",
-  "head_sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
+  "generated_at": "2026-12-28T14:22:58Z",
+  "head_sha": "40742e41fc5c5e2cbc9842736db6ac435dfe83c8",
   "inflow_summary": {
-    "churn_48h": 153,
-    "churn_7d": 548,
+    "churn_48h": 156,
+    "churn_7d": 551,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 127,
+      "ticked": 130,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 413,
+      "ticked": 416,
       "transferred_folded": 0
     },
-    "closed_48h": 127,
-    "closed_7d": 413,
+    "closed_48h": 130,
+    "closed_7d": 416,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 62,
@@ -4332,22 +4332,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 32,
+        "churn_48h": 12,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 28,
+          "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 28,
+        "closed_48h": 11,
+        "closed_7d": 29,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 3,
@@ -4355,6 +4355,15 @@
         "open_followup_backed": 18,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "EPD-1b",
+            "kind": "ticked",
+            "sha": "40742e41fc5c5e2cbc9842736db6ac435dfe83c8",
+            "text": "[operator-decision] EPD-1b \u2014 **(operator-gated, live store)** backfill historical labels: `UPDAT\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4416,15 +4425,6 @@
             "kind": "ticked",
             "sha": "fc70f8e02235bcfa8b71d2844fc9deae9564ee61",
             "text": "[non-inference] Build a deterministic must-flip single-fact minimal-pair sensitivity harness (`n\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "URE-2-DISAGREEMENT-CAUSE-1",
-            "kind": "ticked",
-            "sha": "ad147e5fedd358556494d81179403999e16d1f06",
-            "text": "[non-inference] Add an optional validated 4-way `disagreement_cause` enum (`missing_context`, `p\u2026",
             "window_48h": true
           }
         ],
@@ -5206,22 +5206,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 21,
+        "churn_48h": 13,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 14,
+        "closed_48h": 11,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 3,
@@ -5229,6 +5229,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "40742e41fc5c5e2cbc9842736db6ac435dfe83c8",
+            "text": "KVU-10 \u2014 roll -kvu to other roles, in the inventory's order. [operator-decision] \u00b7 done when: -k\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5290,15 +5299,6 @@
             "kind": "ticked",
             "sha": "0cca1f7ddeefd4332fc5ec5120373b21e89de5a1",
             "text": "KVU-11c \u2014 replace the TTS nprocs shim with a real thread flag. [inference] The shim (LD_PRELOAD \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "LLAMA-DSV4-CACHE-CLEAR-COMPRESSED-1",
-            "kind": "ticked",
-            "sha": "16eb420ddfc5f3c440c014ced9d1a150982e072e",
-            "text": "[inference] Backport upstream `llama.cpp` PR `#26756` (`b0539c43e`: replace all-stream `kv_csa/k\u2026",
             "window_48h": true
           }
         ],
@@ -5431,22 +5431,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 43,
+        "churn_48h": 16,
+        "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 36,
+        "closed_48h": 13,
+        "closed_7d": 37,
         "followup_48h": 1,
         "followup_7d": 8,
         "intake_48h": 5,
@@ -5454,6 +5454,15 @@
         "open_followup_backed": 38,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "UFH14-C1.",
+            "kind": "ticked",
+            "sha": "40742e41fc5c5e2cbc9842736db6ac435dfe83c8",
+            "text": "[operator-decision] (offline 5-role x 6-dim audit EIR@a97491ff1 done; awaits operator ratificati\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5515,15 +5524,6 @@
             "kind": "ticked",
             "sha": "21c99d8ad74475414da83803b781812f7e1edfee",
             "text": "HS-TD-1 \u2014 Pre-dispatch classification (risk/intent over a closed set). [inference] One typed dec\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "HARNESS-REPL-PURE-STDLIB-ARM-1",
-            "kind": "ticked",
-            "sha": "6142c38fe740e043020d85aa4260a0fdd854139f",
-            "text": "[inference] Add a default-OFF `pure_stdlib` tool-surface arm (hiding redundant predefined file/B\u2026",
             "window_48h": true
           }
         ],
