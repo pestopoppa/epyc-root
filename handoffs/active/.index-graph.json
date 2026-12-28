@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T18:55:08Z",
-  "head_sha": "9e9564f70abfbdc44cc689d1e1be159dbb723aea",
+  "generated_at": "2026-12-28T19:18:23Z",
+  "head_sha": "7a90094888a1f94c625023e5df3d21d585c40280",
   "inflow_summary": {
-    "churn_48h": 180,
-    "churn_7d": 585,
+    "churn_48h": 181,
+    "churn_7d": 586,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 152,
+      "ticked": 153,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 449,
+      "ticked": 450,
       "transferred_folded": 0
     },
-    "closed_48h": 152,
-    "closed_7d": 449,
+    "closed_48h": 153,
+    "closed_7d": 450,
     "followup_48h": 5,
     "followup_7d": 94,
     "intake_48h": 40,
@@ -242,22 +242,22 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 41,
+        "churn_48h": 4,
+        "churn_7d": 42,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 14,
-          "ticked": 27,
+          "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 27,
+        "closed_48h": 4,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
@@ -265,6 +265,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "7a90094888a1f94c625023e5df3d21d585c40280",
+            "text": "GC-6 \u2014 Evaluate the two-axis reviewer split [inference] (model-agnostic; carries over to the 202\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -326,15 +335,6 @@
             "kind": "ticked",
             "sha": "47bcbaac3f21dc677232967eb13c5a2c111afaae",
             "text": "[inference] Evaluate the 72 KB Apache-2.0 Qwen4-35B-A3B Thinkingless rank-1 GGUF LoRA (--lora-sc\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "e7655759383fc5b2d96445557afeb7aea4c2ce75",
-            "text": "[inference] Phase 3: full delta-mem GGML op + cross-session persistent bank (gated on Phase 2)",
             "window_48h": false
           }
         ],
@@ -473,15 +473,15 @@
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 95,
-      "closed_in_file": 20,
-      "dispatchable": 16,
+      "closed": 96,
+      "closed_in_file": 21,
+      "dispatchable": 15,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 8,
+        "inference_gated": 7,
         "operator_gated": 6
       },
       "guarded": 0,
@@ -509,7 +509,7 @@
         "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 12,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -658,7 +658,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-DTAP-2-CRM-PAIR (TU-MH-1 & TU-LED-1 closed)",
-      "open": 16,
+      "open": 15,
       "priority": 0.4286,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): CJ-3d. Wire a representative sample [inference] \u2014 note that the orchestrator's production ",
