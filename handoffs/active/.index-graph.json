@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T14:50:29Z",
-  "head_sha": "cef7ce9038b7cfd56c26768c308191a9090515f4",
+  "generated_at": "2026-12-28T15:00:19Z",
+  "head_sha": "68922b575de99367758315b58808a163662a3432",
   "inflow_summary": {
-    "churn_48h": 170,
-    "churn_7d": 563,
+    "churn_48h": 171,
+    "churn_7d": 564,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 144,
+      "ticked": 145,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 428,
+      "ticked": 429,
       "transferred_folded": 0
     },
-    "closed_48h": 144,
-    "closed_7d": 428,
+    "closed_48h": 145,
+    "closed_7d": 429,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 62,
@@ -488,22 +488,22 @@
       "handoff": "benchmark-suites.md",
       "id": "EVL-08",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 15,
+        "churn_48h": 5,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 5,
+        "closed_48h": 2,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
@@ -511,6 +511,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "CJ-27",
+            "kind": "ticked",
+            "sha": "68922b575de99367758315b58808a163662a3432",
+            "text": "[inference] E1 \u2014 **RESCOPED BY E0**: measure **Base vs Depth-1 first**, not depth-1 vs depth-2. \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -572,15 +581,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "CJ-3e. Verify discrimination across \u22652 fleet models \u2014 this is the highest-value fix in the",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CJ-5a. Record every result under an explicit benchmark key in the",
             "window_48h": false
           }
         ],
@@ -3383,13 +3383,13 @@
       "blocked_by": [
         "INF-59"
       ],
-      "closed": 38,
-      "dispatchable": 4,
+      "closed": 39,
+      "dispatchable": 3,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 2,
+        "dep_blocked": 1,
         "inference_gated": 0,
         "operator_gated": 2
       },
@@ -3418,7 +3418,7 @@
         "intake_48h": 14,
         "intake_7d": 24,
         "open_followup_backed": 2,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -3575,7 +3575,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 4,
+      "open": 3,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
