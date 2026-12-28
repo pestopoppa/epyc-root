@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T08:01:33Z",
-  "head_sha": "d9967cbf643e6bbfeb9aae35ed06902ed9716473",
+  "generated_at": "2026-12-28T08:02:18Z",
+  "head_sha": "0d551d7a6e39236d26d3e0cb4c45106e52a91973",
   "inflow_summary": {
-    "churn_48h": 78,
-    "churn_7d": 477,
+    "churn_48h": 80,
+    "churn_7d": 479,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 76,
+      "ticked": 78,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 366,
+      "ticked": 368,
       "transferred_folded": 0
     },
-    "closed_48h": 76,
-    "closed_7d": 366,
+    "closed_48h": 78,
+    "closed_7d": 368,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 44,
@@ -4266,22 +4266,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 29,
+        "churn_48h": 9,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 26,
+          "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 26,
+        "closed_48h": 9,
+        "closed_7d": 27,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 3,
@@ -4289,6 +4289,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0d551d7a6e39236d26d3e0cb4c45106e52a91973",
+            "text": "TD-31 \u2014 prefill optimisation for typed decisions generally. [inference] (filed 2026-10-04, works\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4350,15 +4359,6 @@
             "kind": "ticked",
             "sha": "551499f79b38ad5408a8fdce4e15aae85ccac469",
             "text": "[non-inference] Capture the two actionable secondary wins from `COLAB-KNOWLINE-LAPLACE-EKFAC-1` \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "661f305540c2339069cbb83afcaef56d9b38a907",
-            "text": "TD-1d.0 \u2014 OWNER/OPERATOR: re-settle the acceptance. [non-inference] Either re-run the 09-17 arms\u2026",
             "window_48h": true
           }
         ],
@@ -5315,7 +5315,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -5334,22 +5334,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 34,
+        "churn_48h": 7,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 30,
+          "ticked": 31,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 30,
+        "closed_48h": 7,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 3,
@@ -5357,6 +5357,15 @@
         "open_followup_backed": 43,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "HARNESS-EXPLICIT-GIVEUP-TOOL-1",
+            "kind": "ticked",
+            "sha": "0d551d7a6e39236d26d3e0cb4c45106e52a91973",
+            "text": "[inference] Add a default-OFF explicit give_up / structured-abstention tool (from Morphik 4B, `i\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -5418,15 +5427,6 @@
             "kind": "ticked",
             "sha": "48afb309173dcf17598df48757f564eba82b2220",
             "text": "UFH14-B1d \u2014 STACKCHANGE: per-role request timeouts cannot cover a full-context prefill. [inferen\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "48afb309173dcf17598df48757f564eba82b2220",
-            "text": "UFH14-B4j \u2014 stack change: --no-cache-idle-slots on :8083, as a PFX-SEL-1 field. [inference] (fil\u2026",
             "window_48h": false
           }
         ],
@@ -5540,7 +5540,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-27",
+      "last_advanced": "2026-12-28",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
       "open": 55,
       "priority": 0.8214,
