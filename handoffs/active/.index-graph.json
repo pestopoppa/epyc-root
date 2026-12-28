@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T07:41:03Z",
-  "head_sha": "59ad58727572dac8c905d58bcb4935da3f866b23",
+  "generated_at": "2026-12-28T07:44:20Z",
+  "head_sha": "d81e9c6cfdfde012d5281bbb0eec1a1e5f4708e1",
   "inflow_summary": {
-    "churn_48h": 71,
-    "churn_7d": 470,
+    "churn_48h": 73,
+    "churn_7d": 472,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 69,
+      "ticked": 71,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 359,
+      "ticked": 361,
       "transferred_folded": 0
     },
-    "closed_48h": 69,
-    "closed_7d": 359,
+    "closed_48h": 71,
+    "closed_7d": 361,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 44,
@@ -3831,7 +3831,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -3850,22 +3850,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 29,
+        "churn_48h": 3,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 18,
+        "closed_48h": 3,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -3873,6 +3873,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d81e9c6cfdfde012d5281bbb0eec1a1e5f4708e1",
+            "text": "W6 \u2014 rotating audit block [inference] (impl 2.2, 1 day): +10 fresh stratified pool questions/tri\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -3934,15 +3943,6 @@
             "kind": "removed_declined",
             "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
             "text": "[operator-decision] **Decide the lineup status of `worker_fast` (8102), `eval_batch_frontdoor` (\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
-            "text": "AP-58 \u2014 decide whether to reseed the speed axis on ANY eligible in-era frontier measurement [ope\u2026",
             "window_48h": false
           }
         ],
@@ -4029,7 +4029,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-27",
+      "last_advanced": "2026-12-28",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
       "open": 30,
       "priority": 0.2857,
@@ -4251,16 +4251,16 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 239,
-      "closed_in_file": 54,
-      "dispatchable": 35,
+      "closed": 240,
+      "closed_in_file": 55,
+      "dispatchable": 34,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 8,
         "inference_gated": 10,
-        "operator_gated": 17
+        "operator_gated": 16
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -4286,7 +4286,7 @@
         "followup_7d": 6,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 25,
+        "open_followup_backed": 24,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -4472,7 +4472,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 35,
+      "open": 34,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -5120,22 +5120,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 16,
+        "churn_48h": 7,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 11,
+        "closed_48h": 7,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 2,
@@ -5143,6 +5143,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d81e9c6cfdfde012d5281bbb0eec1a1e5f4708e1",
+            "text": "KVU-16i \u2014 the capacity gate must carry the RUNTIME peak, not only the load-time vram_non_kv_gib.\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5204,15 +5213,6 @@
             "kind": "ticked",
             "sha": "48afb309173dcf17598df48757f564eba82b2220",
             "text": "HSF-2 \u2014 Add --metrics to CPU llama-server launch argv in the next stack-change package. [inferen\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "KERNEL-GFX90A-KV-ROW-PAD-128B-1",
-            "kind": "ticked",
-            "sha": "64ae8d0daa34d12c5922ef85d4386e4aaace489b",
-            "text": "[inference] Run a bounded rocprofv3 HBM2e/L2 bank-conflict screen evaluating llama.cpp PR #35769\u2026",
             "window_48h": false
           }
         ],
