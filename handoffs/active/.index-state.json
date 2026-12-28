@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-28",
-      "open": 32
+      "open": 31
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -1937,8 +1937,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 306,
-      "closed_in_file": 66,
+      "closed": 307,
+      "closed_in_file": 67,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -1961,7 +1961,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 4,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -2100,7 +2100,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 11,
+      "open": 10,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2118,22 +2118,22 @@
       "closed_in_file": 138,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 17,
-        "churn_7d": 46,
+        "churn_48h": 18,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 39,
+          "ticked": 40,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 39,
+        "closed_48h": 15,
+        "closed_7d": 40,
         "followup_48h": 1,
         "followup_7d": 7,
         "intake_48h": 3,
@@ -2141,6 +2141,15 @@
         "open_followup_backed": 35,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "a6859d3b1f72fddb0f2c1714ebee962420eb91c6",
+            "text": "REPL-EMB-2.8a - persist REPL spill-follow / context-bundle traces so 2.8 can fire (derived 2026-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2202,15 +2211,6 @@
             "kind": "removed_declined",
             "sha": "0ebc17b452c81f968767bd5f5250a22a3779a78c",
             "text": "REPL-EMB-R4 - routing_graph Kuzu/DuckDB DOUBLE[1024] node tables to 256. [blocked-external] Thre\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "04a89bf080c731aade1171e436155960f9c7d0c9",
-            "text": "HIL-15a \u2014 Flag-on trace generation run for the dependency AUC table (needs an inference window).\u2026",
             "window_48h": true
           }
         ],
