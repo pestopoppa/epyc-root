@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 79
+      "open": 78
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1009,22 +1009,22 @@
       "closed": 37,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 27,
+        "churn_48h": 13,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 25,
+        "closed_48h": 12,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 14,
@@ -1032,6 +1032,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "COLAB-OCD-AND-AP-LORA-PILOT-1",
+            "kind": "ticked",
+            "sha": "f3eaf26f5339671096702e8d0888dab45364ad26",
+            "text": "[inference] Budget-capped **`<=1 G4-h` (`<=15 CU`)** Colab pilot (approved per Dec 8 decision; `\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -1093,15 +1102,6 @@
             "kind": "ticked",
             "sha": "754d4e34b6623ebd0baba6defdda7464a13558cc",
             "text": "[non-inference] Follow-up to `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` (`EIR@f75528a86`: `salt_unreg` l\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "COLAB-JEPA-PILOT-B-AUX-SFT-1",
-            "kind": "ticked",
-            "sha": "26c2c0870683d90ada5d2abb632a0709a65d1e54",
-            "text": "[non-inference] Run +2-8 G4-h Colab JEPA Pilot B adding auxiliary cosine `LLM-JEPA` loss (`galil\u2026",
             "window_48h": true
           }
         ],
@@ -1185,7 +1185,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-27",
+      "last_advanced": "2026-12-28",
       "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2377,8 +2377,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 414,
-      "closed_in_file": 78,
+      "closed": 415,
+      "closed_in_file": 79,
       "guarded": 0,
       "inflow": {
         "churn_48h": 16,
@@ -2402,7 +2402,7 @@
         "intake_48h": 8,
         "intake_7d": 9,
         "open_followup_backed": 3,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -2588,7 +2588,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 4,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

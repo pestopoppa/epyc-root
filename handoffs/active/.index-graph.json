@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T10:06:49Z",
-  "head_sha": "c9ae1c7dd004cf8ef3b8b068e4f5fb9914f9ec41",
+  "generated_at": "2026-12-28T10:08:45Z",
+  "head_sha": "f3eaf26f5339671096702e8d0888dab45364ad26",
   "inflow_summary": {
-    "churn_48h": 102,
-    "churn_7d": 498,
+    "churn_48h": 103,
+    "churn_7d": 499,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 99,
+      "ticked": 100,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 386,
+      "ticked": 387,
       "transferred_folded": 0
     },
-    "closed_48h": 99,
-    "closed_7d": 386,
+    "closed_48h": 100,
+    "closed_7d": 387,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 62,
@@ -1847,15 +1847,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 414,
-      "closed_in_file": 78,
-      "dispatchable": 4,
+      "closed": 415,
+      "closed_in_file": 79,
+      "dispatchable": 3,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 1
       },
       "guarded": 0,
@@ -1883,7 +1883,7 @@
         "intake_48h": 8,
         "intake_7d": 9,
         "open_followup_backed": 3,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -2070,7 +2070,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 4,
+      "open": 3,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
@@ -3412,7 +3412,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-59"
@@ -3431,22 +3431,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 27,
+        "churn_48h": 13,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 25,
+        "closed_48h": 12,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 14,
@@ -3454,6 +3454,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "COLAB-OCD-AND-AP-LORA-PILOT-1",
+            "kind": "ticked",
+            "sha": "f3eaf26f5339671096702e8d0888dab45364ad26",
+            "text": "[inference] Budget-capped **`<=1 G4-h` (`<=15 CU`)** Colab pilot (approved per Dec 8 decision; `\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -3515,15 +3524,6 @@
             "kind": "ticked",
             "sha": "754d4e34b6623ebd0baba6defdda7464a13558cc",
             "text": "[non-inference] Follow-up to `COLAB-JEPA-PILOT-A-SWM-ENCODER-1` (`EIR@f75528a86`: `salt_unreg` l\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "COLAB-JEPA-PILOT-B-AUX-SFT-1",
-            "kind": "ticked",
-            "sha": "26c2c0870683d90ada5d2abb632a0709a65d1e54",
-            "text": "[non-inference] Run +2-8 G4-h Colab JEPA Pilot B adding auxiliary cosine `LLM-JEPA` loss (`galil\u2026",
             "window_48h": true
           }
         ],
@@ -3607,7 +3607,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-27",
+      "last_advanced": "2026-12-28",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
       "open": 5,
       "priority": 0.1071,
