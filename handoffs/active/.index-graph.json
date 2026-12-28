@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T08:58:17Z",
-  "head_sha": "6db7049e7df9ac351b31c6a5cad93458f1483832",
+  "generated_at": "2026-12-28T09:00:08Z",
+  "head_sha": "d116b5b82c3fd0215f9093358887a2936734ae0f",
   "inflow_summary": {
-    "churn_48h": 93,
-    "churn_7d": 492,
+    "churn_48h": 96,
+    "churn_7d": 495,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 91,
+      "ticked": 94,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 111,
-      "ticked": 381,
+      "ticked": 384,
       "transferred_folded": 0
     },
-    "closed_48h": 91,
-    "closed_7d": 381,
+    "closed_48h": 94,
+    "closed_7d": 384,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 62,
@@ -3886,22 +3886,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 31,
+        "churn_48h": 5,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 20,
+        "closed_48h": 5,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -3909,6 +3909,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "AP-RHE-RUBRIC-GATE-AND-TRIGGER-AUDIT-1",
+            "kind": "ticked",
+            "sha": "d116b5b82c3fd0215f9093358887a2936734ae0f",
+            "text": "[non-inference] Behind default-OFF feature flags in `epyc-orchestrator@4c572018b` `scripts/autop\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3970,15 +3979,6 @@
             "kind": "removed_declined",
             "sha": "a9e6c071f2e2e405087f6772d75a1284883dae3c",
             "text": "[non-inference] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx \u2705 2026-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "1cd0bdda1258c790b444933c6156f39f7f4ed51c",
-            "text": "[operator-decision] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx",
             "window_48h": false
           }
         ],
@@ -4986,22 +4986,22 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 14,
+        "churn_48h": 4,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 11,
+        "closed_48h": 4,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -5009,6 +5009,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "TS-HARDENING-FUNNEL-AND-GITOPS-AUDIT-1",
+            "kind": "ticked",
+            "sha": "d116b5b82c3fd0215f9093358887a2936734ae0f",
+            "text": "[non-inference] Execute a Tailscale tailnet security audit for the EPYC/MI210 host and UFH Andro\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5070,15 +5079,6 @@
             "kind": "ticked",
             "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
             "text": "SEC-ART-POST-b.1 \u2014 epyc-qwen3x-v2 chat template without the tool-result SYSTEM WARNING injection\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "99535154f6f4c2233eb4ff1ccdabaff493d39355",
-            "text": "SSU-F16 \u2014 build the architect_critic CRITIC-SUITE instrument and run it on Qwen3.8-Flash-Next. [\u2026",
             "window_48h": false
           }
         ],
@@ -5188,22 +5188,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 18,
+        "churn_48h": 9,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 13,
+        "closed_48h": 9,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 3,
@@ -5211,6 +5211,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "KVU20-PAGED-TAIL-COW-FRESHNESS-1",
+            "kind": "ticked",
+            "sha": "d116b5b82c3fd0215f9093358887a2936734ae0f",
+            "text": "[non-inference] Clean-room implementation ONLY (ZERO `alesha-pro/llm.asm` code reuse; `MITNC-1.0\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5272,15 +5281,6 @@
             "kind": "ticked",
             "sha": "2d4c7f78967a1454924d3537e8cdcbe9092e5929",
             "text": "[inference] Run the bounded live SealKV KLD check and qualify the KVQ fold (`EIR@4a4133418`).",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-SEMANTIC-INT4-PAGEMEAN",
-            "kind": "ticked",
-            "sha": "f091e2811b6add06b0155a9ca2aa30f9739a6999",
-            "text": "[inference] Integrate the semantic INT4 page-mean KV path behind an experimental switch (`EIR@d8\u2026",
             "window_48h": true
           }
         ],
