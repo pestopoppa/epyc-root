@@ -586,6 +586,7 @@ Spec sentence moved from the CJ-16 box: Record the resolved local model identity
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The corroboration probe on released weights is reported for SWE-Bench and GAIA.
+  - **2026-12-28 (S1 external-weight audit — stays `[ ]` `BLOCKED_EXTERNAL_WEIGHTS_UNRELEASED`; `EIR@f742afe1d:data/2026-12-28/CJ-23-AGENT-WORLD-WEIGHT-AVAILABILITY-AUDIT.json`):** Verified `/mnt/raid0/llm/models/` + upstream `RUC-NLPIR/Agent-World` (`arXiv:2604.18292`) + HuggingFace index: upstream released training scripts and SFT trajectories (`dongguanting/Agent-World-SFT-44K`), **not** official `Agent-World-8B` or `Agent-World-14B` weight checkpoints (local `obiwan96-qwen3-8b-openthinker-sft-endless-terminals` GGUFs belong to Endless-Terminals Stage 0, not Agent-World-8B/14B). Cannot run SWE-Bench/GAIA weight corroboration until upstream publishes checkpoints (or operator retires `CJ-23` alongside retired `CJ-22`). [no-belief: audit]
 - **[declined: ws58 2026-11-03 content-review: GPU-gated GRPO training; training is out of scope for this stack]** AW-9 (GPU-gated): multi-env GRPO training, deferred on MI210 GRPO smoke
 
 ## Track: mathsmith-hc-formalizer-eval

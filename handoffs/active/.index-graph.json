@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T20:36:49Z",
-  "head_sha": "6ef822cb7a4b485c7b7e0a77b0a60c4fd71cd1c5",
+  "generated_at": "2026-12-28T20:43:35Z",
+  "head_sha": "c17e59a7ae80e836d99eda9ac2195b589fa78cfa",
   "inflow_summary": {
     "churn_48h": 188,
-    "churn_7d": 595,
+    "churn_7d": 596,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 28,
-      "ticked": 160,
+      "removed_declined": 27,
+      "ticked": 161,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 459,
+      "ticked": 460,
       "transferred_folded": 0
     },
-    "closed_48h": 160,
-    "closed_7d": 459,
+    "closed_48h": 161,
+    "closed_7d": 460,
     "followup_48h": 5,
     "followup_7d": 94,
     "intake_48h": 35,
@@ -1615,22 +1615,22 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 26,
+        "churn_48h": 4,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 21,
+        "closed_48h": 2,
+        "closed_7d": 22,
         "followup_48h": 2,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -1638,6 +1638,15 @@
         "open_followup_backed": 12,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "KVC-GATESIGHT-FUSED-EXTRACT-1",
+            "kind": "ticked",
+            "sha": "c17e59a7ae80e836d99eda9ac2195b589fa78cfa",
+            "text": "[inference] (Promoted 2026-12-28 from `M10` after `KVC-GDN-SCORER-REPLAY-1` `60/60 @ keep=0.5` `\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -1699,15 +1708,6 @@
             "kind": "ticked",
             "sha": "fff436532fb4514607187055e5d5c1b3435fded0",
             "text": "[inference] Inside `QSA-GVR-TOPK-1`'s existing `LLAMA_QSA_TOPK_SCORE_DUMP` replay (zero extra GP\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "e7655759383fc5b2d96445557afeb7aea4c2ce75",
-            "text": "DS-F1 \u2014 KVCOMM feasibility fork [inference]: after [attention-matching-kv-compaction.md](long-co\u2026",
             "window_48h": false
           }
         ],
@@ -3415,11 +3415,11 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 9,
+        "churn_48h": 8,
         "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 8,
           "transferred_folded": 0
         },
