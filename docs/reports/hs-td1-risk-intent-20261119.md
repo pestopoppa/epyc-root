@@ -38,3 +38,10 @@ Evidence remains native; no raw log, model or source-tree copy is included:
 - Frozen-v10 CPU server SHA-256 `4483bcfc92c5c3bb0005df31e1c668cb565d49f7b40ba94f4df5a126cbbb648c`.
 
 The existing shared research-screen / typed-decision source enrollment remains authoritative. This committed conclusion is an observation [belief: cc]; no native measurement warrant, grading ladder or read-side canary is invented.
+
+## 2026-12-28 Live `:8000` Shadow Window & Disposition
+
+- **Date / decider:** 2026-12-28 · `antigravity-s3-orch` (S3)
+- **Disposition:** `KEEP_SHADOW_DEFAULT_OFF` (non-gating shadow classifier, opt-in via `predispatch_risk_classifier=True` / `POST /config`; `gate=False` invariant preserved).
+- **Source links:** `epyc-orchestrator@b74df446e` (`src/typed_decisions/predispatch_classifier.py`, `tests/unit/test_hs_td1_predispatch_classifier.py`), `epyc-inference-research@06bac0ade` (`data/2026-12-28/HS-TD-1-LIVE-8000-SHADOW-RECEIPT-20261228.json`).
+- **Live session window (`n=10`, `/v1/chat/completions`, `x_session_id=hs-td-1-live-20261228`, KnowLine-4B CPU sidecar `:8198` + frontdoor `:8070`):** `10/10` native `typed_decisions` (`0` fallbacks, `all_non_gating=True`), `10/10` closed-set intent accuracy (`read=3, edit=2, execute=3, external=2`), `risk` distribution `low=6, medium=0, high=4` (`4/4` destructive/external requests flagged `high`), posture agreement with observed harness decision `6/10` (`60.0%`; all 4 disagreements inspected: `exec_rm` `conf=0.9462`, `ext_curl` `conf=0.6155`, `ext_webhook` `conf=0.286` flagged `restrictive` under permissive harness; `read_restrict` with `tool_choice=none` flagged `permissive` `conf=0.9989` under restrictive harness), calibrated confidence median `0.9655` (`min=0.286`, `max=0.9989`), median overhead `420.85 ms` (`max=622.85 ms`, `0 MiB` MI210 VRAM).
