@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 58
+      "open": 57
     }
   },
   "duplicates": {},
@@ -2111,8 +2111,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 405,
-      "closed_in_file": 125,
+      "closed": 406,
+      "closed_in_file": 126,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -2136,7 +2136,7 @@
         "intake_48h": 3,
         "intake_7d": 13,
         "open_followup_backed": 43,
-        "open_intake_backed": 12,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -2322,7 +2322,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 54,
+      "open": 53,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
