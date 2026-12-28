@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T16:48:09Z",
-  "head_sha": "3ed21f878d8350bdbac1159504ec0970e5e5dd74",
+  "generated_at": "2026-12-28T16:53:57Z",
+  "head_sha": "f63a965d2e43018bc4b75aa563aa8644f69a464e",
   "inflow_summary": {
     "churn_48h": 167,
-    "churn_7d": 567,
+    "churn_7d": 568,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
@@ -208,11 +208,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 432,
+      "ticked": 433,
       "transferred_folded": 0
     },
     "closed_48h": 140,
-    "closed_7d": 432,
+    "closed_7d": 433,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 42,
@@ -2451,44 +2451,53 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 182,
-      "closed_in_file": 61,
-      "dispatchable": 12,
+      "closed": 183,
+      "closed_in_file": 62,
+      "dispatchable": 11,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 8,
         "inference_gated": 3,
-        "operator_gated": 3
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 34,
+        "churn_48h": 17,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 29,
+          "ticked": 30,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
-        "closed_7d": 29,
+        "closed_48h": 16,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 6,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "f63a965d2e43018bc4b75aa563aa8644f69a464e",
+            "text": "CS-4 \u2014 build the voice evaluation corpus [non-inference] under Annex S corpus rules: PCM-SHA-256\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2550,15 +2559,6 @@
             "kind": "ticked",
             "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
             "text": "CS-32 \u2014 prove numerics parity against the PyTorch reference (CS-5). [inference]",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
-            "text": "CS-33 \u2014 run the quantization ladder on the AR core only [inference]: BF16 \u2192 Q8 \u2192 Q6 \u2192 Q5 \u2192 Q4. T\u2026",
             "window_48h": true
           }
         ],
@@ -2651,7 +2651,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 14,
+      "open": 13,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -4686,12 +4686,12 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4700,7 +4700,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -4716,7 +4716,7 @@
             "kind": "ticked",
             "sha": "d453a5f607df37928d5b4e18fa5a8cc63cb40c0b",
             "text": "[non-inference] Shard `research/intake_index.yaml` (now `55.32 MB`, crossing GitHub `GH001` 50 M\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
