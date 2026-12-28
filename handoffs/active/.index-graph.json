@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T14:24:33Z",
-  "head_sha": "931ab01c8687c373cfde1a23f9128912bbd19f3e",
+  "generated_at": "2026-12-28T14:27:34Z",
+  "head_sha": "45617e71941d02cc6961ceeda2f0eb17052fb311",
   "inflow_summary": {
-    "churn_48h": 156,
-    "churn_7d": 551,
+    "churn_48h": 159,
+    "churn_7d": 554,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 130,
+      "ticked": 133,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 416,
+      "ticked": 419,
       "transferred_folded": 0
     },
-    "closed_48h": 130,
-    "closed_7d": 416,
+    "closed_48h": 133,
+    "closed_7d": 419,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 62,
@@ -4125,22 +4125,22 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 15,
+        "churn_48h": 6,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 7,
+        "closed_48h": 3,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 1,
@@ -4148,6 +4148,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "TOC-CMP-14",
+            "kind": "ticked",
+            "sha": "45617e71941d02cc6961ceeda2f0eb17052fb311",
+            "text": "[operator-decision] **Enable decision (operator): the compaction-quality flag set (`two_level_co\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4209,15 +4218,6 @@
             "kind": "ticked",
             "sha": "568fd1281bc6c0e761227d26f15b461a86feb6f3",
             "text": "[inference] Evaluate a 2-3B local judge against the main model as the TOC-CMP-3g post-fold gate \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "fa2b415d193b9b9eafe8669d9b72c0662240d816",
-            "text": "E-6b \u2014 retest budget-cap on a NON-saturated suite. [inference] E-6 ran on gpqa_diamond_cot (~85\u2013\u2026",
             "window_48h": false
           }
         ],
@@ -4317,44 +4317,53 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 247,
-      "closed_in_file": 62,
-      "dispatchable": 27,
+      "closed": 249,
+      "closed_in_file": 64,
+      "dispatchable": 25,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 7,
-        "inference_gated": 9,
+        "dep_blocked": 6,
+        "inference_gated": 8,
         "operator_gated": 11
       },
       "guarded": 0,
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 33,
+        "churn_48h": 13,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 29,
+          "ticked": 30,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 29,
+        "closed_48h": 12,
+        "closed_7d": 30,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 17,
-        "open_intake_backed": 10,
+        "open_followup_backed": 16,
+        "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "EP-5",
+            "kind": "ticked",
+            "sha": "45617e71941d02cc6961ceeda2f0eb17052fb311",
+            "text": "[blocked-external] EP-5 \u2014 **Re-run the probe only after the `outcome` label defects below are fi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4416,15 +4425,6 @@
             "kind": "ticked",
             "sha": "632c7b38e56c667cf27e79b0cb59df206166ecf0",
             "text": "RI-24 \u2014 cut the route stage cost (197 ms p50 / 529 ms p95 on live /chat, RI-16). [inference] (fi\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "TD-DM-SINGLE-FACT-SENSITIVITY-1",
-            "kind": "ticked",
-            "sha": "fc70f8e02235bcfa8b71d2844fc9deae9564ee61",
-            "text": "[non-inference] Build a deterministic must-flip single-fact minimal-pair sensitivity harness (`n\u2026",
             "window_48h": true
           }
         ],
@@ -4538,7 +4538,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 27,
+      "open": 25,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -5431,22 +5431,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 44,
+        "churn_48h": 17,
+        "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 37,
+        "closed_48h": 14,
+        "closed_7d": 38,
         "followup_48h": 1,
         "followup_7d": 8,
         "intake_48h": 5,
@@ -5454,6 +5454,15 @@
         "open_followup_backed": 37,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "45617e71941d02cc6961ceeda2f0eb17052fb311",
+            "text": "[operator-decision] HS-19 \u2014 prepare the harness\u2194orchestrator INTERFACE discussion for the operat\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5515,15 +5524,6 @@
             "kind": "ticked",
             "sha": "b45de0463739b47b7344551756ae05a2e07d5b5d",
             "text": "[non-inference] Extend `epyc-orchestrator@4c572018b` `src/cua/linux_sandbox_harness.py:21,39,126\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "21c99d8ad74475414da83803b781812f7e1edfee",
-            "text": "HS-TD-1 \u2014 Pre-dispatch classification (risk/intent over a closed set). [inference] One typed dec\u2026",
             "window_48h": true
           }
         ],
