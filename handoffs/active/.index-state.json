@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 42
+      "open": 40
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -681,22 +681,22 @@
       "closed_in_file": 18,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 16,
+        "churn_48h": 6,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 6,
+        "closed_48h": 3,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
@@ -704,6 +704,15 @@
         "open_followup_backed": 14,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "CJ-20",
+            "kind": "ticked",
+            "sha": "6a6f8b496842d657d8b7ffe0aafa2fe65ff60fa8",
+            "text": "[inference] AW-7: pull obiwan96/endless-terminals dataset + PPL checkpoints; re-eval TB-2.0 tran\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -765,15 +774,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "CJ-2e. Verify discrimination across \u22652 fleet models \u2014 the strongest candidate for",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CJ-3e. Verify discrimination across \u22652 fleet models \u2014 this is the highest-value fix in the",
             "window_48h": false
           }
         ],
@@ -987,12 +987,12 @@
       "closed": 40,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1001,7 +1001,7 @@
           "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -4375,8 +4375,8 @@
     "speech-and-multimodal.md": {
       "archived_closed": 121,
       "blocked": 2,
-      "closed": 185,
-      "closed_in_file": 64,
+      "closed": 187,
+      "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
         "churn_48h": 20,
@@ -4399,7 +4399,7 @@
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 6,
+        "open_followup_backed": 4,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -4563,7 +4563,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 9,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

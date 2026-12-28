@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T17:20:03Z",
-  "head_sha": "3315fc31dbebbd629c83391e0217e36e01f8d7b3",
+  "generated_at": "2026-12-28T17:26:07Z",
+  "head_sha": "6a6f8b496842d657d8b7ffe0aafa2fe65ff60fa8",
   "inflow_summary": {
     "churn_48h": 168,
-    "churn_7d": 570,
+    "churn_7d": 571,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
@@ -208,11 +208,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 135,
-      "ticked": 435,
+      "ticked": 436,
       "transferred_folded": 0
     },
     "closed_48h": 141,
-    "closed_7d": 435,
+    "closed_7d": 436,
     "followup_48h": 3,
     "followup_7d": 93,
     "intake_48h": 40,
@@ -488,22 +488,22 @@
       "handoff": "benchmark-suites.md",
       "id": "EVL-08",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 16,
+        "churn_48h": 6,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 6,
+        "closed_48h": 3,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
@@ -511,6 +511,15 @@
         "open_followup_backed": 14,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "CJ-20",
+            "kind": "ticked",
+            "sha": "6a6f8b496842d657d8b7ffe0aafa2fe65ff60fa8",
+            "text": "[inference] AW-7: pull obiwan96/endless-terminals dataset + PPL checkpoints; re-eval TB-2.0 tran\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -572,15 +581,6 @@
             "kind": "removed_declined",
             "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
             "text": "CJ-2e. Verify discrimination across \u22652 fleet models \u2014 the strongest candidate for",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "CJ-3e. Verify discrimination across \u22652 fleet models \u2014 this is the highest-value fix in the",
             "window_48h": false
           }
         ],
@@ -2451,16 +2451,16 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 185,
-      "closed_in_file": 64,
-      "dispatchable": 9,
+      "closed": 187,
+      "closed_in_file": 66,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 7,
+        "dep_blocked": 6,
         "inference_gated": 2,
-        "operator_gated": 2
+        "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
@@ -2486,7 +2486,7 @@
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 6,
+        "open_followup_backed": 4,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -2651,7 +2651,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 11,
+      "open": 9,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -3397,12 +3397,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3411,7 +3411,7 @@
           "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 2,
