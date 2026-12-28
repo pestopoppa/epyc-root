@@ -194,28 +194,28 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T20:05:00Z",
-  "head_sha": "2ca69c14451a77b0739c57417e2c5c5e620b8a22",
+  "generated_at": "2026-12-28T20:34:42Z",
+  "head_sha": "8bfc3a4e7a9965dea99c5f92aadd27b81f948851",
   "inflow_summary": {
-    "churn_48h": 188,
-    "churn_7d": 593,
+    "churn_48h": 187,
+    "churn_7d": 594,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 160,
+      "ticked": 159,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 457,
+      "ticked": 458,
       "transferred_folded": 0
     },
-    "closed_48h": 160,
-    "closed_7d": 457,
+    "closed_48h": 159,
+    "closed_7d": 458,
     "followup_48h": 5,
     "followup_7d": 94,
-    "intake_48h": 36,
+    "intake_48h": 35,
     "intake_7d": 147,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -3415,12 +3415,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 10,
+        "churn_48h": 9,
         "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3429,11 +3429,11 @@
           "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
+        "closed_48h": 8,
         "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 6,
+        "intake_48h": 5,
         "intake_7d": 23,
         "open_followup_backed": 2,
         "open_intake_backed": 0,
@@ -3906,22 +3906,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 37,
+        "churn_48h": 10,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 12,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 25,
+        "closed_48h": 9,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -3929,6 +3929,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "8bfc3a4e7a9965dea99c5f92aadd27b81f948851",
+            "text": "AP-56 \u2014 Determinism certification before N=1 promotion. [inference] llama-server fixed seed and \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3990,15 +3999,6 @@
             "kind": "ticked",
             "sha": "d1f2c8e30959419eda7f470bcc2e00ca3bcac8af",
             "text": "DCP-6-AP \u2014 deploy attestation + inference gate: [inference] launch-code provenance is satisfied \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d81e9c6cfdfde012d5281bbb0eec1a1e5f4708e1",
-            "text": "W6 \u2014 rotating audit block [inference] (impl 2.2, 1 day): +10 fresh stratified pool questions/tri\u2026",
             "window_48h": true
           }
         ],
@@ -4121,14 +4121,14 @@
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 246,
-      "closed_in_file": 33,
-      "dispatchable": 24,
+      "closed": 247,
+      "closed_in_file": 34,
+      "dispatchable": 23,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 11,
+        "dep_blocked": 10,
         "inference_gated": 7,
         "operator_gated": 6
       },
@@ -4157,7 +4157,7 @@
         "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 17,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -4304,7 +4304,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
-      "open": 24,
+      "open": 23,
       "priority": 0.0,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): DCP-6 \u2014 Eval. Measure on a delegation-heavy workload: prefill tokens, end-to-end latency, ",
@@ -4343,12 +4343,12 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 16,
+        "churn_48h": 15,
         "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4357,7 +4357,7 @@
           "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
+        "closed_48h": 14,
         "closed_7d": 33,
         "followup_48h": 2,
         "followup_7d": 6,
