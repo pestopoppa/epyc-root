@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPYC — Crew Kanban</title>
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--border:#30363d;--text:#c9d1d9;--muted:#8b949e;--accent:#60a5fa;--good:#3fb950;--warn:#d29922;--bad:#f85149}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  header{display:flex;gap:16px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border)}
+  header h1{font-size:16px;margin:0} nav{margin-left:auto}
+  main{padding:20px;display:grid;gap:18px;grid-template-columns:260px 1fr}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px}
+  h2{font-size:13px;margin:0 0 8px}
+  .crew{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .slot{border:1px solid var(--border);border-radius:6px;padding:4px;font-size:11px;min-height:46px}
+  .slot.busy{border-color:var(--good)} .slot.empty{opacity:.4}
+  .id{background:var(--accent);color:#000;border-radius:8px;padding:0 5px;font-size:10px}
+  .board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .card{border:1px solid var(--border);border-radius:6px;padding:6px;margin:6px 0;font-size:12px}
+  .bar{height:4px;background:var(--border);border-radius:2px} .bar i{display:block;height:4px;background:var(--good)}
+  .stale{color:var(--warn)} .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><h1>Crew Kanban</h1><span class="muted">read-only</span><span id="fresh" class="muted"></span>
+  <nav id="epyc-nav"></nav></header>
+<script defer src="/nav.js"></script>
+<main>
+  <aside>
+    <section><h2>Crew (16 slots)</h2><div id="crew" class="crew"></div></section>
+    <section style="margin-top:12px"><h2>Cards moved: agents vs operator</h2><svg id="chart" width="100%" height="120"></svg><div id="chartnote" class="muted"></div></section>
+  </aside>
+  <div id="board" class="board"></div>
+</main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function envBadge(f){ return f.stale ? '<span class="stale">stale: '+esc(Object.entries(f.source_status).filter(([,v])=>v!=="ok").map(([k,v])=>k+"="+v).join(", "))+'</span>' : '<span class="muted">fresh</span>'; }
+function card(c, col, tq){
+  let extra = "";
+  if (c.phase) extra += '<div class="muted">'+esc(c.phase)+'</div>';
+  if (typeof c.progress === "number") extra += '<div class="bar"><i style="width:'+Math.max(0,Math.min(100,c.progress))+'%"></i></div>';
+  if (col === "ready" && c.badges) extra += '<div><a href="'+esc(c.badges.token_queue_url||tq)+'">'+esc(c.badges.tests||"tests ?")+' '+esc(c.badges.diff||"")+' → operator token queue</a></div>';
+  return '<div class="card"><b>#'+esc(c.id)+'</b> '+esc(c.title)+extra+'</div>';
+}
+function chart(s){
+  const svg = document.getElementById("chart"), note = document.getElementById("chartnote");
+  svg.innerHTML = ""; note.textContent = "";
+  if (!s.available) { note.textContent = s.reason || "no data"; return; }
+  const pts = s.points, max = Math.max(1, ...pts.map(p => (p.agent||0)+(p.operator||0))), w = 100/pts.length;
+  svg.setAttribute("viewBox","0 0 100 100"); svg.setAttribute("preserveAspectRatio","none");
+  pts.forEach((p,i) => { const a=(p.agent||0)/max*100, o=(p.operator||0)/max*100;
+    svg.insertAdjacentHTML("beforeend",
+      '<rect x="'+(i*w+.5)+'" y="'+(100-a)+'" width="'+(w-1)+'" height="'+a+'" fill="#3fb950"><title>agents '+(p.agent||0)+'</title></rect>'+
+      '<rect x="'+(i*w+.5)+'" y="'+(100-a-o)+'" width="'+(w-1)+'" height="'+o+'" fill="#60a5fa"><title>operator '+(p.operator||0)+'</title></rect>'); });
+  note.innerHTML = '<span style="color:#3fb950">■</span> agents <span style="color:#60a5fa">■</span> operator';
+}
+async function load(){
+  let d;
+  try { d = await (await fetch("/api/crew-kanban")).json(); }
+  catch (e) { document.getElementById("fresh").textContent = "unavailable: "+e; return; }
+  document.getElementById("fresh").innerHTML = envBadge(d._freshness);
+  document.getElementById("crew").innerHTML = d.crew.slots.map(s =>
+    '<div class="slot '+s.state+'" title="'+esc(s.agent||"empty")+'">'+(s.agent?esc(s.agent):"—")+
+    (s.card_id?' <span class="id">#'+esc(s.card_id)+'</span>':"")+
+    (typeof s.progress==="number"?'<div class="bar"><i style="width:'+s.progress+'%"></i></div>':"")+'</div>').join("");
+  document.getElementById("board").innerHTML = d.column_order.map(n => {
+    const c = d.columns[n];
+    return '<section><h2>'+esc(n)+' ('+c.count+') '+envBadge(c.freshness)+'</h2>'+
+      (c.empty ? '<div class="muted">nothing here</div>' : c.cards.map(x => card(x,n,d.token_queue_url)).join(""))+'</section>';
+  }).join("");
+  chart(d.agent_vs_operator_cards_moved);
+}
+load(); setInterval(load, 30000);
+</script>
+</body>
+</html>

@@ -132,7 +132,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 
-from dashboard import campaign_status, freshness, handoff_parser, kernel_progression, knowledge, loop_spec, loop_status, panels, pipeline_status
+from dashboard import campaign_status, crew_kanban, freshness, handoff_parser, kernel_progression, knowledge, loop_spec, loop_status, panels, pipeline_status
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -154,6 +154,9 @@ STATIC_HTML = _STATIC / "handoffs.html"
 
 
 BUS_HTML = _STATIC / "bus.html"
+
+
+CREW_KANBAN_HTML = _STATIC / "crew_kanban.html"
 
 
 BENCHMARKS_HTML = _STATIC / "benchmarks.html"
@@ -1846,6 +1849,18 @@ def loop_spec_health() -> tuple[int, dict]:
 # --------------------------------------------------------------------------- #
 # Pipeline page: compute loop + session loop, who is in which step  (/pipeline)
 # --------------------------------------------------------------------------- #
+def crew_kanban_payload() -> dict:
+    """Read-only crew Kanban composed from existing feeds; a failing feed degrades, never raises."""
+    def safe(fn):
+        try:
+            return fn()
+        except Exception as exc:  # noqa: BLE001 — one bad source must not blank the view
+            return {"error": str(exc)}
+    return crew_kanban.build_payload(
+        bus=safe(bus_payload), queue=safe(queue_payload), board=safe(board_payload),
+        timeline=safe(timeline_payload), pipeline=safe(pipeline_payload))
+
+
 def pipeline_payload() -> dict:
     """Read-only fold over the dispatcher registry, turn reports, grants and keeper log."""
     graph = graph_payload()      # the EXISTING index graph (/api/handoff_graph); no second graph is built
@@ -2805,6 +2820,7 @@ HTML_ROUTES = {
     "/gpu-window": GPU_WINDOW_HTML,
     "/loop": LOOP_HTML,
     "/bus": BUS_HTML,
+    "/crew-kanban": CREW_KANBAN_HTML,
     "/benchmarks": BENCHMARKS_HTML,
     "/loop-spec": LOOP_SPEC_HTML,
     "/knowledge": KNOWLEDGE_HTML,
@@ -2884,6 +2900,7 @@ API_ROUTES = {
     "/api/serving_scoreboard": serving_scoreboard_payload,
     "/api/loop_spec": loop_spec_payload,
     "/api/pipeline": pipeline_payload,
+    "/api/crew-kanban": crew_kanban_payload,
     "/api/akflow": akflow_payload,
     "/api/bw_census": bw_census_payload,
     "/api/accumulator_surfaces": accumulator_surfaces_payload,
