@@ -194,28 +194,28 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T19:44:29Z",
-  "head_sha": "1383b247adc8e94b4fee35f075e49d2fa71f1cad",
+  "generated_at": "2026-12-28T19:55:23Z",
+  "head_sha": "e647e51beef1cd0d97e6cf100fe310863ded678b",
   "inflow_summary": {
-    "churn_48h": 184,
-    "churn_7d": 589,
+    "churn_48h": 186,
+    "churn_7d": 591,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 156,
+      "ticked": 158,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 453,
+      "ticked": 455,
       "transferred_folded": 0
     },
-    "closed_48h": 156,
-    "closed_7d": 453,
+    "closed_48h": 158,
+    "closed_7d": 455,
     "followup_48h": 5,
     "followup_7d": 94,
-    "intake_48h": 40,
+    "intake_48h": 38,
     "intake_7d": 147,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -3433,7 +3433,7 @@
         "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 8,
+        "intake_48h": 6,
         "intake_7d": 23,
         "open_followup_backed": 2,
         "open_intake_backed": 0,
@@ -3730,44 +3730,62 @@
       "blocked_by": [
         "INF-77"
       ],
-      "closed": 127,
-      "closed_in_file": 25,
-      "dispatchable": 8,
+      "closed": 129,
+      "closed_in_file": 27,
+      "dispatchable": 6,
       "domain": "reviewer-control-plane",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 7,
+        "inference_gated": 5,
         "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_48h": 5,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 6,
+        "closed_48h": 5,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 7,
+        "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "e647e51beef1cd0d97e6cf100fe310863ded678b",
+            "text": "RM-6 \u2014 RA-8 field-order A/B [inference] (evidence-first vs verdict-first GBNF) on the leading ar\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "e647e51beef1cd0d97e6cf100fe310863ded678b",
+            "text": "RM-7 \u2014 With-vs-without verifier-request access [inference] ablation on the winning pair (isolate\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3821,15 +3839,6 @@
             "sha": "c5ca87f2b8ab3501cb35b51c6144384cd9c1dc82",
             "text": "[non-inference] Specify and test the trial evidence boundary for t3code-driven sessions: export \u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-21",
-            "dest": null,
-            "id": "AEI-REV-A1-LOCATE-PROBE",
-            "kind": "removed_declined",
-            "sha": "d06498f7d3458056863571a7931f007f7038c491",
-            "text": "[inference] Run one bounded diagnostic on the 48-row A1 slice with the incumbent A1 reviewer: ar\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3858,7 +3867,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
-      "open": 8,
+      "open": 6,
       "priority": 0.0714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (O): HG-4 \u2014 Escalation-precision human-audit protocol [non-inference]: sampling rate + operator",
