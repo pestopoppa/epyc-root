@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 100
+      "open": 99
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -681,22 +681,22 @@
       "closed_in_file": 22,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 20,
+        "churn_48h": 10,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 10,
+        "closed_48h": 7,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
@@ -704,6 +704,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "CJ-26",
+            "kind": "ticked",
+            "sha": "c556e575f291390af8f009b9cb7da84e85824a2f",
+            "text": "[inference] Clean-window A/B evidence: >=50 routine edit tasks, quality/reliability/speed gates \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -765,15 +774,6 @@
             "kind": "removed_declined",
             "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
             "text": "CJ-3e. Verify discrimination across \u22652 fleet models [inference] \u2014 this is the highest-value fix \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
-            "text": "CJ-6e. Record the noise floor BEFORE wiring, not after the first false alarm. [inference] At n=3\u2026",
             "window_48h": true
           }
         ],
@@ -4626,8 +4626,8 @@
     "stack-lifecycle-program.md": {
       "archived_closed": 121,
       "blocked": 0,
-      "closed": 158,
-      "closed_in_file": 37,
+      "closed": 159,
+      "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -4650,7 +4650,7 @@
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 4,
+        "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -4792,7 +4792,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 4,
+      "open": 3,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T22:19:31Z",
-  "head_sha": "a3ae031976444415857819736e5d0b88ac0b269e",
+  "generated_at": "2026-12-28T22:29:03Z",
+  "head_sha": "c556e575f291390af8f009b9cb7da84e85824a2f",
   "inflow_summary": {
-    "churn_48h": 189,
-    "churn_7d": 590,
+    "churn_48h": 190,
+    "churn_7d": 591,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 162,
+      "ticked": 163,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 131,
-      "ticked": 459,
+      "ticked": 460,
       "transferred_folded": 0
     },
-    "closed_48h": 162,
-    "closed_7d": 459,
+    "closed_48h": 163,
+    "closed_7d": 460,
     "followup_48h": 5,
     "followup_7d": 94,
     "intake_48h": 35,
@@ -488,22 +488,22 @@
       "handoff": "benchmark-suites.md",
       "id": "EVL-08",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 20,
+        "churn_48h": 10,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 10,
+        "closed_48h": 7,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
@@ -511,6 +511,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "CJ-26",
+            "kind": "ticked",
+            "sha": "c556e575f291390af8f009b9cb7da84e85824a2f",
+            "text": "[inference] Clean-window A/B evidence: >=50 routine edit tasks, quality/reliability/speed gates \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -572,15 +581,6 @@
             "kind": "removed_declined",
             "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
             "text": "CJ-3e. Verify discrimination across \u22652 fleet models [inference] \u2014 this is the highest-value fix \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
-            "text": "CJ-6e. Record the noise floor BEFORE wiring, not after the first false alarm. [inference] At n=3\u2026",
             "window_48h": true
           }
         ],
@@ -4991,14 +4991,14 @@
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 158,
-      "closed_in_file": 37,
-      "dispatchable": 4,
+      "closed": 159,
+      "closed_in_file": 38,
+      "dispatchable": 3,
       "domain": "routing-and-optimization",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 4,
+        "dep_blocked": 3,
         "inference_gated": 0,
         "operator_gated": 0
       },
@@ -5026,7 +5026,7 @@
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 4,
+        "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -5169,7 +5169,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
-      "open": 4,
+      "open": 3,
       "priority": 0.7143,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): SEC-ART-POST-f \u2014 Recompile the orchestrator lean registry + stack_priors from the master r",
