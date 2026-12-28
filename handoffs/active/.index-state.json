@@ -27,8 +27,8 @@
     "routing-and-optimization-index.md": {
       "blocked": 1,
       "handoffs": 9,
-      "oldest_advance": "2026-12-24",
-      "open": 127
+      "oldest_advance": "2026-12-25",
+      "open": 126
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -891,22 +891,22 @@
       "closed_in_file": 44,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 6,
+        "churn_48h": 1,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_48h": 1,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 0,
@@ -914,6 +914,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0ebc17b452c81f968767bd5f5250a22a3779a78c",
+            "text": "Sub-quarter packing [non-inference]: rows sized under one CPU quarter are not packed several-per\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "dest": null,
@@ -991,7 +1000,7 @@
         ],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-24",
+      "last_advanced": "2026-12-28",
       "needs_owner": 1,
       "open": 2,
       "owner_index": "routing-and-optimization-index.md",
@@ -2155,29 +2164,38 @@
       "closed_in_file": 130,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 40,
+        "churn_48h": 13,
+        "churn_7d": 41,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 4,
+          "removed_declined": 5,
           "ticked": 36,
           "transferred_folded": 0
         },
         "closed_48h": 12,
         "closed_7d": 36,
-        "followup_48h": 0,
-        "followup_7d": 7,
+        "followup_48h": 1,
+        "followup_7d": 8,
         "intake_48h": 5,
         "intake_7d": 15,
         "open_followup_backed": 41,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "0ebc17b452c81f968767bd5f5250a22a3779a78c",
+            "text": "REPL-EMB-R4 - routing_graph Kuzu/DuckDB DOUBLE[1024] node tables to 256. [blocked-external] Thre\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2240,18 +2258,18 @@
             "sha": "c20810325be96fc2ae5cc06fa2613552fb9d2ac3",
             "text": "[inference] Forward-port the isolated gen-checkpoint candidate at `28b4bb2f4` and compare agains\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-THINKINGLESS-Q4KM-8070-SMOKE",
-            "kind": "ticked",
-            "sha": "7472efca33bc2dae01d62a5f97ba0dcf20c5ddb0",
-            "text": "[inference] After v14 cutover, smoke-test Thinkingless LoRA on `:8070` with `Qwen4-35B-A3B-Q4_K_\u2026",
-            "window_48h": true
           }
         ],
         "recent_followups": [
+          {
+            "date": "2026-12-28",
+            "id": null,
+            "intakes": [],
+            "title": "REPL-EMB-R4 - routing_graph Kuzu/DuckDB DOUBLE[1024] node tables to 256. _(2026-12-28 S3 Wave 3A\u2026",
+            "ts": "2026-12-28T13:42:18+00:00",
+            "via": "feat(rowflow): close Sub-quarter packing (27/27 pytest, ",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "id": "V141-UFH14-A7-GENCKPT",
@@ -2284,15 +2302,6 @@
             "id": null,
             "intakes": [],
             "title": "[operator-decision] HS-19 \u2014 prepare the harness\u2194orchestrator INTERFACE discussion for the operat\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "REPL-EMB-2.8a - persist REPL spill-follow / context-bundle traces so 2.8 can fire (derived 2026-\u2026",
             "ts": "2026-12-24T12:26:08+00:00",
             "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
             "window_48h": false
@@ -2692,8 +2701,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 0,
-      "closed": 583,
-      "closed_in_file": 133,
+      "closed": 584,
+      "closed_in_file": 134,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -2716,7 +2725,7 @@
         "followup_7d": 4,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -2881,7 +2890,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 10,
+      "open": 9,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
