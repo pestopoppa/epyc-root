@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 106
+      "open": 105
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -4388,22 +4388,22 @@
       "closed_in_file": 59,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 32,
+        "churn_48h": 15,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 28,
+          "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 28,
+        "closed_48h": 15,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -4411,6 +4411,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "44e87a82703bdebf000b14681abbb4e804d1f3a3",
+            "text": "CS-49 \u2014 run the CS-23 barge-in policy ablation and the optional AEC pre-stage A/B on the live ca\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4472,15 +4481,6 @@
             "kind": "ticked",
             "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
             "text": "CS-34 \u2014 build the server surface and promote. [inference] _(2026-12-24 triage: offline code/Cola\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
-            "text": "CS-35 \u2014 prepare the stack-change package that makes the interlocutor resident [non-inference] at\u2026",
             "window_48h": true
           }
         ],
@@ -4590,8 +4590,8 @@
     "stack-lifecycle-program.md": {
       "archived_closed": 121,
       "blocked": 0,
-      "closed": 157,
-      "closed_in_file": 36,
+      "closed": 158,
+      "closed_in_file": 37,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -4614,7 +4614,7 @@
         "followup_7d": 3,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -4756,7 +4756,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 5,
+      "open": 4,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
