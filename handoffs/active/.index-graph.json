@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T10:08:45Z",
-  "head_sha": "f3eaf26f5339671096702e8d0888dab45364ad26",
+  "generated_at": "2026-12-28T10:12:12Z",
+  "head_sha": "9722503594477f1f50c016cf4bb6b1ea149ae54d",
   "inflow_summary": {
-    "churn_48h": 103,
-    "churn_7d": 499,
+    "churn_48h": 104,
+    "churn_7d": 500,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 100,
+      "ticked": 101,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 387,
+      "ticked": 388,
       "transferred_folded": 0
     },
-    "closed_48h": 100,
-    "closed_7d": 387,
+    "closed_48h": 101,
+    "closed_7d": 388,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 62,
@@ -1862,22 +1862,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 35,
+        "churn_48h": 17,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 31,
+          "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
-        "closed_7d": 31,
+        "closed_48h": 17,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 8,
@@ -1885,6 +1885,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "V141-BF16-ACT-QWEN4-GFX90A-AB-1",
+            "kind": "ticked",
+            "sha": "9722503594477f1f50c016cf4bb6b1ea149ae54d",
+            "text": "[inference] Port `llama.cpp` commit `fa786e7e9` (`#33975`, MIT, `intake-4894`) `--act-type bf16`\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -1946,15 +1955,6 @@
             "kind": "ticked",
             "sha": "2074a104c3159d49b52d53d10cb7477c80301a0c",
             "text": "[inference] Audit `llama.cpp` HIP backend for per-shape/per-ubatch buffer and HIP-graph cache re\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-ASTRA-AUDIT-4",
-            "kind": "ticked",
-            "sha": "7976d707e7634e3429955ef6de4d2b697f15a135",
-            "text": "[inference] Integrate `D=512` MLA `Q8_0` SDWA byte conversion (`mla_d512_sdwa_byte_cvt.patch`, `\u2026",
             "window_48h": true
           }
         ],
@@ -2485,15 +2485,15 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 166,
-      "closed_in_file": 45,
-      "dispatchable": 28,
+      "closed": 167,
+      "closed_in_file": 46,
+      "dispatchable": 27,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 4,
         "dep_blocked": 8,
-        "inference_gated": 9,
+        "inference_gated": 8,
         "operator_gated": 9
       },
       "guarded": 0,
@@ -2521,7 +2521,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 21,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -2685,7 +2685,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 30,
+      "open": 29,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",

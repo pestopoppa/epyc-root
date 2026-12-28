@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 78
+      "open": 77
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2381,22 +2381,22 @@
       "closed_in_file": 79,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 35,
+        "churn_48h": 17,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 31,
+          "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
-        "closed_7d": 31,
+        "closed_48h": 17,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 8,
@@ -2404,6 +2404,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "V141-BF16-ACT-QWEN4-GFX90A-AB-1",
+            "kind": "ticked",
+            "sha": "9722503594477f1f50c016cf4bb6b1ea149ae54d",
+            "text": "[inference] Port `llama.cpp` commit `fa786e7e9` (`#33975`, MIT, `intake-4894`) `--act-type bf16`\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2465,15 +2474,6 @@
             "kind": "ticked",
             "sha": "2074a104c3159d49b52d53d10cb7477c80301a0c",
             "text": "[inference] Audit `llama.cpp` HIP backend for per-shape/per-ubatch buffer and HIP-graph cache re\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-ASTRA-AUDIT-4",
-            "kind": "ticked",
-            "sha": "7976d707e7634e3429955ef6de4d2b697f15a135",
-            "text": "[inference] Integrate `D=512` MLA `Q8_0` SDWA byte conversion (`mla_d512_sdwa_byte_cvt.patch`, `\u2026",
             "window_48h": true
           }
         ],
@@ -4412,8 +4412,8 @@
     "speech-and-multimodal.md": {
       "archived_closed": 121,
       "blocked": 2,
-      "closed": 166,
-      "closed_in_file": 45,
+      "closed": 167,
+      "closed_in_file": 46,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -4437,7 +4437,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 21,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -4600,7 +4600,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 28,
+      "open": 27,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
