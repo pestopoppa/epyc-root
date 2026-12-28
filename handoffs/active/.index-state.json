@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 73
+      "open": 63
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-26",
-      "open": 44
+      "open": 41
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 124
+      "open": 119
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -216,8 +216,8 @@
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
-      "closed": 227,
-      "closed_in_file": 74,
+      "closed": 234,
+      "closed_in_file": 81,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -240,8 +240,8 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 8,
-        "open_followup_backed": 8,
-        "open_intake_backed": 1,
+        "open_followup_backed": 2,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-26",
@@ -382,7 +382,7 @@
         ]
       },
       "last_advanced": "2026-12-26",
-      "open": 9,
+      "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -495,17 +495,17 @@
       "closed_in_file": 74,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 34,
+        "churn_48h": 8,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 11,
+          "removed_declined": 12,
           "ticked": 23,
           "transferred_folded": 0
         },
@@ -518,6 +518,15 @@
         "open_followup_backed": 18,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
+            "text": "BEP-2 / J8 \u2014 CPU latency A/B for the legacy structured patchset path. [inference] Head-to-head b\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -580,15 +589,6 @@
             "sha": "08fdd018913a6853483d6fc9e6b3e5c6cc191c90",
             "text": "[non-inference] Upgrade `scripts/autopilot/lexicographic_selection.py` (`compare_lexicographic`)\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "7e2a55a0667221a6fab4257ddc4b2f03035e4e03",
-            "text": "W3e \u2014 retire the tier-cost axis from dominance [operator-decision] (deferred out of W3). The ori\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -699,8 +699,8 @@
     "benchmark-suites.md": {
       "archived_closed": 75,
       "blocked": 0,
-      "closed": 88,
-      "closed_in_file": 13,
+      "closed": 91,
+      "closed_in_file": 16,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -723,7 +723,7 @@
         "followup_7d": 7,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 19,
+        "open_followup_backed": 16,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -872,8 +872,8 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "needs_owner": 23,
-      "open": 23,
+      "needs_owner": 20,
+      "open": 20,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1209,8 +1209,8 @@
     "context-and-token-economy.md": {
       "archived_closed": 213,
       "blocked": 0,
-      "closed": 241,
-      "closed_in_file": 28,
+      "closed": 244,
+      "closed_in_file": 31,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -1233,8 +1233,8 @@
         "followup_7d": 4,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 20,
-        "open_intake_backed": 9,
+        "open_followup_backed": 18,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -1380,7 +1380,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 29,
+      "open": 26,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1624,8 +1624,8 @@
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
       "blocked": 0,
-      "closed": 245,
-      "closed_in_file": 133,
+      "closed": 246,
+      "closed_in_file": 134,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -1648,7 +1648,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 4,
-        "open_followup_backed": 1,
+        "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1777,7 +1777,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 3,
+      "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1968,9 +1968,9 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 302,
-      "closed_in_file": 62,
-      "guarded": 1,
+      "closed": 303,
+      "closed_in_file": 63,
+      "guarded": 0,
       "inflow": {
         "churn_48h": 1,
         "churn_7d": 14,
@@ -1992,7 +1992,7 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 5,
-        "open_followup_backed": 12,
+        "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -2150,9 +2150,6 @@
         "candidate": false,
         "evidence": null
       },
-      "refused": {
-        "285": "dep"
-      },
       "row_id": "EVL-14",
       "state": "active",
       "total": 317
@@ -2164,17 +2161,17 @@
       "closed_in_file": 133,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 41,
+        "churn_48h": 15,
+        "churn_7d": 43,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 3,
           "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 5,
+          "removed_declined": 7,
           "ticked": 36,
           "transferred_folded": 0
         },
@@ -2187,6 +2184,24 @@
         "open_followup_backed": 39,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
+            "text": "CODEMODE-REL-FLIP \u2014 flip the C3 code-mode defaults ON after the latency re-run confirms the pick\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
+            "text": "REPL-EMB-2.12 - EG2 throughput, decode interference and memory in the v11 full-stack window. [in\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2239,24 +2254,6 @@
             "kind": "ticked",
             "sha": "6142c38fe740e043020d85aa4260a0fdd854139f",
             "text": "[inference] Add a default-OFF `pure_stdlib` tool-surface arm (hiding redundant predefined file/B\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "HARNESS-EXPLICIT-GIVEUP-TOOL-1",
-            "kind": "ticked",
-            "sha": "0d551d7a6e39236d26d3e0cb4c45106e52a91973",
-            "text": "[inference] Add a default-OFF explicit give_up / structured-abstention tool (from Morphik 4B, `i\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-UFH14-A7-GENCKPT",
-            "kind": "ticked",
-            "sha": "c20810325be96fc2ae5cc06fa2613552fb9d2ac3",
-            "text": "[inference] Forward-port the isolated gen-checkpoint candidate at `28b4bb2f4` and compare agains\u2026",
             "window_48h": true
           }
         ],
@@ -2701,8 +2698,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 0,
-      "closed": 584,
-      "closed_in_file": 134,
+      "closed": 586,
+      "closed_in_file": 136,
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
@@ -2725,8 +2722,8 @@
         "followup_7d": 4,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 4,
-        "open_intake_backed": 5,
+        "open_followup_backed": 3,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -2890,7 +2887,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 9,
+      "open": 7,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2904,8 +2901,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 184,
-      "closed_in_file": 46,
+      "closed": 186,
+      "closed_in_file": 48,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -2928,8 +2925,8 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 5,
-        "open_followup_backed": 13,
-        "open_intake_backed": 2,
+        "open_followup_backed": 12,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-25",
@@ -3079,7 +3076,7 @@
         ]
       },
       "last_advanced": "2026-12-25",
-      "open": 15,
+      "open": 13,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3997,17 +3994,17 @@
       "closed_in_file": 60,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 31,
+        "churn_48h": 11,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
+          "removed_declined": 4,
           "ticked": 28,
           "transferred_folded": 0
         },
@@ -4020,6 +4017,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
+            "text": "DAR-6.5 (INFERENCE-GATED \u2014 J14 in bulk-inference) [inference]: Decision gate \u2014 run a 2-arm A/B o\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4081,15 +4087,6 @@
             "kind": "ticked",
             "sha": "ad147e5fedd358556494d81179403999e16d1f06",
             "text": "[non-inference] Add an optional validated 4-way `disagreement_cause` enum (`missing_context`, `p\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-DM-LORA-V4-T4-HOLDOUT-PROMOTE-1",
-            "kind": "ticked",
-            "sha": "e834fdb88c93c7e46901caba4954fac9f3f2a97e",
-            "text": "[inference] Run clean head-to-head `:8198` `KnowLine-4B-Gen5.5` DM-LoRA `v4` (`KnowLine-4B-Gen5.\u2026",
             "window_48h": true
           }
         ],

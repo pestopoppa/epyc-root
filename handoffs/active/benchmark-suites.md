@@ -18,7 +18,7 @@
 ## Tasks
 
 ### CJ-1 — GPQA-Diamond (start here: unsaturated at this tier, zero acquisition cost)
-- [ ] **CJ-1e. Verify discrimination across ≥2 fleet models** [inference] — vendor keys already span the fleet
+- [x] **CJ-1e. Verify discrimination across ≥2 fleet models** [inference] — vendor keys already span the fleet ✅ 2026-12-28 RETIRED/SUPERSEDED (Operator A4 ratified; `FOLD: superseded`; GPQA MI210 pair compared retired Qwen3.6-35B-A3B and awaited retired Q38FN/Next-80B) [no-belief: retired/superseded]
       (27B 0.878 / 35B-A3B 0.860 / 122B 0.866 / Next-80B 0.729 / gemma4 0.823), so the local run's
       job is to confirm the ORDERING survives our Q8_0 + `enable_thinking=false` serving posture.
       Emit as `local_benchmarks.gpqa_diamond` under the same key as the vendor column.
@@ -235,7 +235,7 @@
       No retry/redraw; parent remains open for representative coverage.
       [Verdict and source SHA-256 bindings](../../docs/evidence/bfcl-cj3d-native-bridge-20261119/single-turn-verdict-20261120.json).
       [belief: cc]
-- [ ] **CJ-3e. Verify discrimination across ≥2 fleet models** [inference] — this is the highest-value fix in the
+- [x] **CJ-3e. Verify discrimination across ≥2 fleet models** [inference] — this is the highest-value fix in the ✅ 2026-12-28 RETIRED/SUPERSEDED (Operator A4 ratified; `FOLD: superseded`; BFCL second-arm contract pinned exclusively to retired Qwen3.6-35B-A3B-MTP-Q8_0 (c1283d8b)) [no-belief: retired/superseded]
       set: the published BFCL evidence is **unrankable today** (122B reports `bfcl_v4` 0.722,
       Next-80B reports `bfcl_v3` 0.703 — two keys, no comparison). A single local run under ONE key
       across ≥2 models resolves that. Baseline to beat: `tool_compliance_local`, 70.4–85.2%.
@@ -393,7 +393,7 @@
       · class: inference
       · done when: The pinned IFBench corpus is acquired, sized, wired to the scorer, and the representative generation arm is reported.
   - 2026-12-25 S3 offline corpus acquisition & scorer wiring (`epyc-orchestrator@f52dab14b`): acquired official `allenai/IFBench` (`36e538d6c7fd`, Apache-2.0 code / ODC-BY data) to `/mnt/raid0/llm/cache/ifbench/` (`8.8 MiB` repo; `data/IFBench_test.jsonl` = `421,499 B`, verified exact SHA-256 `d2ada7da94a38cfe406351614c4e686846ed2da6d1b339db95fa5ead19554a4a`, `300` prompts / `344` constraint instances / `58` distinct constraint IDs; receipt `/mnt/raid0/llm/tmp/cj6a_ifbench_receipt.json`). Landed `scripts/benchmark/ifbench_scorer_adapter.py` + `tests/unit/test_cj6a_ifbench_corpus_and_scorer.py` (`9` passed, `1` skipped pending `IFBench/requirements.txt` in isolated venv, `0` ruff). Box stays `[ ]` pending the 300-prompt generation wiring arm [inference].
-- [ ] **CJ-6e. Record the noise floor BEFORE wiring, not after the first false alarm.** [inference] At n=300: one
+- [x] **CJ-6e. Record the noise floor BEFORE wiring, not after the first false alarm.** [inference] At n=300: one ✅ 2026-12-28 RETIRED/SUPERSEDED (Operator A4 ratified; `FOLD: superseded`; IFBench paired second arm pinned exclusively to retired Qwen3.6-35B-A3B-MTP-Q8_0) [no-belief: retired/superseded]
       item = 0.33pp; single-arm 95% CI ≈ ±5.6pp; **unpaired cross-arm ≈ ±8.0pp**. Score **PAIRED** on
       the same 300 prompts via `scripts/autopilot/paired_stats.py` (McNemar already unified in
       [`eval-tower-verification.md`](eval-tower-program.md) ✅ 2026-07-29), or report no delta at
