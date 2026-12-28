@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T09:58:11Z",
-  "head_sha": "afe56eb2fcdc0af3227298a5e7a2b1edbbe76816",
+  "generated_at": "2026-12-28T10:05:29Z",
+  "head_sha": "189d54672a9e5cd8305b34a95144518fe63f6273",
   "inflow_summary": {
-    "churn_48h": 100,
-    "churn_7d": 496,
+    "churn_48h": 101,
+    "churn_7d": 497,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 97,
+      "ticked": 98,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 384,
+      "ticked": 385,
       "transferred_folded": 0
     },
-    "closed_48h": 97,
-    "closed_7d": 384,
+    "closed_48h": 98,
+    "closed_7d": 385,
     "followup_48h": 2,
     "followup_7d": 92,
     "intake_48h": 62,
@@ -1843,48 +1843,57 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 413,
-      "closed_in_file": 77,
-      "dispatchable": 5,
+      "closed": 414,
+      "closed_in_file": 78,
+      "dispatchable": 4,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 3,
+        "inference_gated": 2,
         "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 33,
+        "churn_48h": 15,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 29,
+          "ticked": 30,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 29,
+        "closed_48h": 15,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 8,
         "intake_7d": 9,
         "open_followup_backed": 3,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "V141-MOE-EXPERT-GROUPING-CLEANROOM-1",
+            "kind": "ticked",
+            "sha": "189d54672a9e5cd8305b34a95144518fe63f6273",
+            "text": "[inference] Clean-room implementation ONLY (ZERO `alesha-pro/llm.asm` code/kernel reuse; `MITNC-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-27",
             "dest": null,
@@ -1946,15 +1955,6 @@
             "kind": "ticked",
             "sha": "40d846842b1454688363e840bf33a608186eb649",
             "text": "[inference] Make `s2-tpool-nseq-guard-v13.1@d09dcd78b` the first `v14.1` cherry-pick on the expe\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-KPF-3BRANCH",
-            "kind": "ticked",
-            "sha": "e88400ac0521fccac14ad717accffa3df212e853",
-            "text": "[inference] Forward-port the KPF checkpoint and rollback correctness series at `6d5698f0d`, `160\u2026",
             "window_48h": true
           }
         ],
@@ -2068,9 +2068,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-27",
+      "last_advanced": "2026-12-28",
       "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
-      "open": 5,
+      "open": 4,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
