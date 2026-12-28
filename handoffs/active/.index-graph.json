@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T18:45:32Z",
-  "head_sha": "d783059587495c9ad537daaabd784fe50488458e",
+  "generated_at": "2026-12-28T18:50:50Z",
+  "head_sha": "1b72753d1d9bd8f2da322dcff10b1caa8a17f432",
   "inflow_summary": {
-    "churn_48h": 177,
-    "churn_7d": 582,
+    "churn_48h": 178,
+    "churn_7d": 583,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 28,
-      "ticked": 149,
+      "ticked": 150,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 136,
-      "ticked": 446,
+      "ticked": 447,
       "transferred_folded": 0
     },
-    "closed_48h": 149,
-    "closed_7d": 446,
+    "closed_48h": 150,
+    "closed_7d": 447,
     "followup_48h": 5,
     "followup_7d": 94,
     "intake_48h": 40,
@@ -2484,22 +2484,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 22,
-        "churn_7d": 40,
+        "churn_48h": 23,
+        "churn_7d": 41,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 34,
+          "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 20,
-        "closed_7d": 34,
+        "closed_48h": 21,
+        "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -2507,6 +2507,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "1b72753d1d9bd8f2da322dcff10b1caa8a17f432",
+            "text": "CS-40 \u2014 test speculative orchestration (SHANKS-like). [inference] Launch the orchestrator call f\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2568,15 +2577,6 @@
             "kind": "removed_declined",
             "sha": "c608b5231e07adb4c948aabbd8da0e6e0001d4c2",
             "text": "SP2-FOLLOW-1 - threadpool follow-ons. [inference] (1) whisper's own per-token / mel-front-end st\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "44e87a82703bdebf000b14681abbb4e804d1f3a3",
-            "text": "CS-49 \u2014 run the CS-23 barge-in policy ablation and the optional AEC pre-stage A/B on the live ca\u2026",
             "window_48h": true
           }
         ],
@@ -3730,15 +3730,15 @@
       "blocked_by": [
         "INF-77"
       ],
-      "closed": 123,
-      "closed_in_file": 21,
-      "dispatchable": 12,
+      "closed": 124,
+      "closed_in_file": 22,
+      "dispatchable": 11,
       "domain": "reviewer-control-plane",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 11,
+        "inference_gated": 10,
         "operator_gated": 1
       },
       "guarded": 0,
@@ -3765,7 +3765,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -3840,7 +3840,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
-      "open": 12,
+      "open": 11,
       "priority": 0.0714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (O): HG-4 \u2014 Escalation-precision human-audit protocol [non-inference]: sampling rate + operator",

@@ -22,7 +22,7 @@
       "blocked": 0,
       "handoffs": 1,
       "oldest_advance": "2026-12-27",
-      "open": 12
+      "open": 11
     },
     "routing-and-optimization-index.md": {
       "blocked": 1,
@@ -3852,8 +3852,8 @@
     "reviewer-control-plane.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 123,
-      "closed_in_file": 21,
+      "closed": 124,
+      "closed_in_file": 22,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -3876,7 +3876,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -3950,8 +3950,8 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "needs_owner": 12,
-      "open": 12,
+      "needs_owner": 11,
+      "open": 11,
       "owner_index": "reviewer-control-plane-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4397,22 +4397,22 @@
       "closed_in_file": 67,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 22,
-        "churn_7d": 40,
+        "churn_48h": 23,
+        "churn_7d": 41,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 34,
+          "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 20,
-        "closed_7d": 34,
+        "closed_48h": 21,
+        "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -4420,6 +4420,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "1b72753d1d9bd8f2da322dcff10b1caa8a17f432",
+            "text": "CS-40 \u2014 test speculative orchestration (SHANKS-like). [inference] Launch the orchestrator call f\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4481,15 +4490,6 @@
             "kind": "removed_declined",
             "sha": "c608b5231e07adb4c948aabbd8da0e6e0001d4c2",
             "text": "SP2-FOLLOW-1 - threadpool follow-ons. [inference] (1) whisper's own per-token / mel-front-end st\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "44e87a82703bdebf000b14681abbb4e804d1f3a3",
-            "text": "CS-49 \u2014 run the CS-23 barge-in policy ablation and the optional AEC pre-stage A/B on the live ca\u2026",
             "window_48h": true
           }
         ],
