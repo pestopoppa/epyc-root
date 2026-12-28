@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 77
+      "open": 76
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -495,22 +495,22 @@
       "closed_in_file": 73,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 33,
+        "churn_48h": 7,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 22,
+        "closed_48h": 7,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -518,6 +518,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "AP-55-ARM",
+            "kind": "ticked",
+            "sha": "1c4eea0db3885e54ba966a9deb08ee469834580c",
+            "text": "[inference] \u2014 after one AutoPilot run in shadow (mode A), report how often enforce _(2026-12-24 \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -579,15 +588,6 @@
             "kind": "ticked",
             "sha": "7e2a55a0667221a6fab4257ddc4b2f03035e4e03",
             "text": "W3e \u2014 retire the tier-cost axis from dominance [operator-decision] (deferred out of W3). The ori\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0f7dc84bda47392bb4605889e02edb62361dcfa3",
-            "text": "[operator-decision] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx",
             "window_48h": false
           }
         ],
@@ -1006,7 +1006,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 37,
+      "closed": 38,
       "guarded": 0,
       "inflow": {
         "churn_48h": 13,
@@ -1030,7 +1030,7 @@
         "intake_48h": 14,
         "intake_7d": 24,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -1186,7 +1186,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 5,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
