@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-28",
-      "open": 35
+      "open": 34
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -987,12 +987,12 @@
       "closed": 40,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 10,
         "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 11,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1001,7 +1001,7 @@
           "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
+        "closed_48h": 9,
         "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -1937,8 +1937,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 304,
-      "closed_in_file": 64,
+      "closed": 305,
+      "closed_in_file": 65,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -1961,7 +1961,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 4,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -2100,7 +2100,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 13,
+      "open": 12,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2135,7 +2135,7 @@
         "closed_48h": 14,
         "closed_7d": 39,
         "followup_48h": 1,
-        "followup_7d": 8,
+        "followup_7d": 7,
         "intake_48h": 3,
         "intake_7d": 15,
         "open_followup_backed": 36,
@@ -4379,22 +4379,22 @@
       "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 20,
-        "churn_7d": 38,
+        "churn_48h": 22,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 19,
+          "removed_declined": 2,
+          "ticked": 20,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 5,
-          "ticked": 33,
+          "removed_declined": 6,
+          "ticked": 34,
           "transferred_folded": 0
         },
-        "closed_48h": 19,
-        "closed_7d": 33,
+        "closed_48h": 20,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -4402,6 +4402,24 @@
         "open_followup_backed": 4,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "4b5d505970066dd26f2b91dbadac70f17e394bcc",
+            "text": "CS-45.1 - tail-length and natural-tail stratum for ranking and rejecting turn-end arms (synthesi\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4b5d505970066dd26f2b91dbadac70f17e394bcc",
+            "text": "CS-47 \u2014 run the CS-22 turn-end arm bake-off on EPYC CPU, with metrics and decision rule pre-decl\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4454,24 +4472,6 @@
             "kind": "ticked",
             "sha": "44e87a82703bdebf000b14681abbb4e804d1f3a3",
             "text": "CS-49 \u2014 run the CS-23 barge-in policy ablation and the optional AEC pre-stage A/B on the live ca\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
-            "text": "CS-10 \u2014 probe latency hiding on the stock models (no training), on the reference harness. [infer\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
-            "text": "CS-28 \u2014 decide where the port lives and design it, after CS-8 names the winner. [non-inference]",
             "window_48h": true
           }
         ],

@@ -194,27 +194,27 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-28T17:26:07Z",
-  "head_sha": "6a6f8b496842d657d8b7ffe0aafa2fe65ff60fa8",
+  "generated_at": "2026-12-28T17:53:34Z",
+  "head_sha": "4b5d505970066dd26f2b91dbadac70f17e394bcc",
   "inflow_summary": {
     "churn_48h": 168,
-    "churn_7d": 571,
+    "churn_7d": 573,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 27,
-      "ticked": 141,
+      "removed_declined": 28,
+      "ticked": 140,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 135,
-      "ticked": 436,
+      "removed_declined": 136,
+      "ticked": 437,
       "transferred_folded": 0
     },
-    "closed_48h": 141,
-    "closed_7d": 436,
+    "closed_48h": 140,
+    "closed_7d": 437,
     "followup_48h": 3,
-    "followup_7d": 93,
+    "followup_7d": 92,
     "intake_48h": 40,
     "intake_7d": 147,
     "retired_churn_48h": [],
@@ -892,15 +892,15 @@
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 304,
-      "closed_in_file": 64,
-      "dispatchable": 13,
+      "closed": 305,
+      "closed_in_file": 65,
+      "dispatchable": 12,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
-        "inference_gated": 4,
+        "inference_gated": 3,
         "operator_gated": 6
       },
       "guarded": 0,
@@ -927,7 +927,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 4,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -1067,7 +1067,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 13,
+      "open": 12,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -2466,22 +2466,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 20,
-        "churn_7d": 38,
+        "churn_48h": 22,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 19,
+          "removed_declined": 2,
+          "ticked": 20,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 5,
-          "ticked": 33,
+          "removed_declined": 6,
+          "ticked": 34,
           "transferred_folded": 0
         },
-        "closed_48h": 19,
-        "closed_7d": 33,
+        "closed_48h": 20,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -2489,6 +2489,24 @@
         "open_followup_backed": 4,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "4b5d505970066dd26f2b91dbadac70f17e394bcc",
+            "text": "CS-45.1 - tail-length and natural-tail stratum for ranking and rejecting turn-end arms (synthesi\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4b5d505970066dd26f2b91dbadac70f17e394bcc",
+            "text": "CS-47 \u2014 run the CS-22 turn-end arm bake-off on EPYC CPU, with metrics and decision rule pre-decl\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2541,24 +2559,6 @@
             "kind": "ticked",
             "sha": "44e87a82703bdebf000b14681abbb4e804d1f3a3",
             "text": "CS-49 \u2014 run the CS-23 barge-in policy ablation and the optional AEC pre-stage A/B on the live ca\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
-            "text": "CS-10 \u2014 probe latency hiding on the stock models (no training), on the reference harness. [infer\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
-            "text": "CS-28 \u2014 decide where the port lives and design it, after CS-8 names the winner. [non-inference]",
             "window_48h": true
           }
         ],
@@ -3397,12 +3397,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 10,
         "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 11,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3411,7 +3411,7 @@
           "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
+        "closed_48h": 9,
         "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -5405,7 +5405,7 @@
         "closed_48h": 14,
         "closed_7d": 39,
         "followup_48h": 1,
-        "followup_7d": 8,
+        "followup_7d": 7,
         "intake_48h": 3,
         "intake_7d": 15,
         "open_followup_backed": 36,
