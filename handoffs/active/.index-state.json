@@ -22,7 +22,7 @@
       "blocked": 0,
       "handoffs": 1,
       "oldest_advance": "2026-12-28",
-      "open": 10
+      "open": 8
     },
     "routing-and-optimization-index.md": {
       "blocked": 1,
@@ -1941,22 +1941,22 @@
       "closed_in_file": 68,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 18,
+        "churn_48h": 6,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 14,
+        "closed_48h": 5,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -1964,6 +1964,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "EV-34",
+            "kind": "ticked",
+            "sha": "1383b247adc8e94b4fee35f075e49d2fa71f1cad",
+            "text": "[inference] **2c. Eval-tower pool registration decision package (OPERATOR).** Once LCB-hard/BCB-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2025,15 +2034,6 @@
             "kind": "ticked",
             "sha": "2306cbc1a22307525b8bd5c3f156d4ab7dc463ca",
             "text": "[non-inference] Operator-review candidate (EV-6, judge validity): **split the cross-family claim\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "EV-30",
-            "kind": "ticked",
-            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
-            "text": "[operator-decision] Operator-review candidate (EV, judge validity): adopt an **anchor rule** \u2014 a\u2026",
             "window_48h": false
           }
         ],
@@ -3852,8 +3852,8 @@
     "reviewer-control-plane.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 125,
-      "closed_in_file": 23,
+      "closed": 127,
+      "closed_in_file": 25,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -3876,8 +3876,8 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 8,
-        "open_intake_backed": 2,
+        "open_followup_backed": 7,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -3968,8 +3968,8 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "needs_owner": 10,
-      "open": 10,
+      "needs_owner": 8,
+      "open": 8,
       "owner_index": "reviewer-control-plane-index.md",
       "prune": {
         "blocker": "open-tasks",
