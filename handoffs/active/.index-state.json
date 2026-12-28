@@ -22,7 +22,7 @@
       "blocked": 0,
       "handoffs": 1,
       "oldest_advance": "2026-12-28",
-      "open": 6
+      "open": 5
     },
     "routing-and-optimization-index.md": {
       "blocked": 1,
@@ -2862,22 +2862,22 @@
       "closed_in_file": 51,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 27,
+        "churn_48h": 5,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 22,
+        "closed_48h": 3,
+        "closed_7d": 23,
         "followup_48h": 2,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -2885,6 +2885,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "KVC-GATESIGHT-QWEN4-ESTIMATOR-1",
+            "kind": "ticked",
+            "sha": "d4428bc0ac9995033d316891932219a1904cf5dc",
+            "text": "[colab-training] (Promoted 2026-12-28 from `M10` after `KVC-GDN-SCORER-REPLAY-1` `60/60 @ keep=0\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2946,15 +2955,6 @@
             "kind": "ticked",
             "sha": "bd47dfd557b7ce5123b8ad6ac5ee517f8d392902",
             "text": "[inference] Screen eviction-and-selection variants on the hybrid 27B with the AM-PORT-2B 60-item\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QSA-LEASE-AND-QUEST-OFFLINE-SCREEN-1",
-            "kind": "ticked",
-            "sha": "fff436532fb4514607187055e5d5c1b3435fded0",
-            "text": "[inference] Inside `QSA-GVR-TOPK-1`'s existing `LLAMA_QSA_TOPK_SCORE_DUMP` replay (zero extra GP\u2026",
             "window_48h": false
           }
         ],
@@ -3852,8 +3852,8 @@
     "reviewer-control-plane.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 129,
-      "closed_in_file": 27,
+      "closed": 130,
+      "closed_in_file": 28,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -3876,7 +3876,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3977,8 +3977,8 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "needs_owner": 6,
-      "open": 6,
+      "needs_owner": 5,
+      "open": 5,
       "owner_index": "reviewer-control-plane-index.md",
       "prune": {
         "blocker": "open-tasks",
