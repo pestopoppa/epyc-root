@@ -67,7 +67,7 @@ branches:
 # ---------------------------------------------------------------------------
 conceptual:
   - "eval tower / scoring semantics (spread across scorers and harnesses)"
-  - "safety gates"
+  - "safety gates (partially enforced: agent-typed execution of a derived copy is blocked by scripts/hooks/check_operator_apply_copy.sh; quoted/variable-expanded paths and from-scratch rewrites intentionally pass, and daemon/cron/subprocess execution remains OS-level-only via separate uid or read-only mount)"
   - "host reboots and kernel/boot configuration"
   - "privileged system-wide changes affecting stability"
   - "AutoKernel evaluator immutability against non-agent writes — the PreToolUse layer sees agent tool calls only, so a daemon or a candidate subprocess bypasses it entirely; the enforcing layer is OS-level (separate uid or read-only bind mount), and no glob can express it"
