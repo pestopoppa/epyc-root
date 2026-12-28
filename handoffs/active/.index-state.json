@@ -996,22 +996,22 @@
       "closed": 40,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 29,
+        "churn_48h": 16,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 27,
+          "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 27,
+        "closed_48h": 15,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 14,
@@ -1019,6 +1019,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": "S2E-LITE-HARBOR-REPLAY-AND-ORACLE-GATE-1",
+            "kind": "ticked",
+            "sha": "0194f93e40cafa6567ab0280542a8a18046063b0",
+            "text": "[non-inference] Zero-CU (`0.00 CU` Colab) local verification & harness port from Apache-2.0 `NVl\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -1080,15 +1089,6 @@
             "kind": "ticked",
             "sha": "268dd5efe03b35cd4053c1fb226d1d2250c00ae3",
             "text": "[non-inference] Triggered by `COLAB-JEPA-PILOT-B-POWERED-N600-1` `GO_PROMOTE` (`EIR@3594021a0`, \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "COLAB-JEPA-ESCALATION-SIGREG-DECADE-1",
-            "kind": "removed_declined",
-            "sha": "1f162bb61319945e286fbf3867d0371152f784d5",
-            "text": "[non-inference] Operator-approved (`2026-12-26T19:52Z`, <=0.25 CU / ~5 min L4) probe of the unte\u2026",
             "window_48h": true
           }
         ],
