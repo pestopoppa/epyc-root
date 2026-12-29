@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T20:50:05Z",
-  "head_sha": "3cd3ea63b38516cd80fdccb204f04a6f7b25e6ac",
+  "generated_at": "2026-12-29T21:13:10Z",
+  "head_sha": "91d88bbd3082a2fba35b33583fbf9d36f750afdb",
   "inflow_summary": {
-    "churn_48h": 183,
+    "churn_48h": 182,
     "churn_7d": 580,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 157,
+      "ticked": 156,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,9 +211,9 @@
       "ticked": 468,
       "transferred_folded": 0
     },
-    "closed_48h": 157,
+    "closed_48h": 156,
     "closed_7d": 468,
-    "followup_48h": 12,
+    "followup_48h": 11,
     "followup_7d": 101,
     "intake_48h": 41,
     "intake_7d": 157,
@@ -4314,32 +4314,32 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 3,
       "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
       "closed": 254,
       "closed_in_file": 69,
-      "dispatchable": 25,
+      "dispatchable": 28,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 3,
         "dep_blocked": 6,
         "inference_gated": 7,
-        "operator_gated": 11
+        "operator_gated": 12
       },
       "guarded": 0,
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 16,
+        "churn_48h": 15,
         "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4348,13 +4348,13 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
+        "closed_48h": 14,
         "closed_7d": 36,
-        "followup_48h": 3,
+        "followup_48h": 2,
         "followup_7d": 8,
         "intake_48h": 3,
         "intake_7d": 10,
-        "open_followup_backed": 17,
+        "open_followup_backed": 20,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -4456,7 +4456,7 @@
             "title": "[inference] Follow-up triggered by `TD-DM-SINGLE-FACT-SENSITIVITY-1` (`EIR@f78a76b33`, `OPEN_M4_\u2026",
             "ts": "2026-12-27T20:51:26+00:00",
             "via": "handoffs(s3): close TD-DM-SINGLE-FACT-SENSITIVITY-1 (OPE",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-27",
@@ -4538,7 +4538,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1 post-S1 GPU restore + reload :8000 NI=0; URE-1/URE-3 ablation",
-      "open": 25,
+      "open": 28,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -4716,14 +4716,14 @@
       "blocked_by": [],
       "closed": 396,
       "closed_in_file": 79,
-      "dispatchable": 5,
+      "dispatchable": 6,
       "domain": "routing-and-optimization",
       "effective_readiness": "operator_gated",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 5,
         "inference_gated": 0,
-        "operator_gated": 1
+        "operator_gated": 2
       },
       "guarded": 1,
       "handoff": "engineering-hygiene-backlog.md",
@@ -4749,7 +4749,7 @@
         "followup_7d": 2,
         "intake_48h": 0,
         "intake_7d": 3,
-        "open_followup_backed": 6,
+        "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -4877,7 +4877,7 @@
       },
       "last_advanced": "2026-12-26",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 6,
+      "open": 7,
       "priority": 0.8929,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep refactor-b2-producer-e-q2-20261027: harness fix",
