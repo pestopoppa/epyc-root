@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T15:07:18Z",
-  "head_sha": "2d80e506f2af3baee099acd61b86802bbe235285",
+  "generated_at": "2026-12-29T15:26:30Z",
+  "head_sha": "3e7359c3b6b490e1027f1110427f57c3fb8f1bdc",
   "inflow_summary": {
-    "churn_48h": 201,
-    "churn_7d": 570,
+    "churn_48h": 202,
+    "churn_7d": 571,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 175,
+      "ticked": 176,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 458,
+      "ticked": 459,
       "transferred_folded": 0
     },
-    "closed_48h": 175,
-    "closed_7d": 458,
+    "closed_48h": 176,
+    "closed_7d": 459,
     "followup_48h": 9,
     "followup_7d": 98,
     "intake_48h": 44,
@@ -227,44 +227,53 @@
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 200,
-      "closed_in_file": 66,
-      "dispatchable": 3,
+      "closed": 201,
+      "closed_in_file": 67,
+      "dispatchable": 2,
       "domain": "research-evaluation",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 34,
+        "churn_48h": 6,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 23,
+        "closed_48h": 6,
+        "closed_7d": 24,
         "followup_48h": 1,
         "followup_7d": 8,
         "intake_48h": 0,
         "intake_7d": 7,
-        "open_followup_backed": 1,
+        "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "3e7359c3b6b490e1027f1110427f57c3fb8f1bdc",
+            "text": "[inference] MD-9 A/B test sentinel suite with deep_research_mode 0/1 (>=+5pp gate, INFERENCE-GAT\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -326,15 +335,6 @@
             "kind": "removed_declined",
             "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
             "text": "Scope decision (operator) [operator-decision]: is video generation a product need at all? If not\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "MODEL-DORY2-4B-LOOPED-EVAL-1",
-            "kind": "ticked",
-            "sha": "9933e6f40d5478f099983e8a2cd9c980dc06fc62",
-            "text": "[inference] Port and build upstream llama.cpp PR #32765 (rectangular GDN states [S_k, S_v, H_v, \u2026",
             "window_48h": false
           }
         ],
@@ -449,7 +449,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 3,
+      "open": 2,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -2758,7 +2758,7 @@
             "dest": null,
             "id": "QUANT-SHELF-INT8-AND-ONECOMP-QEP-SCREEN-1",
             "kind": "ticked",
-            "sha": "2d80e506f2af3baee099acd61b86802bbe235285",
+            "sha": "4ceedbc1c58537d8234d006fad0430bdce3424cd",
             "text": "[non-inference] Offline CPU-only low-bit screens (`Cool-48T Nodes 2+3`, zero GPU): (a) derive an\u2026",
             "window_48h": true
           },

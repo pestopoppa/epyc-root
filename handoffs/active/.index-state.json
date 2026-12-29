@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-28",
-      "open": 26
+      "open": 25
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -3267,33 +3267,42 @@
     "model-evaluation-queue.md": {
       "archived_closed": 134,
       "blocked": 0,
-      "closed": 200,
-      "closed_in_file": 66,
+      "closed": 201,
+      "closed_in_file": 67,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 34,
+        "churn_48h": 6,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 23,
+        "closed_48h": 6,
+        "closed_7d": 24,
         "followup_48h": 1,
         "followup_7d": 8,
         "intake_48h": 0,
         "intake_7d": 7,
-        "open_followup_backed": 1,
+        "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "3e7359c3b6b490e1027f1110427f57c3fb8f1bdc",
+            "text": "[inference] MD-9 A/B test sentinel suite with deep_research_mode 0/1 (>=+5pp gate, INFERENCE-GAT\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -3355,15 +3364,6 @@
             "kind": "removed_declined",
             "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
             "text": "Scope decision (operator) [operator-decision]: is video generation a product need at all? If not\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "MODEL-DORY2-4B-LOOPED-EVAL-1",
-            "kind": "ticked",
-            "sha": "9933e6f40d5478f099983e8a2cd9c980dc06fc62",
-            "text": "[inference] Port and build upstream llama.cpp PR #32765 (rectangular GDN states [S_k, S_v, H_v, \u2026",
             "window_48h": false
           }
         ],
@@ -3477,7 +3477,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 3,
+      "open": 2,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3700,7 +3700,7 @@
             "dest": null,
             "id": "QUANT-SHELF-INT8-AND-ONECOMP-QEP-SCREEN-1",
             "kind": "ticked",
-            "sha": "2d80e506f2af3baee099acd61b86802bbe235285",
+            "sha": "4ceedbc1c58537d8234d006fad0430bdce3424cd",
             "text": "[non-inference] Offline CPU-only low-bit screens (`Cool-48T Nodes 2+3`, zero GPU): (a) derive an\u2026",
             "window_48h": true
           },
