@@ -466,22 +466,22 @@
       "closed_in_file": 78,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 37,
+        "churn_48h": 11,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 26,
+          "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 26,
+        "closed_48h": 10,
+        "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -489,6 +489,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "AP-RSI-TRINITY-MSGBOARD-AND-OVERLAP-AUDIT-1",
+            "kind": "ticked",
+            "sha": "97861074e76b4fcb7c103128f23467f13afe5aac",
+            "text": "[non-inference] Consolidate 4 bounded pure-CPU orchestrator primitives in `epyc-orchestrator@ecc\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -550,15 +559,6 @@
             "kind": "ticked",
             "sha": "d116b5b82c3fd0215f9093358887a2936734ae0f",
             "text": "[non-inference] Behind default-OFF feature flags in `epyc-orchestrator@4c572018b` `scripts/autop\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d1f2c8e30959419eda7f470bcc2e00ca3bcac8af",
-            "text": "DCP-6-AP \u2014 deploy attestation + inference gate: [inference] launch-code provenance is satisfied \u2026",
             "window_48h": true
           }
         ],
@@ -655,7 +655,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "open": 24,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -2589,7 +2589,7 @@
         "evidence": null
       },
       "refused": {
-        "616": "dep"
+        "617": "dep"
       },
       "row_id": "INF-65",
       "state": "active",
@@ -3127,22 +3127,22 @@
       "closed_in_file": 52,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 25,
+        "churn_48h": 14,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 21,
+        "closed_48h": 12,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -3150,6 +3150,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "MEM-PROVGAUGE-LIFT-AND-GRADER-AUDIT-1",
+            "kind": "ticked",
+            "sha": "97861074e76b4fcb7c103128f23467f13afe5aac",
+            "text": "[non-inference] Upgrade `epyc-orchestrator@ecc70ee5e` `memdelta_controlled_matrix.py` with `Prov\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -3211,15 +3220,6 @@
             "kind": "removed_declined",
             "sha": "66a2e0799567f9a7807cc337b8ae86a0b025eb86",
             "text": "[non-inference] Grounded in `epyc-orchestrator@4c572018b` `supersedes` lineage (`src/trace/{stor\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4fa3e3a179ce9d24ba2b28407b25e6e602706eeb",
-            "text": "D-f1 \u2014 Verify the lease under the live 6-worker API [inference] once the API is back up (relaunc\u2026",
             "window_48h": true
           }
         ],
