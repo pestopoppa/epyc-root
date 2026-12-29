@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T11:22:24Z",
-  "head_sha": "a947ae78cdb5b4002f265dd4d14b00a38a44f987",
+  "generated_at": "2026-12-29T11:38:15Z",
+  "head_sha": "1491a3c9f348be38bb9e3d378b6149293b5745e7",
   "inflow_summary": {
-    "churn_48h": 199,
+    "churn_48h": 198,
     "churn_7d": 567,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 172,
+      "ticked": 171,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,12 +211,12 @@
       "ticked": 454,
       "transferred_folded": 0
     },
-    "closed_48h": 172,
+    "closed_48h": 171,
     "closed_7d": 454,
     "followup_48h": 6,
     "followup_7d": 94,
     "intake_48h": 44,
-    "intake_7d": 170,
+    "intake_7d": 157,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -261,7 +261,7 @@
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
-        "intake_7d": 8,
+        "intake_7d": 7,
         "open_followup_backed": 1,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -507,7 +507,7 @@
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -640,19 +640,6 @@
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-22",
-            "id": "EVAL-OSW2-AUTOBENCH-MUTANT-GATES-1",
-            "intakes": [
-              "intake-4456",
-              "intake-4455",
-              "intake-4453"
-            ],
-            "title": "[non-inference] Land four zero-inference verifier-soundness gates in epyc-orchestrator (intake-4\u2026",
-            "ts": "2026-12-22T11:26:34+00:00",
-            "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": false
           }
         ]
       },
@@ -716,7 +703,7 @@
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
-        "intake_7d": 11,
+        "intake_7d": 10,
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -924,7 +911,7 @@
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
-        "intake_7d": 5,
+        "intake_7d": 4,
         "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -1058,18 +1045,6 @@
             "title": "[non-inference] Add a contamination-audit extension for frozen benchmark manifests recording sco\u2026",
             "ts": "2026-12-23T10:01:31+00:00",
             "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-22",
-            "id": "EVAL-SERVELEARNBENCH-PILOT-1",
-            "intakes": [
-              "intake-4457",
-              "intake-4454"
-            ],
-            "title": "[inference] Adopt Apache-2.0 Infini-AI-Lab/ServeLearnBench@57aa919 (intake-4454, intake-4457) vi\u2026",
-            "ts": "2026-12-22T11:26:34+00:00",
-            "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
             "window_48h": false
           }
         ]
@@ -1413,7 +1388,7 @@
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -2774,7 +2749,7 @@
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 1,
-        "intake_7d": 10,
+        "intake_7d": 9,
         "open_followup_backed": 1,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -3457,7 +3432,7 @@
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 6,
-        "intake_7d": 26,
+        "intake_7d": 24,
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -4177,7 +4152,7 @@
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 2,
-        "intake_7d": 4,
+        "intake_7d": 2,
         "open_followup_backed": 16,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -4315,24 +4290,6 @@
             "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-22",
-            "id": "ESC-UNIFIED-CONTROL-EVAL-1",
-            "intakes": [],
-            "title": "[non-inference] Build the unified 5-arm fleet escalation/delegation benchmark harness and strict\u2026",
-            "ts": "2026-12-22T11:26:34+00:00",
-            "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-22",
-            "id": "ESC-QSA-VERBATIM-SLICE-SCREEN-1",
-            "intakes": [],
-            "title": "[non-inference] Run Path 2 Stage A zero-GPU offline screen of QSA-guided verbatim context slicin\u2026",
-            "ts": "2026-12-22T11:26:34+00:00",
-            "via": "research(intake): Stage 4 Dec 22 (intake-4432..4457) + 4",
-            "window_48h": false
           }
         ]
       },
@@ -4396,7 +4353,7 @@
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 5,
-        "intake_7d": 11,
+        "intake_7d": 10,
         "open_followup_backed": 15,
         "open_intake_backed": 9,
         "recent_churns": [
@@ -5462,19 +5419,19 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 0,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
       "closed": 420,
       "closed_in_file": 140,
-      "dispatchable": 42,
+      "dispatchable": 45,
       "domain": "user-facing-harness",
-      "effective_readiness": "inference_only",
+      "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 0,
-        "dep_blocked": 6,
+        "actionable": 1,
+        "dep_blocked": 8,
         "inference_gated": 21,
         "operator_gated": 16
       },
@@ -5482,12 +5439,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 19,
+        "churn_48h": 18,
         "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 16,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -5496,13 +5453,13 @@
           "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
+        "closed_48h": 15,
         "closed_7d": 38,
         "followup_48h": 1,
         "followup_7d": 7,
         "intake_48h": 2,
-        "intake_7d": 15,
-        "open_followup_backed": 33,
+        "intake_7d": 13,
+        "open_followup_backed": 36,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -5688,7 +5645,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 43,
+      "open": 46,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
