@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T15:47:49Z",
-  "head_sha": "3dd7f41e820be32217a7a4032f96ac90a85c27aa",
+  "generated_at": "2026-12-29T16:01:56Z",
+  "head_sha": "c8075812603a5a784d578f6e8ca2b54c4ba1eec2",
   "inflow_summary": {
-    "churn_48h": 203,
-    "churn_7d": 573,
+    "churn_48h": 204,
+    "churn_7d": 574,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 177,
+      "ticked": 178,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 461,
+      "ticked": 462,
       "transferred_folded": 0
     },
-    "closed_48h": 177,
-    "closed_7d": 461,
+    "closed_48h": 178,
+    "closed_7d": 462,
     "followup_48h": 9,
     "followup_7d": 98,
     "intake_48h": 44,
@@ -1627,7 +1627,7 @@
             "dest": null,
             "id": "KVC-HAPC-AND-HLA-WINDOW-REPLAY-1",
             "kind": "ticked",
-            "sha": "3dd7f41e820be32217a7a4032f96ac90a85c27aa",
+            "sha": "47da9a6bb9d27260518ca28e9a3123686f41a82d",
             "text": "[non-inference] Grounded on live `v14.2.1@afb3717a1` (where `KVC-GATESIGHT-HIPGRAPH-SAFE-CAPTURE\u2026",
             "window_48h": true
           },
@@ -2484,18 +2484,18 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "actionable_open": 1,
-      "age_days": 1,
+      "actionable_open": 0,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 188,
-      "closed_in_file": 67,
-      "dispatchable": 7,
+      "closed": 189,
+      "closed_in_file": 68,
+      "dispatchable": 6,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 1,
         "operator_gated": 1
@@ -2504,29 +2504,38 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 22,
-        "churn_7d": 41,
+        "churn_48h": 23,
+        "churn_7d": 42,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 35,
+          "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 20,
-        "closed_7d": 35,
+        "closed_48h": 21,
+        "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 3,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "VLM-SPATIAL-PHOTON-PATCH-GROUPING-1",
+            "kind": "ticked",
+            "sha": "c8075812603a5a784d578f6e8ca2b54c4ba1eec2",
+            "text": "[non-inference] Prototype training-free Spatial PHOTON 2D near/far/relevance patch grouping (`in\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2588,15 +2597,6 @@
             "kind": "ticked",
             "sha": "f63a965d2e43018bc4b75aa563aa8644f69a464e",
             "text": "CS-4 \u2014 build the voice evaluation corpus [non-inference] under Annex S corpus rules: PCM-SHA-256\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "c608b5231e07adb4c948aabbd8da0e6e0001d4c2",
-            "text": "SP2-FOLLOW-1 - threadpool follow-ons. [inference] (1) whisper's own per-token / mel-front-end st\u2026",
             "window_48h": true
           }
         ],
@@ -2689,9 +2689,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 9,
+      "open": 8,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",

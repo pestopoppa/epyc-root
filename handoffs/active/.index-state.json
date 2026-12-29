@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 42
+      "open": 41
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2890,7 +2890,7 @@
             "dest": null,
             "id": "KVC-HAPC-AND-HLA-WINDOW-REPLAY-1",
             "kind": "ticked",
-            "sha": "3dd7f41e820be32217a7a4032f96ac90a85c27aa",
+            "sha": "47da9a6bb9d27260518ca28e9a3123686f41a82d",
             "text": "[non-inference] Grounded on live `v14.2.1@afb3717a1` (where `KVC-GATESIGHT-HIPGRAPH-SAFE-CAPTURE\u2026",
             "window_48h": true
           },
@@ -4430,33 +4430,42 @@
     "speech-and-multimodal.md": {
       "archived_closed": 121,
       "blocked": 2,
-      "closed": 188,
-      "closed_in_file": 67,
+      "closed": 189,
+      "closed_in_file": 68,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 22,
-        "churn_7d": 41,
+        "churn_48h": 23,
+        "churn_7d": 42,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 35,
+          "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 20,
-        "closed_7d": 35,
+        "closed_48h": 21,
+        "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 3,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "VLM-SPATIAL-PHOTON-PATCH-GROUPING-1",
+            "kind": "ticked",
+            "sha": "c8075812603a5a784d578f6e8ca2b54c4ba1eec2",
+            "text": "[non-inference] Prototype training-free Spatial PHOTON 2D near/far/relevance patch grouping (`in\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4518,15 +4527,6 @@
             "kind": "ticked",
             "sha": "f63a965d2e43018bc4b75aa563aa8644f69a464e",
             "text": "CS-4 \u2014 build the voice evaluation corpus [non-inference] under Annex S corpus rules: PCM-SHA-256\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "c608b5231e07adb4c948aabbd8da0e6e0001d4c2",
-            "text": "SP2-FOLLOW-1 - threadpool follow-ons. [inference] (1) whisper's own per-token / mel-front-end st\u2026",
             "window_48h": true
           }
         ],
@@ -4619,8 +4619,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
-      "open": 7,
+      "last_advanced": "2026-12-29",
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
