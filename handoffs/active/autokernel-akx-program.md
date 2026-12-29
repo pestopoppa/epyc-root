@@ -648,3 +648,10 @@
       · done when: offline synthetic fixtures (finite/poison/tail/integer fails, drifting baseline, malformed JSON, planted contraction-order canary) pass `pytest` and prove fast-but-unverified salvage candidates never auto-promote.
       · gate: none        · inputs: `research/deep-dives/intake-20261229-dec29/k0_xray_shelf.md` `research/deep-dives/intake-20261229-dec29/k0_tundra_v020.md` `research/deep-dives/intake-20261229-dec29/k0_colabfold_mobius.md` `research/deep-dives/intake-20261229-dec29/k1_xray_shelf_internals.md` `research/deep-dives/intake-20261229-dec29/k1_tundra_llmasm_mitnc.md`
       · tier: sonnet
+
+### Research intake 2026-12-29 Architecture Review (`intake-20261229-arch-review`)
+
+- [ ] **AKX-ASSAY-HIP-REPLAY-AND-TAX-OBJECTIVE-1** [inference] Extend retained `G2/G3` & `gap_budget` harness (`intake-5055`) on an experimental branch with (a) cold/warm HIP graph replay over rewritten fixed buffers (aliasing/offset/non-contiguous tensor views, caller-input preservation, fresh-process `rocm-smi`/HIP driver VRAM delta) and (b) production-shape integration-tax weighting (null-site opportunity, baseline-wrapper tax, union-time intervals, dependency-keyed harness-to-engine transfer) — done when: known-good and poisoned replay/alias fixtures separate cleanly on MI210 `gfx90a` and `gap_budget` emits integration-tax-weighted reachable gain on frozen shapes with sealed `v14.2.3` untouched.
+      · done when: known-good and poisoned replay/alias fixtures separate cleanly on MI210 `gfx90a` and `gap_budget` emits integration-tax-weighted reachable gain on frozen shapes with sealed `v14.2.3` untouched.
+      · gate: none        · inputs: `research/deep-dives/intake-20261229-arch-review/w0_assay_arc.md`
+      · tier: opus

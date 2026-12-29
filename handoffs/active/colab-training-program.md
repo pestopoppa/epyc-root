@@ -442,3 +442,7 @@ Deferred jobs waiting on post-lineup-swap fresh `<think>`/tool/code traces or po
 ### Research intake 2026-12-29 (`intake-20261229-dec29`) — Monitors
 
 - **M1 (monitor, no box):** Monitor only at 0.00 CU: unlock DSpine2/H-Spec (<=4 G4-h) only on P9 cliff/KV trigger, RSI-Galaxy SFT (<=3-4 G4-h) only after P12 local traces pass holdout, s3 (<=2 G4-h) only on permissive code release, and keep Skill2Env/27B PHOTON/own-harness RL on operator hold. *Monitor-only (0.00 CU); triggers: P9 >=25% cliff / >=1.10x KV ratio, P12 trace pass, permissive s3 code release, explicit operator un-hold.* (Closed as durable monitor M1.. Ref: `research/deep-dives/intake-20261229-dec29/stage3-plan.md`.)
+
+### Research intake 2026-12-29 Architecture Review (`intake-20261229-arch-review`)
+
+- **M1 (monitor, no box):** Hold all 3 Colab training items (ARC-LOCAL-MULTIHEAD-COLAB-1, COLAB-INFRAMIND-EXECUTOR-OFFLINE-1, COLAB-DMLORA-V7-BRANCHED-LINEAGE-1) as durable monitor prose at 0.00 CU. *Unfreeze ONLY when (a) P2 + DM-REPLAY-GAP-BRANCHING-EVAL-1 certify branched lineage & OPE scope, (b) P10 native parity + shadow replay show ARC 4-leg heads clear >= +2 pp or >= 15% token-cost error reduction over MOBIUS-1 Flash, and (c) P4 confirms per-call adaptation beats HW-Router static-latency prior by >= +1 pp.* (Closed as trigger-gated monitor M1 (0.00 CU).. Ref: `research/deep-dives/intake-20261229-arch-review/stage3-plan.md`.)

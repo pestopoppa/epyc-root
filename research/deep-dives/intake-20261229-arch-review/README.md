@@ -1,0 +1,18 @@
+# Research Intake Run — 2026-12-29 Architecture Review (`intake-20261229-arch-review`)
+
+- **Approved at:** `2026-12-29T22:52:51Z` · **Entries:** `21` fresh deep-dived, 100% verbatim-anchored (`intake-5052`..`5063`, `5065`..`5073` across Waves `k=0..1`; unanchored PDF `5064` omitted per `K2`; `intake-1797` HW-Router & `intake-2229` skill ASSAY cross-checked in `K1` without re-ingestion)
+- **Stage-2 quality gate (`stage2-quality/v1`):** `PASS` (`exit 0`, `0` findings, `0` waivers, `file_sha256: 792ef1ea583dedab69fb0ad4f21f7b2b1c44267077df960b829b458c315b4e83`)
+- **SC76 second-reader entailment audit:** `PASS` (`exit 0`, `8` Codex `gpt-6.2-sol medium` shards, `200/200`, `163` entailed, `37` partial_ok, `0` not_entailed, `sc76_audit_sha256: d7ece01470c76d6e128aeb2c5f9eb5a170d69cdee38861dd6d968719d1e18026`)
+- **Stage-3 plan (`plan_sha256: d0e211022cafed54ccc8c3d703586a2c32344e8c7b6d862a7dd9d876b1796da0`):** [`stage3-plan.md`](stage3-plan.md) (`10` immediate packets `P1`–`P10`, `14` tasks [`10` pure-CPU `[non-inference]` + `4` bounded local `[inference]`, `0.00 CU` Colab held in `M1`], `M1`–`M5`, `K1`–`K2`, `D1`–`D2`)
+
+## Archived Deep-Dive Reports (`10` Workers)
+- [`w0_assay_arc.md`](w0_assay_arc.md)
+- [`w0_boute_cascade.md`](w0_boute_cascade.md)
+- [`w0_cognify.md`](w0_cognify.md)
+- [`w0_inframind_dyserve.md`](w0_inframind_dyserve.md)
+- [`w0_replay_gap.md`](w0_replay_gap.md)
+- [`w1_cascade_replay.md`](w1_cascade_replay.md)
+- [`w1_kairos_r2router.md`](w1_kairos_r2router.md)
+- [`w1_rayline_cli_arc.md`](w1_rayline_cli_arc.md)
+- [`w1_rayline_sr_vllm.md`](w1_rayline_sr_vllm.md)
+- [`w1_sherlock_aragog.md`](w1_sherlock_aragog.md)

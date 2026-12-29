@@ -142,3 +142,7 @@ ARCHSWAP role-swap package (workspace-8d) was signed 2026-09-28 (receipt `RATIFY
 ### Dec 16, 2026 Morning Brief — Unverified Lead (`intake-4135`, zero checkboxes)
 
 - `M3` (`intake-4135`, `stage1-unverified` inline `@superalesha` bare-metal UEFI swarm showcase): retain signed-diagnostics / hot-swap candidate-bank pattern as an unverified lead only until primary recording, commit, and failing/passing vectors exist.
+
+### Research intake 2026-12-29 Architecture Review (`intake-20261229-arch-review`)
+
+- **M5 (monitor, no box):** Cross-link P1 & P2 receipts directly into S0's existing boxes when post-soak live windows open. *Trigger: P1/P2 pure-CPU contracts land and S0 opens the post-soak v14.2.3 evaluation window.* (Closed as coordination monitor M5 (zero duplicate boxes).. Ref: `research/deep-dives/intake-20261229-arch-review/stage3-plan.md`.)

@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 39
+      "open": 41
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-28",
-      "open": 25
+      "open": 26
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 97
+      "open": 108
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -241,7 +241,7 @@
         "intake_48h": 1,
         "intake_7d": 9,
         "open_followup_backed": 2,
-        "open_intake_backed": 0,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -384,7 +384,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 2,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -393,7 +393,7 @@
       },
       "row_id": "INF-82",
       "state": "active",
-      "total": 237
+      "total": 238
     },
     "autokernel-loop.md": {
       "archived_closed": 1269,
@@ -487,7 +487,7 @@
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 17,
-        "open_intake_backed": 7,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -656,7 +656,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 24,
+      "open": 26,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -665,7 +665,7 @@
       },
       "row_id": "RTG-02",
       "state": "active",
-      "total": 416
+      "total": 418
     },
     "benchmark-suites.md": {
       "archived_closed": 75,
@@ -2371,7 +2371,7 @@
         "intake_48h": 5,
         "intake_7d": 11,
         "open_followup_backed": 2,
-        "open_intake_backed": 0,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -2555,7 +2555,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 2,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2564,7 +2564,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 421
+      "total": 422
     },
     "knowledge-pipelines.md": {
       "archived_closed": 149,
@@ -2684,7 +2684,7 @@
         "intake_48h": 3,
         "intake_7d": 6,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -2861,7 +2861,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 5,
+      "open": 6,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2870,7 +2870,7 @@
       },
       "row_id": "RTG-58",
       "state": "active",
-      "total": 595
+      "total": 596
     },
     "long-context-program.md": {
       "archived_closed": 138,
@@ -3309,7 +3309,7 @@
         "intake_48h": 0,
         "intake_7d": 7,
         "open_followup_backed": 0,
-        "open_intake_backed": 2,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -3494,7 +3494,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 2,
+      "open": 3,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3503,7 +3503,7 @@
       },
       "row_id": "EVL-02",
       "state": "active",
-      "total": 203
+      "total": 204
     },
     "numa-placement-and-contention.md": {
       "archived_closed": 248,
@@ -4024,29 +4024,38 @@
       "closed_in_file": 75,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 18,
-        "churn_7d": 42,
+        "churn_48h": 19,
+        "churn_7d": 43,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 39,
+          "ticked": 40,
           "transferred_folded": 0
         },
-        "closed_48h": 17,
-        "closed_7d": 39,
+        "closed_48h": 18,
+        "closed_7d": 40,
         "followup_48h": 7,
         "followup_7d": 13,
         "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 18,
-        "open_intake_backed": 8,
+        "open_intake_backed": 16,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "MOBIUS-FLASH-LLAMACPP-PROMOTE-1",
+            "kind": "ticked",
+            "sha": "7e43324f96b2d5aed1ffcf6c6fd1fda5e26cadb7",
+            "text": "[non-inference] Promote verified native llama.cpp LLM_ARCH_MOBIUS_FLASH C++/HIP patch (EIR@6005f\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -4108,15 +4117,6 @@
             "kind": "ticked",
             "sha": "2c6f1c2f85b09b9ba77ee4be22cf4f9837a376d7",
             "text": "TD-29.M4 \u2014 Confirm prompt-prefix cache reuse between the tool call and the typed call. [inferenc\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "9ffba65f5ebfec12ca30b0ed5a0cbd6ef2261a4c",
-            "text": "TD-1d.3 \u2014 Build and compare checkpoint-safe isolated question branches over one shared state pre\u2026",
             "window_48h": true
           }
         ],
@@ -4227,7 +4227,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 26,
+      "open": 34,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4236,7 +4236,7 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 286
+      "total": 294
     },
     "speculative-decoding.md": {
       "archived_closed": 336,

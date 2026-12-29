@@ -913,3 +913,15 @@ Historical notes for AP-55-ARM:
       · done when: crash-restart/idempotency/routing unit tests pass `pytest` + `ruff` and offline trace audit emits overlap + cache-denominator receipts.
       · gate: none        · inputs: `research/deep-dives/intake-20261229-dec29/k0_bench_rsi_trinity.md` `research/deep-dives/intake-20261229-dec29/k0_msgboard_vectraflow.md` `research/deep-dives/intake-20261229-dec29/k0_dspine2_s3.md` `research/deep-dives/intake-20261229-dec29/k0_hessian_inline.md` `research/deep-dives/intake-20261229-dec29/k1_bench_trinity_occ.md`
       · tier: sonnet
+
+### Research intake 2026-12-29 Architecture Review (`intake-20261229-arch-review`)
+
+- [ ] **EV-TRAJECTORY-REPLAY-VALIDITY-1** [non-inference] Harden `src/autopilot_core/selective_replay.py` (`plan_selective_replay` & `merge_selective_replay_results`, `intake-5056`, `5057`) to record and check descendant/tool-role trace sets, fork-state hashes, and message-prefix hashes alongside top-level `route` so multi-step REPL/tool mutations cannot silently reuse diverged trajectories — done when: synthetic multi-step post-fork divergence fixtures fail closed to full eval while genuinely untouched single-role screening preserves savings under targeted pytest + ruff.
+      · done when: synthetic multi-step post-fork divergence fixtures fail closed to full eval while genuinely untouched single-role screening preserves savings under targeted pytest + ruff.
+      · gate: none        · inputs: `research/deep-dives/intake-20261229-arch-review/w0_replay_gap.md`
+      · tier: sonnet
+- [ ] **AP-BOUTE-COGNIFY-SEARCH-EFFICIENCY-1** [non-inference] Add three default-off search-efficiency primitives (`intake-5053` BOute, `intake-5060`/`5061` Cognify Apache-2.0) to AutoPilot (`scripts/autopilot/species/{numeric_swarm.py,prompt_forge.py,gepa_optimizer.py}`): (1) per-role load-fraction CDF threshold reparameterization + `log(latency)`/`logit(quality)` outcome transforms, (2) Cognify `AdaSeek` single-role sensitivity pre-screen (freeze other roles at incumbent/cheapest, sweep `ParamSpec` extremes on T0, prune bottom sensitivity spread before Optuna/NSGA-II), and (3) in-chunk successive halving (`eta in {2,3}`) + convergence early-stop inside `prompt_forge`/GEPA candidate batches — done when: deterministic replay & unit tests verify CDF round-trip, sensitivity ranking, halving budget reduction, and unchanged default-off behavior under pytest + ruff.
+      · done when: deterministic replay & unit tests verify CDF round-trip, sensitivity ranking, halving budget reduction, and unchanged default-off behavior under pytest + ruff.
+      · gate: none        · inputs: `research/deep-dives/intake-20261229-arch-review/w0_boute_cascade.md` `research/deep-dives/intake-20261229-arch-review/w0_cognify.md`
+      · tier: sonnet
+- **M4 (monitor, no box):** Retain as durable monitor prose under autopilot-program.md. *Trigger: AutoPilot adopts explicit nested structural -> numeric -> prompt joint rounds across >= 3 simultaneous species.* (Closed as monitor M4.. Ref: `research/deep-dives/intake-20261229-arch-review/stage3-plan.md`.)
