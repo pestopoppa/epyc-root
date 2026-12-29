@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T15:39:01Z",
-  "head_sha": "41335bcdc3bfa98718c51fce67fe62547fdc187a",
+  "generated_at": "2026-12-29T15:42:31Z",
+  "head_sha": "8d9d66f5a2b2517479a09f6f5c511644122d5c00",
   "inflow_summary": {
     "churn_48h": 202,
     "churn_7d": 572,
@@ -5229,7 +5229,7 @@
             "dest": null,
             "id": "KV-BLOOD-SHARED-PREFIX-AND-HYBRID-CKPT-SPEC-1",
             "kind": "ticked",
-            "sha": "41335bcdc3bfa98718c51fce67fe62547fdc187a",
+            "sha": "911487af959a1587c6231bb7b4ece9d05c944a51",
             "text": "[non-inference] **STRICT `MITNC-1.0` CLEAN-ROOM FIREWALL (`D1`, ZERO `alesha-pro/llm.asm` code/a\u2026",
             "window_48h": true
           },
