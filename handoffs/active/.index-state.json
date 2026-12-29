@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 49
+      "open": 48
     }
   },
   "duplicates": {},
@@ -675,7 +675,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
-        "churn_7d": 20,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -685,11 +685,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 10,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
@@ -968,7 +968,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 29,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -978,11 +978,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 27,
+          "ticked": 26,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 27,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 6,
@@ -1162,7 +1162,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
-        "churn_7d": 19,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -1172,11 +1172,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 12,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 2,
@@ -2103,12 +2103,12 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 420,
-      "closed_in_file": 140,
+      "closed": 421,
+      "closed_in_file": 141,
       "guarded": 0,
       "inflow": {
         "churn_48h": 18,
-        "churn_7d": 44,
+        "churn_7d": 42,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -2118,16 +2118,16 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 38,
+          "ticked": 36,
           "transferred_folded": 0
         },
         "closed_48h": 15,
-        "closed_7d": 38,
-        "followup_48h": 1,
-        "followup_7d": 7,
+        "closed_7d": 36,
+        "followup_48h": 4,
+        "followup_7d": 10,
         "intake_48h": 2,
         "intake_7d": 13,
-        "open_followup_backed": 36,
+        "open_followup_backed": 35,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -2205,6 +2205,33 @@
         ],
         "recent_followups": [
           {
+            "date": "2026-12-29",
+            "id": "UFH-ANDROID-CUA-SENSE-1",
+            "intakes": [],
+            "title": "[non-inference] Phase 1 (Read-Only Sense & Ghost-Highlight Dry-Run, zero live gestures): extend \u2026",
+            "ts": "2026-12-29T11:38:25+00:00",
+            "via": "handoffs(ufh): register 3-phase Android Phone UI Control",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "id": "UFH-ANDROID-CUA-EXEC-1",
+            "intakes": [],
+            "title": "[non-inference] Phase 2 (Guarded Execution + Staged Confirmation + Opt-In Visual Fallback): exte\u2026",
+            "ts": "2026-12-29T11:38:25+00:00",
+            "via": "handoffs(ufh): register 3-phase Android Phone UI Control",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "id": "UFH-ANDROID-CUA-DUPLEX-1",
+            "intakes": [],
+            "title": "[non-inference] Phase 3 (Continuous Hands-Free Skydive Duplex Loop): connect `clients/android/uf\u2026",
+            "ts": "2026-12-29T11:38:25+00:00",
+            "via": "handoffs(ufh): register 3-phase Android Phone UI Control",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-28",
             "id": null,
             "intakes": [],
@@ -2220,33 +2247,6 @@
             "title": "[inference] Forward-port the isolated gen-checkpoint candidate at `28b4bb2f4` and compare agains\u2026",
             "ts": "2026-12-25T22:08:20+00:00",
             "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-THINKINGLESS-Q4KM-8070-SMOKE",
-            "intakes": [],
-            "title": "[inference] After v14 cutover, smoke-test Thinkingless LoRA on `:8070` with `Qwen4-35B-A3B-Q4_K_\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "UFH-ANDROID-INTRANET-APK-1",
-            "intakes": [],
-            "title": "[non-inference] Build a minimal, sideloadable Android APK for Daniele's phone over the local int\u2026",
-            "ts": "2026-12-25T12:33:23+00:00",
-            "via": "docs+handoffs(s5): add UFH-ANDROID-INTRANET-APK-1, AK-IS",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[operator-decision] HS-19 \u2014 prepare the harness\u2194orchestrator INTERFACE discussion for the operat\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
             "window_48h": false
           }
         ],
@@ -2312,7 +2312,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 45,
+      "open": 44,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3085,7 +3085,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 14,
-        "churn_7d": 26,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -3094,7 +3094,7 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 4,
+          "removed_declined": 3,
           "ticked": 22,
           "transferred_folded": 0
         },
