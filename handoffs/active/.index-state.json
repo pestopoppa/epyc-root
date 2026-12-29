@@ -3299,7 +3299,7 @@
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "3e7359c3b6b490e1027f1110427f57c3fb8f1bdc",
+            "sha": "87ac720093f55d630e312a00721fc1412d27339e",
             "text": "[inference] MD-9 A/B test sentinel suite with deep_research_mode 0/1 (>=+5pp gate, INFERENCE-GAT\u2026",
             "window_48h": true
           },
