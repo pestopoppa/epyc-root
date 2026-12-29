@@ -58,6 +58,9 @@ esac
 """
     )
     cmake.chmod(0o755)
+    llg_src = tmp_path / "llguidance-fixture/src"
+    llg_src.mkdir(parents=True)
+    (llg_src / "Cargo.toml").write_text("[package]\nname = 'llguidance'\n")
     calls = tmp_path / "calls"
     env = os.environ.copy()
     env.pop("PREV_CHAMPION_UI_DIST", None)
@@ -66,6 +69,7 @@ esac
         FOLD_BUILD_DIR=str(out),
         FOLD_BUILD_CPUS="24-27",
         FOLD_JOBS="2",
+        FOLD_LLGUIDANCE_DIR=str(llg_src),
         FOLD_TEST_CALLS=str(calls),
         PATH=f"{stub_bin}:{env['PATH']}",
     )
@@ -169,7 +173,9 @@ def test_dry_run_flags(fold, target):
     assert "-DCMAKE_BUILD_RPATH_USE_ORIGIN=ON" in configure
     assert "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON" in configure
     assert "-DLLAMA_BUILD_TESTS=OFF" in configure
-    assert "-DLLAMA_BUILD_EXAMPLES=OFF" in configure
+    assert "-DLLAMA_BUILD_EXAMPLES=ON" in configure
+    assert "-DLLAMA_LLGUIDANCE=ON" in configure
+    assert f"-DLLAMA_LLGUIDANCE_SOURCE_DIR={env['FOLD_LLGUIDANCE_DIR']}" in configure
     assert ("-DGGML_IQK_FLASH_ATTENTION=ON" in configure) == (target == "cpu")
     assert shlex.split(actions[2])[-4:] == ["cmake", "--build", str(out), "-j2"]
     assert not calls.exists()
@@ -217,5 +223,35 @@ def test_dirty_worktree_fails_closed(fold):
 
     assert result.returncode != 0
     assert "dirty" in result.stderr
+    assert not calls.exists()
+    assert not out.exists()
+
+
+def test_llguidance_dir_cli_override_accepts_bundle_root(fold, tmp_path):
+    bundle = tmp_path / "custom-llg"
+    (bundle / "src").mkdir(parents=True)
+    (bundle / "src/Cargo.toml").write_text("[package]\nname = 'llguidance'\n")
+    lines = dry(fold, RECIPE, "--llguidance-dir", str(bundle), "cpu")
+    configure = shlex.split(lines[0])
+    assert "-DLLAMA_LLGUIDANCE=ON" in configure
+    assert f"-DLLAMA_LLGUIDANCE_SOURCE_DIR={bundle / 'src'}" in configure
+
+
+@pytest.mark.parametrize("args", [("cpu",), ("--dry-run", "gpu")])
+def test_missing_llguidance_fails_closed(fold, tmp_path, args):
+    _, out, calls, _ = fold
+    result = run_recipe(fold, "--llguidance-dir", str(tmp_path / "absent"), *args)
+    assert result.returncode != 0
+    assert "llguidance" in result.stderr
+    assert not calls.exists()
+    assert not out.exists()
+
+
+def test_missing_src_fails_closed(fold):
+    _, out, calls, env = fold
+    env.pop("FOLD_SRC")
+    result = run_recipe(fold, "--dry-run", "cpu")
+    assert result.returncode != 0
+    assert "missing --src" in result.stderr
     assert not calls.exists()
     assert not out.exists()

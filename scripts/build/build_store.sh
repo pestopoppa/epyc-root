@@ -7,7 +7,7 @@ fail() {
     exit 1
 }
 
-usage="usage: $0 [--dry-run] [--src DIR] [--build-dir|--out DIR] [--cpuset LIST] [--jobs N] [--prev-ui-dist DIR] gpu|cpu"
+usage="usage: $0 [--dry-run] --src DIR [--build-dir|--out DIR] [--cpuset LIST] [--jobs N] [--llguidance-dir DIR] [--prev-ui-dist DIR] gpu|cpu"
 dry_run=false
 target=
 # Env vars are defaults; CLI flags override. BUILD_STORE_* are legacy kernel_build aliases.
@@ -15,6 +15,7 @@ src_arg=${FOLD_SRC:-}
 out_arg=${FOLD_BUILD_DIR:-}
 cpus=${FOLD_BUILD_CPUS:-${BUILD_STORE_CPUSET:-0-95}}
 jobs=${FOLD_JOBS:-${BUILD_STORE_JOBS:-24}}
+llguidance_arg=${FOLD_LLGUIDANCE_DIR:-/mnt/raid0/llm/kernels/inputs/llguidance-v1.0.1-d795912/src}
 have_prev=false
 prev_arg=
 if [[ -v PREV_CHAMPION_UI_DIST ]]; then have_prev=true; prev_arg=$PREV_CHAMPION_UI_DIST; fi
@@ -26,6 +27,7 @@ while [[ $# -gt 0 ]]; do
         --build-dir|--out) need_val "$@"; out_arg=$2; shift 2 ;;
         --cpuset) need_val "$@"; cpus=$2; shift 2 ;;
         --jobs) need_val "$@"; jobs=$2; shift 2 ;;
+        --llguidance-dir) need_val "$@"; llguidance_arg=$2; shift 2 ;;
         --prev-ui-dist) need_val "$@"; have_prev=true; prev_arg=$2; shift 2 ;;
         gpu|cpu)
             [[ -z "$target" ]] || fail "specify a single target"
@@ -35,20 +37,47 @@ while [[ $# -gt 0 ]]; do
 done
 [[ -n "$target" ]] || fail "$usage"
 [[ "$jobs" =~ ^[1-9][0-9]*$ ]] || fail "--jobs must be a positive integer"
+[[ -n "$src_arg" ]] || fail "missing --src DIR (or FOLD_SRC); pass a clean llama.cpp worktree explicitly"
 
-SRC=$(realpath -e -- "${src_arg:-/mnt/raid0/llm/tmp/champion-fold-kvu19-20261004/src}")
+SRC=$(realpath -e -- "$src_arg")
 [[ "$(git -C "$SRC" rev-parse --show-toplevel)" == "$SRC" ]] || fail "$SRC is not a git worktree root"
 status=$(git -C "$SRC" status --porcelain --untracked-files=all)
 [[ -z "$status" ]] || fail "$SRC dirty"
 sha=$(git -C "$SRC" rev-parse HEAD)
 BUILD_OUT=${out_arg:-/mnt/raid0/llm/kernels/builds/$target-$(date -u +%Y%m%d)-${sha:0:9}}
 [[ ! -e "$BUILD_OUT" && ! -L "$BUILD_OUT" ]] || fail "$BUILD_OUT exists"
+
+# Fail-closed vendored llguidance resolution (required by verify_llama_cpp.sh check_llguidance_support).
+[[ -d "$llguidance_arg" ]] || fail "missing vendored llguidance dir: $llguidance_arg (pass --llguidance-dir DIR)"
+if [[ -f "$llguidance_arg/src/Cargo.toml" ]]; then
+    LLGUIDANCE_SRC=$(realpath -e -- "$llguidance_arg/src")
+elif [[ -f "$llguidance_arg/Cargo.toml" ]]; then
+    LLGUIDANCE_SRC=$(realpath -e -- "$llguidance_arg")
+else
+    fail "invalid vendored llguidance dir (Cargo.toml not found): $llguidance_arg (pass --llguidance-dir DIR)"
+fi
+llg_bundle_root=$(dirname "$LLGUIDANCE_SRC")
+llg_rust_bin=""
+for cand in "$llg_bundle_root"/rust-*/bin; do
+    if [[ -d "$cand" ]]; then
+        llg_rust_bin=$cand
+        break
+    fi
+done
+if [[ -n "$llg_rust_bin" ]]; then
+    export PATH="$llg_rust_bin:$PATH"
+fi
+export CARGO_HOME=""
+export CARGO_NET_OFFLINE=true
+
 run=(nice -n 19 ionice -c3 taskset -c "$cpus")
 
 export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-$(git -C "$SRC" log -1 --format=%ct)}
 prefix_flags="-ffile-prefix-map=${SRC}=. -fmacro-prefix-map=${SRC}=. -fdebug-prefix-map=${SRC}=."
 configure=("${run[@]}" cmake -S "$SRC" -B "$BUILD_OUT" -DCMAKE_BUILD_TYPE=Release
-    -DGGML_NATIVE=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF "-DCMAKE_C_FLAGS=$prefix_flags" "-DCMAKE_CXX_FLAGS=$prefix_flags"
+    -DGGML_NATIVE=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=ON
+    -DLLAMA_LLGUIDANCE=ON "-DLLAMA_LLGUIDANCE_SOURCE_DIR=$LLGUIDANCE_SRC"
+    "-DCMAKE_C_FLAGS=$prefix_flags" "-DCMAKE_CXX_FLAGS=$prefix_flags"
     -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON)
 case "$target" in
     gpu)
