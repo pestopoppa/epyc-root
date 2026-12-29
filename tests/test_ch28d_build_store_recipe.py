@@ -123,9 +123,13 @@ def test_cli_flags_override_env(fold, script, tmp_path):
 
 @pytest.mark.parametrize("script", [RECIPE, SHIM])
 def test_out_alias_and_origin_rpath(fold, script, tmp_path):
+    _, _, _, env = fold
     out = tmp_path / "alias"
+    previous = tmp_path / "previous"
+    previous.mkdir()
+    env["PREV_CHAMPION_UI_DIST"] = str(previous)
     lines = dry(fold, script, "--out", str(out), "gpu")
-    configure = shlex.split(lines[0])
+    configure = shlex.split(next(line for line in lines if " -S " in line))
     assert str(out) in configure
     assert "-DCMAKE_INSTALL_RPATH=$ORIGIN;/opt/rocm/lib" in configure
     assert any(a.startswith("-DCMAKE_HIP_FLAGS=-ffile-prefix-map=") for a in configure)
@@ -174,6 +178,11 @@ def test_dry_run_flags(fold, target):
     assert "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON" in configure
     assert "-DLLAMA_BUILD_TESTS=OFF" in configure
     assert "-DLLAMA_BUILD_EXAMPLES=ON" in configure
+    assert "-DGGML_CCACHE=OFF" in configure
+    if target == "cpu":
+        assert configure[configure.index("-G") + 1] == "Ninja"
+    else:
+        assert "-G" not in configure
     assert "-DLLAMA_LLGUIDANCE=ON" in configure
     assert f"-DLLAMA_LLGUIDANCE_SOURCE_DIR={env['FOLD_LLGUIDANCE_DIR']}" in configure
     assert ("-DGGML_IQK_FLASH_ATTENTION=ON" in configure) == (target == "cpu")
@@ -227,19 +236,37 @@ def test_dirty_worktree_fails_closed(fold):
     assert not out.exists()
 
 
+@pytest.mark.parametrize("args", [("cpu",), ("--dry-run", "cpu"), ("gpu",), ("--dry-run", "gpu")])
+def test_missing_prev_ui_dist_fails_closed(fold, args):
+    _, out, calls, _ = fold
+    result = run_recipe(fold, *args)
+
+    assert result.returncode != 0
+    assert "--prev-ui-dist" in result.stderr
+    assert not calls.exists()
+    assert not out.exists()
+
+
 def test_llguidance_dir_cli_override_accepts_bundle_root(fold, tmp_path):
+    _, _, _, env = fold
+    previous = tmp_path / "prev-ui"
+    previous.mkdir()
+    env["PREV_CHAMPION_UI_DIST"] = str(previous)
     bundle = tmp_path / "custom-llg"
     (bundle / "src").mkdir(parents=True)
     (bundle / "src/Cargo.toml").write_text("[package]\nname = 'llguidance'\n")
     lines = dry(fold, RECIPE, "--llguidance-dir", str(bundle), "cpu")
-    configure = shlex.split(lines[0])
+    configure = shlex.split(next(line for line in lines if " -S " in line))
     assert "-DLLAMA_LLGUIDANCE=ON" in configure
     assert f"-DLLAMA_LLGUIDANCE_SOURCE_DIR={bundle / 'src'}" in configure
 
 
 @pytest.mark.parametrize("args", [("cpu",), ("--dry-run", "gpu")])
 def test_missing_llguidance_fails_closed(fold, tmp_path, args):
-    _, out, calls, _ = fold
+    _, out, calls, env = fold
+    previous = tmp_path / "prev-ui"
+    previous.mkdir()
+    env["PREV_CHAMPION_UI_DIST"] = str(previous)
     result = run_recipe(fold, "--llguidance-dir", str(tmp_path / "absent"), *args)
     assert result.returncode != 0
     assert "llguidance" in result.stderr

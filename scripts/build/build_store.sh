@@ -7,7 +7,7 @@ fail() {
     exit 1
 }
 
-usage="usage: $0 [--dry-run] --src DIR [--build-dir|--out DIR] [--cpuset LIST] [--jobs N] [--llguidance-dir DIR] [--prev-ui-dist DIR] gpu|cpu"
+usage="usage: $0 [--dry-run] --src DIR --prev-ui-dist DIR [--build-dir|--out DIR] [--cpuset LIST] [--jobs N] [--llguidance-dir DIR] gpu|cpu"
 dry_run=false
 target=
 # Env vars are defaults; CLI flags override. BUILD_STORE_* are legacy kernel_build aliases.
@@ -46,6 +46,9 @@ status=$(git -C "$SRC" status --porcelain --untracked-files=all)
 sha=$(git -C "$SRC" rev-parse HEAD)
 BUILD_OUT=${out_arg:-/mnt/raid0/llm/kernels/builds/$target-$(date -u +%Y%m%d)-${sha:0:9}}
 [[ ! -e "$BUILD_OUT" && ! -L "$BUILD_OUT" ]] || fail "$BUILD_OUT exists"
+if ! "$have_prev"; then
+    fail "--prev-ui-dist DIR or PREV_CHAMPION_UI_DIST is required (pin a previous UI dist so store builds are byte-stable and npm never runs)"
+fi
 
 # Fail-closed vendored llguidance resolution (required by verify_llama_cpp.sh check_llguidance_support).
 [[ -d "$llguidance_arg" ]] || fail "missing vendored llguidance dir: $llguidance_arg (pass --llguidance-dir DIR)"
@@ -74,7 +77,8 @@ run=(nice -n 19 ionice -c3 taskset -c "$cpus")
 
 export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-$(git -C "$SRC" log -1 --format=%ct)}
 prefix_flags="-ffile-prefix-map=${SRC}=. -fmacro-prefix-map=${SRC}=. -fdebug-prefix-map=${SRC}=."
-configure=("${run[@]}" cmake -S "$SRC" -B "$BUILD_OUT" -DCMAKE_BUILD_TYPE=Release
+# Clean/store provenance recipes stay cache-off even when ccache is installed.
+configure=("${run[@]}" cmake -S "$SRC" -B "$BUILD_OUT" -DCMAKE_BUILD_TYPE=Release -DGGML_CCACHE=OFF
     -DGGML_NATIVE=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=ON
     -DLLAMA_LLGUIDANCE=ON "-DLLAMA_LLGUIDANCE_SOURCE_DIR=$LLGUIDANCE_SRC"
     "-DCMAKE_C_FLAGS=$prefix_flags" "-DCMAKE_CXX_FLAGS=$prefix_flags"
@@ -85,7 +89,8 @@ case "$target" in
             "-DCMAKE_HIP_FLAGS=$prefix_flags" '-DCMAKE_INSTALL_RPATH=$ORIGIN;/opt/rocm/lib')
         ;;
     cpu)
-        configure+=(-DGGML_HIP=OFF -DGGML_OPENMP=ON -DGGML_IQK_FLASH_ATTENTION=ON -DCMAKE_C_COMPILER=/usr/bin/gcc-15
+        command -v ninja >/dev/null 2>&1 || fail "ninja is required for the cpu target (install ninja-build)"
+        configure+=(-G Ninja -DGGML_HIP=OFF -DGGML_OPENMP=ON -DGGML_IQK_FLASH_ATTENTION=ON -DCMAKE_C_COMPILER=/usr/bin/gcc-15
             -DCMAKE_CXX_COMPILER=/usr/bin/g++-15 -DLLAMA_CURL=OFF '-DCMAKE_INSTALL_RPATH=$ORIGIN')
         ;;
 esac
