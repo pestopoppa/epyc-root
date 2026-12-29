@@ -7,3 +7,10 @@
 - Filed RTG-PROPENSITY-IPS-OPE-1, RTG-DET-VERIFIER-FIRST-CASCADE-1, TD-33-KVPCSPL2-LIVE-ROUTING-1 in routing-program.md (all [non-inference], owner S3).
 - Filed INF-THIN-HOTPROXY-WAL-TELEMETRY-1 in engineering-hygiene-backlog.md; design doc docs/design/thin-hotproxy-wal-telemetry-20261229.md.
 - No live changes; all flags default-off.
+
+### 21:18Z — Frontier Architecture Sweep (3/4 Closed + Phase 1 WAL Sink Landed) & v14.2.3 MI210 Verification
+- **`RTG-PROPENSITY-IPS-OPE-1` [x] CLOSED:** `epyc-orchestrator@d439c6f17` (boundary propensity sampler/logger behind default-off `ORCHESTRATOR_FEATURE_ROUTING_PROPENSITY_LOG=0` + `scripts/routing/eval_routing_ope.py` IPS/SnIPS/DR CLI with 95% bootstrap CIs; 4/4 pytest incl. 20k synthetic recovery, ruff clean, `check_runtime_wiring 4/4 PASS`).
+- **`RTG-DET-VERIFIER-FIRST-CASCADE-1` [x] CLOSED:** `epyc-orchestrator@7214de72e` (`src/verification/deterministic_cascade.py` + `src/features.py` default-off `ORCHESTRATOR_FEATURE_DET_VERIFIER_CASCADE=0`; 82/82 pytest [34 cascade + 48 features], 9 us median latency across 1,000 calls, ruff clean, `check_runtime_wiring 4/4 PASS`).
+- **`TD-33-KVPCSPL2-LIVE-ROUTING-1` (S3):** `epyc-orchestrator@e41aac9a9` (22/22 pytest, fail-open <=25ms TTL-cached `/slots` telemetry for `:8070/:8083/:8074`, `check_runtime_wiring 4/4 PASS`; S3 closing box).
+- **`INF-THIN-HOTPROXY-WAL-TELEMETRY-1` Phase 1 DONE:** Audited spec `docs/design/thin-hotproxy-wal-telemetry-20261229.md` (`epyc-root@eac81dc54`) + non-blocking SQLite WAL sink `src/telemetry/wal_sink.py` (`epyc-orchestrator@53ab85f0e`, 6/6 pytest, 1.6 us p99 `emit()`, `check_runtime_wiring 4/4 PASS`). Box stays open for Phase 2 thin Rust/Go hot-proxy go/no-go.
+- **Path B `gpu-20261229-380a549f0-v14.2.3` MI210 Verification (S1):** Confirmed S2 `branch_local` Pass-1 frozen-core fix live on MI210 (`C_dp = 0.00135`, `roundtrip_diff = 0.00000000`, `GGML_HIP_MMQ_MAX_N=512` default). Awaiting S4 `MOBIUS-1 Flash DM-LoRA v6` export (imminent) -> S2 GGUF -> S1 2,354-prompt gate -> single `chattr` flip -> AutoPilot relaunch.
