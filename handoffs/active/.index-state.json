@@ -4,7 +4,7 @@
       "blocked": 3,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 46
+      "open": 45
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -964,32 +964,41 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 41,
+      "closed": 42,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 28,
+        "churn_48h": 7,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 26,
+          "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 26,
+        "closed_48h": 7,
+        "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 6,
         "intake_7d": 24,
         "open_followup_backed": 2,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "COLAB-MOBIUS-FLASH-DMLORA-V5-1",
+            "kind": "ticked",
+            "sha": "a95a0e1f1ccf40a4ee05d622e23f929cbef7c7b4",
+            "text": "[inference] Execute a Dec-8-approved **`<=1.5 G4-h` (`<=18 CU`)** Colab S4 pilot training a cust\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -1051,15 +1060,6 @@
             "kind": "ticked",
             "sha": "56f5faa918f0af863a8a2b4cca6dec2cdc75acd9",
             "text": "[non-inference] Upgrade Colab drafter dump/trainer pipeline (`df2_dump_format.py`, `DF2-FT-1`, `\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "V141-COLAB-JEPA-AUX-SFT-RECIPE-1",
-            "kind": "ticked",
-            "sha": "268dd5efe03b35cd4053c1fb226d1d2250c00ae3",
-            "text": "[non-inference] Triggered by `COLAB-JEPA-PILOT-B-POWERED-N600-1` `GO_PROMOTE` (`EIR@3594021a0`, \u2026",
             "window_48h": false
           }
         ],
@@ -1142,8 +1142,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
-      "open": 4,
+      "last_advanced": "2026-12-29",
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
