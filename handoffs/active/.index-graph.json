@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T16:01:56Z",
-  "head_sha": "c8075812603a5a784d578f6e8ca2b54c4ba1eec2",
+  "generated_at": "2026-12-29T16:30:39Z",
+  "head_sha": "de2c929e87a5bb3bdd0e631b5a839415d725150a",
   "inflow_summary": {
-    "churn_48h": 204,
+    "churn_48h": 203,
     "churn_7d": 574,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 178,
+      "ticked": 177,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 462,
       "transferred_folded": 0
     },
-    "closed_48h": 178,
+    "closed_48h": 177,
     "closed_7d": 462,
     "followup_48h": 9,
     "followup_7d": 98,
@@ -1842,12 +1842,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 18,
+        "churn_48h": 17,
         "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1856,7 +1856,7 @@
           "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 18,
+        "closed_48h": 17,
         "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 11,
@@ -2532,7 +2532,7 @@
             "dest": null,
             "id": "VLM-SPATIAL-PHOTON-PATCH-GROUPING-1",
             "kind": "ticked",
-            "sha": "c8075812603a5a784d578f6e8ca2b54c4ba1eec2",
+            "sha": "afbc17c0bc646376882b78a57077995ddb1fb3f9",
             "text": "[non-inference] Prototype training-free Spatial PHOTON 2D near/far/relevance patch grouping (`in\u2026",
             "window_48h": true
           },

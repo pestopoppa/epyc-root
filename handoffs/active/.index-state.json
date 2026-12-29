@@ -2333,12 +2333,12 @@
       "closed_in_file": 82,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 18,
+        "churn_48h": 17,
         "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2347,7 +2347,7 @@
           "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 18,
+        "closed_48h": 17,
         "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 11,
@@ -4462,7 +4462,7 @@
             "dest": null,
             "id": "VLM-SPATIAL-PHOTON-PATCH-GROUPING-1",
             "kind": "ticked",
-            "sha": "c8075812603a5a784d578f6e8ca2b54c4ba1eec2",
+            "sha": "afbc17c0bc646376882b78a57077995ddb1fb3f9",
             "text": "[non-inference] Prototype training-free Spatial PHOTON 2D near/far/relevance patch grouping (`in\u2026",
             "window_48h": true
           },
