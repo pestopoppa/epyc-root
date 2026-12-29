@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T14:23:47Z",
-  "head_sha": "83d651d4c23b3f1873b4328e9a9202a26247bc41",
+  "generated_at": "2026-12-29T15:03:28Z",
+  "head_sha": "a2c4050dc977578301758a6f857ba9ad0c35012e",
   "inflow_summary": {
-    "churn_48h": 203,
-    "churn_7d": 567,
+    "churn_48h": 199,
+    "churn_7d": 568,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 27,
-      "ticked": 176,
+      "removed_declined": 26,
+      "ticked": 173,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 455,
+      "ticked": 456,
       "transferred_folded": 0
     },
-    "closed_48h": 176,
-    "closed_7d": 455,
+    "closed_48h": 173,
+    "closed_7d": 456,
     "followup_48h": 9,
     "followup_7d": 98,
     "intake_48h": 44,
@@ -684,11 +684,11 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 14,
+        "churn_48h": 13,
         "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 1,
           "ticked": 12,
           "transferred_folded": 0
         },
@@ -1369,12 +1369,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1383,7 +1383,7 @@
           "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -1426,7 +1426,7 @@
             "kind": "ticked",
             "sha": "4a3ca1f22a6b07be4b2cf3ad6d5a526bffb16426",
             "text": "[non-inference] Forward-port the DF2 Qwen4 converter fix from `fork/fix/df2-qwen4-vocab-export-p\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-27",
@@ -1843,7 +1843,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 18,
-        "churn_7d": 34,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1853,11 +1853,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 31,
+          "ticked": 32,
           "transferred_folded": 0
         },
         "closed_48h": 18,
-        "closed_7d": 31,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 5,
@@ -1865,6 +1865,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "V142-SLEEK-GDN-TILE-AND-TUNDRA-KV-AB-1",
+            "kind": "ticked",
+            "sha": "a2c4050dc977578301758a6f857ba9ad0c35012e",
+            "text": "[inference] On experimental `llama.cpp` `gfx90a` branch (sealed `v14.2.1` untouched): (a) test S\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -1926,15 +1935,6 @@
             "kind": "ticked",
             "sha": "1263bafde0f9210f1b919c973ed67c05844297a0",
             "text": "[inference] Port `llama.cpp #35618` (`a08d6ab72`, MIT) single 3-wide interleaved wave64 DPP redu\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-HIP-INFERSSD-MMQ-MMVQ-MXFP4-1",
-            "kind": "ticked",
-            "sha": "1263bafde0f9210f1b919c973ed67c05844297a0",
-            "text": "[inference] Port Apache-2.0 `InferSSD` PRs `#990`/`#1016`/`#988` onto `gfx90a` experimental v14.\u2026",
             "window_48h": true
           }
         ],
@@ -3903,12 +3903,12 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 11,
+        "churn_48h": 10,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3917,7 +3917,7 @@
           "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
+        "closed_48h": 9,
         "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -4334,12 +4334,12 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 17,
+        "churn_48h": 16,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 16,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4348,7 +4348,7 @@
           "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
+        "closed_48h": 15,
         "closed_7d": 35,
         "followup_48h": 1,
         "followup_7d": 6,
@@ -5186,15 +5186,15 @@
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 588,
-      "closed_in_file": 138,
-      "dispatchable": 7,
+      "closed": 589,
+      "closed_in_file": 139,
+      "dispatchable": 6,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 3,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 1
       },
       "guarded": 0,
@@ -5222,7 +5222,7 @@
         "intake_48h": 3,
         "intake_7d": 6,
         "open_followup_backed": 2,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -5400,7 +5400,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 7,
+      "open": 6,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
