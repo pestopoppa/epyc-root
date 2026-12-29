@@ -1,7 +1,7 @@
 {
   "domains": {
     "inference-research-index.md": {
-      "blocked": 3,
+      "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
       "open": 45
@@ -2328,9 +2328,9 @@
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
-      "blocked": 1,
-      "closed": 416,
-      "closed_in_file": 80,
+      "blocked": 0,
+      "closed": 417,
+      "closed_in_file": 81,
       "guarded": 0,
       "inflow": {
         "churn_48h": 17,
@@ -2354,7 +2354,7 @@
         "intake_48h": 5,
         "intake_7d": 11,
         "open_followup_backed": 2,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -2544,9 +2544,6 @@
         "blocker": "open-tasks",
         "candidate": false,
         "evidence": null
-      },
-      "refused": {
-        "618": "dep"
       },
       "row_id": "INF-65",
       "state": "active",
@@ -3274,22 +3271,22 @@
       "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 33,
+        "churn_48h": 5,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 22,
+        "closed_48h": 5,
+        "closed_7d": 23,
         "followup_48h": 1,
         "followup_7d": 8,
         "intake_48h": 0,
@@ -3297,6 +3294,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "ORCAROUTER-27B-UNCENSORED-VS-STOCK-AB-1",
+            "kind": "ticked",
+            "sha": "8179f3d7f9c8b25a3b436be5b9b238309c386996",
+            "text": "[inference] Operator-requested post-AutoPilot paired A/B of `bartowski/orcarouter_Qwen3.8-27B-Un\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3358,15 +3364,6 @@
             "kind": "ticked",
             "sha": "9933e6f40d5478f099983e8a2cd9c980dc06fc62",
             "text": "[inference] Port and build upstream llama.cpp PR #32765 (rectangular GDN states [S_k, S_v, H_v, \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "MODEL-QWEN4-THINKINGLESS-AND-THINKINGCAP-1",
-            "kind": "ticked",
-            "sha": "47bcbaac3f21dc677232967eb13c5a2c111afaae",
-            "text": "[inference] Evaluate the 72 KB Apache-2.0 Qwen4-35B-A3B Thinkingless rank-1 GGUF LoRA (--lora-sc\u2026",
             "window_48h": false
           }
         ],
@@ -3479,7 +3476,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "open": 3,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -4026,7 +4023,7 @@
         },
         "closed_48h": 16,
         "closed_7d": 35,
-        "followup_48h": 2,
+        "followup_48h": 1,
         "followup_7d": 6,
         "intake_48h": 5,
         "intake_7d": 10,
@@ -4123,7 +4120,7 @@
             "title": "[inference] Run clean head-to-head `:8198` `KnowLine-4B-Gen5.5` DM-LoRA `v4` (`KnowLine-4B-Gen5.\u2026",
             "ts": "2026-12-27T14:11:20+00:00",
             "via": "chore(routing): file V141-DM-LORA-V4-T4-HOLDOUT-PROMOTE-",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-25",
