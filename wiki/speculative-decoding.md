@@ -3606,3 +3606,9 @@ Sources: [progress 2026-11-23 autokernel](../progress/2026-11/2026-11-23-autoker
 - [k0_dspine2_s3](../research/deep-dives/intake-20261229-dec29/k0_dspine2_s3.md)
 - [k0_tala_2dsd](../research/deep-dives/intake-20261229-dec29/k0_tala_2dsd.md)
 - [k0_mirage_torchspec](../research/deep-dives/intake-20261229-dec29/k0_mirage_torchspec.md)
+
+### 2026-12-29 — Qwen4 Retrieval Cliff & H-Spec Audit (`EIR@909a9ce12`)
+- **`SPEC-QWEN4-RETRIEVAL-CLIFF-AND-HSPEC-AUDIT-1`:** `DSpine2-Lite TRIGGER`: DFlash2 cliff `36.26%` vs MTP `-2.74%` (paired `+39.00 pp`); at `64K`, the `32K-64K` lag bucket accepts `0.0%`.
+- **`HSpec-Lite NO_TRIGGER`:** `0.362x` resident-KV storage; F16 drafter `k_set_rows` is `61.09%` of decode writes (`rocprofv3`), logged as an observation only.
+- Follow-up: `SPEC-DSPINE2-LITE-TRIGGER-1`.
+- Source: [progress/2026-12/2026-12-29-s1-mi210.md](../progress/2026-12/2026-12-29-s1-mi210.md)

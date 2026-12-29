@@ -7760,3 +7760,9 @@ Sources: [progress 2026-11-23 autokernel](../progress/2026-11/2026-11-23-autoker
 - [k0_spatial_photon_blood](../research/deep-dives/intake-20261229-dec29/k0_spatial_photon_blood.md)
 - [k1_playbook_basalt_sleek](../research/deep-dives/intake-20261229-dec29/k1_playbook_basalt_sleek.md)
 - [k1_tundra_llmasm_mitnc](../research/deep-dives/intake-20261229-dec29/k1_tundra_llmasm_mitnc.md)
+
+### 2026-12-29 — v14.2.2 F32 SSM Split-K, BLOOD/SLEEK NO-GOs & v14.2.3 CDNA2 MMQ_MAX_N
+- **`V142-F32-SSM-AB-OCCUPANCY-1`:** split-K F32 GEMV on MI210 gave `+3.64%` decode (`-1.07 ms/step`), `1.82x` kernel speedup, covering `2044/2044 MUL_MAT`.
+- **`V142-BLOOD` / `V142-SLEEK`:** shared-prefix KV + 2D utility and GDN value-tile/Tundra KV A/Bs closed NO-GO.
+- **`v14.2.3` `GGML_HIP_MMQ_MAX_N=512`:** CDNA2 prefill physics: BF16 MFMA (`181 TFLOPS`) beats `Q4_K_M` dp4a MMQ (`22.6 TOPS`) on pure-prefill `MOBIUS`; default restored to `512` (`gpu-20261229-380a549f0-v14.2.3`).
+- Source: [progress/2026-12/2026-12-29-s1-mi210.md](../progress/2026-12/2026-12-29-s1-mi210.md)

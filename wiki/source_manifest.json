@@ -4,28 +4,27 @@
     "handoff-active": 32,
     "handoff-blocked": 1,
     "handoff-completed": 382,
-    "progress": 1542,
+    "progress": 1543,
     "research": 715
   },
   "kind": "project-wiki-source-manifest",
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 2,
+      "added": 1,
       "changed": 0,
       "removed": 0
     },
-    "at": "2026-12-29T18:54:36Z",
+    "at": "2026-12-29T21:35:03Z",
     "scope_paths": [
-      "docs/reference/models/MODEL_PROMOTION_RUNBOOK.md",
-      "progress/2026-12/2026-12-29-antigravity-s3-orch.md"
+      "progress/2026-12/2026-12-29-s1-mi210.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-12-29T18:54:36Z",
+  "scan_time": "2026-12-29T21:35:03Z",
   "schema_version": 1,
-  "source_set_hash": "5bee3b483617ec32a0484178decdd52e0ca3bf94ac282657fd54e262549b8b0b",
+  "source_set_hash": "5dff4728cbafa07ba426e65c912eef4e93afb24090407eea4ecc7f98ed18d00c",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -21236,6 +21235,14 @@
       "type": "progress"
     },
     {
+      "content_hash": "23c4cecb81433543c52aadd46816b87a2e6b90feb3624b5be1cac19d32c59749",
+      "modified": "2026-12-29T21:35:02Z",
+      "path": "progress/2026-12/2026-12-29-s1-mi210.md",
+      "size": 22993,
+      "title": "2026-12-29 \u2014 S1 MI210 Pure GPU Session",
+      "type": "progress"
+    },
+    {
       "content_hash": "69d90962583fd0d9a9af2d6a6ad11b5a8c80348ec91742ee845d9bb38af368fe",
       "modified": "2026-12-29T18:46:08Z",
       "path": "progress/2026-12/2026-12-29-s4-colab.md",
@@ -26364,7 +26371,7 @@
       "type": "handoff-active"
     }
   ],
-  "total_new": 3292,
+  "total_new": 3293,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",

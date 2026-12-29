@@ -253,6 +253,9 @@ Historical notes for RTG-RETRAIN-1:
       · done when: CARTA pending-plan + re-fetch pricing unit/replay tests and AISim fail-closed support-matrix validator pass targeted pytest and ruff.
       · gate: none        · inputs: `research/deep-dives/intake-20261224-dec24/w1g.md` `research/deep-dives/intake-20261224-dec24/w1e.md` `research/deep-dives/intake-20261224-dec24/w2b.md`
       · tier: sonnet
+- [ ] **MOBIUS-PREFIX-BIDIR-SINGLEPASS-MASK-1** [inference] Implement single-pass block-causal prefix_bidir attention mask (state full-bidir, question attends state+question, branch-local LoRA mask on question rows) in llama.cpp server-mobius for len(questions)==1 requests to eliminate the second 44-layer weight sweep
+      · done when: MI210 /v1/mobius/decide single-question parity matches 2-call prefix_bidir within max_abs_prob_diff <= 1e-3 across 32 frozen fixtures and reduces T4 p50 latency >=30% on BF16 and Q4_K_M with 0.0 adapted=false non-interference drift
+      · gate: MOBIUS-FLASH-LLAMACPP-PROMOTE-1
 
 ## Track: internal-interaction-lifecycle
 

@@ -1903,3 +1903,8 @@ Sources: `docs/reports/ea-27b-evict-audit-20261120.md`, `progress/2026-11/2026-1
 - [k0_hapc_slaucb_provgauge](../research/deep-dives/intake-20261229-dec29/k0_hapc_slaucb_provgauge.md)
 - [k0_polyphase_promptcache](../research/deep-dives/intake-20261229-dec29/k0_polyphase_promptcache.md)
 - [k0_spatial_photon_blood](../research/deep-dives/intake-20261229-dec29/k0_spatial_photon_blood.md)
+
+### 2026-12-29 — KVPCSPL2 Atomic Hybrid-GDN Checkpoint Spill (v14.2.2)
+- **`KV-PROMPTCACHE-SAVE-AND-KEEP-RESTORE-1`:** `KVPCSPL2` atomic hybrid-GDN checkpoint spill, `96/96` unit PASS, `0` `forced_full`; promoted in `v14.2.2`.
+- Branched-turn disk reload: MI210 `99.38%` / `12.77x`; Zen 5 `98.17%` / `4.57x`.
+- Source: [progress/2026-12/2026-12-29-s1-mi210.md](../progress/2026-12/2026-12-29-s1-mi210.md)

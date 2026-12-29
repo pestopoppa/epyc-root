@@ -1697,3 +1697,9 @@ Sources: [routing-program](../handoffs/active/routing-program.md) · [autopilot-
 
 #### Source References (2026-12-29, S3 scoped wrap-up)
 - [progress/2026-12/2026-12-29-antigravity-s3-orch.md](../progress/2026-12/2026-12-29-antigravity-s3-orch.md), [docs/reference/models/MODEL_PROMOTION_RUNBOOK.md](../docs/reference/models/MODEL_PROMOTION_RUNBOOK.md)
+
+### 2026-12-29 — ORCAROUTER-27B Live, MOBIUS Paired v5 Eval & branch_local LoRA Invariant (S1)
+- **`ORCAROUTER-27B` live on `:8083`** (promoted from the stock-vs-uncensored A/B).
+- **`MOBIUS-FLASH-ROCM62-AND-V5-PAIRED-1` (`EIR@fb8001dd0`):** 6-arm, 2,354-prompt paired MI210 eval; `C_BF16` `+8.59 pp` on T4, but `keep_incumbents` on v5 (TD-19/TD-16/PyTorch latency); native `llama.cpp` HIP parity `30/30`.
+- **`v14.2.3@380a549f0`:** `branch_local` Pass 1 frozen-core LoRA invariant fixes probability inversion `0.831 -> 0.00135`.
+- Source: [progress/2026-12/2026-12-29-s1-mi210.md](../progress/2026-12/2026-12-29-s1-mi210.md)
