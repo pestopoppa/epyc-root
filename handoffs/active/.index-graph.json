@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T15:03:28Z",
-  "head_sha": "a2c4050dc977578301758a6f857ba9ad0c35012e",
+  "generated_at": "2026-12-29T15:07:18Z",
+  "head_sha": "2d80e506f2af3baee099acd61b86802bbe235285",
   "inflow_summary": {
-    "churn_48h": 199,
-    "churn_7d": 568,
+    "churn_48h": 201,
+    "churn_7d": 570,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 173,
+      "ticked": 175,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 456,
+      "ticked": 458,
       "transferred_folded": 0
     },
-    "closed_48h": 173,
-    "closed_7d": 456,
+    "closed_48h": 175,
+    "closed_7d": 458,
     "followup_48h": 9,
     "followup_7d": 98,
     "intake_48h": 44,
@@ -2710,18 +2710,18 @@
       "track": "conversation stack (speech)"
     },
     {
-      "actionable_open": 1,
-      "age_days": 1,
+      "actionable_open": 0,
+      "age_days": 0,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 156,
-      "closed_in_file": 84,
-      "dispatchable": 4,
+      "closed": 157,
+      "closed_in_file": 85,
+      "dispatchable": 3,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 1,
         "operator_gated": 0
@@ -2730,29 +2730,38 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 19,
+        "churn_48h": 6,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 19,
+        "closed_48h": 6,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 1,
         "intake_7d": 9,
         "open_followup_backed": 1,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "QUANT-SHELF-INT8-AND-ONECOMP-QEP-SCREEN-1",
+            "kind": "ticked",
+            "sha": "2d80e506f2af3baee099acd61b86802bbe235285",
+            "text": "[non-inference] Offline CPU-only low-bit screens (`Cool-48T Nodes 2+3`, zero GPU): (a) derive an\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2814,15 +2823,6 @@
             "kind": "ticked",
             "sha": "df5be34be41ef3fc5e777ab12fa228994f7177c4",
             "text": "[non-inference] Extend `scripts/benchmark/quant_loopchk.py::evaluate_reasoning_accuracy_guard` (\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QUANT-FITQ2-ZEN5-DECODE-BENCH-1",
-            "kind": "ticked",
-            "sha": "59044ca905ef4286d3be3a6c9784f238859c3069",
-            "text": "[inference] Port FITQ 2.0's ~150-line Apache-2.0 C99 LUT-free 32-bit integer trellis decoder plu\u2026",
             "window_48h": false
           }
         ],
@@ -2906,9 +2906,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 4,
+      "open": 3,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -5182,7 +5182,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -5201,22 +5201,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 20,
+        "churn_48h": 15,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 16,
+        "closed_48h": 13,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 3,
@@ -5224,6 +5224,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "KV-PROMPTCACHE-SAVE-AND-KEEP-RESTORE-1",
+            "kind": "ticked",
+            "sha": "7b020ad7172599a2330bf35811b439d99796e446",
+            "text": "[inference] Backport upstream `llama.cpp` PR `#35898` (`25c79c8`, `is_other` outgoing-slot promp\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5285,15 +5294,6 @@
             "kind": "ticked",
             "sha": "be1a775a33ce5a0e1056614bee3ea37b14018631",
             "text": "KVU-5 \u2014 preemption on the orchestrator side [inference] (audit #6 / T4a). When the pool is short\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d81e9c6cfdfde012d5281bbb0eec1a1e5f4708e1",
-            "text": "KVU-16i \u2014 the capacity gate must carry the RUNTIME peak, not only the load-time vram_non_kv_gib.\u2026",
             "window_48h": true
           }
         ],
@@ -5398,7 +5398,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
       "open": 6,
       "priority": 0.9643,

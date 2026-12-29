@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 44
+      "open": 43
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2646,22 +2646,22 @@
       "closed_in_file": 139,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 20,
+        "churn_48h": 15,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 16,
+        "closed_48h": 13,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 3,
@@ -2669,6 +2669,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "KV-PROMPTCACHE-SAVE-AND-KEEP-RESTORE-1",
+            "kind": "ticked",
+            "sha": "7b020ad7172599a2330bf35811b439d99796e446",
+            "text": "[inference] Backport upstream `llama.cpp` PR `#35898` (`25c79c8`, `is_other` outgoing-slot promp\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2730,15 +2739,6 @@
             "kind": "ticked",
             "sha": "be1a775a33ce5a0e1056614bee3ea37b14018631",
             "text": "KVU-5 \u2014 preemption on the orchestrator side [inference] (audit #6 / T4a). When the pool is short\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d81e9c6cfdfde012d5281bbb0eec1a1e5f4708e1",
-            "text": "KVU-16i \u2014 the capacity gate must carry the RUNTIME peak, not only the load-time vram_non_kv_gib.\u2026",
             "window_48h": true
           }
         ],
@@ -2843,7 +2843,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "open": 6,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -3668,33 +3668,42 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 156,
-      "closed_in_file": 84,
+      "closed": 157,
+      "closed_in_file": 85,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 19,
+        "churn_48h": 6,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 19,
+        "closed_48h": 6,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 1,
         "intake_7d": 9,
         "open_followup_backed": 1,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "QUANT-SHELF-INT8-AND-ONECOMP-QEP-SCREEN-1",
+            "kind": "ticked",
+            "sha": "2d80e506f2af3baee099acd61b86802bbe235285",
+            "text": "[non-inference] Offline CPU-only low-bit screens (`Cool-48T Nodes 2+3`, zero GPU): (a) derive an\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3756,15 +3765,6 @@
             "kind": "ticked",
             "sha": "df5be34be41ef3fc5e777ab12fa228994f7177c4",
             "text": "[non-inference] Extend `scripts/benchmark/quant_loopchk.py::evaluate_reasoning_accuracy_guard` (\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "QUANT-FITQ2-ZEN5-DECODE-BENCH-1",
-            "kind": "ticked",
-            "sha": "59044ca905ef4286d3be3a6c9784f238859c3069",
-            "text": "[inference] Port FITQ 2.0's ~150-line Apache-2.0 C99 LUT-free 32-bit integer trellis decoder plu\u2026",
             "window_48h": false
           }
         ],
@@ -3848,8 +3848,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
-      "open": 4,
+      "last_advanced": "2026-12-29",
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
