@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T21:13:10Z",
-  "head_sha": "91d88bbd3082a2fba35b33583fbf9d36f750afdb",
+  "generated_at": "2026-12-29T21:14:56Z",
+  "head_sha": "eac81dc541ddaa87f02a825f3e4d3b3db5407ec0",
   "inflow_summary": {
     "churn_48h": 182,
     "churn_7d": 580,
@@ -213,8 +213,8 @@
     },
     "closed_48h": 156,
     "closed_7d": 468,
-    "followup_48h": 11,
-    "followup_7d": 101,
+    "followup_48h": 15,
+    "followup_7d": 105,
     "intake_48h": 41,
     "intake_7d": 157,
     "retired_churn_48h": [],
@@ -4350,8 +4350,8 @@
         },
         "closed_48h": 14,
         "closed_7d": 36,
-        "followup_48h": 2,
-        "followup_7d": 8,
+        "followup_48h": 5,
+        "followup_7d": 11,
         "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 20,
@@ -4433,6 +4433,33 @@
         "recent_followups": [
           {
             "date": "2026-12-29",
+            "id": "RTG-PROPENSITY-IPS-OPE-1",
+            "intakes": [],
+            "title": "[non-inference] Propensity-logged boundary exploration plus unbiased off-policy evaluation. Scop\u2026",
+            "ts": "2026-12-29T21:13:46+00:00",
+            "via": "handoffs(s0): file 4 frontier architecture boxes + WAL h",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "id": "RTG-DET-VERIFIER-FIRST-CASCADE-1",
+            "intakes": [],
+            "title": "[non-inference] Generalize the :8102 post-draft deterministic verifier into `DeterministicVerifi\u2026",
+            "ts": "2026-12-29T21:13:46+00:00",
+            "via": "handoffs(s0): file 4 frontier architecture boxes + WAL h",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "id": "TD-33-KVPCSPL2-LIVE-ROUTING-1",
+            "intakes": [],
+            "title": "[non-inference] Close the KVPCSPL2 loop (12.77x prompt-cache reload in v14.2.2/v14.2.3) into TD-\u2026",
+            "ts": "2026-12-29T21:13:46+00:00",
+            "via": "handoffs(s0): file 4 frontier architecture boxes + WAL h",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
             "id": "RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1",
             "intakes": [],
             "title": "[inference] Run staged ~30s paired :8198 DM-LoRA v5 vs v6 check on 80-row hardneg_val + T4-60 + \u2026",
@@ -4448,33 +4475,6 @@
             "ts": "2026-12-29T18:51:17+00:00",
             "via": "wrap-up(s2): file MOBIUS-FLASH-LLAMACPP-PROMOTE-1 (+brie",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "id": "TD-DM-M4-HARD-NEGATIVE-AND-THRESHOLD-RECALIBRATION-1",
-            "intakes": [],
-            "title": "[inference] Follow-up triggered by `TD-DM-SINGLE-FACT-SENSITIVITY-1` (`EIR@f78a76b33`, `OPEN_M4_\u2026",
-            "ts": "2026-12-27T20:51:26+00:00",
-            "via": "handoffs(s3): close TD-DM-SINGLE-FACT-SENSITIVITY-1 (OPE",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-27",
-            "id": "V141-DM-LORA-V4-T4-HOLDOUT-PROMOTE-1",
-            "intakes": [],
-            "title": "[inference] Run clean head-to-head `:8198` `KnowLine-4B-Gen5.5` DM-LoRA `v4` (`KnowLine-4B-Gen5.\u2026",
-            "ts": "2026-12-27T14:11:20+00:00",
-            "via": "chore(routing): file V141-DM-LORA-V4-T4-HOLDOUT-PROMOTE-",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "EPD-1b",
-            "intakes": [],
-            "title": "[operator-decision] EPD-1b \u2014 **(operator-gated, live store)** backfill historical labels: `UPDAT\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -4745,8 +4745,8 @@
         },
         "closed_48h": 0,
         "closed_7d": 14,
-        "followup_48h": 0,
-        "followup_7d": 2,
+        "followup_48h": 1,
+        "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 7,
@@ -4826,6 +4826,15 @@
           }
         ],
         "recent_followups": [
+          {
+            "date": "2026-12-29",
+            "id": "INF-THIN-HOTPROXY-WAL-TELEMETRY-1",
+            "intakes": [],
+            "title": "[non-inference] Split hot-path SSE/HTTP proxying and unified SQLite-WAL structured telemetry off\u2026",
+            "ts": "2026-12-29T21:13:46+00:00",
+            "via": "handoffs(s0): file 4 frontier architecture boxes + WAL h",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "id": "V141-ASTRA-P2-35MOD-SWEEP",
