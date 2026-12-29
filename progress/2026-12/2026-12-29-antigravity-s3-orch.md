@@ -49,3 +49,12 @@
   - `UFH-DET-TOOLS-8070-CUTOVER-1` (staged `probe_8070_8083_det_tools_ab.py` + `/mnt/raid0/llm/tmp/eo-df8eb5543-ro`),
   - `RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1` (staged `run_dm_lora_v6_vs_v5_8198_ab.py` + `reload_8000_clean.py` `NI=0` `20-23` + AutoPilot unpause into T3 -> T4),
   - `data/serving_scoreboard.json` / `/amd-ai-lab/` export refresh (blocked until S1 finalizes `v14.2.2` GPU store promotion).
+
+### 20:34Z — Path B Parallel Milestone: Native `mobius_llamacpp` 2-to-1 DM Client (`EO@10353aa3a`) + Live `:8070` Hardened `json_query` Re-Check
+- **Opt-in `ORCHESTRATOR_DM_BACKEND=mobius_llamacpp` 2-to-1 DM backend landed (`EO@10353aa3a`):**
+  - Added `src/typed_decisions/mobius_client.py` targeting S2 locked `POST /v1/mobius/decide` on single port `:8198` (`A1` priority/routing/escalation `adapted=True`; `A2` domain/sensitivity `adapted=False` base `B` default, `ORCHESTRATOR_MOBIUS_A2_ADAPTED=1` toggle), wired into `predispatch_classifier.py`, `transition_gates.py` (with `v6` + `mobius` gate defaults), `sidecar_profiles.py`, `orchestrator_stack.py`/`stack_commands.py` (cleanly retiring `:8197` `routing_decider_domain`, stripping `LLAMA_QWEN35_EULER_LOOP` and `--ctx-checkpoints`, setting `-c 8192`, preserving `ZeroGemmaViolationError`), `live_lineup.py` (2-to-1 `:8198`, `retired_ports=[8197]`, `drift_count=0`), and `model_registry.yaml`.
+  - Verified on spare cores `20-23` (ZERO GPU): `151/151` pytest PASS (`23/23` in `tests/unit/test_mobius_llamacpp_dm_client.py`, `67/67` `test_zero_gemma_guard.py`), `ruff` clean, `check_runtime_wiring.py --eir-repo` **4/4 PASS**. Legacy `llama_chat` default 100% preserved for instant rollback.
+- **Live `:8070` (`Qwen4-35B-A3B` on `v14.2.2`) 35-item hardened `json_query` re-check (`/mnt/raid0/llm/tmp/ab_8070_det_tools_recheck_20261229.json`, `EO@6b45f4acf`):**
+  - Headline `OFF 22/35 -> ON 26/35`, `mean_ms 4.16s -> 9.11s` (`2.19x` slower), `p50 3.76s -> 4.54s`.
+  - Per-item analysis showed 5 of 7 F->P flips had `0` tool calls (`off=""` variance); on actual tool-invoked items (`n=10`), `OFF 6/10 -> ON 7/10` (`+1` net; `json_query` still caused `#20 33.5s` and `#21 28.5s` P->F raw `<tool_call>` leak) at `4.26x` wall time (`4.70s -> 20.02s`).
+  - **Verdict recommended to S0:** KEEP `ORCHESTRATOR_FEATURE_DIRECT_DETERMINISTIC_TOOLS=0` on `:8070` (alongside `:8083`/`:8074`), while enabling `ORCHESTRATOR_FEATURE_WORKER_FAST_DETERMINISTIC_TOOLS=1` on `:8102` (`40% -> 91.7%` at `~415 ms`, `2.5x` faster).
