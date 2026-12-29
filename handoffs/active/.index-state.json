@@ -4650,22 +4650,22 @@
       "closed_in_file": 40,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 18,
+        "churn_48h": 7,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 15,
+        "closed_48h": 7,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -4673,6 +4673,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "3cd3ea63b38516cd80fdccb204f04a6f7b25e6ac",
+            "text": "[operator-decision] (620 follow-up \u2014 deferred, operator-gated) Wire a compile-blocking strict kn\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -4734,15 +4743,6 @@
             "kind": "ticked",
             "sha": "8674dd4329c66fb7bffa1128acd4966a10d207cf",
             "text": "[non-inference] Implement Layers 1-2 of the 4-layer open-weight backdoor defense across `epyc-ro\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "48afb309173dcf17598df48757f564eba82b2220",
-            "text": "SEC-ART-POST-f \u2014 Recompile the orchestrator lean registry + stack_priors from the master registr\u2026",
             "window_48h": false
           }
         ],
