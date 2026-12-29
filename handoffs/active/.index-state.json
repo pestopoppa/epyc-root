@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 98
+      "open": 97
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -2642,33 +2642,42 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 0,
-      "closed": 589,
-      "closed_in_file": 139,
+      "closed": 590,
+      "closed_in_file": 140,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 21,
+        "churn_48h": 16,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 17,
+        "closed_48h": 14,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 3,
         "intake_7d": 6,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "KV-BLOOD-SHARED-PREFIX-AND-HYBRID-CKPT-SPEC-1",
+            "kind": "ticked",
+            "sha": "41335bcdc3bfa98718c51fce67fe62547fdc187a",
+            "text": "[non-inference] **STRICT `MITNC-1.0` CLEAN-ROOM FIREWALL (`D1`, ZERO `alesha-pro/llm.asm` code/a\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -2730,15 +2739,6 @@
             "kind": "ticked",
             "sha": "d116b5b82c3fd0215f9093358887a2936734ae0f",
             "text": "[non-inference] Clean-room implementation ONLY (ZERO `alesha-pro/llm.asm` code reuse; `MITNC-1.0\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "be1a775a33ce5a0e1056614bee3ea37b14018631",
-            "text": "KVU-5 \u2014 preemption on the orchestrator side [inference] (audit #6 / T4a). When the pool is short\u2026",
             "window_48h": true
           }
         ],
@@ -2844,7 +2844,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 6,
+      "open": 5,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3081,12 +3081,12 @@
       "closed_in_file": 52,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3095,7 +3095,7 @@
           "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 1,

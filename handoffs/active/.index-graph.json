@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T15:27:48Z",
-  "head_sha": "87ac720093f55d630e312a00721fc1412d27339e",
+  "generated_at": "2026-12-29T15:39:01Z",
+  "head_sha": "41335bcdc3bfa98718c51fce67fe62547fdc187a",
   "inflow_summary": {
     "churn_48h": 202,
-    "churn_7d": 571,
+    "churn_7d": 572,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
@@ -208,11 +208,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 459,
+      "ticked": 460,
       "transferred_folded": 0
     },
     "closed_48h": 176,
-    "closed_7d": 459,
+    "closed_7d": 460,
     "followup_48h": 9,
     "followup_7d": 98,
     "intake_48h": 44,
@@ -684,12 +684,12 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -698,7 +698,7 @@
           "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -5181,18 +5181,18 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 589,
-      "closed_in_file": 139,
-      "dispatchable": 6,
+      "closed": 590,
+      "closed_in_file": 140,
+      "dispatchable": 5,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 3,
         "inference_gated": 1,
         "operator_gated": 1
@@ -5201,29 +5201,38 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 21,
+        "churn_48h": 16,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 17,
+        "closed_48h": 14,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 3,
         "intake_7d": 6,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "KV-BLOOD-SHARED-PREFIX-AND-HYBRID-CKPT-SPEC-1",
+            "kind": "ticked",
+            "sha": "41335bcdc3bfa98718c51fce67fe62547fdc187a",
+            "text": "[non-inference] **STRICT `MITNC-1.0` CLEAN-ROOM FIREWALL (`D1`, ZERO `alesha-pro/llm.asm` code/a\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -5285,15 +5294,6 @@
             "kind": "ticked",
             "sha": "d116b5b82c3fd0215f9093358887a2936734ae0f",
             "text": "[non-inference] Clean-room implementation ONLY (ZERO `alesha-pro/llm.asm` code reuse; `MITNC-1.0\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "be1a775a33ce5a0e1056614bee3ea37b14018631",
-            "text": "KVU-5 \u2014 preemption on the orchestrator side [inference] (audit #6 / T4a). When the pool is short\u2026",
             "window_48h": true
           }
         ],
@@ -5400,7 +5400,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 6,
+      "open": 5,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
