@@ -1,32 +1,31 @@
 {
   "by_type": {
-    "docs": 619,
+    "docs": 620,
     "handoff-active": 32,
     "handoff-blocked": 1,
     "handoff-completed": 382,
-    "progress": 1541,
+    "progress": 1542,
     "research": 715
   },
   "kind": "project-wiki-source-manifest",
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 35,
+      "added": 2,
       "changed": 0,
       "removed": 0
     },
-    "at": "2026-12-29T18:52:38Z",
+    "at": "2026-12-29T18:54:36Z",
     "scope_paths": [
-      "progress/2026-12/2026-12-29-research-intake.md",
-      "research/deep-dives/intake-20261229-dec29",
-      "research/deep-dives/intake-digests/2026-12-29-ids-4961-5051.md"
+      "docs/reference/models/MODEL_PROMOTION_RUNBOOK.md",
+      "progress/2026-12/2026-12-29-antigravity-s3-orch.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-12-29T18:52:38Z",
+  "scan_time": "2026-12-29T18:54:36Z",
   "schema_version": 1,
-  "source_set_hash": "7f182b9dbc8c826765c8c47d37fe3a8fdf15b4c71499ae5e61bdcc3707f77957",
+  "source_set_hash": "5bee3b483617ec32a0484178decdd52e0ca3bf94ac282657fd54e262549b8b0b",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -21221,6 +21220,14 @@
       "type": "progress"
     },
     {
+      "content_hash": "6b06f2b901a2e80057a8edd7c4c3d145a353b8b78548bb9ef9568d66101e59b0",
+      "modified": "2026-12-29T18:54:35Z",
+      "path": "progress/2026-12/2026-12-29-antigravity-s3-orch.md",
+      "size": 13268,
+      "title": "2026-12-29 \u2014 antigravity-s3-orch",
+      "type": "progress"
+    },
+    {
       "content_hash": "0740b046f3cbb558f9c05dd733395c6d62a4ee35c698e1aea53afa516e1a365f",
       "modified": "2026-12-29T18:51:25Z",
       "path": "progress/2026-12/2026-12-29-research-intake.md",
@@ -23925,6 +23932,14 @@
       "type": "docs"
     },
     {
+      "content_hash": "c2dcd3a4018dd78870e012c9f27dacd1346dc78c066a7cd9fbebb7248d49de6f",
+      "modified": "2026-12-29T18:54:33Z",
+      "path": "docs/reference/models/MODEL_PROMOTION_RUNBOOK.md",
+      "size": 52161,
+      "title": "Stack Maintenance & Model-Promotion Runbook",
+      "type": "docs"
+    },
+    {
       "content_hash": "ffb05926bb1a80178529252b5d8018a40dbac3db2f46cb01bceeafb022f445df",
       "modified": "2026-11-23T18:02:40Z",
       "path": "docs/reference/models/glm53-autokernel-handoff.md",
@@ -26349,7 +26364,7 @@
       "type": "handoff-active"
     }
   ],
-  "total_new": 3290,
+  "total_new": 3292,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",

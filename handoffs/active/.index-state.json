@@ -28,13 +28,13 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 98
+      "open": 99
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 46
+      "open": 47
     }
   },
   "duplicates": {},
@@ -2127,7 +2127,7 @@
         "followup_7d": 10,
         "intake_48h": 2,
         "intake_7d": 13,
-        "open_followup_backed": 33,
+        "open_followup_backed": 34,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -2312,7 +2312,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 42,
+      "open": 43,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2324,7 +2324,7 @@
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 466
+      "total": 467
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
@@ -4023,11 +4023,11 @@
         },
         "closed_48h": 14,
         "closed_7d": 35,
-        "followup_48h": 1,
-        "followup_7d": 6,
+        "followup_48h": 2,
+        "followup_7d": 7,
         "intake_48h": 3,
         "intake_7d": 10,
-        "open_followup_backed": 16,
+        "open_followup_backed": 17,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -4105,6 +4105,15 @@
         ],
         "recent_followups": [
           {
+            "date": "2026-12-29",
+            "id": "MOBIUS-FLASH-LLAMACPP-PROMOTE-1",
+            "intakes": [],
+            "title": "[non-inference] Promote verified native llama.cpp LLM_ARCH_MOBIUS_FLASH C++/HIP patch (EIR@6005f\u2026",
+            "ts": "2026-12-29T18:51:17+00:00",
+            "via": "wrap-up(s2): file MOBIUS-FLASH-LLAMACPP-PROMOTE-1 (+brie",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-27",
             "id": "TD-DM-M4-HARD-NEGATIVE-AND-THRESHOLD-RECALIBRATION-1",
             "intakes": [],
@@ -4138,15 +4147,6 @@
             "title": "[non-inference] Wire prefill MoER features into router shadow ingestion using `ROUTE-MOER-SHADOW\u2026",
             "ts": "2026-12-25T22:08:20+00:00",
             "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "DAR-4 (bilinear descriptor-conditioned predictor) \u2192 retained, but retrain on the fixed reward. [\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
             "window_48h": false
           }
         ],
@@ -4210,7 +4210,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 25,
+      "open": 26,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4219,7 +4219,7 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 278
+      "total": 279
     },
     "speculative-decoding.md": {
       "archived_closed": 336,
@@ -5148,7 +5148,7 @@
       "id": "RTG-09",
       "index": "routing-and-optimization-index.md",
       "line": 15,
-      "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
+      "next_action": "Run RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1 post-S1 GPU restore + reload :8000 NI=0; URE-1/URE-3 ablation",
       "track": "decision aware routing"
     },
     "RTG-100": {
@@ -5204,7 +5204,7 @@
       "id": "UFH-01",
       "index": "user-facing-harness-index.md",
       "line": 14,
-      "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
+      "next_action": "Run UFH-DET-TOOLS-8070-CUTOVER-1 post-S1 GPU restore (Android CUA 3/3 closed); CODEMODE-AB-V2 r2; CM-COMPACT Step 2",
       "track": "harness selection and integration"
     },
     "UFH-13": {

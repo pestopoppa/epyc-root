@@ -390,6 +390,10 @@ Historical notes for RTG-RETRAIN-1:
       · gate: none        · inputs: `research/deep-dives/intake-20261215-neurips26/d08.md`
       · *(2026-12-18 audit erratum `G5`)*: Only Rev-gen1-nano has an official GGUF (10 Apache-2.0 HF repos nano..midi). Convert mini to GGUF locally, record SHA; add Rev-gen1-nano-GGUF (0.8B) low-cost CPU sidecar arm. Score each option in a separate request/slot: flat single-prompt llama.cpp is leaky joint/mask-only mode (+9-11 pp flips).
   - Recovery cross-reference (2026-12-18): Rev-gen1 HF collection `intake-4286` records collection-level license uncertainty; individual model cards still govern reuse.
+- [ ] **RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1** [inference] Run staged ~30s paired :8198 DM-LoRA v5 vs v6 check on 80-row hardneg_val + T4-60 + 5-head smoke post-S1 GPU restore; promote ORCHESTRATOR_DM_LORA_PROFILE=v6 on 0-regression GO, reload :8000 at NI=0 taskset -c 20-23 onto EO@6b45f4acf+, and unpause AutoPilot into T3->T4
+      · done when: JSON receipt /mnt/raid0/llm/tmp/dm_lora_v6_vs_v5_live_8198_ab_20261229.json records GO/NO-GO verdict with 0 unsafe-finalize regressions and :8000 reloaded at NI=0 on cores 20-23 with AutoPilot resumed
+      · gate: none
+      · tier: sol   · owner: S3
 
 ### Typed Decision Plane — one-pass typed decisions over the local stack
     - [x] **TD-1d.0 — OWNER/OPERATOR: re-settle the acceptance.** [non-inference] Either re-run the 09-17 arms with a repeated ✅ 2026-12-25 OPERATOR APPROVED (Round-1: record old unrepeated result as best-effort; require >=4 alternated current-worker reps) *(Closed 2026-12-26 per Operator Round-1 2026-12-25 ruling: downgraded 2026-09-17 unrepeated n=1 result from `ACCEPTED` to `best-effort 6.4-9.6x, bar not cleared`; `id_only` is NOT adopted as native default on n=1 alone and any future adoption requires >=4 alternated current-worker reps. FOLD: offline-only@9bc0359a7)*
