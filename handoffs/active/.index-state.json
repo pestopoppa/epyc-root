@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 99
+      "open": 97
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1169,8 +1169,8 @@
     "context-and-token-economy.md": {
       "archived_closed": 213,
       "blocked": 0,
-      "closed": 247,
-      "closed_in_file": 34,
+      "closed": 249,
+      "closed_in_file": 36,
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
@@ -1193,8 +1193,8 @@
         "followup_7d": 4,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 17,
-        "open_intake_backed": 6,
+        "open_followup_backed": 16,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -1340,7 +1340,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 23,
+      "open": 21,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2109,22 +2109,22 @@
       "closed_in_file": 139,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 18,
-        "churn_7d": 42,
+        "churn_48h": 19,
+        "churn_7d": 43,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
-        "closed_7d": 36,
+        "closed_48h": 16,
+        "closed_7d": 37,
         "followup_48h": 1,
         "followup_7d": 7,
         "intake_48h": 3,
@@ -2132,6 +2132,15 @@
         "open_followup_backed": 34,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-28",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "91387956c56f6def9ae8a8bb335ad43c3fce4068",
+            "text": "CT-10 \u2014 cruxeval watch-item re-check under real coder traffic [inference] (filed \u00b7 done when: th\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2193,15 +2202,6 @@
             "kind": "removed_declined",
             "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
             "text": "REPL-EMB-2.12 - EG2 throughput, decode interference and memory in the v11 full-stack window. [in\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0ebc17b452c81f968767bd5f5250a22a3779a78c",
-            "text": "REPL-EMB-R4 - routing_graph Kuzu/DuckDB DOUBLE[1024] node tables to 256. [blocked-external] Thre\u2026",
             "window_48h": true
           }
         ],
@@ -2335,12 +2335,12 @@
       "closed_in_file": 80,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 18,
+        "churn_48h": 17,
         "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2349,7 +2349,7 @@
           "ticked": 30,
           "transferred_folded": 0
         },
-        "closed_48h": 18,
+        "closed_48h": 17,
         "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 11,

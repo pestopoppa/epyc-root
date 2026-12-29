@@ -315,7 +315,7 @@ All facts below are verified from `repos/epyc-inference-research/orchestration/m
       long prompts shift the collapse leftward) via the prefill-to-depth variant, reconciled with AutoPilot's
       realized budget distribution. Precondition MET 2026-09-24: the MI210 serves architect_critic / coder_escalation / ingest_long_context on :8083 (KVU-11, OP-56), so this is no longer gated. Build the lookup for the :8083 recipe from its np x L surface; done when the router's admission consults it for one role.
   - 2026-12-01 (Checkpoint #56 partial — box stays `[ ]` OPEN pending live `:8083` serving activation; `epyc-orchestrator` `4fdc141d`, `epyc-inference-research` `f1a4dc23b`, `repos/epyc-inference-research/data/c26-campaign-20261130/TB6-ROUTER-ADMISSION-PREP.json`): Landed default-`False` `gpu_np_budget_admission` (`src/routing/gpu_concurrency_admission.py`) with frozen `C27-r5`/`TB-6-exec` `:8083` `np x budget` lookup and MoE `np=2` exclusion (`96/96` pytest PASS, `0` ruff).
-- [ ] **E-2 — Measure the curve, once per model.** [inference] Sweep the levels on the **already-pinned**
+- [x] **E-2 — Measure the curve, once per model.** [inference] Sweep the levels on the **already-pinned**
       GPQA-Diamond items (`artifacts/architect-bench-gpu-20260720/questions_gpqa_diamond_cot.json`) so
       results are paired with everything measured today. Plot accuracy vs mean tokens → **one Pareto
       frontier per (model, quant)** — see the per-model INVARIANT above. Report truncation +
@@ -324,17 +324,19 @@ All facts below are verified from `repos/epyc-inference-research/orchestration/m
       **Coverage target: every model in the production stack**, not just the architect-bench arms —
       gemma-4-26B-A4B (worker), Qwen3-Next-80B (ingest), the reviewer arm, and any drafter used
       standalone. Cheapest first; the frontdoor + architect curves are the two that gate E-4. Scoring (absorbs E-3): score each level by rescue rate — how often it rescues items the cheaper level got wrong, against its token cost — not by mean accuracy. Budget is the third axis (absorbs TB-4): for each model, the (effort x max_tokens) grid is the complete picture; a tight effort level reduces the budget needed.
+  - ✅ 2026-12-28 CLOSED S3 (`v14.1@3c53936fc`, EIR@5670425d8, `data/2026-12-28/E2-E4-3MODEL-PARETO-SYNTHESIS-V141-20261228.json`, `FOLD: no-code`) [belief: cc]: Completed paired thinking-budget/rescue Pareto curves for all three bound models; every rung had 0 errors. Frontdoor `:8070` GPQA-60: nothink@512 34/60, think@1024 30/60 (harm), @2048 39/60, @4096 45/60 (knee), @8192 48/60; OlympiadBench-60 knee @2048. Critic/escalation `:8083` GPQA-40: nothink@512 0/40, then @1024 8/40, @2048 22/40, @4096 27/40, @8192 33/40. General `:8074` GPQA-30: nothink@512 10/30, @1024 9/30 (harm), @2048 12/30, @4096 18/30. Greedy EOS carry-forward spot-checks passed (`pred_match=2/2` on `:8083` and `:8074`).
   - *Trigger (intake-kspec-1125 M3, no checkbox):* when E-2 is booked, add the three effort instruction texts printed in intake-2969 and Qwen3.8's native low/medium/xhigh as rungs, and include agentic items, where the paper's trained tiers collapsed; the paper has no prompt-only arm, so expect little.
 - **[declined: ws58 2026-11-03 content-review: merged into E-2 as its scoring rule]** **E-3 — Evaluate by rescue-rate, not mean accuracy.** Per
       [[feedback_accuracy_token_tradeoff_rescue_metric]]: score an effort level by how often it *rescues*
       tasks the cheaper level got wrong, versus its token cost. Mean accuracy hides that a level may only
       help on a narrow band of hard items.
-- [ ] **E-4 — Per-role defaults, expressed as (model × level) pairs.** [inference] Map levels → roles *given the
+- [x] **E-4 — Per-role defaults, expressed as (model × level) pairs.** [inference] Map levels → roles *given the
       model currently bound to each role*; a bare "frontdoor = L2" is malformed (see INVARIANT).
       Operator's stated prior: **architect + reviewer should reason; frontdoor arguably too.** Frontdoor
       is the hard case — interactive, and it pays the token cost most, so it wants the **knee** of its own
       curve, not the top. Note the architect and reviewer currently share one model (122B-A10B-IQ2), so
       they share one curve but may sit at different points on it. Current bindings (the "122B-A10B-IQ2" note is stale): architect_general = Qwen3.8-Flash-Next UD-IQ4_XS (:8074), architect_critic = Qwen3.8-27B Q8 (:8083), frontdoor = Qwen3.6-35B-A3B Q8 (:8070); each gets its own curve from E-2.
+  - ✅ 2026-12-28 CLOSED S3 (`v14.1@3c53936fc`, EIR@5670425d8, `data/2026-12-28/E2-E4-3MODEL-PARETO-SYNTHESIS-V141-20261228.json`, `FOLD: no-code`) [belief: cc]: Set per-role model × level defaults from the measured curves: frontdoor `:8070` routine nothink@512; hard think_harder think@4096 GPQA knee / think@2048 math knee (ceiling 8192), never @1024. Critic/coder escalation `:8083` requires thinking, standard @4096 and deep escalation @8192. General architect `:8074` floor @4096 (60%, 100% finish, +6 rescue); never @1024, reserve 8192 for uncapped escalation. Runtime defaults fold into TOC-CMP-11 / AutoPilot.
 - [x] **E-6b — retest budget-cap on a NON-saturated suite.** [inference] E-6 ran on `gpqa_diamond_cot` (~85–90%
   - ✅ 2026-12-24 CLOSED S4 Colab (EIR@17222a126, data/s4-colab-wave3a-20261224/E-6B-OLYMPIADBENCH-BUDGET.json [belief: cc]): Non-saturated olympiadbench_numeric (n=60) budget sweep on Qwen4-35B-A3B-Q4_K_M: think@512 20.0% (term 20.0%, 489 tok), think@1024 55.0% (56.7%, 789 tok), think@2048 66.7% (71.7%, 1118 tok), think@4096 71.7% (76.7%, 1680 tok), think@8192 75.0% (80.0%, 2649 tok) vs prompt_cot@8192 76.7% (term 96.7%, 1339 tok — beats native thinking at half the tokens).
       ceiling), where "capped thinking ties think-off" may be a ceiling effect. Re-run the budget sweep on
