@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T10:48:25Z",
-  "head_sha": "b9082d485677a2798fa0905577008c516cd66881",
+  "generated_at": "2026-12-29T10:49:54Z",
+  "head_sha": "61b4758396f4e621f9f40c79e72f9b0da1809cb3",
   "inflow_summary": {
-    "churn_48h": 193,
-    "churn_7d": 561,
+    "churn_48h": 194,
+    "churn_7d": 562,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 166,
+      "ticked": 167,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 113,
-      "ticked": 448,
+      "ticked": 449,
       "transferred_folded": 0
     },
-    "closed_48h": 166,
-    "closed_7d": 448,
+    "closed_48h": 167,
+    "closed_7d": 449,
     "followup_48h": 6,
     "followup_7d": 94,
     "intake_48h": 44,
@@ -2305,18 +2305,18 @@
       "track": "cpu decode roofline program"
     },
     {
-      "actionable_open": 1,
-      "age_days": 1,
+      "actionable_open": 0,
+      "age_days": 0,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 247,
-      "closed_in_file": 135,
-      "dispatchable": 2,
+      "closed": 248,
+      "closed_in_file": 136,
+      "dispatchable": 1,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
         "operator_gated": 0
@@ -2325,29 +2325,38 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 15,
+        "churn_48h": 4,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 15,
+        "closed_48h": 4,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 0,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "DS41F-HOPT-BELADY-AND-MAYA-REPLAY-1",
+            "kind": "ticked",
+            "sha": "61b4758396f4e621f9f40c79e72f9b0da1809cb3",
+            "text": "[non-inference] Extend `epyc-inference-research@520484fcb` DS41F/Q38FN `moe_cache` trace replay \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2409,15 +2418,6 @@
             "kind": "ticked",
             "sha": "1b6c3714d6c310178ad28571b9f21e3879f0c771",
             "text": "[inference] Download ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF IQ1_M (121.04 GB) plus En\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5888d890bd1165af3b9bcdedc703067fee21fdab",
-            "text": "DS41-CED.2 \u2014 Quality gate for the approximate decoder bounded replay before any default (intake-\u2026",
             "window_48h": false
           }
         ],
@@ -2486,9 +2486,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 2,
+      "open": 1,
       "priority": 0.75,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): DS41-W8b \u2014 in-place / mmap-friendly MXFP4 CPU repack (non-AK engineering). The repack copi",
@@ -4405,7 +4405,7 @@
             "dest": null,
             "id": "MOBIUS-FLASH-LLAMACPP-LOOP-CONTRACT-1",
             "kind": "ticked",
-            "sha": "b9082d485677a2798fa0905577008c516cd66881",
+            "sha": "879e8e491383d820cc4e4441d6076025633e6974",
             "text": "[non-inference] Author a fail-closed GGUF metadata, converter, and graph-execution specification\u2026",
             "window_48h": true
           },

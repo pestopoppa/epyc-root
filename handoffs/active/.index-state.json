@@ -4,7 +4,7 @@
       "blocked": 3,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 48
+      "open": 47
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1610,33 +1610,42 @@
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
       "blocked": 0,
-      "closed": 247,
-      "closed_in_file": 135,
+      "closed": 248,
+      "closed_in_file": 136,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 15,
+        "churn_48h": 4,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 15,
+        "closed_48h": 4,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 0,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "DS41F-HOPT-BELADY-AND-MAYA-REPLAY-1",
+            "kind": "ticked",
+            "sha": "61b4758396f4e621f9f40c79e72f9b0da1809cb3",
+            "text": "[non-inference] Extend `epyc-inference-research@520484fcb` DS41F/Q38FN `moe_cache` trace replay \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -1698,15 +1707,6 @@
             "kind": "ticked",
             "sha": "1b6c3714d6c310178ad28571b9f21e3879f0c771",
             "text": "[inference] Download ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF IQ1_M (121.04 GB) plus En\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5888d890bd1165af3b9bcdedc703067fee21fdab",
-            "text": "DS41-CED.2 \u2014 Quality gate for the approximate decoder bounded replay before any default (intake-\u2026",
             "window_48h": false
           }
         ],
@@ -1775,8 +1775,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
-      "open": 2,
+      "last_advanced": "2026-12-29",
+      "open": 1,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4081,7 +4081,7 @@
             "dest": null,
             "id": "MOBIUS-FLASH-LLAMACPP-LOOP-CONTRACT-1",
             "kind": "ticked",
-            "sha": "b9082d485677a2798fa0905577008c516cd66881",
+            "sha": "879e8e491383d820cc4e4441d6076025633e6974",
             "text": "[non-inference] Author a fail-closed GGUF metadata, converter, and graph-execution specification\u2026",
             "window_48h": true
           },
