@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T12:00:29Z",
-  "head_sha": "a95a0e1f1ccf40a4ee05d622e23f929cbef7c7b4",
+  "generated_at": "2026-12-29T12:02:26Z",
+  "head_sha": "e4c538f1f488e3d697eea83f126d5c1fce446aa8",
   "inflow_summary": {
-    "churn_48h": 200,
-    "churn_7d": 563,
+    "churn_48h": 201,
+    "churn_7d": 564,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 173,
+      "ticked": 174,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 451,
+      "ticked": 452,
       "transferred_folded": 0
     },
-    "closed_48h": 173,
-    "closed_7d": 451,
+    "closed_48h": 174,
+    "closed_7d": 452,
     "followup_48h": 9,
     "followup_7d": 97,
     "intake_48h": 44,
@@ -3413,22 +3413,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 29,
+        "churn_48h": 8,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 27,
+          "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 27,
+        "closed_48h": 8,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 6,
@@ -3436,6 +3436,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "COLAB-TORCHSPEC-V2-DF2-REPLAY-PILOT-1",
+            "kind": "ticked",
+            "sha": "e4c538f1f488e3d697eea83f126d5c1fce446aa8",
+            "text": "[inference] Execute a Dec-8-approved **`<=3 G4-h` (`<=38 CU`)** Colab S4 pilot validating `Torch\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -3498,15 +3507,6 @@
             "sha": "1b77ab23c4d063bf514108b05625a6a7a4e21d9a",
             "text": "[non-inference] Resolve open `COLAB-OPENFRONTIER-10K-SFT-PILOT-1` (`NO_GO` `think_integrity=0.15\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "COLAB-TORCHSPEC-REPLAY-AND-TAP-CONTRACT-1",
-            "kind": "ticked",
-            "sha": "56f5faa918f0af863a8a2b4cca6dec2cdc75acd9",
-            "text": "[non-inference] Upgrade Colab drafter dump/trainer pipeline (`df2_dump_format.py`, `DF2-FT-1`, `\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -5424,14 +5424,14 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 421,
-      "closed_in_file": 141,
-      "dispatchable": 44,
+      "closed": 422,
+      "closed_in_file": 142,
+      "dispatchable": 43,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
-        "dep_blocked": 7,
+        "dep_blocked": 6,
         "inference_gated": 21,
         "operator_gated": 16
       },
@@ -5459,7 +5459,7 @@
         "followup_7d": 10,
         "intake_48h": 2,
         "intake_7d": 13,
-        "open_followup_backed": 35,
+        "open_followup_backed": 34,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -5645,7 +5645,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 45,
+      "open": 44,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
