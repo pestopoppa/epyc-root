@@ -33,3 +33,7 @@
   9. `[x] RTG-ARAGOG-ABLATION-AND-ACCURACY-SET-1` (`EO@ee32e8e65`, `53/53` pytest, `4/4` wiring)
   10. `[x] ARC-4LEG-CONTRACT-AND-SHADOW-CONSUMER-1` (S3: `EO@07c58ac84`, `98/98` pytest, `4/4` wiring)
 - Pre-AutoPilot code queue is 100% clear; awaiting ONLY S4 `MOBIUS-1 Flash DM-LoRA v6.1` finish -> S1 ~4-min `BF16 -c 4096` gate -> S1 `v14.2.3` fleet bring-up -> S3 `:8000` `NI=0` reload + `epyc-web` scoreboard refresh -> AutoPilot `T2 -> T3 -> T4` unpause!
+
+### 23:28Z — `[x] INF-ROLE-TIER-LATENCY-DB-1` CLOSED (`EO@9dfe0b814`, `EIR@38baf4bfb`)
+- Merged S1 live `v14.2.3` MI210 sweep (`12` cells, `120` requests) + S2 live `v14.2.2` `:8074` CPU sweep (`3` cells) into `orchestration/v1423_role_tier_latency_db.json`.
+- Real held-out `c=2` P95 MAE dropped **`1981.5 -> 1069.6 ms` (`-46.0%`)**; across all 15 live contention cells MAE dropped **`4911.7 -> 1138.6 ms` (`-76.8%`, `4.31x`)**; `65/65` pytest, `4/4` wiring.

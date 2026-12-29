@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 99
+      "open": 98
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -464,22 +464,22 @@
       "closed_in_file": 80,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 38,
+        "churn_48h": 12,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 27,
+          "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 27,
+        "closed_48h": 11,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
@@ -487,6 +487,24 @@
         "open_followup_backed": 17,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "EV-TRAJECTORY-REPLAY-VALIDITY-1",
+            "kind": "ticked",
+            "sha": "cb550a36ed30fe50a8b714bba571b32e71dbbe34",
+            "text": "[non-inference] Harden `src/autopilot_core/selective_replay.py` (`plan_selective_replay` & `merg\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "AP-BOUTE-COGNIFY-SEARCH-EFFICIENCY-1",
+            "kind": "ticked",
+            "sha": "cb550a36ed30fe50a8b714bba571b32e71dbbe34",
+            "text": "[non-inference] Add three default-off search-efficiency primitives (`intake-5053` BOute, `intake\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -539,24 +557,6 @@
             "kind": "ticked",
             "sha": "1c4eea0db3885e54ba966a9deb08ee469834580c",
             "text": "[inference] \u2014 after one AutoPilot run in shadow (mode A), report how often enforce _(2026-12-24 \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "AP-DURABLE-SESSION-AND-TYPED-RETRY-1",
-            "kind": "ticked",
-            "sha": "66a2e0799567f9a7807cc337b8ae86a0b025eb86",
-            "text": "[non-inference] Harden `epyc-orchestrator@4c572018b` `scripts/autopilot/state_store.py:152` and \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "AP-RHE-RUBRIC-GATE-AND-TRIGGER-AUDIT-1",
-            "kind": "ticked",
-            "sha": "d116b5b82c3fd0215f9093358887a2936734ae0f",
-            "text": "[non-inference] Behind default-OFF feature flags in `epyc-orchestrator@4c572018b` `scripts/autop\u2026",
             "window_48h": true
           }
         ],
@@ -2658,22 +2658,22 @@
       "closed_in_file": 141,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 22,
+        "churn_48h": 12,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 18,
+        "closed_48h": 10,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 4,
@@ -2681,6 +2681,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "RTG-KAIROS-PRIORITY-AND-TIMESLOT-KV-1",
+            "kind": "ticked",
+            "sha": "cb550a36ed30fe50a8b714bba571b32e71dbbe34",
+            "text": "[non-inference] Extend `SessionAdmissionGate` (`src/scheduling/session_admission_gate.py`) and `\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -2742,15 +2751,6 @@
             "kind": "ticked",
             "sha": "a2eae1d307689d3ae099f97661b5abd2c559ad25",
             "text": "KVU-15b \u2014 measure cache-credit misses on the serving records. [inference] (filed 2026-10-03, wor\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "KVU20-PAGED-TAIL-COW-FRESHNESS-1",
-            "kind": "ticked",
-            "sha": "d116b5b82c3fd0215f9093358887a2936734ae0f",
-            "text": "[non-inference] Clean-room implementation ONLY (ZERO `alesha-pro/llm.asm` code reuse; `MITNC-1.0\u2026",
             "window_48h": true
           }
         ],
@@ -4011,33 +4011,87 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 266,
-      "closed_in_file": 81,
+      "closed": 267,
+      "closed_in_file": 82,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 19,
-        "churn_7d": 43,
+        "churn_48h": 25,
+        "churn_7d": 49,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 18,
+          "ticked": 24,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 40,
+          "ticked": 46,
           "transferred_folded": 0
         },
-        "closed_48h": 18,
-        "closed_7d": 40,
+        "closed_48h": 24,
+        "closed_7d": 46,
         "followup_48h": 7,
         "followup_7d": 13,
         "intake_48h": 11,
         "intake_7d": 18,
         "open_followup_backed": 18,
-        "open_intake_backed": 10,
+        "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "RTG-TRAJECTORY-OPE-AND-BRANCH-SCHEMA-1",
+            "kind": "ticked",
+            "sha": "cb550a36ed30fe50a8b714bba571b32e71dbbe34",
+            "text": "[non-inference] Harden `src/routing/propensity_ope.py` & `scripts/routing/eval_routing_ope.py` (\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "RTG-INFRAMIND-DYSERVE-REGIME-GUARDS-1",
+            "kind": "ticked",
+            "sha": "cb550a36ed30fe50a8b714bba571b32e71dbbe34",
+            "text": "[non-inference] Upgrade `src/routing/decoupled_utility.py` (`intake-5052`, `5054`, building on c\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "RTG-ARAGOG-ABLATION-AND-ACCURACY-SET-1",
+            "kind": "ticked",
+            "sha": "cb550a36ed30fe50a8b714bba571b32e71dbbe34",
+            "text": "[non-inference] Implement default-off Aragog (`intake-5071`) two-step accuracy-equivalence-set t\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "RTG-CASCADE-GAMMA-MIX-AND-LAMBDA-STOP-1",
+            "kind": "ticked",
+            "sha": "cb550a36ed30fe50a8b714bba571b32e71dbbe34",
+            "text": "[non-inference] Add default-off Cascade Routing (`intake-5059`, `5062`, Apache-2.0) adapters to \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "RTG-SHERLOCK-VULNERABILITY-AND-SPEC-VERIFY-1",
+            "kind": "ticked",
+            "sha": "cb550a36ed30fe50a8b714bba571b32e71dbbe34",
+            "text": "[non-inference] Build an offline WAL replay & shadow simulator (`intake-5070` Sherlock, `intake-\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "ARC-4LEG-CONTRACT-AND-SHADOW-CONSUMER-1",
+            "kind": "ticked",
+            "sha": "cb550a36ed30fe50a8b714bba571b32e71dbbe34",
+            "text": "[non-inference] Wire a default-off production shadow consumer of `rank_roles_by_utility` at pred\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -4054,60 +4108,6 @@
             "kind": "ticked",
             "sha": "039ec14c8084cc985f05fa39b0827f83a969cc1a",
             "text": "[non-inference] Close the KVPCSPL2 loop (12.77x prompt-cache reload in v14.2.2/v14.2.3) into TD-\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "RTG-PROPENSITY-IPS-OPE-1",
-            "kind": "ticked",
-            "sha": "0de6592e8d8a29441021ae387fa6c4bca48045e3",
-            "text": "[non-inference] Propensity-logged boundary exploration plus unbiased off-policy evaluation. Scop\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "RTG-DET-VERIFIER-FIRST-CASCADE-1",
-            "kind": "ticked",
-            "sha": "0de6592e8d8a29441021ae387fa6c4bca48045e3",
-            "text": "[non-inference] Generalize the :8102 post-draft deterministic verifier into `DeterministicVerifi\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "MOBIUS-FLASH-ROCM62-AND-V5-PAIRED-1",
-            "kind": "ticked",
-            "sha": "8f4915475197cf4fd1f7134b0ed1b4172c88c53b",
-            "text": "[inference] Pin `vllm-sr/mobius-1-flash` BF16 (`15.7 GiB`) and `mobius-1-flash-INT4` (`6.4 GiB`,\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "RTG-SLAUCB-SHADOW-AND-VECTRAFLOW-CONTRACT-1",
-            "kind": "ticked",
-            "sha": "b1ecfaeec2c07d42d76476a00379ba892f518c7a",
-            "text": "[non-inference] In `epyc-orchestrator@ecc70ee5e` (`src/routing/`): (a) port `jicheng9617/sla-ucb\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "MOBIUS-FLASH-LLAMACPP-LOOP-CONTRACT-1",
-            "kind": "ticked",
-            "sha": "879e8e491383d820cc4e4441d6076025633e6974",
-            "text": "[non-inference] Author a fail-closed GGUF metadata, converter, and graph-execution specification\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "2c6f1c2f85b09b9ba77ee4be22cf4f9837a376d7",
-            "text": "TD-29.M4 \u2014 Confirm prompt-prefix cache reuse between the tool call and the typed call. [inferenc\u2026",
             "window_48h": true
           }
         ],
@@ -4218,7 +4218,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 28,
+      "open": 27,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
