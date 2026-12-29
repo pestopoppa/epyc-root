@@ -274,6 +274,7 @@
       · done when: Zero-diff mapped-vs-standard loader verification passes and paired 50%/62.5%/75% prefix receipts record VRAM fit, tok/s, KLD, and T2/T3/T4 deltas against full-expert baselines.
       · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0k.md` `research/deep-dives/intake-20261225-dec25/w1h.md` `research/deep-dives/intake-20261225-dec25/w1i.md` `research/deep-dives/intake-20261225-dec25/w2d.md`
       · tier: sonnet
+  - 2026-12-29 (operator ruling RETARGET 12:31Z): Qwen3.8-Flash-Next retired/deleted; drop that arm and run the prefix evaluation on live Qwen4-35B-A3B and DeepSeek-V4.1-Flash (DS41F-1214) only. Box stays `[ ]` OPEN. [no-belief: operator ruling]
 - [ ] **EVAL-MISTRAL5-NANO-FRONTDOOR-3WAY-1** [inference] Execute a scoped 3-way low-effort frontdoor benchmark comparing Mistral-5-Nano MXFP4 (low effort) vs Muse Glimmer 1.5 vs Qwen4-35B-A3B (intake-4580) with matched effort and sampler controls, and adopt Fireworks DeepSWE v1.1 / CyberGym prompt/tool-call parity checks plus explicit pass@1-vs-pass@3 and refusal/invalid/failed denominator accounting (intake-4578/4579) for DS41F and frontdoor scorecards.
       · done when: 3-way low-effort frontdoor receipt (latency, VRAM, quality under matched sampler/effort controls) and pass@1/pass@3 + refusal/invalid/failed denominator schema pass verification.
       · gate: none        · inputs: `research/deep-dives/intake-20261225-dec25/w0i.md`
@@ -548,3 +549,8 @@ Historical notes for PAW-3:
       · tier: sonnet
   - 2026-12-28 (Operator Ruling A4 — RETIRED/SUPERSEDED: same missing LoopCoder/Ouro modeling code & local weights blocker as GPU-PLT-1, zero local harness/tests); FOLD: superseded/no-code ✅ 2026-12-28 [no-belief: operator-pruned]
 - **M2 (monitor, no box):** Monitor only until llama.cpp merges Ling-3.3 GGUF architecture support, then schedule EPYC DDR5 comparison vs DS41F. *Monitor-only; trigger: upstream llama.cpp PR merges Ling-3.3 KDA/CSA support.* (Closed as durable monitor M2 with observable upstream llama.cpp trigger.. Ref: `research/deep-dives/intake-20261226-dec26/stage3-plan.md`.)
+
+- [ ] **ORCAROUTER-27B-UNCENSORED-VS-STOCK-AB-1** [inference] Operator-requested post-AutoPilot paired A/B of `bartowski/orcarouter_Qwen3.8-27B-Uncensored-Q8_0` vs live `:8083` Qwen3.8-27B-Q8_0, both on v14.2.1 + DFlash2-Q8_0 + GateSight keep=0.5, over coding/math/reasoning/refusal-parity suites.
+      · done when: paired per-suite report (accuracy, refusal-parity, tok/s with n/threads/ctx shape) with a verdict on the uncensored variant vs stock.
+      · gate: none        · est: 45 min post-AutoPilot MI210 window
+      [no-belief: operator request]

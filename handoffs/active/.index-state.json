@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-28",
-      "open": 26
+      "open": 27
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -2107,22 +2107,22 @@
       "closed_in_file": 143,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 20,
-        "churn_7d": 44,
+        "churn_48h": 21,
+        "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 38,
+          "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 17,
-        "closed_7d": 38,
+        "closed_48h": 18,
+        "closed_7d": 39,
         "followup_48h": 4,
         "followup_7d": 10,
         "intake_48h": 2,
@@ -2130,6 +2130,15 @@
         "open_followup_backed": 33,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "UFH-ANDROID-CUA-DUPLEX-1",
+            "kind": "ticked",
+            "sha": "2385c68a3822b54a396a49f8141c4b30562976ad",
+            "text": "[non-inference] Phase 3 (Continuous Hands-Free Skydive Duplex Loop): connect `clients/android/uf\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -2191,15 +2200,6 @@
             "kind": "ticked",
             "sha": "fc0312593616cea40f1bed76a16ffc1cb67186a6",
             "text": "WP-15 \u2014 Replay-score KV-length-aware instance selection on the frontdoor fleet (intake-2119#reco\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "45617e71941d02cc6961ceeda2f0eb17052fb311",
-            "text": "[operator-decision] HS-19 \u2014 prepare the harness\u2194orchestrator INTERFACE discussion for the operat\u2026",
             "window_48h": true
           }
         ],
@@ -2546,7 +2546,7 @@
         "evidence": null
       },
       "refused": {
-        "617": "dep"
+        "618": "dep"
       },
       "row_id": "INF-65",
       "state": "active",
@@ -3294,7 +3294,7 @@
         "followup_7d": 7,
         "intake_48h": 0,
         "intake_7d": 7,
-        "open_followup_backed": 1,
+        "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -3480,7 +3480,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 3,
+      "open": 4,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3489,7 +3489,7 @@
       },
       "row_id": "EVL-02",
       "state": "active",
-      "total": 202
+      "total": 203
     },
     "numa-placement-and-contention.md": {
       "archived_closed": 248,
