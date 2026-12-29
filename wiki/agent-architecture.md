@@ -6090,3 +6090,16 @@ Source References:
 - [Stage 3 plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
 - [December 29 intake progress](../progress/2026-12/2026-12-29-research-intake.md)
 - [Android CUA handoff](../handoffs/active/harness-program.md)
+
+### Compiled Update (2026-12-29, intake-20261229-arch-review)
+
+- **Guarded workflow autotuning (P6/D2).** Cognify contributes role-sensitivity pruning and chunked successive halving to workflow search. Apply these to `prompt_forge` and the existing search surfaces, with mutations mediated by `mutation_apply_gate`. D2 declines the autonomous source-rewrite cog. (`intake-5060`, `intake-5061`)
+- **Verifier placement and speculative run-ahead (P8).** Sherlock profiles vulnerability by injecting faults at temperature zero, then compares learned placement with zero-training Algorithm 1 (terminal, initial, then fan-in priority) at the same verifier budget. Eq. 8 bounds speculative downstream execution by verifier latency and caps expected waste by mismatch probability times execution and verification cost. Shadow replay accounts for rollback, including full rollback for code and math mismatches. (`intake-5070`)
+- **Protocol ownership and policy receipts (P10).** Rayline CLI places model choice at the ARC gateway and preserves the harness request protocol. Its routing fork consumes signals, preferences and policy. The local shadow contract distinguishes routing controls from metadata and carries requested, selected and executing model and effort through a unified lookup and generation receipt. (`intake-5065`, `intake-5068`)
+
+#### Source References (2026-12-29, intake-20261229-arch-review)
+
+- [Cognify workflow autotuning](../research/deep-dives/intake-20261229-arch-review/w0_cognify.md)
+- [Sherlock and Aragog deep dive](../research/deep-dives/intake-20261229-arch-review/w1_sherlock_aragog.md)
+- [Rayline CLI and protocol ownership](../research/deep-dives/intake-20261229-arch-review/w1_rayline_cli_arc.md)
+- [Stage 3 plan and shadow contracts](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)

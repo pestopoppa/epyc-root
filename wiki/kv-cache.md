@@ -1908,3 +1908,15 @@ Sources: `docs/reports/ea-27b-evict-audit-20261120.md`, `progress/2026-11/2026-1
 - **`KV-PROMPTCACHE-SAVE-AND-KEEP-RESTORE-1`:** `KVPCSPL2` atomic hybrid-GDN checkpoint spill, `96/96` unit PASS, `0` `forced_full`; promoted in `v14.2.2`.
 - Branched-turn disk reload: MI210 `99.38%` / `12.77x`; Zen 5 `98.17%` / `4.57x`.
 - Source: [progress/2026-12/2026-12-29-s1-mi210.md](../progress/2026-12/2026-12-29-s1-mi210.md)
+
+### Compiled Update (2026-12-29, intake-20261229-arch-review)
+
+- **Predict KV pressure at admission (P7).** Kairos ranks workflows by remaining latency using Wasserstein distance plus one-dimensional MDS or mean-remaining SRPT. The admission replay projects prompt KV plus decode rate times elapsed seconds in 0.5-second slots through modal completion time. Compare p95 and eviction counts on the same frozen bursts, with a 10% p95 improvement and zero eviction regression required for adoption. (`intake-5072`)
+- **Include KV cells in routing (P3).** Feed `kv_cells_used / kv_cells_size` from `parse_kv_cell_metrics` into `LoadRegimeClassifier` so cell pressure contributes to tier load alongside slot occupancy. (`intake-5052`)
+- **Incremental retained causal pooling (M2).** Rayline's vLLM fork retains encoder pooling state across turns, gathers requested rows per input, and falls back to reconstruction. The monitor requires a compatible encoder and repeated scoring above 15 ms p50 or 5% of request latency before revisiting the patch. (`intake-5069`)
+
+#### Source References (2026-12-29, intake-20261229-arch-review)
+
+- [Kairos deep dive](../research/deep-dives/intake-20261229-arch-review/w1_kairos_r2router.md)
+- [Retained pooling patch deep dive](../research/deep-dives/intake-20261229-arch-review/w1_rayline_sr_vllm.md)
+- [Stage 3 plan and admission gates](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)

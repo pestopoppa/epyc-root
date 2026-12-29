@@ -1703,3 +1703,18 @@ Sources: [routing-program](../handoffs/active/routing-program.md) · [autopilot-
 - **`MOBIUS-FLASH-ROCM62-AND-V5-PAIRED-1` (`EIR@fb8001dd0`):** 6-arm, 2,354-prompt paired MI210 eval; `C_BF16` `+8.59 pp` on T4, but `keep_incumbents` on v5 (TD-19/TD-16/PyTorch latency); native `llama.cpp` HIP parity `30/30`.
 - **`v14.2.3@380a549f0`:** `branch_local` Pass 1 frozen-core LoRA invariant fixes probability inversion `0.831 -> 0.00135`.
 - Source: [progress/2026-12/2026-12-29-s1-mi210.md](../progress/2026-12/2026-12-29-s1-mi210.md)
+
+### Compiled Update (2026-12-29, intake-20261229-arch-review)
+
+- **Deadline and load-aware dispatch (P3).** InfraMind combines remaining critical-path budget with queue depth, latency and KV-cell occupancy. Dyserve switches only undispatched work between variants, with high/low thresholds, dominant-model load checks, minimum dwell and a quality-drop cap. (`intake-5052`, `intake-5054`)
+- **Trajectory support (P2).** The Replay Gap's live forks and matched controls show why binary route overlap is insufficient for off-policy evaluation. Require target-action support along the trajectory, report unsupported comparisons as unevaluable, bootstrap by episode, and retain tool state, prefix hashes and rollout costs for branch capture. (`intake-5056`, `intake-5057`, `intake-5063`)
+- **Rayline ARC-1.0 shadow routing (P10).** Compare ARC and MOBIUS Flash under the same monetary, static-latency and live-prefix/load cost views. The default-off ingress consumer records four usage legs and requested, selected and executing identities. Keep lookup and generation under one policy receipt, normalize encoder row order, and rebuild retained state on divergence. (`intake-5058`, `intake-5065`, `intake-5066`, `intake-5067`, `intake-5068`)
+- **Cascade Routing (P5).** Theorem 1 mixes cheapest and most expensive utility ties to meet a mean budget and logs exact marginal propensities. Theorems 2–3 compare stopping with the expected best quality of additional calls after accounting for their cost and the verifier's evidence. (`intake-5059`, `intake-5062`)
+- **Verifier placement and per-call model selection (P4/P8).** Sherlock tests fault-derived vulnerability against a zero-training topology baseline at matched verifier budget. Aragog selects the lowest-latency role among accuracy-equivalent candidates. The HW-Router cross-check adds the static latency prior missing from that earlier comparison and tests whether per-call adaptation earns its added complexity. (`intake-5070`, `intake-5071`, `intake-1797#04`)
+- **Joint role and output budget (P9).** R2-Router's length-conditioned utility requires a local compliance probe on quantized roles before fitting the budget surface. S0 closed all 10 pure-CPU boxes in `88221cf6e` and `cb550a36e`, with the ARC shadow consumer at `EO@07c58ac84`. P9 and the other three local inference probes were outside that closure. (`intake-5073`)
+
+#### Source References (2026-12-29, intake-20261229-arch-review)
+
+- [Architecture review intake digest](../research/deep-dives/intake-digests/2026-12-29-ids-5052-5073.md)
+- [Stage 3 plan and HW-Router cross-check](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)
+- [S0 pure-CPU closure receipts](../progress/2026-12/2026-12-29-s0-strategic.md)

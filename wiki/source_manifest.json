@@ -5,26 +5,28 @@
     "handoff-blocked": 1,
     "handoff-completed": 382,
     "progress": 1543,
-    "research": 715
+    "research": 727
   },
   "kind": "project-wiki-source-manifest",
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 1,
-      "changed": 0,
+      "added": 12,
+      "changed": 1,
       "removed": 0
     },
-    "at": "2026-12-29T21:35:03Z",
+    "at": "2026-12-29T23:29:45Z",
     "scope_paths": [
-      "progress/2026-12/2026-12-29-s1-mi210.md"
+      "progress/2026-12/2026-12-29-research-intake.md",
+      "research/deep-dives/intake-20261229-arch-review",
+      "research/deep-dives/intake-digests/2026-12-29-ids-5052-5073.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-12-29T21:35:03Z",
+  "scan_time": "2026-12-29T23:29:45Z",
   "schema_version": 1,
-  "source_set_hash": "5dff4728cbafa07ba426e65c912eef4e93afb24090407eea4ecc7f98ed18d00c",
+  "source_set_hash": "889695a268674721e45c3a14909a1c8e90ec25a1d9f2d1aa83cd8541baa76ea5",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -4835,6 +4837,94 @@
       "type": "research"
     },
     {
+      "content_hash": "d0e211022cafed54ccc8c3d703586a2c32344e8c7b6d862a7dd9d876b1796da0",
+      "modified": "2026-12-29T23:25:12Z",
+      "path": "research/deep-dives/intake-20261229-arch-review/stage3-plan.md",
+      "size": 163764,
+      "title": "Stage 3 Research-Intake Plan \u2014 2026-12-29 Architecture Review (`intake-20261229-arch-review`)",
+      "type": "research"
+    },
+    {
+      "content_hash": "10ab6b5a2896612c3c1a8ddf52b80090322fedcc139aa33b2a0e58cfd99ec63c",
+      "modified": "2026-12-29T23:25:12Z",
+      "path": "research/deep-dives/intake-20261229-arch-review/w0_assay_arc.md",
+      "size": 21215,
+      "title": "w0_assay_arc",
+      "type": "research"
+    },
+    {
+      "content_hash": "a68e58289bf261c230de17e139a06b240a4e8a2471e08a760d6b1c629b12853a",
+      "modified": "2026-12-29T23:25:12Z",
+      "path": "research/deep-dives/intake-20261229-arch-review/w0_boute_cascade.md",
+      "size": 10884,
+      "title": "w0_boute_cascade \u2014 BOute joint MOBO and Cascade Routing",
+      "type": "research"
+    },
+    {
+      "content_hash": "0223172c140e4623960500b3dc705702d3f656d3f495a533cb53d0cc93a77b9f",
+      "modified": "2026-12-29T23:25:12Z",
+      "path": "research/deep-dives/intake-20261229-arch-review/w0_cognify.md",
+      "size": 7843,
+      "title": "w0_cognify \u2014 Cognify / AdaSeek hierarchical workflow autotuning",
+      "type": "research"
+    },
+    {
+      "content_hash": "07199a35f2b7320592ac7d577c265028c5b2a264dbc4b248b981f2cf74a53661",
+      "modified": "2026-12-29T23:25:12Z",
+      "path": "research/deep-dives/intake-20261229-arch-review/w0_inframind_dyserve.md",
+      "size": 13144,
+      "title": "Stage-2 Deep Dive \u2014 w0_inframind_dyserve (InfraMind + Dyserve)",
+      "type": "research"
+    },
+    {
+      "content_hash": "5f86ea6752b0e35733e923872a91c862212e384625cc6725d1510c4bf17a682c",
+      "modified": "2026-12-29T23:25:12Z",
+      "path": "research/deep-dives/intake-20261229-arch-review/w0_replay_gap.md",
+      "size": 16043,
+      "title": "w0_replay_gap",
+      "type": "research"
+    },
+    {
+      "content_hash": "e47c8309938bfb27f9833fd27378ecdae53edb93fed7a396c4cbde20d7630783",
+      "modified": "2026-12-29T23:25:12Z",
+      "path": "research/deep-dives/intake-20261229-arch-review/w1_cascade_replay.md",
+      "size": 12349,
+      "title": "w1_cascade_replay",
+      "type": "research"
+    },
+    {
+      "content_hash": "9f9ba13e7e592bd6e90dac867c9d45ff25ef1bc914979b0d9293f6e3dbeb7905",
+      "modified": "2026-12-29T23:25:12Z",
+      "path": "research/deep-dives/intake-20261229-arch-review/w1_kairos_r2router.md",
+      "size": 9428,
+      "title": "Stage-2 Deep Dive \u2014 w1_kairos_r2router (Kairos + R2-Router, wave 1 from InfraMind intake-5052)",
+      "type": "research"
+    },
+    {
+      "content_hash": "102bee1427c0f087b5ef2755a7cb4022ff025946a6397786d04158a2dcd67f48",
+      "modified": "2026-12-29T23:25:12Z",
+      "path": "research/deep-dives/intake-20261229-arch-review/w1_rayline_cli_arc.md",
+      "size": 15326,
+      "title": "w1_rayline_cli_arc",
+      "type": "research"
+    },
+    {
+      "content_hash": "eac0213b6ef741d9d2e7a8e7a7532128733842500e82b6643b956eb3247967bc",
+      "modified": "2026-12-29T23:25:12Z",
+      "path": "research/deep-dives/intake-20261229-arch-review/w1_rayline_sr_vllm.md",
+      "size": 10366,
+      "title": "atlasfutures/semantic-router \u2014 fork-specific ARC routing",
+      "type": "research"
+    },
+    {
+      "content_hash": "c835e7a6267865c61f6d17f57a33e7a52d4e3e7a29f92b4f76467a448d02bd47",
+      "modified": "2026-12-29T23:25:12Z",
+      "path": "research/deep-dives/intake-20261229-arch-review/w1_sherlock_aragog.md",
+      "size": 9888,
+      "title": "Stage-2 Deep Dive \u2014 w1_sherlock_aragog (Sherlock + Aragog)",
+      "type": "research"
+    },
+    {
       "content_hash": "f3aa29065ddc6dd4323d9a0fee4121817983e74e6099b79bfe8e5591d53249f4",
       "modified": "2026-12-29T18:44:14Z",
       "path": "research/deep-dives/intake-20261229-dec29/k0_bench_rsi_trinity.md",
@@ -6800,6 +6890,14 @@
       "path": "research/deep-dives/intake-digests/2026-12-29-ids-4961-5051.md",
       "size": 398575,
       "title": "Intake dive digest \u2014 2026-12-29, intake-4961#record .. intake-5051#record",
+      "type": "research"
+    },
+    {
+      "content_hash": "2bd3e9a73452ff02541e28b6ea9c19e70a146d39ac202e56f20ee49bcbd07ee5",
+      "modified": "2026-12-29T23:25:12Z",
+      "path": "research/deep-dives/intake-digests/2026-12-29-ids-5052-5073.md",
+      "size": 108891,
+      "title": "Intake dive digest \u2014 2026-12-29, intake-5052#record .. intake-5073#record",
       "type": "research"
     },
     {
@@ -21227,10 +21325,10 @@
       "type": "progress"
     },
     {
-      "content_hash": "0740b046f3cbb558f9c05dd733395c6d62a4ee35c698e1aea53afa516e1a365f",
-      "modified": "2026-12-29T18:51:25Z",
+      "content_hash": "fb85f018f46cd580fc968cded8f59ba7a15cc62136a92bd6bd9a545adc427c21",
+      "modified": "2026-12-29T23:29:30Z",
       "path": "progress/2026-12/2026-12-29-research-intake.md",
-      "size": 6156,
+      "size": 10535,
       "title": "Research Intake & Backlog Coordination \u2014 2026-12-29",
       "type": "progress"
     },
@@ -26371,7 +26469,7 @@
       "type": "handoff-active"
     }
   ],
-  "total_new": 3293,
+  "total_new": 3305,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",

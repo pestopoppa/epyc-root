@@ -4870,3 +4870,16 @@ Sources: [autopilot-program](../handoffs/active/autopilot-program.md) · [routin
 - [CUDA X-Ray deep dive](../research/deep-dives/intake-20261229-dec29/k0_xray_shelf.md)
 - [ColabFold-CUDA deep dive](../research/deep-dives/intake-20261229-dec29/k0_colabfold_mobius.md)
 - [RSI-Galaxy and The Trinity deep dive](../research/deep-dives/intake-20261229-dec29/k0_bench_rsi_trinity.md)
+
+### Compiled Update (2026-12-29, intake-20261229-arch-review)
+
+- **Spend search budget on sensitive roles (P6/M4/D2).** Cognify's AdaSeek first screens one role at a time on T0 with other roles pinned, then prunes low-spread parameters before broader search. Within candidate chunks, successive halving retains the best fraction and spends more budget on survivors. Monitor nested AdaSeek round scaling (M4) when AutoPilot runs explicit structural, numeric and prompt rounds across at least three simultaneous species. D2 declines autonomous source rewriting and keeps workflow search on the guarded mutation surfaces. (`intake-5060`, `intake-5061`)
+- **Search in load-fraction space (P6).** BOute uses empirical per-role CDFs to map thresholds to load fractions. Log latency and logit quality put the objectives in coordinates suited to search, with a deterministic CDF round-trip check before enabling the transforms. (`intake-5053`)
+- **Agents propose, code disposes (P1).** Assay lets agents suggest optimizations and deterministic gates decide promotion. Runner-owned wall clocks, original-engine rescoring of timed tokens, held-out prompts and dependency-aware revalidation protect the search objective. (`intake-5055`)
+- **Selective replay validity (P2).** Reuse cached evaluations only when the affected role set, descendant/tool-role traces, fork-state and message-prefix fingerprints support the original continuation. A mismatch forces full evaluation before ranking mutations. (`intake-5056`, `intake-5057`)
+
+#### Source References (2026-12-29, intake-20261229-arch-review)
+
+- [Stage 3 plan and search controls](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)
+- [Cognify deep dive](../research/deep-dives/intake-20261229-arch-review/w0_cognify.md)
+- [Architecture review intake digest](../research/deep-dives/intake-digests/2026-12-29-ids-5052-5073.md)

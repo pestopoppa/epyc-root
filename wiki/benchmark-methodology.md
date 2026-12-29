@@ -8124,3 +8124,15 @@ The November 26 intake kept source verification and local testing separate. Thre
 - [benchrel deep dive](../research/deep-dives/intake-20261229-dec29/k0_bench_rsi_trinity.md)
 - [benchrel closed-form derivations](../research/deep-dives/intake-20261229-dec29/k2_occ_bench_forms.md)
 - [ProvGauge deep dive](../research/deep-dives/intake-20261229-dec29/k0_hapc_slaucb_provgauge.md)
+
+### Compiled Update (2026-12-29, intake-20261229-arch-review)
+
+- **Inference-throughput Assay and the local 6+2 ladder (P1).** S1 checks numerics and artifact integrity, S2 isolated kernel performance and available KV VRAM, S3 per-model throughput and quality, S4 co-resident stack contention, S5 fixed-policy verified goodput, and S6 re-optimized-policy verified goodput. S7 independently times the run, checks protected unseen prompts and rescores the exact timed tokens on the original engine. S8 requires selective leave-one-out revalidation after changes to shape, cache, concurrency, dtype or graph. S0 closed S7/S8 in `88221cf6e`. The inference-throughput Assay and the skill-attribution ASSAY have separate records. The remaining experimental HIP probe covers cold/warm fixed-buffer replay and subtracts integration tax from reachable gain. (`intake-5055`, `intake-2229#record`)
+- **Replay Gap and replay validity (P2).** Live model swaps rewrote 61–94% of post-fork actions in the reported SWE-bench trajectories, exposing the risk of scoring a model against the original continuation in open-loop replay. Trajectory-aware OPE checks support and resamples whole episodes. `selective_replay` requires matching descendant/tool-role traces, fork-state and message-prefix fingerprints before reusing a result, and falls back to full evaluation when validity fails. The pinned branched dataset supplies matched same-model controls. (`intake-5056`, `intake-5057`, `intake-5063`)
+
+#### Source References (2026-12-29, intake-20261229-arch-review)
+
+- [Kernel promotion ladder and audit stages](../docs/policy/kernel-promotion-ladder.md)
+- [Stage 3 plan and skill-ASSAY cross-check](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)
+- [Replay Gap paper and implementation deep dive](../research/deep-dives/intake-20261229-arch-review/w0_replay_gap.md)
+- [Cascade and branched replay fixtures](../research/deep-dives/intake-20261229-arch-review/w1_cascade_replay.md)

@@ -7766,3 +7766,14 @@ Sources: [progress 2026-11-23 autokernel](../progress/2026-11/2026-11-23-autoker
 - **`V142-BLOOD` / `V142-SLEEK`:** shared-prefix KV + 2D utility and GDN value-tile/Tundra KV A/Bs closed NO-GO.
 - **`v14.2.3` `GGML_HIP_MMQ_MAX_N=512`:** CDNA2 prefill physics: BF16 MFMA (`181 TFLOPS`) beats `Q4_K_M` dp4a MMQ (`22.6 TOPS`) on pure-prefill `MOBIUS`; default restored to `512` (`gpu-20261229-380a549f0-v14.2.3`).
 - Source: [progress/2026-12/2026-12-29-s1-mi210.md](../progress/2026-12/2026-12-29-s1-mi210.md)
+
+### Compiled Update (2026-12-29, intake-20261229-arch-review)
+
+- **Verify HIP replay and measure integration tax (P1).** The Assay probe captures cold and warm HIP graphs, then replays new data in the same fixed buffers. Exercise aliased, offset and non-contiguous views, check caller-input preservation and sample fresh-process driver VRAM. Weight `gap_budget` by production shape and union-time intervals using a null-site opportunity bound, baseline-wrapper tax and dependency-keyed harness-to-engine transfer. This is a separate inference probe from the closed CPU audit stages. (`intake-5055`)
+- **Native ARC-1.0 parity (P10).** The planned screen compares the pinned `llama.cpp` `b11669` GGUF encoder against PyTorch on MI210 gfx90a HIP and EPYC AVX-512, checking the 8,192-token chunk budget, output flags, final normalization and GatedDeltaNet state reset. Test Stage-1 float64 calibrated ensemble heads and Stage-2 float32 quality and four-leg usage heads independently of the 24-layer question head. Record maximum absolute difference, latency and VRAM footprint on frozen fixtures. (`intake-5058`, `intake-5066`, `intake-5067`)
+
+#### Source References (2026-12-29, intake-20261229-arch-review)
+
+- [Assay and ARC deep dive](../research/deep-dives/intake-20261229-arch-review/w0_assay_arc.md)
+- [Rayline CLI and native encoder deep dive](../research/deep-dives/intake-20261229-arch-review/w1_rayline_cli_arc.md)
+- [Stage 3 plan and experimental probes](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)

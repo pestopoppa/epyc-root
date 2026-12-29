@@ -3403,3 +3403,16 @@ Sources: `docs/design/rowflow2-20261105.md`, `docs/design/mi210-eval-lane-fleet-
 - [rocm-kernel-authoring](../handoffs/active/rocm-kernel-authoring.md) — Q8-SERVED-IDLE/CKPT/DEV-SELECT/DEV-INJECT/SMALLOP boxes
 - [autokernel-akx-program](../handoffs/active/autokernel-akx-program.md) — W1-burst floor and ub-sweep origin notes
 - [autokernel-loop](../handoffs/active/autokernel-loop.md) — AK-SURFACE-SERVING-1
+
+### Compiled Update (2026-12-29, intake-20261229-arch-review)
+
+- **Serving inputs and regime switches (P3/M3).** InfraMind combines live queue depth, latency and KV-cell pressure with a workflow deadline. Dyserve admits switches for undispatched work only, with dominant-model load checks, hysteresis, minimum dwell and a quality-drop cap. M3 tracks the PuLP/CBC materialized-DAG ILP over model/role and verifier assignments with precedence and makespan constraints. Revisit it when workflows with at least four concurrent DAG nodes exceed 10% of traffic and per-call utility leaves over a 5% makespan gap. (`intake-5052`, `intake-5054`)
+- **Contended deployment choices (P4/P6).** BOute expresses model routing as load fractions and motivates a measured role-by-tier P95 concurrency table to price queueing. Aragog scopes live latency comparisons to an accuracy-equivalent set, with a static-prior baseline to quantify the value of per-call adaptation. (`intake-5053`, `intake-5071`)
+- **Priority and run-ahead (P7/P8).** Kairos prioritizes workflows using remaining latency and projects KV growth in 0.5-second slots for admission. Sherlock places verifiers under a fixed budget and estimates whether bounded downstream run-ahead can repay expected rollback waste. Both local CPU closures delivered replay tooling. (`intake-5072`, `intake-5070`)
+- **Retained causal pooling (M2).** Rayline's experimental vLLM patch at `dca0ed16e5` retains incremental pooling state with per-input gather and reconstruction fallback. Revisit with a compatible local encoder if repeat scoring exceeds 15 ms p50 or 5% of request latency in ARC shadow telemetry. (`intake-5069`)
+
+#### Source References (2026-12-29, intake-20261229-arch-review)
+
+- [Stage 3 plan and monitor triggers](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)
+- [Architecture review intake digest](../research/deep-dives/intake-digests/2026-12-29-ids-5052-5073.md)
+- [Rayline semantic-router and vLLM deep dive](../research/deep-dives/intake-20261229-arch-review/w1_rayline_sr_vllm.md)

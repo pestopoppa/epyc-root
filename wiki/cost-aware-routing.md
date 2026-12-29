@@ -687,3 +687,18 @@ Sources: [scoring-infra-standardization](../handoffs/active/eval-tower-program.m
 - [Stage 3 plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
 - [SLA-UCB review](../research/deep-dives/intake-20261229-dec29/k0_hapc_slaucb_provgauge.md)
 - [VectraFlow-D review](../research/deep-dives/intake-20261229-dec29/k0_msgboard_vectraflow.md)
+
+### Compiled Update (2026-12-29, intake-20261229-arch-review)
+
+- **Load fractions and measured latency (P6).** BOute's empirical score CDF maps raw thresholds to per-role load fractions. Fit on log latency and logit quality, with bounded quality inputs. The separate serving probe measures a P95 lookup by role, tier and concurrency 1–8, with a static prior for missing cells and held-out prediction error against the linear queueing model. (`intake-5053`)
+- **Deadline and cost pressure (P3).** InfraMind normalizes remaining critical-path time for deadline-aware utility and uses clipped dual ascent, `lambda <- clip(lambda + eta * (mean_normalized_cost - 1), 0, lambda_max)`. Realized cost above budget raises the penalty and slack lowers it. (`intake-5052`)
+- **Mean-budget mixing and stopping (P5).** Theorem 1 binary-searches lambda and mixes cheapest and most expensive maximizers of quality minus lambda times cost with weight gamma. Theorems 2–3 compare stopping with the expected maximum quality over longer cascade prefixes or other eligible supersets, charging summed cost. Calibrate estimators and lambda on separate folds, align routing and cascade cost polarity, and log exact marginal propensities. (`intake-5059`, `intake-5062`)
+- **Four-leg usage (P10).** ARC prices uncached input, cache reads, cache writes and output independently. Keep those usage predictions fixed in a price-only replay while recomputing expected cost and utility. Carry model and effort identities alongside the estimates through lookup and generation. (`intake-5058`, `intake-5065`, `intake-5066`, `intake-5067`, `intake-5068`)
+- **Aragog ablation (P4).** Compare five arms (JSQ, fixed workflow, per-input FLOPs, arrival-time Per-input+, per-call Per-input++) against the HW-Router static-latency reference across load levels. Apply the accuracy-equivalence gate before minimizing latency and require a one-point improvement over the static prior before advancing per-call adaptation. (`intake-5071`, `intake-1797#04`)
+- **Length-compliance gate (P9).** Probe 200 frozen prompts at 50, 100, 200, 500 and 1,000 output tokens. Fit the six-anchor PCHIP role-budget utility only if at least two quantized roles meet the cap within 10% on at least 75% of their trials. (`intake-5073`)
+
+#### Source References (2026-12-29, intake-20261229-arch-review)
+
+- [Stage 3 plan and local gates](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)
+- [BOute and Cascade Routing deep dive](../research/deep-dives/intake-20261229-arch-review/w0_boute_cascade.md)
+- [Architecture review intake digest](../research/deep-dives/intake-digests/2026-12-29-ids-5052-5073.md)
