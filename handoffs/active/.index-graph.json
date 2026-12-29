@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T04:16:40Z",
-  "head_sha": "418c18a296eb54cf6e6f47d950bae011b051b750",
+  "generated_at": "2026-12-29T09:21:29Z",
+  "head_sha": "4fc5900b4cbb8cb01bcaf7d334d6f3dd172e3075",
   "inflow_summary": {
-    "churn_48h": 196,
+    "churn_48h": 197,
     "churn_7d": 559,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 169,
+      "ticked": 170,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,10 +211,10 @@
       "ticked": 446,
       "transferred_folded": 0
     },
-    "closed_48h": 169,
+    "closed_48h": 170,
     "closed_7d": 446,
-    "followup_48h": 5,
-    "followup_7d": 94,
+    "followup_48h": 6,
+    "followup_7d": 95,
     "intake_48h": 35,
     "intake_7d": 147,
     "retired_churn_48h": [],
@@ -1587,31 +1587,31 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 189,
-      "closed_in_file": 51,
-      "dispatchable": 13,
+      "closed": 190,
+      "closed_in_file": 52,
+      "dispatchable": 12,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
-        "inference_gated": 3,
+        "inference_gated": 2,
         "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 6,
         "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1620,15 +1620,24 @@
           "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 4,
         "closed_7d": 17,
-        "followup_48h": 2,
-        "followup_7d": 3,
+        "followup_48h": 3,
+        "followup_7d": 4,
         "intake_48h": 0,
         "intake_7d": 5,
-        "open_followup_backed": 12,
+        "open_followup_backed": 11,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "KVC-GATESIGHT-HIPGRAPH-SAFE-CAPTURE-1",
+            "kind": "ticked",
+            "sha": "4fc5900b4cbb8cb01bcaf7d334d6f3dd172e3075",
+            "text": "[inference] [owner: S1] Replace `ggml_backend_sched_set_eval_callback` (`cb_eval`) in `src/llama\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -1691,18 +1700,18 @@
             "sha": "3cf5912455ceb267a59c80f4962ae70df98d19d7",
             "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "EA-POOL-SCREEN",
-            "kind": "ticked",
-            "sha": "bd47dfd557b7ce5123b8ad6ac5ee517f8d392902",
-            "text": "[inference] Screen eviction-and-selection variants on the hybrid 27B with the AM-PORT-2B 60-item\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
+          {
+            "date": "2026-12-29",
+            "id": "KVC-GATESIGHT-HIPGRAPH-SAFE-CAPTURE-1",
+            "intakes": [],
+            "title": "[inference] [owner: S1] Replace `ggml_backend_sched_set_eval_callback` (`cb_eval`) in `src/llama\u2026",
+            "ts": "2026-12-29T04:16:42+00:00",
+            "via": "handoffs(long-context): file KVC-GATESIGHT-HIPGRAPH-SAFE",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "id": "KVC-GATESIGHT-FUSED-EXTRACT-1",
@@ -1794,9 +1803,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 13,
+      "open": 12,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
