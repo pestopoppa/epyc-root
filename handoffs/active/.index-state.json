@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 98
+      "open": 97
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -4020,8 +4020,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 259,
-      "closed_in_file": 74,
+      "closed": 260,
+      "closed_in_file": 75,
       "guarded": 0,
       "inflow": {
         "churn_48h": 18,
@@ -4044,7 +4044,7 @@
         "followup_7d": 13,
         "intake_48h": 3,
         "intake_7d": 10,
-        "open_followup_backed": 19,
+        "open_followup_backed": 18,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -4126,7 +4126,7 @@
             "id": "MOBIUS-PREFIX-BIDIR-SINGLEPASS-MASK-1",
             "intakes": [],
             "title": "[inference] Implement single-pass block-causal prefix_bidir attention mask (state full-bidir, qu\u2026",
-            "ts": "2026-12-29T21:35:02+00:00",
+            "ts": "2026-12-29T21:36:13+00:00",
             "via": "wrap-up(s1): thorough Path-B boundary wrap-up (2 derived",
             "window_48h": true
           },
@@ -4227,7 +4227,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 27,
+      "open": 26,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4347,7 +4347,7 @@
             "id": "SPEC-DSPINE2-LITE-TRIGGER-1",
             "intakes": [],
             "title": "[inference] Prototype and A/B DSpine2-Lite long-range retrieval bridge (or dynamic DFlash2-to-MT\u2026",
-            "ts": "2026-12-29T21:35:02+00:00",
+            "ts": "2026-12-29T21:36:13+00:00",
             "via": "wrap-up(s1): thorough Path-B boundary wrap-up (2 derived",
             "window_48h": true
           },

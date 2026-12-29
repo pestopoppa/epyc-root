@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T21:35:35Z",
-  "head_sha": "cb09fef3c00ffb7d321c77975240344d1bfad7c8",
+  "generated_at": "2026-12-29T21:57:01Z",
+  "head_sha": "8354ad094deb15d371394f90d685748a4b247ccd",
   "inflow_summary": {
     "churn_48h": 185,
     "churn_7d": 584,
@@ -1471,7 +1471,7 @@
             "id": "SPEC-DSPINE2-LITE-TRIGGER-1",
             "intakes": [],
             "title": "[inference] Prototype and A/B DSpine2-Lite long-range retrieval bridge (or dynamic DFlash2-to-MT\u2026",
-            "ts": "2026-12-29T21:35:02+00:00",
+            "ts": "2026-12-29T21:36:13+00:00",
             "via": "wrap-up(s1): thorough Path-B boundary wrap-up (2 derived",
             "window_48h": true
           },
@@ -4323,20 +4323,20 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 259,
-      "closed_in_file": 74,
-      "dispatchable": 27,
+      "closed": 260,
+      "closed_in_file": 75,
+      "dispatchable": 26,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
-        "dep_blocked": 7,
-        "inference_gated": 7,
+        "actionable": 0,
+        "dep_blocked": 6,
+        "inference_gated": 8,
         "operator_gated": 12
       },
       "guarded": 0,
@@ -4363,7 +4363,7 @@
         "followup_7d": 13,
         "intake_48h": 3,
         "intake_7d": 10,
-        "open_followup_backed": 19,
+        "open_followup_backed": 18,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -4445,7 +4445,7 @@
             "id": "MOBIUS-PREFIX-BIDIR-SINGLEPASS-MASK-1",
             "intakes": [],
             "title": "[inference] Implement single-pass block-causal prefix_bidir attention mask (state full-bidir, qu\u2026",
-            "ts": "2026-12-29T21:35:02+00:00",
+            "ts": "2026-12-29T21:36:13+00:00",
             "via": "wrap-up(s1): thorough Path-B boundary wrap-up (2 derived",
             "window_48h": true
           },
@@ -4547,7 +4547,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1 post-S1 GPU restore + reload :8000 NI=0; URE-1/URE-3 ablation",
-      "open": 27,
+      "open": 26,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
