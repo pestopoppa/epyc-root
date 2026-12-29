@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 45
+      "open": 44
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2329,33 +2329,42 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 417,
-      "closed_in_file": 81,
+      "closed": 418,
+      "closed_in_file": 82,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 17,
-        "churn_7d": 33,
+        "churn_48h": 18,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 30,
+          "ticked": 31,
           "transferred_folded": 0
         },
-        "closed_48h": 17,
-        "closed_7d": 30,
+        "closed_48h": 18,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 5,
         "intake_7d": 11,
         "open_followup_backed": 2,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "V142-BLOOD-SHARED-KV-AND-2D-UTILITY-HIP-1",
+            "kind": "ticked",
+            "sha": "83d651d4c23b3f1873b4328e9a9202a26247bc41",
+            "text": "[inference] On experimental `llama.cpp` `gfx90a` branch (sealed `v14.2.1` untouched; **STRICT `M\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2417,15 +2426,6 @@
             "kind": "ticked",
             "sha": "1263bafde0f9210f1b919c973ed67c05844297a0",
             "text": "[inference] Port Apache-2.0 `InferSSD` PRs `#990`/`#1016`/`#988` onto `gfx90a` experimental v14.\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-AK-ISA-GFX90A-E4M3FN",
-            "kind": "ticked",
-            "sha": "f091e2811b6add06b0155a9ca2aa30f9739a6999",
-            "text": "[inference] Integrate ggml paths from `AK-ISA-ASM-SUPEROPT`, `AK-GFX90A-REG-DEQUANT-MFMA-1` (`EI\u2026",
             "window_48h": true
           }
         ],
@@ -2537,8 +2537,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
-      "open": 3,
+      "last_advanced": "2026-12-29",
+      "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
