@@ -7744,3 +7744,19 @@ Sources: [progress 2026-11-23 autokernel](../progress/2026-11/2026-11-23-autoker
 - [w3b-vosti-code-margingate-asyncrl-ga](../research/deep-dives/intake-20261205-dec5/w3b-vosti-code-margingate-asyncrl-ga.md) — dive write-up cited above
 - [d05-llmasm-pr137-vnni-prefill](../research/deep-dives/intake-20261206-dec6/d05-llmasm-pr137-vnni-prefill.md) — dive write-up cited above
 - [d01-pr33448-mmvq-mmq-crossover](../research/deep-dives/intake-20261206-dec6/d01-pr33448-mmvq-mmq-crossover.md) — dive write-up cited above
+
+
+### Compiled Update (2026-12-29, intake-20261229-dec29)
+
+- **Sleek on gfx90a.** Sleek v0.2.3 halves the GDN recurrence value tile from 32 to 16, doubling the source grid from 96 to 192 CTAs at 48 value heads and head dimension 64. Test whether the larger grid improves utilization across MI210's 104 CUs with ≤64 VGPRs and ≥5% kernel speedup at bit-exact parity. Sweep M=1–16 against MMVQ for split-K and stream-K MMQ, recording any ≥1.10× region within M=5–16. The published timings are from Blackwell (intake-4979, intake-4980, intake-5033).
+- **Tundra v0.2.0 KV and asymmetric MoE.** Measure allocated `f16`, `q8_0` and `q4_0` KV bytes per token at 32K/64K and one/four parallel slots to calibrate admission. Use five-repeat A/A, retrieval checks and dtype-bound snapshot validation. For asymmetric gate/up, keep separate quantization types and row strides, reuse activation packing only when compatible, and check wave64 subgroup isolation, partial groups and FP16 prefill fallback alongside Zen 5 dispatch (intake-4970, intake-4971, intake-4972, intake-5034).
+- **llama.blood shared-prefix KV and 2D utility coalescing.** Prototype wave64 groups of up to eight agent query rows with one shared-prefix KV and weight read and an online-softmax merge of private suffixes. Target ≥1.15× eight-agent decode versus multi-slot attention with greedy parity and distinguish engine timing from HTTP timing. Prototype native-ggml 2D affine-stride utility dispatch only if tracing shows ≥3% launch overhead, with serial fallback for stateful ops and a ≥3% step gain at bit-exact parity. Apply the strict MITNC-1.0 firewall to the utility work, with independently authored code and fixtures and zero llm.asm code, assembly or test reuse (intake-4965, intake-4974, intake-5035).
+
+#### Source References (2026-12-29, intake-20261229-dec29)
+
+- [stage3-plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
+- [k0_patent_sleek](../research/deep-dives/intake-20261229-dec29/k0_patent_sleek.md)
+- [k0_tundra_v020](../research/deep-dives/intake-20261229-dec29/k0_tundra_v020.md)
+- [k0_spatial_photon_blood](../research/deep-dives/intake-20261229-dec29/k0_spatial_photon_blood.md)
+- [k1_playbook_basalt_sleek](../research/deep-dives/intake-20261229-dec29/k1_playbook_basalt_sleek.md)
+- [k1_tundra_llmasm_mitnc](../research/deep-dives/intake-20261229-dec29/k1_tundra_llmasm_mitnc.md)

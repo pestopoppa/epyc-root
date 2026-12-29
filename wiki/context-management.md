@@ -1455,3 +1455,15 @@ Sources: [toc-cmp-4-preregistration](../docs/design/toc-cmp-4-preregistration-20
 - [context-and-token-economy](../handoffs/active/context-and-token-economy.md) — A8 digest-unfold, TOC-CMP-4 v2 code wiring, judge shim, tally caveat
 - [coordination-and-churn-pipeline](../handoffs/active/coordination-and-churn-pipeline.md) — context for the FM-8b and flag-gated plumbing conventions
 - [engineering-hygiene-backlog](../handoffs/active/engineering-hygiene-backlog.md) — default-off flag convention for the REPL guards
+
+
+### Compiled Update (2026-12-29, intake-20261229-dec29)
+
+- **OCC-4B trace navigation.** Screen the released 2.59 GB IQ4_XS and Q8_0 GGUFs against Qwen3.5-4B on local MI210 (v14.2.1, GateSight off) and Cool-48T. Freeze 24 development and 24 held-out multi-hop `ms.search`/`ms.expand` cases. Check Qwen tool-template conformance, effective Instruct mode, exact tool IDs and result turns, and session-scope enforcement. Report paired correctness, failures, all-attempt token cost, and throughput before considering search-worker routing. K2 records the unanchored OCC report PDF as fallback custody, with the anchored model card, GGUF card, and repo covering the screen. (`intake-4999`, `intake-5000`, `intake-5001`)
+- **Qwen4 effort budgets.** Compare the released offline-merged Qwen4-35B-A3B-dsh-adapted Q8_0 GGUF with base Q8_0 on the same local setup. Cross `low`, `high`, and `xhigh` template effort with three fresh server token caps, including an uncensored upper cell. Use E-2/E-4 to report all-attempt accuracy and token cost alongside paired common-success cost, completion/censoring, and throughput. The publisher’s BF16/vLLM results motivate the screen, with local GGUF quality and savings still open. Own-harness RL remains blocked after `HARNESS-ADAPTER-LOCAL-PILOT-1` returned NO_GO at −8.00 percentage points. (`intake-5012`, `intake-5013`, `intake-5044`)
+
+#### Source References (2026-12-29, intake-20261229-dec29)
+
+- [stage3-plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
+- [k0_occ_4b](../research/deep-dives/intake-20261229-dec29/k0_occ_4b.md)
+- [k0_tilda_qwen4dsh](../research/deep-dives/intake-20261229-dec29/k0_tilda_qwen4dsh.md)

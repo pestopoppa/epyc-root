@@ -4,28 +4,29 @@
     "handoff-active": 32,
     "handoff-blocked": 1,
     "handoff-completed": 382,
-    "progress": 1540,
-    "research": 681
+    "progress": 1541,
+    "research": 715
   },
   "kind": "project-wiki-source-manifest",
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 2,
+      "added": 35,
       "changed": 0,
       "removed": 0
     },
-    "at": "2026-12-29T18:46:58Z",
+    "at": "2026-12-29T18:52:38Z",
     "scope_paths": [
-      "handoffs/active/colab-training-program.md",
-      "progress/2026-12/2026-12-29-s4-colab.md"
+      "progress/2026-12/2026-12-29-research-intake.md",
+      "research/deep-dives/intake-20261229-dec29",
+      "research/deep-dives/intake-digests/2026-12-29-ids-4961-5051.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-12-29T18:46:58Z",
+  "scan_time": "2026-12-29T18:52:38Z",
   "schema_version": 1,
-  "source_set_hash": "840c79dc6b3b6b82077740d3265a81e3b812d1e5f44ac8eefa3a3026b114ab4c",
+  "source_set_hash": "7f182b9dbc8c826765c8c47d37fe3a8fdf15b4c71499ae5e61bdcc3707f77957",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -4836,6 +4837,270 @@
       "type": "research"
     },
     {
+      "content_hash": "f3aa29065ddc6dd4323d9a0fee4121817983e74e6099b79bfe8e5591d53249f4",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_bench_rsi_trinity.md",
+      "size": 25841,
+      "title": "k0_bench_rsi_trinity",
+      "type": "research"
+    },
+    {
+      "content_hash": "86cee7fc5fb2f28d9263e2bdd2e0b66276c78261c63eb0a7bbbac0adec1a8095",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_colabfold_mobius.md",
+      "size": 17406,
+      "title": "k0_colabfold_mobius",
+      "type": "research"
+    },
+    {
+      "content_hash": "6bc36138c8e98a7e36bbaf2a90553be85703c92488914880e29261eec460440b",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_cyber_mitnc_security.md",
+      "size": 10135,
+      "title": "k0_cyber_mitnc_security",
+      "type": "research"
+    },
+    {
+      "content_hash": "68eacc776e4ecc6b868035b777235cc24d487e8928f35793e301a303857c1c93",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_dspine2_s3.md",
+      "size": 13126,
+      "title": "k0_dspine2_s3 \u2014 Stage-2 deep dive (wave k=0): hybrid drafter + swarm RL cluster",
+      "type": "research"
+    },
+    {
+      "content_hash": "8d0512268c0114c36b34cf84797b8d18aef819f344fc6b4ee355870f1074604d",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_hapc_slaucb_provgauge.md",
+      "size": 16515,
+      "title": "Stage-2 deep dive \u2014 k0_hapc_slaucb_provgauge (run intake-20261229-dec29, wave k=0)",
+      "type": "research"
+    },
+    {
+      "content_hash": "0a73d63b8994fe8803c4dbc6ccadf5e99f4ace6254216674f2c3ac48ceb8c94f",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_hessian_inline.md",
+      "size": 15068,
+      "title": "k0_hessian_inline",
+      "type": "research"
+    },
+    {
+      "content_hash": "c0457fe421a30105fb470d29e2b297fd1ae49bc15ff72d11527664376c34e714",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_hopt_llamacpp_moe.md",
+      "size": 11195,
+      "title": "Stage-2 deep dive \u2014 k0_hopt_llamacpp_moe (wave k=0, run intake-20261229-dec29)",
+      "type": "research"
+    },
+    {
+      "content_hash": "798fb05fee8cb4b3d4dabeb2262a454b9aa1217025de69faad938d6ddaa7a9fe",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_llmasm_mitnc.md",
+      "size": 15087,
+      "title": "k0_llmasm_mitnc",
+      "type": "research"
+    },
+    {
+      "content_hash": "d04e2b17bfa67b00ffe2ff5a9ee5c16434bf190102ac8d1182d1bed9621efe11",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_mirage_torchspec.md",
+      "size": 16617,
+      "title": "k0_mirage_torchspec",
+      "type": "research"
+    },
+    {
+      "content_hash": "9862597cd6ec36613f3ff6b90c7d2e0e36d88f96a0b0b13f93b8b064a30c43f6",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_mobius_tala.md",
+      "size": 13846,
+      "title": "Stage-2 deep dive \u2014 k0_mobius_tala (wave k=0, intake-20261229-dec29)",
+      "type": "research"
+    },
+    {
+      "content_hash": "87041c83c755e4975def4abff3f0439fcffc30d0b59b85689f1f5bf523121417",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_msgboard_vectraflow.md",
+      "size": 13691,
+      "title": "k0_msgboard_vectraflow",
+      "type": "research"
+    },
+    {
+      "content_hash": "cef855365dc59ca627a858832913274d67b04250c7cca986761e1fc2ee8199cb",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_occ_4b.md",
+      "size": 12200,
+      "title": "k0_occ_4b",
+      "type": "research"
+    },
+    {
+      "content_hash": "fbdb2395a74e8c86bf5ed70ef773f88b55ac0140025612c54f8aa092416ee318",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_patent_sleek.md",
+      "size": 9085,
+      "title": "k0_patent_sleek \u2014 Stage-2 deep dive (wave k=0)",
+      "type": "research"
+    },
+    {
+      "content_hash": "03952228655daa16caeba899197b80fc7a5377db375189ec3a3a283abfb6988b",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_playbook_basalt.md",
+      "size": 13482,
+      "title": "k0_playbook_basalt",
+      "type": "research"
+    },
+    {
+      "content_hash": "5ba63552bcff9224d741f6f95038acf3b8133b5655e27d5c5a2e8f83b814c37a",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_polyphase_promptcache.md",
+      "size": 11392,
+      "title": "k0_polyphase_promptcache",
+      "type": "research"
+    },
+    {
+      "content_hash": "a9ec9f021bf26cf9920b368160a505aabc565a02f920dc6b3be7a09687ed86de",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_spatial_photon_blood.md",
+      "size": 16583,
+      "title": "k0_spatial_photon_blood",
+      "type": "research"
+    },
+    {
+      "content_hash": "eac730529ed7da5a4212db9191fb8398142b8ad475c80f9d4f2ed0a49863019e",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_tala_2dsd.md",
+      "size": 13384,
+      "title": "k0_tala_2dsd \u2014 Looped speculative decoding cluster 10 (TALA-1.2B-100B, 2DSD paper, SqueezeAILab/2DSD)",
+      "type": "research"
+    },
+    {
+      "content_hash": "2459991f6188ddaa74870d1f6d9ae8128890776ba836846ccc6d0fd3dc44eaeb",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_tilda_qwen4dsh.md",
+      "size": 14615,
+      "title": "k0_tilda_qwen4dsh",
+      "type": "research"
+    },
+    {
+      "content_hash": "8294efbd824644fa03d0598405bd3fe9c540a85e31aa8097f9ad84a9137ac67e",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_tundra_v020.md",
+      "size": 15314,
+      "title": "k0_tundra_v020",
+      "type": "research"
+    },
+    {
+      "content_hash": "d684562f97fcc1faa8c9aae18bb2baaeab03ef28d4062e117406d7681778346b",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k0_xray_shelf.md",
+      "size": 19076,
+      "title": "k0_xray_shelf",
+      "type": "research"
+    },
+    {
+      "content_hash": "9734f3c46157b8b2b4a42aa4ec5e38aa114632f4fb771764abd4e1028a7e8960",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k1_bench_trinity_occ.md",
+      "size": 16024,
+      "title": "Stage-2 repository deep dive \u2014 k1_bench_trinity_occ",
+      "type": "research"
+    },
+    {
+      "content_hash": "b2cd4eb9e0f4002d3de498a82d1ac2269d7a45b63224ec95f0596bff98af171f",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k1_dspine_photon_tala_lit.md",
+      "size": 12254,
+      "title": "Stage-2 Deep Dive \u2014 k1_dspine_photon_tala_lit (wave k=1, run intake-20261229-dec29)",
+      "type": "research"
+    },
+    {
+      "content_hash": "186d573e72b9a4415111dd7aaaa2bceb2ac492412e2ae8cc16248685ede69319",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k1_hapc_slaucb_prov.md",
+      "size": 15990,
+      "title": "HAPC implementation and post-GateSight integration",
+      "type": "research"
+    },
+    {
+      "content_hash": "fb94b750cd6452cc02391ac0f892f515e02fdf7216b9431a548c35f9d582254e",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k1_llamacpp_moe_prs.md",
+      "size": 14812,
+      "title": "Wave 1: companion llama.cpp MoE and prompt-cache PRs",
+      "type": "research"
+    },
+    {
+      "content_hash": "bf51fae03aff8ac57b0345c8cb80dd5c898978ba65fd32b646546aae77e5fbd9",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k1_mobius_contracts.md",
+      "size": 17446,
+      "title": "k1_mobius_contracts",
+      "type": "research"
+    },
+    {
+      "content_hash": "7c6d9e71ee412647af95ce878f9a88a491eabb7ca755d4fa1e3ddfbff55bd491",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k1_playbook_basalt_sleek.md",
+      "size": 12959,
+      "title": "Wave 1: serving misses, Basalt routing, and Sleek v0.2.3",
+      "type": "research"
+    },
+    {
+      "content_hash": "4cd974cb6214011b6e564efaffc9342471685e7ed073126be27e1eaf46e66e8a",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k1_tala_2dsd_docs.md",
+      "size": 7891,
+      "title": "k1_tala_2dsd_docs \u2014 Wave-1 expansion: TALA inference semantics, 2DSD Dory1.0-4B DFlash-2 drafter, Polyphase Looped LM code",
+      "type": "research"
+    },
+    {
+      "content_hash": "5edd394d80544e39931720a74b3b997a82df9728cc8804846edcef39fbed50b9",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k1_torchspec_dsh_skills.md",
+      "size": 12429,
+      "title": "Wave 1: TorchSpec, Qwen4 harness training and NVIDIA skills",
+      "type": "research"
+    },
+    {
+      "content_hash": "444257352da5cbeffaeca0593b8675530ab95408c246ed3b5f2ee4370190d0cc",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k1_tundra_llmasm_mitnc.md",
+      "size": 10517,
+      "title": "k1_tundra_llmasm_mitnc",
+      "type": "research"
+    },
+    {
+      "content_hash": "46f663f25ab9cb05008095ed1b816952d2a51443790af3d1ccef36e77aaebd70",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k1_xray_shelf_internals.md",
+      "size": 9683,
+      "title": "CUDA X-Ray runner, receipt and telemetry contracts",
+      "type": "research"
+    },
+    {
+      "content_hash": "31172b21242e1cdddd264a6f6382adc7822fdb32d5873a3aaa514aa2a56c5030",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k2_maya_basalt_prs.md",
+      "size": 9713,
+      "title": "k2_maya_basalt_prs",
+      "type": "research"
+    },
+    {
+      "content_hash": "77e7f0f7f145b25dbaee9b7ff021dabf97d36d27e17d2507457548a28410580f",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/k2_occ_bench_forms.md",
+      "size": 6788,
+      "title": "k2_occ_bench_forms",
+      "type": "research"
+    },
+    {
+      "content_hash": "d55884b3fe55cf35b8f403cb0cbb4d84bffbdde05dd0b4ae59d88daf3c2df54e",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-20261229-dec29/stage3-plan.md",
+      "size": 276724,
+      "title": "Stage 3 Research-Intake Plan \u2014 2026-12-29 (`intake-20261229-dec29`)",
+      "type": "research"
+    },
+    {
       "content_hash": "dd4ba49d08276b1c26a2df8cd2a1f1904a2fc7fcbed657d02b6e86ff9f455089",
       "modified": "2026-11-25T12:43:28Z",
       "path": "research/deep-dives/intake-2603-dsh-superagent-prototype.md",
@@ -6529,6 +6794,14 @@
       "path": "research/deep-dives/intake-digests/2026-12-06-ids-3574-3627.md",
       "size": 389642,
       "title": "Intake dive digest \u2014 2026-12-06, intake-3574#record .. intake-3627#record",
+      "type": "research"
+    },
+    {
+      "content_hash": "4746d220067d7a1220b1293fc03221b449c510482b8e22f9c077b52e993b8226",
+      "modified": "2026-12-29T18:44:14Z",
+      "path": "research/deep-dives/intake-digests/2026-12-29-ids-4961-5051.md",
+      "size": 398575,
+      "title": "Intake dive digest \u2014 2026-12-29, intake-4961#record .. intake-5051#record",
       "type": "research"
     },
     {
@@ -20948,6 +21221,14 @@
       "type": "progress"
     },
     {
+      "content_hash": "0740b046f3cbb558f9c05dd733395c6d62a4ee35c698e1aea53afa516e1a365f",
+      "modified": "2026-12-29T18:51:25Z",
+      "path": "progress/2026-12/2026-12-29-research-intake.md",
+      "size": 6156,
+      "title": "Research Intake & Backlog Coordination \u2014 2026-12-29",
+      "type": "progress"
+    },
+    {
       "content_hash": "69d90962583fd0d9a9af2d6a6ad11b5a8c80348ec91742ee845d9bb38af368fe",
       "modified": "2026-12-29T18:46:08Z",
       "path": "progress/2026-12/2026-12-29-s4-colab.md",
@@ -26068,7 +26349,7 @@
       "type": "handoff-active"
     }
   ],
-  "total_new": 3255,
+  "total_new": 3290,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",

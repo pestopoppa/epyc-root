@@ -1452,3 +1452,15 @@ Sources: [kernel champion](../handoffs/active/kernel-champion-and-promotion.md) 
 - [quantization-and-low-bit](../handoffs/active/quantization-and-low-bit.md) — `QUANT-SHELF-INT8-AND-ONECOMP-QEP-SCREEN-1` closeout
 - [context-and-token-economy](../handoffs/active/context-and-token-economy.md) — `EVAL-OCC4B-AND-QWEN4-DSH-GGUF-LOCAL-1` Part A `NO-GO`
 - [routing-program](../handoffs/active/routing-program.md) — `MOBIUS-FLASH-LLAMACPP-IMPL-1` / `MOBIUS-FLASH-LLAMACPP-PROMOTE-1`
+
+### Compiled Update (2026-12-29, intake-20261229-dec29)
+
+- **Shelf EXL3-INT8 oracle.** Derive an independent scalar reference for the `mul24`/`0x00DCD12D` trellis-to-INT8 mapping, then check a Zen 5 AVX-512 VNNI path bit-for-bit on packed-window, signedness and overflow fixtures. Audit the Qwen4-35B-A3B body and DFlash2 artifact correspondence against pinned revisions. Assess gfx90a wave64 INT8 MFMA fragment layout, accumulator bounds and scale handling on paper and in CPU fixtures, with transient INT8 expansion as the working hypothesis. P7 calls for a feasibility verdict from the CPU screen (intake-4968, intake-4969, intake-5029, intake-5030).
+- **FujitsuResearch/OneCompression.** Run QEP+GPTQ at 4 bits with group size 128 on Qwen3-4B-Instruct-2507 using Cool-48T Nodes 2+3. Export F16 GGUF, requantize to `Q4_K_M` with the baseline's imatrix, and score both arms against `Q8_0` under `P-KLD-1` and `QUANT-LOOPCHK-1`. The proposed GO gate is mean KLD ≤0.90× baseline with zero loop-collapse flags, testing whether QEP's layerwise error correction survives GGUF requantization (intake-5047).
+
+#### Source References (2026-12-29, intake-20261229-dec29)
+
+- [stage3-plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
+- [k0_xray_shelf](../research/deep-dives/intake-20261229-dec29/k0_xray_shelf.md)
+- [k1_xray_shelf_internals](../research/deep-dives/intake-20261229-dec29/k1_xray_shelf_internals.md)
+- [k1_dspine_photon_tala_lit](../research/deep-dives/intake-20261229-dec29/k1_dspine_photon_tala_lit.md)

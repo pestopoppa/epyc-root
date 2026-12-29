@@ -1740,3 +1740,14 @@ Sources: [STT5 session record](../progress/2026-11/2026-11-01-handoff-stt5.md) �
 - [2026-12-29-s2-cpu-v12](../progress/2026-12/2026-12-29-s2-cpu-v12.md) — Cool-48T measurement log (`EIR@ae7377a91`)
 - [speech-and-multimodal](../handoffs/active/speech-and-multimodal.md) — `VLM-SPATIAL-PHOTON-PATCH-GROUPING-1` closeout
 - [k1_dspine_photon_tala_lit](../research/deep-dives/intake-20261229-dec29/k1_dspine_photon_tala_lit.md) — intake technical analysis
+
+### Compiled Update (2026-12-29, intake-20261229-dec29)
+
+- **Fujitsu Spatial PHOTON (P8).** Prototype training-free 2D grouping on the Qwen3.5-VL and LightOnOCR vision encoders on Cool-48T Zen 5 AVX-512. Keep nearby patches individual, pool distant groups and retain detail for relevant regions at any distance. Use frozen weights and dense attention as the reference on a frozen 24-image development and held-out OCR/UI/chart manifest. Measure full encoder latency and require ≤1 percentage point of accuracy change and zero silent regressions before considering a gfx90a port. Fujitsu's reported 9.7× is a 4K BF16 encoder result on eight EPYC 9534 cores (intake-4964).
+- **MIRAGE (M6).** The paper and project page describe rolling 3D geometry-feature generation in compact latents. Its H100 sampling savings motivate the monitor, and the reported depth-scale drift and Depth Anything V2 regressions give a future geometry evaluation concrete checks. M6 holds the work at 0.00 CU pending an explicit 3D geometry-generation consumer (intake-5008, intake-5009).
+
+#### Source References (2026-12-29, intake-20261229-dec29)
+
+- [stage3-plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
+- [k0_spatial_photon_blood](../research/deep-dives/intake-20261229-dec29/k0_spatial_photon_blood.md)
+- [k0_mirage_torchspec](../research/deep-dives/intake-20261229-dec29/k0_mirage_torchspec.md)

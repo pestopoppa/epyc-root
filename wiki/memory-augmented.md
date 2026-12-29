@@ -1666,3 +1666,16 @@ Sources: [memory-program M-12k](../handoffs/active/memory-program.md), [custody 
 - [d12-mubit-harness-board-sampling](../research/deep-dives/intake-20261206-dec6/d12-mubit-harness-board-sampling.md) — dive write-up cited above
 - [w4a-kernelmutate-sound-oracles-addressed-memory](../research/deep-dives/intake-20261206-dec6/w4a-kernelmutate-sound-oracles-addressed-memory.md) — dive write-up cited above
 - [w3d-harnesslens-engramedit-mi200-denormals](../research/deep-dives/intake-20261206-dec6/w3d-harnesslens-engramedit-mi200-denormals.md) — dive write-up cited above
+
+
+### Compiled Update (2026-12-29, intake-20261229-dec29)
+
+- **Closed-book regime and evidence matching.** Add a `closed_book` reader control to `memdelta_controlled_matrix.py`. Use 15% and 50% accuracy cutoffs for instance-specific, mixed, and parametric-friendly regimes, and mark the regime uncertain when the Wilson interval crosses a cutoff. Compare random evidence, BM25 (`k1=1.2`, `b=0.75`), and `doc_order` under the same reader, prompt, and judge. Match each question’s final evidence block to the system’s evidence budget with the reader’s tokenizer and invalidate the exact-budget comparison if token counts are unavailable. (`intake-4995`, `intake-5024`)
+- **Total-token amortization.** Keep equal-evidence and equal-total-token results visible. In the total-token tier, credit the flat baselines with query-time auxiliary tokens and extraction/summarization tokens amortized over the declared reuse rate. Require complete trace attribution. ProvGauge’s LoCoMo case illustrates why this matters: Mem0 led by 14–16 points at equal evidence, then trailed by 6–7 points at equal total tokens under the study’s reuse rate. (`intake-4995`, `intake-5024`)
+- **Paired decisions and grading.** Use exact McNemar tests for direction, Holm adjustment across all client-versus-baseline comparisons, and paired score intervals for the five-percentage-point equivalence margin. Require the interval to lie within the margin against every baseline for equivalence. Run a multi-provider Grader Audit on the same saved answers, reporting per-judge accuracy, pairwise kappa, and per-arm disagreements, with disputed reference keys queued for human review. P11 targets ≥9/12 fixture verdicts with zero wrong-direction flips and a 100-question CPU local-judge smoke that emits Markdown and JSON with input SHA-256s. (`intake-4995`, `intake-5024`)
+
+#### Source References (2026-12-29, intake-20261229-dec29)
+
+- [stage3-plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
+- [k0_hapc_slaucb_provgauge](../research/deep-dives/intake-20261229-dec29/k0_hapc_slaucb_provgauge.md)
+- [k1_hapc_slaucb_prov](../research/deep-dives/intake-20261229-dec29/k1_hapc_slaucb_prov.md)

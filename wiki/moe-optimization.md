@@ -1016,3 +1016,22 @@ Sources: [deepseek-v41-flash-evaluation](../handoffs/active/deepseek-v41-flash-e
 - [w1b-moe-expert-correction](../research/deep-dives/intake-20261205-dec5/w1b-moe-expert-correction.md) — dive write-up cited above
 - [w1g-moe-residual-offload-literature](../research/deep-dives/intake-20261205-dec5/w1g-moe-residual-offload-literature.md) — dive write-up cited above
 - [d07-tqllm-basalt-engines](../research/deep-dives/intake-20261206-dec6/d07-tqllm-basalt-engines.md) — dive write-up cited above
+
+
+### Compiled Update (2026-12-29, intake-20261229-dec29)
+
+- **H-OPT eviction and prefetch.** Replay frozen DS41F/Q38FN traces against ExactClassLRU, full-future Belady OPT and Perfect H-OPT at horizons of 1–3 steps. Compare rejected-draft expert overlap with the eventual committed token against the last-token gate (target ≥5 percentage points higher). For experimental MI210 prefetch with GS-OFF, budget copies as `floor(s*W/c)`, where `W` is the available inter-layer window after demand copies and `c` is measured copy time. Start and cap `s` at 0.95, multiply by 0.8 on overrun with a 0.2 floor, and add 0.01 otherwise. The constrained-cache target is ≥3% lower paired TPOT over three pairs with bitwise greedy parity (intake-4961).
+- **CPU inactive-row skip.** llama.cpp #35105 skips `src1` conversion for expert ID −1 when `ne11 == n_ids`, preserving conversion for broadcast inputs and zero outputs for inactive routes. The Cool-48T Nodes 2+3 hybrid test requires bitwise-identical logits and ≥2% lower CPU `MUL_MAT_ID` op time in the masked regime (intake-4963).
+- **NPS4 staging.** Use #33248's ≤512 MiB pinned chunks and #33698's event-gated buffer reuse to stage from the NUMA node local to the MI210 PCIe root. Compare H2D against interleaved placement with a ≥10% bandwidth target. The resident DDR5 expert pool supplies the staging path. Track #35007's single-device prefill read-ahead separately (intake-4962, intake-5025, intake-5026).
+- **Playbook and Maya #1068.** Replay CPU-cold compute against GPU-hot service using under-load DRAM and PCIe costs, staging lifetime, and the actual request length to amortize promotion. Census per-layer slots and legal swaps, count all routing picks and transfer service, and verify exactly-once ownership and fixed reduction order across devices. Report the crossover on frozen code and prose traces (intake-4975, intake-4976, intake-5031, intake-5050).
+- **Basalt #5179.** Keep tail suppression default-off and evaluate share/gap settings against full-vocabulary KLD. Surviving picks keep their weights, drops contribute zero, and replacements use the lower gate score over the original selected-score denominator. Replay original-demand heat separately from realized execution and accepted-row recency so masked misses and rejected drafts have explicit accounting (intake-4977, intake-5032, intake-5051).
+- **M5 patent monitor.** US20260203103A1 describes domain-grouped batching with restricted per-layer expert sets and overlapping staging for the next group. Measure distinct expert unions per speculative verify window and look for clustering on the live routers before assessing any domain-based serving design (intake-4978).
+
+#### Source References (2026-12-29, intake-20261229-dec29)
+
+- [stage3-plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
+- [k0_hopt_llamacpp_moe](../research/deep-dives/intake-20261229-dec29/k0_hopt_llamacpp_moe.md)
+- [k1_llamacpp_moe_prs](../research/deep-dives/intake-20261229-dec29/k1_llamacpp_moe_prs.md)
+- [k0_playbook_basalt](../research/deep-dives/intake-20261229-dec29/k0_playbook_basalt.md)
+- [k2_maya_basalt_prs](../research/deep-dives/intake-20261229-dec29/k2_maya_basalt_prs.md)
+- [k0_patent_sleek](../research/deep-dives/intake-20261229-dec29/k0_patent_sleek.md)

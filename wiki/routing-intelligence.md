@@ -1674,3 +1674,17 @@ Sources: [routing-program](../handoffs/active/routing-program.md) · [autopilot-
 - [handoffs/active/autopilot-program.md](../handoffs/active/autopilot-program.md), [handoffs/active/memory-program.md](../handoffs/active/memory-program.md), [handoffs/active/harness-program.md](../handoffs/active/harness-program.md)
 - [handoffs/completed/dispatch-placement-telemetry.md](../handoffs/completed/dispatch-placement-telemetry.md)
 - [progress/2026-11/2026-11-19-handoff-routing-intelligence.md](../progress/2026-11/2026-11-19-handoff-routing-intelligence.md), [2026-11-19-handoff-learned-routing-controller.md](../progress/2026-11/2026-11-19-handoff-learned-routing-controller.md), [2026-11-19-handoff-typed-decision-plane.md](../progress/2026-11/2026-11-19-handoff-typed-decision-plane.md)
+
+
+### Compiled Update (2026-12-29, intake-20261229-dec29)
+
+- **Flash runtime.** MOBIUS-1 Flash shares one state read across decision questions and uses three recurrent blocks with FP32 half-step readout. The BF16 package is 15.7 GiB and group-32 INT4 is 6.4 GiB. P1 calls for 32 ROCm 6.2 gfx90a parity fixtures against CPU FP32 and a fail-closed GGUF/LoRA contract that rejects unsupported recurrence metadata. (intake-4982, intake-5019, intake-5020, intake-5021, intake-4984)
+- **Paired dual-decider plan.** Compare four arms on TD-16/17/19, T4-60 and TD-DM-SINGLE-FACT: :8197 elephant-1, :8198 KnowLine-4B DM-LoRA v5, zero-shot Flash (BF16 and INT4), and adapted Flash. Compare decision quality, calibration, sensitivity, latency, VRAM and complementary disagreements. The live pair totals 15.33 GiB. A single INT4 instance could reclaim about 8.9 GiB if toggling the adapter preserves frozen-core decisions and both roles clear the paired comparison. P1 also evaluates replacing either role individually and cross-model actor-critic pairing. (intake-4982, intake-5019)
+- **Adapter pilot.** `COLAB-MOBIUS-FLASH-DMLORA-V5-1` budgets up to 1.5 G4-hours (18 CU) to train a custom adapter on the existing DM-LoRA v5 data, check held-out gains and adapter-off non-interference, and export the adapted comparison arm. (intake-4982, intake-5020)
+- **M3 monitor.** Revisit the 30B selective verifier and its multimodal and extension heads after P1 clears the Flash parity and paired-comparison gate. The Verify head is a candidate for held-out disagreement cases. (intake-4983)
+
+#### Source References (2026-12-29, intake-20261229-dec29)
+
+- [Stage 3 plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
+- [Flash and 30B deep dive](../research/deep-dives/intake-20261229-dec29/k0_colabfold_mobius.md)
+- [MOBIUS runtime contracts](../research/deep-dives/intake-20261229-dec29/k1_mobius_contracts.md)

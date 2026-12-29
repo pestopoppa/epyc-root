@@ -3592,3 +3592,17 @@ Sources: [progress 2026-11-23 autokernel](../progress/2026-11/2026-11-23-autoker
 - [2026-12-29-s2-cpu-v12](../progress/2026-12/2026-12-29-s2-cpu-v12.md) — Cool-48T receipts (`EIR@2b6e64b24`, `EIR@4d878d7fd`)
 - [speculative-decoding](../handoffs/active/speculative-decoding.md) — `SPEC-DSPINE2-SPECDIAG-AND-2DSD-ORACLE-1` Cool-48T findings
 - [cpu-decode-roofline-program](../handoffs/active/cpu-decode-roofline-program.md) — `CPU-MMID-INACTIVE-SKIP-AND-AIMD-PREFETCH-1` Part A `NO-GO`
+
+### Compiled Update (2026-12-29, intake-20261229-dec29)
+
+- **DSpine2 and H-Spec (P9/M1).** On Cool-48T Zen 5, use SpecDiag L3's most recent prefix match (4-gram or longer, falling back to 3-gram) and seven-rule first-rejection classifier on existing Qwen4-35B-A3B MTP-1207 and DFlash2 logs. Then use paired MI210 runs on 8K–64K repo/RAG prompts to measure acceptance by retrieval distance and drafter HBM use. The DSpine2-lite trigger is a ≥25% acceptance drop beyond 2K retrieval distance. For H-Spec-lite, audit Qwen3.8-27B Q8_0 and its DFlash2-Q8_0 drafter at 1, 4 and 8 slots, recording KV bytes/token and the drafter's share of per-step KV writes. The trigger is a drafter-to-target KV ratio ≥1.10×. Both pilots are held at 0.00 CU in M1 pending their respective measurements (intake-5014, intake-5046).
+- **2DSD (P9/M4).** Run the CPU CascadeVerify losslessness oracle with the actual proposal distributions for main, frozen and fork candidates. Measure early-loop argmax agreement against final-loop readout on Looped-Qwen3.8 v3.1 at depths 3 and 4. The thresholds are ≥90% at loop 1 or ≥96% at loop 2. M4 holds MI210 Ouro/Dory execution pending the CPU oracle and agreement gate (intake-4988, intake-4989, intake-5038).
+- **TALA and Polyphase (P9/M4).** TALA shares a token-derived base latent across layer executions and retains smaller execution-specific stage latents. Screen absorbed inference against `generate_reference` with 8/8 greedy parity and absolute difference ≤1e-3. On Zen 5, compare Polyphase-770M K-state decode against K=1 with a ≤1.15× latency ratio. M4 holds TALA 450M bandwidth and Polyphase 140M follow-ups pending the CPU screens (intake-4985, intake-4986, intake-4987, intake-5037, intake-4990, intake-5039).
+- **TorchSpec v2 (P15).** Capture target hidden states once for the paused DS41F-1214/Qwen4 DFlash2 drafter work. Replay the immutable capture with epoch-specific anchor schedules, checking adjacent supervision and wrapped-rank ordering against `anchors.py`. The ≤38 CU pilot checks bit-exact Drive interrupt/resume, measures epoch-2 savings and compares held-out mean acceptance length for dense and strided schedules (intake-5010, intake-5043).
+
+#### Source References (2026-12-29, intake-20261229-dec29)
+
+- [stage3-plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
+- [k0_dspine2_s3](../research/deep-dives/intake-20261229-dec29/k0_dspine2_s3.md)
+- [k0_tala_2dsd](../research/deep-dives/intake-20261229-dec29/k0_tala_2dsd.md)
+- [k0_mirage_torchspec](../research/deep-dives/intake-20261229-dec29/k0_mirage_torchspec.md)

@@ -4857,3 +4857,16 @@ Sources: [autopilot-program](../handoffs/active/autopilot-program.md) · [routin
 #### Source References (2026-11-25, operator wiki sweep 2, self-correction and autopilot slice)
 - [agents-intro stage-3 plan](../research/deep-dives/intake-agents-intro-20261124/stage3-plan.md), [sweep 2](../research/deep-dives/intake-agents-intro-20261124/sweep2-wave1-dives.md), [sweep 3](../research/deep-dives/intake-agents-intro-20261124/sweep3-wave2-dives.md), [dive B](../research/deep-dives/intake-always-on-1124/dive-B-verification-loops.md), [dive C](../research/deep-dives/intake-always-on-1124/dive-C-permissions-deferral.md)
 - [progress autokernel 11-24](../progress/2026-11/2026-11-24-autokernel.md), [11-25](../progress/2026-11/2026-11-25-autokernel.md), [autopilot 11-23](../progress/2026-11/2026-11-23-autopilot-backlog-session.md), [11-24](../progress/2026-11/2026-11-24-autopilot-backlog-session.md), [pipeline-mgmt 11-24](../progress/2026-11/2026-11-24-pipeline-mgmt.md)
+
+### Compiled Update (2026-12-29, intake-20261229-dec29)
+
+- **AutoKernel verdicts (P5).** Use cuda-xray@`17c1d2f5` to retain fast candidates that fail numerical verification as `SALVAGE_CANDIDATE`, with branch identity and first-difference evidence for debugging. Keep this verdict ineligible for promotion. Give `CONTROL_VARIANCE` precedence over paired keep/revert inference when the control drifts, even if the observed speedup is favorable. Apply typed floating-point checks with a KL limit of `0.001`, an explicit vocabulary axis, and finite and poison checks. Require exact integer parity for unpacking, indexing, layout, and cache-state operations. (`intake-4967`, `intake-5028`)
+- **Runner evidence and batch invariance (P5).** Carry over ColabFold-CUDA's fixed held-back scientific oracles and distinct product, engine, and binary digests. Record application wall time alongside telemetry sampled during the measured window. Use Tundra's contraction regressions to verify that hidden state, residuals, and Q8 tails agree across batch sizes `T=2,3,4,6,7,8,15,16`. Exercise the gates offline with malformed receipts, drifting controls, and a planted contraction-order canary. (`intake-4981`, `intake-4972`, `intake-5034`)
+- **Selective harness evolution (P12).** Keep the runtime loop fixed and expose RSI-Galaxy's five mutation surfaces, `Prompt`, `Plan`, `Tool`, `Memory`, and `Compact`. Activate only the modules a task needs and keep hidden grading inputs isolated from mutation. Use The Trinity's capability cards to route compatible SkillBank modules by task requirements. Adopt inherited parent revisions only after they improve host-verified completion on matched tasks, trials, and budgets. Preserve local overrides and versioned lineage for rollback. (`intake-4997`, `intake-4998`, `intake-5041`)
+
+#### Source References (2026-12-29, intake-20261229-dec29)
+
+- [Stage 3 intake plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
+- [CUDA X-Ray deep dive](../research/deep-dives/intake-20261229-dec29/k0_xray_shelf.md)
+- [ColabFold-CUDA deep dive](../research/deep-dives/intake-20261229-dec29/k0_colabfold_mobius.md)
+- [RSI-Galaxy and The Trinity deep dive](../research/deep-dives/intake-20261229-dec29/k0_bench_rsi_trinity.md)

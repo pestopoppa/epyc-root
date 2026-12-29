@@ -2,7 +2,6 @@
 
 **Category**: `training_distillation`
 **Confidence**: verified
-**Last compiled**: 2026-11-27 (kernel and systems research intake). Earlier: 2026-11-26 (research intake). Earlier: 2026-11-01 (intake backfill, IDs ≤2060, workspace-58). Earlier: 2026-11-01 (10-31 intake deep dives, workspace-58). Earlier: 2026-08-12 (the byte-level weight-delta geometry probe below has now EXECUTED, not merely been proposed: both ground-truth gates pass, GGUF delta-geometry is confirmed trustworthy at Q8, and the lineage statistic named as a risk in the prior text was independently confirmed to need the correction it predicted — see the same section)
 **Sources**: 37 documents
 
 ## Compiled update — 2026-11-27: Learner-rated repairs for all-fail rollout groups
@@ -14,48 +13,6 @@
 - [Verified dive digest](../research/deep-dives/intake-digests/2026-11-27-ids-3006-3024.md)
 - [Run summary](../research/deep-dives/intake-nov27-kernel-systems/run-summary.md)
 - [Approved Stage 3 plan](../research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md)
-
-## Compiled Update — 2026-11-01 (intake backfill, IDs ≤2060)
-
-Verified research-intake findings (dive-verified entries not previously compiled into the wiki). Each bullet carries its anchored claim or `#record` citation; EPYC relevance is stated per entry.
-
-- **MathSmith synthetic hard math** (intake-170#02) RL (GRPO) forges new hard math problems from scratch, rewarding structural validity, reasoning complexity and answer consistency. Already integrated; no new EPYC action.
-- **BackLite FA3 sparse backward** (intake-178#record) Sparse FlashAttention-3 backward-pass layer. Dive: strongest not_applicable; training-only kernel, Hopper-only (H100/H200, CUDA >= 12.8), no CPU or ROCm path.
-- **Simple self-distillation (SSD) for code** (intake-264#02) Sample at temperature then plain SFT lifts Qwen3-30B-Instruct from 42.4% to 55.3% pass@1 on LiveCodeBench v6, gains concentrated on harder problems. Worth investigating for local coder-model tuning.
-- **On-policy distillation survey** (intake-266#04) First survey of OPD with an f-divergence framework and a three-axis taxonomy (feedback signal, teacher access, loss granularity). Worth investigating as a map for distillation work.
-- **MegaTrain** (intake-334#00) Host-memory parameter/optimizer storage with GPUs as transient compute and pipelined double buffering, for 100B+ training on one GPU. Worth investigating only as a host-RAM offload idea; CUDA-stream based.
-- **Math-CoT-20k** (intake-375#record) 20,480 verified long-CoT math samples. Dive correction: the `advantage` column is a uniform constant 1.0, so there is no quality signal; more dismissible than recorded.
-- **OpenR1-Math-220k** (intake-376#01) 220k+ math problems with DeepSeek R1 traces (25 solutions/hour/H100). Dive correction: verdict changed not_applicable to already_integrated, since it supports the live reasoning-compression handoff (75%-solve-under-8k-tokens statistic).
-- **KAT-Coder-V2.5 report** (intake-916#record) Frames agentic coding as a systems problem: AutoBuilder reconstructs repos into sandboxed fail-to-pass environments, with harness randomization. Dive re-derived Table 4 twice and confirmed alignment; adopt_component for the environment-building idea.
-- **Qwopus3.6-27B-Fusion GGUF merge** (intake-924#record) Layer-weighted task-vector merge W = V2 + alpha(L)(Coder - V2) with embeddings, lm_head and MTP modules frozen. Dive redirected rather than rejected: MTP presence differs by quant (checked via GGUF header ranged reads), backwards from useful.
-- **Decoupled DMD** (intake-929#04) DMD gradient splits into CFG-Augmentation and Distribution-Matching terms; CA drives few-step quality and DM stabilizes. Dive confirms the algebra (Eq. 5-6) and corrects one numeric mislabel; adopt patterns for image-model distillation.
-- **KAT-Coder technical report** (intake-932#00) Four-stage curriculum with masking of erroneous tool-call gradients and trie-packed multi-branch trajectories. Superseded; dive answered the entry's central open question opposite to its guess and found an open artifact it missed.
-- **KAT-Coder-V2** (intake-933#record) Specialize-then-Unify with five domain experts, and MCLA to reduce MoE RL log-prob variance; scaffold choice can flip benchmark rankings. Tables re-derived three times and agreed; adopt patterns.
-- **Performance-aligned HPC code LLMs** (intake-984#00) PPO with a KL penalty where the CodeContests reward is stored-reference median runtime divided by generated runtime. Dive preserves the stored-reference hazard (reward depends on stale timings) and withdraws claims about isolated campaigns.
-- **Multi-teacher distillation dataset** (intake-1007#record) Intended 57,937 SFT traces (48,283 Qwen, 5,307 GLM, 4,347 Kimi), but every config resolves to a 953,708-row union of current and stale Parquet. Dive overturned it as a safely consumable leakage-controlled dataset; release-engineering patterns only.
-- **Rationales for direct preference alignment** (intake-1143#00) Adding a rationale log-likelihood term (RDPO) speeds convergence (DPO ~60% win rate at 9,000 steps) and works with ORPO and SimPO; permuted rationales collapse performance. Version drift (v4 current) noted; knowledge only.
-- **Self-generated critiques for reward modeling** (intake-1145#00) Critic-RM improves reward-model accuracy 3.7%-4.7% (reported range 3.7%-7.3%) with self-generated critiques; unfiltered critiques hurt. v1 versus v3 differ by two cosmetic sentences.
-- **Fine-grained human feedback** (intake-1146#00) Dense (sentence-level) rewards give the lowest toxicity and perplexity and better sample efficiency; per-category reward models beat a holistic one. One claim materially narrowed; version diff itself noted as a finding.
-- **Qwen2.5-Coder report** (intake-1155#record) Six sizes (0.5B-32B) continue-pretrained on over 5.5T tokens, data-centric rather than architectural. Referent entry (already integrated), dived at abstract depth; Qwen coder weights run on the llama.cpp stack.
-- **InstructCoder / EditEval** (intake-1158#record) Over 114,000 instruction-input-output instances for code editing; the dive product is an identification: the code EditEval lives inside InstructCoder and is not the identically named text benchmark. Superseded.
-- **ProgramAsWeights (PAW) docs: hosted compile, local llama.cpp run** (intake-1466#01) Compilation is hosted (paw-4b-qwen3-0.6b); the artifact is pseudo-program text plus a ~23 MB Q4_0 GGUF LoRA adapter (intake-1466#01) run locally over Qwen3-0.6B Q6_K (~594 MB) via llama.cpp, with a compact GPT-2 124M WebAssembly path (~200 ms/call). All 7 key claims confirmed, but the claim that no accuracy numbers exist was overturned. The local runtime fits llama.cpp on EPYC; compile needs the hosted service.
-- **programasweights-python SDK** (intake-1467#00) MIT SDK is a client for a hosted compile service (_DEFAULT_API_URL programasweights.com, intake-1467#00); inference is local with only httpx and llama-cpp-python, a base GGUF plus per-program LoRA with SHA/size checks, bundles are GGUF ZIP .paw archives. The repo's local-compile entry imports modules absent from the tree and it ships zero weight files (intake-1467#04), so local compile is not reproducible from the repo.
-- **paw-4b-qwen3-0.6b compiler weights** (intake-1478#03) PAW Standard compiler built on Qwen3-4B-Instruct-2507 emitting LoRA programs for a Qwen3-0.6B interpreter; meta.json shows lora_rank 64, alpha 16, 64 bases, prefix_steps 64, reward gt_logprob (intake-1478#03). model.safetensors is 8,043,942,720 bytes; HF downloads are untracked (0 is not disuse), and the documented compile path remains hosted. Local compile of a 4B model is feasible in principle on EPYC CPU.
-- **paw-4b-gpt2 Compact compiler weights** (intake-1483#03) Compact compiler (Qwen3-4B base, 8,043,942,720 B) producing LoRA for a custom GPT-2 124M interpreter with rank 64, alpha 16, 64 bases and prefix_steps 64 (intake-1483#03). The card says positions extended to 2048 while another source says 1024; the contradiction is recorded, not resolved, and there is no license.
-- **paw-programs published corpus** (intake-1484#00) Corrected scale: 44,342 files, 7,362 program dirs, 7,226 .paw zips, 933,769,570,790 bytes and 32,726 downloads (intake-1484#00), replacing Stage-1's 434 bundles. Bundles are heterogeneous (6,500 canonical five-member dirs, 311 lacking meta.json); the runtime contract is inspectable from meta.json without compiling.
-- **Luce open recipe for calibrated decision models** (intake-1516#00) Qwen3-4B-Base with LoRA r16/alpha32 plus a small decision head, trained with soft-target cross-entropy plus a Brier term (intake-1516#00), with per-type temperature calibration fitted after training (intake-1516#01). Rule-ticket results (E17) are self-reported and not recountable, and the '78% at 91%' figure is EXPERIMENTS.md-only from a different run block. Candidate recipe for a calibrated routing head.
-- **DiscoPOP: LLM-discovered preference optimization** (intake-1592#02) LLM-squared loop proposes executable preference losses, trains and evaluates each on MT-Bench for ~100 candidates (intake-1592#00); LRML is a sigmoid-modulated logistic/exponential blend (tau=0.05). AlpacaEval 2.0 reproduces DPO 11.23 to LRML 13.21 (intake-1592#02), but PADLL scores 14.07 and differences are mostly not significant. Corrected: Eq. 4 reverses a sign; transfer is benchmark-dependent and unstable at extreme beta.
-- **Looped Models Part II** (intake-1853#00) Author manuscript on terminal KV sharing, truncated BPTT and endpoint reuse near recurrent fixed points, with learned depth sampling and orthogonal input injection. Static verification only.
-- **Multi-harness RL guide** (intake-1856#01) Guide requires exact engine token IDs, aligned behavior logprobs and explicit sampled-token masks for training; eval-only capture raises an error rather than counting as training data. Each GRPO group uses a single harness (intake-1856#02); mixture ranking is observational (single-seed, unequal exposure). Relevant to EPYC only as a recipe for trace capture if local models are ever RL-tuned.
-- **JEV-27B decision adapter** (intake-1859#00) Jev 1.13 probabilities are distilled into a detachable adapter over a frozen Qwen3.8-27B backbone; base generation stays available by disabling the adapter (intake-1859#01). Authors concede inherited teacher mistakes and limited in-distribution fidelity evidence. EPYC: a one-token decision head on the 27B served model is a cheap routing primitive.
-- **FineEnvs multi-harness RL** (intake-1867#00) Provides SETA, OpenCode and Harbor training/evaluation scripts; harness assignment follows task identity and manifests carry instruction hashes (intake-1867#02). Correction: failures after verifier grading can discard the grade, so evaluation reuse is not fully loss-free (intake-1867#01).
-- **SmolDataEnv RL** (intake-1872#00) LFM final OpenCode-only 523/1000 vs multi-harness 542/1000 after 1000 optimizer steps each; baseline 421/998 is not a complete 1000-case measurement. Token and tool-savings comparisons are descriptive, not causal (intake-1872#01), and episode-level provenance is not exposed for recount (intake-1872#04).
-- **OpenEnv capture/qualification** (intake-1873#00) Strict Harbor training API demands a training rollout and explicit loss_mask, preserving engine token IDs and per-token logprobs; eval purpose suppresses training eligibility (intake-1873#01). Optimizer diagnostic does not prove reward-normalized learning or weight sync (intake-1873#04).
-- **Multi-harness credit assignment** (intake-1874#01) Unseen weak-ReAct Cross-Within is +0.25pp [-0.48,+1.02] at eight attempts, no equivalence established; Cross advantage reveals harness identity at +4.48pp above permutation null (intake-1874#02). Correction: residualization used a mismatched baseline population (intake-1874#03).
-- **JEV-27B release code** (intake-1875#01) System 1 reads an option-normalized distribution from one-token outputs (max_tokens=1); wide-option, fallback and reasoning paths need extra calls. Calibration (fit_rows 10954) measures agreement with teacher distributions, not gold correctness (intake-1875#02); acceptance table lacks usable B0 values (intake-1875#03).
-- **Jev Distill Corpus v3** (intake-1878#00) Three streams: Jev-labelled synthetic scenarios, memory-relevance pairs and reschematized Open-Jev rows, stored as normalized probability targets (intake-1878#02). Correction: the memory-relevance stream is contradicted by the companion model's exact-uniform [0.5,0.5] placeholder audit (intake-1878#03).
-- **TRL capture and packing consumer** (intake-1887#00) Experimental GRPO rollout callback consumes prompt_ids, completion_ids and logprobs and must return the configured completions per prompt. All-None reward rows get zero advantage, but token-loss denominators are separate (intake-1887#02).
-- **SmolDataEnv SFT** (intake-1896#00) Aggregate records for six completed two-epoch SFT runs; not a public, reproducible implementation. Correction: Bash 907 has 999/1000 and 850/1000 graded cells, and Bash 4677 has 33 notebook overlaps, so results are not clean held-out (intake-1896#01).
 
 ## Summary
 
@@ -240,13 +197,61 @@ The 2026-07-02 cross-model LoRA-transfer / hypernetwork-adapter cluster (intake-
 
 Sources: `research/intake_index.yaml` intake-639/642/643/644/645 + parked arxiv:2605.11182/2603.25562 · [`handoffs/active/context-and-token-economy.md` §2026-05-28](../handoffs/active/context-and-token-economy.md#track-reasoning-compression) · [`handoffs/completed/08-doc-to-lora-prototype.md` §Research-Intake-Update](../handoffs/completed/08-doc-to-lora-prototype.md) · `progress/2026-05/2026-05-28.md` §research-intake-batch.
 
-## Compiled Update — 2026-07-29: the Experience-Distillation premise inverts — the data is the lever, not the objective
+## Compile Log
+
+_Generated by `render_wiki.py restructure`: compile history, newest first. The sections above are the current state._
+
+**Last compiled**: 2026-11-27 (kernel and systems research intake). Earlier: 2026-11-26 (research intake). Earlier: 2026-11-01 (intake backfill, IDs ≤2060, workspace-58). Earlier: 2026-11-01 (10-31 intake deep dives, workspace-58). Earlier: 2026-08-12 (the byte-level weight-delta geometry probe below has now EXECUTED, not merely been proposed: both ground-truth gates pass, GGUF delta-geometry is confirmed trustworthy at Q8, and the lineage statistic named as a risk in the prior text was independently confirmed to need the correction it predicted — see the same section)
+
+### Compiled Update — 2026-11-01 (intake backfill, IDs ≤2060)
+
+Verified research-intake findings (dive-verified entries not previously compiled into the wiki). Each bullet carries its anchored claim or `#record` citation; EPYC relevance is stated per entry.
+
+- **MathSmith synthetic hard math** (intake-170#02) RL (GRPO) forges new hard math problems from scratch, rewarding structural validity, reasoning complexity and answer consistency. Already integrated; no new EPYC action.
+- **BackLite FA3 sparse backward** (intake-178#record) Sparse FlashAttention-3 backward-pass layer. Dive: strongest not_applicable; training-only kernel, Hopper-only (H100/H200, CUDA >= 12.8), no CPU or ROCm path.
+- **Simple self-distillation (SSD) for code** (intake-264#02) Sample at temperature then plain SFT lifts Qwen3-30B-Instruct from 42.4% to 55.3% pass@1 on LiveCodeBench v6, gains concentrated on harder problems. Worth investigating for local coder-model tuning.
+- **On-policy distillation survey** (intake-266#04) First survey of OPD with an f-divergence framework and a three-axis taxonomy (feedback signal, teacher access, loss granularity). Worth investigating as a map for distillation work.
+- **MegaTrain** (intake-334#00) Host-memory parameter/optimizer storage with GPUs as transient compute and pipelined double buffering, for 100B+ training on one GPU. Worth investigating only as a host-RAM offload idea; CUDA-stream based.
+- **Math-CoT-20k** (intake-375#record) 20,480 verified long-CoT math samples. Dive correction: the `advantage` column is a uniform constant 1.0, so there is no quality signal; more dismissible than recorded.
+- **OpenR1-Math-220k** (intake-376#01) 220k+ math problems with DeepSeek R1 traces (25 solutions/hour/H100). Dive correction: verdict changed not_applicable to already_integrated, since it supports the live reasoning-compression handoff (75%-solve-under-8k-tokens statistic).
+- **KAT-Coder-V2.5 report** (intake-916#record) Frames agentic coding as a systems problem: AutoBuilder reconstructs repos into sandboxed fail-to-pass environments, with harness randomization. Dive re-derived Table 4 twice and confirmed alignment; adopt_component for the environment-building idea.
+- **Qwopus3.6-27B-Fusion GGUF merge** (intake-924#record) Layer-weighted task-vector merge W = V2 + alpha(L)(Coder - V2) with embeddings, lm_head and MTP modules frozen. Dive redirected rather than rejected: MTP presence differs by quant (checked via GGUF header ranged reads), backwards from useful.
+- **Decoupled DMD** (intake-929#04) DMD gradient splits into CFG-Augmentation and Distribution-Matching terms; CA drives few-step quality and DM stabilizes. Dive confirms the algebra (Eq. 5-6) and corrects one numeric mislabel; adopt patterns for image-model distillation.
+- **KAT-Coder technical report** (intake-932#00) Four-stage curriculum with masking of erroneous tool-call gradients and trie-packed multi-branch trajectories. Superseded; dive answered the entry's central open question opposite to its guess and found an open artifact it missed.
+- **KAT-Coder-V2** (intake-933#record) Specialize-then-Unify with five domain experts, and MCLA to reduce MoE RL log-prob variance; scaffold choice can flip benchmark rankings. Tables re-derived three times and agreed; adopt patterns.
+- **Performance-aligned HPC code LLMs** (intake-984#00) PPO with a KL penalty where the CodeContests reward is stored-reference median runtime divided by generated runtime. Dive preserves the stored-reference hazard (reward depends on stale timings) and withdraws claims about isolated campaigns.
+- **Multi-teacher distillation dataset** (intake-1007#record) Intended 57,937 SFT traces (48,283 Qwen, 5,307 GLM, 4,347 Kimi), but every config resolves to a 953,708-row union of current and stale Parquet. Dive overturned it as a safely consumable leakage-controlled dataset; release-engineering patterns only.
+- **Rationales for direct preference alignment** (intake-1143#00) Adding a rationale log-likelihood term (RDPO) speeds convergence (DPO ~60% win rate at 9,000 steps) and works with ORPO and SimPO; permuted rationales collapse performance. Version drift (v4 current) noted; knowledge only.
+- **Self-generated critiques for reward modeling** (intake-1145#00) Critic-RM improves reward-model accuracy 3.7%-4.7% (reported range 3.7%-7.3%) with self-generated critiques; unfiltered critiques hurt. v1 versus v3 differ by two cosmetic sentences.
+- **Fine-grained human feedback** (intake-1146#00) Dense (sentence-level) rewards give the lowest toxicity and perplexity and better sample efficiency; per-category reward models beat a holistic one. One claim materially narrowed; version diff itself noted as a finding.
+- **Qwen2.5-Coder report** (intake-1155#record) Six sizes (0.5B-32B) continue-pretrained on over 5.5T tokens, data-centric rather than architectural. Referent entry (already integrated), dived at abstract depth; Qwen coder weights run on the llama.cpp stack.
+- **InstructCoder / EditEval** (intake-1158#record) Over 114,000 instruction-input-output instances for code editing; the dive product is an identification: the code EditEval lives inside InstructCoder and is not the identically named text benchmark. Superseded.
+- **ProgramAsWeights (PAW) docs: hosted compile, local llama.cpp run** (intake-1466#01) Compilation is hosted (paw-4b-qwen3-0.6b); the artifact is pseudo-program text plus a ~23 MB Q4_0 GGUF LoRA adapter (intake-1466#01) run locally over Qwen3-0.6B Q6_K (~594 MB) via llama.cpp, with a compact GPT-2 124M WebAssembly path (~200 ms/call). All 7 key claims confirmed, but the claim that no accuracy numbers exist was overturned. The local runtime fits llama.cpp on EPYC; compile needs the hosted service.
+- **programasweights-python SDK** (intake-1467#00) MIT SDK is a client for a hosted compile service (_DEFAULT_API_URL programasweights.com, intake-1467#00); inference is local with only httpx and llama-cpp-python, a base GGUF plus per-program LoRA with SHA/size checks, bundles are GGUF ZIP .paw archives. The repo's local-compile entry imports modules absent from the tree and it ships zero weight files (intake-1467#04), so local compile is not reproducible from the repo.
+- **paw-4b-qwen3-0.6b compiler weights** (intake-1478#03) PAW Standard compiler built on Qwen3-4B-Instruct-2507 emitting LoRA programs for a Qwen3-0.6B interpreter; meta.json shows lora_rank 64, alpha 16, 64 bases, prefix_steps 64, reward gt_logprob (intake-1478#03). model.safetensors is 8,043,942,720 bytes; HF downloads are untracked (0 is not disuse), and the documented compile path remains hosted. Local compile of a 4B model is feasible in principle on EPYC CPU.
+- **paw-4b-gpt2 Compact compiler weights** (intake-1483#03) Compact compiler (Qwen3-4B base, 8,043,942,720 B) producing LoRA for a custom GPT-2 124M interpreter with rank 64, alpha 16, 64 bases and prefix_steps 64 (intake-1483#03). The card says positions extended to 2048 while another source says 1024; the contradiction is recorded, not resolved, and there is no license.
+- **paw-programs published corpus** (intake-1484#00) Corrected scale: 44,342 files, 7,362 program dirs, 7,226 .paw zips, 933,769,570,790 bytes and 32,726 downloads (intake-1484#00), replacing Stage-1's 434 bundles. Bundles are heterogeneous (6,500 canonical five-member dirs, 311 lacking meta.json); the runtime contract is inspectable from meta.json without compiling.
+- **Luce open recipe for calibrated decision models** (intake-1516#00) Qwen3-4B-Base with LoRA r16/alpha32 plus a small decision head, trained with soft-target cross-entropy plus a Brier term (intake-1516#00), with per-type temperature calibration fitted after training (intake-1516#01). Rule-ticket results (E17) are self-reported and not recountable, and the '78% at 91%' figure is EXPERIMENTS.md-only from a different run block. Candidate recipe for a calibrated routing head.
+- **DiscoPOP: LLM-discovered preference optimization** (intake-1592#02) LLM-squared loop proposes executable preference losses, trains and evaluates each on MT-Bench for ~100 candidates (intake-1592#00); LRML is a sigmoid-modulated logistic/exponential blend (tau=0.05). AlpacaEval 2.0 reproduces DPO 11.23 to LRML 13.21 (intake-1592#02), but PADLL scores 14.07 and differences are mostly not significant. Corrected: Eq. 4 reverses a sign; transfer is benchmark-dependent and unstable at extreme beta.
+- **Looped Models Part II** (intake-1853#00) Author manuscript on terminal KV sharing, truncated BPTT and endpoint reuse near recurrent fixed points, with learned depth sampling and orthogonal input injection. Static verification only.
+- **Multi-harness RL guide** (intake-1856#01) Guide requires exact engine token IDs, aligned behavior logprobs and explicit sampled-token masks for training; eval-only capture raises an error rather than counting as training data. Each GRPO group uses a single harness (intake-1856#02); mixture ranking is observational (single-seed, unequal exposure). Relevant to EPYC only as a recipe for trace capture if local models are ever RL-tuned.
+- **JEV-27B decision adapter** (intake-1859#00) Jev 1.13 probabilities are distilled into a detachable adapter over a frozen Qwen3.8-27B backbone; base generation stays available by disabling the adapter (intake-1859#01). Authors concede inherited teacher mistakes and limited in-distribution fidelity evidence. EPYC: a one-token decision head on the 27B served model is a cheap routing primitive.
+- **FineEnvs multi-harness RL** (intake-1867#00) Provides SETA, OpenCode and Harbor training/evaluation scripts; harness assignment follows task identity and manifests carry instruction hashes (intake-1867#02). Correction: failures after verifier grading can discard the grade, so evaluation reuse is not fully loss-free (intake-1867#01).
+- **SmolDataEnv RL** (intake-1872#00) LFM final OpenCode-only 523/1000 vs multi-harness 542/1000 after 1000 optimizer steps each; baseline 421/998 is not a complete 1000-case measurement. Token and tool-savings comparisons are descriptive, not causal (intake-1872#01), and episode-level provenance is not exposed for recount (intake-1872#04).
+- **OpenEnv capture/qualification** (intake-1873#00) Strict Harbor training API demands a training rollout and explicit loss_mask, preserving engine token IDs and per-token logprobs; eval purpose suppresses training eligibility (intake-1873#01). Optimizer diagnostic does not prove reward-normalized learning or weight sync (intake-1873#04).
+- **Multi-harness credit assignment** (intake-1874#01) Unseen weak-ReAct Cross-Within is +0.25pp [-0.48,+1.02] at eight attempts, no equivalence established; Cross advantage reveals harness identity at +4.48pp above permutation null (intake-1874#02). Correction: residualization used a mismatched baseline population (intake-1874#03).
+- **JEV-27B release code** (intake-1875#01) System 1 reads an option-normalized distribution from one-token outputs (max_tokens=1); wide-option, fallback and reasoning paths need extra calls. Calibration (fit_rows 10954) measures agreement with teacher distributions, not gold correctness (intake-1875#02); acceptance table lacks usable B0 values (intake-1875#03).
+- **Jev Distill Corpus v3** (intake-1878#00) Three streams: Jev-labelled synthetic scenarios, memory-relevance pairs and reschematized Open-Jev rows, stored as normalized probability targets (intake-1878#02). Correction: the memory-relevance stream is contradicted by the companion model's exact-uniform [0.5,0.5] placeholder audit (intake-1878#03).
+- **TRL capture and packing consumer** (intake-1887#00) Experimental GRPO rollout callback consumes prompt_ids, completion_ids and logprobs and must return the configured completions per prompt. All-None reward rows get zero advantage, but token-loss denominators are separate (intake-1887#02).
+- **SmolDataEnv SFT** (intake-1896#00) Aggregate records for six completed two-epoch SFT runs; not a public, reproducible implementation. Correction: Bash 907 has 999/1000 and 850/1000 graded cells, and Bash 4677 has 33 notebook overlaps, so results are not clean held-out (intake-1896#01).
+
+### Compiled Update — 2026-07-29: the Experience-Distillation premise inverts — the data is the lever, not the objective
 
 **Confidence**: verified against the source's own tables (the readings below were
 checked against the primary paper, not a summary); the figures themselves remain
 **observation-grade** external results under MEASUREMENT.md.
 
-### Premise correction: this paper SUPPORTS dataset distillation
+#### Premise correction: this paper SUPPORTS dataset distillation
 
 An earlier reading treated arXiv 2607.21051 ("Experience Distillation") as
 evidence **against** the dataset-distillation thesis. That framing was
@@ -275,7 +280,7 @@ refutation**.
 no GPU: **hindsight conditioning**; an **enhanced teacher-reasoning prompt**; and
 **branch packing** (>10× time reduction at equal-or-better quality).
 
-### A reverse-KL / on-policy-distillation negative worth keeping as a guardrail
+#### A reverse-KL / on-policy-distillation negative worth keeping as a guardrail
 
 The same source's Table 5 records GICL at **9.1% / 0.4%** against forward-KL's
 **96.7% / 98.4%** — which rules out the currently fashionable on-policy-distillation
@@ -283,7 +288,7 @@ approach for **context-dependent** capabilities. Filed as a standing guardrail o
 any future weight-space work rather than as a result we would cite forward.
 [`gpu-acceleration-path.md`](../handoffs/completed/mi210-serving-program.md#track-gpu-acceleration-path) §2026-07-29 Stage-2 dive
 
-### The weight-space RL training half is DECLINED, not bridged
+#### The weight-space RL training half is DECLINED, not bridged
 
 A first-party RL-training adapter exists for one harness candidate, and the
 question of whether to preserve compatibility with it was live. The dive settles
@@ -297,7 +302,7 @@ PEFT/LoRA path. The adapter's *existence* stays as a decision-matrix column;
 the training capability is declined.
 [`harness-selection-and-integration.md`](../handoffs/active/harness-program.md#track-harness-selection-and-integration) §HS-5 caveat
 
-### A merged LoRA fine-tune is inspectable at byte level — and its zero-delta set is free instrumentation
+#### A merged LoRA fine-tune is inspectable at byte level — and its zero-delta set is free instrumentation
 
 Byte-level comparison against the shared base established that one fine-tune is
 **exactly** base + **256 LoRA target modules** (r=64, α=128, merged scaling 2.0),
@@ -329,7 +334,7 @@ non-single-block chunk) were found and fixed on this first real execution, with 
 tests. Observation-grade only; authorizes no model/role/lineup action on its own.
 [`architect-model-selection-bench.md`](../handoffs/active/model-evaluation-queue.md) §zero-inference weight-delta geometry, [`progress/2026-08/2026-08-12.md`](../progress/2026-08/2026-08-12.md) §Weight-delta geometry probe EXECUTED
 
-### Reconstruct the baseline before crediting any fine-tune delta
+#### Reconstruct the baseline before crediting any fine-tune delta
 
 A vendor's reported uplift of **+5.00 / +6.00 / +5.33** collapsed when its own
 baseline was compared to the base model's **official published numbers**: the
@@ -340,7 +345,7 @@ screen for any published fine-tune improvement — the delta is only meaningful
 relative to a baseline you can independently locate.
 [`progress/2026-07/2026-07-29.md`](../progress/2026-07/2026-07-29.md) §dive table
 
-### Source References
+#### Source References
 
 - [`swarm-dataset-distillation.md`](../handoffs/completed/swarm-dataset-distillation.md) — the inverted premise (Table 6 ~2pp objective vs Table 7 ~38pp prompting); same-task retention vs OOD transfer; the UNSIZED flag; the three importable data-construction levers
 - [`gpu-acceleration-path.md`](../handoffs/completed/mi210-serving-program.md#track-gpu-acceleration-path) — the reverse-KL / on-policy-distillation negative recorded as a weight-space guardrail
@@ -348,7 +353,7 @@ relative to a baseline you can independently locate.
 - [`architect-model-selection-bench.md`](../handoffs/active/model-evaluation-queue.md) — byte-level LoRA merge structure and the zero-delta tensor set as free noise-floor instrumentation; the EXECUTED weight-delta geometry probe (~3,150× signal/noise separation, `cos(L)` vs scale-confounded `p(L)`, ThinkingCap's MTP-lineage tensor topology)
 - [`progress/2026-07/2026-07-29.md`](../progress/2026-07/2026-07-29.md) — the vendor-baseline reconstruction that killed a published uplift claim
 
-## Compiled Update — 2026-10-29: PAW compiled-specialist feasibility and abstention observations
+### Compiled Update — 2026-10-29: PAW compiled-specialist feasibility and abstention observations
 
 - **PAW-2 feasibility (diagnostic, CPU only):** one compile with the pinned standard compiler (`paw-4b-qwen3-0.6b-20260407`, LoRA kind) produced a 21.8 MB GGUF-ZIP bundle (adapter.gguf, prompt template, meta, pseudo-program); one SDK call on the `qwen3-0.6b-q6_k` interpreter returned `positive`. 108.0 s wall, peak sampled RSS 6.16 GB (transients may be missed). No decision rule was declared, so this is not a tick.
 - **Abstention on the author-labelled 100-case set:** binary 97/100; semantic 3-class 88 decided, 12 unsure, 87/88 correct on decided (0.989). Logit-confidence thresholding caught 0/3 baseline errors at 0.60-0.95 and 1/3 at 0.99 (22 abstentions). Direction matches the source record; single-domain, archive identity unproven.
@@ -356,7 +361,7 @@ relative to a baseline you can independently locate.
 
 Sources: [paw-compiled-specialists handoff](../handoffs/active/model-evaluation-queue.md#track-paw-compiled-specialists); [paw3 paraphrase reserve progress](../progress/2026-10/2026-10-29-paw3-paraphrase-reserve.md); [paw3 sentiment preparation](../progress/2026-10/2026-10-29-paw3-sentiment-q0-preparation.md); [paw standard capacity checkpoint](../progress/2026-10/2026-10-29-paw-standard-capacity-checkpoint.md)
 
-## Compiled Update — 2026-11-01 (10-31 intake deep dives, workspace-58)
+### Compiled Update — 2026-11-01 (10-31 intake deep dives, workspace-58)
 
 **Confidence: dive-verified source readings; paper and vendor numbers are claims, not local measurements, and every derived task is proposed, not run.** Source record: [ws58-20261031 deep dives](../research/deep-dives/ws58-20261031/README.md).
 
@@ -365,49 +370,49 @@ Sources: [paw-compiled-specialists handoff](../handoffs/active/model-evaluation-
 - llama.cpp: Nanbeige looped arch #25994 is merged upstream but absent from v10; the Ouro port #29823 is open, decoding at ~1/R (intake-2586#record, intake-2585#record). Proposed W2LOOP-1/CH-34: build both on an experimental branch and measure Ouro-1.4B at loops 1/2/4 on EPYC, promoting only if loops=4 decode >= 0.35x of loops=1 (predicted ~0.26x).
 - GDN beta cap (intake-2587#record, single-author blog): OLMo-Hybrid (beta up to 2) solves a parity task where Qwen3.5-4B (beta capped at 1) is at chance. Knowledge-only.
 
-## Compiled Update — 2026-11-01 (intake dive digest backfill, batch b, workspace-58)
+### Compiled Update — 2026-11-01 (intake dive digest backfill, batch b, workspace-58)
 
 **Confidence: verified** — 3 dive-verified intake entries whose Stage-2 results lived only as fields in `research/intake_index.yaml`. Each bullet cites the entry in `#record` form; the full claims, anchors and corrections are in the run digest linked per heading.
 
 
-### Run 2026-10-20, IDs 2116–2190 — [digest](../research/deep-dives/intake-digests/2026-10-20-ids-2116-2190.md)
+#### Run 2026-10-20, IDs 2116–2190 — [digest](../research/deep-dives/intake-digests/2026-10-20-ids-2116-2190.md)
 
 - intake-2170#record (Harness-Zero): Evidence about where harness gains can live (weights vs external scaffolding), not input to the HIL-4 A/B/C loop-architecture decision. Portable mechanisms include a reviewer wrapper. Verdict worth_investigating, integrated; linked to episodic-memory-integrity.
 - intake-2183#record (AI4AI at Test-Time): Mechanism and caution only: a strong model writing deterministic, routed, format-enforcing scaffold code for a weak model is the weights-free form of consultant/grunt, with gains scaling with the weak target. Verdict adopt_patterns, integrated; linked to delegation-context-preassembly.
 - intake-2184#record (EvoHarness-RL): Evidence that frozen prompt-level memory/skill stores do not help a small open policy (mixed to negative against ReAct) while trained coordination does, plus an experience-store maintenance design. Verdict adopt_patterns, integrated; linked to episodic-memory-integrity.
 
-## Compiled Update — 2026-11-01 (intake dive digest backfill, batch d, workspace-58)
+### Compiled Update — 2026-11-01 (intake dive digest backfill, batch d, workspace-58)
 
 **Confidence: verified** — 5 dive-verified intake entries whose Stage-2 results lived only as fields in `research/intake_index.yaml`. Each bullet cites the entry in `#record` form; the full claims, anchors and corrections are in the run digest linked per heading.
 
 
-### Run 2026-10-21, IDs 2341–2373 — [digest](../research/deep-dives/intake-digests/2026-10-21-ids-2341-2373.md)
+#### Run 2026-10-21, IDs 2341–2373 — [digest](../research/deep-dives/intake-digests/2026-10-21-ids-2341-2373.md)
 
 - intake-2357#record (MCR-RNNT unified ASR transducer): NVIDIA trains one RNN-T for offline plus buffered streaming with a symmetric KL between modes, halving the low-latency WER penalty (12.48 to 8.24 at 0.32 s) at 2x training compute; wave-1 curve and code-availability claims narrowed. Disposition monitor; linked to conversation-stack.
 - intake-2358#record (UltiMed French-medical fine-tune): single-author fine-tune of parakeet-ultra: in-domain macro WER 9.0 to 3.4 on partly synthetic data at a measured +1.0 pp macro cost on general FLEURS; headline gain narrowed. Verdict adopt_patterns; linked to conversation-stack.
 - intake-2368#record (Nemotron 3.5 ASR fine-tuning posts): marketing-plus-tutorial posts; the Greek and Bulgarian results are outside our language gate and the notebook is an AN4 toy, overturning the wave-2 'recipe' pointer. Transferable only as practice: replay and re-check non-target languages. Verdict adopt_patterns; linked to conversation-stack.
 
-### Run 2026-10-31, IDs 2546–2602 — [digest](../research/deep-dives/intake-digests/2026-10-31-ids-2546-2602.md)
+#### Run 2026-10-31, IDs 2546–2602 — [digest](../research/deep-dives/intake-digests/2026-10-31-ids-2546-2602.md)
 
 - intake-2547#record (Looped Transformer paper): dive adds scope limits (dense, up to 1B, no MoE) and confirms the paper carries no latency data; usable as design guidance (full-loop vs middle-block, normalized re-injection for PLT) but not as decode-speedup evidence. Integrated via autokernel-champion-aggregate and gpu-acceleration-path.
 - intake-2572#record (ThinkingCap HF model card): stage-1 GGUF list confirmed with exact sizes (IQ4_XS 95.5 GB); finetune keeps the MTP head (vendor statement), acceptance 2.77 vs 2.72 in vLLM, only 2 prompts on llama.cpp. Not a solution to INF-70 Axis E. Integrated via architect-model-selection-bench.
 
-## Compiled Update — 2026-11-01 (intake dive digest backfill, batch a+c+e, workspace-58)
+### Compiled Update — 2026-11-01 (intake dive digest backfill, batch a+c+e, workspace-58)
 
 **Confidence: verified** — 1 dive-verified intake entries whose Stage-2 results lived only as fields in `research/intake_index.yaml`. Each bullet cites the entry in `#record` form; the full claims, anchors and corrections are in the run digest linked per heading.
 
 
-### Run 2026-10-20, IDs 2191–2213 — [digest](../research/deep-dives/intake-digests/2026-10-20-ids-2191-2213.md)
+#### Run 2026-10-20, IDs 2191–2213 — [digest](../research/deep-dives/intake-digests/2026-10-20-ids-2191-2213.md)
 
 - intake-2193#record (Qwen3.8-27B-Coder390-EfficientThink card): Full-card read re-framed the LCB gain as a likely cap artifact versus the official LCB v6 figure and narrowed the "official MTP head fused" claim. Worth investigating; integrated via architect-model-selection-bench.
 
-## Compiled Update — 2026-11-26 (research intake): evidence-ranked turns for distillation
+### Compiled Update — 2026-11-26 (research intake): evidence-ranked turns for distillation
 
 **Confidence: external.** CARE-OPD uses student-seeded teacher completions and a response-confidence filter to collect histories, then uses downstream execution evidence to prioritize turns for distillation. On SWE-bench Verified, the authors report 59.5% success in 3.0 hours versus 57.1% in 5.5 hours for asynchronous one-turn online OPD, with 171.2k versus 308.1k environment actions. The replay-allocation ablation reports a 3.6-point success advantage over uniform replay and a same-size random subset. Teacher confidence measures distributional certainty. The execution effects of the individual replay responses are unobserved, and the fixed history pool can drift away from the current student. [CARE-OPD dive](../research/deep-dives/intake-nov26-kernels/2611.34756.md) (intake-2996#record).
 
 The intake proposes a local diagnostic if source-era HIL recordings can be joined to independent first-deviation labels. Hold out whole tasks and compare evidence-ranked, random and depth-ranked turn lists at equal budgets, recording independently judged hit rate, late-turn recall and abstentions. This would measure offline turn selection. HIL-16b's four-arm real-prefix replay has its own execution acceptance criteria. [Harness handoff](../handoffs/active/harness-program.md).
 
-### Source References (2026-11-26, evidence-ranked turns)
+#### Source References (2026-11-26, evidence-ranked turns)
 
 - [CARE-OPD paper review](../research/deep-dives/intake-nov26-kernels/2611.34756.md)
 - [November 26 intake plan, RI-2996](../research/deep-dives/intake-nov26-kernels/stage3-plan.md)
@@ -425,3 +430,20 @@ The intake proposes a local diagnostic if source-era HIL recordings can be joine
 
 - [S4 Colab progress 2026-12-29](../progress/2026-12/2026-12-29-s4-colab.md)
 - [Colab training program handoff](../handoffs/active/colab-training-program.md)
+
+#### Compiled Update (2026-12-29, intake-20261229-dec29)
+
+P1 and P15 specify three Dec-8-approved Colab pilots with a combined ceiling of 118 CU.
+
+- **COLAB-MOBIUS-FLASH-DMLORA-V5-1 (P1, ≤18 CU).** Train a rank-16, alpha-32 DM-LoRA v5 adapter on frozen MOBIUS-1 Flash using existing transition-edge labels and Choice/Yes-No readouts. Calibrate per edge on validation data. Check AUROC, NLL and directional flips against zero-shot MOBIUS on validation and hard negatives, then verify TD-16/TD-17 non-interference with the adapter off. The exported adapter supplies the adapted arm of the paired comparison against zero-shot MOBIUS and both live deciders (intake-4982, intake-5020).
+- **COLAB-TORCHSPEC-V2-DF2-REPLAY-PILOT-1 (P15, ≤38 CU).** Reuse one target hidden-state capture for DS41F-1214/Qwen4 DFlash2 training. Check `anchors.py` eligibility and offsets, Zen 5 SMG token-ID and loss-mask parity, and bit-exact interrupted Drive resume. Measure epoch-2 replay speed and held-out mean acceptance length for dense versus strided anchor schedules (intake-5010, intake-5043).
+- **COLAB-TILDA-4B-SELF-DISTILL-PILOT-1 (P15, ≤62 CU).** Compare two seeds on Qwen3-4B-Thinking-2507 with shared sampling and an external verifier. TILDA computes the arithmetic mixture of reference and prompted-teacher probabilities with `logaddexp`. Compare with SDPO (λ=1) and GRPO, tune λ only on the selection split, and score a disjoint 150-item holdout. The gate is ≥3 percentage points over SDPO with a positive paired 95% lower bound and ≤1 point of pass@4 loss. Track reasoning length alongside accuracy and coverage (intake-5011).
+- **M1 holds.** DSpine2-lite, H-Spec-lite, RSI-Galaxy SFT, s³ swarm RL, Skill2Env, 27B PHOTON, PHOTON-v2 and own-harness RL remain at 0.00 CU under their respective triggers or operator holds. [Stage 3 plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
+- **Hessian self-distillation (M6).** The study trains an auxiliary head on a frozen interatomic model to predict molecular coordinate curvature. Its exact-reference validation is relevant as an evaluation pattern. The molecular workload is outside the LLM training program and remains at 0.00 CU pending an explicit chemistry consumer (intake-5017).
+
+##### Source References (2026-12-29, intake-20261229-dec29)
+
+- [stage3-plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
+- [k0_mirage_torchspec](../research/deep-dives/intake-20261229-dec29/k0_mirage_torchspec.md)
+- [k0_tilda_qwen4dsh](../research/deep-dives/intake-20261229-dec29/k0_tilda_qwen4dsh.md)
+- [k0_hessian_inline](../research/deep-dives/intake-20261229-dec29/k0_hessian_inline.md)

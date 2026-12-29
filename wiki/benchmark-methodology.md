@@ -8111,3 +8111,16 @@ The November 26 intake kept source verification and local testing separate. Thre
 - [w1f-notetaker-codejudge-carat](../research/deep-dives/intake-20261205-dec5/w1f-notetaker-codejudge-carat.md) — dive write-up cited above
 - [d08-tacit-cannbench2-acceptance](../research/deep-dives/intake-20261206-dec6/d08-tacit-cannbench2-acceptance.md) — dive write-up cited above
 - [w2c-cannbench1-avo](../research/deep-dives/intake-20261206-dec6/w2c-cannbench1-avo.md) — dive write-up cited above
+
+### Compiled Update (2026-12-29, intake-20261229-dec29)
+
+- **Reliability estimation (P12).** Use benchrel's exact closed-form crossed REML on complete balanced response matrices to decompose model, item, and residual variance. Pool the relevant sums of squares and degrees of freedom at boundary solutions. Preserve fit and degeneracy statuses and dispatch incomplete matrices to the appropriate missing-data estimator. Verify interior and boundary cases against the pinned R reference, and report cohort-specific reliability curves so item-count decisions reflect the population being ranked. (`intake-4996`, `intake-5040`, `intake-5049`)
+- **Benchmark subset selection (P12).** Compare coverage-constrained binary $\lambda^\star_6$ selection with signed item-rest diagnostics against equal-budget random subsets within AutoPilot and AutoKernel strata. Freeze the selected subsets before evaluating on a separate population. Use the resulting prefix replay as a keep/revert diagnostic while preserving existing sequential gates and live holdout locks. (`intake-4996`, `intake-5040`, `intake-5049`)
+- **Memory evaluation audit (P11).** Label the closed-book regime with Wilson intervals. Match random, BM25 (`k1=1.2`, `b=0.75`), and document-order baselines at each question's reader-tokenizer evidence budget. Add an amortized total-token tier that charges extraction and summarization. Use exact McNemar tests, paired score intervals, and Holm correction with a five-point decision margin. Audit graders across providers with kappa and per-arm disagreement, retaining input digests with the results. (`intake-4995`, `intake-5024`)
+
+#### Source References (2026-12-29, intake-20261229-dec29)
+
+- [Stage 3 intake plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
+- [benchrel deep dive](../research/deep-dives/intake-20261229-dec29/k0_bench_rsi_trinity.md)
+- [benchrel closed-form derivations](../research/deep-dives/intake-20261229-dec29/k2_occ_bench_forms.md)
+- [ProvGauge deep dive](../research/deep-dives/intake-20261229-dec29/k0_hapc_slaucb_provgauge.md)
