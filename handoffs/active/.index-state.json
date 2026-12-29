@@ -2109,22 +2109,22 @@
       "closed_in_file": 140,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 19,
-        "churn_7d": 43,
+        "churn_48h": 20,
+        "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
-        "closed_7d": 37,
+        "closed_48h": 17,
+        "closed_7d": 38,
         "followup_48h": 1,
         "followup_7d": 7,
         "intake_48h": 3,
@@ -2132,6 +2132,15 @@
         "open_followup_backed": 33,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "8207efb8b7033ba40d16fd9514e73e5a05a13035",
+            "text": "HS-4-P0.4-CARRY \u2014 live /v1 override validation, shell-agnostic [inference] (moved 2026-09-16 fro\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -2193,15 +2202,6 @@
             "kind": "removed_declined",
             "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
             "text": "CODEMODE-REL-FLIP \u2014 flip the C3 code-mode defaults ON after the latency re-run confirms the pick\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
-            "text": "REPL-EMB-2.12 - EG2 throughput, decode interference and memory in the v11 full-stack window. [in\u2026",
             "window_48h": true
           }
         ],
@@ -2313,7 +2313,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "open": 42,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
@@ -3060,22 +3060,22 @@
       "closed_in_file": 51,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 23,
+        "churn_48h": 13,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 9,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 19,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 19,
+        "closed_48h": 11,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -3083,6 +3083,24 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "M-12",
+            "kind": "ticked",
+            "sha": "8207efb8b7033ba40d16fd9514e73e5a05a13035",
+            "text": "[inference] M-12 \u2014 Run the memory-on vs memory-off A/B that **has never existed** in either repo\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "8207efb8b7033ba40d16fd9514e73e5a05a13035",
+            "text": "M-12k \u2014 frontdoor answer-quality arm (filed 2026-09-26). _(2026-12-28 S3 Wave 3A offline prep LA\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -3135,24 +3153,6 @@
             "kind": "ticked",
             "sha": "4fa3e3a179ce9d24ba2b28407b25e6e602706eeb",
             "text": "D-f1 \u2014 Verify the lease under the live 6-worker API [inference] once the API is back up (relaunc\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "59ad58727572dac8c905d58bcb4935da3f866b23",
-            "text": "DHM-5 \u2014 Measure the always-on prefix (CLAUDE.md plus the MEMORY.md index) in tokens per turn fro\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "59ad58727572dac8c905d58bcb4935da3f866b23",
-            "text": "DHM-5.2 \u2014 paired first-call probe for Codex subagent and opencode [inference] (filed 2026-10-24,\u2026",
             "window_48h": true
           }
         ],
@@ -3229,7 +3229,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "needs_owner": 10,
       "open": 9,
       "owner_index": "routing-and-optimization-index.md",

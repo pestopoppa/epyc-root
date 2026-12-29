@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T03:56:59Z",
-  "head_sha": "0bbc3286ddc13ceacc4fc8d3718b78034d049c0f",
+  "generated_at": "2026-12-29T04:13:55Z",
+  "head_sha": "8207efb8b7033ba40d16fd9514e73e5a05a13035",
   "inflow_summary": {
-    "churn_48h": 193,
-    "churn_7d": 556,
+    "churn_48h": 196,
+    "churn_7d": 559,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 166,
+      "ticked": 169,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 113,
-      "ticked": 443,
+      "ticked": 446,
       "transferred_folded": 0
     },
-    "closed_48h": 166,
-    "closed_7d": 443,
+    "closed_48h": 169,
+    "closed_7d": 446,
     "followup_48h": 5,
     "followup_7d": 94,
     "intake_48h": 35,
@@ -678,7 +678,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -697,22 +697,22 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 23,
+        "churn_48h": 13,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 9,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 19,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 19,
+        "closed_48h": 11,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -720,6 +720,24 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "M-12",
+            "kind": "ticked",
+            "sha": "8207efb8b7033ba40d16fd9514e73e5a05a13035",
+            "text": "[inference] M-12 \u2014 Run the memory-on vs memory-off A/B that **has never existed** in either repo\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "8207efb8b7033ba40d16fd9514e73e5a05a13035",
+            "text": "M-12k \u2014 frontdoor answer-quality arm (filed 2026-09-26). _(2026-12-28 S3 Wave 3A offline prep LA\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -772,24 +790,6 @@
             "kind": "ticked",
             "sha": "4fa3e3a179ce9d24ba2b28407b25e6e602706eeb",
             "text": "D-f1 \u2014 Verify the lease under the live 6-worker API [inference] once the API is back up (relaunc\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "59ad58727572dac8c905d58bcb4935da3f866b23",
-            "text": "DHM-5 \u2014 Measure the always-on prefix (CLAUDE.md plus the MEMORY.md index) in tokens per turn fro\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "59ad58727572dac8c905d58bcb4935da3f866b23",
-            "text": "DHM-5.2 \u2014 paired first-call probe for Codex subagent and opencode [inference] (filed 2026-10-24,\u2026",
             "window_48h": true
           }
         ],
@@ -866,7 +866,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
       "open": 10,
       "priority": 0.3214,
@@ -5377,7 +5377,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -5396,22 +5396,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 19,
-        "churn_7d": 43,
+        "churn_48h": 20,
+        "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
-        "closed_7d": 37,
+        "closed_48h": 17,
+        "closed_7d": 38,
         "followup_48h": 1,
         "followup_7d": 7,
         "intake_48h": 3,
@@ -5419,6 +5419,15 @@
         "open_followup_backed": 33,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "8207efb8b7033ba40d16fd9514e73e5a05a13035",
+            "text": "HS-4-P0.4-CARRY \u2014 live /v1 override validation, shell-agnostic [inference] (moved 2026-09-16 fro\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5480,15 +5489,6 @@
             "kind": "removed_declined",
             "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
             "text": "CODEMODE-REL-FLIP \u2014 flip the C3 code-mode defaults ON after the latency re-run confirms the pick\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
-            "text": "REPL-EMB-2.12 - EG2 throughput, decode interference and memory in the v11 full-stack window. [in\u2026",
             "window_48h": true
           }
         ],
@@ -5600,7 +5600,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
       "open": 43,
       "priority": 0.8214,
