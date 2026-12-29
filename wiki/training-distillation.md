@@ -412,3 +412,16 @@ The intake proposes a local diagnostic if source-era HIL recordings can be joine
 - [CARE-OPD paper review](../research/deep-dives/intake-nov26-kernels/2611.34756.md)
 - [November 26 intake plan, RI-2996](../research/deep-dives/intake-nov26-kernels/stage3-plan.md)
 - [Harness handoff, HIL-16b and research-intake monitor M9](../handoffs/active/harness-program.md)
+
+## Compiled Update (2026-12-29)
+
+**Confidence: verified** — S4 Colab closures with committed receipts; figures are measured, not author-reported.
+
+- **`COLAB-MOBIUS-FLASH-DMLORA-V5-1` — `GO`** (`intake-4982`, `intake-5020`, `EIR@1e144bc02`, `9.59 CU` on `G4`, `/mnt/raid0/llm/artifacts/mobius_flash_dmlora_v5/`): `val` macro AUROC `0.6062->0.7859` (+18.0 pts), Acc `45.3%->72.1%`, NLL `1.463->0.624` (-57.4%); `hardneg_val` `1.0000` ceiling held with NLL `-65.1%`; exact `0.0` TD-16/17 frozen-core non-interference. Upstream fixes: `mobius_network.delta_rule` upper-triangle `exp(+inf)*0=NaN` (256/256 -> 0/256 NaNs via `masked_fill(-inf)`) and `inverse` in-place `.copy_()` autograd.
+- **`DM-LoRA v6` (`KnowLine-4B-Gen5.5`)** (lineage `intake-4982`, `EIR@cfcf1285f`, `6.41 CU` on `A100`, `/mnt/raid0/llm/artifacts/knowline_4b_dmlora_v6/`): live 3-tier tool-equipped capture (`2,937` train / `437` val / `80` hardneg_val, `0` overlap) lifted `fast_worker_gate` (+2.08 pp acc, +0.0048 AUROC, -0.0129 ECE), `pre_routing.route_tier` (+0.0095 AUROC, -0.1244 ECE, -0.1295 NLL) and aggregate NLL (-0.0127); legacy-val AUROC/acc dipped slightly (-0.0084 / -1.01 pp); `gguf_security_gate scan CLEAN`.
+- **`COLAB-TILDA-4B-SELF-DISTILL-PILOT-1` — `DROP`** (`intake-5011`, `EIR@68d6ad28c`, `49.71 CU <= 62 CU`, `/mnt/raid0/llm/artifacts/tilda_4b_self_distill/`): 2 seeds (`42, 137`), 150-item GSM8K held-out (`k=4`), `Qwen3-4B-Thinking-2507`, selection-tuned `lambda*=0.50` (`50.0%` vs `34.4%`/`43.8%`). `GRPO` `41.67%` (`pass@4 54.33%`) and `SDPO` `39.92%` (`pass@4 51.33%`; shortest chains `679.6` vs `719.7` base) both beat `TILDA(0.5)` `37.58%` (-2.33 pp vs SDPO, 95% CI [-5.00, +0.25]; -4.08 pp vs GRPO, [-6.92, -1.42]).
+
+### Source References (2026-12-29, S4 Colab closures)
+
+- [S4 Colab progress 2026-12-29](../progress/2026-12/2026-12-29-s4-colab.md)
+- [Colab training program handoff](../handoffs/active/colab-training-program.md)

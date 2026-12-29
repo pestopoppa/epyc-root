@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T18:37:15Z",
-  "head_sha": "d073406a403c6340d8551331bac687f991dfd1b9",
+  "generated_at": "2026-12-29T18:47:15Z",
+  "head_sha": "70586841eb061f8ecb263c9e7a60df4a69dd6ab3",
   "inflow_summary": {
     "churn_48h": 200,
     "churn_7d": 575,
@@ -3589,7 +3589,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
+      "next_action": "All unblocked Dec-29 Colab tasks closed (43/45); 2 open items held (PHOTON-KV 27B, DS41F-1214 DFlash2) pending operator un-hold",
       "open": 2,
       "priority": 0.1071,
       "priority_basis": {

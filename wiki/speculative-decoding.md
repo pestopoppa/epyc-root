@@ -3574,3 +3574,12 @@ Sources: [progress 2026-11-23 autokernel](../progress/2026-11/2026-11-23-autoker
 - [d13-kv2-js2](../research/deep-dives/intake-20261206-dec6/d13-kv2-js2.md) — dive write-up cited above
 - [w2d-kv2-code-gatesight-js2-code](../research/deep-dives/intake-20261206-dec6/w2d-kv2-code-gatesight-js2-code.md) — dive write-up cited above
 - [d06-perence-engine](../research/deep-dives/intake-20261206-dec6/d06-perence-engine.md) — dive write-up cited above
+
+### Compiled Update (2026-12-29)
+
+**Confidence: verified** — measured S4 Colab closure with committed receipt.
+
+- **`COLAB-TORCHSPEC-V2-DF2-REPLAY-PILOT-1` — `GO`** (`intake-5010`, `intake-5043`, `EIR@c56fcd18b`, `192.8s` / `<=0.6 CU` on `A100`, `/mnt/raid0/llm/artifacts/torchspec_v2_df2_replay/`): capture-once `crc32c` hidden-state replay gives `3.21x` epoch-2 speedup (`2.34x` online/replay); 20-step interrupt-at-10 disk resume bit-exact (`0.0` weight and loss diff); `4/4` template/mask parity with `0` mismatches; epoch-specific `strided` anchor resampling (`MAL 1.1946`, `CE 6.953`) > `fixed_epoch0` (`1.1903`) > `dense` (`1.1487`).
+
+#### Source References (2026-12-29, S4 Colab closures)
+- [S4 Colab progress 2026-12-29](../progress/2026-12/2026-12-29-s4-colab.md)

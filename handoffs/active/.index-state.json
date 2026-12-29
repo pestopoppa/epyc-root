@@ -5099,7 +5099,7 @@
       "id": "INF-89",
       "index": "inference-research-index.md",
       "line": 27,
-      "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
+      "next_action": "All unblocked Dec-29 Colab tasks closed (43/45); 2 open items held (PHOTON-KV 27B, DS41F-1214 DFlash2) pending operator un-hold",
       "track": "colab ultra 20x training program"
     },
     "PIP-04": {

@@ -1,33 +1,31 @@
 {
   "by_type": {
     "docs": 619,
-    "handoff-active": 31,
+    "handoff-active": 32,
     "handoff-blocked": 1,
     "handoff-completed": 382,
-    "progress": 1539,
+    "progress": 1540,
     "research": 681
   },
   "kind": "project-wiki-source-manifest",
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 47,
+      "added": 2,
       "changed": 0,
       "removed": 0
     },
-    "at": "2026-12-06T19:59:57Z",
+    "at": "2026-12-29T18:46:58Z",
     "scope_paths": [
-      "research/deep-dives/intake-20261205-dec5",
-      "research/deep-dives/intake-20261206-dec6",
-      "research/deep-dives/intake-digests/2026-12-05-ids-3513-3573.md",
-      "research/deep-dives/intake-digests/2026-12-06-ids-3574-3627.md"
+      "handoffs/active/colab-training-program.md",
+      "progress/2026-12/2026-12-29-s4-colab.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-12-06T19:59:57Z",
+  "scan_time": "2026-12-29T18:46:58Z",
   "schema_version": 1,
-  "source_set_hash": "36e548b5ccb650ae95c142a6a96588a8ce424be2da193819399090cf8c5fbdbf",
+  "source_set_hash": "840c79dc6b3b6b82077740d3265a81e3b812d1e5f44ac8eefa3a3026b114ab4c",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -75,6 +73,14 @@
       "path": "handoffs/active/churn-pipeline.md",
       "size": 82554,
       "title": "Churn Pipeline \u2014 dispatcher, backlogs, rows",
+      "type": "handoff-active"
+    },
+    {
+      "content_hash": "428c464f58c4784103d4b846723753154ea49e4eb62003c87034d0f59b67290f",
+      "modified": "2026-12-29T18:46:08Z",
+      "path": "handoffs/active/colab-training-program.md",
+      "size": 181915,
+      "title": "Colab Ultra 20x Off-Host Training Program",
       "type": "handoff-active"
     },
     {
@@ -20942,6 +20948,14 @@
       "type": "progress"
     },
     {
+      "content_hash": "69d90962583fd0d9a9af2d6a6ad11b5a8c80348ec91742ee845d9bb38af368fe",
+      "modified": "2026-12-29T18:46:08Z",
+      "path": "progress/2026-12/2026-12-29-s4-colab.md",
+      "size": 6206,
+      "title": "2026-12-29 S4 Colab progress",
+      "type": "progress"
+    },
+    {
       "content_hash": "619ad894ef109967fac5529e928bae68dfcb6e202d968e05434bfebbe7ab6f3f",
       "modified": "2026-11-23T18:02:41Z",
       "path": "progress/evidence/kpf131-external-observer-20261104/PREDECLARATION.md",
@@ -26054,7 +26068,7 @@
       "type": "handoff-active"
     }
   ],
-  "total_new": 3253,
+  "total_new": 3255,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",

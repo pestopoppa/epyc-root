@@ -1870,3 +1870,13 @@ Sources: `docs/reports/ea-27b-evict-audit-20261120.md`, `progress/2026-11/2026-1
 - [w3b-gatesight-code-gating-eviction](../research/deep-dives/intake-20261206-dec6/w3b-gatesight-code-gating-eviction.md) — dive write-up cited above
 - [d13-kv2-js2](../research/deep-dives/intake-20261206-dec6/d13-kv2-js2.md) — dive write-up cited above
 - [w2d-photon-critique-hybrid-distillation](../research/deep-dives/intake-20261205-dec5/w2d-photon-critique-hybrid-distillation.md) — dive write-up cited above
+
+### Compiled Update (2026-12-29)
+
+**Confidence: verified** — measured S4 Colab closures with committed receipts.
+
+- **`COLAB-LASTKV-CPT-AND-GGUF-PILOT-1` — `NO_GO`** (`intake-4912`, `intake-4913`, `intake-4914`, `EIR@513ccd148`, `7.00 CU` on `A100`, `/mnt/raid0/llm/models/lastkv_p13/`): 95.1% 32K KV reduction and -59.7%/-62.4% tail PPL passed, but 3 gates failed: 7.44x/7.19x step overhead vs 1.20x cap, 0% passkey retrieval signal on SmolLM2-135M, BF16 GGUF simulator divergence max_abs_diff 6.05/13.46 vs 0.01.
+- **`KVC-GATESIGHT-QWEN4-ESTIMATOR-1` — `DROP`** (`intake-3614`, `intake-3617`, `EIR@dec5afa90`, `13.48 CU`, `/mnt/raid0/llm/models/adapters/gatesight_qwen4/`): passed at 0.8 budget (`59/60` strict / `60/60` lenient, `KL=0.00786` via `gatesight_block4_max`) but failed the joint 0.5 budget gate (`44/60`).
+
+#### Source References (2026-12-29, S4 Colab closures)
+- [S4 Colab progress 2026-12-29](../progress/2026-12/2026-12-29-s4-colab.md)
