@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T10:49:54Z",
-  "head_sha": "61b4758396f4e621f9f40c79e72f9b0da1809cb3",
+  "generated_at": "2026-12-29T10:51:30Z",
+  "head_sha": "4ebd524104418235dd6bc26debb4b46340dcd228",
   "inflow_summary": {
     "churn_48h": 194,
     "churn_7d": 562,
@@ -2353,7 +2353,7 @@
             "dest": null,
             "id": "DS41F-HOPT-BELADY-AND-MAYA-REPLAY-1",
             "kind": "ticked",
-            "sha": "61b4758396f4e621f9f40c79e72f9b0da1809cb3",
+            "sha": "4ebd524104418235dd6bc26debb4b46340dcd228",
             "text": "[non-inference] Extend `epyc-inference-research@520484fcb` DS41F/Q38FN `moe_cache` trace replay \u2026",
             "window_48h": true
           },
