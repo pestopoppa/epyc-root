@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T10:45:15Z",
-  "head_sha": "077904c9df4cb31c84386333f6b11db68705ad33",
+  "generated_at": "2026-12-29T10:48:25Z",
+  "head_sha": "b9082d485677a2798fa0905577008c516cd66881",
   "inflow_summary": {
-    "churn_48h": 192,
-    "churn_7d": 560,
+    "churn_48h": 193,
+    "churn_7d": 561,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 165,
+      "ticked": 166,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 113,
-      "ticked": 447,
+      "ticked": 448,
       "transferred_folded": 0
     },
-    "closed_48h": 165,
-    "closed_7d": 447,
+    "closed_48h": 166,
+    "closed_7d": 448,
     "followup_48h": 6,
     "followup_7d": 94,
     "intake_48h": 44,
@@ -3002,7 +3002,7 @@
             "dest": null,
             "id": "AK-XRAY-SALVAGE-AND-INVARIANCE-GATES-1",
             "kind": "ticked",
-            "sha": "077904c9df4cb31c84386333f6b11db68705ad33",
+            "sha": "4325f2bb59be7be69d1968bdf44a8f78b0e2ac68",
             "text": "[non-inference] Upgrade AutoKernel / INF-82 runner & acceptance contracts in `epyc-inference-res\u2026",
             "window_48h": true
           },
@@ -4357,18 +4357,18 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 2,
-      "age_days": 1,
+      "actionable_open": 1,
+      "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 251,
-      "closed_in_file": 66,
-      "dispatchable": 26,
+      "closed": 252,
+      "closed_in_file": 67,
+      "dispatchable": 25,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 6,
         "inference_gated": 7,
         "operator_gated": 11
@@ -4377,29 +4377,38 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 36,
+        "churn_48h": 16,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 33,
+          "ticked": 34,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 33,
+        "closed_48h": 15,
+        "closed_7d": 34,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 5,
         "intake_7d": 11,
         "open_followup_backed": 15,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "MOBIUS-FLASH-LLAMACPP-LOOP-CONTRACT-1",
+            "kind": "ticked",
+            "sha": "b9082d485677a2798fa0905577008c516cd66881",
+            "text": "[non-inference] Author a fail-closed GGUF metadata, converter, and graph-execution specification\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4461,15 +4470,6 @@
             "kind": "removed_declined",
             "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
             "text": "DAR-6.5 (INFERENCE-GATED \u2014 J14 in bulk-inference) [inference]: Decision gate \u2014 run a 2-arm A/B o\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "7dcc722020ba505dab787ac34055f6c8cec36007",
-            "text": "RI-20 \u2014 close the ## Routing Intelligence prompt-section gap. [inference] The section (prompt_bu\u2026",
             "window_48h": true
           }
         ],
@@ -4579,9 +4579,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 26,
+      "open": 25,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",

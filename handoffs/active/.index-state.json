@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 104
+      "open": 103
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -248,7 +248,7 @@
             "dest": null,
             "id": "AK-XRAY-SALVAGE-AND-INVARIANCE-GATES-1",
             "kind": "ticked",
-            "sha": "077904c9df4cb31c84386333f6b11db68705ad33",
+            "sha": "4325f2bb59be7be69d1968bdf44a8f78b0e2ac68",
             "text": "[non-inference] Upgrade AutoKernel / INF-82 runner & acceptance contracts in `epyc-inference-res\u2026",
             "window_48h": true
           },
@@ -4049,33 +4049,42 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 251,
-      "closed_in_file": 66,
+      "closed": 252,
+      "closed_in_file": 67,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 36,
+        "churn_48h": 16,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 33,
+          "ticked": 34,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 33,
+        "closed_48h": 15,
+        "closed_7d": 34,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 5,
         "intake_7d": 11,
         "open_followup_backed": 15,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "MOBIUS-FLASH-LLAMACPP-LOOP-CONTRACT-1",
+            "kind": "ticked",
+            "sha": "b9082d485677a2798fa0905577008c516cd66881",
+            "text": "[non-inference] Author a fail-closed GGUF metadata, converter, and graph-execution specification\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -4137,15 +4146,6 @@
             "kind": "removed_declined",
             "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
             "text": "DAR-6.5 (INFERENCE-GATED \u2014 J14 in bulk-inference) [inference]: Decision gate \u2014 run a 2-arm A/B o\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "7dcc722020ba505dab787ac34055f6c8cec36007",
-            "text": "RI-20 \u2014 close the ## Routing Intelligence prompt-section gap. [inference] The section (prompt_bu\u2026",
             "window_48h": true
           }
         ],
@@ -4255,8 +4255,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
-      "open": 26,
+      "last_advanced": "2026-12-29",
+      "open": 25,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
