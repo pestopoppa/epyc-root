@@ -14,18 +14,19 @@ handoffs/
 
 ## Current Entry Points
 
-As of 2026-05-27, `handoffs/active/` contains 84 non-index active handoffs plus 7 active coordination indices.
+> **Model swaps, kernel cutovers, rollbacks and retirements:** follow the canonical [Stack Maintenance & Model-Promotion Runbook](../docs/reference/models/MODEL_PROMOTION_RUNBOOK.md) (Day-0 gates, per-model levers, dormant-trick triggers, NO-GO graveyard).
 
 | Scope | Entry Point |
 |-------|-------------|
 | All active work | [active/master-handoff-index.md](active/master-handoff-index.md) |
 | Routing, orchestration, autopilot, stack config | [active/routing-and-optimization-index.md](active/routing-and-optimization-index.md) |
-| Inference speed, benchmarks, model acceleration | [active/inference-acceleration-index.md](active/inference-acceleration-index.md) |
-| Single-instance CPU throughput, OpenMP, NUMA, kernel flags | [active/cpu-inference-optimization-index.md](active/cpu-inference-optimization-index.md) |
+| Inference speed, benchmarks, model acceleration, CPU/GPU kernels, NUMA | [active/inference-research-index.md](active/inference-research-index.md) |
+| Reviewer control plane | [active/reviewer-control-plane-index.md](active/reviewer-control-plane-index.md) |
 | Agent UX, Hermes, conversation management | [active/user-facing-harness-index.md](active/user-facing-harness-index.md) |
 | Research, evaluation, monitoring | [active/research-evaluation-index.md](active/research-evaluation-index.md) |
 | Capability pipelines: vision, PDF, Lean, TTS, KB-RAG | [active/pipeline-integration-index.md](active/pipeline-integration-index.md) |
 | Blocked work | [blocked/BLOCKED.md](blocked/BLOCKED.md) |
+| Model promotion, stack maintenance & retirement policy | [../docs/reference/models/MODEL_PROMOTION_RUNBOOK.md](../docs/reference/models/MODEL_PROMOTION_RUNBOOK.md) |
 
 ## Handoff Lifecycle
 
@@ -48,9 +49,10 @@ When a handoff task is complete:
 - [ ] Extract durable technical findings to the relevant docs, wiki, or research deep-dive.
 - [ ] Record key metrics in the relevant benchmark/result artifact.
 - [ ] Record process summary in today's `progress/YYYY-MM/YYYY-MM-DD.md`.
-- [ ] Move the handoff from `active/` or `blocked/` to `completed/` or `archived/`.
-- [ ] Update the owning domain index and [active/master-handoff-index.md](active/master-handoff-index.md).
+- [ ] Once the whole handoff is complete, move it from `active/` or `blocked/` to `completed/` or `archived/`.
+- [ ] Update the owning domain index. Change [active/master-handoff-index.md](active/master-handoff-index.md) only if routing changes.
 - [ ] Update [blocked/BLOCKED.md](blocked/BLOCKED.md) if any dependency changed.
+- [ ] For Stage 4 intake filings, swaps, rollbacks, retirements, adapter/template/kernel changes, trigger changes or NO_GO/DROP verdicts: update the [Model-Promotion Runbook](../docs/reference/models/MODEL_PROMOTION_RUNBOOK.md) (§3 / §3.1 rows and a §4.5 review record).
 
 ## Validation
 
