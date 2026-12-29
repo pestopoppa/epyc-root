@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 108
+      "open": 99
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -460,8 +460,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 392,
-      "closed_in_file": 78,
+      "closed": 394,
+      "closed_in_file": 80,
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
@@ -485,7 +485,7 @@
         "intake_48h": 5,
         "intake_7d": 10,
         "open_followup_backed": 17,
-        "open_intake_backed": 9,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -651,7 +651,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 26,
+      "open": 24,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2345,22 +2345,22 @@
       "closed_in_file": 84,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 35,
+        "churn_48h": 7,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 32,
+        "closed_48h": 7,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 6,
@@ -2368,6 +2368,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "AKX-ASSAY-INDEPENDENT-AUDIT-AND-REVALIDATE-1",
+            "kind": "ticked",
+            "sha": "88221cf6ee3e27971b24d4b6cf4c560ed134ba1e",
+            "text": "[non-inference] Extend `scripts/champion/assay_promotion_gate.py` & benchmark harness (`intake-5\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -2429,15 +2438,6 @@
             "kind": "ticked",
             "sha": "740105d24a52859b64ed3aa1ad93f5ff26745286",
             "text": "[inference] Fold MoE top-r correction from `experimental/cpu-lane-moe-topr-kld-probe-20261206@e6\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-HIP-GDN-VEC3-AND-CAPTURE-SAFE-1",
-            "kind": "ticked",
-            "sha": "1263bafde0f9210f1b919c973ed67c05844297a0",
-            "text": "[inference] Port `llama.cpp #35618` (`a08d6ab72`, MIT) single 3-wide interleaved wave64 DPP redu\u2026",
             "window_48h": false
           }
         ],
@@ -2654,8 +2654,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 0,
-      "closed": 590,
-      "closed_in_file": 140,
+      "closed": 591,
+      "closed_in_file": 141,
       "guarded": 0,
       "inflow": {
         "churn_48h": 11,
@@ -2679,7 +2679,7 @@
         "intake_48h": 4,
         "intake_7d": 7,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -2854,7 +2854,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 6,
+      "open": 5,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4011,8 +4011,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 260,
-      "closed_in_file": 75,
+      "closed": 266,
+      "closed_in_file": 81,
       "guarded": 0,
       "inflow": {
         "churn_48h": 19,
@@ -4036,7 +4036,7 @@
         "intake_48h": 11,
         "intake_7d": 18,
         "open_followup_backed": 18,
-        "open_intake_backed": 16,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -4218,7 +4218,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 34,
+      "open": 28,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

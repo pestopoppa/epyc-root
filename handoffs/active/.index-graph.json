@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T23:02:45Z",
-  "head_sha": "661412ac241d37ffe90fb7fe077d4c1f926b85eb",
+  "generated_at": "2026-12-29T23:12:49Z",
+  "head_sha": "88221cf6ee3e27971b24d4b6cf4c560ed134ba1e",
   "inflow_summary": {
-    "churn_48h": 186,
-    "churn_7d": 585,
+    "churn_48h": 187,
+    "churn_7d": 586,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 160,
+      "ticked": 161,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 473,
+      "ticked": 474,
       "transferred_folded": 0
     },
-    "closed_48h": 160,
-    "closed_7d": 473,
+    "closed_48h": 161,
+    "closed_7d": 474,
     "followup_48h": 19,
     "followup_7d": 109,
     "intake_48h": 55,
@@ -1849,22 +1849,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 35,
+        "churn_48h": 7,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 32,
+        "closed_48h": 7,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 6,
@@ -1872,6 +1872,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "AKX-ASSAY-INDEPENDENT-AUDIT-AND-REVALIDATE-1",
+            "kind": "ticked",
+            "sha": "88221cf6ee3e27971b24d4b6cf4c560ed134ba1e",
+            "text": "[non-inference] Extend `scripts/champion/assay_promotion_gate.py` & benchmark harness (`intake-5\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -1933,15 +1942,6 @@
             "kind": "ticked",
             "sha": "740105d24a52859b64ed3aa1ad93f5ff26745286",
             "text": "[inference] Fold MoE top-r correction from `experimental/cpu-lane-moe-topr-kld-probe-20261206@e6\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-HIP-GDN-VEC3-AND-CAPTURE-SAFE-1",
-            "kind": "ticked",
-            "sha": "1263bafde0f9210f1b919c973ed67c05844297a0",
-            "text": "[inference] Port `llama.cpp #35618` (`a08d6ab72`, MIT) single 3-wide interleaved wave64 DPP redu\u2026",
             "window_48h": false
           }
         ],
@@ -3888,18 +3888,18 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 392,
-      "closed_in_file": 78,
-      "dispatchable": 26,
+      "closed": 394,
+      "closed_in_file": 80,
+      "dispatchable": 24,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 3,
         "operator_gated": 15
@@ -3929,7 +3929,7 @@
         "intake_48h": 5,
         "intake_7d": 10,
         "open_followup_backed": 17,
-        "open_intake_backed": 9,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -4096,7 +4096,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 26,
+      "open": 24,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -4316,18 +4316,18 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 6,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 260,
-      "closed_in_file": 75,
-      "dispatchable": 34,
+      "closed": 266,
+      "closed_in_file": 81,
+      "dispatchable": 28,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 6,
+        "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 10,
         "operator_gated": 12
@@ -4357,7 +4357,7 @@
         "intake_48h": 11,
         "intake_7d": 18,
         "open_followup_backed": 18,
-        "open_intake_backed": 16,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -4540,7 +4540,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1 post-S1 GPU restore + reload :8000 NI=0; URE-1/URE-3 ablation",
-      "open": 34,
+      "open": 28,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -5201,18 +5201,18 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 590,
-      "closed_in_file": 140,
-      "dispatchable": 6,
+      "closed": 591,
+      "closed_in_file": 141,
+      "dispatchable": 5,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 3,
         "inference_gated": 1,
         "operator_gated": 1
@@ -5242,7 +5242,7 @@
         "intake_48h": 4,
         "intake_7d": 7,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -5418,7 +5418,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 6,
+      "open": 5,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
