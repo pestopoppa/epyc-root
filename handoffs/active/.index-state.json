@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 41
+      "open": 40
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -964,7 +964,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 42,
+      "closed": 43,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -988,7 +988,7 @@
         "intake_48h": 6,
         "intake_7d": 24,
         "open_followup_backed": 2,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -1143,7 +1143,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 3,
+      "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2107,12 +2107,12 @@
       "closed_in_file": 143,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 21,
+        "churn_48h": 20,
         "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2121,7 +2121,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 18,
+        "closed_48h": 17,
         "closed_7d": 39,
         "followup_48h": 4,
         "followup_7d": 10,
@@ -3081,12 +3081,12 @@
       "closed_in_file": 52,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 11,
         "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3095,7 +3095,7 @@
           "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
+        "closed_48h": 10,
         "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 1,

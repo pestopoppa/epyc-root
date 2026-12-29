@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T16:30:39Z",
-  "head_sha": "de2c929e87a5bb3bdd0e631b5a839415d725150a",
+  "generated_at": "2026-12-29T17:52:45Z",
+  "head_sha": "87d606f090f4a54683930ddec8b24f351a666455",
   "inflow_summary": {
-    "churn_48h": 203,
+    "churn_48h": 201,
     "churn_7d": 574,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 177,
+      "ticked": 175,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 462,
       "transferred_folded": 0
     },
-    "closed_48h": 177,
+    "closed_48h": 175,
     "closed_7d": 462,
     "followup_48h": 9,
     "followup_7d": 98,
@@ -684,12 +684,12 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 11,
         "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -698,7 +698,7 @@
           "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
+        "closed_48h": 10,
         "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -3399,15 +3399,15 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 42,
-      "dispatchable": 3,
+      "closed": 43,
+      "dispatchable": 2,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 2
+        "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -3434,7 +3434,7 @@
         "intake_48h": 6,
         "intake_7d": 24,
         "open_followup_backed": 2,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -3590,7 +3590,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 3,
+      "open": 2,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -5439,12 +5439,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 21,
+        "churn_48h": 20,
         "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -5453,7 +5453,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 18,
+        "closed_48h": 17,
         "closed_7d": 39,
         "followup_48h": 4,
         "followup_7d": 10,
