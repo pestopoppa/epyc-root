@@ -194,15 +194,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T20:43:38Z",
-  "head_sha": "ba7ff229d500b2cc46b40278e8134b11273aa964",
+  "generated_at": "2026-12-29T20:45:32Z",
+  "head_sha": "5a5853f24d50c6f928491e8885271967b0f72e3e",
   "inflow_summary": {
-    "churn_48h": 183,
+    "churn_48h": 182,
     "churn_7d": 579,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 157,
+      "ticked": 156,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -211,7 +211,7 @@
       "ticked": 467,
       "transferred_folded": 0
     },
-    "closed_48h": 157,
+    "closed_48h": 156,
     "closed_7d": 467,
     "followup_48h": 12,
     "followup_7d": 101,
@@ -1842,12 +1842,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1856,7 +1856,7 @@
           "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 11,
@@ -1926,7 +1926,7 @@
             "kind": "ticked",
             "sha": "740105d24a52859b64ed3aa1ad93f5ff26745286",
             "text": "[inference] Fold MoE top-r correction from `experimental/cpu-lane-moe-topr-kld-probe-20261206@e6\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-27",
@@ -4980,14 +4980,14 @@
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 160,
-      "closed_in_file": 39,
-      "dispatchable": 3,
+      "closed": 161,
+      "closed_in_file": 40,
+      "dispatchable": 2,
       "domain": "routing-and-optimization",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 3,
+        "dep_blocked": 2,
         "inference_gated": 0,
         "operator_gated": 0
       },
@@ -5015,7 +5015,7 @@
         "followup_7d": 3,
         "intake_48h": 2,
         "intake_7d": 4,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -5171,7 +5171,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
-      "open": 3,
+      "open": 2,
       "priority": 0.7143,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): SEC-ART-POST-f \u2014 Recompile the orchestrator lean registry + stack_priors from the master r",

@@ -313,7 +313,7 @@ completed governance history through 2026-06-19 is compacted under
   gate, not a task; nobody has established insufficiency, so the work it authorises is not yet
   authorised. Whoever picks it up should first answer *is promotion-gate coverage insufficient?* —
   that is the actual open question, and it is a different (and cheaper) piece of work.
-- [ ] [operator-decision] (620 follow-up — deferred, operator-gated) Wire a compile-blocking strict known-gap for null `ctx_model_max` in `_descriptor_gaps`. Deliberately NOT done in `13112f77` (the field extension) because it would flip the strict promotion gate to error for every not-yet-populated model on the launcher path (CRITICAL blast radius). Populate native `ctx_max` first, then enable.
+- [x] [operator-decision] (620 follow-up — deferred, operator-gated) Wire a compile-blocking strict known-gap for null `ctx_model_max` in `_descriptor_gaps`. Deliberately NOT done in `13112f77` (the field extension) because it would flip the strict promotion gate to error for every not-yet-populated model on the launcher path (CRITICAL blast radius). Populate native `ctx_max` first, then enable. ✅ 2026-12-29 operator-approved Decision A3 closed (`EO@8f0bcc7b9`): backfilled GGUF-header-verified `ctx_model_max` across all 14 live production roles + `worker_pool.workers.fast` + `server_mode.worker_vision` (`Qwen4-35B-A3B` 1048576, `DS41F-1214` 1048576, `orcarouter-27B`/`Qwen3.8-27B` 262144, `Qwen3-VL-30B` 262144, `LFM2.5-1.2B` 128000), wired `Missing structured ctx_model_max` into `_descriptor_gaps()`, 40/40 targeted pytest + `ruff` + `check_runtime_wiring.py` 4/4 PASS
 
 ## Track: standardized-stack-update-pipeline-finalization
 
