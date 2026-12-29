@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 39
+      "open": 38
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2663,12 +2663,12 @@
       "closed_in_file": 140,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 11,
         "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2677,7 +2677,7 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
+        "closed_48h": 9,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 4,
@@ -4024,22 +4024,22 @@
       "closed_in_file": 72,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 17,
-        "churn_7d": 41,
+        "churn_48h": 18,
+        "churn_7d": 42,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 38,
+          "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
-        "closed_7d": 38,
+        "closed_48h": 17,
+        "closed_7d": 39,
         "followup_48h": 5,
         "followup_7d": 11,
         "intake_48h": 3,
@@ -4047,6 +4047,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "TD-33-KVPCSPL2-LIVE-ROUTING-1",
+            "kind": "ticked",
+            "sha": "039ec14c8084cc985f05fa39b0827f83a969cc1a",
+            "text": "[non-inference] Close the KVPCSPL2 loop (12.77x prompt-cache reload in v14.2.2/v14.2.3) into TD-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -4108,15 +4117,6 @@
             "kind": "ticked",
             "sha": "9ffba65f5ebfec12ca30b0ed5a0cbd6ef2261a4c",
             "text": "TD-1d.3 \u2014 Build and compare checkpoint-safe isolated question branches over one shared state pre\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ba5641353a42beb8fe0b417fc12f6309cd3f346a",
-            "text": "TD-1d.4 \u2014 to clear the bar honestly, handle the 8 multi-token choice questions natively [inferen\u2026",
             "window_48h": true
           }
         ],
@@ -4241,8 +4241,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 427,
-      "closed_in_file": 91,
+      "closed": 428,
+      "closed_in_file": 92,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -4266,7 +4266,7 @@
         "intake_48h": 2,
         "intake_7d": 8,
         "open_followup_backed": 0,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -4433,7 +4433,7 @@
         ]
       },
       "last_advanced": "2026-12-27",
-      "open": 2,
+      "open": 1,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

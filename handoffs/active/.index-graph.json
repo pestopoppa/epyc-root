@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T21:20:42Z",
-  "head_sha": "0de6592e8d8a29441021ae387fa6c4bca48045e3",
+  "generated_at": "2026-12-29T21:29:04Z",
+  "head_sha": "039ec14c8084cc985f05fa39b0827f83a969cc1a",
   "inflow_summary": {
     "churn_48h": 184,
-    "churn_7d": 582,
+    "churn_7d": 583,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
@@ -208,11 +208,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 470,
+      "ticked": 471,
       "transferred_folded": 0
     },
     "closed_48h": 158,
-    "closed_7d": 470,
+    "closed_7d": 471,
     "followup_48h": 15,
     "followup_7d": 105,
     "intake_48h": 41,
@@ -1354,15 +1354,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 427,
-      "closed_in_file": 91,
-      "dispatchable": 2,
+      "closed": 428,
+      "closed_in_file": 92,
+      "dispatchable": 1,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 0,
-        "inference_gated": 1,
+        "inference_gated": 0,
         "operator_gated": 0
       },
       "guarded": 0,
@@ -1390,7 +1390,7 @@
         "intake_48h": 2,
         "intake_7d": 8,
         "open_followup_backed": 0,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-27",
@@ -1558,7 +1558,7 @@
       },
       "last_advanced": "2026-12-27",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 2,
+      "open": 1,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -4334,22 +4334,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 17,
-        "churn_7d": 41,
+        "churn_48h": 18,
+        "churn_7d": 42,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 38,
+          "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
-        "closed_7d": 38,
+        "closed_48h": 17,
+        "closed_7d": 39,
         "followup_48h": 5,
         "followup_7d": 11,
         "intake_48h": 3,
@@ -4357,6 +4357,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "TD-33-KVPCSPL2-LIVE-ROUTING-1",
+            "kind": "ticked",
+            "sha": "039ec14c8084cc985f05fa39b0827f83a969cc1a",
+            "text": "[non-inference] Close the KVPCSPL2 loop (12.77x prompt-cache reload in v14.2.2/v14.2.3) into TD-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -4418,15 +4427,6 @@
             "kind": "ticked",
             "sha": "9ffba65f5ebfec12ca30b0ed5a0cbd6ef2261a4c",
             "text": "TD-1d.3 \u2014 Build and compare checkpoint-safe isolated question branches over one shared state pre\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ba5641353a42beb8fe0b417fc12f6309cd3f346a",
-            "text": "TD-1d.4 \u2014 to clear the bar honestly, handle the 8 multi-token choice questions natively [inferen\u2026",
             "window_48h": true
           }
         ],
@@ -5219,12 +5219,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 11,
         "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -5233,7 +5233,7 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
+        "closed_48h": 9,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 4,
