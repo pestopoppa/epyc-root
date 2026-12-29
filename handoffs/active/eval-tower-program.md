@@ -584,3 +584,10 @@ Historical notes for EV-31:
       · done when: unit/replay suite verifies `R_i/P_i` distortion detection, PPI++ CI calibration, and repetition-loop F1 on frozen traces.
       · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_goodhart.md` `research/deep-dives/intake-20261226-dec26/k1_loop_p2.md`
       · tier: sonnet
+
+### Research intake 2026-12-29 (`intake-20261229-dec29`)
+
+- [ ] **EV-BENCHREL-RELIABILITY-AND-LAMBDA-GATE-1** [non-inference] Port `benchrel` exact closed-form reliability decomposition (`intake-4996`, `5040`, `5049`, `hardy-education/benchmark_reliability`, MIT: status-preserving balanced REML / incomplete-matrix dispatch, cohort-specific reliability curves, and coverage-constrained binary $\lambda^\star_6$ + signed item-rest subset selector with strict population separation between selection & holdout) into `epyc-orchestrator@ecc70ee5e` AutoPilot/AutoKernel keep-or-revert diagnostics — done when: Python adapter matches pinned R reference closed-form outputs across interior & boundary fixtures, equal-budget prefix replay compares $\lambda^\star_6$ vs random on AutoPilot/AutoKernel strata without touching live holdout locks, and `pytest` + `ruff` pass.
+      · done when: Python adapter matches pinned R reference closed-form outputs across interior & boundary fixtures, equal-budget prefix replay compares $\lambda^\star_6$ vs random on AutoPilot/AutoKernel strata without touching live holdout locks, and `pytest` + `ruff` pass.
+      · gate: none        · inputs: `research/deep-dives/intake-20261229-dec29/k0_bench_rsi_trinity.md` `research/deep-dives/intake-20261229-dec29/k1_bench_trinity_occ.md` `research/deep-dives/intake-20261229-dec29/k2_occ_bench_forms.md`
+      · tier: sonnet

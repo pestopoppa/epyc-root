@@ -259,6 +259,22 @@ Immediate Month-1 off-host Colab Ultra 20x jobs with **zero dependency on finali
       · gate: none        · inputs: `research/deep-dives/intake-20261228-dec28/k0_lastkv.md` `research/deep-dives/intake-20261228-dec28/k1_espa_tundra_lastkv.md`
       · tier: sonnet
 
+
+### Research intake 2026-12-29 (`intake-20261229-dec29`) — Operator-Approved Colab Work (`P1`, `P15`)
+
+- [ ] **COLAB-MOBIUS-FLASH-DMLORA-V5-1** [inference] Execute a Dec-8-approved **`<=1.5 G4-h` (`<=18 CU`)** Colab S4 pilot training a custom `DM-LoRA` adapter (`r=16, alpha=32`, following MOBIUS's frozen-core LoRA extension architecture in `semantic-router #10366`, `intake-4982`, `5020`, Apache-2.0) on `vllm-sr/mobius-1-flash` (`15.7 GiB` BF16) using our existing leak-free `/mnt/raid0/llm/artifacts/dm_lora_v5_train/` dataset (`EIR@aa89d0527`, `4/4 SHA256SUMS OK`: `2,637` train / `437` val / `80` `post_specialist` hardneg_val rows across `pre_routing`, `fast_worker_gate`, `post_frontdoor`, `post_specialist`; `0/60` T4 holdout overlap, `0/1200` sensitivity overlap), mapping discrete edge labels directly to MOBIUS's `Choice`/`Yes-No` readout-head cross-entropy (preceded by a 2-min gradient/determinism smoke, plus per-edge temperature calibration on `val` only) AND verifying frozen-core non-interference on `TD-16`/`TD-17` when the adapter is toggled OFF (confirming one instance can serve both `:8197` domain/chain and `:8198` transition roles!) — done when: adapter trains cleanly within `<=18 CU`, clears `val` + `hardneg_val` AUROC/NLL/directional-flip improvement over zero-shot MOBIUS-1 Flash with zero frozen-core regression, and exports versioned safetensors + SHA-256 manifest for `MOBIUS-FLASH-ROCM62-AND-V5-PAIRED-1` Arm C.
+      · done when: adapter trains cleanly within `<=18 CU`, clears `val` + `hardneg_val` AUROC/NLL/directional-flip improvement over zero-shot MOBIUS-1 Flash with zero frozen-core regression, and exports versioned safetensors + SHA-256 manifest for `MOBIUS-FLASH-ROCM62-AND-V5-PAIRED-1` Arm C.
+      · gate: none        · inputs: `research/deep-dives/intake-20261229-dec29/k0_colabfold_mobius.md` `research/deep-dives/intake-20261229-dec29/k1_mobius_contracts.md`
+      · tier: sonnet
+- [ ] **COLAB-TORCHSPEC-V2-DF2-REPLAY-PILOT-1** [inference] Execute a Dec-8-approved **`<=3 G4-h` (`<=38 CU`)** Colab S4 pilot validating `TorchSpec v2` (`intake-5010`, `5043`, MIT; update to `intake-4856`) capture-once hidden-state replay + epoch-specific anchor resampling (`anchors.py` adjacent-supervision eligibility, wrapped-rank ordering fix, dense vs strided schedules over immutable target hidden states, and Drive interrupt-resume smoke) for our paused `DS41F-1214` / `Qwen4` DFlash2 drafter (`COLAB-DS41F-1214-DFLASH2-DRAFTER-1`), plus Zen 5 SMG token-ID/loss-mask parity check — done when: synthetic anchor/offset parity passes, interrupted Drive resume matches continuous replay bit-for-bit, capture-once epoch-2 speedup is measured, and dense vs strided anchor ablation reports held-out MAL within `<=38 CU`.
+      · done when: synthetic anchor/offset parity passes, interrupted Drive resume matches continuous replay bit-for-bit, capture-once epoch-2 speedup is measured, and dense vs strided anchor ablation reports held-out MAL within `<=38 CU`.
+      · gate: none        · inputs: `research/deep-dives/intake-20261229-dec29/k0_mirage_torchspec.md` `research/deep-dives/intake-20261229-dec29/k1_torchspec_dsh_skills.md`
+      · tier: sonnet
+- [ ] **COLAB-TILDA-4B-SELF-DISTILL-PILOT-1** [inference] Execute a Dec-8-approved **`<=5 G4-h` (`<=62 CU`)** two-seed Colab S4 pilot comparing `TILDA` (`logaddexp` arithmetic mixture of reference & prompted-teacher probabilities, `intake-5011`) against `SDPO` ($\lambda=1$) and `GRPO` on `Qwen3-4B-Thinking-2507` with shared sampling/external verifier, disjoint train/selection/150-item held-out splits, and periodic Drive checkpoints (`INF-89`) — done when: `lambda` is tuned strictly on selection data, held-out results report paired accuracy, `pass@4` coverage, and reasoning-length distributions against the predeclared `>=+3 pp` over SDPO (paired 95% lower bound `>0`, `<=1 pp` `pass@4` loss) gate within `<=62 CU`.
+      · done when: `lambda` is tuned strictly on selection data, held-out results report paired accuracy, `pass@4` coverage, and reasoning-length distributions against the predeclared `>=+3 pp` over SDPO (paired 95% lower bound `>0`, `<=1 pp` `pass@4` loss) gate within `<=62 CU`.
+      · gate: none        · inputs: `research/deep-dives/intake-20261229-dec29/k0_tilda_qwen4dsh.md`
+      · tier: sonnet
+
 ## Track: colab-deferred-and-parked
 
 Deferred jobs waiting on post-lineup-swap fresh `<think>`/tool/code traces or post-autopilot stack finalization, plus parked low-ROI candidates.
@@ -404,3 +420,7 @@ Deferred jobs waiting on post-lineup-swap fresh `<think>`/tool/code traces or po
 ### Research intake 2026-12-28 (`intake-20261228-dec28`) — Monitors
 
 - **M1 (monitor, no box):** Monitor only; un-hold COLAB-S2E-LITE-4B-LORA-RL-SMOKE-1 only after P12 reproduces >=47/50 tasks and HARNESS-ADAPTER-LOCAL-PILOT-1 clears. *Monitor-only; trigger: P12 >=47/50 offline parity + HARNESS-ADAPTER-LOCAL-PILOT-1 lift + operator CU un-hold.* (Closed as durable monitor M1.. Ref: `research/deep-dives/intake-20261228-dec28/stage3-plan.md`.)
+
+### Research intake 2026-12-29 (`intake-20261229-dec29`) — Monitors
+
+- **M1 (monitor, no box):** Monitor only at 0.00 CU: unlock DSpine2/H-Spec (<=4 G4-h) only on P9 cliff/KV trigger, RSI-Galaxy SFT (<=3-4 G4-h) only after P12 local traces pass holdout, s3 (<=2 G4-h) only on permissive code release, and keep Skill2Env/27B PHOTON/own-harness RL on operator hold. *Monitor-only (0.00 CU); triggers: P9 >=25% cliff / >=1.10x KV ratio, P12 trace pass, permissive s3 code release, explicit operator un-hold.* (Closed as durable monitor M1.. Ref: `research/deep-dives/intake-20261229-dec29/stage3-plan.md`.)

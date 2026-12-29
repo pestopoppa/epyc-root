@@ -639,3 +639,10 @@
       · done when: unit/replay tests verify credit conservation, verification debiting, and monotonic lineage reward attribution.
       · gate: none        · inputs: `research/deep-dives/intake-20261226-dec26/k0_flydsl.md` `research/deep-dives/intake-20261226-dec26/k0_inline1.md`
       · tier: sonnet
+
+### Research intake 2026-12-29 (`intake-20261229-dec29`)
+
+- [ ] **AK-XRAY-SALVAGE-AND-INVARIANCE-GATES-1** [non-inference] Upgrade AutoKernel / INF-82 runner & acceptance contracts in `epyc-inference-research@520484fcb` using `cuda-xray@17c1d2f5` (`intake-4967`, `5028`, MIT; update to `intake-4048`), `ColabFold-CUDA` (`intake-4981`, BEER-WARE), and `Tundra` `167c53d1`/`707f71c9` (`intake-4972`, `5034`, MIT): add typed FP KL (`0.001`) vs exact-integer parity separation, non-promoting `SALVAGE_CANDIDATE` retention, separate `CONTROL_VARIANCE` precedence ahead of paired inference, window-bound telemetry + application-wall receipts, fixed scientific held-back oracles, distinct product/engine/binary provenance digests, and batch-invariant hidden/residual/Q8-tail contraction tests across `T=2,3,4,6,7,8,15,16` — done when: offline synthetic fixtures (finite/poison/tail/integer fails, drifting baseline, malformed JSON, planted contraction-order canary) pass `pytest` and prove fast-but-unverified salvage candidates never auto-promote.
+      · done when: offline synthetic fixtures (finite/poison/tail/integer fails, drifting baseline, malformed JSON, planted contraction-order canary) pass `pytest` and prove fast-but-unverified salvage candidates never auto-promote.
+      · gate: none        · inputs: `research/deep-dives/intake-20261229-dec29/k0_xray_shelf.md` `research/deep-dives/intake-20261229-dec29/k0_tundra_v020.md` `research/deep-dives/intake-20261229-dec29/k0_colabfold_mobius.md` `research/deep-dives/intake-20261229-dec29/k1_xray_shelf_internals.md` `research/deep-dives/intake-20261229-dec29/k1_tundra_llmasm_mitnc.md`
+      · tier: sonnet
