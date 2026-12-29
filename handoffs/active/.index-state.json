@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 43
+      "open": 42
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2858,33 +2858,42 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 190,
-      "closed_in_file": 52,
+      "closed": 191,
+      "closed_in_file": 53,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 21,
+        "churn_48h": 7,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 17,
+        "closed_48h": 5,
+        "closed_7d": 18,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 11,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "KVC-HAPC-AND-HLA-WINDOW-REPLAY-1",
+            "kind": "ticked",
+            "sha": "3dd7f41e820be32217a7a4032f96ac90a85c27aa",
+            "text": "[non-inference] Grounded on live `v14.2.1@afb3717a1` (where `KVC-GATESIGHT-HIPGRAPH-SAFE-CAPTURE\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -2938,15 +2947,6 @@
             "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
             "text": "LSA-SCREEN-1 \u2014 Build a disabled-by-default flat D-LSA reference selector for the sixteen Qwen3.8\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "3cf5912455ceb267a59c80f4962ae70df98d19d7",
-            "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -3063,7 +3063,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 13,
+      "open": 12,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

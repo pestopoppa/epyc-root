@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T15:42:31Z",
-  "head_sha": "8d9d66f5a2b2517479a09f6f5c511644122d5c00",
+  "generated_at": "2026-12-29T15:47:49Z",
+  "head_sha": "3dd7f41e820be32217a7a4032f96ac90a85c27aa",
   "inflow_summary": {
-    "churn_48h": 202,
-    "churn_7d": 572,
+    "churn_48h": 203,
+    "churn_7d": 573,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 176,
+      "ticked": 177,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 460,
+      "ticked": 461,
       "transferred_folded": 0
     },
-    "closed_48h": 176,
-    "closed_7d": 460,
+    "closed_48h": 177,
+    "closed_7d": 461,
     "followup_48h": 9,
     "followup_7d": 98,
     "intake_48h": 44,
@@ -1579,18 +1579,18 @@
       "track": "speculative decoding mtp refresh"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 190,
-      "closed_in_file": 52,
-      "dispatchable": 13,
+      "closed": 191,
+      "closed_in_file": 53,
+      "dispatchable": 12,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 2,
         "operator_gated": 4
@@ -1599,29 +1599,38 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 21,
+        "churn_48h": 7,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 17,
+        "closed_48h": 5,
+        "closed_7d": 18,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 11,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "KVC-HAPC-AND-HLA-WINDOW-REPLAY-1",
+            "kind": "ticked",
+            "sha": "3dd7f41e820be32217a7a4032f96ac90a85c27aa",
+            "text": "[non-inference] Grounded on live `v14.2.1@afb3717a1` (where `KVC-GATESIGHT-HIPGRAPH-SAFE-CAPTURE\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -1675,15 +1684,6 @@
             "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
             "text": "LSA-SCREEN-1 \u2014 Build a disabled-by-default flat D-LSA reference selector for the sixteen Qwen3.8\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "3cf5912455ceb267a59c80f4962ae70df98d19d7",
-            "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": false
           },
           {
             "date": "2026-12-25",
@@ -1801,7 +1801,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 13,
+      "open": 12,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
