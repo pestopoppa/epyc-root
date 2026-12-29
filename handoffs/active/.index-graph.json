@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T11:51:17Z",
-  "head_sha": "9cf090d5205680e5d7c6b06749d7b3e40fcdb620",
+  "generated_at": "2026-12-29T11:52:30Z",
+  "head_sha": "cb810b1001ba0c48b701598659bdf075a1df56a6",
   "inflow_summary": {
-    "churn_48h": 198,
-    "churn_7d": 561,
+    "churn_48h": 199,
+    "churn_7d": 562,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 171,
+      "ticked": 172,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 449,
+      "ticked": 450,
       "transferred_folded": 0
     },
-    "closed_48h": 171,
-    "closed_7d": 449,
+    "closed_48h": 172,
+    "closed_7d": 450,
     "followup_48h": 9,
     "followup_7d": 97,
     "intake_48h": 44,
@@ -3399,15 +3399,15 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 40,
-      "dispatchable": 5,
+      "closed": 41,
+      "dispatchable": 4,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -3434,7 +3434,7 @@
         "intake_48h": 6,
         "intake_7d": 24,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -3590,7 +3590,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 5,
+      "open": 4,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -5439,22 +5439,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 18,
-        "churn_7d": 42,
+        "churn_48h": 19,
+        "churn_7d": 43,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
-        "closed_7d": 36,
+        "closed_48h": 16,
+        "closed_7d": 37,
         "followup_48h": 4,
         "followup_7d": 10,
         "intake_48h": 2,
@@ -5462,6 +5462,15 @@
         "open_followup_backed": 35,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "UFH-ANDROID-CUA-SENSE-1",
+            "kind": "ticked",
+            "sha": "cb810b1001ba0c48b701598659bdf075a1df56a6",
+            "text": "[non-inference] Phase 1 (Read-Only Sense & Ghost-Highlight Dry-Run, zero live gestures): extend \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -5523,15 +5532,6 @@
             "kind": "ticked",
             "sha": "40742e41fc5c5e2cbc9842736db6ac435dfe83c8",
             "text": "[operator-decision] (offline 5-role x 6-dim audit EIR@a97491ff1 done; awaits operator ratificati\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
-            "text": "CODEMODE-REL-FLIP \u2014 flip the C3 code-mode defaults ON after the latency re-run confirms the pick\u2026",
             "window_48h": true
           }
         ],

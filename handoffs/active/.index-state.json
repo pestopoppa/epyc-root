@@ -4,7 +4,7 @@
       "blocked": 3,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 47
+      "open": 46
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -964,7 +964,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 40,
+      "closed": 41,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -988,7 +988,7 @@
         "intake_48h": 6,
         "intake_7d": 24,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -1143,7 +1143,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 5,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2107,22 +2107,22 @@
       "closed_in_file": 141,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 18,
-        "churn_7d": 42,
+        "churn_48h": 19,
+        "churn_7d": 43,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
-        "closed_7d": 36,
+        "closed_48h": 16,
+        "closed_7d": 37,
         "followup_48h": 4,
         "followup_7d": 10,
         "intake_48h": 2,
@@ -2130,6 +2130,15 @@
         "open_followup_backed": 35,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "UFH-ANDROID-CUA-SENSE-1",
+            "kind": "ticked",
+            "sha": "cb810b1001ba0c48b701598659bdf075a1df56a6",
+            "text": "[non-inference] Phase 1 (Read-Only Sense & Ghost-Highlight Dry-Run, zero live gestures): extend \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -2191,15 +2200,6 @@
             "kind": "ticked",
             "sha": "40742e41fc5c5e2cbc9842736db6ac435dfe83c8",
             "text": "[operator-decision] (offline 5-role x 6-dim audit EIR@a97491ff1 done; awaits operator ratificati\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
-            "text": "CODEMODE-REL-FLIP \u2014 flip the C3 code-mode defaults ON after the latency re-run confirms the pick\u2026",
             "window_48h": true
           }
         ],
