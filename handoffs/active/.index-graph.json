@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T18:55:08Z",
-  "head_sha": "489701e5147795125f4766af012aa85c94f830b7",
+  "generated_at": "2026-12-29T19:28:04Z",
+  "head_sha": "e42a9a3c1087e3468358bad446b7754c87fd0f78",
   "inflow_summary": {
     "churn_48h": 200,
     "churn_7d": 575,
@@ -213,8 +213,8 @@
     },
     "closed_48h": 174,
     "closed_7d": 463,
-    "followup_48h": 10,
-    "followup_7d": 99,
+    "followup_48h": 12,
+    "followup_7d": 101,
     "intake_48h": 41,
     "intake_7d": 157,
     "retired_churn_48h": [],
@@ -4314,21 +4314,21 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 0,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 253,
-      "closed_in_file": 68,
-      "dispatchable": 26,
+      "closed": 254,
+      "closed_in_file": 69,
+      "dispatchable": 25,
       "domain": "routing-and-optimization",
-      "effective_readiness": "inference_only",
+      "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 0,
-        "dep_blocked": 7,
+        "actionable": 1,
+        "dep_blocked": 6,
         "inference_gated": 7,
-        "operator_gated": 12
+        "operator_gated": 11
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -4350,12 +4350,12 @@
         },
         "closed_48h": 14,
         "closed_7d": 35,
-        "followup_48h": 2,
-        "followup_7d": 7,
+        "followup_48h": 3,
+        "followup_7d": 8,
         "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 17,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -4433,6 +4433,15 @@
         "recent_followups": [
           {
             "date": "2026-12-29",
+            "id": "RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1",
+            "intakes": [],
+            "title": "[inference] Run staged ~30s paired :8198 DM-LoRA v5 vs v6 check on 80-row hardneg_val + T4-60 + \u2026",
+            "ts": "2026-12-29T18:55:44+00:00",
+            "via": "wrap-up(s3): thorough 2026-12-29 checkpoint \u2014 progress, ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
             "id": "MOBIUS-FLASH-LLAMACPP-PROMOTE-1",
             "intakes": [],
             "title": "[non-inference] Promote verified native llama.cpp LLM_ARCH_MOBIUS_FLASH C++/HIP patch (EIR@6005f\u2026",
@@ -4463,15 +4472,6 @@
             "id": "EPD-1b",
             "intakes": [],
             "title": "[operator-decision] EPD-1b \u2014 **(operator-gated, live store)** backfill historical labels: `UPDAT\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-ROUTE-MOER-FEATURES",
-            "intakes": [],
-            "title": "[non-inference] Wire prefill MoER features into router shadow ingestion using `ROUTE-MOER-SHADOW\u2026",
             "ts": "2026-12-25T22:08:20+00:00",
             "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
             "window_48h": false
@@ -4538,7 +4538,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1 post-S1 GPU restore + reload :8000 NI=0; URE-1/URE-3 ablation",
-      "open": 26,
+      "open": 25,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -5455,8 +5455,8 @@
         },
         "closed_48h": 17,
         "closed_7d": 39,
-        "followup_48h": 4,
-        "followup_7d": 10,
+        "followup_48h": 5,
+        "followup_7d": 11,
         "intake_48h": 2,
         "intake_7d": 13,
         "open_followup_backed": 34,
@@ -5538,6 +5538,15 @@
         "recent_followups": [
           {
             "date": "2026-12-29",
+            "id": "UFH-DET-TOOLS-8070-CUTOVER-1",
+            "intakes": [],
+            "title": "[inference] Run the staged 1-min 35-item :8070 frontdoor A/B against EO@6b45f4acf hardened json_\u2026",
+            "ts": "2026-12-29T18:55:44+00:00",
+            "via": "wrap-up(s3): thorough 2026-12-29 checkpoint \u2014 progress, ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
             "id": "UFH-ANDROID-CUA-SENSE-1",
             "intakes": [],
             "title": "[non-inference] Phase 1 (Read-Only Sense & Ghost-Highlight Dry-Run, zero live gestures): extend \u2026",
@@ -5571,15 +5580,6 @@
             "ts": "2026-12-28T13:42:18+00:00",
             "via": "feat(rowflow): close Sub-quarter packing (27/27 pytest, ",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-UFH14-A7-GENCKPT",
-            "intakes": [],
-            "title": "[inference] Forward-port the isolated gen-checkpoint candidate at `28b4bb2f4` and compare agains\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
           }
         ],
         "recent_intakes": [
