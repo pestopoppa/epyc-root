@@ -2107,22 +2107,22 @@
       "closed_in_file": 142,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 19,
-        "churn_7d": 43,
+        "churn_48h": 20,
+        "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
-        "closed_7d": 37,
+        "closed_48h": 17,
+        "closed_7d": 38,
         "followup_48h": 4,
         "followup_7d": 10,
         "intake_48h": 2,
@@ -2130,6 +2130,15 @@
         "open_followup_backed": 34,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "UFH-ANDROID-CUA-EXEC-1",
+            "kind": "ticked",
+            "sha": "aaad200b1bed991d742f8f9611057dc406515825",
+            "text": "[non-inference] Phase 2 (Guarded Execution + Staged Confirmation + Opt-In Visual Fallback): exte\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -2191,15 +2200,6 @@
             "kind": "ticked",
             "sha": "45617e71941d02cc6961ceeda2f0eb17052fb311",
             "text": "[operator-decision] HS-19 \u2014 prepare the harness\u2194orchestrator INTERFACE discussion for the operat\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "UFH14-C1.",
-            "kind": "ticked",
-            "sha": "40742e41fc5c5e2cbc9842736db6ac435dfe83c8",
-            "text": "[operator-decision] (offline 5-role x 6-dim audit EIR@a97491ff1 done; awaits operator ratificati\u2026",
             "window_48h": true
           }
         ],
