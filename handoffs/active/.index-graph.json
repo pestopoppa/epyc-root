@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T21:19:36Z",
-  "head_sha": "d2ffe45296c955ae0081771260ff65b4d2dd5c1f",
+  "generated_at": "2026-12-29T21:20:42Z",
+  "head_sha": "0de6592e8d8a29441021ae387fa6c4bca48045e3",
   "inflow_summary": {
-    "churn_48h": 182,
-    "churn_7d": 580,
+    "churn_48h": 184,
+    "churn_7d": 582,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 156,
+      "ticked": 158,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 468,
+      "ticked": 470,
       "transferred_folded": 0
     },
-    "closed_48h": 156,
-    "closed_7d": 468,
+    "closed_48h": 158,
+    "closed_7d": 470,
     "followup_48h": 15,
     "followup_7d": 105,
     "intake_48h": 41,
@@ -4319,44 +4319,62 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 256,
-      "closed_in_file": 71,
-      "dispatchable": 26,
+      "closed": 257,
+      "closed_in_file": 72,
+      "dispatchable": 25,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 6,
         "inference_gated": 7,
-        "operator_gated": 12
+        "operator_gated": 11
       },
       "guarded": 0,
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 39,
+        "churn_48h": 17,
+        "churn_7d": 41,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 36,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 36,
+        "closed_48h": 16,
+        "closed_7d": 38,
         "followup_48h": 5,
         "followup_7d": 11,
         "intake_48h": 3,
         "intake_7d": 10,
-        "open_followup_backed": 18,
+        "open_followup_backed": 17,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "RTG-PROPENSITY-IPS-OPE-1",
+            "kind": "ticked",
+            "sha": "0de6592e8d8a29441021ae387fa6c4bca48045e3",
+            "text": "[non-inference] Propensity-logged boundary exploration plus unbiased off-policy evaluation. Scop\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "RTG-DET-VERIFIER-FIRST-CASCADE-1",
+            "kind": "ticked",
+            "sha": "0de6592e8d8a29441021ae387fa6c4bca48045e3",
+            "text": "[non-inference] Generalize the :8102 post-draft deterministic verifier into `DeterministicVerifi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -4409,24 +4427,6 @@
             "kind": "ticked",
             "sha": "ba5641353a42beb8fe0b417fc12f6309cd3f346a",
             "text": "TD-1d.4 \u2014 to clear the bar honestly, handle the 8 multi-token choice questions natively [inferen\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ba5641353a42beb8fe0b417fc12f6309cd3f346a",
-            "text": "TD-13 \u2014 Contamination between the operation head and its conditional heads. [inference] Before T\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "EP-5",
-            "kind": "ticked",
-            "sha": "45617e71941d02cc6961ceeda2f0eb17052fb311",
-            "text": "[blocked-external] EP-5 \u2014 **Re-run the probe only after the `outcome` label defects below are fi\u2026",
             "window_48h": true
           }
         ],
@@ -4538,7 +4538,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1 post-S1 GPU restore + reload :8000 NI=0; URE-1/URE-3 ablation",
-      "open": 26,
+      "open": 25,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
