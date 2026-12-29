@@ -3583,3 +3583,12 @@ Sources: [progress 2026-11-23 autokernel](../progress/2026-11/2026-11-23-autoker
 
 #### Source References (2026-12-29, S4 Colab closures)
 - [S4 Colab progress 2026-12-29](../progress/2026-12/2026-12-29-s4-colab.md)
+
+### Compiled Update — 2026-12-29 (S2 `antigravity-cpu-v12`, Cool-48T `TALA`/`Polyphase-770M` & `#35105` CPU-MMID verdicts)
+- **Real `ddshif/TALA@90ea89be` (Apache-2.0) & `Polyphase-770M@7ab79eb1` (MIT) (`SPEC-DSPINE2-SPECDIAG-AND-2DSD-ORACLE-1`, `EIR@2b6e64b24`, Cool-48T `k10temp_max=57.1°C`):** Upstream `TALA` cleared `37/37` pytest + `8/8` greedy parity (`max_abs_diff = 1.1e-6 <= 1e-3`), unlocking the `M4` CPU parity gate; `Polyphase-770M` failed the `<=1.15×` Zen 5 latency gate (`K=2: 1.196×`, `K=4: 1.787×` -> **decisive `NO-GO`**). `SqueezeAILab/2DSD@7861ef41` was confirmed CUDA/vLLM-only (complemented by clean-room `CascadeVerify <= 1e-12`). ([speculative-decoding](../handoffs/active/speculative-decoding.md), [2026-12-29-s2-cpu-v12](../progress/2026-12/2026-12-29-s2-cpu-v12.md))
+- **`#35105` inactive-MoE skip (`CPU-MMID-INACTIVE-SKIP-AND-AIMD-PREFETCH-1` Part A, `EIR@4d878d7fd`, Cool-48T 12-run `ABBAABBAABBA` on `Qwen3.6-35B-A3B-MTP-Q8_0`):** `12/12` byte-identical bodies (`1,038` chars), unmasked MoE decode `+0.19%` (`42.95 -> 43.03 t/s`) and prefill `-2.10%` (`193.30 -> 189.23 t/s`); combined with Zen 5 IQK masked `Q4_0` regression (`0.89×`), `#35105` is **`NO-GO` for pure-CPU `v14.2.2`** (Part B MI210 AIMD handed to S1). ([cpu-decode-roofline-program](../handoffs/active/cpu-decode-roofline-program.md), [2026-12-29-s2-cpu-v12](../progress/2026-12/2026-12-29-s2-cpu-v12.md))
+
+#### Source References (2026-12-29, S2 `antigravity-cpu-v12` spec-decode & CPU roofline slice)
+- [2026-12-29-s2-cpu-v12](../progress/2026-12/2026-12-29-s2-cpu-v12.md) — Cool-48T receipts (`EIR@2b6e64b24`, `EIR@4d878d7fd`)
+- [speculative-decoding](../handoffs/active/speculative-decoding.md) — `SPEC-DSPINE2-SPECDIAG-AND-2DSD-ORACLE-1` Cool-48T findings
+- [cpu-decode-roofline-program](../handoffs/active/cpu-decode-roofline-program.md) — `CPU-MMID-INACTIVE-SKIP-AND-AIMD-PREFETCH-1` Part A `NO-GO`

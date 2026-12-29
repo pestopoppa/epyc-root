@@ -1732,3 +1732,11 @@ Sources: [STT5 session record](../progress/2026-11/2026-11-01-handoff-stt5.md) �
 
 #### Source References (2026-12-06, intake Dec 5 + Dec 6 dive compile)
 - [w1i-tensorlean-repo-constellation-platos](../research/deep-dives/intake-20261205-dec5/w1i-tensorlean-repo-constellation-platos.md) — dive write-up cited above
+
+### Compiled Update — 2026-12-29 (S2 `antigravity-cpu-v12`, Cool-48T Spatial-PHOTON OCR patch grouping verdict)
+- **Spatial-PHOTON patch grouping on `PaddleOCR-VL-1.6-GGUF` (`VLM-SPATIAL-PHOTON-PATCH-GROUPING-1`, `EIR@ae7377a91`, `7/7` pytest, `0` PII, Cool-48T 24-image frozen manifest, `dense = 63,133.3 ms`):** **Decisive `NO-GO` for `gfx90a` wave64 port.** Aggressive `r=1, promo=0.125` achieves `2.87×` (`2.81×` held-out = `29.0%` of Fujitsu's claimed `9.7×`, `-85.0%` K/V) with `+1.74 pp` accuracy drop and `2` regressions; conservative `r=3, promo=0.25` achieves `2.13×` (`2.17×` held-out, `-70.0%` K/V) with `+0.00 pp` held-out drop but `1` dev regression (`ocr-0000`, `+4.17 pp` `dev/ocr`). Real C++ `encoder_ms` was measured end-to-end via `libmtmd.so` with `SPATIAL_PHOTON_RADIUS`/`PROMO`. ([speech-and-multimodal](../handoffs/active/speech-and-multimodal.md), [2026-12-29-s2-cpu-v12](../progress/2026-12/2026-12-29-s2-cpu-v12.md))
+
+#### Source References (2026-12-29, S2 `antigravity-cpu-v12` multimodal slice)
+- [2026-12-29-s2-cpu-v12](../progress/2026-12/2026-12-29-s2-cpu-v12.md) — Cool-48T measurement log (`EIR@ae7377a91`)
+- [speech-and-multimodal](../handoffs/active/speech-and-multimodal.md) — `VLM-SPATIAL-PHOTON-PATCH-GROUPING-1` closeout
+- [k1_dspine_photon_tala_lit](../research/deep-dives/intake-20261229-dec29/k1_dspine_photon_tala_lit.md) — intake technical analysis

@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 97
+      "open": 98
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -4027,7 +4027,7 @@
         "followup_7d": 6,
         "intake_48h": 3,
         "intake_7d": 10,
-        "open_followup_backed": 15,
+        "open_followup_backed": 16,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -4210,7 +4210,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 24,
+      "open": 25,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4219,7 +4219,7 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 277
+      "total": 278
     },
     "speculative-decoding.md": {
       "archived_closed": 336,

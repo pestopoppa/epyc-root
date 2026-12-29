@@ -1880,3 +1880,12 @@ Sources: `docs/reports/ea-27b-evict-audit-20261120.md`, `progress/2026-11/2026-1
 
 #### Source References (2026-12-29, S4 Colab closures)
 - [S4 Colab progress 2026-12-29](../progress/2026-12/2026-12-29-s4-colab.md)
+
+### Compiled Update — 2026-12-29 (S2 `antigravity-cpu-v12`, Cool-48T KV-Blood shared-prefix & HAPC/HLA replay verdicts)
+- **Shared-prefix KV-Blood & hybrid checkpoint contract (`KV-BLOOD-SHARED-PREFIX-AND-HYBRID-CKPT-SPEC-1`, `EIR@239246552`, `40/40` pytest, STRICT D1 `MITNC-1.0` clean-room):** Verified `720/720` greedy parity (`max_abs_err=2.998e-7`) and fail-closed hybrid checkpointing across all `8` error codes; OpenMP `G=1..8` engine scales `2566.7 -> 5711.4 sess/s` (`2.23×` at `G=4`), whereas HTTP/JSON saturates at `214–277 sess/s` (`engine_fraction 23.0% -> 8.2%`), proving IPC/HTTP serialization dominates over KV-engine sharing. ([kv-cache-program](../handoffs/active/kv-cache-program.md), [2026-12-29-s2-cpu-v12](../progress/2026-12/2026-12-29-s2-cpu-v12.md))
+- **HAPC 5-probe blend & HLA window replay (`KVC-HAPC-AND-HLA-WINDOW-REPLAY-1`, `EIR@144094dd8`, Cool-48T `NEW-16` 20/20):** **Decisive `NO-GO` for M2 wiring** — expanding observation window `W=32 -> W=128` trims `snapkv_pooled_k5` KLD by only `-6.6%` (`keep=50%`) / `-13.5%` (`keep=30%`, below `>=20%` gate; `0.0` KLD already achieved in `32–127` at `W=32`), while the HAPC 5-probe blend degrades `keep=30%` KLD by `+43.0%` (`W=32`) and `+51.2%` (`W=128`). ([long-context-program](../handoffs/active/long-context-program.md), [2026-12-29-s2-cpu-v12](../progress/2026-12/2026-12-29-s2-cpu-v12.md))
+
+#### Source References (2026-12-29, S2 `antigravity-cpu-v12` KV-cache slice)
+- [2026-12-29-s2-cpu-v12](../progress/2026-12/2026-12-29-s2-cpu-v12.md) — Cool-48T receipts (`EIR@239246552`, `EIR@144094dd8`)
+- [kv-cache-program](../handoffs/active/kv-cache-program.md) — `KV-BLOOD-SHARED-PREFIX-AND-HYBRID-CKPT-SPEC-1` closeout
+- [long-context-program](../handoffs/active/long-context-program.md) — `KVC-HAPC-AND-HLA-WINDOW-REPLAY-1` `NO-GO` closeout
