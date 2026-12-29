@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T21:32:18Z",
-  "head_sha": "9c353f1e2f94d3322ff18930fed47015f864f56c",
+  "generated_at": "2026-12-29T21:34:06Z",
+  "head_sha": "57077d34fc0ed4279f0ee3dabdf5a8821f43526d",
   "inflow_summary": {
     "churn_48h": 185,
     "churn_7d": 584,
@@ -213,8 +213,8 @@
     },
     "closed_48h": 159,
     "closed_7d": 472,
-    "followup_48h": 15,
-    "followup_7d": 105,
+    "followup_48h": 17,
+    "followup_7d": 107,
     "intake_48h": 41,
     "intake_7d": 157,
     "retired_churn_48h": [],
@@ -1827,8 +1827,8 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 418,
-      "closed_in_file": 82,
+      "closed": 419,
+      "closed_in_file": 83,
       "dispatchable": 2,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
@@ -4319,16 +4319,16 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 257,
-      "closed_in_file": 72,
-      "dispatchable": 25,
+      "closed": 259,
+      "closed_in_file": 74,
+      "dispatchable": 26,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 6,
         "inference_gated": 7,
-        "operator_gated": 11
+        "operator_gated": 12
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -4350,11 +4350,11 @@
         },
         "closed_48h": 17,
         "closed_7d": 39,
-        "followup_48h": 5,
-        "followup_7d": 11,
+        "followup_48h": 6,
+        "followup_7d": 12,
         "intake_48h": 3,
         "intake_7d": 10,
-        "open_followup_backed": 17,
+        "open_followup_backed": 18,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -4433,6 +4433,15 @@
         "recent_followups": [
           {
             "date": "2026-12-29",
+            "id": "DM-REPLAY-GAP-BRANCHING-EVAL-1",
+            "intakes": [],
+            "title": "[inference] Incorporate live branching-rollout verification (from *The Replay Gap*, `arXiv:2608.\u2026",
+            "ts": "2026-12-29T21:33:26+00:00",
+            "via": "policy(s0): land Assay 6-stage kernel promotion ladder (",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
             "id": "RTG-PROPENSITY-IPS-OPE-1",
             "intakes": [],
             "title": "[non-inference] Propensity-logged boundary exploration plus unbiased off-policy evaluation. Scop\u2026",
@@ -4465,15 +4474,6 @@
             "title": "[inference] Run staged ~30s paired :8198 DM-LoRA v5 vs v6 check on 80-row hardneg_val + T4-60 + \u2026",
             "ts": "2026-12-29T18:55:44+00:00",
             "via": "wrap-up(s3): thorough 2026-12-29 checkpoint \u2014 progress, ",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-29",
-            "id": "MOBIUS-FLASH-LLAMACPP-PROMOTE-1",
-            "intakes": [],
-            "title": "[non-inference] Promote verified native llama.cpp LLM_ARCH_MOBIUS_FLASH C++/HIP patch (EIR@6005f\u2026",
-            "ts": "2026-12-29T18:51:17+00:00",
-            "via": "wrap-up(s2): file MOBIUS-FLASH-LLAMACPP-PROMOTE-1 (+brie",
             "window_48h": true
           }
         ],
@@ -4538,7 +4538,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1 post-S1 GPU restore + reload :8000 NI=0; URE-1/URE-3 ablation",
-      "open": 25,
+      "open": 26,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -5689,13 +5689,13 @@
       "blocked_by": [],
       "closed": 6,
       "closed_in_file": 4,
-      "dispatchable": 4,
+      "dispatchable": 5,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 2,
+        "inference_gated": 3,
         "operator_gated": 0
       },
       "guarded": 0,
@@ -5718,11 +5718,11 @@
         },
         "closed_48h": 0,
         "closed_7d": 0,
-        "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_48h": 1,
+        "followup_7d": 2,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 4,
+        "open_followup_backed": 5,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -5737,6 +5737,15 @@
         ],
         "recent_followups": [
           {
+            "date": "2026-12-29",
+            "id": "EVAL-FACTORIAL-INTERACTION-STUDY-1",
+            "intakes": [],
+            "title": "[inference] Controlled 2x2 (+ AutoPilot E / optional 2x2x2) factorial ablation on sealed `T2-T4`\u2026",
+            "ts": "2026-12-29T21:33:26+00:00",
+            "via": "policy(s0): land Assay 6-stage kernel promotion ladder (",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-24",
             "id": null,
             "intakes": [],
@@ -5750,7 +5759,7 @@
       },
       "last_advanced": "2026-12-01",
       "next_action": "Run TE-pilot then TE-5/TE-6 UFH-13 eval post-v11 & sample ARCHSWAP-3b frontdoor scout",
-      "open": 4,
+      "open": 5,
       "priority": 0.0357,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): TE-5 \u2014 run (inference; coordinated window; the main session runs it).",

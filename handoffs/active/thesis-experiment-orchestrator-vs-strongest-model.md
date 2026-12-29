@@ -137,6 +137,7 @@ ARCHSWAP role-swap package (workspace-8d) was signed 2026-09-28 (receipt `RATIFY
 - [ ] **TE-6 — verdict.** [blocked-external] Apply the frozen rule and record SUPPORTED / REFUTED / NO GAP / INCONCLUSIVE, with n, CIs,
   amendments and confounds. Route the result to the operator. The verdict is the unfreeze trigger for the frozen list
   below.
+- [ ] **EVAL-FACTORIAL-INTERACTION-STUDY-1** [inference] Controlled 2x2 (+ AutoPilot E / optional 2x2x2) factorial ablation on sealed `T2-T4` workloads measuring verified `goodput_qph`, latency distribution, quality, reliability, and energy (`rocm-smi`/RAPL) across `A` (baseline engine + baseline routing), `B` (custom kernels `v14.2.3`), `C` (learned multi-edge `MOBIUS-1 Flash` DM-LoRA), `D` (custom kernels + learned routing), and `E` (+ AutoPilot co-optimization). Estimates cross-layer interaction `I = G_D - G_B - G_C + G_A` and Step 5->6 architectural adaptation bonus `Delta_5_6 = G_reopt - G_fixed` with seeded bootstrap 95% CIs via `scripts/champion/assay_promotion_gate.py --mode full_thesis`. Trigger: post-Path-B `v14.2.3` + `MOBIUS-1 Flash v6` AutoPilot soak. Owner: S0/S1/S3.
 
 ### Dec 16, 2026 Morning Brief — Unverified Lead (`intake-4135`, zero checkboxes)
 
