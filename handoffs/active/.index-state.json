@@ -967,22 +967,22 @@
       "closed": 43,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 29,
+        "churn_48h": 7,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 27,
+          "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 27,
+        "closed_48h": 7,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 6,
@@ -990,6 +990,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "COLAB-TILDA-4B-SELF-DISTILL-PILOT-1",
+            "kind": "ticked",
+            "sha": "d073406a403c6340d8551331bac687f991dfd1b9",
+            "text": "[inference] Execute a Dec-8-approved **`<=5 G4-h` (`<=62 CU`)** two-seed Colab S4 pilot comparin\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -1051,15 +1060,6 @@
             "kind": "ticked",
             "sha": "1b77ab23c4d063bf514108b05625a6a7a4e21d9a",
             "text": "[non-inference] Build a reasoning-preserving OpenFrontier-10K LoRA SFT/RL pilot (<=5 G4-h / ~50-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "COLAB-OPENFRONTIER-GEMINI-REPILOT-AND-SYMPY-1",
-            "kind": "ticked",
-            "sha": "1b77ab23c4d063bf514108b05625a6a7a4e21d9a",
-            "text": "[non-inference] Resolve open `COLAB-OPENFRONTIER-10K-SFT-PILOT-1` (`NO_GO` `think_integrity=0.15\u2026",
             "window_48h": false
           }
         ],
@@ -3867,12 +3867,12 @@
       "closed_in_file": 28,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3881,11 +3881,11 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 7,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 4,
         "open_intake_backed": 1,
@@ -3960,7 +3960,7 @@
             "kind": "ticked",
             "sha": "0bb9cb1cb0f0e059435fefc66a8b41ae623ee78f",
             "text": "[non-inference] Harden `epyc-orchestrator@0d86f4409` `src/proactive_delegation/policy_reducer.py\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3974,7 +3974,7 @@
             "title": "[non-inference] Harden `epyc-orchestrator@0d86f4409` `src/proactive_delegation/policy_reducer.py\u2026",
             "ts": "2026-12-27T18:20:51+00:00",
             "via": "feat(intake): land InnoLoop peer-review Stage 4 (intake-",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-23",
@@ -4007,12 +4007,12 @@
       "closed_in_file": 68,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 16,
+        "churn_48h": 15,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4021,11 +4021,11 @@
           "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
+        "closed_48h": 14,
         "closed_7d": 35,
         "followup_48h": 1,
         "followup_7d": 6,
-        "intake_48h": 5,
+        "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 15,
         "open_intake_backed": 9,
@@ -4194,7 +4194,7 @@
             "title": "[non-inference] Add an optional validated 4-way `disagreement_cause` enum (`missing_context`, `p\u2026",
             "ts": "2026-12-27T18:20:51+00:00",
             "via": "feat(intake): land InnoLoop peer-review Stage 4 (intake-",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-27",
@@ -4205,7 +4205,7 @@
             "title": "[non-inference] Build a deterministic must-flip single-fact minimal-pair sensitivity harness (`n\u2026",
             "ts": "2026-12-27T18:20:51+00:00",
             "via": "feat(intake): land InnoLoop peer-review Stage 4 (intake-",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
