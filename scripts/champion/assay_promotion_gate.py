@@ -9,6 +9,13 @@ Receipt JSON (all numbers floats):
   stage4: {baseline_tok_s, candidate_tok_s, headroom_mib, min_headroom_mib?=0, max_regression_pct?=1.0}
   stage5: {g_base, g_fixed, tolerance_pct?=0}
   stage6: {g_fixed?, g_reopt, factorial?: {G_A,G_B,G_C,G_D} | {A,B,C,D: [per-task scores]}}
+  independent_audit (optional; enforced whenever present or with --strict-audit):
+    {runner_wall_s, self_reported_s, max_timer_skew_pct?=5,
+     unseen: {baseline_tok_s, candidate_tok_s, n_prompts, min_prompts?=1, max_regression_pct?=1.0},
+     rescore: {kld, kld_ceiling, timed_token_sha256, rescored_token_sha256, tokens_timed, tokens_rescored}}
+  dependency_fingerprint (optional; enforced whenever present or with --strict-audit):
+    {declared: {shape,cache,concurrency,dtype,graph}, current: {same keys},
+     loo_revalidated?: [changed keys re-run leave-one-out]}
 """
 from __future__ import annotations
 
@@ -23,6 +30,7 @@ DEFAULT_KV_CEILING_MIB = 256.0
 BOOT_N = 2000
 BOOT_SEED = 20261229
 VALID_MODES = ("pre_cutover", "full_thesis")
+FP_KEYS = ("shape", "cache", "concurrency", "dtype", "graph")
 
 
 def _finite(x: Any) -> bool:
@@ -186,7 +194,64 @@ def stage6(r: dict | None, s5: dict | None) -> tuple[dict, dict]:
     return _stage(code, delta >= 0, "HOLD", {"g_fixed": g_fixed, "g_reopt": r["g_reopt"], "delta_5_6": delta}), extra
 
 
-def evaluate(receipt: dict, mode: str = "pre_cutover") -> dict:
+def stage_audit(r: dict | None) -> dict:
+    """Runner-owned timing, unseen-prompt throughput, and original-engine rescoring."""
+    code = "S7_INDEPENDENT_AUDIT"
+    miss = _need(r, ["runner_wall_s", "self_reported_s", "unseen", "rescore"])
+    if miss:
+        return _missing(code, miss)
+    u, rs = r["unseen"], r["rescore"]
+    miss = [f"unseen.{k}" for k in _need(u, ["baseline_tok_s", "candidate_tok_s", "n_prompts"])] + [
+        f"rescore.{k}" for k in _need(rs, ["kld", "kld_ceiling", "timed_token_sha256",
+                                           "rescored_token_sha256", "tokens_timed", "tokens_rescored"])]
+    if miss:
+        return _missing(code, miss)
+    fails = []
+    wall, selfr = r["runner_wall_s"], r["self_reported_s"]
+    skew = r.get("max_timer_skew_pct", 5.0)
+    if not (_finite(wall) and _finite(selfr) and _finite(skew)) or wall <= 0 or selfr <= 0 or skew < 0:
+        fails.append("timer_invalid")
+    elif selfr < wall * (1 - skew / 100.0):  # candidate claims less time than runner measured
+        fails.append("timer_underreport")
+    lim = u.get("max_regression_pct", 1.0)
+    reg = _regress_pct(u["baseline_tok_s"], u["candidate_tok_s"])
+    n, nmin = u["n_prompts"], u.get("min_prompts", 1)
+    if not _finite(lim) or not math.isfinite(reg) or reg > lim:
+        fails.append("unseen_throughput")
+    if (isinstance(n, bool) or not isinstance(n, int) or isinstance(nmin, bool)
+            or not isinstance(nmin, int) or n < max(nmin, 1)):
+        fails.append("unseen_prompt_count")
+    if not (_finite(rs["kld"]) and _finite(rs["kld_ceiling"])) or rs["kld"] < 0 or rs["kld"] > rs["kld_ceiling"]:
+        fails.append("rescore_kld")
+    sha_t, sha_r = rs["timed_token_sha256"], rs["rescored_token_sha256"]
+    if (not isinstance(sha_t, str) or not sha_t or sha_t != sha_r
+            or isinstance(rs["tokens_timed"], bool) or isinstance(rs["tokens_rescored"], bool)
+            or rs["tokens_timed"] != rs["tokens_rescored"] or not isinstance(rs["tokens_timed"], int)
+            or rs["tokens_timed"] <= 0):
+        fails.append("timed_tokens_mismatch")
+    return _stage(code, not fails, "REJECT", {"failures": fails, "unseen_regression_pct": reg if math.isfinite(reg) else "non_finite"})
+
+
+def stage_fingerprint(r: dict | None) -> dict:
+    """Dependency-tuple drift => selective leave-one-out revalidation required."""
+    code = "S8_DEPENDENCY_FINGERPRINT"
+    miss = _need(r, ["declared", "current"])
+    if miss:
+        return _missing(code, miss)
+    d, c = r["declared"], r["current"]
+    if not isinstance(d, dict) or not isinstance(c, dict):
+        return _missing(code, ["declared", "current"])
+    absent = [k for k in FP_KEYS if d.get(k) is None or c.get(k) is None]
+    if absent:
+        return _missing(code, absent)
+    changed = [k for k in FP_KEYS if d[k] != c[k]]
+    done = r.get("loo_revalidated") or []
+    done = set(done) if isinstance(done, list) and all(isinstance(x, str) for x in done) else set()
+    stale = [k for k in changed if k not in done]
+    return _stage(code, not stale, "REJECT", {"changed": changed, "stale": stale, "revalidate_loo": changed})
+
+
+def evaluate(receipt: dict, mode: str = "pre_cutover", strict_audit: bool = False) -> dict:
     if mode not in VALID_MODES:
         raise ValueError(f"Unsupported mode {mode!r}; expected one of {VALID_MODES}")
     stages = [stage1(receipt.get("stage1")), stage2(receipt.get("stage2")),
@@ -202,6 +267,9 @@ def evaluate(receipt: dict, mode: str = "pre_cutover") -> dict:
         elif receipt.get("stage6") is not None:
             s6["advisory"] = True
             stages.append(s6)
+    for key, fn in (("independent_audit", stage_audit), ("dependency_fingerprint", stage_fingerprint)):
+        if key in receipt or strict_audit:
+            stages.append(fn(receipt.get(key)))
     failing = [s for s in stages if not s["pass"] and not s.get("advisory")]
     if any(s["fail_severity"] == "REJECT" for s in failing):
         verdict = "REJECT"
@@ -219,9 +287,11 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("receipt")
     p.add_argument("--mode", choices=["pre_cutover", "full_thesis"], default="pre_cutover")
+    p.add_argument("--strict-audit", action="store_true",
+                   help="require independent_audit and dependency_fingerprint (HOLD if absent)")
     args = p.parse_args(argv)
     with open(args.receipt, encoding="utf-8") as fh:
-        res = evaluate(json.load(fh), args.mode)
+        res = evaluate(json.load(fh), args.mode, args.strict_audit)
     print(json.dumps(res, indent=2, sort_keys=True))
     return 0 if res["verdict"] == "PROMOTE" else 1
 

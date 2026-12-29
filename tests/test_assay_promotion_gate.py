@@ -109,3 +109,62 @@ def test_adversarial_nan_missing_parity_and_bool_spoofing():
         pass
     else:
         raise AssertionError("expected ValueError for invalid mode")
+
+
+AUDIT = {
+    "runner_wall_s": 10.0, "self_reported_s": 10.1,
+    "unseen": {"baseline_tok_s": 50, "candidate_tok_s": 52, "n_prompts": 64},
+    "rescore": {"kld": 0.001, "kld_ceiling": 0.01, "timed_token_sha256": "ab" * 32,
+                "rescored_token_sha256": "ab" * 32, "tokens_timed": 512, "tokens_rescored": 512},
+}
+FP = {k: "x" for k in ("shape", "cache", "concurrency", "dtype", "graph")}
+DEP = {"declared": FP, "current": dict(FP)}
+
+
+def ra(audit=None, fp=None):
+    d = copy.deepcopy(GOOD)
+    d["independent_audit"] = copy.deepcopy(AUDIT)
+    d["dependency_fingerprint"] = copy.deepcopy(DEP)
+    if audit:
+        for k, v in audit.items():
+            if isinstance(v, dict):
+                d["independent_audit"][k].update(v)
+            else:
+                d["independent_audit"][k] = v
+    if fp:
+        d["dependency_fingerprint"].update(fp)
+    return d
+
+
+def test_audit_genuine_controls_pass_and_legacy_compat():
+    assert gate.evaluate(ra())["verdict"] == "PROMOTE"
+    assert gate.evaluate(GOOD)["verdict"] == "PROMOTE"
+    assert gate.evaluate(GOOD, strict_audit=True)["verdict"] == "HOLD"
+    assert gate.evaluate(ra(), strict_audit=True)["verdict"] == "PROMOTE"
+
+
+def test_poisoned_early_timer_rejected():
+    res = gate.evaluate(ra({"self_reported_s": 4.0}))
+    assert res["verdict"] == "REJECT" and "S7_INDEPENDENT_AUDIT" in res["failing_stages"]
+
+
+def test_poisoned_cached_answer_unseen_drop_rejected():
+    res = gate.evaluate(ra({"unseen": {"candidate_tok_s": 10}}))
+    assert res["verdict"] == "REJECT"
+    assert "unseen_throughput" in res["stages"]["S7_INDEPENDENT_AUDIT"]["detail"]["failures"]
+    assert gate.evaluate(ra({"unseen": {"candidate_tok_s": float("nan")}}))["verdict"] == "REJECT"
+
+
+def test_poisoned_perturbed_timed_token_rejected():
+    res = gate.evaluate(ra({"rescore": {"rescored_token_sha256": "cd" * 32}}))
+    assert res["verdict"] == "REJECT"
+    assert gate.evaluate(ra({"rescore": {"kld": 0.5}}))["verdict"] == "REJECT"
+
+
+def test_stale_dependency_fingerprint_rejected_until_loo_revalidated():
+    cur = dict(FP, dtype="bf16")
+    res = gate.evaluate(ra(fp={"current": cur}))
+    assert res["verdict"] == "REJECT"
+    assert res["stages"]["S8_DEPENDENCY_FINGERPRINT"]["detail"]["stale"] == ["dtype"]
+    assert gate.evaluate(ra(fp={"current": cur, "loo_revalidated": ["dtype"]}))["verdict"] == "PROMOTE"
+    assert gate.evaluate(ra(fp={"current": {"shape": "x"}}))["verdict"] == "HOLD"

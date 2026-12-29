@@ -64,3 +64,17 @@ per-stage detail, `delta_5_6`, and `factorial`.
     python scripts/champion/assay_promotion_gate.py receipt.json --mode full_thesis
 
 Receipt schema: see module docstring of the validator.
+
+## Independent audit and dependency fingerprint (S7/S8)
+
+Optional receipt blocks, enforced whenever present (or always with
+`--strict-audit`, where absence is HOLD); omitting them keeps legacy receipts valid.
+
+- **S7_INDEPENDENT_AUDIT** (REJECT): runner-owned wall clock must not exceed the
+  candidate's self-reported timer by more than `max_timer_skew_pct` (5%);
+  throughput on protected unseen prompts must not regress beyond the limit
+  (catches cached answers); the actual timed output tokens must be rescored by
+  the original engine (identical token sha256/count, KLD <= ceiling).
+- **S8_DEPENDENCY_FINGERPRINT** (REJECT): `declared` vs `current` tuple of
+  shape/cache/concurrency/dtype/graph; any changed key must appear in
+  `loo_revalidated` (selective leave-one-out rerun) or the receipt is stale.

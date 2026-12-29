@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 41
+      "open": 40
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -238,8 +238,8 @@
         "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 9,
+        "intake_48h": 2,
+        "intake_7d": 10,
         "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -320,6 +320,17 @@
         "recent_intakes": [
           {
             "date": "2026-12-29",
+            "id": "AKX-ASSAY-HIP-REPLAY-AND-TAX-OBJECTIVE-1",
+            "intakes": [
+              "intake-5055"
+            ],
+            "title": "[inference] Extend retained `G2/G3` & `gap_budget` harness (`intake-5055`) on an experimental br\u2026",
+            "ts": "2026-12-29T22:57:13+00:00",
+            "via": "research(intake): land intake-20261229-arch-review Stage",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
             "id": "AK-XRAY-SALVAGE-AND-INVARIANCE-GATES-1",
             "intakes": [
               "intake-4981",
@@ -366,19 +377,6 @@
             "title": "[inference] Execute a clean-room adaptation of nocompiler-dev/NoCompiler (Apache-2.0, intake-455\u2026",
             "ts": "2026-12-25T12:33:23+00:00",
             "via": "docs+handoffs(s5): add UFH-ANDROID-INTRANET-APK-1, AK-IS",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "AK-NOCOMPILER-CERT-AND-FP64-ORACLE-1",
-            "intakes": [
-              "intake-4566",
-              "intake-4561",
-              "intake-4558"
-            ],
-            "title": "[non-inference] Harden the AutoKernel correctness and keep-gate harness using NoCompiler's contr\u2026",
-            "ts": "2026-12-25T12:19:41+00:00",
-            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
             "window_48h": false
           }
         ]
@@ -484,8 +482,8 @@
         "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 3,
-        "intake_48h": 3,
-        "intake_7d": 8,
+        "intake_48h": 5,
+        "intake_7d": 10,
         "open_followup_backed": 17,
         "open_intake_backed": 9,
         "recent_churns": [
@@ -594,6 +592,29 @@
         "recent_intakes": [
           {
             "date": "2026-12-29",
+            "id": "EV-TRAJECTORY-REPLAY-VALIDITY-1",
+            "intakes": [
+              "intake-5056"
+            ],
+            "title": "[non-inference] Harden `src/autopilot_core/selective_replay.py` (`plan_selective_replay` & `merg\u2026",
+            "ts": "2026-12-29T22:57:13+00:00",
+            "via": "research(intake): land intake-20261229-arch-review Stage",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
+            "id": "AP-BOUTE-COGNIFY-SEARCH-EFFICIENCY-1",
+            "intakes": [
+              "intake-5060",
+              "intake-5053"
+            ],
+            "title": "[non-inference] Add three default-off search-efficiency primitives (`intake-5053` BOute, `intake\u2026",
+            "ts": "2026-12-29T22:57:13+00:00",
+            "via": "research(intake): land intake-20261229-arch-review Stage",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
             "id": "AP-RSI-TRINITY-MSGBOARD-AND-OVERLAP-AUDIT-1",
             "intakes": [
               "intake-5018",
@@ -626,32 +647,6 @@
             "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-26",
-            "id": "AP-RAS-1SE-AND-GEPA-OMNI-1",
-            "intakes": [
-              "intake-886",
-              "intake-4823",
-              "intake-4810"
-            ],
-            "title": "[non-inference] Upgrade `scripts/autopilot/lexicographic_selection.py` (`compare_lexicographic`)\u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": null,
-            "intakes": [
-              "intake-883",
-              "intake-1383",
-              "intake-1382"
-            ],
-            "title": "[operator-decision] AP-63 (S3-AP-01) \u2014 close the two preconditions that have blocked the orx",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
           }
         ]
       },
@@ -2346,8 +2341,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 419,
-      "closed_in_file": 83,
+      "closed": 420,
+      "closed_in_file": 84,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -2368,10 +2363,10 @@
         "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 11,
-        "intake_48h": 5,
-        "intake_7d": 11,
+        "intake_48h": 6,
+        "intake_7d": 12,
         "open_followup_backed": 2,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -2496,6 +2491,17 @@
         "recent_intakes": [
           {
             "date": "2026-12-29",
+            "id": "AKX-ASSAY-INDEPENDENT-AUDIT-AND-REVALIDATE-1",
+            "intakes": [
+              "intake-5055"
+            ],
+            "title": "[non-inference] Extend `scripts/champion/assay_promotion_gate.py` & benchmark harness (`intake-5\u2026",
+            "ts": "2026-12-29T22:57:13+00:00",
+            "via": "research(intake): land intake-20261229-arch-review Stage",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
             "id": "V142-SLEEK-GDN-TILE-AND-TUNDRA-KV-AB-1",
             "intakes": [
               "intake-4979",
@@ -2540,22 +2546,11 @@
             "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "id": "V141-MOE-EXPERT-GROUPING-CLEANROOM-1",
-            "intakes": [
-              "intake-4892"
-            ],
-            "title": "[inference] Clean-room implementation ONLY (ZERO `alesha-pro/llm.asm` code/kernel reuse; `MITNC-\u2026",
-            "ts": "2026-12-28T08:33:21+00:00",
-            "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
-            "window_48h": true
           }
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 3,
+      "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2681,8 +2676,8 @@
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 4,
-        "intake_48h": 3,
-        "intake_7d": 6,
+        "intake_48h": 4,
+        "intake_7d": 7,
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -2800,6 +2795,17 @@
         "recent_intakes": [
           {
             "date": "2026-12-29",
+            "id": "RTG-KAIROS-PRIORITY-AND-TIMESLOT-KV-1",
+            "intakes": [
+              "intake-5072"
+            ],
+            "title": "[non-inference] Extend `SessionAdmissionGate` (`src/scheduling/session_admission_gate.py`) and `\u2026",
+            "ts": "2026-12-29T22:57:13+00:00",
+            "via": "research(intake): land intake-20261229-arch-review Stage",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-29",
             "id": "KV-PROMPTCACHE-SAVE-AND-KEEP-RESTORE-1",
             "intakes": [
               "intake-5027",
@@ -2843,19 +2849,6 @@
             "title": "[inference] Port HorizonKV's three EPYC/MI210-transferable primitives into `KVU-20` and `DS41F`:\u2026",
             "ts": "2026-12-27T10:04:07+00:00",
             "via": "feat(intake): land 2026-12-27 Stage 4 (51 sources, 14 ta",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "id": "KV-STRIDEKV-S2-QSA-DS41F-1",
-            "intakes": [
-              "intake-4804",
-              "intake-4774",
-              "intake-4721"
-            ],
-            "title": "[inference] Prototype `StrideKV` batch-shared periodic selection reuse (`W_t = Retrieve(q_t) if \u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
             "window_48h": false
           }
         ]
@@ -3306,8 +3299,8 @@
         "closed_7d": 24,
         "followup_48h": 1,
         "followup_7d": 8,
-        "intake_48h": 0,
-        "intake_7d": 7,
+        "intake_48h": 1,
+        "intake_7d": 8,
         "open_followup_backed": 0,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -3433,6 +3426,17 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-29",
+            "id": "ARC-NATIVE-GGUF-FLOAT64-PARITY-1",
+            "intakes": [
+              "intake-5058"
+            ],
+            "title": "[inference] Run a bounded native parity screen on pinned Apache-2.0 `rayline-ai/ARC-1.0` (`intak\u2026",
+            "ts": "2026-12-29T22:57:13+00:00",
+            "via": "research(intake): land intake-20261229-arch-review Stage",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-26",
             "id": "GPU-LOOP-REVIVAL-CONTROLLER-SCREEN-1",
             "intakes": [
@@ -3474,19 +3478,6 @@
               "intake-4578"
             ],
             "title": "[inference] Execute a scoped 3-way low-effort frontdoor benchmark comparing Mistral-5-Nano MXFP4\u2026",
-            "ts": "2026-12-25T12:19:41+00:00",
-            "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "MODEL-DORY2-4B-LOOPED-EVAL-1",
-            "intakes": [
-              "intake-4677",
-              "intake-4676",
-              "intake-4632"
-            ],
-            "title": "[inference] Port and build upstream llama.cpp PR #32765 (rectangular GDN states [S_k, S_v, H_v, \u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
             "window_48h": false
@@ -4042,8 +4033,8 @@
         "closed_7d": 40,
         "followup_48h": 7,
         "followup_7d": 13,
-        "intake_48h": 3,
-        "intake_7d": 10,
+        "intake_48h": 11,
+        "intake_7d": 18,
         "open_followup_backed": 18,
         "open_intake_backed": 16,
         "recent_churns": [
@@ -4170,59 +4161,59 @@
         "recent_intakes": [
           {
             "date": "2026-12-29",
-            "id": "MOBIUS-FLASH-ROCM62-AND-V5-PAIRED-1",
+            "id": "RTG-TRAJECTORY-OPE-AND-BRANCH-SCHEMA-1",
             "intakes": [
-              "intake-4982"
+              "intake-5056"
             ],
-            "title": "[inference] Pin `vllm-sr/mobius-1-flash` BF16 (`15.7 GiB`) and `mobius-1-flash-INT4` (`6.4 GiB`,\u2026",
-            "ts": "2026-12-29T10:37:27+00:00",
-            "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
+            "title": "[non-inference] Harden `src/routing/propensity_ope.py` & `scripts/routing/eval_routing_ope.py` (\u2026",
+            "ts": "2026-12-29T22:57:13+00:00",
+            "via": "research(intake): land intake-20261229-arch-review Stage",
             "window_48h": true
           },
           {
             "date": "2026-12-29",
-            "id": "MOBIUS-FLASH-LLAMACPP-LOOP-CONTRACT-1",
+            "id": "RTG-INFRAMIND-DYSERVE-REGIME-GUARDS-1",
             "intakes": [
-              "intake-5020"
+              "intake-5052"
             ],
-            "title": "[non-inference] Author a fail-closed GGUF metadata, converter, and graph-execution specification\u2026",
-            "ts": "2026-12-29T10:37:27+00:00",
-            "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
+            "title": "[non-inference] Upgrade `src/routing/decoupled_utility.py` (`intake-5052`, `5054`, building on c\u2026",
+            "ts": "2026-12-29T22:57:13+00:00",
+            "via": "research(intake): land intake-20261229-arch-review Stage",
             "window_48h": true
           },
           {
             "date": "2026-12-29",
-            "id": "RTG-SLAUCB-SHADOW-AND-VECTRAFLOW-CONTRACT-1",
+            "id": "RTG-ARAGOG-ABLATION-AND-ACCURACY-SET-1",
             "intakes": [
-              "intake-5003",
-              "intake-4994"
+              "intake-5071",
+              "intake-1797"
             ],
-            "title": "[non-inference] In `epyc-orchestrator@ecc70ee5e` (`src/routing/`): (a) port `jicheng9617/sla-ucb\u2026",
-            "ts": "2026-12-29T10:37:27+00:00",
-            "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
+            "title": "[non-inference] Implement default-off Aragog (`intake-5071`) two-step accuracy-equivalence-set t\u2026",
+            "ts": "2026-12-29T22:57:13+00:00",
+            "via": "research(intake): land intake-20261229-arch-review Stage",
             "window_48h": true
           },
           {
-            "date": "2026-12-27",
-            "id": "URE-2-DISAGREEMENT-CAUSE-1",
+            "date": "2026-12-29",
+            "id": "RTG-CASCADE-GAMMA-MIX-AND-LAMBDA-STOP-1",
             "intakes": [
-              "intake-4886"
+              "intake-5059"
             ],
-            "title": "[non-inference] Add an optional validated 4-way `disagreement_cause` enum (`missing_context`, `p\u2026",
-            "ts": "2026-12-27T18:20:51+00:00",
-            "via": "feat(intake): land InnoLoop peer-review Stage 4 (intake-",
-            "window_48h": false
+            "title": "[non-inference] Add default-off Cascade Routing (`intake-5059`, `5062`, Apache-2.0) adapters to \u2026",
+            "ts": "2026-12-29T22:57:13+00:00",
+            "via": "research(intake): land intake-20261229-arch-review Stage",
+            "window_48h": true
           },
           {
-            "date": "2026-12-27",
-            "id": "TD-DM-SINGLE-FACT-SENSITIVITY-1",
+            "date": "2026-12-29",
+            "id": "INF-ROLE-TIER-LATENCY-DB-1",
             "intakes": [
-              "intake-4886"
+              "intake-5053"
             ],
-            "title": "[non-inference] Build a deterministic must-flip single-fact minimal-pair sensitivity harness (`n\u2026",
-            "ts": "2026-12-27T18:20:51+00:00",
-            "via": "feat(intake): land InnoLoop peer-review Stage 4 (intake-",
-            "window_48h": false
+            "title": "[inference] Measure and serialize a BOute-style (`intake-5053`) offline P95 latency lookup DB pe\u2026",
+            "ts": "2026-12-29T22:57:13+00:00",
+            "via": "research(intake): land intake-20261229-arch-review Stage",
+            "window_48h": true
           }
         ]
       },
