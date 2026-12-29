@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 40
+      "open": 39
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 98
+      "open": 96
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -845,8 +845,8 @@
     "churn-pipeline.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 146,
-      "closed_in_file": 44,
+      "closed": 147,
+      "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -869,7 +869,7 @@
         "followup_7d": 2,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 2,
+        "open_followup_backed": 1,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -950,8 +950,7 @@
         "recent_intakes": []
       },
       "last_advanced": "2026-12-28",
-      "needs_owner": 1,
-      "open": 2,
+      "open": 1,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2107,12 +2106,12 @@
       "closed_in_file": 143,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 20,
+        "churn_48h": 19,
         "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 17,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2121,7 +2120,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 17,
+        "closed_48h": 16,
         "closed_7d": 39,
         "followup_48h": 5,
         "followup_7d": 11,
@@ -2333,12 +2332,12 @@
       "closed_in_file": 82,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 17,
+        "churn_48h": 9,
         "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2347,7 +2346,7 @@
           "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 17,
+        "closed_48h": 9,
         "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 11,
@@ -2646,12 +2645,12 @@
       "closed_in_file": 140,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 16,
+        "churn_48h": 12,
         "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 14,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2660,7 +2659,7 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
+        "closed_48h": 10,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 4,
@@ -2858,8 +2857,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 191,
-      "closed_in_file": 53,
+      "closed": 192,
+      "closed_in_file": 54,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -2882,7 +2881,7 @@
         "followup_7d": 4,
         "intake_48h": 1,
         "intake_7d": 6,
-        "open_followup_backed": 11,
+        "open_followup_backed": 10,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3063,7 +3062,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 12,
+      "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3077,8 +3076,8 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 191,
-      "closed_in_file": 52,
+      "closed": 192,
+      "closed_in_file": 53,
       "guarded": 0,
       "inflow": {
         "churn_48h": 11,
@@ -3102,7 +3101,7 @@
         "intake_48h": 2,
         "intake_7d": 10,
         "open_followup_backed": 7,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -3249,8 +3248,8 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "needs_owner": 10,
-      "open": 9,
+      "needs_owner": 9,
+      "open": 8,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3672,12 +3671,12 @@
       "closed_in_file": 85,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 4,
         "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3686,7 +3685,7 @@
           "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 4,
         "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -3738,7 +3737,7 @@
             "kind": "ticked",
             "sha": "db400ba856c58c31fab9d768d08afd3d7e1c3721",
             "text": "[inference] Integrate Hessian scale refitting for `Q4_K` at identical artifact bytes (`EIR@77317\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-27",
@@ -3747,7 +3746,7 @@
             "kind": "ticked",
             "sha": "4e931052da342c37a89e4696b45c39d80425f5aa",
             "text": "[inference] Forward-port the EXL3-6 V3 zero-LDS `reg_fwht128` path using `EXL3-6-STAGE2-MFMA-ZER\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-27",
@@ -4007,22 +4006,22 @@
       "closed_in_file": 69,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 38,
+        "churn_48h": 16,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 35,
+          "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 35,
+        "closed_48h": 15,
+        "closed_7d": 36,
         "followup_48h": 3,
         "followup_7d": 8,
         "intake_48h": 3,
@@ -4030,6 +4029,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "MOBIUS-FLASH-ROCM62-AND-V5-PAIRED-1",
+            "kind": "ticked",
+            "sha": "8f4915475197cf4fd1f7134b0ed1b4172c88c53b",
+            "text": "[inference] Pin `vllm-sr/mobius-1-flash` BF16 (`15.7 GiB`) and `mobius-1-flash-INT4` (`6.4 GiB`,\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -4091,15 +4099,6 @@
             "kind": "ticked",
             "sha": "45617e71941d02cc6961ceeda2f0eb17052fb311",
             "text": "[blocked-external] EP-5 \u2014 **Re-run the probe only after the `outcome` label defects below are fi\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "EPD-1b",
-            "kind": "ticked",
-            "sha": "40742e41fc5c5e2cbc9842736db6ac435dfe83c8",
-            "text": "[operator-decision] EPD-1b \u2014 **(operator-gated, live store)** backfill historical labels: `UPDAT\u2026",
             "window_48h": true
           }
         ],
@@ -4228,12 +4227,12 @@
       "closed_in_file": 91,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 1,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4242,7 +4241,7 @@
           "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 1,
         "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -4267,7 +4266,7 @@
             "kind": "ticked",
             "sha": "fa5e5c18220664d4507442ac93d61f47029b31d7",
             "text": "[inference] Integrate HiDraft in an experimental GPU build from `EIR@636833eee`.",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-27",
@@ -4276,7 +4275,7 @@
             "kind": "ticked",
             "sha": "db400ba856c58c31fab9d768d08afd3d7e1c3721",
             "text": "[inference] Implement clean-room batch-size-invariance fixtures and regression tests (zero `MITN\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-27",
