@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-29T10:56:16Z",
-  "head_sha": "9acec0c5c85d2c680e11d9cc26038d7b0d1e37cf",
+  "generated_at": "2026-12-29T10:58:44Z",
+  "head_sha": "b1ecfaeec2c07d42d76476a00379ba892f518c7a",
   "inflow_summary": {
-    "churn_48h": 194,
-    "churn_7d": 562,
+    "churn_48h": 197,
+    "churn_7d": 565,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 167,
+      "ticked": 170,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 113,
-      "ticked": 449,
+      "ticked": 452,
       "transferred_folded": 0
     },
-    "closed_48h": 167,
-    "closed_7d": 449,
+    "closed_48h": 170,
+    "closed_7d": 452,
     "followup_48h": 6,
     "followup_7d": 94,
     "intake_48h": 44,
@@ -677,18 +677,18 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 190,
-      "closed_in_file": 51,
-      "dispatchable": 10,
+      "closed": 191,
+      "closed_in_file": 52,
+      "dispatchable": 9,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 2,
         "operator_gated": 6
@@ -718,7 +718,7 @@
         "intake_48h": 2,
         "intake_7d": 11,
         "open_followup_backed": 7,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -866,7 +866,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 11,
+      "open": 10,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -886,7 +886,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -905,22 +905,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 18,
+        "churn_48h": 7,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 15,
+        "closed_48h": 6,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -928,6 +928,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "EV-BENCHREL-RELIABILITY-AND-LAMBDA-GATE-1",
+            "kind": "ticked",
+            "sha": "b1ecfaeec2c07d42d76476a00379ba892f518c7a",
+            "text": "[non-inference] Port `benchrel` exact closed-form reliability decomposition (`intake-4996`, `504\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -989,15 +998,6 @@
             "kind": "ticked",
             "sha": "08fdd018913a6853483d6fc9e6b3e5c6cc191c90",
             "text": "[non-inference] Add anti-Goodhart verifier diagnostics to EvalTower: stratified Oracle-adjudicat\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "EV-27",
-            "kind": "ticked",
-            "sha": "2306cbc1a22307525b8bd5c3f156d4ab7dc463ca",
-            "text": "[non-inference] Operator-review candidate (EV-6, judge validity): **split the cross-family claim\u2026",
             "window_48h": false
           }
         ],
@@ -1074,7 +1074,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 9,
       "priority": 0.2143,
@@ -3908,18 +3908,18 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 391,
-      "closed_in_file": 77,
-      "dispatchable": 25,
+      "closed": 392,
+      "closed_in_file": 78,
+      "dispatchable": 24,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 3,
         "operator_gated": 15
@@ -3949,7 +3949,7 @@
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 17,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -4119,7 +4119,7 @@
       },
       "last_advanced": "2026-12-28",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 25,
+      "open": 24,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -4377,22 +4377,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 37,
+        "churn_48h": 17,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 34,
+          "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
-        "closed_7d": 34,
+        "closed_48h": 16,
+        "closed_7d": 35,
         "followup_48h": 2,
         "followup_7d": 6,
         "intake_48h": 5,
@@ -4400,6 +4400,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "RTG-SLAUCB-SHADOW-AND-VECTRAFLOW-CONTRACT-1",
+            "kind": "ticked",
+            "sha": "b1ecfaeec2c07d42d76476a00379ba892f518c7a",
+            "text": "[non-inference] In `epyc-orchestrator@ecc70ee5e` (`src/routing/`): (a) port `jicheng9617/sla-ucb\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -4461,15 +4470,6 @@
             "kind": "ticked",
             "sha": "40742e41fc5c5e2cbc9842736db6ac435dfe83c8",
             "text": "[operator-decision] EPD-1b \u2014 **(operator-gated, live store)** backfill historical labels: `UPDAT\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
-            "text": "DAR-6.5 (INFERENCE-GATED \u2014 J14 in bulk-inference) [inference]: Decision gate \u2014 run a 2-arm A/B o\u2026",
             "window_48h": true
           }
         ],
@@ -5010,7 +5010,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -5029,22 +5029,22 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 17,
+        "churn_48h": 6,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 14,
+        "closed_48h": 6,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -5052,6 +5052,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "SEC-SKILLSPECTOR-ADMISSION-AND-DEFENSE-REPLAY-1",
+            "kind": "ticked",
+            "sha": "b1ecfaeec2c07d42d76476a00379ba892f518c7a",
+            "text": "[non-inference] (a) Integrate `NVIDIA/SkillSpector` (`intake-5006`, Apache-2.0, 71 vulnerability\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -5113,15 +5122,6 @@
             "kind": "ticked",
             "sha": "48afb309173dcf17598df48757f564eba82b2220",
             "text": "SEC-ART-POST-f \u2014 Recompile the orchestrator lean registry + stack_priors from the master registr\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "48afb309173dcf17598df48757f564eba82b2220",
-            "text": "SEC-EXEC-POST-e3 \u2014 Step 3: exec_containment ON. [inference] Same one-line override, apply at the\u2026",
             "window_48h": false
           }
         ],
@@ -5203,7 +5203,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2026-12-29",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
       "open": 3,
       "priority": 0.7143,
