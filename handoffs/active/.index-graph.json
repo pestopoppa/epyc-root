@@ -194,20 +194,20 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-30T09:03:23Z",
-  "head_sha": "05b93e4e99c85de21f3f4d91e0f6a6713d298526",
+  "generated_at": "2026-12-30T09:06:16Z",
+  "head_sha": "edc06238523948fea38dc0834c52e94568457fe5",
   "inflow_summary": {
-    "churn_48h": 167,
-    "churn_7d": 599,
+    "churn_48h": 168,
+    "churn_7d": 600,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 25,
+      "removed_declined": 26,
       "ticked": 142,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 112,
+      "removed_declined": 113,
       "ticked": 487,
       "transferred_folded": 0
     },
@@ -662,21 +662,21 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 192,
-      "closed_in_file": 53,
-      "dispatchable": 11,
+      "closed": 194,
+      "closed_in_file": 55,
+      "dispatchable": 9,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 2,
-        "operator_gated": 7
+        "operator_gated": 6
       },
       "guarded": 0,
       "handoff": "memory-program.md",
@@ -703,7 +703,7 @@
         "intake_48h": 4,
         "intake_7d": 13,
         "open_followup_backed": 7,
-        "open_intake_backed": 5,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -852,7 +852,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 12,
+      "open": 10,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -2494,18 +2494,18 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 189,
-      "closed_in_file": 68,
-      "dispatchable": 8,
+      "closed": 190,
+      "closed_in_file": 69,
+      "dispatchable": 7,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 2,
         "operator_gated": 1
@@ -2535,7 +2535,7 @@
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 3,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -2703,7 +2703,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 10,
+      "open": 9,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -2939,23 +2939,23 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 235,
-      "closed_in_file": 82,
-      "dispatchable": 5,
+      "closed": 237,
+      "closed_in_file": 84,
+      "dispatchable": 3,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 1,
-        "operator_gated": 2
+        "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "autokernel-akx-program.md",
@@ -2982,7 +2982,7 @@
         "intake_48h": 4,
         "intake_7d": 12,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -3125,7 +3125,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 5,
+      "open": 3,
       "priority": 0.1786,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture hal",
@@ -3895,18 +3895,18 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 394,
-      "closed_in_file": 80,
-      "dispatchable": 25,
+      "closed": 395,
+      "closed_in_file": 81,
+      "dispatchable": 24,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 3,
         "operator_gated": 15
@@ -3936,7 +3936,7 @@
         "intake_48h": 4,
         "intake_7d": 11,
         "open_followup_backed": 17,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -4104,7 +4104,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 25,
+      "open": 24,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -4720,7 +4720,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 0,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -4739,17 +4739,17 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 14,
+        "churn_48h": 1,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 14,
           "transferred_folded": 0
         },
@@ -4762,6 +4762,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "GOV-OPERATOR-RULINGS-LEDGER-AND-FALSIFIER-LINT-1",
+            "kind": "removed_declined",
+            "sha": "edc06238523948fea38dc0834c52e94568457fe5",
+            "text": "[non-inference] Governance & intake-tooling hardening in `epyc-root`: (a) create a Git-backed ve\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-26",
             "dest": null,
@@ -4823,15 +4832,6 @@
             "kind": "ticked",
             "sha": "bbe1427d546dc6ccf5d9c713ecbddfcee9a00890",
             "text": "[non-inference] D10: AutoKernel remaining structure (controller, evaluator, execution, schemas, \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "LOOP-11",
-            "kind": "ticked",
-            "sha": "78288fe38f6ec5ab7c759597a79b372e892d6957",
-            "text": "[operator-decision] keeper must run the arm checks BEFORE starting the launcher: `rowflow.py` `a\u2026",
             "window_48h": false
           }
         ],
@@ -4907,7 +4907,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-26",
+      "last_advanced": "2026-12-30",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
       "open": 7,
       "priority": 0.8929,
@@ -5222,18 +5222,18 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 1,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 591,
-      "closed_in_file": 141,
-      "dispatchable": 9,
+      "closed": 592,
+      "closed_in_file": 142,
+      "dispatchable": 8,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 3,
         "inference_gated": 2,
         "operator_gated": 2
@@ -5263,7 +5263,7 @@
         "intake_48h": 7,
         "intake_7d": 11,
         "open_followup_backed": 2,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -5437,7 +5437,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 9,
+      "open": 8,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
@@ -5456,18 +5456,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 424,
-      "closed_in_file": 144,
-      "dispatchable": 44,
+      "closed": 426,
+      "closed_in_file": 146,
+      "dispatchable": 42,
       "domain": "user-facing-harness",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 21,
         "operator_gated": 16
@@ -5497,7 +5497,7 @@
         "intake_48h": 2,
         "intake_7d": 15,
         "open_followup_backed": 33,
-        "open_intake_backed": 12,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-30",
@@ -5681,7 +5681,7 @@
       },
       "last_advanced": "2026-12-30",
       "next_action": "Android CUA 3/3 closed; UFH-DET-TOOLS-8070-CUTOVER-1 closed 2026-12-30; CODEMODE-AB-V2 r2; CM-COMPACT Step 2",
-      "open": 45,
+      "open": 43,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
