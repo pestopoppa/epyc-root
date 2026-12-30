@@ -194,29 +194,29 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-30T09:49:58Z",
-  "head_sha": "fb79d1b04a68bf5ec3cf8bd3efb6d110384d73bc",
+  "generated_at": "2026-12-30T10:09:44Z",
+  "head_sha": "832a5db214a52a2e472f2c3668d3eb7b39eb942e",
   "inflow_summary": {
-    "churn_48h": 180,
-    "churn_7d": 612,
+    "churn_48h": 178,
+    "churn_7d": 613,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 153,
+      "ticked": 151,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 114,
-      "ticked": 498,
+      "ticked": 499,
       "transferred_folded": 0
     },
-    "closed_48h": 153,
-    "closed_7d": 498,
+    "closed_48h": 151,
+    "closed_7d": 499,
     "followup_48h": 19,
     "followup_7d": 109,
     "intake_48h": 67,
-    "intake_7d": 201,
+    "intake_7d": 184,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -505,7 +505,7 @@
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_7d": 0,
         "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -629,17 +629,7 @@
             "window_48h": false
           }
         ],
-        "recent_intakes": [
-          {
-            "date": "2026-12-23",
-            "id": "EVAL-TRANSPORT-MUTANT-GATES-1",
-            "intakes": [],
-            "title": "[non-inference] Extend EVAL-OSW2-AUTOBENCH-MUTANT-GATES-1 with compositional HTTP/SSE transport \u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-12-28",
       "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-DTAP-2-CRM-PAIR (TU-MH-1 & TU-LED-1 closed)",
@@ -667,16 +657,16 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 194,
-      "closed_in_file": 55,
-      "dispatchable": 9,
+      "closed": 195,
+      "closed_in_file": 56,
+      "dispatchable": 8,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 2,
-        "operator_gated": 6
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "memory-program.md",
@@ -701,9 +691,9 @@
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
-        "intake_7d": 13,
+        "intake_7d": 11,
         "open_followup_backed": 7,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-30",
@@ -852,7 +842,7 @@
       },
       "last_advanced": "2026-12-30",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 10,
+      "open": 9,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -910,7 +900,7 @@
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
-        "intake_7d": 4,
+        "intake_7d": 3,
         "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -1033,17 +1023,6 @@
             "title": "[non-inference] Add an item-level 2PL IRT latent capability index with non-monotone and leave-on\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "id": "EVAL-FROZEN-MANIFEST-CONTAMINATION-AUDIT-1",
-            "intakes": [
-              "intake-4468"
-            ],
-            "title": "[non-inference] Add a contamination-audit extension for frozen benchmark manifests recording sco\u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
             "window_48h": false
           }
         ]
@@ -1627,7 +1606,7 @@
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 1,
-        "intake_7d": 6,
+        "intake_7d": 5,
         "open_followup_backed": 10,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -1851,12 +1830,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 5,
         "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1865,12 +1844,12 @@
           "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 5,
         "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 4,
-        "intake_7d": 13,
+        "intake_7d": 12,
         "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -1926,7 +1905,7 @@
             "kind": "ticked",
             "sha": "c9ae1c7dd004cf8ef3b8b068e4f5fb9914f9ec41",
             "text": "[inference] On the experimental v14.1 HIP branch (never mutating sealed v14), port ESPA/LUMI att\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -1935,7 +1914,7 @@
             "kind": "ticked",
             "sha": "189d54672a9e5cd8305b34a95144518fe63f6273",
             "text": "[inference] Clean-room implementation ONLY (ZERO `alesha-pro/llm.asm` code/kernel reuse; `MITNC-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-27",
@@ -2533,7 +2512,7 @@
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
-        "intake_7d": 8,
+        "intake_7d": 7,
         "open_followup_backed": 3,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -2961,22 +2940,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 18,
+        "churn_48h": 11,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 11,
+        "closed_48h": 4,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2984,6 +2963,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "AKX-ASSAY-HIP-REPLAY-AND-TAX-OBJECTIVE-1",
+            "kind": "ticked",
+            "sha": "490be8665e6be7732a445a369757226a5efbd5b6",
+            "text": "[inference] Extend retained `G2/G3` & `gap_budget` harness (`intake-5055`) on an experimental br\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-30",
             "dest": null,
@@ -3045,15 +3033,6 @@
             "kind": "removed_declined",
             "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
             "text": "AKX-ALL-9 (C2): cpu_fa_schedule route (bit-exact). [inference] Branch feat/ak-cpu-fa-route. \u00b7 do\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
-            "text": "AKX-ALL-13: runtime arms at depth. [inference] Admit -ub, -ctk/-ctv and the FA knobs as runtime-\u2026",
             "window_48h": true
           }
         ],
@@ -3410,26 +3389,26 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 44,
-      "dispatchable": 8,
+      "closed": 45,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 7
+        "operator_gated": 6
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3438,14 +3417,14 @@
           "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 7,
         "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 10,
-        "intake_7d": 31,
+        "intake_7d": 29,
         "open_followup_backed": 2,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-30",
@@ -3517,7 +3496,7 @@
             "kind": "ticked",
             "sha": "f3eaf26f5339671096702e8d0888dab45364ad26",
             "text": "[inference] Budget-capped **`<=1 G4-h` (`<=15 CU`)** Colab pilot (approved per Dec 8 decision; `\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3602,7 +3581,7 @@
       },
       "last_advanced": "2026-12-30",
       "next_action": "All unblocked Dec-29 Colab tasks closed (43/45); 2 open items held (PHOTON-KV 27B, DS41F-1214 DFlash2) pending operator un-hold",
-      "open": 8,
+      "open": 7,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -3773,7 +3752,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 4,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -3862,15 +3841,6 @@
             "ts": "2026-12-27T18:20:51+00:00",
             "via": "feat(intake): land InnoLoop peer-review Stage 4 (intake-",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "id": "REV-T3CODE-EVIDENCE-BOUNDARY-1",
-            "intakes": [],
-            "title": "[non-inference] Specify and test the trial evidence boundary for t3code-driven sessions: export \u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
           }
         ]
       },
@@ -3934,7 +3904,7 @@
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 4,
-        "intake_7d": 11,
+        "intake_7d": 10,
         "open_followup_backed": 17,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -4363,7 +4333,7 @@
         "followup_48h": 7,
         "followup_7d": 13,
         "intake_48h": 11,
-        "intake_7d": 18,
+        "intake_7d": 17,
         "open_followup_backed": 17,
         "open_intake_backed": 9,
         "recent_churns": [
@@ -4758,7 +4728,7 @@
         "followup_48h": 1,
         "followup_7d": 3,
         "intake_48h": 1,
-        "intake_7d": 4,
+        "intake_7d": 2,
         "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -4885,24 +4855,6 @@
             "title": "[non-inference] Shard `research/intake_index.yaml` (now `55.32 MB`, crossing GitHub `GH001` 50 M\u2026",
             "ts": "2026-12-26T15:38:24+00:00",
             "via": "chore(hygiene): file INTAKE-INDEX-SHARD-1 + brief to sha",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "id": "GOV-MITNC-THIRD-PARTY-NOTICES-1",
-            "intakes": [],
-            "title": "[non-inference] Author per-repo THIRD_PARTY_NOTICES.md across epyc-root, epyc-orchestrator, and \u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "id": "HYG-SSE-COMPOSITIONAL-TCP-BYTE-BUDGET-1",
-            "intakes": [],
-            "title": "[non-inference] Add a model-free real-TCP early-refusal (413 drain-before-close) and passthrough\u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
             "window_48h": false
           }
         ]
@@ -5046,7 +4998,7 @@
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 1,
-        "intake_7d": 4,
+        "intake_7d": 3,
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -5188,15 +5140,6 @@
             "title": "[non-inference] Implement Layers 1-2 of the 4-layer open-weight backdoor defense across `epyc-ro\u2026",
             "ts": "2026-12-26T15:33:40+00:00",
             "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-23",
-            "id": "GOV-MITNC-FIRSTPARTY-RELICENSE-1",
-            "intakes": [],
-            "title": "[non-inference] Replace root LICENSE with verbatim MITNC-1.0 text (SPDX LicenseRef-MITNC-1.0, pr\u2026",
-            "ts": "2026-12-23T10:01:31+00:00",
-            "via": "research(intake): Stage 4 Dec 23 (intake-4458..4498 + 4 ",
             "window_48h": false
           }
         ]
@@ -5495,7 +5438,7 @@
         "followup_48h": 5,
         "followup_7d": 11,
         "intake_48h": 2,
-        "intake_7d": 15,
+        "intake_7d": 13,
         "open_followup_backed": 33,
         "open_intake_backed": 10,
         "recent_churns": [
