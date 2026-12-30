@@ -465,12 +465,12 @@
       "closed_in_file": 81,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -479,7 +479,7 @@
           "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -531,7 +531,7 @@
             "kind": "ticked",
             "sha": "8bfc3a4e7a9965dea99c5f92aadd27b81f948851",
             "text": "AP-56 \u2014 Determinism certification before N=1 promotion. [inference] llama-server fixed seed and \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -671,12 +671,12 @@
       "closed_in_file": 22,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 1,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -685,7 +685,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 1,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 7,
@@ -710,7 +710,7 @@
             "kind": "ticked",
             "sha": "8741beae8251ebdde49c79fd485bfd80ddecbddb",
             "text": "MF-RR-1 \u2014 Reasoning-runaway repair. [inference] When a turn hits the token cap with no code/tool\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -719,7 +719,7 @@
             "kind": "ticked",
             "sha": "d783059587495c9ad537daaabd784fe50488458e",
             "text": "MF-VBS-2 \u2014 Verify-before-FINAL gate. [inference] Add an explicit \"run the acceptance check with \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -728,7 +728,7 @@
             "kind": "ticked",
             "sha": "32bbc665444bc0ce656b51c5b90a59e750f83586",
             "text": "CJ-6a. Acquire the corpus [inference] \u2014 allenai/IFBench, Apache-2.0 code, ODC-BY data. 300 promp\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -953,22 +953,22 @@
       "closed": 46,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 29,
+        "churn_48h": 6,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 27,
+          "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 27,
+        "closed_48h": 6,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 10,
@@ -976,6 +976,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "COLAB-MEMSP-QWEN3-4B-REPLICATE-1",
+            "kind": "ticked",
+            "sha": "b41b6be0ddb67c81ab82396394a3eaff467343e8",
+            "text": "[inference] Replicate the Apache-2.0 `Memory Self-Play` (`intake-5113`/`5114`) `Qwen3-4B` refere\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-30",
             "dest": null,
@@ -1037,15 +1046,6 @@
             "kind": "ticked",
             "sha": "08a24f6ea06530075587011182efa3ae2ef0c671",
             "text": "[inference] Capped `5-15 G4-h` Colab Qwen4-35B-A3B `DSpruce` shortlist-restricted serial correct\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "COLAB-LASTKV-CPT-AND-GGUF-PILOT-1",
-            "kind": "ticked",
-            "sha": "d9e7b85e0856e0b3ffbbfc0bcc58a61695112cba",
-            "text": "[inference] Budget-capped **`~2\u20134 G4-h` (`<=50 CU`)** Colab pilot (approved per Dec 8 decision; \u2026",
             "window_48h": false
           }
         ],
@@ -1148,12 +1148,12 @@
       "closed_in_file": 36,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1162,7 +1162,7 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 4,
@@ -1205,7 +1205,7 @@
             "kind": "ticked",
             "sha": "9e9564f70abfbdc44cc689d1e1be159dbb723aea",
             "text": "DCP-12 \u2014 DCP-6 power prerequisite. [inference] Before any DCP-6 rerun: \u22652 identical-arm reruns o\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -1571,12 +1571,12 @@
       "closed_in_file": 136,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1585,7 +1585,7 @@
           "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1610,7 +1610,7 @@
             "kind": "ticked",
             "sha": "30e8024b00598257dd484985f2feba7d34de874b",
             "text": "[inference] DS41-T3 \u2014 **Reference parity**: logits/top-k tokens vs the official `inference/` ref\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -1923,12 +1923,12 @@
       "closed_in_file": 69,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 1,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1937,7 +1937,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 1,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -1962,7 +1962,7 @@
             "kind": "ticked",
             "sha": "1383b247adc8e94b4fee35f075e49d2fa71f1cad",
             "text": "[inference] **2c. Eval-tower pool registration decision package (OPERATOR).** Once LCB-hard/BCB-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -1971,7 +1971,7 @@
             "kind": "ticked",
             "sha": "61a9a99fd8ff2eb100dd5b960983a0f40962ea02",
             "text": "RCP-W1 \u2014 Reference-lineup relaunch + preflight [inference]: orchestrator_stack.py relaunch under\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -1980,7 +1980,7 @@
             "kind": "ticked",
             "sha": "f7bf4eb985553f1fecb7b23527ac49441869aed8",
             "text": "RCP-W2 \u2014 RD-12 paired shadow replay [inference] (feeds LB-1 + TM-8 + first review_ledger rows): \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -2088,12 +2088,12 @@
       "closed_in_file": 146,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
+        "churn_48h": 8,
         "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2102,7 +2102,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
+        "closed_48h": 8,
         "closed_7d": 39,
         "followup_48h": 4,
         "followup_7d": 11,
@@ -2838,12 +2838,12 @@
       "closed_in_file": 54,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2852,9 +2852,9 @@
           "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 19,
-        "followup_48h": 3,
+        "followup_48h": 1,
         "followup_7d": 4,
         "intake_48h": 1,
         "intake_7d": 5,
@@ -2913,7 +2913,7 @@
             "kind": "ticked",
             "sha": "309855d1108834f33520a83b992f0dfa55517403",
             "text": "[inference] Replay the released GateSight scorer for Qwen3.8-27B against the deployed Expected-A\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -2951,7 +2951,7 @@
             "title": "[inference] (Promoted 2026-12-28 from `M10` after `KVC-GDN-SCORER-REPLAY-1` `60/60 @ keep=0.5` `\u2026",
             "ts": "2026-12-28T18:38:44+00:00",
             "via": "handoffs(long-context): close KVC-GDN-SCORER-REPLAY-1 (6",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -2960,7 +2960,7 @@
             "title": "[colab-training] (Promoted 2026-12-28 from `M10` after `KVC-GDN-SCORER-REPLAY-1` `60/60 @ keep=0\u2026",
             "ts": "2026-12-28T18:38:44+00:00",
             "via": "handoffs(long-context): close KVC-GDN-SCORER-REPLAY-1 (6",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-24",
@@ -3057,12 +3057,12 @@
       "closed_in_file": 56,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3071,7 +3071,7 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -3150,7 +3150,7 @@
             "kind": "ticked",
             "sha": "e0a1f89ecd3c70e188114cd32d7c84024c4a23d3",
             "text": "CFI-1 \u2014 quality A/B of ORCHESTRATOR_CACHE_FRIENDLY_INJECTION on vs off (SkillBank skill_context \u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3248,12 +3248,12 @@
       "closed_in_file": 68,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3262,7 +3262,7 @@
           "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 25,
         "followup_48h": 1,
         "followup_7d": 8,
@@ -3305,7 +3305,7 @@
             "kind": "ticked",
             "sha": "7a90094888a1f94c625023e5df3d21d585c40280",
             "text": "GC-6 \u2014 Evaluate the two-axis reviewer split [inference] (model-agnostic; carries over to the 202\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -3842,12 +3842,12 @@
       "closed_in_file": 28,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 1,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3856,7 +3856,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 1,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3881,7 +3881,7 @@
             "kind": "ticked",
             "sha": "2ca69c14451a77b0739c57417e2c5c5e620b8a22",
             "text": "LB-4 \u2014 Paired throughput A/B per policy [inference] under P-AB-1 + P-SPEED-OBJ (task-rate axis, \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -3890,7 +3890,7 @@
             "kind": "ticked",
             "sha": "2ca69c14451a77b0739c57417e2c5c5e620b8a22",
             "text": "LB-7 \u2014 M3 baseline floor measurement [inference]: full plane (shadow\u2192enforce candidate config) v\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -3899,7 +3899,7 @@
             "kind": "ticked",
             "sha": "e647e51beef1cd0d97e6cf100fe310863ded678b",
             "text": "RM-6 \u2014 RA-8 field-order A/B [inference] (evidence-first vs verdict-first GBNF) on the leading ar\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -3908,7 +3908,7 @@
             "kind": "ticked",
             "sha": "e647e51beef1cd0d97e6cf100fe310863ded678b",
             "text": "RM-7 \u2014 With-vs-without verifier-request access [inference] ablation on the winning pair (isolate\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -3917,7 +3917,7 @@
             "kind": "ticked",
             "sha": "7c8760bb4ad04baea89fbf777b8c763b035f4403",
             "text": "RM-4 \u2014 Confirmation-tier protocol [inference]: fully paired (same tasks/prompts/grammar/stop/ver\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -3926,7 +3926,7 @@
             "kind": "ticked",
             "sha": "0ea5ed332eb88856785ce510e04fa5d550ee74c5",
             "text": "RC-8 \u2014 Baseline run [inference]: current self-review (architect alias) in shadow on corpus v1 \u2014 \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-27",
@@ -4410,12 +4410,12 @@
       "closed_in_file": 69,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 42,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4424,7 +4424,7 @@
           "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -4458,7 +4458,7 @@
             "kind": "ticked",
             "sha": "1b72753d1d9bd8f2da322dcff10b1caa8a17f432",
             "text": "CS-40 \u2014 test speculative orchestration (SHANKS-like). [inference] Launch the orchestrator call f\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
