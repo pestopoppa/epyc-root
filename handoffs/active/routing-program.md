@@ -962,3 +962,7 @@ stays at all; this task only makes it cheaper while it does.
 - **M3 (monitor, no box):** Retain as durable monitor prose under routing-program.md. *Trigger: multi-branch materialized workflows (>= 4 concurrent DAG nodes/request) exceed 10% of live traffic AND P3/P4 per-call utility leaves > 5% makespan gap vs oracle.* (Closed as monitor M3.. Ref: `research/deep-dives/intake-20261229-arch-review/stage3-plan.md`.)
 - **K1 (knowledge-only, no box):** Record cross-check pointers only; zero duplicate KB IDs created. *Knowledge-only cross-reference.* (Closed as knowledge-only K1.. Ref: `research/deep-dives/intake-20261229-arch-review/stage3-plan.md`.)
 - **K2 (knowledge-only, no box):** Log provenance transparently without inserting unanchored entries into intake_index. *Knowledge-only custody receipt.* (Closed as knowledge-only K2.. Ref: `research/deep-dives/intake-20261229-arch-review/stage3-plan.md`.)
+
+### Research intake 2026-12-30 (`intake-20261230-dec30`)
+
+- **M3 (monitor, no box):** Hold UFH-TINYASR-ANDROID-STREAM-1 behind T12 WER/RTF gate, UFH-DUPLEX-OMNI-FRONTEND-AB-1 & VL-MINICPMV47 behind T13 MI210 smoke, MEM-REFLECT-DECISION-ARBITER-SHADOW-1 behind T14/T15, and pplx-decider-flash offline routing arm behind gated HF approval. *Monitor-only; activates automatically on parent packet GO receipt.* (Durable monitor M3.. Ref: `research/deep-dives/intake-20261230-dec30/stage3-plan.md`.)

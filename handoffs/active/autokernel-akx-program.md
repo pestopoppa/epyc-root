@@ -655,3 +655,14 @@
       · done when: known-good and poisoned replay/alias fixtures separate cleanly on MI210 `gfx90a` and `gap_budget` emits integration-tax-weighted reachable gain on frozen shapes with sealed `v14.2.3` untouched.
       · gate: none        · inputs: `research/deep-dives/intake-20261229-arch-review/w0_assay_arc.md`
       · tier: opus
+
+### Research intake 2026-12-30 (`intake-20261230-dec30`)
+
+- [ ] **AKX-ASSAY-LINEAGE-EXPOSURE-AND-PROOF-CUSTODY-1** [non-inference] Extend Assay/AutoKernel receipt & fixture contracts in `epyc-inference-research` (non-overlapping with `AKX-ASSAY-HIP-REPLAY-AND-TAX-OBJECTIVE-1`): bind build-freeze time, dev-pool exposure history, exact requested-item/scorer/binary lineage, target-clustered failure-inclusive success share (`intake-5088`/`5092`), separate `first_attempt` vs `eventual_pass` columns (`intake-5145`), Noether proof-custody semantic trust ledger (`intake-5086`), and frozen tail-sensitivity (`opt-028` 5x2050-style) + prime-dimension + causal-mask/rotary-index boundary fixtures (`intake-5083`/`5084`/`5116`/`5146`, strictly clean-room authored) — done when: schema + fixture + proof-custody unit tests pass (`pytest` + `ruff`, `0.00 CU` Colab) [owner: S1+S3]
+      · done when: schema + fixture + proof-custody unit tests pass (`pytest` + `ruff`, `0.00 CU` Colab) [owner: S1+S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_c2a_bench.md` `research/deep-dives/intake-20261230-dec30/w0_nano_noether.md` `research/deep-dives/intake-20261230-dec30/w0_colabfold_a.md` `research/deep-dives/intake-20261230-dec30/w0_selfforge_autoclimb.md` `research/deep-dives/intake-20261230-dec30/w1_selfforge_tinker.md`
+      · tier: sonnet
+- [ ] **AKX-RESIDENT-ABA-AND-FORUM-LIFECYCLE-1** [non-inference] Add ordered A-B-A cold/resident/batch replay contract (typed device baselines, seed precedence, failed-middle-job isolation, shape-change recapture; `intake-5091`, clean-room authored) plus typed `proposed/claimed/measured/retracted` campaign forum lifecycle events with authenticated producer identity and non-mutating ambiguous-send replay reconciliation (`intake-5089`) into AutoKernel/Assay harnesses — done when: targeted pytest + ruff pass with synthetic failed-middle-job and ambiguous-send replay fixtures green [owner: S1+S3]
+      · done when: targeted pytest + ruff pass with synthetic failed-middle-job and ambiguous-send replay fixtures green [owner: S1+S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_colabfold_a.md` `research/deep-dives/intake-20261230-dec30/w0_colabfold_b.md`
+      · tier: sonnet

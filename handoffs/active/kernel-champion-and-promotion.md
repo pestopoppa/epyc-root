@@ -635,3 +635,11 @@
       · done when: adversarial poisoned fixtures (early timer, cached answer, perturbed token, stale dependency fingerprint) fail deterministically while genuine controls pass under targeted pytest + ruff on CPU.
       · gate: none        · inputs: `research/deep-dives/intake-20261229-arch-review/w0_assay_arc.md`
       · tier: sonnet
+
+### Research intake 2026-12-30 (`intake-20261230-dec30`)
+
+- [ ] **KRN-HIP-MMQFEW-AND-SMALLK-CDNA2-1** [inference] Cherry-pick upstream MIT `llama.cpp` `#33411` (`333ab2e` CDNA `mmq-few` + `mma.cuh` `tile_blocks` replacing hardcoded 64 lanes with `ggml_cuda_get_physical_warp_size()`) and `#36163`/`#34982` (`cf8334d` single-iteration runtime-K `small_k` + env-gated `Q4_K`/`Q5_K`/`Q6_K`/`IQ4_NL`/`MXFP4` dense `bs=1` extension, preserving tuned CDNA2 `mmq-q8-skinny` and `akm-cdna2-q8-b1-eight-warp-four-row` paths) onto an experimental `v14.2.3` branch (`intake-5074`/`5075`/`5135`), and ABBA-benchmark `ne11 in [1,16]` on MI210 `gfx90a` with KLD gate (`<=0.001`) — done when: paired ABBA throughput + KLD receipt and per-type exclusion list are filed in `epyc-inference-research` with GO/DROP verdict (sealed production kernel store untouched) [owner: S1]
+      · done when: paired ABBA throughput + KLD receipt and per-type exclusion list are filed in `epyc-inference-research` with GO/DROP verdict (sealed production kernel store untouched) [owner: S1]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_llamacpp_cdna_mmvq.md` `research/deep-dives/intake-20261230-dec30/w1_sglang_dflash_cdna.md`
+      · tier: opus
+- **M2 (monitor, no box):** Track exact quantitative triggers for KRN-LES-RESIDENT-FIRST-HYBRID-MOE-1, TUNDRA-KVARN-WAVE64-1, NANO392 microprobes, C2A 2-MI210 overlap, Tundra cvec/watchdog reviews, and COLAB-B-COMPILE-CACHE-1. *Monitor-only; zero active kernel work until parent P1/P3/P7 gates return GO.* (Durable monitor M2.. Ref: `research/deep-dives/intake-20261230-dec30/stage3-plan.md`.)

@@ -398,3 +398,8 @@ completed governance history through 2026-06-19 is compacted under
       · gate: none        · inputs: `research/deep-dives/intake-20261229-dec29/k0_cyber_mitnc_security.md` `research/deep-dives/intake-20261229-dec29/k1_torchspec_dsh_skills.md`
       · tier: sonnet
 - **K2 (knowledge-only, no box):** Knowledge-only custody receipt keeping our anchored corpus 100% clean (90 entries) while capturing Blood's explicit-service/deterministic-replay testing pattern in P6. *Knowledge-only; no active checkbox.* (Closed as knowledge-only K2.. Ref: `research/deep-dives/intake-20261229-dec29/stage3-plan.md`.)
+
+### Research intake 2026-12-30 (`intake-20261230-dec30`)
+
+- **K1 (knowledge-only, no box):** Record re-encounter pointers in Stage-4 progress/digest logs without minting duplicate intake IDs (delta releases like nanoattention v0.3.92 -> intake-5085 and ColabFold sub-repos -> intake-5088..5092 received fresh version-bound IDs). *Knowledge-only; no active checkbox.* (Closed as knowledge-only K1.. Ref: `research/deep-dives/intake-20261230-dec30/stage3-plan.md`.)
+- **K2 (knowledge-only, no box):** Archive custody manifest alongside Stage-4 dive bundle and fix html_sidecar false positive in T17 so future static GitHub Pages sites close FULL cleanly. *Knowledge-only; no active checkbox.* (Closed as knowledge-only K2.. Ref: `research/deep-dives/intake-20261230-dec30/stage3-plan.md`.)

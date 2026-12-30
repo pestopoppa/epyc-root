@@ -1142,3 +1142,14 @@ Bridges the landed Linux/desktop CUA stack (`src/cua/linux_sandbox_harness.py`, 
       · done when: Gradle unit tests + signed APK build + Python duplex/guard replay tests prove spoken barge-in halts pending gestures with zero post-cancel side effects, reactive guards catch stuck/dialog transitions cleanly, `ruff` is clean, and `check_runtime_wiring.py` PASS.
       · gate: UFH-ANDROID-CUA-EXEC-1        · inputs: `handoffs/active/harness-program.md`
       · tier: sonnet
+
+### Research intake 2026-12-30 (`intake-20261230-dec30`)
+
+- [ ] **ORCH-OBS2ACT-HANDOFF-AND-SKILL-PROMOTE-GATE-1** [non-inference] Port `Obs2Act` (`intake-5106`) patterns into `epyc-orchestrator`: (a) add typed per-subtask handoff records (`goal`, `key_observations`, `decision`, `actions`, `verification_outcome`) in `workspace_state` / `src/routing/delegation_handoff_fidelity.py` passed downstream in place of raw transcripts for delegation and CUA duplex episodes; (b) enforce a replace-only-if-validated promotion gate in `orchestration/repl_memory/skill_evolution.py` requiring clean sandbox execution plus triggering-failure fix or lower turns/tokens at non-inferior success (else retain parent revision) — done when: targeted pytest + ruff pass and token-cut replay fixture passes [owner: S3]
+      · done when: targeted pytest + ruff pass and token-cut replay fixture passes [owner: S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_memory_schemas_obs2act.md`
+      · tier: sonnet
+- [ ] **UFH-SANDBOX-STATEFUL-FORK-AND-MN-IMAGES-1** [non-inference] Build clean-room stateful sandbox primitives in `epyc-orchestrator` (`src/cua/linux_sandbox_harness.py`, `src/repl_environment/exec_sandbox.py`; `intake-5128` External Content Quarantine): (a) attach deterministic filesystem/process checkpoint-restore-fork feeding open `DM-REPLAY-GAP-BRANCHING-EVAL-1` (reusing `BranchCaptureRecord` and CUA generation checks); (b) extend CUA workspace manifests with independently pinned task-environment and agent-harness image layers (`M+N` composition) plus read-only dataset mounts — done when: targeted pytest + ruff and fork-divergence isolation unit tests pass [owner: S3]
+      · done when: targeted pytest + ruff and fork-divergence isolation unit tests pass [owner: S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_rsigalaxy_inlines.md`
+      · tier: sonnet

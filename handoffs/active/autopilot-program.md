@@ -925,3 +925,10 @@ Historical notes for AP-55-ARM:
       · gate: none        · inputs: `research/deep-dives/intake-20261229-arch-review/w0_boute_cascade.md` `research/deep-dives/intake-20261229-arch-review/w0_cognify.md`
       · tier: sonnet
 - **M4 (monitor, no box):** Retain as durable monitor prose under autopilot-program.md. *Trigger: AutoPilot adopts explicit nested structural -> numeric -> prompt joint rounds across >= 3 simultaneous species.* (Closed as monitor M4.. Ref: `research/deep-dives/intake-20261229-arch-review/stage3-plan.md`.)
+
+### Research intake 2026-12-30 (`intake-20261230-dec30`)
+
+- [ ] **AP-AUTOCLIMB-GEPA-RUBRIC-AND-RSI-TRANSFER-1** [non-inference] Offline AutoPilot/GEPA & RSI-Galaxy upgrades in `epyc-orchestrator` (`scripts/autopilot/species/gepa_optimizer.py`, `eval_tower_rubric.py`, `HarnessRegistry`; zero live mutation during active E24 AutoPilot): (a) add `AutoClimb` (`intake-5117`) offline versioned contrastive rubric evolution (variance-ranked mixed-outcome buffer, bounded propose/consolidate edits with criterion anchoring, held-out cross-family + length/position/claim-without-test judge validation against frozen actor, plus Linux CUA replay hook); (b) extend `RSI-Galaxy` local evaluation (`intake-5127`) with trace-driven selected-module revisions, private scalar-only grading, and frozen second-backbone transfer cost accounting — done when: targeted pytest + ruff and offline frozen-actor rubric/transfer replay pass [owner: S3]
+      · done when: targeted pytest + ruff and offline frozen-actor rubric/transfer replay pass [owner: S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_selfforge_autoclimb.md` `research/deep-dives/intake-20261230-dec30/w0_rsigalaxy_inlines.md`
+      · tier: sonnet

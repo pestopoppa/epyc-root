@@ -295,6 +295,38 @@ Immediate Month-1 off-host Colab Ultra 20x jobs with **zero dependency on finali
       · 2-Seed Held-Out (`Qwen/Qwen3-4B-Thinking-2507`, locked 150-item GSM8K split x k=4 = 600 rollouts/arm/seed, seeds 42 & 137, `batch_items=8`, `steps=8`): base avg@4 `31.67%` (pass@4 `46.67%`, mean len `719.7` tok, trunc `71.5%`); GRPO pooled avg@4 `41.67%` (`42.83%`/`40.50%`, pass@4 `54.33%`, len `696.0`, trunc `61.4%`); SDPO (`lam=1.0`) pooled avg@4 `39.92%` (`42.50%`/`37.33%`, pass@4 `51.33%`, len `679.6`, trunc `62.6%`); TILDA (`lam*=0.5`) pooled avg@4 `37.58%` (`38.33%`/`36.83%`, pass@4 `52.33%`, len `701.6`, trunc `66.0%`).
       · Paired Bootstrap Gate (2,000 resamples): TILDA vs SDPO avg@4 `-2.33 pp` (95% CI `[-5.00, +0.25]` pp; Seed 42 `-4.17 pp`, Seed 137 `-0.50 pp`) — FAILS `>=+3 pp` & CI_lo `>0` (pass@4 `+1.00 pp` [`-3.00`, `+5.33`]); TILDA vs GRPO avg@4 `-4.08 pp` (95% CI `[-6.92, -1.42]` pp). Both GRPO and SDPO outperform TILDA on both seeds; SDPO achieves stronger chain compression. Archive: `/mnt/raid0/llm/artifacts/tilda_4b_self_distill/`.
 
+
+### Research intake 2026-12-30 (`intake-20261230-dec30`) — Operator-Approved Unblocked Colab Work (`P14`, `P16`)
+
+- [ ] **S4-RL-STABILITY-TAM-PASSK64-AND-TAIL-GATES-1** [non-inference] Zero-CU Colab S4 trainer & promotion-gate hardening in `epyc-inference-research` BEFORE any future RL/ES run: (a) add selectable `delete`/`cap-all`/`M`/`TAM` sign-aware importance-ratio capping (`v=log pi_old + H_old`, cap `min(rho, 2)` when `A*v < 0`) + per-step deletion ledger (`intake-5120`), `k1`/`k3` sampler-learner KL (`beta=0.01`) + token/checkpoint/sequence provenance hash (`intake-5119`/`5147`), and reference-mixed proper-scoring log-score reward with dated cutoff split (`intake-5118`) to the GRPO trainer; (b) add large-k `pass@{1,4,16,64}` RLVR coverage-boundary gate (`intake-5126`) + closed-book PopQA/EntityQuestions 5-bin tail audit (`pass@16` + sharpening index `beta`, `intake-5120`); (c) amend held CDOPD ES v3 spec with 3-point sigma screen `{0.3x, 1x, 3x}` + variance freeze guard and add CPU norm-scaled LoRA neighborhood perturbation probe (`intake-5125`) — done when: targeted pytest + ruff and synthetic CPU audit fixtures pass (`0.00 CU` Colab) [owner: S4+S2]
+      · done when: targeted pytest + ruff and synthetic CPU audit fixtures pass (`0.00 CU` Colab) [owner: S4+S2]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_rl_forecast_stablereinf.md` `research/deep-dives/intake-20261230-dec30/w0_rl_neuroevo_rlvr.md` `research/deep-dives/intake-20261230-dec30/w1_selfforge_tinker.md`
+      · tier: sonnet
+- [ ] **COLAB-DF2-RELAYSPEC-AUF-MAPS-1** [inference] Run an unblocked `<=1 G4-h` (`~12 CU`) Colab S4 pilot reusing `colab_df2_ft1_qwen4_realign.py` with a maps-only parameter group (`5` identity-initialized per-tap linear maps `W_i` in front of frozen `fc`, everything else frozen; `RelaySpec`, `intake-5101`) trained with accept-until-fail (AUF) loss against our frozen Qwen4-35B-A3B target trajectories — done when: Colab receipt (CU spent, AUF loss curve, exported linear maps + held-out acceptance delta vs frozen DFlash2) is filed in `epyc-inference-research` [owner: S4]
+      · done when: Colab receipt (CU spent, AUF loss curve, exported linear maps + held-out acceptance delta vs frozen DFlash2) is filed in `epyc-inference-research` [owner: S4]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_spec_relayspec_bifocal.md`
+      · tier: sonnet
+- [ ] **COLAB-MEMSP-QWEN3-4B-REPLICATE-1** [inference] Replicate the Apache-2.0 `Memory Self-Play` (`intake-5113`/`5114`) `Qwen3-4B` reference run (`K=4`, `n=4`, `25` steps, `beta=0.40`) on Colab S4 GPU, then evaluate base vs MemSP checkpoint on our `973`-question locked LoCoMo split via EIR `run_locomo_deltamem` — done when: Colab training/CU receipt and paired 973-question LoCoMo accuracy/token-budget delta are filed in `epyc-inference-research` [owner: S4]
+      · done when: Colab training/CU receipt and paired 973-question LoCoMo accuracy/token-budget delta are filed in `epyc-inference-research` [owner: S4]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_memory_dreaming_selfplay.md`
+      · tier: sonnet
+- [ ] **COLAB-FLASHLIGHT-QSD-ROTATION-1** [inference] Run a Colab S4 pilot learning a `FLASHLight` (`intake-5103`) Cayley-parameterized residual rotation plus `5` per-source scales and clip ratio at the multi-layer feature projection for our DFlash2 drafter using the QSD prefix-product overlap loss against a quantized target verifier — done when: Colab CU/training receipt and held-out per-position `A_k` + mean accepted-length delta vs unrotated quantized draft are filed in `epyc-inference-research` [owner: S4]
+      · done when: Colab CU/training receipt and held-out per-position `A_k` + mean accepted-length delta vs unrotated quantized draft are filed in `epyc-inference-research` [owner: S4]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_spec_flashlight_bracekv.md`
+      · tier: sonnet
+- [ ] **COLAB-RLVR-BOUNDARY-REPLAY-QWEN3-4B-1** [inference] Re-run our closed TILDA pilot's `base`, `GRPO`, and `SDPO` checkpoints (`Qwen3-4B-Thinking-2507`, 150-item GSM8K held-out, seeds `42`/`137`) on Colab S4 at **`n=64`** rollouts per item (`intake-5126`) to measure unbiased `pass@{1,4,16,64}`, per-item accuracy histogram, and base-only vs arm-only solve fractions — done when: Colab replay receipt testing whether `k=4` gains (`GRPO 54.33%` vs base `46.67%`) invert at `k=64` is filed in `epyc-inference-research` [owner: S4]
+      · done when: Colab replay receipt testing whether `k=4` gains (`GRPO 54.33%` vs base `46.67%`) invert at `k=64` is filed in `epyc-inference-research` [owner: S4]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_rl_neuroevo_rlvr.md`
+      · tier: sonnet
+- [ ] **COLAB-ARC-FFN-ROUTING-PROBE-1** [inference] Replicate the `A4.T12` linear-probe protocol (`intake-5124`, *What Transformer FFNs Never See*) on Colab S4 against a frozen Qwen-family checkpoint (`eager` attention, `output_attentions=True` across early/mid/late layers): compute per-head routing statistics `r_i = [max, entropy, ...]` and quantify FFN routing blindspot recoverable via lightweight RA-FFN summary injection — done when: layer-by-layer linear-probe R^2/accuracy and RA-FFN signal receipt is filed in `epyc-inference-research` [owner: S4]
+      · done when: layer-by-layer linear-probe R^2/accuracy and RA-FFN signal receipt is filed in `epyc-inference-research` [owner: S4]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_ffn_blindspot.md`
+      · tier: sonnet
+- [ ] **COLAB-GEOM-DECOMP-LATENT-SFT-1** [inference] Normalize the `Newiz430/Geometric-Decomposition` (`intake-5121`/`5122`) triple-hyphen seed flag, pin repo revision `040ffd907ba6` + DeepSpeed CoT-SFT config (`GD-A6`), and run a matched Colab S4 ablation (`answer-distill` vs `principal-only` vs `orthogonal-only` vs combined `L_GD`) on frozen `Qwen3-0.6B`/`Qwen3-4B` holding base checkpoint, train-token budget, latent count (`6`), and verifier constant — done when: paired MATH/NuminaMath-CoT pass@1 + CU receipt is filed in `epyc-inference-research` [owner: S4]
+      · done when: paired MATH/NuminaMath-CoT pass@1 + CU receipt is filed in `epyc-inference-research` [owner: S4]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_geom_decomp.md`
+      · tier: sonnet
+
 ## Track: colab-deferred-and-parked
 
 Deferred jobs waiting on post-lineup-swap fresh `<think>`/tool/code traces or post-autopilot stack finalization, plus parked low-ROI candidates.
@@ -448,3 +480,8 @@ Deferred jobs waiting on post-lineup-swap fresh `<think>`/tool/code traces or po
 ### Research intake 2026-12-29 Architecture Review (`intake-20261229-arch-review`)
 
 - **M1 (monitor, no box):** Hold all 3 Colab training items (ARC-LOCAL-MULTIHEAD-COLAB-1, COLAB-INFRAMIND-EXECUTOR-OFFLINE-1, COLAB-DMLORA-V7-BRANCHED-LINEAGE-1) as durable monitor prose at 0.00 CU. *Unfreeze ONLY when (a) P2 + DM-REPLAY-GAP-BRANCHING-EVAL-1 certify branched lineage & OPE scope, (b) P10 native parity + shadow replay show ARC 4-leg heads clear >= +2 pp or >= 15% token-cost error reduction over MOBIUS-1 Flash, and (c) P4 confirms per-call adaptation beats HW-Router static-latency prior by >= +1 pp.* (Closed as trigger-gated monitor M1 (0.00 CU).. Ref: `research/deep-dives/intake-20261229-arch-review/stage3-plan.md`.)
+
+### Research intake 2026-12-30 (`intake-20261230-dec30`) — Monitors
+
+- **M1 (monitor, no box):** Promote TinyASR QAT to an active S4 checkbox only if T12 (UFH-TINYASR-PROFILES-AND-TINYASR-CPU-1) clears baseline WER/RTF and identifies a concrete domain error slice. *Blocked strictly on T12 comparator receipt + domain dataset; 0.00 CU until unblocked.* (Durable monitor M1.. Ref: `research/deep-dives/intake-20261230-dec30/stage3-plan.md`.)
+- **M4 (monitor, no box):** Keep GD-A5/A6 normalization as mandatory pre-run checklist if GD-A4 ever triggers, fold 1/8-steps ablation into next sequential LoRA pilot, and watch Tinker Cookbook for open StableReinforce math release. *Monitor-only; zero compute.* (Durable monitor M4.. Ref: `research/deep-dives/intake-20261230-dec30/stage3-plan.md`.)
