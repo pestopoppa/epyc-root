@@ -4,8 +4,8 @@ This directory is the explicit publication snapshot served by the EPYC dashboard
 hub at `/amd-ai-lab/`.
 
 - Source repository: `epyc-web`
-- Source commit: `eaf4485` (`fix(web): make timeline modal footer dynamic & modernize browser.cjs against live catalog.json`)
-- Scoreboard export source: `data/serving_scoreboard.json` (`as_of: 2026-12-27`)
+- Source commit: `b0c4c8a` (`release(v14.2.3): refresh public catalog metadata for v14.2.3 GPU (380a549f0), v14.2.2 CPU (05e7969ab), speech-v2, and MOBIUS-1 Flash v5 2-to-1`)
+- Scoreboard export source: `data/serving_scoreboard.json` (`as_of: 2026-12-30`)
 - Snapshot purpose: outward-facing project status & hardware achievement page
   showcasing verified serving speeds for both frozen production `v10` (`ffc1bac82`)
   and the unified `C25/C26` champion candidate (`e2248eb21..3e74a8ef1`) in the

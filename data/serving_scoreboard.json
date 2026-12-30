@@ -1,7 +1,7 @@
 {
   "schema": "epyc.serving_scoreboard.v1",
-  "generated_at": "2026-12-27T02:41:39+00:00",
-  "as_of": "2026-12-27",
+  "generated_at": "2026-12-30T00:08:00+00:00",
+  "as_of": "2026-12-30",
   "era": {
     "id": "E22-ddr5-5600-post-20261129",
     "label": "DDR5-5600 E22 memory-bandwidth era (post-2026-11-29)",
@@ -10,33 +10,63 @@
   },
   "tracks": {
     "production": {
-      "id": "v14",
-      "label": "Production v14",
-      "short_label": "v14",
-      "commit": "3be46ad2a",
-      "tag": "production-consolidated-v14",
-      "binary_id": "11551",
-      "frozen_on": "2026-12-27",
-      "speech_tag": "production-speech-v1",
+      "id": "v14.2.3",
+      "label": "Production v14.2.3",
+      "short_label": "v14.2.3",
+      "commit": "380a549f0",
+      "tag": "production-consolidated-v14.2.3",
+      "binary_id": "11590",
+      "frozen_on": "2026-12-29",
+      "speech_tag": "production-speech-v2",
       "speech_commits": {
         "whisper_cpp": "b30737922",
         "qwentts_cpp": "2c1b5182e"
       },
       "release_url": "https://github.com/pestopoppa/llama.cpp/tree/production-consolidated",
-      "repo_url": "https://github.com/pestopoppa/llama.cpp"
+      "repo_url": "https://github.com/pestopoppa/llama.cpp",
+      "gpu": {
+        "tag": "production-consolidated-v14.2.3",
+        "commit": "380a549f0",
+        "binary_id": "11590",
+        "frozen_on": "2026-12-29",
+        "features": "native MOBIUS decision endpoint + MI210 FlashAttn/DFlash2 + GateSight KV compaction",
+        "internal_store": "/mnt/raid0/llm/kernels/production/gpu -> gpu-20261229-380a549f0-v14.2.3/bin"
+      },
+      "cpu": {
+        "tag": "production-consolidated-v14.2.2",
+        "commit": "05e7969ab",
+        "frozen_on": "2026-12-29",
+        "features": "KVPCSPL2 + AVX-512",
+        "internal_store": "/mnt/raid0/llm/kernels/production/cpu -> cpu-20261229-05e7969ab-v14.2.2/bin"
+      },
+      "speech": {
+        "tag": "production-speech-v2",
+        "stt": "stt-20261228-0e3be1cc-speech-v2",
+        "tts": "tts-20261207-aca703283-speech-v2"
+      },
+      "serving_consolidation": "2-to-1 MOBIUS-1 Flash DM-LoRA v5 (BF16, 4K context) decision-model consolidation (0.0 non-interference); promoted Qwen3.8-27B-Uncensored Q8_0 + Qwen4-35B-A3B production lineup",
+      "internal": {
+        "ports": {
+          "mobius_2to1": 8198,
+          "retired_domain_dm": 8197,
+          "critic_coder": 8083,
+          "frontdoor": 8070
+        },
+        "live_smoke": "A1 155-189ms / A2 91-217ms; Qwen3.8-27B-Uncensored 30.4 t/s; Qwen4-35B-A3B 39.4 t/s"
+      }
     },
     "champion": {
-      "id": "v14_unified",
-      "card_title": "Promoted v14 Unified Lineage",
-      "label": "Unified v14 (3be46ad2a, b11551)",
-      "short_label": "v14 (3be46ad2a)",
-      "short_tag": "v14",
+      "id": "v14_2_3",
+      "card_title": "Promoted v14.2.3 Consolidated Lineage",
+      "label": "Consolidated v14.2.3 GPU (380a549f0, b11590) / v14.2.2 CPU (05e7969ab)",
+      "short_label": "v14.2.3 (380a549f0)",
+      "short_tag": "v14.2.3",
       "base_commit": "b50185a54",
-      "tip_commit": "3be46ad2a",
-      "wave_range": "v14 b11551 · production cutover",
-      "branch": "production-consolidated-v14",
+      "tip_commit": "380a549f0",
+      "wave_range": "v14.2.3 b11590 · Option 2 cutover",
+      "branch": "production-consolidated-v14.2.3",
       "profile": "EPYC_KERNEL_PROFILE=v14_20261226",
-      "updated_on": "2026-12-27",
+      "updated_on": "2026-12-30",
       "internal_store": "/mnt/raid0/llm/kernels/production/{cpu,gpu}"
     }
   },

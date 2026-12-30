@@ -28,13 +28,13 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 98
+      "open": 97
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 48
+      "open": 47
     }
   },
   "duplicates": {},
@@ -2115,33 +2115,42 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 423,
-      "closed_in_file": 143,
+      "closed": 424,
+      "closed_in_file": 144,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 19,
-        "churn_7d": 45,
+        "churn_48h": 20,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 39,
+          "ticked": 40,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
-        "closed_7d": 39,
+        "closed_48h": 17,
+        "closed_7d": 40,
         "followup_48h": 5,
         "followup_7d": 11,
         "intake_48h": 2,
         "intake_7d": 13,
-        "open_followup_backed": 34,
+        "open_followup_backed": 33,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "UFH-DET-TOOLS-8070-CUTOVER-1",
+            "kind": "ticked",
+            "sha": "731b80b4b011b573b4ef438bcbaa103c67bfb113",
+            "text": "[inference] Run the staged 1-min 35-item :8070 frontdoor A/B against EO@6b45f4acf hardened json_\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -2203,15 +2212,6 @@
             "kind": "ticked",
             "sha": "fc0312593616cea40f1bed76a16ffc1cb67186a6",
             "text": "WP-15.3 \u2014 capture two dispatch.v1 frontdoor windows (fit + holdout) after the next stack start, \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "fc0312593616cea40f1bed76a16ffc1cb67186a6",
-            "text": "WP-15 \u2014 Replay-score KV-length-aware instance selection on the frontdoor fleet (intake-2119#reco\u2026",
             "window_48h": true
           }
         ],
@@ -2323,8 +2323,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-29",
-      "open": 43,
+      "last_advanced": "2026-12-30",
+      "open": 42,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4011,33 +4011,42 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 267,
-      "closed_in_file": 82,
+      "closed": 268,
+      "closed_in_file": 83,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 26,
-        "churn_7d": 50,
+        "churn_48h": 27,
+        "churn_7d": 51,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 47,
+          "ticked": 48,
           "transferred_folded": 0
         },
-        "closed_48h": 25,
-        "closed_7d": 47,
+        "closed_48h": 26,
+        "closed_7d": 48,
         "followup_48h": 7,
         "followup_7d": 13,
         "intake_48h": 11,
         "intake_7d": 18,
-        "open_followup_backed": 18,
+        "open_followup_backed": 17,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1",
+            "kind": "ticked",
+            "sha": "731b80b4b011b573b4ef438bcbaa103c67bfb113",
+            "text": "[inference] Run staged ~30s paired :8198 DM-LoRA v5 vs v6 check on 80-row hardneg_val + T4-60 + \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -4099,15 +4108,6 @@
             "kind": "ticked",
             "sha": "cb550a36ed30fe50a8b714bba571b32e71dbbe34",
             "text": "[non-inference] Wire a default-off production shadow consumer of `rank_roles_by_utility` at pred\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "MOBIUS-FLASH-LLAMACPP-PROMOTE-1",
-            "kind": "ticked",
-            "sha": "7e43324f96b2d5aed1ffcf6c6fd1fda5e26cadb7",
-            "text": "[non-inference] Promote verified native llama.cpp LLM_ARCH_MOBIUS_FLASH C++/HIP patch (EIR@6005f\u2026",
             "window_48h": true
           }
         ],
@@ -4217,8 +4217,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-29",
-      "open": 27,
+      "last_advanced": "2026-12-30",
+      "open": 26,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -5174,7 +5174,7 @@
       "id": "RTG-09",
       "index": "routing-and-optimization-index.md",
       "line": 15,
-      "next_action": "Run RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1 post-S1 GPU restore + reload :8000 NI=0; URE-1/URE-3 ablation",
+      "next_action": "RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1 closed 2026-12-30 (v5 pinned, :8000 reloaded); URE-1/URE-3 ablation",
       "track": "decision aware routing"
     },
     "RTG-100": {
@@ -5230,7 +5230,7 @@
       "id": "UFH-01",
       "index": "user-facing-harness-index.md",
       "line": 14,
-      "next_action": "Run UFH-DET-TOOLS-8070-CUTOVER-1 post-S1 GPU restore (Android CUA 3/3 closed); CODEMODE-AB-V2 r2; CM-COMPACT Step 2",
+      "next_action": "Android CUA 3/3 closed; UFH-DET-TOOLS-8070-CUTOVER-1 closed 2026-12-30; CODEMODE-AB-V2 r2; CM-COMPACT Step 2",
       "track": "harness selection and integration"
     },
     "UFH-13": {

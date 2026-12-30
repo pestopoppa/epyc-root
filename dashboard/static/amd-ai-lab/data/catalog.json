@@ -1,8 +1,8 @@
 {
   "schema": "amd-ai-lab.catalog.v2",
-  "as_of": "2026-12-27",
-  "generated_at": "2026-12-27T02:41:39+00:00",
-  "kernel_policy": "production-consolidated-v14 (3be46ad2a, b11551) · v14 receipt-backed release",
+  "as_of": "2026-12-30",
+  "generated_at": "2026-12-30T00:08:00+00:00",
+  "kernel_policy": "production-consolidated-v14.2.3 GPU (380a549f0, b11590) + v14.2.2 CPU (05e7969ab) + production-speech-v2 · consolidated serving release",
   "era": {
     "id": "E22-ddr5-5600-post-20261129",
     "label": "DDR5-5600 E22 memory-bandwidth era (post-2026-11-29)",
@@ -11,20 +11,39 @@
   },
   "tracks": {
     "production": {
-      "id": "v14",
-      "label": "Production v14",
-      "short_label": "v14",
-      "commit": "3be46ad2a",
-      "tag": "production-consolidated-v14",
-      "binary_id": "11551",
-      "frozen_on": "2026-12-13",
-      "speech_tag": "production-speech-v1",
+      "id": "v14.2.3",
+      "label": "Production v14.2.3 (GPU) / v14.2.2 (CPU)",
+      "short_label": "v14.2.3",
+      "commit": "380a549f0",
+      "tag": "production-consolidated-v14.2.3",
+      "binary_id": "11590",
+      "frozen_on": "2026-12-29",
+      "speech_tag": "production-speech-v2",
       "speech_commits": {
         "whisper_cpp": "b30737922",
         "qwentts_cpp": "2c1b5182e"
       },
       "release_url": "https://github.com/pestopoppa/llama.cpp/tree/production-consolidated",
-      "repo_url": "https://github.com/pestopoppa/llama.cpp"
+      "repo_url": "https://github.com/pestopoppa/llama.cpp",
+      "gpu": {
+        "tag": "production-consolidated-v14.2.3",
+        "commit": "380a549f0",
+        "binary_id": "11590",
+        "frozen_on": "2026-12-29",
+        "features": "native MOBIUS decision endpoint + MI210 FlashAttn/DFlash2 + GateSight KV compaction"
+      },
+      "cpu": {
+        "tag": "production-consolidated-v14.2.2",
+        "commit": "05e7969ab",
+        "frozen_on": "2026-12-29",
+        "features": "KVPCSPL2 + AVX-512"
+      },
+      "speech": {
+        "tag": "production-speech-v2",
+        "stt": "stt-20261228-0e3be1cc-speech-v2",
+        "tts": "tts-20261207-aca703283-speech-v2"
+      },
+      "serving_consolidation": "2-to-1 MOBIUS-1 Flash DM-LoRA v5 (BF16, 4K context) decision-model consolidation (0.0 non-interference); promoted Qwen3.8-27B-Uncensored Q8_0 + Qwen4-35B-A3B production lineup"
     }
   },
   "hardware_envelope": {
