@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-30T09:18:36Z",
-  "head_sha": "20dba1c9487c2c85cabdb8f50941a5d62d101551",
+  "generated_at": "2026-12-30T09:23:06Z",
+  "head_sha": "b6f3f8c1e510018a2556ca845b88c7dcd42a2301",
   "inflow_summary": {
-    "churn_48h": 179,
-    "churn_7d": 611,
+    "churn_48h": 180,
+    "churn_7d": 612,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 152,
+      "ticked": 153,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 114,
-      "ticked": 497,
+      "ticked": 498,
       "transferred_folded": 0
     },
-    "closed_48h": 152,
-    "closed_7d": 497,
+    "closed_48h": 153,
+    "closed_7d": 498,
     "followup_48h": 19,
     "followup_7d": 109,
     "intake_48h": 67,
@@ -1349,7 +1349,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1368,22 +1368,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 27,
+        "churn_48h": 2,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 27,
+          "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 27,
+        "closed_48h": 2,
+        "closed_7d": 28,
         "followup_48h": 1,
         "followup_7d": 4,
         "intake_48h": 6,
@@ -1391,6 +1391,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "SPEC-RELAYSPEC-CLOSEDFORM-AND-FLASHLIGHT-AK-1",
+            "kind": "ticked",
+            "sha": "b6f3f8c1e510018a2556ca845b88c7dcd42a2301",
+            "text": "[inference] Zero-Colab-CU Cool-48T (`HIP_VISIBLE_DEVICES=-1`) double diagnostic on Qwen4-35B-A3B\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -1452,15 +1461,6 @@
             "kind": "ticked",
             "sha": "8240a97673c51344b85c6413de407e2661494603",
             "text": "[inference] Implement FuseSpec's zero-training online latency-calibrated EMA draft-budget contro\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "SPEC-DFLY21-SHARED-KV-INDEX-DESIGN-1",
-            "kind": "ticked",
-            "sha": "62d90220911bcee2a86b0dc07e1ec7bef5f02885",
-            "text": "[non-inference] Author and unit-test a zero-extra-KV shared sparse-KV + selected-index drafter o\u2026",
             "window_48h": false
           }
         ],
@@ -1565,7 +1565,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-29",
+      "last_advanced": "2026-12-30",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
       "open": 5,
       "priority": 0.9286,
