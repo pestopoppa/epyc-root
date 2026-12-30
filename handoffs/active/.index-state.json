@@ -4015,22 +4015,22 @@
       "closed_in_file": 82,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 25,
-        "churn_7d": 49,
+        "churn_48h": 26,
+        "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 46,
+          "ticked": 47,
           "transferred_folded": 0
         },
-        "closed_48h": 24,
-        "closed_7d": 46,
+        "closed_48h": 25,
+        "closed_7d": 47,
         "followup_48h": 7,
         "followup_7d": 13,
         "intake_48h": 11,
@@ -4038,6 +4038,15 @@
         "open_followup_backed": 18,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-29",
+            "dest": null,
+            "id": "INF-ROLE-TIER-LATENCY-DB-1",
+            "kind": "ticked",
+            "sha": "33dfeb5f20344570e0ab2de8930a1117f7c335f5",
+            "text": "[inference] Measure and serialize a BOute-style (`intake-5053`) offline P95 latency lookup DB pe\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -4099,15 +4108,6 @@
             "kind": "ticked",
             "sha": "7e43324f96b2d5aed1ffcf6c6fd1fda5e26cadb7",
             "text": "[non-inference] Promote verified native llama.cpp LLM_ARCH_MOBIUS_FLASH C++/HIP patch (EIR@6005f\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "TD-33-KVPCSPL2-LIVE-ROUTING-1",
-            "kind": "ticked",
-            "sha": "039ec14c8084cc985f05fa39b0827f83a969cc1a",
-            "text": "[non-inference] Close the KVPCSPL2 loop (12.77x prompt-cache reload in v14.2.2/v14.2.3) into TD-\u2026",
             "window_48h": true
           }
         ],
