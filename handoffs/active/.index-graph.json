@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-30T10:09:44Z",
-  "head_sha": "832a5db214a52a2e472f2c3668d3eb7b39eb942e",
+  "generated_at": "2026-12-30T10:28:43Z",
+  "head_sha": "a48d92cb21331fcec7c8257de84576cbdf73cc5c",
   "inflow_summary": {
-    "churn_48h": 178,
-    "churn_7d": 613,
+    "churn_48h": 177,
+    "churn_7d": 604,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 27,
-      "ticked": 151,
+      "ticked": 150,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 114,
-      "ticked": 499,
+      "removed_declined": 113,
+      "ticked": 491,
       "transferred_folded": 0
     },
-    "closed_48h": 151,
-    "closed_7d": 499,
+    "closed_48h": 150,
+    "closed_7d": 491,
     "followup_48h": 19,
     "followup_7d": 109,
     "intake_48h": 67,
@@ -487,7 +487,7 @@
       "id": "EVL-08",
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 19,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -497,11 +497,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 10,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 0,
@@ -672,12 +672,12 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 10,
+        "churn_48h": 11,
         "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -686,7 +686,7 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
+        "closed_48h": 10,
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -695,6 +695,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "MEM-WEAVE-8B-RELATIONAL-REPLAY-1",
+            "kind": "ticked",
+            "sha": "a48d92cb21331fcec7c8257de84576cbdf73cc5c",
+            "text": "[inference] Evaluate `eltokh7/weave-8b-v0.1` (`intake-5093`/`5094`, `CC-BY-NC-4.0` explicitly pe\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-30",
             "dest": null,
@@ -756,15 +765,6 @@
             "kind": "ticked",
             "sha": "e0a1f89ecd3c70e188114cd32d7c84024c4a23d3",
             "text": "CFI-1 \u2014 quality A/B of ORCHESTRATOR_CACHE_FRIENDLY_INJECTION on vs off (SkillBank skill_context \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "36af02cd54ebe0358c19da0402ac245362ab1383",
-            "text": "UTM-V6 \u2014 Run a complete memory evaluation matrix with a mandatory no-memory control. _(2026-12-2\u2026",
             "window_48h": true
           }
         ],
@@ -882,7 +882,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 19,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -892,11 +892,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 16,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 16,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1830,12 +1830,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1844,7 +1844,7 @@
           "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 11,
@@ -1896,7 +1896,7 @@
             "kind": "ticked",
             "sha": "9722503594477f1f50c016cf4bb6b1ea149ae54d",
             "text": "[inference] Port `llama.cpp` commit `fa786e7e9` (`#33975`, MIT, `intake-4894`) `--act-type bf16`\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -2493,21 +2493,21 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 24,
-        "churn_7d": 43,
+        "churn_48h": 23,
+        "churn_7d": 42,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 22,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 6,
+          "removed_declined": 5,
           "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 22,
+        "closed_48h": 21,
         "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -3403,22 +3403,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 31,
+        "churn_48h": 8,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 29,
+          "ticked": 30,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 29,
+        "closed_48h": 8,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 10,
@@ -3426,6 +3426,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "COLAB-ARC-FFN-ROUTING-PROBE-1",
+            "kind": "ticked",
+            "sha": "a48d92cb21331fcec7c8257de84576cbdf73cc5c",
+            "text": "[inference] Replicate the `A4.T12` linear-probe protocol (`intake-5124`, *What Transformer FFNs \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-30",
             "dest": null,
@@ -3488,15 +3497,6 @@
             "sha": "d9e7b85e0856e0b3ffbbfc0bcc58a61695112cba",
             "text": "[inference] Budget-capped **`~2\u20134 G4-h` (`<=50 CU`)** Colab pilot (approved per Dec 8 decision; \u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "COLAB-OCD-AND-AP-LORA-PILOT-1",
-            "kind": "ticked",
-            "sha": "f3eaf26f5339671096702e8d0888dab45364ad26",
-            "text": "[inference] Budget-capped **`<=1 G4-h` (`<=15 CU`)** Colab pilot (approved per Dec 8 decision; `\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3734,7 +3734,7 @@
       "id": "REV-02",
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3744,11 +3744,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3885,22 +3885,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 41,
+        "churn_48h": 8,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 30,
+          "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 30,
+        "closed_48h": 7,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 4,
@@ -4299,15 +4299,15 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 268,
-      "closed_in_file": 83,
-      "dispatchable": 26,
+      "closed": 269,
+      "closed_in_file": 84,
+      "dispatchable": 25,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
-        "inference_gated": 8,
+        "inference_gated": 7,
         "operator_gated": 12
       },
       "guarded": 0,
@@ -4315,7 +4315,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 22,
-        "churn_7d": 51,
+        "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -4325,17 +4325,17 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 48,
+          "ticked": 47,
           "transferred_folded": 0
         },
         "closed_48h": 21,
-        "closed_7d": 48,
+        "closed_7d": 47,
         "followup_48h": 7,
         "followup_7d": 13,
         "intake_48h": 11,
         "intake_7d": 17,
         "open_followup_backed": 17,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-30",
@@ -4518,7 +4518,7 @@
       },
       "last_advanced": "2026-12-30",
       "next_action": "RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1 closed 2026-12-30 (v5 pinned, :8000 reloaded); URE-1/URE-3 ablation",
-      "open": 26,
+      "open": 25,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -4710,7 +4710,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 15,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -4720,11 +4720,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 14,
+        "closed_7d": 12,
         "followup_48h": 1,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -4980,7 +4980,7 @@
       "id": "RTG-36",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 19,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4990,11 +4990,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 16,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 16,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -5420,7 +5420,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 17,
-        "churn_7d": 48,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -5430,11 +5430,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 42,
+          "ticked": 41,
           "transferred_folded": 0
         },
         "closed_48h": 14,
-        "closed_7d": 42,
+        "closed_7d": 41,
         "followup_48h": 5,
         "followup_7d": 11,
         "intake_48h": 2,
