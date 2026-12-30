@@ -2674,22 +2674,22 @@
       "closed_in_file": 143,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 24,
+        "churn_48h": 10,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 20,
+        "closed_48h": 8,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 7,
@@ -2697,6 +2697,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "KV-STATE-SEQ-NEGATIVE-PATH-INTEGRITY-1",
+            "kind": "ticked",
+            "sha": "f14d9999eed5f924d686b67e55be4d89bd2bd5b7",
+            "text": "[non-inference] Port `TensorFold #12032` (`intake-5130`, Apache-2.0) negative-path integrity uni\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-30",
             "dest": null,
@@ -2758,15 +2767,6 @@
             "kind": "removed_declined",
             "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
             "text": "KPF-42: P4 gate, A/B vs KVU-19b. [inference] Run on the KVU-18 cells (0/1/2/3 neighbours), 4\u00d716k\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
-            "text": "KVU-14 \u2014 session-keyed admission hold on shared-pool servers (DESIGN; opens only if dynamic-stac\u2026",
             "window_48h": true
           }
         ],
