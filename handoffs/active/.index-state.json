@@ -3281,22 +3281,22 @@
       "closed_in_file": 68,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 35,
+        "churn_48h": 7,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 24,
+        "closed_48h": 7,
+        "closed_7d": 25,
         "followup_48h": 1,
         "followup_7d": 8,
         "intake_48h": 1,
@@ -3304,6 +3304,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "ARC-NATIVE-GGUF-FLOAT64-PARITY-1",
+            "kind": "ticked",
+            "sha": "24be3f0a5e63c7ce8d44fc39c890462894532b58",
+            "text": "[inference] Run a bounded native parity screen on pinned Apache-2.0 `rayline-ai/ARC-1.0` (`intak\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -3365,15 +3374,6 @@
             "kind": "ticked",
             "sha": "5931ab026f1cbe6af37ba292fde45d6e640a005a",
             "text": "[inference] Gate 2 MemoryAgentBench accuracy reproduction - GPU-only (CPU-infeasible)",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
-            "text": "Scope decision (operator) [operator-decision]: is video generation a product need at all? If not\u2026",
             "window_48h": false
           }
         ],
@@ -3484,7 +3484,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-29",
+      "last_advanced": "2026-12-30",
       "open": 2,
       "owner_index": "research-evaluation-index.md",
       "prune": {
