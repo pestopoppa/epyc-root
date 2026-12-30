@@ -2147,7 +2147,7 @@
             "dest": null,
             "id": "UFH-DET-TOOLS-8070-CUTOVER-1",
             "kind": "ticked",
-            "sha": "731b80b4b011b573b4ef438bcbaa103c67bfb113",
+            "sha": "b08fc4a4f997599abbd34df7f2c349cd6c4f494b",
             "text": "[inference] Run the staged 1-min 35-item :8070 frontdoor A/B against EO@6b45f4acf hardened json_\u2026",
             "window_48h": true
           },
@@ -4043,7 +4043,7 @@
             "dest": null,
             "id": "RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1",
             "kind": "ticked",
-            "sha": "731b80b4b011b573b4ef438bcbaa103c67bfb113",
+            "sha": "b08fc4a4f997599abbd34df7f2c349cd6c4f494b",
             "text": "[inference] Run staged ~30s paired :8198 DM-LoRA v5 vs v6 check on 80-row hardneg_val + T4-60 + \u2026",
             "window_48h": true
           },
