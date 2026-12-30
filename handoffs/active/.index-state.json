@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 101
+      "open": 100
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -972,22 +972,22 @@
       "closed": 44,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 30,
+        "churn_48h": 8,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 28,
+          "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 28,
+        "closed_48h": 8,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 10,
@@ -995,6 +995,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "S4-RL-STABILITY-TAM-PASSK64-AND-TAIL-GATES-1",
+            "kind": "ticked",
+            "sha": "c1120913410992a1f87c41eda7cbc0724f3f0701",
+            "text": "[non-inference] Zero-CU Colab S4 trainer & promotion-gate hardening in `epyc-inference-research`\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -1057,15 +1066,6 @@
             "sha": "f3eaf26f5339671096702e8d0888dab45364ad26",
             "text": "[inference] Budget-capped **`<=1 G4-h` (`<=15 CU`)** Colab pilot (approved per Dec 8 decision; `\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "COLAB-OPENFRONTIER-10K-SFT-PILOT-1",
-            "kind": "ticked",
-            "sha": "1b77ab23c4d063bf514108b05625a6a7a4e21d9a",
-            "text": "[non-inference] Build a reasoning-preserving OpenFrontier-10K LoRA SFT/RL pilot (<=5 G4-h / ~50-\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1148,7 +1148,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-29",
+      "last_advanced": "2026-12-30",
       "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2670,8 +2670,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 0,
-      "closed": 592,
-      "closed_in_file": 142,
+      "closed": 593,
+      "closed_in_file": 143,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -2695,7 +2695,7 @@
         "intake_48h": 7,
         "intake_7d": 11,
         "open_followup_backed": 2,
-        "open_intake_backed": 6,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-30",
@@ -2868,7 +2868,7 @@
         ]
       },
       "last_advanced": "2026-12-30",
-      "open": 8,
+      "open": 7,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
