@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-30T09:06:16Z",
-  "head_sha": "edc06238523948fea38dc0834c52e94568457fe5",
+  "generated_at": "2026-12-30T09:07:46Z",
+  "head_sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
   "inflow_summary": {
-    "churn_48h": 168,
-    "churn_7d": 600,
+    "churn_48h": 177,
+    "churn_7d": 609,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 26,
-      "ticked": 142,
+      "removed_declined": 27,
+      "ticked": 150,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 113,
-      "ticked": 487,
+      "removed_declined": 114,
+      "ticked": 495,
       "transferred_folded": 0
     },
-    "closed_48h": 142,
-    "closed_7d": 487,
+    "closed_48h": 150,
+    "closed_7d": 495,
     "followup_48h": 19,
     "followup_7d": 109,
     "intake_48h": 67,
@@ -663,7 +663,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -682,22 +682,22 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 26,
+        "churn_48h": 10,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 8,
+          "removed_declined": 1,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
-          "ticked": 23,
+          "removed_declined": 4,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 23,
+        "closed_48h": 9,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -705,6 +705,24 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "MEM-DECLARED-SLOT-SCHEMA-AND-CHECK-BEFORE-ACT-1",
+            "kind": "removed_declined",
+            "sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
+            "text": "[non-inference] Harden `epyc-orchestrator` write-time memory reconciliation (`orchestration/repl\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "MEM-SHADOW-OPS-PARAPHRASE-DEDUP-AND-MEMSP-PROBES-1",
+            "kind": "ticked",
+            "sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
+            "text": "[non-inference] Pure-CPU shadow memory & probe suite in `epyc-orchestrator`: (a) add shadow-only\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -757,24 +775,6 @@
             "kind": "ticked",
             "sha": "36af02cd54ebe0358c19da0402ac245362ab1383",
             "text": "UTM-V6 \u2014 Run a complete memory evaluation matrix with a mandatory no-memory control. _(2026-12-2\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "fc0312593616cea40f1bed76a16ffc1cb67186a6",
-            "text": "M-20 \u2014 telemetry and evaluation for the model-initiated recall() / route_advice() REPL tools [in\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d2b66f4f8976f7d273d2f1c25df201b5d9467b57",
-            "text": "M-27d.1 \u2014 add an interactive/cron source label to the episodic write path, then re-run the 8-que\u2026",
             "window_48h": true
           }
         ],
@@ -850,7 +850,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-29",
+      "last_advanced": "2026-12-30",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
       "open": 10,
       "priority": 0.3214,
@@ -2495,7 +2495,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -2514,22 +2514,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 23,
-        "churn_7d": 42,
+        "churn_48h": 24,
+        "churn_7d": 43,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 21,
-        "closed_7d": 36,
+        "closed_48h": 22,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -2537,6 +2537,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "UFH-DUFLEX-PROFILES-AND-TINYASR-CPU-1",
+            "kind": "ticked",
+            "sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
+            "text": "[non-inference] Pure-CPU speech & duplex CUA dual deliverable: (a) wire declarative session-leve\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -2598,15 +2607,6 @@
             "kind": "ticked",
             "sha": "c6f7915744bcf452dd11b5dad55c84d9fd715a59",
             "text": "CS-22.V1 \u2014 VAD gate-arm grid at matched operating points (Silero from CS-22.V0, TEN VAD, FireRed\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "f63a965d2e43018bc4b75aa563aa8644f69a464e",
-            "text": "CS-4 \u2014 build the voice evaluation corpus [non-inference] under Annex S corpus rules: PCM-SHA-256\u2026",
             "window_48h": true
           }
         ],
@@ -2701,7 +2701,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-29",
+      "last_advanced": "2026-12-30",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
       "open": 9,
       "priority": 0.8571,
@@ -2940,7 +2940,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2961,22 +2961,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 16,
+        "churn_48h": 10,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 9,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 9,
+        "closed_48h": 3,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2984,6 +2984,24 @@
         "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "AKX-ASSAY-LINEAGE-EXPOSURE-AND-PROOF-CUSTODY-1",
+            "kind": "ticked",
+            "sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
+            "text": "[non-inference] Extend Assay/AutoKernel receipt & fixture contracts in `epyc-inference-research`\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "AKX-RESIDENT-ABA-AND-FORUM-LIFECYCLE-1",
+            "kind": "ticked",
+            "sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
+            "text": "[non-inference] Add ordered A-B-A cold/resident/batch replay contract (typed device baselines, s\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -3036,24 +3054,6 @@
             "kind": "removed_declined",
             "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
             "text": "AKX-ALL-13: runtime arms at depth. [inference] Admit -ub, -ctk/-ctv and the FA knobs as runtime-\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
-            "text": "AKX-ALL-21: first CPU attention campaign round at depth. [inference] After AKX-ALL-4/6/7/9/10/17\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
-            "text": "AKX-ALL-LB3 \u2014 Seed and pre-measure the CPU long-context attention lane from the mainline-vs-iqk \u2026",
             "window_48h": true
           }
         ],
@@ -3123,7 +3123,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-29",
+      "last_advanced": "2026-12-30",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 3,
       "priority": 0.1786,
@@ -3410,15 +3410,15 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 43,
-      "dispatchable": 9,
+      "closed": 44,
+      "dispatchable": 8,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 8
+        "operator_gated": 7
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -3445,7 +3445,7 @@
         "intake_48h": 10,
         "intake_7d": 31,
         "open_followup_backed": 2,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -3602,7 +3602,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "All unblocked Dec-29 Colab tasks closed (43/45); 2 open items held (PHOTON-KV 27B, DS41F-1214 DFlash2) pending operator un-hold",
-      "open": 9,
+      "open": 8,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -3896,7 +3896,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -3915,22 +3915,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 40,
+        "churn_48h": 9,
+        "churn_7d": 41,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 29,
+          "ticked": 30,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 29,
+        "closed_48h": 8,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 4,
@@ -3938,6 +3938,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "AP-AUTOCLIMB-GEPA-RUBRIC-AND-RSI-TRANSFER-1",
+            "kind": "ticked",
+            "sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
+            "text": "[non-inference] Offline AutoPilot/GEPA & RSI-Galaxy upgrades in `epyc-orchestrator` (`scripts/au\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -3999,15 +4008,6 @@
             "kind": "removed_declined",
             "sha": "01caed2ae2a142e20b62612bdb5a03df990108d1",
             "text": "BEP-2 / J8 \u2014 CPU latency A/B for the legacy structured patchset path. [inference] Head-to-head b\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "AP-55-ARM",
-            "kind": "ticked",
-            "sha": "1c4eea0db3885e54ba966a9deb08ee469834580c",
-            "text": "[inference] \u2014 after one AutoPilot run in shadow (mode A), report how often enforce _(2026-12-24 \u2026",
             "window_48h": true
           }
         ],
@@ -4102,7 +4102,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-29",
+      "last_advanced": "2026-12-30",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
       "open": 24,
       "priority": 0.2857,
@@ -5223,7 +5223,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -5242,22 +5242,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 23,
+        "churn_48h": 9,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 19,
+        "closed_48h": 7,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 7,
@@ -5265,6 +5265,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "KV-BRACE-CONFORMAL-KEEP-SELECTOR-1",
+            "kind": "ticked",
+            "sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
+            "text": "[non-inference] Implement offline `BRACE-KV` (`intake-5104`/`5136`, CC-BY-4.0 / MIT) risk-contro\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -5326,15 +5335,6 @@
             "kind": "removed_declined",
             "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
             "text": "KVU-14 \u2014 session-keyed admission hold on shared-pool servers (DESIGN; opens only if dynamic-stac\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "a2eae1d307689d3ae099f97661b5abd2c559ad25",
-            "text": "KVU-15b \u2014 measure cache-credit misses on the serving records. [inference] (filed 2026-10-03, wor\u2026",
             "window_48h": true
           }
         ],
@@ -5435,7 +5435,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-29",
+      "last_advanced": "2026-12-30",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
       "open": 8,
       "priority": 0.9643,
@@ -5476,22 +5476,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 46,
+        "churn_48h": 17,
+        "churn_7d": 48,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 12,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 40,
+          "ticked": 42,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 40,
+        "closed_48h": 14,
+        "closed_7d": 42,
         "followup_48h": 5,
         "followup_7d": 11,
         "intake_48h": 2,
@@ -5499,6 +5499,24 @@
         "open_followup_backed": 33,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "ORCH-OBS2ACT-HANDOFF-AND-SKILL-PROMOTE-GATE-1",
+            "kind": "ticked",
+            "sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
+            "text": "[non-inference] Port `Obs2Act` (`intake-5106`) patterns into `epyc-orchestrator`: (a) add typed \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "UFH-SANDBOX-STATEFUL-FORK-AND-MN-IMAGES-1",
+            "kind": "ticked",
+            "sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
+            "text": "[non-inference] Build clean-room stateful sandbox primitives in `epyc-orchestrator` (`src/cua/li\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-30",
             "dest": null,
@@ -5551,24 +5569,6 @@
             "kind": "ticked",
             "sha": "91387956c56f6def9ae8a8bb335ad43c3fce4068",
             "text": "CT-10 \u2014 cruxeval watch-item re-check under real coder traffic [inference] (filed \u00b7 done when: th\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "a6859d3b1f72fddb0f2c1714ebee962420eb91c6",
-            "text": "REPL-EMB-2.8a - persist REPL spill-follow / context-bundle traces so 2.8 can fire (derived 2026-\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "fc0312593616cea40f1bed76a16ffc1cb67186a6",
-            "text": "WP-15.3 \u2014 capture two dispatch.v1 frontdoor windows (fit + holdout) after the next stack start, \u2026",
             "window_48h": true
           }
         ],
