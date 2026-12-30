@@ -37,7 +37,7 @@ INF_DELIV = re.compile(r'\b(measure|re-?measure|calibrat|floor|sweep|A/B|A/A|ABA
                        r'llama-bench|decode .{0,20}t/s|tg128|pp512|generation comparison|recording run|collect .{0,30}(?:responses|transcripts|completions)|'
                        r'run \w[\w-]* against (?:our|the) (?:local )?(?:endpoint|server|model)|benchmark .{0,30}(?:endpoint|model))\b', re.I)
 AUTH_ISSUED = re.compile(r'operator decision \d{4}-\d{2}-\d{2}|(operator|coordinator)[^.\n]{0,60}(authori[sz]ed|approved|ruled|ruling|decided|ratified|directive|go-ahead|granted)|'
-                         r'(authori[sz]ed|approved|ratified|decided) (?:by the )?(operator|coordinator)|operator \d{4}-\d{2}-\d{2}:|\bruling Q\d\b|OP-[A-Z0-9-]+ (?:DECIDED|APPLIED)', re.I)
+                         r'(authori[sz]ed|approved|ratified|decided) (?:by the )?(operator|coordinator)|operator \d{4}-\d{2}-\d{2}:|\bruling Q\d\b|OP-[A-Z0-9-]+ (?:DECIDED|APPLIED)|RULING-\d{8}-\d{3}', re.I)
 STANDING = re.compile(r'STANDING CONSTRAINT|standing (?:rule|constraint|hold)|DO NOT LAUNCH|hold \(operator|operator hold|human-amendment-only', re.I)
 PENDING = re.compile(r'(operator|owner)[^.\n]{0,40}\b(to decide|must decide|decides?|decision (?:owed|pending|package)|choose|pick|select|sign(?:s|-off)?|ratif(?:y|ies))\b|'
                      r'awaiting operator|pending operator|needs operator|OPERATOR DECISION|decide whether|choose between|implement or procure', re.I)
@@ -434,6 +434,25 @@ def touched_brief_findings(repo, added):
     return out
 
 
+OPERATOR_DECISION_TAG = re.compile(r'\[operator-decision\]', re.IGNORECASE)
+DATED_RULING_RECORD = re.compile(r'operator decision \d{4}-\d{2}-\d{2}|operator \d{4}-\d{2}-\d{2}:')
+
+
+def check_ruling_citations(text, rulings_dir=None, resolved=False):
+    """Non-retroactive, diff-scoped helper (call it only on boxes a diff touches/resolves; never on history).
+    Returns finding strings: every cited RULING-YYYYMMDD-NNN must exist in the ledger; a RESOLVED `[operator-decision]`
+    box must cite a valid RULING id or carry an explicit dated ruling record."""
+    if os.path.dirname(os.path.abspath(__file__)) not in sys.path:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import rulings_ledger as RL
+    ledger = RL.load_ledger(rulings_dir or RL.DEFAULT_DIR)
+    ok, unresolved = RL.resolve_citations(text, ledger)
+    out = [f'cites unknown ruling {u}' for u in unresolved]
+    if resolved and OPERATOR_DECISION_TAG.search(text) and not ok and not DATED_RULING_RECORD.search(text):
+        out.append('resolved [operator-decision] box cites no valid RULING-YYYYMMDD-NNN or dated ruling record')
+    return out
+
+
 def diff_gate_mode(explicit=None):
     m = (explicit or os.environ.get(DIFF_GATE_ENV) or DIFF_GATE_DEFAULT).strip().lower()
     return m if m in ('off', 'warn', 'enforce', 'default') else DIFF_GATE_DEFAULT
@@ -509,6 +528,33 @@ def touched_box_findings(repo, base=None):
     return out
 
 
+def touched_ruling_findings(repo, base=None):
+    """Non-retroactive diff-scoped ruling-citation checks on added/closed boxes in handoffs/active/*.md."""
+    out, removed = [], {}
+    touched = added_lines(repo, base, removed)
+    rulings_dir = os.path.join(str(repo), 'docs', 'governance', 'rulings')
+    for rel, added in sorted(touched.items()):
+        p = os.path.join(str(repo), rel)
+        if not added or not os.path.exists(p): continue
+        lines = open(p, encoding='utf-8', errors='replace').read().split('\n')
+        for ln in sorted(added):
+            if ln < 1 or ln > len(lines): continue
+            raw = lines[ln - 1]
+            m = re.match(r'^(\s*)-\s+\[([ xX])\]\s+', raw)
+            if not m: continue
+            resolved = m.group(2).lower() == 'x'
+            # Gather immediate indented continuation lines for this box
+            indent = len(m.group(1))
+            block = [raw]
+            j = ln
+            while j < len(lines) and (not lines[j].strip() or len(lines[j]) - len(lines[j].lstrip(' ')) > indent):
+                block.append(lines[j])
+                j += 1
+            for msg in check_ruling_citations('\n'.join(block), rulings_dir=rulings_dir, resolved=resolved):
+                out.append((rel, ln, msg))
+    return out
+
+
 def diff_gate(repo, base=None, mode=None):
     """(lines, n_errors). n_errors counts touched-box rule failures whose severity is `enforce`."""
     mode = diff_gate_mode(mode)
@@ -522,6 +568,10 @@ def diff_gate(repo, base=None, mode=None):
             nerr += sev == 'enforce'
             hint = DIFF_GATE_HINT[rule].format(missing=' '.join(r['inputs_missing'] or r.get('fails', [])))
             lines.append(f"{'ERROR' if sev == 'enforce' else 'WARN'} DIFF-GATE {rel}:{ln}: touched open box fails rule {rule} — {hint}")
+    for rel, ln, msg in touched_ruling_findings(repo, base):
+        sev = 'enforce' if mode == 'enforce' else 'warn'
+        nerr += sev == 'enforce'
+        lines.append(f"{'ERROR' if sev == 'enforce' else 'WARN'} DIFF-GATE {rel}:{ln}: ruling check — {msg}")
     nbad = sum(1 for f in finds if f[2])
     lines.append(f"DIFF-GATE ({mode}; {DIFF_GATE_ENV}=off|warn|enforce|default): {len(finds)} touched open box(es), "
                  f"{nbad} failing a/f/k, {nerr} error(s)")

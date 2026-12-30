@@ -44,16 +44,19 @@ def normalize_link_identity(url: str) -> tuple[str, str]:
     normalized = urlunsplit(
         (p.scheme.lower(), p.netloc.lower(), p.path.rstrip("/"), p.query, "")
     )
-    github_reserved = set(
-        "join login features pricing enterprise marketplace explore topics collections trending "
-        "events sponsors about security contact fluidicon.png site customer-stories readme "
-        "solutions team orgs search settings notifications issues pulls codespaces copilot".split()
-    )
-    hf_reserved = set(
-        "blog docs posts tasks enterprise pricing join login settings new organizations models "
-        "datasets spaces collections inference-endpoints inference-providers hardware learn chat "
-        "support security privacy terms brand assets papers".split()
-    )
+    github_reserved = {
+        "join", "login", "features", "pricing", "enterprise", "marketplace",
+        "explore", "topics", "collections", "trending", "events", "sponsors",
+        "about", "security", "contact", "fluidicon.png", "site", "customer-stories",
+        "readme", "solutions", "team", "orgs", "search", "settings", "notifications",
+        "issues", "pulls", "codespaces", "copilot",
+    }
+    hf_reserved = {
+        "blog", "docs", "posts", "tasks", "enterprise", "pricing", "join", "login",
+        "settings", "new", "organizations", "models", "datasets", "spaces", "collections",
+        "inference-endpoints", "inference-providers", "hardware", "learn", "chat",
+        "support", "security", "privacy", "terms", "brand", "assets", "papers",
+    }
     if host == "github.com" and bits and (
         bits[0].lower() in github_reserved
         or p.path.lower().endswith((".png", ".svg", ".ico"))
@@ -430,7 +433,7 @@ def _figure(
     )
 
 
-def _finish(result, text):
+def _finish(result, text, *, challenge_interstitial=False):
     result["extracted_text_bytes"] = len(text.encode())
     result["data_table_count"] = len(result["tables"])
     result["result_figure_count"] = sum(
@@ -453,10 +456,24 @@ def _finish(result, text):
                 )
             ):
                 reason = "arxiv_rendering_error"
-    if len(text) < 5000 and re.search(
-        r"just a moment|enable javascript", text, re.IGNORECASE
-    ):
+    challenge_prompt = r"just a moment|enable javascript"
+    if result["source_kind"] == "html":
+        challenge_prompt += (
+            r"|javascript is required|verify (?:that )?you are (?:a )?human"
+        )
+    if challenge_interstitial:
         reason = "challenge_wrapper"
+    elif len(text) < 5000 and re.search(challenge_prompt, text, re.IGNORECASE):
+        # Optional widget fallbacks can use the same language as an interstitial.
+        has_static_content = result["source_kind"] == "html" and (
+            (len(text) >= 500 and sum(bool(h["text"]) for h in result["headings"]) >= 2)
+            or any(
+                t["has_numeric_metrics"] and t["row_count"] >= 2 and t["col_count"] >= 2
+                for t in result["tables"]
+            )
+        )
+        if not has_static_content:
+            reason = "challenge_wrapper"
     result["wrapper_reason"] = reason
     result["is_abstract_or_error_wrapper"] = reason is not None
     return result
@@ -849,7 +866,18 @@ def extract_html_sidecar(
             {"channel": "text", "text": match[0].strip(), "url": ""}
         )
     _extra_authors(result, extra_authors)
-    return _finish(result, text)
+    challenge_interstitial = any(
+        node.tag == "script"
+        and (
+            re.search(
+                r"/cdn-cgi/challenge-platform/[^?#]*/orchestrate/chl_page/",
+                node.attrs.get("src", ""),
+            )
+            or re.search(r"\bwindow\._cf_chl_opt\s*=", node.text())
+        )
+        for node in nodes
+    )
+    return _finish(result, text, challenge_interstitial=challenge_interstitial)
 
 
 def extract_text_sidecar(
