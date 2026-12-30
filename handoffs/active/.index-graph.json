@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-30T20:26:26Z",
-  "head_sha": "b41b6be0ddb67c81ab82396394a3eaff467343e8",
+  "generated_at": "2026-12-30T20:30:54Z",
+  "head_sha": "fa9073b59463bfeca86a8dba8eb4b726d19925c5",
   "inflow_summary": {
     "churn_48h": 78,
     "churn_7d": 597,
@@ -3389,15 +3389,15 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 46,
-      "dispatchable": 6,
+      "closed": 47,
+      "dispatchable": 5,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 5
+        "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -3424,7 +3424,7 @@
         "intake_48h": 10,
         "intake_7d": 29,
         "open_followup_backed": 2,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-30",
@@ -3581,7 +3581,7 @@
       },
       "last_advanced": "2026-12-30",
       "next_action": "All unblocked Dec-29 Colab tasks closed (43/45); 2 open items held (PHOTON-KV 27B, DS41F-1214 DFlash2) pending operator un-hold",
-      "open": 6,
+      "open": 5,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
