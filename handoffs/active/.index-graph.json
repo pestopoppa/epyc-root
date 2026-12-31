@@ -194,27 +194,27 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-30T20:30:54Z",
-  "head_sha": "fa9073b59463bfeca86a8dba8eb4b726d19925c5",
+  "generated_at": "2026-12-31T01:06:20Z",
+  "head_sha": "25cf9e2cf11705f5ff0637121cf23dbc180753d6",
   "inflow_summary": {
-    "churn_48h": 78,
-    "churn_7d": 597,
+    "churn_48h": 70,
+    "churn_7d": 598,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 76,
+      "ticked": 68,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 485,
+      "ticked": 486,
       "transferred_folded": 0
     },
-    "closed_48h": 76,
-    "closed_7d": 485,
+    "closed_48h": 68,
+    "closed_7d": 486,
     "followup_48h": 16,
-    "followup_7d": 109,
+    "followup_7d": 108,
     "intake_48h": 67,
     "intake_7d": 182,
     "retired_churn_48h": [],
@@ -223,7 +223,7 @@
   "nodes": [
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
@@ -467,7 +467,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -486,12 +486,12 @@
       "handoff": "benchmark-suites.md",
       "id": "EVL-08",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -500,7 +500,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 7,
@@ -516,7 +516,7 @@
             "kind": "ticked",
             "sha": "c556e575f291390af8f009b9cb7da84e85824a2f",
             "text": "[inference] Clean-window A/B evidence: >=50 routine edit tasks, quality/reliability/speed gates \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -653,7 +653,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -862,7 +862,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -1049,7 +1049,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 5,
+      "age_days": 6,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -1129,7 +1129,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -1328,7 +1328,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1568,7 +1568,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1587,12 +1587,12 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 3,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1601,7 +1601,7 @@
           "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 3,
         "closed_7d": 19,
         "followup_48h": 1,
         "followup_7d": 4,
@@ -1644,7 +1644,7 @@
             "kind": "ticked",
             "sha": "d4428bc0ac9995033d316891932219a1904cf5dc",
             "text": "[colab-training] (Promoted 2026-12-28 from `M10` after `KVC-GDN-SCORER-REPLAY-1` `60/60 @ keep=0\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -1653,7 +1653,7 @@
             "kind": "ticked",
             "sha": "c17e59a7ae80e836d99eda9ac2195b589fa78cfa",
             "text": "[inference] (Promoted 2026-12-28 from `M10` after `KVC-GDN-SCORER-REPLAY-1` `60/60 @ keep=0.5` `\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -1811,7 +1811,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1847,7 +1847,7 @@
         "closed_48h": 3,
         "closed_7d": 33,
         "followup_48h": 0,
-        "followup_7d": 11,
+        "followup_7d": 10,
         "intake_48h": 4,
         "intake_7d": 12,
         "open_followup_backed": 2,
@@ -2058,7 +2058,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -2270,7 +2270,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -2474,7 +2474,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -2702,7 +2702,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -2919,7 +2919,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -3124,7 +3124,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 9,
+      "age_days": 10,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [],
@@ -3185,7 +3185,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -3383,49 +3383,58 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
         "INF-59"
       ],
-      "closed": 47,
-      "dispatchable": 5,
+      "closed": 50,
+      "dispatchable": 3,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 30,
+        "churn_48h": 7,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 28,
+          "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 28,
+        "closed_48h": 7,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 10,
         "intake_7d": 29,
-        "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_followup_backed": 3,
+        "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-30",
+            "dest": null,
+            "id": "COLAB-FLASHLIGHT-QSD-ROTATION-1",
+            "kind": "ticked",
+            "sha": "25cf9e2cf11705f5ff0637121cf23dbc180753d6",
+            "text": "[inference] Run a Colab S4 pilot learning a `FLASHLight` (`intake-5103`) Cayley-parameterized re\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-30",
             "dest": null,
@@ -3487,15 +3496,6 @@
             "kind": "ticked",
             "sha": "0194f93e40cafa6567ab0280542a8a18046063b0",
             "text": "[non-inference] Zero-CU (`0.00 CU` Colab) local verification & harness port from Apache-2.0 `NVl\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "COLAB-DSPRUCE-CORRECTION-HEAD-PILOT-1",
-            "kind": "ticked",
-            "sha": "08a24f6ea06530075587011182efa3ae2ef0c671",
-            "text": "[inference] Capped `5-15 G4-h` Colab Qwen4-35B-A3B `DSpruce` shortlist-restricted serial correct\u2026",
             "window_48h": false
           }
         ],
@@ -3581,7 +3581,7 @@
       },
       "last_advanced": "2026-12-30",
       "next_action": "All unblocked Dec-29 Colab tasks closed (43/45); 2 open items held (PHOTON-KV 27B, DS41F-1214 DFlash2) pending operator un-hold",
-      "open": 5,
+      "open": 3,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -3601,7 +3601,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [],
@@ -3712,7 +3712,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3733,12 +3733,12 @@
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3747,7 +3747,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3763,7 +3763,7 @@
             "kind": "ticked",
             "sha": "a3ae031976444415857819736e5d0b88ac0b269e",
             "text": "HG-9 \u2014 Detect/repair split topology (operator idea 2026-09-17) [inference]: small models REVIEW \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -3866,7 +3866,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -4094,7 +4094,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -4113,12 +4113,12 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 0,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4127,7 +4127,7 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 0,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 4,
@@ -4143,7 +4143,7 @@
             "kind": "ticked",
             "sha": "0bbc3286ddc13ceacc4fc8d3718b78034d049c0f",
             "text": "E-2 \u2014 Measure the curve, once per model. [inference] Sweep the levels on the already-pinned",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -4152,7 +4152,7 @@
             "kind": "ticked",
             "sha": "0bbc3286ddc13ceacc4fc8d3718b78034d049c0f",
             "text": "E-4 \u2014 Per-role defaults, expressed as (model \u00d7 level) pairs. [inference] Map levels \u2192 roles give\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -4161,7 +4161,7 @@
             "kind": "ticked",
             "sha": "6ef822cb7a4b485c7b7e0a77b0a60c4fd71cd1c5",
             "text": "[inference] Run a prompt-only exact-recall probe built from our own verbatim session logs (key-v\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -4295,7 +4295,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -4538,7 +4538,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -4681,7 +4681,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -4872,7 +4872,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 5,
+      "age_days": 6,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -4951,7 +4951,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -4970,12 +4970,12 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4984,7 +4984,7 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -5018,7 +5018,7 @@
             "kind": "ticked",
             "sha": "a8e4ef14339ebe96ec4cf1fb7a34142db383b8cb",
             "text": "W4 \u2014 promotion workflow + first cohort [inference] (recurring, ~half day/month): monthly pass pe\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -5157,7 +5157,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -5391,7 +5391,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -5410,12 +5410,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -5424,7 +5424,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 7,
         "closed_7d": 39,
         "followup_48h": 4,
         "followup_7d": 11,
@@ -5503,7 +5503,7 @@
             "kind": "ticked",
             "sha": "91387956c56f6def9ae8a8bb335ad43c3fce4068",
             "text": "CT-10 \u2014 cruxeval watch-item re-check under real coder traffic [inference] (filed \u00b7 done when: th\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -5635,7 +5635,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 29,
+      "age_days": 30,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
