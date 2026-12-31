@@ -194,27 +194,27 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-31T14:12:54Z",
-  "head_sha": "526ae36275882fb5d6950cfe1727f558bfee564c",
+  "generated_at": "2026-12-31T16:07:02Z",
+  "head_sha": "1bcdc98eebf8806531baee47af398ba1a397774a",
   "inflow_summary": {
-    "churn_48h": 67,
-    "churn_7d": 509,
+    "churn_48h": 60,
+    "churn_7d": 487,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 65,
+      "ticked": 58,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 52,
-      "ticked": 457,
+      "removed_declined": 46,
+      "ticked": 441,
       "transferred_folded": 0
     },
-    "closed_48h": 65,
-    "closed_7d": 457,
+    "closed_48h": 58,
+    "closed_7d": 441,
     "followup_48h": 12,
-    "followup_7d": 55,
+    "followup_7d": 51,
     "intake_48h": 69,
     "intake_7d": 184,
     "retired_churn_48h": [],
@@ -242,12 +242,12 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -256,7 +256,7 @@
           "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -281,7 +281,7 @@
             "kind": "ticked",
             "sha": "87ac720093f55d630e312a00721fc1412d27339e",
             "text": "[inference] MD-9 A/B test sentinel suite with deep_research_mode 0/1 (>=+5pp gate, INFERENCE-GAT\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -1416,12 +1416,12 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1430,7 +1430,7 @@
           "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -1455,7 +1455,7 @@
             "kind": "ticked",
             "sha": "47da9a6bb9d27260518ca28e9a3123686f41a82d",
             "text": "[non-inference] Grounded on live `v14.2.1@afb3717a1` (where `KVC-GATESIGHT-HIPGRAPH-SAFE-CAPTURE\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -1599,12 +1599,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 1,
         "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1613,7 +1613,7 @@
           "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 1,
         "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 9,
@@ -1638,7 +1638,7 @@
             "kind": "ticked",
             "sha": "a2c4050dc977578301758a6f857ba9ad0c35012e",
             "text": "[inference] On experimental `llama.cpp` `gfx90a` branch (sealed `v14.2.1` untouched): (a) test S\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -1647,7 +1647,7 @@
             "kind": "ticked",
             "sha": "83d651d4c23b3f1873b4328e9a9202a26247bc41",
             "text": "[inference] On experimental `llama.cpp` `gfx90a` branch (sealed `v14.2.1` untouched; **STRICT `M\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -2228,22 +2228,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 39,
+        "churn_48h": 2,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 37,
+          "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 37,
+        "closed_48h": 2,
+        "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2276,7 +2276,7 @@
             "kind": "ticked",
             "sha": "afbc17c0bc646376882b78a57077995ddb1fb3f9",
             "text": "[non-inference] Prototype training-free Spatial PHOTON 2D near/far/relevance patch grouping (`in\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -2426,22 +2426,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 19,
+        "churn_48h": 1,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 19,
+        "closed_48h": 1,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -2465,7 +2465,7 @@
             "kind": "ticked",
             "sha": "4ceedbc1c58537d8234d006fad0430bdce3424cd",
             "text": "[non-inference] Offline CPU-only low-bit screens (`Cool-48T Nodes 2+3`, zero GPU): (a) derive an\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -2909,7 +2909,7 @@
       "id": "INF-88",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 21,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2918,14 +2918,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 5,
-          "ticked": 16,
+          "removed_declined": 1,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 16,
+        "closed_7d": 9,
         "followup_48h": 0,
-        "followup_7d": 5,
+        "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 5,
@@ -3013,42 +3013,6 @@
             "ts": "2026-12-25T22:02:18+00:00",
             "via": "handoffs(s5): apply operator Round-2 decisions (close EP",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[inference] Establish first two evidence packages and portable scripts. Derive requested GPU-hou\u2026",
-            "ts": "2026-12-24T15:31:20+00:00",
-            "via": "chore(backlog): land Wave-9B non-inference partition (8 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[inference] Stage scripts and inputs in isolated, license-compliant environments without credent\u2026",
-            "ts": "2026-12-24T15:31:20+00:00",
-            "via": "chore(backlog): land Wave-9B non-inference partition (8 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[operator-decision] Independent technical and editorial review. Ensure every public-facing claim\u2026",
-            "ts": "2026-12-24T15:31:20+00:00",
-            "via": "chore(backlog): land Wave-9B non-inference partition (8 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[operator-decision] Reusable evidence package and independent review complete, including product\u2026",
-            "ts": "2026-12-24T15:31:20+00:00",
-            "via": "chore(backlog): land Wave-9B non-inference partition (8 ",
-            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -3093,43 +3057,52 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 52,
-      "dispatchable": 8,
+      "closed": 53,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 0,
-        "operator_gated": 6
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 33,
+        "churn_48h": 10,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 31,
+          "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 31,
+        "closed_48h": 10,
+        "closed_7d": 32,
         "followup_48h": 1,
         "followup_7d": 3,
         "intake_48h": 14,
         "intake_7d": 34,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-31",
+            "dest": null,
+            "id": "COLAB-STABLEREINFORCE-TAM-VS-SDPO-1",
+            "kind": "ticked",
+            "sha": "1bcdc98eebf8806531baee47af398ba1a397774a",
+            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`2\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-31",
             "dest": null,
@@ -3191,15 +3164,6 @@
             "kind": "ticked",
             "sha": "a48d92cb21331fcec7c8257de84576cbdf73cc5c",
             "text": "[inference] Replicate the `A4.T12` linear-probe protocol (`intake-5124`, *What Transformer FFNs \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-30",
-            "dest": null,
-            "id": "S4-RL-STABILITY-TAM-PASSK64-AND-TAIL-GATES-1",
-            "kind": "ticked",
-            "sha": "c1120913410992a1f87c41eda7cbc0724f3f0701",
-            "text": "[non-inference] Zero-CU Colab S4 trainer & promotion-gate hardening in `epyc-inference-research`\u2026",
             "window_48h": true
           }
         ],
@@ -3284,7 +3248,7 @@
       },
       "last_advanced": "2026-12-31",
       "next_action": "All unblocked Dec-29 Colab tasks closed (43/45); 2 open items held (PHOTON-KV 27B, DS41F-1214 DFlash2) pending operator un-hold",
-      "open": 8,
+      "open": 7,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -3589,7 +3553,7 @@
       "id": "RTG-02",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 28,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3598,12 +3562,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 7,
-          "ticked": 21,
+          "removed_declined": 5,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 21,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -4302,7 +4266,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 11,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -4312,11 +4276,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 10,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 10,
+        "closed_7d": 7,
         "followup_48h": 1,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -4572,7 +4536,7 @@
       "id": "RTG-36",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 14,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4582,11 +4546,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 14,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4749,12 +4713,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 3,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4763,7 +4727,7 @@
           "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 3,
         "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -4806,7 +4770,7 @@
             "kind": "ticked",
             "sha": "911487af959a1587c6231bb7b4ece9d05c944a51",
             "text": "[non-inference] **STRICT `MITNC-1.0` CLEAN-ROOM FIREWALL (`D1`, ZERO `alesha-pro/llm.asm` code/a\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -4815,7 +4779,7 @@
             "kind": "ticked",
             "sha": "7b020ad7172599a2330bf35811b439d99796e446",
             "text": "[inference] Backport upstream `llama.cpp` PR `#35898` (`25c79c8`, `is_other` outgoing-slot promp\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
