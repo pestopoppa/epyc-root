@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-31T16:58:44Z",
-  "head_sha": "fe0fe9e94add354d11d02ed6e1f8550ddf262c19",
+  "generated_at": "2026-12-31T17:05:05Z",
+  "head_sha": "5e797ff9fe600176055d2caef752e508ad891724",
   "inflow_summary": {
-    "churn_48h": 62,
-    "churn_7d": 488,
+    "churn_48h": 63,
+    "churn_7d": 489,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 60,
+      "ticked": 61,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 45,
-      "ticked": 443,
+      "ticked": 444,
       "transferred_folded": 0
     },
-    "closed_48h": 60,
-    "closed_7d": 443,
+    "closed_48h": 61,
+    "closed_7d": 444,
     "followup_48h": 12,
     "followup_7d": 51,
     "intake_48h": 69,
@@ -3057,13 +3057,13 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 55,
-      "dispatchable": 5,
+      "closed": 56,
+      "dispatchable": 4,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 2,
+        "dep_blocked": 1,
         "inference_gated": 0,
         "operator_gated": 3
       },
@@ -3071,29 +3071,38 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 36,
+        "churn_48h": 13,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 34,
+          "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 34,
+        "closed_48h": 13,
+        "closed_7d": 35,
         "followup_48h": 1,
         "followup_7d": 3,
         "intake_48h": 14,
         "intake_7d": 34,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-31",
+            "dest": null,
+            "id": "COLAB-SELFFORGE-QWEN-REPAIR-LORA-1",
+            "kind": "ticked",
+            "sha": "5e797ff9fe600176055d2caef752e508ad891724",
+            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`3\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-31",
             "dest": null,
@@ -3155,15 +3164,6 @@
             "kind": "ticked",
             "sha": "2b43d762d2eef876d737ee1072f3ae6026652e91",
             "text": "[inference] Normalize the `Newiz430/Geometric-Decomposition` (`intake-5121`/`5122`) triple-hyphe\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-30",
-            "dest": null,
-            "id": "COLAB-FLASHLIGHT-QSD-ROTATION-1",
-            "kind": "ticked",
-            "sha": "25cf9e2cf11705f5ff0637121cf23dbc180753d6",
-            "text": "[inference] Run a Colab S4 pilot learning a `FLASHLight` (`intake-5103`) Cayley-parameterized re\u2026",
             "window_48h": true
           }
         ],
@@ -3248,7 +3248,7 @@
       },
       "last_advanced": "2026-12-31",
       "next_action": "All unblocked Dec-29 Colab tasks closed (43/45); 2 open items held (PHOTON-KV 27B, DS41F-1214 DFlash2) pending operator un-hold",
-      "open": 5,
+      "open": 4,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
