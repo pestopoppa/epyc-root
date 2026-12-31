@@ -953,29 +953,56 @@
       "closed": 50,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 31,
+        "churn_48h": 10,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 29,
+          "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 29,
-        "followup_48h": 0,
-        "followup_7d": 2,
+        "closed_48h": 10,
+        "closed_7d": 32,
+        "followup_48h": 1,
+        "followup_7d": 3,
         "intake_48h": 10,
         "intake_7d": 29,
         "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-31",
+            "dest": null,
+            "id": "COLAB-DF2-RELAYSPEC-AUF-MAPS-1",
+            "kind": "ticked",
+            "sha": "2b43d762d2eef876d737ee1072f3ae6026652e91",
+            "text": "[inference] Run an unblocked `<=1 G4-h` (`~12 CU`) Colab S4 pilot reusing `colab_df2_ft1_qwen4_r\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-31",
+            "dest": null,
+            "id": "COLAB-RLVR-BOUNDARY-REPLAY-QWEN3-4B-1",
+            "kind": "ticked",
+            "sha": "2b43d762d2eef876d737ee1072f3ae6026652e91",
+            "text": "[inference] Re-run our closed TILDA pilot's `base`, `GRPO`, and `SDPO` checkpoints (`Qwen3-4B-Th\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-31",
+            "dest": null,
+            "id": "COLAB-GEOM-DECOMP-LATENT-SFT-1",
+            "kind": "ticked",
+            "sha": "2b43d762d2eef876d737ee1072f3ae6026652e91",
+            "text": "[inference] Normalize the `Newiz430/Geometric-Decomposition` (`intake-5121`/`5122`) triple-hyphe\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-30",
             "dest": null,
@@ -1020,36 +1047,18 @@
             "sha": "d073406a403c6340d8551331bac687f991dfd1b9",
             "text": "[inference] Execute a Dec-8-approved **`<=5 G4-h` (`<=62 CU`)** two-seed Colab S4 pilot comparin\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "COLAB-TORCHSPEC-V2-DF2-REPLAY-PILOT-1",
-            "kind": "ticked",
-            "sha": "e4c538f1f488e3d697eea83f126d5c1fce446aa8",
-            "text": "[inference] Execute a Dec-8-approved **`<=3 G4-h` (`<=38 CU`)** Colab S4 pilot validating `Torch\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "COLAB-MOBIUS-FLASH-DMLORA-V5-1",
-            "kind": "ticked",
-            "sha": "a95a0e1f1ccf40a4ee05d622e23f929cbef7c7b4",
-            "text": "[inference] Execute a Dec-8-approved **`<=1.5 G4-h` (`<=18 CU`)** Colab S4 pilot training a cust\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "S2E-LITE-HARBOR-REPLAY-AND-ORACLE-GATE-1",
-            "kind": "ticked",
-            "sha": "0194f93e40cafa6567ab0280542a8a18046063b0",
-            "text": "[non-inference] Zero-CU (`0.00 CU` Colab) local verification & harness port from Apache-2.0 `NVl\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
+          {
+            "date": "2026-12-31",
+            "id": "COLAB-SDPO-LORA-STACK-PILOT-1",
+            "intakes": [],
+            "title": "[inference] Apply the `k=64`-validated `SDPO` (`lam=1`, `EIR@7fbfde47b`) Colab post-training rec\u2026",
+            "ts": "2026-12-31T01:06:21+00:00",
+            "via": "handoffs(s4): close 7/7 Dec-30 Colab sprint (RLVR SDPO G",
+            "window_48h": true
+          },
           {
             "date": "2026-12-25",
             "id": "V141-COLAB-CATALYZED-FT-RECIPE",
@@ -1129,7 +1138,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-30",
+      "last_advanced": "2026-12-31",
       "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
