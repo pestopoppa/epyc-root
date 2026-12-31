@@ -194,26 +194,26 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-31T11:29:50Z",
-  "head_sha": "e21a99dc532895c8f6bd18c8d5fb37d8c541b00a",
+  "generated_at": "2026-12-31T12:10:25Z",
+  "head_sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
   "inflow_summary": {
-    "churn_48h": 72,
-    "churn_7d": 603,
+    "churn_48h": 68,
+    "churn_7d": 602,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 70,
+      "ticked": 66,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 112,
-      "ticked": 491,
+      "ticked": 490,
       "transferred_folded": 0
     },
-    "closed_48h": 70,
-    "closed_7d": 491,
-    "followup_48h": 16,
+    "closed_48h": 66,
+    "closed_7d": 490,
+    "followup_48h": 13,
     "followup_7d": 109,
     "intake_48h": 69,
     "intake_7d": 187,
@@ -657,16 +657,16 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 195,
-      "closed_in_file": 56,
-      "dispatchable": 9,
+      "closed": 196,
+      "closed_in_file": 57,
+      "dispatchable": 8,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 2,
-        "operator_gated": 6
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "memory-program.md",
@@ -692,7 +692,7 @@
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 11,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -840,7 +840,7 @@
       },
       "last_advanced": "2026-12-30",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 10,
+      "open": 9,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -1360,7 +1360,7 @@
             "dest": null,
             "id": "SPEC-TUNDRA-ADAPTIVE-WIDTH-AND-ANS-1",
             "kind": "ticked",
-            "sha": "e21a99dc532895c8f6bd18c8d5fb37d8c541b00a",
+            "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Zero-GPU offline replay on our 624 live MI210 Qwen4 traces (where DFlash2 first-\u2026",
             "window_48h": true
           },
@@ -2038,7 +2038,7 @@
             "dest": null,
             "id": "GDN-MAMBAMOLT-AND-GHOSTCAKE-SCREEN-1",
             "kind": "ticked",
-            "sha": "e21a99dc532895c8f6bd18c8d5fb37d8c541b00a",
+            "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Zero-GPU offline Python/CPU feasibility & roofline screen on `Qwen3.6`/`Qwen4` G\u2026",
             "window_48h": true
           },
@@ -2431,7 +2431,7 @@
             "dest": null,
             "id": "SPEECH-TINYASR-HOTWORDS-AND-SERVER-CMP-1",
             "kind": "ticked",
-            "sha": "e21a99dc532895c8f6bd18c8d5fb37d8c541b00a",
+            "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Extend `epyc-orchestrator/src/voice/tinyasr_adapter.py` and `epyc-orchestrator/s\u2026",
             "window_48h": true
           },
@@ -2657,7 +2657,7 @@
             "dest": null,
             "id": "QUANT-COMPANION-TAIL-METRICS-AND-PANSOPHIA-1",
             "kind": "ticked",
-            "sha": "e21a99dc532895c8f6bd18c8d5fb37d8c541b00a",
+            "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] **STRICT CLEAN-ROOM FIREWALL (`MIT Tundra@ae38e0d2` ONLY \u2014 ZERO `MITNC-1.0`/`Opt\u2026",
             "window_48h": true
           },
@@ -3310,22 +3310,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 34,
+        "churn_48h": 9,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 32,
+          "ticked": 31,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 32,
+        "closed_48h": 9,
+        "closed_7d": 31,
         "followup_48h": 1,
         "followup_7d": 3,
         "intake_48h": 14,
@@ -3338,7 +3338,7 @@
             "dest": null,
             "id": "COLAB-SDPO-STACK-DECONTAM-AND-RETENTION-1",
             "kind": "ticked",
-            "sha": "e21a99dc532895c8f6bd18c8d5fb37d8c541b00a",
+            "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Amend & package zero-CU prep for **already-open `COLAB-SDPO-LORA-STACK-PILOT-1`*\u2026",
             "window_48h": true
           },
@@ -3819,7 +3819,7 @@
             "dest": null,
             "id": "AP-EVIMAP-RERUN-GATE-AND-CREDIT-1",
             "kind": "ticked",
-            "sha": "e21a99dc532895c8f6bd18c8d5fb37d8c541b00a",
+            "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Port MIT `EviMap` (`intake-5165`/`5180`/`5181`, evaluated on `Qwen3.8-27B`/`Qwen\u2026",
             "window_48h": true
           },
@@ -4248,7 +4248,7 @@
             "dest": null,
             "id": "RTG-RASC-REVERSIBILITY-SHADOW-GATE-1",
             "kind": "ticked",
-            "sha": "e21a99dc532895c8f6bd18c8d5fb37d8c541b00a",
+            "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Implement `RASC` (`intake-5164`) default-off reversibility-aware shadow gate `1[\u2026",
             "window_48h": true
           },
@@ -4257,7 +4257,7 @@
             "dest": null,
             "id": "RTG-TOKENARB-MIDTURN-REPLAY-1",
             "kind": "ticked",
-            "sha": "e21a99dc532895c8f6bd18c8d5fb37d8c541b00a",
+            "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Implement an offline replay overlay for `Token Arbitrage` (`intake-5163`) over e\u2026",
             "window_48h": true
           },
@@ -4266,7 +4266,7 @@
             "dest": null,
             "id": "RTG-STITCH-REALTRACE-DETECTOR-CPU-1",
             "kind": "ticked",
-            "sha": "e21a99dc532895c8f6bd18c8d5fb37d8c541b00a",
+            "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Build and CPU-train a `STITCH`-style (`intake-5166`, ~22 min on 1 CPU core \u2014 zer\u2026",
             "window_48h": true
           },
@@ -5316,12 +5316,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 6,
         "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -5330,9 +5330,9 @@
           "ticked": 40,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 6,
         "closed_7d": 40,
-        "followup_48h": 4,
+        "followup_48h": 1,
         "followup_7d": 11,
         "intake_48h": 4,
         "intake_7d": 12,
@@ -5344,7 +5344,7 @@
             "dest": null,
             "id": "SWARM-LETTA-COLABFOLD-NANOCLIMB-BENCH-1",
             "kind": "ticked",
-            "sha": "e21a99dc532895c8f6bd18c8d5fb37d8c541b00a",
+            "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Build the **standalone operator-startable swarm measurement harness** (`Items 9-\u2026",
             "window_48h": true
           },
@@ -5353,7 +5353,7 @@
             "dest": null,
             "id": "HARNESS-CONJUGACY-BOUNDARY-AND-RECOVERY-1",
             "kind": "ticked",
-            "sha": "e21a99dc532895c8f6bd18c8d5fb37d8c541b00a",
+            "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Distill MIT `LispMachineLab/harness-conjugacy` (`intake-5158`..`5162`, zero Lean\u2026",
             "window_48h": true
           },
@@ -5400,7 +5400,7 @@
             "kind": "ticked",
             "sha": "aaad200b1bed991d742f8f9611057dc406515825",
             "text": "[non-inference] Phase 2 (Guarded Execution + Staged Confirmation + Opt-In Visual Fallback): exte\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -5409,7 +5409,7 @@
             "kind": "ticked",
             "sha": "cb810b1001ba0c48b701598659bdf075a1df56a6",
             "text": "[non-inference] Phase 1 (Read-Only Sense & Ghost-Highlight Dry-Run, zero live gestures): extend \u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -5429,7 +5429,7 @@
             "title": "[non-inference] Phase 1 (Read-Only Sense & Ghost-Highlight Dry-Run, zero live gestures): extend \u2026",
             "ts": "2026-12-29T11:38:25+00:00",
             "via": "handoffs(ufh): register 3-phase Android Phone UI Control",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -5438,7 +5438,7 @@
             "title": "[non-inference] Phase 2 (Guarded Execution + Staged Confirmation + Opt-In Visual Fallback): exte\u2026",
             "ts": "2026-12-29T11:38:25+00:00",
             "via": "handoffs(ufh): register 3-phase Android Phone UI Control",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -5447,7 +5447,7 @@
             "title": "[non-inference] Phase 3 (Continuous Hands-Free Skydive Duplex Loop): connect `clients/android/uf\u2026",
             "ts": "2026-12-29T11:38:25+00:00",
             "via": "handoffs(ufh): register 3-phase Android Phone UI Control",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
