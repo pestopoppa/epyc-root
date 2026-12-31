@@ -643,3 +643,11 @@
       · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_llamacpp_cdna_mmvq.md` `research/deep-dives/intake-20261230-dec30/w1_sglang_dflash_cdna.md`
       · tier: opus
 - **M2 (monitor, no box):** Track exact quantitative triggers for KRN-LES-RESIDENT-FIRST-HYBRID-MOE-1, TUNDRA-KVARN-WAVE64-1, NANO392 microprobes, C2A 2-MI210 overlap, Tundra cvec/watchdog reviews, and COLAB-B-COMPILE-CACHE-1. *Monitor-only; zero active kernel work until parent P1/P3/P7 gates return GO.* (Durable monitor M2.. Ref: `research/deep-dives/intake-20261230-dec30/stage3-plan.md`.)
+
+### Research intake 2026-12-31 (`intake-20261231-dec31`)
+
+- [ ] **KRN-HIP-MOE-COUNTING-SORT-1** [inference] Backport upstream MIT `llama.cpp` PR `#36189` (`intake-5148`, `879dd6d`) replacing the `O(E*T*k)` host-side per-expert scan in `ggml_cuda_mul_mat_id` with the two-pass `O(T*k + E)` counting sort (preserving output order, duplicate expert IDs, `-1` skipped slots, and adding the reviewer-requested `GGML_ASSERT` index bound on `expert_to_use`) onto an experimental `v14.2.3` branch, and verify ROCm `MUL_MAT_ID` TBO parity + MI210 `gfx90a` Qwen4-35B-A3B / DS41F prefill & decode ABBA — done when: ROCm `MUL_MAT_ID` TBO passes `100%` and paired MI210 ABBA latency/tok/s receipt with GO/DROP verdict is filed in `epyc-inference-research` (sealed `production/gpu` untouched) [owner: S1]
+      · done when: ROCm `MUL_MAT_ID` TBO passes `100%` and paired MI210 ABBA latency/tok/s receipt with GO/DROP verdict is filed in `epyc-inference-research` (sealed `production/gpu` untouched) [owner: S1]
+      · gate: none        · inputs: `research/deep-dives/intake-20261231-dec31/w0_llamacpp_prs.md`
+      · tier: opus
+- **M2 (monitor, no box):** Monitor at 0.00 CU: port #35442 (-ctks/-ctvs) if an ISWA target enters the active fleet or all-SWA DFlash2 KV becomes VRAM-bound; evaluate GGUFlash planar INT8 repack only if P2 invariance shows an HBM-BW gap vs EXL3/MMQ; open MambaMolt/GhostCake C++/HIP ports only if P4 clears GO; retain Tundra@cbae35ca on-demand pinned vision projector & #34126 im2col/mmq-few sub-items as reference. *Monitor-only; triggers bound to P2/P4 receipts or future ISWA serving.* (Durable monitor M2 in handoffs/active/kernel-champion-and-promotion.md.. Ref: `research/deep-dives/intake-20261231-dec31/stage3-plan.md`.)

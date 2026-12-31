@@ -932,3 +932,10 @@ Historical notes for AP-55-ARM:
       · done when: targeted pytest + ruff and offline frozen-actor rubric/transfer replay pass [owner: S3]
       · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_selfforge_autoclimb.md` `research/deep-dives/intake-20261230-dec30/w0_rsigalaxy_inlines.md`
       · tier: sonnet
+
+### Research intake 2026-12-31 (`intake-20261231-dec31`)
+
+- [ ] **AP-EVIMAP-RERUN-GATE-AND-CREDIT-1** [non-inference] Port MIT `EviMap` (`intake-5165`/`5180`/`5181`, evaluated on `Qwen3.8-27B`/`Qwen3.8-Flash-Next`) offline behind a default-off AutoPilot BSV-2 sub-flag and AutoKernel `RunScopedForum`: pin an `EviMap/EviMap` commit, transcribe `verse/evolution/{probes,gates,evimap}.py` into pure-function unit-tested fixtures, and add (a) per-task run histories with Jeffreys estimate `p=(k+0.5)/(n+1)`, stability groups (`stable pass`/`stable fail`/`unstable`), and stratified screening slots; (b) Eq.-8 leader-only rerun on the same accept tasks with fixed parent estimates (`G2 > 0` and mean gain `>= 0.5*sigma_t`); and (c) Eq.-9 strict fix credit (`>=2` consistent prior parent outcomes + `2` candidate reversals), keeping `ledger.py`-style records as control arm (zero live `E24` impact) — done when: pure-function fixture tests, AutoPilot/AutoKernel shadow wiring, and targeted pytest + ruff pass in `epyc-orchestrator`/`epyc-inference-research` (`0.00 CU`) [owner: S3]
+      · done when: pure-function fixture tests, AutoPilot/AutoKernel shadow wiring, and targeted pytest + ruff pass in `epyc-orchestrator`/`epyc-inference-research` (`0.00 CU`) [owner: S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20261231-dec31/w0_evimap_lorarank.md` `research/deep-dives/intake-20261231-dec31/w1_evimap_lora_code.md`
+      · tier: sonnet

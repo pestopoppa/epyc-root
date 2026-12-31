@@ -558,3 +558,10 @@ Historical notes for M-20:
       · done when: targeted pytest + ruff pass and offline probe discrimination receipt is filed (`0.00 CU` Colab) [owner: S3]
       · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_hindsight_rulings.md` `research/deep-dives/intake-20261230-dec30/w0_memory_dreaming_selfplay.md`
       · tier: sonnet
+
+### Research intake 2026-12-31 (`intake-20261231-dec31`)
+
+- [ ] **MEM-WEAVE-PREREASONING-GRAPH-PASS-1** [inference] Run Daniele's still-untested **Weave-8B pre-reasoning context-graph pass** (`Item 11`, `CC-BY-NC-4.0` cleared for personal non-commercial lab per `RULING-20261230-001`; explicitly **NOT** reopening dropped memory-selection replacement `MEM-WEAVE-8B-RELATIONAL-REPLAY-1`): on held-out multi-snippet tasks (`50-200` retrieved memories, handoffs, or tool snippets), run a paired offline evaluation of `frontdoor` and `worker_fast` across 3 arms: (1) raw original retrieved context, (2) context + compact deterministic dedup/dependency baseline annotation, and (3) context + Weave-8B 1-pass relation graph (duplication, linking, ordering, dependency, stance) — measuring answer accuracy, reasoning tokens, and end-to-end latency including the Weave forward pass (inference-only, zero training; runnable locally on MI210/CPU or `<=0.5 CU` Colab L4 offline pass) — done when: paired 3-arm accuracy, reasoning-token, and E2E latency receipt with GO/DROP verdict is filed in `epyc-inference-research` [owner: S3+S4]
+      · done when: paired 3-arm accuracy, reasoning-token, and E2E latency receipt with GO/DROP verdict is filed in `epyc-inference-research` [owner: S3+S4]
+      · gate: none        · inputs: `research/deep-dives/intake-20261231-dec31/stage3-plan.md`
+      · tier: sonnet

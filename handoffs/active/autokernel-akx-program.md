@@ -667,3 +667,10 @@
       · done when: targeted pytest + ruff pass with synthetic failed-middle-job and ambiguous-send replay fixtures green [owner: S1+S3]
       · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_colabfold_a.md` `research/deep-dives/intake-20261230-dec30/w0_colabfold_b.md`
       · tier: sonnet
+
+### Research intake 2026-12-31 (`intake-20261231-dec31`)
+
+- [ ] **AKX-AITER-SMALLM-LMHEAD-AND-CU-TREE-1** [inference] Port MIT `ROCm/aiter` `#10113`/`#10116`/`#9075` (`intake-5154`/`5185`/`5195`) principles onto MI210 `gfx90a` (`104 CUs`, wave64, 64 KiB LDS): (a) prototype `LOAD_B_NK` N-major `[N,K]` weight-tile load with in-register transpose (`num_stages=1`, two thin entries over one body) plus exact-M scalar-FMA `smw` and `4x4x4 BF16 MFMA` `smbm` probes for few-row LM head (`M=2..16`, `N=248320`/`124160`, MTP/DFlash2 verify cost) and odd-N MoE gate (`N=513`) shapes; (b) add a CU-count-scoped tuning tree (`arch/<N>cu`, e.g. `gfx90a/104cu` with `DEFAULT` fallback + drift check) and dual HIP-graph-replay vs eager-host timing in AutoKernel — done when: `gfx90a` correctness/odd-N sweep, graph-vs-eager ABBA timing vs incumbent `mmf`/`mmvf`, and CU-tree unit tests are filed in `epyc-inference-research` [owner: S1]
+      · done when: `gfx90a` correctness/odd-N sweep, graph-vs-eager ABBA timing vs incumbent `mmf`/`mmvf`, and CU-tree unit tests are filed in `epyc-inference-research` [owner: S1]
+      · gate: none        · inputs: `research/deep-dives/intake-20261231-dec31/w0_aiter_tinyasr.md` `research/deep-dives/intake-20261231-dec31/w1_kernel_prs_aiter_vllm.md` `research/deep-dives/intake-20261231-dec31/w2_aiter_pansophia_codex.md`
+      · tier: opus

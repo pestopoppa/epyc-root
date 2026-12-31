@@ -1,0 +1,22 @@
+# w0_aiter_tinyasr: N-major LM-head GEMM mode for ROCm and a hotword-biased local STT server
+
+<!-- ENTRY: intake-5154 -->
+## intake-5154: ROCm/aiter#10113, LOAD_B_NK mode for few-row LM-head GEMMs on 80-CU gfx942
+
+This merged MIT-licensed PR adds LOAD_B_NK, a constexpr mode of the Triton a16w16 GEMM. In this mode the kernel loads the weight tile as [N, K], which is how a row-major weight is stored, and transposes it in registers instead of loading [K, N]. The target is the 124160 x 2560 BF16 LM head of Qwen3.8-Flash-Next on one of two TP ranks, at decode widths M = 3 to 64. That weight is 636 MB and is read once per decode step, so the GEMM is bound by memory bandwidth. Before this PR the shape had no 80-CU row and fell back to torch/hipBLASLt. With the mode, single-call graph-replay time on an MI308X drops 14 to 28 percent across 26 rows, for example from 269 to 197 microseconds at M = 3. End-to-end TPOT in SGLang with ATOM improves 1.1 to 3.2 percent, combined with the companion PRs. Results are bit-identical to torch, and the tile base is a 64-bit offset, so offsets past 2^31 stay correct.
+
+The design details transfer to our stack more than the gfx942 tile numbers do. First, the mode is one kernel body with two thin entry points. The default entry compiles to the same TTIR and AMDGCN as main and keeps the same host launch cost, which the reviewer re-timed. An earlier draft added an EVEN_N heuristic to every launch and cost about 1.4 microseconds per call, so the split was required. Second, tiles live in a per-CU-count config tree (gfx942/80cu) that is read as a whole, with a DEFAULT fallback. MI210 has 104 CUs, so AutoKernel tables keyed only by arch would miss this. The reviewer warned that byte-copied shape files in such a tree freeze silently. Third, the tuner keeps num_stages = 1 for this mode because pipelined tiles were about twice as slow. In the perturbation table, split-K, larger group sizes and narrow K blocks all lose, which gives a ready pruning list for an MI210 search.
+
+For gfx90a this maps to a few-row BF16 LM-head path at MTP and DFlash2 verification widths in our HIP fork, where only M = 1 has a CDNA2-specialised row dot today. The M bucketing rule (pad 17 to 256 up to multiples of 16) matches the small-M bucketing we already use. Verdict: adopt the patterns (AITER-A1, AITER-A2) and expand the companion PR #10116, which holds the M = 1 and 2 rows.
+
+<!-- ENTRY: intake-5173 -->
+## intake-5173: alesha-pro/tinyasr-server, OpenAI-compatible Rust STT with 2,000 hotwords
+
+tinyasr-server is an Apache-2.0 Rust wrapper around the TinyASR engine. It exposes the OpenAI Transcriptions endpoint on 127.0.0.1 plus /health and /v1/models. It decodes WAV natively and sends other formats through ffmpeg. The author reports about 40 ms per 3-second utterance on Apple Silicon with 4 threads and 100 to 200 MB of resident memory. The default model is a 31.8 MiB Russian-tuned pack that also covers English and Ukrainian. The server handles one recording at a time, queues two more, and answers 503 with Retry-After beyond that. Defaults are beam 4 and a hotword boost of 1.3, and the build uses target-cpu=native.
+
+The most useful part for us is the bundled engine patch. It raises the TinyASR hotword cap from 64 to 2,000 terms and adds a C API for an explicit phrase list. It also recovers quiet one- or two-word push-to-talk clips that previously came back empty, and it fixes an index overflow in the ARM i8mm matmul kernel. Our newly landed UFH-DUFLEX-PROFILES-AND-TINYASR-CPU-1 adapter binds the upstream C API through ctypes. Its function set covers load, file_new with language and beam, push, next, finish and free, but it has no phrase-list call, so technical vocabulary cannot be biased today. Our voice client already targets /v1/audio/transcriptions on the live :9000 STT service (INF-79), so the server is wire-compatible with what we run. Its HTTP layer adds little that we lack, so the main value is the engine patch and its hotword interface.
+
+Action TASR-A1 is to pin the patched engine, bind the phrase-list API in the adapter, and add a hotword arm to the frozen-WAV comparator against :9000. That run should measure WER on technical terms, per-utterance latency and peak RAM on four pinned EPYC threads. We decline to expand the Russian-tuned model card because our workload is English-first. Verdict: adopt the patterns.
+
+## Worker totals
+Two entries read in full. Thirteen PR tables were reviewed, 66 expansion decisions were made (one expand), and three ledger actions were filed.

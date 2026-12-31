@@ -1,0 +1,34 @@
+# w0_letta_swarms — Letta swarm architectures and the operator measurement experiment
+
+<!-- ENTRY: intake-5157 -->
+## intake-5157 — Studying Swarm Architectures (Letta, 2026-12-29)
+
+Letta compares three ways of coordinating a swarm, which it calls Message Board, Metaharness and Dynamic Workflows, on two long-horizon tasks (claim 0). Each architecture runs Claude Opus 5.5, GPT-6.3 Astra and Gemini 4 Neon, and one model serves as both orchestrator and workers within a run (claim 1). The first task gives a swarm eight B300 GPUs for six hours to speed up vLLM decoding of DeepSeek-V4.1-Flash. It is scored as decoding speedup on a fixed replay of 170 AgentX agent requests (claim 2). The second task, FrontierMemory v1.2, gives the swarm 60 minutes to turn past trajectories into memory files that a separate agent then uses (claim 3). Each architecture is tied to one open-source harness (table-1). SwarmChat runs persistent agents over shared logs, configured with an orchestrator. The DSH SuperAgent prototype dispatches isolated worker sessions and relays their reports. Letta Code has its orchestrator write JavaScript workflow scripts over ephemeral workers (claims 4–6). The architecture comparison is therefore also a comparison of three different harness implementations, and one of them is Letta's own product.
+
+The headline numbers are large. With Opus 5.5, changing only the harness moves mean decoding speedup from +12.6% under Metaharness to +42.3% under Message Board, with Dynamic Workflows at +32.8% (claim 7). Message Board wins inference optimization for every model: Astra reaches +41.7%, +19.9% and +35.0%, and Gemini 4 Neon +21.4%, +4.8% and +20.4% (claims 8–9). FrontierMemory is closer. Gemini 4 Neon is on the cost frontier at 57.8% for $32 with Message Board and 66.7% for $65 with Dynamic Workflows (claim 10). Opus scores 28/45, 19/45 and 27/45 (claim 11). A one-task gap on a 45-item suite should be read as a tie. The blog does not state how many runs sit behind each mean.
+
+Dynamic Workflows depends on how well the orchestrator writes code. Astra failed to spread all the past trajectories across workers and scored 14/45, against 25/45 with Message Board (claim 12). Message Board has its own cost risk on long runs. Agents chatting with each other trigger LLM calls that do not advance the task, and persistent agents keep growing their context (claim 13). Dynamic Workflows has the tighter cost envelope because the cost lives in one program the orchestrator writes (claim 14). Letta's explanation for Message Board's lead is peer messaging. SwarmChat was the only harness that let workers message each other directly (claim 15). Its agents shared profiling traces and failed hypotheses (claim 16). In one case a third worker caught an edge-case bug and sent the fix 36 seconds later, before the bug could waste GPU time (claim 17). In Dynamic Workflows, failed optimizations had to go back through the orchestrator between stages (claim 18).
+
+The finding that matters most for our local stack is the widening frontier gap. A single Flash agent reached +6.8% and a Flash swarm +11.3%, while Astra went from +13.7% to +33.6% (claim 19). The gap between the two models grew from 6.9 to 22.3 points (claim 20). Swarming amplifies a strong model more than it rescues a weak one. Letta's conclusion is that coordination alone moved results more than 3x, and that Metaharness, the isolated-worker default, trailed sharply (claim 21). All three arms shared one lead-plus-workers topology (claim 22). Letta names swarm-native training of open-weights models as the next step and cites Avalon-M1 and Wu et al. (claim 23). Both are flagged for Wave 1.
+
+This result has to be weighed against the matched-budget counterpoint from Paradigm 3 (intake-4943). There, teams of eight spent the budget about six times faster than one agent and lost 54 of 70 comparisons, and eight fresh sequential sessions beat the team. NanoClimb (intake-4898) adds that carrying prose across resets poisoned breakthroughs, while handing over only the best verified code won 14/14 paired trials. Letta does not match budgets, does not run a restarted single-agent control and does not test clean-context relays. Its claims are hypotheses for us to measure, not conclusions to adopt.
+
+**Operator experiment A: orchestration throughput on our split hardware.** The local resources are two MI210s plus EPYC NPS4 batch slots. Arm A1 is the current Metaharness-shaped dispatch: `run_pipeline` admits subtasks through `SlotReservationPool`/`admit` and gathers the results back at the orchestrator. Arm A2 is Dynamic Workflows. The orchestrator writes one executable plan (parallel, filter, merge) and a deterministic executor runs it with no LLM call between stages. Arm A3 is a peer-to-peer board. Workers post and read `RunScopedForum` entries and skip the orchestrator round-trip, under a hard cap on chatter tokens. Every arm replays the same frozen request set, with at least three interleaved repetitions per arm. The metrics are:
+
+- goodput, as verified completions per hour
+- per-slot utilization and idle gaps on GPU0, GPU1 and each NPS4 quadrant
+- p50 and p95 latency
+- prefix-cache hit (`cache_n`/`prompt_n`)
+- orchestrator round-trips
+- chatter share of the `WeightedTokenLedger` total
+
+The work stays offline, away from `:8198`, and holds BUS_PROTOCOL resource leases.
+
+**Operator experiment B: an escalation tier for hard tasks.** All arms run at matched `WeightedTokenLedger` budgets, whose weights are 1.0 for output, 0.25 for uncached input and 0.02 for cached input.
+
+- **B1** is a PLUMB-style swarm: one strong integrator, K fast explorers on local slots, and a shared board for profiling and failed hypotheses. Merges are gated by `SingleWriterBoard` leases and a blind `PeerVerificationReceipt`.
+- **B2** follows NanoClimb: clean-context legs that pass on only the best verified code.
+- **B3** is `restarted_single_agent`.
+- **B4** is `best_of_k_solo`.
+
+B3 and B4 are the controls the ledger already requires before it will report any rows. The tasks are CPU-only simulator take-homes and AutoKernel kernel tasks under blind verification, with `GpuCreditLedger` reserving verifier capacity. The output is a curve of best verified score against weighted tokens for each arm. To test the escalation trigger, replay the logs and route to B1 only in three cases: after two failed verifications, when progress plateaus within a budget window, or when the plan splits into at least three disjoint write scopes. The frontier-gap result implies the integrator must be the strongest model available. If B1 does not beat both B3 and B4 at equal budget, the escalation tier is not adopted. Next: Stage-3 reviews SWARM-ORCH-TOPOLOGY-THROUGHPUT-1 and SWARM-HARD-TASK-ESCALATION-TIER-1 with the operator.

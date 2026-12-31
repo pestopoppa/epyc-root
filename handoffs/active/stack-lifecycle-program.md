@@ -403,3 +403,8 @@ completed governance history through 2026-06-19 is compacted under
 
 - **K1 (knowledge-only, no box):** Record re-encounter pointers in Stage-4 progress/digest logs without minting duplicate intake IDs (delta releases like nanoattention v0.3.92 -> intake-5085 and ColabFold sub-repos -> intake-5088..5092 received fresh version-bound IDs). *Knowledge-only; no active checkbox.* (Closed as knowledge-only K1.. Ref: `research/deep-dives/intake-20261230-dec30/stage3-plan.md`.)
 - **K2 (knowledge-only, no box):** Archive custody manifest alongside Stage-4 dive bundle and fix html_sidecar false positive in T17 so future static GitHub Pages sites close FULL cleanly. *Knowledge-only; no active checkbox.* (Closed as knowledge-only K2.. Ref: `research/deep-dives/intake-20261230-dec30/stage3-plan.md`.)
+
+### Research intake 2026-12-31 (`intake-20261231-dec31`)
+
+- **K1 (knowledge-only, no box):** Record all re-encounters cleanly in K1 with zero duplicate intake IDs while explicitly routing Daniele's unbuilt ColabFold/NanoClimb/Letta measurement harness to P7 and untested Weave-8B pre-reasoning context-graph pass to P8. *Knowledge-only ledger update in Stage 4.* (Recorded as K1 in stage3-plan.md and stack-lifecycle-program.md.. Ref: `research/deep-dives/intake-20261231-dec31/stage3-plan.md`.)
+- **K2 (knowledge-only, no box):** Record exact custody receipts in K2, confirming clean saturation at Wave k=2 (54 entries, 0 audit errors, 0 waivers, 0 SC76 not_entailed). *Knowledge-only custody record in Stage 4.* (Recorded as K2 in stage3-plan.md and stack-lifecycle-program.md.. Ref: `research/deep-dives/intake-20261231-dec31/stage3-plan.md`.)

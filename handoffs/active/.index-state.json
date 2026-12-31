@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 47
+      "open": 63
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,13 +28,13 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 98
+      "open": 105
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 47
+      "open": 49
     }
   },
   "duplicates": {},
@@ -220,12 +220,12 @@
       "closed_in_file": 85,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -234,14 +234,14 @@
           "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
-        "intake_7d": 12,
+        "intake_48h": 3,
+        "intake_7d": 10,
         "open_followup_backed": 2,
-        "open_intake_backed": 0,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-30",
@@ -277,7 +277,7 @@
             "kind": "ticked",
             "sha": "4325f2bb59be7be69d1968bdf44a8f78b0e2ac68",
             "text": "[non-inference] Upgrade AutoKernel / INF-82 runner & acceptance contracts in `epyc-inference-res\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -365,7 +365,7 @@
             "title": "[non-inference] Upgrade AutoKernel / INF-82 runner & acceptance contracts in `epyc-inference-res\u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-26",
@@ -383,7 +383,7 @@
         ]
       },
       "last_advanced": "2026-12-30",
-      "open": 2,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -392,7 +392,7 @@
       },
       "row_id": "INF-82",
       "state": "active",
-      "total": 240
+      "total": 241
     },
     "autokernel-loop.md": {
       "archived_closed": 1269,
@@ -465,12 +465,12 @@
       "closed_in_file": 81,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -479,14 +479,14 @@
           "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 3,
-        "intake_48h": 4,
+        "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 17,
-        "open_intake_backed": 7,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-30",
@@ -522,7 +522,7 @@
             "kind": "ticked",
             "sha": "97861074e76b4fcb7c103128f23467f13afe5aac",
             "text": "[non-inference] Consolidate 4 bounded pure-CPU orchestrator primitives in `epyc-orchestrator@ecc\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -637,7 +637,7 @@
             "title": "[non-inference] Consolidate 4 bounded pure-CPU orchestrator primitives in `epyc-orchestrator@ecc\u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -653,7 +653,7 @@
         ]
       },
       "last_advanced": "2026-12-30",
-      "open": 24,
+      "open": 25,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -662,7 +662,7 @@
       },
       "row_id": "RTG-02",
       "state": "active",
-      "total": 419
+      "total": 420
     },
     "benchmark-suites.md": {
       "archived_closed": 75,
@@ -954,7 +954,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
-        "churn_7d": 34,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -964,17 +964,17 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 32,
+          "ticked": 31,
           "transferred_folded": 0
         },
         "closed_48h": 10,
-        "closed_7d": 32,
+        "closed_7d": 31,
         "followup_48h": 1,
         "followup_7d": 3,
-        "intake_48h": 10,
-        "intake_7d": 29,
-        "open_followup_backed": 3,
-        "open_intake_backed": 0,
+        "intake_48h": 7,
+        "intake_7d": 27,
+        "open_followup_backed": 9,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-31",
@@ -1139,7 +1139,7 @@
         ]
       },
       "last_advanced": "2026-12-31",
-      "open": 3,
+      "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1148,7 +1148,7 @@
       },
       "row_id": "INF-89",
       "state": "active",
-      "total": 53
+      "total": 60
     },
     "context-and-token-economy.md": {
       "archived_closed": 213,
@@ -1175,7 +1175,7 @@
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 4,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 16,
         "open_intake_backed": 6,
@@ -1302,7 +1302,7 @@
             "title": "[inference] Zero-CU local GGUF screens on MI210 (`v14.2.1` GS-OFF) & Cool-48T Nodes 2+3 using re\u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -1410,10 +1410,10 @@
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 3,
-        "intake_7d": 7,
+        "intake_48h": 2,
+        "intake_7d": 6,
         "open_followup_backed": 0,
-        "open_intake_backed": 5,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -1534,7 +1534,7 @@
             "title": "[inference] (a) Cherry-pick upstream `llama.cpp` PR `#35105` (`8fac5f1`, skip `src1` activation \u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -1562,7 +1562,7 @@
         ]
       },
       "last_advanced": "2026-12-28",
-      "open": 5,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1571,7 +1571,7 @@
       },
       "row_id": "INF-70",
       "state": "active",
-      "total": 232
+      "total": 234
     },
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
@@ -1580,12 +1580,12 @@
       "closed_in_file": 136,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1594,12 +1594,12 @@
           "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 5,
+        "intake_48h": 0,
+        "intake_7d": 3,
         "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -1610,7 +1610,7 @@
             "kind": "ticked",
             "sha": "4ebd524104418235dd6bc26debb4b46340dcd228",
             "text": "[non-inference] Extend `epyc-inference-research@520484fcb` DS41F/Q38FN `moe_cache` trace replay \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -1689,7 +1689,7 @@
             "title": "[non-inference] Extend `epyc-inference-research@520484fcb` DS41F/Q38FN `moe_cache` trace replay \u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -1713,30 +1713,6 @@
             "title": "[inference] Run a paired DeepSeek-V4.1-Flash hybrid ABBA (48T Nodes 2+3 + 2x MI210) testing Stra\u2026",
             "ts": "2026-12-25T12:19:41+00:00",
             "via": "research-intake 2026-12-25 Stage 4: land 155 entries, 52",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": "DS41F-GSQ-RCO-IQ1M-KLD-PLACE-1",
-            "intakes": [
-              "intake-4500"
-            ],
-            "title": "[inference] Download ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF IQ1_M (121.04 GB) plus En\u2026",
-            "ts": "2026-12-24T10:12:32+00:00",
-            "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": "DS41F-LINEAR-INDEXER-REPLAY-AND-PORT-1",
-            "intakes": [
-              "intake-4542",
-              "intake-4541",
-              "intake-4502"
-            ],
-            "title": "[inference] Profile LIGHTNING_INDEXER + TOP_K (+ candidate get_rows) share of DeepSeek-V4.1-Flas\u2026",
-            "ts": "2026-12-24T10:12:32+00:00",
-            "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
             "window_48h": false
           }
         ]
@@ -1932,12 +1908,12 @@
       "closed_in_file": 69,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1946,11 +1922,11 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 6,
         "open_intake_backed": 3,
@@ -1962,7 +1938,7 @@
             "kind": "ticked",
             "sha": "b1ecfaeec2c07d42d76476a00379ba892f518c7a",
             "text": "[non-inference] Port `benchrel` exact closed-form reliability decomposition (`intake-4996`, `504\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -2049,7 +2025,7 @@
             "title": "[non-inference] Port `benchrel` exact closed-form reliability decomposition (`intake-4996`, `504\u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-26",
@@ -2098,7 +2074,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 45,
+        "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2108,17 +2084,17 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 39,
+          "ticked": 38,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 39,
+        "closed_7d": 38,
         "followup_48h": 4,
         "followup_7d": 11,
         "intake_48h": 2,
-        "intake_7d": 11,
+        "intake_7d": 10,
         "open_followup_backed": 33,
-        "open_intake_backed": 10,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-30",
@@ -2301,7 +2277,7 @@
         ]
       },
       "last_advanced": "2026-12-30",
-      "open": 42,
+      "open": 44,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2313,7 +2289,7 @@
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 469
+      "total": 471
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
@@ -2340,10 +2316,10 @@
         "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 10,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 12,
         "open_followup_backed": 2,
-        "open_intake_backed": 1,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -2498,7 +2474,7 @@
             "title": "[inference] On experimental `llama.cpp` `gfx90a` branch (sealed `v14.2.1` untouched): (a) test S\u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -2510,7 +2486,7 @@
             "title": "[inference] On experimental `llama.cpp` `gfx90a` branch (sealed `v14.2.1` untouched; **STRICT `M\u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -2527,7 +2503,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 3,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2536,7 +2512,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 423
+      "total": 424
     },
     "knowledge-pipelines.md": {
       "archived_closed": 149,
@@ -2653,10 +2629,10 @@
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 4,
-        "intake_48h": 7,
+        "intake_48h": 5,
         "intake_7d": 11,
         "open_followup_backed": 2,
-        "open_intake_backed": 5,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-30",
@@ -2829,7 +2805,7 @@
         ]
       },
       "last_advanced": "2026-12-30",
-      "open": 7,
+      "open": 9,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2838,7 +2814,7 @@
       },
       "row_id": "RTG-58",
       "state": "active",
-      "total": 600
+      "total": 602
     },
     "long-context-program.md": {
       "archived_closed": 138,
@@ -2847,26 +2823,26 @@
       "closed_in_file": 54,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 23,
+        "churn_48h": 2,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 19,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 19,
+        "closed_48h": 2,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 4,
-        "intake_48h": 1,
-        "intake_7d": 5,
+        "intake_48h": 0,
+        "intake_7d": 1,
         "open_followup_backed": 10,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -2895,7 +2871,7 @@
             "kind": "ticked",
             "sha": "3f63ca3a51d7691d2dfd94bba3e5f69f43ca99ea",
             "text": "[inference] [owner: S1] Replace `ggml_backend_sched_set_eval_callback` (`cb_eval`) in `src/llama\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -2992,57 +2968,6 @@
             "title": "[non-inference] Grounded on live `v14.2.1@afb3717a1` (where `KVC-GATESIGHT-HIPGRAPH-SAFE-CAPTURE\u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "id": "QSA-GVR-SELF-SAMPLE-TOPK-1",
-            "intakes": [
-              "intake-4522",
-              "intake-4521",
-              "intake-4503"
-            ],
-            "title": "[inference] Extend QSA-GVR-TOPK-1 (top-k.cu and ops.cpp) with adaptive dual-rank self-sampling +\u2026",
-            "ts": "2026-12-24T10:12:32+00:00",
-            "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": "QSA-PHASE-RESIDUE-AND-HEAD-PROBE-1",
-            "intakes": [
-              "intake-4532",
-              "intake-4531",
-              "intake-4530"
-            ],
-            "title": "[inference] Add per-residue needle-offset probes (t mod 4 with In-sequence Padding + r vs r+S re\u2026",
-            "ts": "2026-12-24T10:12:32+00:00",
-            "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": "QSA-FAKV-XLAYER-AND-MLI-SCREEN-1",
-            "intakes": [
-              "intake-4533",
-              "intake-4511"
-            ],
-            "title": "[non-inference] Run two 0-CU offline screens on already-retained captures before any Colab train\u2026",
-            "ts": "2026-12-24T10:12:32+00:00",
-            "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": "KV-ATP-REF-CONTROLLER-AND-PROTOCOL-1",
-            "intakes": [
-              "intake-4539",
-              "intake-4538",
-              "intake-4512"
-            ],
-            "title": "[non-inference] Implement a faithful CPU reference Adaptive Top-p (ATP) KV eviction controller (\u2026",
-            "ts": "2026-12-24T10:12:32+00:00",
-            "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
             "window_48h": false
           }
         ]
@@ -3066,27 +2991,27 @@
       "closed_in_file": 56,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 28,
+        "churn_48h": 4,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 24,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 24,
+        "closed_48h": 3,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 4,
-        "intake_7d": 11,
-        "open_followup_backed": 7,
+        "intake_48h": 3,
+        "intake_7d": 10,
+        "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -3132,7 +3057,7 @@
             "kind": "ticked",
             "sha": "97861074e76b4fcb7c103128f23467f13afe5aac",
             "text": "[non-inference] Upgrade `epyc-orchestrator@ecc70ee5e` `memdelta_controlled_matrix.py` with `Prov\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -3219,7 +3144,7 @@
             "title": "[non-inference] Upgrade `epyc-orchestrator@ecc70ee5e` `memdelta_controlled_matrix.py` with `Prov\u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -3236,7 +3161,7 @@
       },
       "last_advanced": "2026-12-30",
       "needs_owner": 9,
-      "open": 8,
+      "open": 9,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3248,7 +3173,7 @@
       },
       "row_id": "EVL-10",
       "state": "active",
-      "total": 204
+      "total": 205
     },
     "model-evaluation-queue.md": {
       "archived_closed": 134,
@@ -3498,7 +3423,7 @@
         "followup_48h": 0,
         "followup_7d": 5,
         "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_7d": 0,
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -3622,20 +3547,7 @@
             "window_48h": false
           }
         ],
-        "recent_intakes": [
-          {
-            "date": "2026-12-24",
-            "id": "NUMA-MI210-SDMA-LATTE-AND-CHIPLETS-1",
-            "intakes": [
-              "intake-4553",
-              "intake-4506"
-            ],
-            "title": "[inference] Extend HIP-AR-SDMA-AND-LAYOUT-PROXY-1 using AMDResearch/AMD-DMA-Latte (intake-4553/4\u2026",
-            "ts": "2026-12-24T10:12:32+00:00",
-            "via": "research(intake): Stage 4 Dec 24 (intake-4500..4554 + 30",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-12-28",
       "open": 2,
@@ -3657,7 +3569,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 20,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3667,17 +3579,17 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 20,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 20,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 1,
-        "intake_7d": 9,
+        "intake_48h": 0,
+        "intake_7d": 7,
         "open_followup_backed": 1,
-        "open_intake_backed": 2,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-29",
@@ -3783,7 +3695,7 @@
             "title": "[non-inference] Offline CPU-only low-bit screens (`Cool-48T Nodes 2+3`, zero GPU): (a) derive an\u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-27",
@@ -3833,7 +3745,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 3,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3842,7 +3754,7 @@
       },
       "row_id": "INF-80",
       "state": "active",
-      "total": 160
+      "total": 161
     },
     "reviewer-control-plane.md": {
       "archived_closed": 102,
@@ -3982,28 +3894,28 @@
       "closed_in_file": 84,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 51,
+        "churn_48h": 14,
+        "churn_7d": 49,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 48,
+          "ticked": 46,
           "transferred_folded": 0
         },
-        "closed_48h": 16,
-        "closed_7d": 48,
+        "closed_48h": 14,
+        "closed_7d": 46,
         "followup_48h": 7,
         "followup_7d": 13,
-        "intake_48h": 11,
-        "intake_7d": 17,
+        "intake_48h": 8,
+        "intake_7d": 15,
         "open_followup_backed": 17,
-        "open_intake_backed": 8,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-30",
@@ -4185,7 +4097,7 @@
         ]
       },
       "last_advanced": "2026-12-30",
-      "open": 25,
+      "open": 28,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4194,7 +4106,7 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 294
+      "total": 297
     },
     "speculative-decoding.md": {
       "archived_closed": 336,
@@ -4204,7 +4116,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 28,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4214,17 +4126,17 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 28,
+          "ticked": 27,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 28,
+        "closed_7d": 27,
         "followup_48h": 1,
         "followup_7d": 4,
-        "intake_48h": 6,
-        "intake_7d": 12,
+        "intake_48h": 4,
+        "intake_7d": 10,
         "open_followup_backed": 1,
-        "open_intake_backed": 4,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-30",
@@ -4396,12 +4308,12 @@
             "title": "[non-inference] Zero-GPU diagnostic & oracle gating suite on Zen 5 (`Cool-48T Nodes 2+3`): (a) i\u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-30",
-      "open": 5,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4410,7 +4322,7 @@
       },
       "row_id": "INF-50",
       "state": "active",
-      "total": 434
+      "total": 437
     },
     "speech-and-multimodal.md": {
       "archived_closed": 121,
@@ -4437,10 +4349,10 @@
         "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 3,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 3,
-        "open_intake_backed": 6,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-30",
@@ -4578,7 +4490,7 @@
             "title": "[non-inference] Prototype training-free Spatial PHOTON 2D near/far/relevance patch grouping (`in\u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -4607,7 +4519,7 @@
         ]
       },
       "last_advanced": "2026-12-30",
-      "open": 7,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4620,7 +4532,7 @@
       },
       "row_id": "INF-79",
       "state": "active",
-      "total": 199
+      "total": 200
     },
     "stack-lifecycle-program.md": {
       "archived_closed": 121,
@@ -4629,12 +4541,12 @@
       "closed_in_file": 40,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4643,11 +4555,11 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 2,
         "open_intake_backed": 0,
@@ -4668,7 +4580,7 @@
             "kind": "ticked",
             "sha": "b1ecfaeec2c07d42d76476a00379ba892f518c7a",
             "text": "[non-inference] (a) Integrate `NVIDIA/SkillSpector` (`intake-5006`, Apache-2.0, 71 vulnerability\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -4766,7 +4678,7 @@
             "title": "[non-inference] (a) Integrate `NVIDIA/SkillSpector` (`intake-5006`, Apache-2.0, 71 vulnerability\u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",

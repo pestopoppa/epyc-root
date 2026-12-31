@@ -592,3 +592,10 @@
       · done when: MI210/CPU smoke receipt with GO/HOLD verdict for `M3` (`UFH-DUPLEX-OMNI-FRONTEND-AB-1` & `VL-MINICPMV47`) is filed in `epyc-inference-research` [owner: S2+S1]
       · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_minicpm.md` `research/deep-dives/intake-20261230-dec30/w1_minicpm_les_duflex.md`
       · tier: sonnet
+
+### Research intake 2026-12-31 (`intake-20261231-dec31`)
+
+- [ ] **SPEECH-TINYASR-HOTWORDS-AND-SERVER-CMP-1** [non-inference] Extend `epyc-orchestrator/src/voice/tinyasr_adapter.py` and `epyc-orchestrator/scripts/benchmark/tinyasr_vs_whisper_offline_compare.py` with Apache-2.0 `alesha-pro/tinyasr-server` (`intake-5173`) engine-v2 explicit phrase-list hotwords (`<=2,000` domain terms: model/tool/repo identifiers, boost `1.3`, beam `4`), and benchmark CPU latency, RAM footprint, and technical-term WER on our frozen CS-4/domain WAVs vs live `:9000` Whisper without touching live serving — done when: unit tests pass (`pytest` + `ruff`) and frozen-WAV hotword vs plain TinyASR vs Whisper comparator receipt is filed in `epyc-inference-research` (`0.00 CU`) [owner: S3+S2]
+      · done when: unit tests pass (`pytest` + `ruff`) and frozen-WAV hotword vs plain TinyASR vs Whisper comparator receipt is filed in `epyc-inference-research` (`0.00 CU`) [owner: S3+S2]
+      · gate: none        · inputs: `research/deep-dives/intake-20261231-dec31/w0_aiter_tinyasr.md`
+      · tier: sonnet
