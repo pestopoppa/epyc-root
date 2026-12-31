@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 58
+      "open": 57
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -45,7 +45,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 32,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -54,14 +54,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 15,
-          "ticked": 17,
+          "removed_declined": 5,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 17,
+        "closed_7d": 16,
         "followup_48h": 0,
-        "followup_7d": 15,
+        "followup_7d": 5,
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 5,
@@ -464,7 +464,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 40,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -473,16 +473,16 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 11,
-          "ticked": 29,
+          "removed_declined": 7,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 29,
+        "closed_7d": 21,
         "followup_48h": 0,
-        "followup_7d": 3,
+        "followup_7d": 0,
         "intake_48h": 4,
-        "intake_7d": 11,
+        "intake_7d": 10,
         "open_followup_backed": 17,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -559,35 +559,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "Fix real_suite_v1 discriminability BEFORE certifying OP-1 [operator-decision] (forward work from\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[inference] W5 \u2014 regime-profiled offered load (NEXT INSTRUMENT ERA, pairs with batching",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[operator-decision] SEQ-B1 \u2014 OPERATOR DECISION: keep the joint gate, or move the rate axis to ad\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-31",
@@ -670,7 +642,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 18,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -679,14 +651,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 10,
-          "ticked": 8,
+          "removed_declined": 3,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
-        "followup_7d": 7,
+        "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 11,
@@ -765,53 +737,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "CJ-1e. Verify discrimination across \u22652 fleet models [inference] \u2014 vendor keys already span the f\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "CJ-2e. Verify discrimination across \u22652 fleet models [inference] \u2014 the strongest candidate for",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "CJ-3e. Verify discrimination across \u22652 fleet models [inference] \u2014 this is the highest-value fix \u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "CJ-5a. Record every result under an explicit benchmark key [inference] in the _(2026-12-24 triag\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "CJ-6a. Acquire the corpus [inference] \u2014 allenai/IFBench, Apache-2.0 code, ODC-BY data. 300 promp\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": []
       },
       "last_advanced": "2026-12-28",
@@ -835,7 +761,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 6,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -844,14 +770,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 4,
+          "removed_declined": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_7d": 2,
         "followup_48h": 0,
-        "followup_7d": 2,
+        "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 1,
@@ -883,33 +809,6 @@
             "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
             "text": "Sub-quarter packing [operator-decision]: rows sized under one CPU quarter are not packed several\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "JEV-3",
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "[non-inference] [M] REPLACE the regex failure classifier (`rowflow/publish_row.py:82-104`, `UNKN\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Sub-quarter packing [non-inference]: rows sized under one CPU quarter are not packed several-per\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": "CODEX-BFCL-CJ3D-REPUBLISH",
-            "kind": "ticked",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "[non-inference] Republish codex-bfcl-cj3d-supported-27b-v1-20261120 with a measured estimate: th\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -920,15 +819,6 @@
             "title": "Sub-quarter packing [non-inference]: rows sized under one CPU quarter are not packed several-per\u2026",
             "ts": "2026-12-25T19:54:47+00:00",
             "via": "handoffs(s5): apply operator Round-1 decisions (close 13",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "Sub-quarter packing [operator-decision]: rows sized under one CPU quarter are not packed several\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
             "window_48h": false
           }
         ],
@@ -948,7 +838,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 51,
+      "closed": 52,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -971,7 +861,7 @@
         "followup_7d": 3,
         "intake_48h": 14,
         "intake_7d": 34,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1127,7 +1017,7 @@
         ]
       },
       "last_advanced": "2026-12-31",
-      "open": 9,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1146,7 +1036,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 18,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1155,14 +1045,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 7,
-          "ticked": 11,
+          "removed_declined": 3,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
-        "followup_7d": 4,
+        "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 16,
@@ -1241,44 +1131,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "CF-3c live quality-monitor validation [inference]: validate CompactionQualityMonitor on real tra\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[inference] CF-AM-1 \u2014 Compare parallel small-model gist extraction with current folding and loss\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "EVL-34 natural-delegation rerun (filed 2026-10-29, ws58 filer B): [inference] rerun with a model\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[inference] TB-6 \u2014 Concurrency-aware admission control (VRAM and BANDWIDTH guard). The router/or\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-29",
@@ -1381,7 +1234,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 12,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1390,14 +1243,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
+          "removed_declined": 1,
           "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 1,
         "closed_7d": 9,
         "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 8,
         "open_followup_backed": 0,
@@ -1476,17 +1329,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[non-inference] WRAP-9 \u2014 re-derive phase R WITHIN-ARM. \u26a0 PART (b) IS ITSELF SUPERSEDED \u2014 do NOT \u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-31",
@@ -1570,7 +1413,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 16,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1580,11 +1423,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 16,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1726,7 +1569,7 @@
       "guarded": 1,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 13,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1736,11 +1579,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 12,
+        "closed_7d": 10,
         "followup_48h": 1,
         "followup_7d": 3,
         "intake_48h": 1,
@@ -1898,7 +1741,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 18,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1907,14 +1750,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
+          "removed_declined": 1,
           "ticked": 15,
           "transferred_folded": 0
         },
         "closed_48h": 0,
         "closed_7d": 15,
         "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 6,
@@ -1993,17 +1836,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "2b-agentic-smoke. LIVE smoke of the agentic harness (parent session, GPU-gated). [inference] One\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-29",
@@ -2062,24 +1895,24 @@
       "closed_in_file": 148,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 46,
+        "churn_48h": 5,
+        "churn_7d": 42,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 6,
-          "ticked": 40,
+          "removed_declined": 3,
+          "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 40,
+        "closed_48h": 5,
+        "closed_7d": 39,
         "followup_48h": 1,
-        "followup_7d": 11,
+        "followup_7d": 8,
         "intake_48h": 4,
         "intake_7d": 12,
         "open_followup_backed": 33,
@@ -2137,7 +1970,7 @@
             "kind": "ticked",
             "sha": "2385c68a3822b54a396a49f8141c4b30562976ad",
             "text": "[non-inference] Phase 3 (Continuous Hands-Free Skydive Duplex Loop): connect `clients/android/uf\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -2288,7 +2121,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 36,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2297,14 +2130,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
-          "ticked": 33,
+          "removed_declined": 1,
+          "ticked": 32,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 33,
+        "closed_7d": 32,
         "followup_48h": 0,
-        "followup_7d": 10,
+        "followup_7d": 9,
         "intake_48h": 3,
         "intake_7d": 13,
         "open_followup_backed": 2,
@@ -2600,7 +2433,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 25,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2609,14 +2442,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 4,
-          "ticked": 21,
+          "removed_declined": 3,
+          "ticked": 20,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 21,
+        "closed_7d": 20,
         "followup_48h": 0,
-        "followup_7d": 4,
+        "followup_7d": 3,
         "intake_48h": 7,
         "intake_7d": 13,
         "open_followup_backed": 2,
@@ -2722,15 +2555,6 @@
             "ts": "2026-12-25T22:08:20+00:00",
             "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[non-inference] HSF-1 \u2014 Write a launch-phase receipt on every production GPU launch; it is the m\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -2813,7 +2637,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 21,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2822,14 +2646,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 4,
-          "ticked": 17,
+          "removed_declined": 3,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 17,
+        "closed_7d": 16,
         "followup_48h": 0,
-        "followup_7d": 4,
+        "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 10,
@@ -2935,15 +2759,6 @@
             "ts": "2026-12-28T18:38:44+00:00",
             "via": "handoffs(long-context): close KVC-GDN-SCORER-REPLAY-1 (6",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "S9 orchestrator auto-trigger [inference]: blocked until S8 produces stable role profiles. Wire l\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -2980,12 +2795,12 @@
       "closed_in_file": 57,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 5,
         "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2994,7 +2809,7 @@
           "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 4,
         "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -3003,6 +2818,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-31",
+            "dest": null,
+            "id": "MEM-WEAVE-PREREASONING-GRAPH-PASS-1",
+            "kind": "ticked",
+            "sha": "526ae36275882fb5d6950cfe1727f558bfee564c",
+            "text": "[inference] Run Daniele's still-untested **Weave-8B pre-reasoning context-graph pass** (`Item 11\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-30",
             "dest": null,
@@ -3064,15 +2888,6 @@
             "kind": "ticked",
             "sha": "8207efb8b7033ba40d16fd9514e73e5a05a13035",
             "text": "M-12k \u2014 frontdoor answer-quality arm (filed 2026-09-26). _(2026-12-28 S3 Wave 3A offline prep LA\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "e0a1f89ecd3c70e188114cd32d7c84024c4a23d3",
-            "text": "CFI-1 \u2014 quality A/B of ORCHESTRATOR_CACHE_FRIENDLY_INJECTION on vs off (SkillBank skill_context \u2026",
             "window_48h": false
           }
         ],
@@ -3146,7 +2961,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-30",
+      "last_advanced": "2026-12-31",
       "needs_owner": 9,
       "open": 8,
       "owner_index": "routing-and-optimization-index.md",
@@ -3169,26 +2984,26 @@
       "closed_in_file": 68,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 36,
+        "churn_48h": 2,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 11,
-          "ticked": 25,
+          "removed_declined": 2,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 25,
-        "followup_48h": 1,
-        "followup_7d": 8,
+        "closed_48h": 2,
+        "closed_7d": 19,
+        "followup_48h": 0,
+        "followup_7d": 1,
         "intake_48h": 2,
-        "intake_7d": 9,
+        "intake_7d": 7,
         "open_followup_backed": 0,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -3217,7 +3032,7 @@
             "kind": "ticked",
             "sha": "8179f3d7f9c8b25a3b436be5b9b238309c386996",
             "text": "[inference] Operator-requested post-AutoPilot paired A/B of `bartowski/orcarouter_Qwen3.8-27B-Un\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -3273,42 +3088,6 @@
             "title": "[inference] Operator-requested post-AutoPilot paired A/B of `bartowski/orcarouter_Qwen3.8-27B-Un\u2026",
             "ts": "2026-12-29T12:33:31+00:00",
             "via": "handoffs(s0): retarget 4 Q38FN boxes to live stack & fil",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "Phase 2 depth probe [inference] \u2014 tool-using planning (multi-step, stateful) on Qwen3.8-27B (arc\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[inference] Gate 2 MemoryAgentBench accuracy reproduction - GPU-only (CPU-infeasible)",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[inference] Gate 3 magnitude: wider LoCoMo eval (25-50 samples) - GPU-realistic",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[inference] Phase 3: full delta-mem GGML op + cross-session persistent bank (gated on Phase 2)",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
             "window_48h": false
           }
         ],
@@ -3392,7 +3171,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 11,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3401,14 +3180,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 7,
+          "removed_declined": 2,
           "ticked": 4,
           "transferred_folded": 0
         },
         "closed_48h": 0,
         "closed_7d": 4,
         "followup_48h": 0,
-        "followup_7d": 5,
+        "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 2,
@@ -3467,73 +3246,9 @@
             "sha": "139c9a6a11feb2ac6d547e0be549225739056023",
             "text": "[inference] Fit per role x shape. Retain the raw measured points as attestation _(2026-12-24 tri\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "P2-2. Establish production anchors for the three roles that have none.",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "Fit per role x shape. Retain the raw measured points as attestation",
-            "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "P2-2. Establish production anchors for the three roles that have none. [inference] _(2026-12-24 \u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[inference] Fit per role x shape. Retain the raw measured points as attestation _(2026-12-24 tri\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "Propagate the dual-half-negative supersession to the LIVE strategy store. [inference] [too-big: \u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[inference] Design and land the MI210 eval-lane fleet (eval-only role bound to a GPU slot fleet)\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[operator-decision] Apply full-trained-window -c across the lineup as one stack-change package (\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": []
       },
       "last_advanced": "2026-12-28",
@@ -3556,7 +3271,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 20,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3566,11 +3281,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 20,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 20,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -3883,7 +3598,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 17,
-        "churn_7d": 52,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3892,14 +3607,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
-          "ticked": 49,
+          "removed_declined": 1,
+          "ticked": 46,
           "transferred_folded": 0
         },
         "closed_48h": 17,
-        "closed_7d": 49,
+        "closed_7d": 46,
         "followup_48h": 7,
-        "followup_7d": 13,
+        "followup_7d": 11,
         "intake_48h": 11,
         "intake_7d": 18,
         "open_followup_backed": 17,
@@ -4319,7 +4034,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 43,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4328,14 +4043,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 5,
-          "ticked": 38,
+          "removed_declined": 2,
+          "ticked": 37,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 38,
+        "closed_7d": 37,
         "followup_48h": 0,
-        "followup_7d": 3,
+        "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 3,
@@ -4414,35 +4129,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "CS-45.1 - tail-length and natural-tail stratum for ranking and rejecting turn-end arms (synthesi\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "SP2-FOLD-1 - close the threadpool fold (the branch move already happened 2026-10-21 08:53Z; this\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "SP2-FOLLOW-1 - threadpool follow-ons. [inference] (1) whisper's own per-token / mel-front-end st\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-31",
@@ -4527,7 +4214,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 18,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4536,14 +4223,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
-          "ticked": 15,
+          "removed_declined": 0,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
-        "followup_7d": 3,
+        "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 2,
@@ -4622,35 +4309,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "Is promotion-gate coverage insufficient? [operator-decision] (the actual open question behind th\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[operator-decision] (620 follow-up \u2014 deferred, operator-gated) Wire a compile-blocking strict kn\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "Post-soak \u00a75 cleanup (code + tests as ONE change) [operator-decision]: retire the legacy per-rol\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-29",
@@ -4711,7 +4370,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_7d": 0,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4720,29 +4379,19 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 0,
           "transferred_folded": 0
         },
         "closed_48h": 0,
         "closed_7d": 0,
         "followup_48h": 1,
-        "followup_7d": 2,
+        "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 5,
         "open_intake_backed": 0,
-        "recent_churns": [
-          {
-            "date": "2026-12-24",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "0f5686c0dd6c36208248e4928c3506d15854896c",
-            "text": "The A-3 side-effect sample from ARCHSWAP-3: during the next scout stage on the frontdoor after 2\u2026",
-            "window_48h": false
-          }
-        ],
+        "recent_churns": [],
         "recent_followups": [
           {
             "date": "2026-12-29",
@@ -4752,15 +4401,6 @@
             "ts": "2026-12-29T21:34:10+00:00",
             "via": "policy(s0): land Assay 6-stage kernel promotion ladder (",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-24",
-            "id": null,
-            "intakes": [],
-            "title": "[inference] The A-3 side-effect sample from ARCHSWAP-3: during the next scout stage on the front\u2026",
-            "ts": "2026-12-24T12:26:08+00:00",
-            "via": "chore(handoffs): 404-box repo-verified backlog hygiene s",
-            "window_48h": false
           }
         ],
         "recent_intakes": []
