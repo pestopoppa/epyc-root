@@ -2097,12 +2097,12 @@
       "closed_in_file": 146,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2111,7 +2111,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 39,
         "followup_48h": 4,
         "followup_7d": 11,
@@ -2181,7 +2181,7 @@
             "kind": "ticked",
             "sha": "8207efb8b7033ba40d16fd9514e73e5a05a13035",
             "text": "HS-4-P0.4-CARRY \u2014 live /v1 override validation, shell-agnostic [inference] (moved 2026-09-16 fro\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -2863,7 +2863,7 @@
         },
         "closed_48h": 3,
         "closed_7d": 19,
-        "followup_48h": 1,
+        "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 1,
         "intake_7d": 5,
@@ -2951,7 +2951,7 @@
             "title": "[inference] [owner: S1] Replace `ggml_backend_sched_set_eval_callback` (`cb_eval`) in `src/llama\u2026",
             "ts": "2026-12-29T04:16:42+00:00",
             "via": "handoffs(long-context): file KVC-GATESIGHT-HIPGRAPH-SAFE",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -3066,12 +3066,12 @@
       "closed_in_file": 56,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 5,
         "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3080,7 +3080,7 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 4,
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -3141,7 +3141,7 @@
             "kind": "ticked",
             "sha": "8207efb8b7033ba40d16fd9514e73e5a05a13035",
             "text": "[inference] M-12 \u2014 Run the memory-on vs memory-off A/B that **has never existed** in either repo\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -3150,7 +3150,7 @@
             "kind": "ticked",
             "sha": "8207efb8b7033ba40d16fd9514e73e5a05a13035",
             "text": "M-12k \u2014 frontdoor answer-quality arm (filed 2026-09-26). _(2026-12-28 S3 Wave 3A offline prep LA\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
