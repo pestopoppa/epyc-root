@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 56
+      "open": 55
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -802,32 +802,41 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 53,
+      "closed": 54,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 34,
+        "churn_48h": 11,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 32,
+        "closed_48h": 11,
+        "closed_7d": 33,
         "followup_48h": 1,
         "followup_7d": 3,
         "intake_48h": 14,
         "intake_7d": 34,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-31",
+            "dest": null,
+            "id": "COLAB-AUTOCLIMB-SDPO-RUBRIC-RL-1",
+            "kind": "ticked",
+            "sha": "391c1f9961151776de217643bb4b004a3e35f467",
+            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`4\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-31",
             "dest": null,
@@ -889,15 +898,6 @@
             "kind": "ticked",
             "sha": "b41b6be0ddb67c81ab82396394a3eaff467343e8",
             "text": "[inference] Replicate the Apache-2.0 `Memory Self-Play` (`intake-5113`/`5114`) `Qwen3-4B` refere\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-30",
-            "dest": null,
-            "id": "COLAB-ARC-FFN-ROUTING-PROBE-1",
-            "kind": "ticked",
-            "sha": "a48d92cb21331fcec7c8257de84576cbdf73cc5c",
-            "text": "[inference] Replicate the `A4.T12` linear-probe protocol (`intake-5124`, *What Transformer FFNs \u2026",
             "window_48h": true
           }
         ],
@@ -981,7 +981,7 @@
         ]
       },
       "last_advanced": "2026-12-31",
-      "open": 7,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2949,7 +2949,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 21,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2958,7 +2958,7 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 1,
           "ticked": 19,
           "transferred_folded": 0
         },
