@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-01T18:51:02Z",
-  "head_sha": "7d7d9a0080db20fb988407a960cb921a71d847ff",
+  "generated_at": "2027-01-01T18:58:07Z",
+  "head_sha": "f8e53352753eb0253273bdae99814cdd30a45db7",
   "inflow_summary": {
     "churn_48h": 45,
     "churn_7d": 387,
@@ -2195,7 +2195,7 @@
             "id": "UFH-DUPLEX-OMNI-FRONTEND-AB-1",
             "intakes": [],
             "title": "[inference] Offline M3 duplex validation A/B comparing `MiniCPM-o-5_5` (`Q4_K_M` + F16 audio/vis\u2026",
-            "ts": "2027-01-01T18:50:30+00:00",
+            "ts": "2027-01-01T18:51:05+00:00",
             "via": "handoffs(speech): file open M3 backlog box UFH-DUPLEX-OM",
             "window_48h": true
           }
