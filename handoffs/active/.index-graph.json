@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-01T13:38:11Z",
-  "head_sha": "b48a7cabd4c9a3c986b7e4d8f73bf8b0ecf5e004",
+  "generated_at": "2027-01-01T13:42:46Z",
+  "head_sha": "c07edf0e99e1172d649aee9e44cb6259f0c1f457",
   "inflow_summary": {
     "churn_48h": 33,
     "churn_7d": 388,
@@ -1113,7 +1113,7 @@
             "dest": null,
             "id": "SPEC-JSON-NGRAM-SUFFIX-AND-QKV-ROT-1",
             "kind": "ticked",
-            "sha": "b48a7cabd4c9a3c986b7e4d8f73bf8b0ecf5e004",
+            "sha": "c07edf0e99e1172d649aee9e44cb6259f0c1f457",
             "text": "[non-inference] Zero-GPU offline coding-agent replay + rotation parity audit (`0.00 CU`): (a) re\u2026",
             "window_48h": true
           },
@@ -2111,7 +2111,7 @@
             "dest": null,
             "id": "SPEECH-INTERAX-A2A-LOCAL-SWAP-AND-RETENTION-1",
             "kind": "removed_declined",
-            "sha": "b48a7cabd4c9a3c986b7e4d8f73bf8b0ecf5e004",
+            "sha": "c07edf0e99e1172d649aee9e44cb6259f0c1f457",
             "text": "[non-inference] Implement MIT `Interax` (`intake-5225`..`5228`/`5272`) A2A 1.0 work-session adap\u2026",
             "window_48h": true
           },
@@ -2120,7 +2120,7 @@
             "dest": null,
             "id": "SPEECH-TINYASR-STREAMING-EOF-AND-RUIT-1",
             "kind": "ticked",
-            "sha": "b48a7cabd4c9a3c986b7e4d8f73bf8b0ecf5e004",
+            "sha": "c07edf0e99e1172d649aee9e44cb6259f0c1f457",
             "text": "[non-inference] Extend freshly closed `src/voice/tinyasr_adapter.py` and `scripts/benchmark/tiny\u2026",
             "window_48h": true
           },
@@ -2311,7 +2311,7 @@
             "dest": null,
             "id": "QUANT-FROST-MF-ORACLE-AND-CALIB-STREAM-1",
             "kind": "ticked",
-            "sha": "b48a7cabd4c9a3c986b7e4d8f73bf8b0ecf5e004",
+            "sha": "c07edf0e99e1172d649aee9e44cb6259f0c1f457",
             "text": "[non-inference] Zero-GPU CPU prep (`0.00 CU`; prereq unblocking Colab `P13`): (a) refactor MIT `\u2026",
             "window_48h": true
           },
@@ -2320,7 +2320,7 @@
             "dest": null,
             "id": "QUANT-BP211-DERPK-AND-EQ-OFFLINE-SCREEN-1",
             "kind": "ticked",
-            "sha": "b48a7cabd4c9a3c986b7e4d8f73bf8b0ecf5e004",
+            "sha": "c07edf0e99e1172d649aee9e44cb6259f0c1f457",
             "text": "[non-inference] Zero-GPU offline CPU oracle, PCIe Gen4 roofline, and `INF-80` comparator screen \u2026",
             "window_48h": true
           },
@@ -3778,7 +3778,7 @@
             "dest": null,
             "id": "RTG-STOPHARM-CERT-AND-STREAM-HOOK-1",
             "kind": "ticked",
-            "sha": "b48a7cabd4c9a3c986b7e4d8f73bf8b0ecf5e004",
+            "sha": "c07edf0e99e1172d649aee9e44cb6259f0c1f457",
             "text": "[non-inference] Implement the pure-CPU certification & streaming-hook layer for `StopHarm` (`int\u2026",
             "window_48h": true
           },
@@ -4127,7 +4127,7 @@
             "dest": null,
             "id": "ORCH-HERMES-OVERHEAD-PARITY-AND-REDACT-1",
             "kind": "ticked",
-            "sha": "b48a7cabd4c9a3c986b7e4d8f73bf8b0ecf5e004",
+            "sha": "c07edf0e99e1172d649aee9e44cb6259f0c1f457",
             "text": "[non-inference] Adopt the three transferable engineering practices from MIT `hermes-agent-blood`\u2026",
             "window_48h": true
           },
@@ -4136,7 +4136,7 @@
             "dest": null,
             "id": "GOV-INTAKE-FETCH-GH-API-AND-CODEX-SLUGS-1",
             "kind": "ticked",
-            "sha": "b48a7cabd4c9a3c986b7e4d8f73bf8b0ecf5e004",
+            "sha": "c07edf0e99e1172d649aee9e44cb6259f0c1f457",
             "text": "[non-inference] Harden `.claude/skills/research-intake/scripts/` after Dec-31/Jan-01 intake audi\u2026",
             "window_48h": true
           },
@@ -4822,7 +4822,7 @@
             "dest": null,
             "id": "UFH-INTERAX-VOICEWORK-RECEIPT-AND-RECOVERY-1",
             "kind": "ticked",
-            "sha": "b48a7cabd4c9a3c986b7e4d8f73bf8b0ecf5e004",
+            "sha": "c07edf0e99e1172d649aee9e44cb6259f0c1f457",
             "text": "[non-inference] Implement MIT `Interax` (`intake-5221`..`5225`/`5249`/`5272`) decoupled Voice/Wo\u2026",
             "window_48h": true
           },
@@ -4831,7 +4831,7 @@
             "dest": null,
             "id": "SWARM-DECLARATIVE-SLEEP-AND-REFEREE-1",
             "kind": "ticked",
-            "sha": "b48a7cabd4c9a3c986b7e4d8f73bf8b0ecf5e004",
+            "sha": "c07edf0e99e1172d649aee9e44cb6259f0c1f457",
             "text": "[non-inference] Upgrade freshly closed `epyc-orchestrator/src/swarm_bench/` (`EO@d135e9179`; pre\u2026",
             "window_48h": true
           },
