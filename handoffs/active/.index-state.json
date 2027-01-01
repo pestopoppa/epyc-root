@@ -45,7 +45,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -55,11 +55,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -119,24 +119,6 @@
             "kind": "ticked",
             "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
             "text": "[operator-decision] Reusable evidence package and independent review complete, including product\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
-            "text": "[inference] Establish first two evidence packages and portable scripts. Derive requested GPU-hou\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
-            "text": "[inference] Stage scripts and inputs in isolated, license-compliant environments without credent\u2026",
             "window_48h": false
           }
         ],
@@ -1799,7 +1781,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 38,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1809,11 +1791,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 35,
+          "ticked": 34,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 35,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 4,
@@ -2520,7 +2502,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 11,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2530,11 +2512,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 9,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -3424,7 +3406,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 45,
+        "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3434,11 +3416,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 44,
+          "ticked": 43,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 44,
+        "closed_7d": 43,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 4,

@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-01T19:02:39Z",
-  "head_sha": "82cc68b5f461fe0a0816f5dd6bb0a89ad5a64a2b",
+  "generated_at": "2027-01-01T19:42:07Z",
+  "head_sha": "c566667248e938ed3e6f63b2f256ce91cdee03a1",
   "inflow_summary": {
     "churn_48h": 45,
-    "churn_7d": 387,
+    "churn_7d": 378,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
@@ -208,11 +208,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 43,
-      "ticked": 344,
+      "ticked": 335,
       "transferred_folded": 0
     },
     "closed_48h": 43,
-    "closed_7d": 344,
+    "closed_7d": 335,
     "followup_48h": 3,
     "followup_7d": 51,
     "intake_48h": 48,
@@ -1337,7 +1337,7 @@
       "id": "INF-59",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 11,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1347,11 +1347,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 9,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -2788,7 +2788,7 @@
       "id": "INF-88",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2798,11 +2798,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -2862,24 +2862,6 @@
             "kind": "ticked",
             "sha": "79c7d7c278455f13ce99b420641266ad199960dc",
             "text": "[operator-decision] Reusable evidence package and independent review complete, including product\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
-            "text": "[inference] Establish first two evidence packages and portable scripts. Derive requested GPU-hou\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "41e4382b595ac872fb2d5328cf7218ca88c4a860",
-            "text": "[inference] Stage scripts and inputs in isolated, license-compliant environments without credent\u2026",
             "window_48h": false
           }
         ],
@@ -3771,7 +3753,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 45,
+        "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3781,11 +3763,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 44,
+          "ticked": 43,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 44,
+        "closed_7d": 43,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 4,
@@ -4815,7 +4797,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 38,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4825,11 +4807,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 35,
+          "ticked": 34,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 35,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 4,
