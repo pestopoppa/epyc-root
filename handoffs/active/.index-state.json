@@ -1748,7 +1748,7 @@
             "id": "T4-V13-TRACE-DISTILLATION-1",
             "intakes": [],
             "title": "[non-inference] Distill 2-3 new real-trace archetypes for a `T4-v1.3` candidate suite from host \u2026",
-            "ts": "2027-01-01T18:39:00+00:00",
+            "ts": "2027-01-01T18:40:10+00:00",
             "via": "handoffs(eval): file T4-V13-TRACE-DISTILLATION-1 real-tr",
             "window_48h": true
           }

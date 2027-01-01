@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-01T18:40:06Z",
-  "head_sha": "9f2c2d24a9dd7e67a83a1b183aecd368ed523052",
+  "generated_at": "2027-01-01T18:42:50Z",
+  "head_sha": "01f0030e358bbbf2cf3679aa66a9d7046fd6a06a",
   "inflow_summary": {
     "churn_48h": 45,
     "churn_7d": 387,
@@ -876,7 +876,7 @@
             "id": "T4-V13-TRACE-DISTILLATION-1",
             "intakes": [],
             "title": "[non-inference] Distill 2-3 new real-trace archetypes for a `T4-v1.3` candidate suite from host \u2026",
-            "ts": "2027-01-01T18:39:00+00:00",
+            "ts": "2027-01-01T18:40:10+00:00",
             "via": "handoffs(eval): file T4-V13-TRACE-DISTILLATION-1 real-tr",
             "window_48h": true
           }
