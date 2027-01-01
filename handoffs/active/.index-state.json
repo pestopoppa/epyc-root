@@ -1091,22 +1091,22 @@
       "closed_in_file": 71,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 4,
+        "churn_48h": 5,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 4,
+        "closed_48h": 5,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1114,6 +1114,33 @@
         "open_followup_backed": 0,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2027-01-01",
+            "dest": null,
+            "id": "CPU-GDN-WY2-CHAIN-AND-L2-CHUNK-1",
+            "kind": "ticked",
+            "sha": "0793d1ae75f87ed912f0cb3d43c6ce4b88801268",
+            "text": "[inference] Port Apache-2.0 `sglang #62804` (`138122f`, `intake-5082`) 2-step register-fused WY \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2027-01-01",
+            "dest": null,
+            "id": "CPU-NPS4-FUSED-REDUCE-AND-TUNDRA-LANE-1",
+            "kind": "ticked",
+            "sha": "0793d1ae75f87ed912f0cb3d43c6ce4b88801268",
+            "text": "[inference] Benchmark two CPU-only optimizations on `Cool-48T Nodes 2+3` (`HIP_VISIBLE_DEVICES=-\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2027-01-01",
+            "dest": null,
+            "id": "CPU-MMID-COMPACT-WORKSTEAL-AND-VNNI4-1",
+            "kind": "ticked",
+            "sha": "0793d1ae75f87ed912f0cb3d43c6ce4b88801268",
+            "text": "[inference] Benchmark two MIT `llama.cpp` CPU optimizations on `Cool-48T Nodes 2+3` (`HIP_VISIBL\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-01",
             "dest": null,
