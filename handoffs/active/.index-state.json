@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 61
+      "open": 60
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -185,7 +185,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 14,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -195,11 +195,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -786,22 +786,22 @@
       "closed": 59,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 37,
+        "churn_48h": 14,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 35,
+          "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 35,
+        "closed_48h": 14,
+        "closed_7d": 36,
         "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 12,
@@ -809,6 +809,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2027-01-01",
+            "dest": null,
+            "id": "COLAB-OARSKV-STATIC-MASK-QWEN4-1",
+            "kind": "ticked",
+            "sha": "048172f782f3b42c966a19fca246e264fe384233",
+            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`1\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-01",
             "dest": null,
@@ -870,15 +879,6 @@
             "kind": "ticked",
             "sha": "1bcdc98eebf8806531baee47af398ba1a397774a",
             "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`2\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-31",
-            "dest": null,
-            "id": "COLAB-SDPO-STACK-DECONTAM-AND-RETENTION-1",
-            "kind": "ticked",
-            "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
-            "text": "[non-inference] Amend & package zero-CU prep for **already-open `COLAB-SDPO-LORA-STACK-PILOT-1`*\u2026",
             "window_48h": true
           }
         ],
@@ -1171,8 +1171,8 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 228,
-      "closed_in_file": 67,
+      "closed": 229,
+      "closed_in_file": 68,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -1196,7 +1196,7 @@
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 0,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-31",
@@ -1300,7 +1300,7 @@
         ]
       },
       "last_advanced": "2026-12-31",
-      "open": 7,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1446,7 +1446,7 @@
       "guarded": 1,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 10,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1456,11 +1456,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 9,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -2660,7 +2660,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 25,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2670,11 +2670,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 21,
+          "ticked": 20,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 21,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -3625,7 +3625,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 10,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3635,11 +3635,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 10,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 4,
@@ -3842,7 +3842,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 32,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -3852,11 +3852,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 29,
+          "ticked": 25,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 29,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
