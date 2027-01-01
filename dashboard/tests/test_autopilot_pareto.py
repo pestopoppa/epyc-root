@@ -154,3 +154,44 @@ check(nodes, 10, 1, '#60a5fa', 6.2, 1, '#0d1117');
 check(nodes, 11, 1, '#60a5fa', 3, .26);
 check(render(pareto, '3'), 3, 3, '#a78bfa', 2.2, .14);
 """)
+
+
+def test_close_solo_speed_labels_use_short_names_and_stagger(run_scatter):
+    run_scatter(r"""
+const pareto = {
+  solo_model_refs: {by_tier: {'4': [
+    {id:'ds41f', label:'DS41F-1214 (1/3 strat. measured)', q:2.10, qph:28, color:'#f87171', measured:true, stratified_subset:true},
+    {id:'q38fn', label:'orcarouter_Qwen3.8-27B-Uncensored-Q8_0 + DFlash2-Q8_0 (1/3 strat. measured)', q:1.92, qph:93, color:'#2dd4bf', measured:true, stratified_subset:true},
+    {id:'qwen4', label:'Qwen4-35B-A3B-Q4_K_M + DFlash2-Q8_0', q:1.78, qph:163, color:'#facc15', measured:true},
+  ]}},
+  objective_axes: [{key:'rate', index:1}],
+  frontiers_by_tier: {'4': [trial(4, '4', [1.8, 120])]},
+};
+const nodes = render(pareto, '4');
+const texts = nodes.filter(n => n.tag === 'text');
+// Full model names stay intact on horizontal quality lines & tooltips
+assert(texts.some(n => n.textContent.startsWith('orcarouter_Qwen3.8-27B-Uncensored-Q8_0 + DFlash2-Q8_0 (1/3 strat. measured) 1.92')));
+assert(texts.some(n => n.textContent.startsWith('Qwen4-35B-A3B-Q4_K_M + DFlash2-Q8_0 1.78')));
+// Bottom x-axis speed labels use concise short names
+const s27 = texts.find(n => n.textContent === '27B* 93 q/h');
+const sq4 = texts.find(n => n.textContent === 'Qwen4 163 q/h');
+assert(s27, 'expected concise 27B* 93 q/h speed label');
+assert(sq4, 'expected concise Qwen4 163 q/h speed label');
+assert(s27.children[0].textContent.includes('orcarouter_Qwen3.8-27B-Uncensored-Q8_0'));
+
+// Ultra-tight speed cluster (93 q/h vs 98 q/h) must stagger vertically >= 10px
+const tight = {
+  solo_model_refs: {by_tier: {'4': [
+    {id:'ds41f', label:'DS41F-1214 (1/3 strat. measured)', q:2.10, qph:28, color:'#f87171', measured:true, stratified_subset:true},
+    {id:'q38fn', label:'orcarouter_Qwen3.8-27B-Uncensored-Q8_0 (1/3 strat. measured)', q:1.92, qph:93, color:'#2dd4bf', measured:true, stratified_subset:true},
+    {id:'qwen4', label:'Qwen4-35B', q:1.78, qph:98, color:'#facc15', measured:true},
+  ]}},
+  objective_axes: [{key:'rate', index:1}],
+  frontiers_by_tier: {'4': [trial(4, '4', [1.8, 300])]},
+};
+const tightTexts = render(tight, '4').filter(n => n.tag === 'text');
+const t27 = tightTexts.find(n => n.textContent === '27B* 93 q/h');
+const tq4 = tightTexts.find(n => n.textContent === 'Qwen4 98 q/h');
+assert(t27 && tq4);
+assert(Math.abs(Number(t27.attrs.y) - Number(tq4.attrs.y)) >= 10);
+""")
