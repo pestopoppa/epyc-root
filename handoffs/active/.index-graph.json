@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-01T14:23:47Z",
-  "head_sha": "8759d04722c88edbc3f6a36b06d81c2d9631cb85",
+  "generated_at": "2027-01-01T14:37:16Z",
+  "head_sha": "7f1099f890cbb6c3d09ba19c38a3be42b321a92a",
   "inflow_summary": {
-    "churn_48h": 33,
-    "churn_7d": 386,
+    "churn_48h": 34,
+    "churn_7d": 387,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 32,
+      "ticked": 33,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 42,
-      "ticked": 344,
+      "ticked": 345,
       "transferred_folded": 0
     },
-    "closed_48h": 32,
-    "closed_7d": 344,
+    "closed_48h": 33,
+    "closed_7d": 345,
     "followup_48h": 1,
     "followup_7d": 49,
     "intake_48h": 48,
@@ -2901,49 +2901,58 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
         "INF-59"
       ],
-      "closed": 58,
-      "dispatchable": 7,
+      "closed": 59,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 6
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 36,
+        "churn_48h": 13,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 34,
+          "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 34,
+        "closed_48h": 13,
+        "closed_7d": 35,
         "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 12,
         "intake_7d": 36,
         "open_followup_backed": 4,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2027-01-01",
+            "dest": null,
+            "id": "COLAB-STOPHARM-PREDICTOR-QWEN-1",
+            "kind": "ticked",
+            "sha": "7f1099f890cbb6c3d09ba19c38a3be42b321a92a",
+            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`4\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-31",
             "dest": null,
@@ -3005,15 +3014,6 @@
             "kind": "ticked",
             "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Amend & package zero-CU prep for **already-open `COLAB-SDPO-LORA-STACK-PILOT-1`*\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-31",
-            "dest": null,
-            "id": "COLAB-DF2-RELAYSPEC-AUF-MAPS-1",
-            "kind": "ticked",
-            "sha": "2b43d762d2eef876d737ee1072f3ae6026652e91",
-            "text": "[inference] Run an unblocked `<=1 G4-h` (`~12 CU`) Colab S4 pilot reusing `colab_df2_ft1_qwen4_r\u2026",
             "window_48h": true
           }
         ],
@@ -3093,9 +3093,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-31",
+      "last_advanced": "2027-01-01",
       "next_action": "All unblocked Dec-29 Colab tasks closed (43/45); 2 open items held (PHOTON-KV 27B, DS41F-1214 DFlash2) pending operator un-hold",
-      "open": 7,
+      "open": 6,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",

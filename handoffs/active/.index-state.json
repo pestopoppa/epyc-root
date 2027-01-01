@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 62
+      "open": 61
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -783,32 +783,41 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 58,
+      "closed": 59,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 36,
+        "churn_48h": 13,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 34,
+          "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 34,
+        "closed_48h": 13,
+        "closed_7d": 35,
         "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 12,
         "intake_7d": 36,
         "open_followup_backed": 4,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2027-01-01",
+            "dest": null,
+            "id": "COLAB-STOPHARM-PREDICTOR-QWEN-1",
+            "kind": "ticked",
+            "sha": "7f1099f890cbb6c3d09ba19c38a3be42b321a92a",
+            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`4\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-31",
             "dest": null,
@@ -870,15 +879,6 @@
             "kind": "ticked",
             "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Amend & package zero-CU prep for **already-open `COLAB-SDPO-LORA-STACK-PILOT-1`*\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-31",
-            "dest": null,
-            "id": "COLAB-DF2-RELAYSPEC-AUF-MAPS-1",
-            "kind": "ticked",
-            "sha": "2b43d762d2eef876d737ee1072f3ae6026652e91",
-            "text": "[inference] Run an unblocked `<=1 G4-h` (`~12 CU`) Colab S4 pilot reusing `colab_df2_ft1_qwen4_r\u2026",
             "window_48h": true
           }
         ],
@@ -958,8 +958,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-31",
-      "open": 7,
+      "last_advanced": "2027-01-01",
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
