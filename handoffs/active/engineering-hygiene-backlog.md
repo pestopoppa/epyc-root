@@ -463,3 +463,14 @@
       · done when: targeted pytest + `task_lint.py` + `html_sidecar` regression test on `intake-5123` pass [owner: S5+S0]
       · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_hindsight_rulings.md` `research/deep-dives/intake-20261230-dec30/w0_geom_decomp.md` `research/deep-dives/intake-20261230-dec30/w0_rsigalaxy_inlines.md`
       · tier: sonnet
+
+### Research intake 2027-01-01 (`intake-20270101-jan01`)
+
+- [ ] **ORCH-HERMES-OVERHEAD-PARITY-AND-REDACT-1** [non-inference] Adopt the three transferable engineering practices from MIT `hermes-agent-blood` (`intake-5235`..`5238`/`5276`/`5285`) in `epyc-orchestrator` (**strictly ZERO Blood rewrite** per operator steering #15): (a) build an instant-local-mock-server latency benchmark isolating pure orchestrator startup, routing, tool dispatch, and serialization overhead independent of model inference speed; (b) add a proof-per-behaviour parity-map schema & lint rule (`docs/port`/`AGENTS.md` discipline: tick only with test or side-by-side proof + explicit `not ported yet` state) for AutoPilot refactoring; and (c) audit and harden pre-model, pre-log, and pre-database tool-output secret redaction + credential-free subprocess env + versioned stdio plugin hook schemas (`5276`/`5285`) — done when: instant-server overhead receipt, parity-map linter, and redaction/hook-schema tests pass (`pytest` + `ruff`) in `epyc-orchestrator` (`0.00 CU`) [owner: S3]
+      · done when: instant-server overhead receipt, parity-map linter, and redaction/hook-schema tests pass (`pytest` + `ruff`) in `epyc-orchestrator` (`0.00 CU`) [owner: S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/w0_hermes_blood_a.md` `research/deep-dives/intake-20270101-jan01/w0_hermes_blood_b.md` `research/deep-dives/intake-20270101-jan01/w1_swarms_hermes_ext.md` `research/deep-dives/intake-20270101-jan01/w2_derpk31_hermes_ext.md`
+      · tier: sonnet
+- [ ] **GOV-INTAKE-FETCH-GH-API-AND-CODEX-SLUGS-1** [non-inference] Harden `.claude/skills/research-intake/scripts/` after Dec-31/Jan-01 intake audits (`0.00 CU`): (a) patch `fetch_sources.py` so GitHub `/releases/tag/`, `/commit/`, `/issues/`, and `/tree/` URLs fetch exact release bodies, commit diffs, full issue threads, and directory manifests via `gh api` (writing mode `0600` raw anchors + canonical `html_sidecar` schemas instead of falling back to repo READMEs); and (b) update `ALLOWED_MODELS` in `audit_stage2_quality.py` to accept active Codex roster slugs (`gpt-6.2-sol`, `gpt-6.3-astra`) alongside `gpt-6.1-sol` and `opus` — done when: patched scripts and targeted `pytest` + `ruff` regression tests pass in `epyc-root` (`0.00 CU`) [owner: S5+S3]
+      · done when: patched scripts and targeted `pytest` + `ruff` regression tests pass in `epyc-root` (`0.00 CU`) [owner: S5+S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/stage3-plan.md`
+      · tier: sonnet

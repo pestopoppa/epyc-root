@@ -682,3 +682,10 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       · done when: offline accuracy/error + roofline crossover receipt with explicit GO/DROP verdict for C++/HIP ports (`M2`) and unit tests are filed in `epyc-inference-research` (`0.00 CU`) [owner: S2+S1]
       · gate: none        · inputs: `research/deep-dives/intake-20261231-dec31/w0_mambamolt_ghostcake.md` `research/deep-dives/intake-20261231-dec31/w1_mambamolt_optiq_codex.md`
       · tier: sonnet
+
+### Research intake 2027-01-01 (`intake-20270101-jan01`)
+
+- [ ] **CPU-MMID-COMPACT-WORKSTEAL-AND-VNNI4-1** [inference] Benchmark two MIT `llama.cpp` CPU optimizations on `Cool-48T Nodes 2+3` (`HIP_VISIBLE_DEVICES=-1`, experimental `v14.2.3`): (a) backport `#36437` (`intake-5214`) compact CSR-style `MUL_MAT_ID` counting-sort row map (`14.581->6.612 MiB` workspace, aligned with `KRN-HIP-MOE-COUNTING-SORT-1`) + `#25048`/`#34600` (`intake-5281`/`5263`) atomic work-stealing chunk scheduling; and (b) generalize `#36471` (`intake-5215`) 4-row `Q8_0` activation magnitude/scale reuse (original non-repacked layout, `-128` & tail fallback) to multithreaded Zen 5 `AVX-512 VNNI` decode and MTP verification — done when: bit-exact parity and Cool-48T ABBA workspace/latency/tok/s receipt with GO/DROP verdicts are filed in `epyc-inference-research` [owner: S2]
+      · done when: bit-exact parity and Cool-48T ABBA workspace/latency/tok/s receipt with GO/DROP verdicts are filed in `epyc-inference-research` [owner: S2]
+      · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/w0_llamacpp_topk_int64.md` `research/deep-dives/intake-20270101-jan01/w0_llamacpp_vnni_eq.md` `research/deep-dives/intake-20270101-jan01/w1_llamacpp_dfly_fattn.md` `research/deep-dives/intake-20270101-jan01/w2_llamacpp_paging_cpu.md`
+      · tier: opus

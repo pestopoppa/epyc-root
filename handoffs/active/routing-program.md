@@ -982,3 +982,10 @@ stays at all; this task only makes it cheaper while it does.
       · gate: none        · inputs: `research/deep-dives/intake-20261231-dec31/w0_routing_arb_rasc_stitch.md`
       · tier: sonnet
 - **M4 (monitor, no box):** Monitor at 0.00 CU: trigger optional 1-2 G4-h Colab GPU STITCH sweep ONLY if P10 real-trace scale exceeds CPU budget; test RASC K=3 canonical-signature voting only if single-pass effect-class gating still leaks low-confidence reads; retain whole-continuation overlap product as a diagnostic note only. *Monitor-only; triggers bound to P5/P10 receipts.* (Durable monitor M4 in handoffs/active/routing-program.md.. Ref: `research/deep-dives/intake-20261231-dec31/stage3-plan.md`.)
+
+### Research intake 2027-01-01 (`intake-20270101-jan01`)
+
+- [ ] **RTG-STOPHARM-CERT-AND-STREAM-HOOK-1** [non-inference] Implement the pure-CPU certification & streaming-hook layer for `StopHarm` (`intake-5244`) in `epyc-orchestrator` complementing freshly closed `RTG-STITCH-REALTRACE-DETECTOR-CPU-1` (`EO@ce718d7a9`, prereq/companion for Colab `P12`): (a) independent cumulative-envelope exact-binomial request-level certifier bounding lost-correct stopping risk; (b) default-off causal token-stream early-stop hook over `llama-server` SSE thinking streams; and (c) causal-input audit on landed `STITCH` ensuring zero completed-trajectory leakage — done when: exact-binomial certification unit tests, SSE early-stop hook tests, and STITCH causal-input audit pass (`pytest` + `ruff`) in `epyc-orchestrator` (`0.00 CU`) [owner: S3]
+      · done when: exact-binomial certification unit tests, SSE early-stop hook tests, and STITCH causal-input audit pass (`pytest` + `ruff`) in `epyc-orchestrator` (`0.00 CU`) [owner: S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/w0_stopharm_premiselift.md`
+      · tier: sonnet

@@ -754,3 +754,11 @@
       · done when: offline replay script, unit tests, and paired regret/expected-tok/s receipt with GO/DROP gate for any C++ runtime port are filed in `epyc-inference-research` (`0.00 CU`) [owner: S2]
       · gate: none        · inputs: `research/deep-dives/intake-20261231-dec31/w0_tundra_commits.md` `research/deep-dives/intake-20261231-dec31/w2_llamacpp_dflash_issues.md` `research/deep-dives/intake-20261231-dec31/w2_llamacpp_dflash_prs_a.md`
       · tier: sonnet
+
+### Research intake 2027-01-01 (`intake-20270101-jan01`)
+
+- [ ] **SPEC-JSON-NGRAM-SUFFIX-AND-QKV-ROT-1** [non-inference] Zero-GPU offline coding-agent replay + rotation parity audit (`0.00 CU`): (a) replay MIT `llama.cpp #36404` (`intake-5240`, lazy `<=16 MiB` JSON-escaped shadow ngram-mod table) + `#33856` (`intake-5256`, mixed hash + per-slot foreign tag) + `#33352` (`intake-5257`, adaptive positional suffix drafting) + `#33299` (`intake-5277`, shadow-index A vs text-space B) over real project coding-agent tool-call traces (measuring multi-slot RAM cap & composition with `MTP`/`DFlash2` extending `EIR@00e453474` GO); and (b) audit draft-vs-target Hadamard/RoPE rotation consistency (`#36345`/`#35929`, `intake-5239`/`5254`) across `q8_0`/`q4_0` KV for our `DFlash2`/`DSpark` drafters — done when: offline replay unit tests, multi-slot RAM cap analysis, rotation-consistency audit receipt, and GO/DROP gate for `M3` are filed in `epyc-inference-research` (`0.00 CU`) [owner: S2+S3]
+      · done when: offline replay unit tests, multi-slot RAM cap analysis, rotation-consistency audit receipt, and GO/DROP gate for `M3` are filed in `epyc-inference-research` (`0.00 CU`) [owner: S2+S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/w0_llamacpp_spec_kv_prs.md` `research/deep-dives/intake-20270101-jan01/w1_llamacpp_dfly_fattn.md` `research/deep-dives/intake-20270101-jan01/w1_llamacpp_ngram_suffix.md`
+      · tier: sonnet
+- **M3 (monitor, no box):** Monitor at 0.00 CU: promote `#33352`/`#36404` C++ port if P6 replay clears GO; inspect AMD `fattn-vec` F16 only if P3 flags vec-kernel drift; carry `TheTom#364` slab lifetime rules into P1. *Zero compute until P3/P6 gates fire.* (Logged as durable monitor in `speculative-decoding.md` (zero boxes).. Ref: `research/deep-dives/intake-20270101-jan01/stage3-plan.md`.)

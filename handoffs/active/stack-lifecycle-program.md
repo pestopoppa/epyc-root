@@ -408,3 +408,8 @@ completed governance history through 2026-06-19 is compacted under
 
 - **K1 (knowledge-only, no box):** Record all re-encounters cleanly in K1 with zero duplicate intake IDs while explicitly routing Daniele's unbuilt ColabFold/NanoClimb/Letta measurement harness to P7 and untested Weave-8B pre-reasoning context-graph pass to P8. *Knowledge-only ledger update in Stage 4.* (Recorded as K1 in stage3-plan.md and stack-lifecycle-program.md.. Ref: `research/deep-dives/intake-20261231-dec31/stage3-plan.md`.)
 - **K2 (knowledge-only, no box):** Record exact custody receipts in K2, confirming clean saturation at Wave k=2 (54 entries, 0 audit errors, 0 waivers, 0 SC76 not_entailed). *Knowledge-only custody record in Stage 4.* (Recorded as K2 in stage3-plan.md and stack-lifecycle-program.md.. Ref: `research/deep-dives/intake-20261231-dec31/stage3-plan.md`.)
+
+### Research intake 2027-01-01 (`intake-20270101-jan01`)
+
+- **K1 (knowledge-only, no box):** Log all 7 KB re-encounters cleanly in K1 with zero duplicate intake IDs. *Documentation/custody note only; zero compute.* (Closed on Stage-4 landing in `stack-lifecycle-program.md`.. Ref: `research/deep-dives/intake-20270101-jan01/stage3-plan.md`.)
+- **K2 (knowledge-only, no box):** Record exact custody receipts in K2 confirming clean saturation at Wave k=2 (84 entries, 33 workers, quality PASS 0 waivers file_sha256=14b44c493866, SC76 833/833 exit 0 sha256=36dfccfad3f7). *Documentation/custody note only; zero compute.* (Closed on Stage-4 landing in `stack-lifecycle-program.md`.. Ref: `research/deep-dives/intake-20270101-jan01/stage3-plan.md`.)

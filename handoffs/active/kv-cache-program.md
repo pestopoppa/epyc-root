@@ -1276,3 +1276,14 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
       · done when: MI210 `gfx90a` mixed-length batch parity (`FLASH_ATTN_EXT` TBO) and paired decode-latency/effective-BW ABBA receipt vs static split-KV on Qwen4/Qwen3.8 are filed in `epyc-inference-research` [owner: S1]
       · gate: none        · inputs: `research/deep-dives/intake-20261231-dec31/w0_gguflash_wavefit.md`
       · tier: opus
+
+### Research intake 2027-01-01 (`intake-20270101-jan01`)
+
+- [ ] **KV-SPACED-CHECKPOINTS-HYBRID-PRUNE-1** [inference] Backport live successor MIT `llama.cpp #36375` (`intake-5258`, superseding closed `#36415` `intake-5241`: forward-walk context-checkpoint thinning measuring spacing from the previous retained checkpoint while exempting oldest/current-task/recent) onto experimental `v14.2.3`, and execute the `#36351` (`intake-5259`) deterministic main-chat -> long-side-branch -> main-chat-return reproducer specifically on hybrid Qwen GDN models (`Qwen4-35B-A3B`) verifying prefix reuse and recurrent-state integrity alongside `HSF-5` — done when: `#36351` hybrid-Qwen reproducer passes with measured prompt-token savings and state-integrity receipt in `epyc-inference-research` [owner: S1+S2]
+      · done when: `#36351` hybrid-Qwen reproducer passes with measured prompt-token savings and state-integrity receipt in `epyc-inference-research` [owner: S1+S2]
+      · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/w0_llamacpp_spec_kv_prs.md` `research/deep-dives/intake-20270101-jan01/w1_llamacpp_checkpoints.md`
+      · tier: sonnet
+- [ ] **KV-LOFAR-ROPE-BANDDROP-VS-YARN-1** [inference] Implement Apache-2.0 `LoFaR` (`intake-5242`/`5265`) training-free far-field RoPE band drop (retaining low-frequency bands at fixed distant position) + sink-pivoted far-attention calibration (`b(m)`, `lambda(m)`) as a default-off experimental arm in `llama.cpp v14.2.3` HIP flash attention (`gfx90a`) and Zen 5 AVX-512 attention, comparing head-to-head against `YaRN` on local Qwen long-context retrieval (`INF-59` / `YARN-NATIVE-WINDOW-GATE`) — done when: paired long-context retrieval accuracy, KLD, and prefill/decode tok/s receipt vs YaRN (gating narrow far-key store in `M2`) is filed in `epyc-inference-research` [owner: S1+S2]
+      · done when: paired long-context retrieval accuracy, KLD, and prefill/decode tok/s receipt vs YaRN (gating narrow far-key store in `M2`) is filed in `epyc-inference-research` [owner: S1+S2]
+      · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/w0_lofar_oarskv.md` `research/deep-dives/intake-20270101-jan01/w1_lofar_tinyasr.md`
+      · tier: opus

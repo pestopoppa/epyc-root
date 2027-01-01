@@ -674,3 +674,14 @@
       · done when: `gfx90a` correctness/odd-N sweep, graph-vs-eager ABBA timing vs incumbent `mmf`/`mmvf`, and CU-tree unit tests are filed in `epyc-inference-research` [owner: S1]
       · gate: none        · inputs: `research/deep-dives/intake-20261231-dec31/w0_aiter_tinyasr.md` `research/deep-dives/intake-20261231-dec31/w1_kernel_prs_aiter_vllm.md` `research/deep-dives/intake-20261231-dec31/w2_aiter_pansophia_codex.md`
       · tier: opus
+
+### Research intake 2027-01-01 (`intake-20270101-jan01`)
+
+- [ ] **KRN-HIP-FUSED-RADIX-TOPK-WAVE64-1** [inference] Port MIT `llama.cpp #36394` (`intake-5212`) single-block-per-row fused 3-pass `11+11+10`-bit radix `TOP_K` kernel (aligned `float4` loads, 8 KiB LDS histograms, parallel wave64 suffix scan, early exit, deterministic lowest-column tie-breaking, eliminating up to `~64 MiB` temp workspace) onto experimental `v14.2.3` MI210 `gfx90a` — done when: ROCm `TOP_K` deterministic tie-breaking TBO passes `100%` and paired MI210 ABBA latency + VRAM receipt across sampling, `DFlash2` selection, and sparse-attention shapes is filed in `epyc-inference-research` [owner: S1]
+      · done when: ROCm `TOP_K` deterministic tie-breaking TBO passes `100%` and paired MI210 ABBA latency + VRAM receipt across sampling, `DFlash2` selection, and sparse-attention shapes is filed in `epyc-inference-research` [owner: S1]
+      · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/w0_llamacpp_topk_int64.md`
+      · tier: opus
+- [ ] **AKX-GRIDORDER-GQA-STAGE-AND-SKEWED-MOE-1** [inference] Extend AutoKernel (`INF-06`/`INF-82`) on MI210 `gfx90a`: (a) add launch grid-order (column-fastest vs flat row-major grid-stride `#8924`/`#6417`, `intake-5217`/`5251`) + power-of-two pitch-alias widths (`N=8192`) + 16B vector alignment to fused-kernel tuning; (b) add 64 KiB LDS-budget-guarded async KV prefetch stage sweeps preserving exact tile/split/V-layout/reduction order (`#61058`, `intake-5218`); and (c) add `DFlash2`/MTP verification batch sizes & skewed-routing replays, mean-rows/expert M-tile selection, inactive-route skipping (`M==0` early return), and shape-only graph-stable dispatch switches (`#54307`/`#55606`/`#54394`/`#55587`/`#55607`, `intake-5219`/`5252`/`5253`/`5278`/`5279`) — done when: AutoKernel unit tests, exact-output determinism checks, and post-soak MI210 pitch-alias/GQA/skewed-verify ABBA receipts are filed in `epyc-inference-research` [owner: S1]
+      · done when: AutoKernel unit tests, exact-output determinism checks, and post-soak MI210 pitch-alias/GQA/skewed-verify ABBA receipts are filed in `epyc-inference-research` [owner: S1]
+      · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/w0_aiter_sglang_kernels.md` `research/deep-dives/intake-20270101-jan01/w1_aiter_sglang_moe.md` `research/deep-dives/intake-20270101-jan01/w2_sglang_llamacpp_safety.md`
+      · tier: opus
