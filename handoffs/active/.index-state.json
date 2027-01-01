@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 53
+      "open": 52
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -737,30 +737,30 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 60,
+      "closed": 61,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 38,
+        "churn_48h": 13,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 1,
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
+        "closed_48h": 13,
         "closed_7d": 36,
         "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 12,
         "intake_7d": 36,
-        "open_followup_backed": 4,
+        "open_followup_backed": 3,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -913,7 +913,7 @@
         ]
       },
       "last_advanced": "2027-01-01",
-      "open": 5,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -932,7 +932,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 12,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -942,11 +942,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2587,7 +2587,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 24,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2597,13 +2597,13 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 20,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 20,
+        "closed_7d": 19,
         "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 9,
         "open_followup_backed": 7,
@@ -2682,17 +2682,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-25",
-            "id": null,
-            "intakes": [],
-            "title": "UTM-V4-WIRE-1 \u2014 Wire answer-time evidence distillation into orchestrator memory-read path behind\u2026",
-            "ts": "2026-12-25T21:06:03+00:00",
-            "via": "colab(wave6-pack1b): close [x] UTM-V4 STRONG GO + add [ ",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-31",
@@ -3323,7 +3313,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 44,
+        "churn_7d": 43,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3333,11 +3323,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 43,
+          "ticked": 42,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 43,
+        "closed_7d": 42,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 4,

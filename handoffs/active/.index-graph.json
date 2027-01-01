@@ -194,27 +194,27 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-01T19:59:55Z",
-  "head_sha": "d39f52df21a5a9ffe85858c83451c10b89f1a38a",
+  "generated_at": "2027-01-01T21:30:06Z",
+  "head_sha": "23dce588fb0e7b43b71a02a93c2b7714b4b1a7d4",
   "inflow_summary": {
-    "churn_48h": 45,
-    "churn_7d": 364,
+    "churn_48h": 44,
+    "churn_7d": 360,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 43,
+      "ticked": 42,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 38,
-      "ticked": 326,
+      "removed_declined": 37,
+      "ticked": 323,
       "transferred_folded": 0
     },
-    "closed_48h": 43,
-    "closed_7d": 326,
+    "closed_48h": 42,
+    "closed_7d": 323,
     "followup_48h": 3,
-    "followup_7d": 50,
+    "followup_7d": 49,
     "intake_48h": 48,
     "intake_7d": 179,
     "retired_churn_48h": [],
@@ -568,7 +568,7 @@
       "id": "EVL-10",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 24,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -578,13 +578,13 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 20,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 20,
+        "closed_7d": 19,
         "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 9,
         "open_followup_backed": 7,
@@ -663,17 +663,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-25",
-            "id": null,
-            "intakes": [],
-            "title": "UTM-V4-WIRE-1 \u2014 Wire answer-time evidence distillation into orchestrator memory-read path behind\u2026",
-            "ts": "2026-12-25T21:06:03+00:00",
-            "via": "colab(wave6-pack1b): close [x] UTM-V4 STRONG GO + add [ ",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-31",
@@ -2882,41 +2872,41 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 60,
-      "dispatchable": 5,
+      "closed": 61,
+      "dispatchable": 4,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 38,
+        "churn_48h": 13,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 1,
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
+        "closed_48h": 13,
         "closed_7d": 36,
         "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 12,
         "intake_7d": 36,
-        "open_followup_backed": 4,
+        "open_followup_backed": 3,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3070,7 +3060,7 @@
       },
       "last_advanced": "2027-01-01",
       "next_action": "All unblocked Dec-29 Colab tasks closed (43/45); 2 open items held (PHOTON-KV 27B, DS41F-1214 DFlash2) pending operator un-hold",
-      "open": 5,
+      "open": 4,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -3553,7 +3543,7 @@
       "id": "RTG-08",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 12,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3563,11 +3553,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3717,7 +3707,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 44,
+        "churn_7d": 43,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3727,11 +3717,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 43,
+          "ticked": 42,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 43,
+        "closed_7d": 42,
         "followup_48h": 0,
         "followup_7d": 11,
         "intake_48h": 4,
