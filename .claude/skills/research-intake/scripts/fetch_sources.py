@@ -11,7 +11,8 @@ Usage:
 * Fetches through ``machine_anchor.fetch_document`` (content-addressed raw retention), with
   full-PDF fallback for arXiv wrapper/missing HTML and ``.pdf`` URLs (all pages, no
   truncation), full GitHub PR diffs (no truncation), GitHub README/LICENSE/subpath files
-  and Hugging Face README (+ config.json for models).
+  and Hugging Face README (+ config.json for models). GitHub release tags, commits,
+  issue threads and directory listings use the GitHub API.
 * Immediately writes ``<run_dir>/meta/<id>.json`` via ``html_sidecar`` and the extracted
   full text to ``<run_dir>/text/<id>.txt``, then ``<run_dir>/manifest_resolved.json``.
 * Exits 1 if any required sidecar could not be built, 2 on bad arguments/manifest.
@@ -31,7 +32,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 VIDYA = REPO_ROOT / "scripts" / "vidya"
@@ -177,9 +178,95 @@ class Fetcher:
         got = self.fetch_pdf(row, f"https://arxiv.org/pdf/{vid}", **kw)
         return {**res, **got, "fetch_status": "pdf_fallback"}
 
+    def gh_api(self, endpoint: str, *options: str) -> bytes:
+        result = subprocess.run(
+            ["gh", "api", "--hostname", "github.com", "--method", "GET", *options, endpoint],
+            capture_output=True, timeout=self.timeout, check=True,
+        )
+        return result.stdout
+
+    def github_directory(self, repo_api: str, ref: str, path: str, endpoint: str) -> list:
+        entries = json.loads(self.gh_api(endpoint))
+        if not isinstance(entries, list):
+            raise ValueError(f"{endpoint} is not a directory")
+        if len(entries) < 1000:
+            return entries
+        # The Contents API caps directories at 1,000 entries. Walk Git trees by SHA
+        # so the fallback stays on one revision and avoids recursive tree limits.
+        commit = json.loads(self.gh_api(f"{repo_api}/commits/{ref}"))
+        sha = commit["commit"]["tree"]["sha"]
+        for component in [*unquote(path).split("/"), None] if path else [None]:
+            tree = json.loads(self.gh_api(f"{repo_api}/git/trees/{sha}"))
+            if tree.get("truncated"):
+                raise ValueError(f"{endpoint} returned a truncated Git tree")
+            if component is not None:
+                sha = next(entry["sha"] for entry in tree["tree"]
+                           if entry["type"] == "tree" and entry["path"] == component)
+        prefix = f"{unquote(path)}/" if path else ""
+        return [{**entry, "path": prefix + entry["path"]} for entry in tree["tree"]]
+
+    def fetch_github_api(self, row: dict, url: str, repo_api: str, route: list[str]) -> dict:
+        kind = route[0]
+        category = "repo"
+        if kind == "releases":
+            tag = quote(unquote("/".join(route[2:])), safe="")
+            endpoint = f"{repo_api}/releases/tags/{tag}"
+            release = json.loads(self.gh_api(endpoint))
+            text = f"# {release.get('name') or release['tag_name']}\n\n{release['body'] or ''}"
+        elif kind == "commit":
+            ref = quote(unquote(route[1]), safe="")
+            endpoint = f"{repo_api}/commits/{ref}"
+            metadata = json.loads(self.gh_api(endpoint))
+            diff = self.gh_api(endpoint, "-H", "Accept: application/vnd.github.diff").decode("utf-8")
+            text = f"# Commit {metadata['sha']}\n\n{json.dumps(metadata, ensure_ascii=False, indent=2)}\n\n{diff}"
+        elif kind == "issues":
+            category = "issue"
+            endpoint = f"{repo_api}/issues/{route[1]}"
+            issue = json.loads(self.gh_api(endpoint))
+            pages = json.loads(self.gh_api(f"{endpoint}/comments?per_page=100", "--paginate", "--slurp"))
+            sections = [f"# Issue #{route[1]}: {issue['title']}\n\n{issue['body'] or ''}"]
+            for page in pages:
+                for comment in page:
+                    author = (comment.get("user") or {}).get("login", "unknown")
+                    sections.append(f"## Comment by {author}\n{comment['html_url']}\n\n{comment['body'] or ''}")
+            text = "\n\n".join(sections)
+        else:
+            ref = quote(unquote(route[1]), safe="")
+            path = quote(unquote("/".join(route[2:])), safe="/")
+            endpoint = f"{repo_api}/contents/{path}?ref={ref}" if path else f"{repo_api}/contents?ref={ref}"
+            entries = self.github_directory(repo_api, ref, path, endpoint)
+            text = f"# Directory {unquote(path) or '/'} at {unquote(ref)}\n\n" + "\n".join(
+                f"{entry['type']} {entry['path']} ({entry['sha']}) {entry.get('html_url') or ''}".rstrip()
+                for entry in entries
+            )
+        raw = text.encode("utf-8")
+        artifact = self.store.store_raw_bytes(raw, {
+            "entry_url": url, "requested_url": f"https://api.github.com/{endpoint}",
+            "effective_url": url, "retrieved_at_utc": _now(), "media_type": "text/plain",
+            "extractor_id": self.ma.EXTRACTOR_ID,
+            "extractor_sha256": self.ma._extractor_sha256(),
+        }, root=self.raw_root)
+        meta = self.sidecar_from_artifact(artifact, row["id"], source_url=url, source_category=category)
+        return {"text": text, "meta_path": str(meta), "raw_path": self.raw_path(artifact),
+                "source_artifact": artifact, "effective_url": url, "anchored": True,
+                "extras": [], "fetch_status": "ok"}
+
     def fetch_github(self, row: dict, url: str) -> dict:
         p = urlsplit(url)
         bits = [b for b in p.path.strip("/").split("/") if b]
+        route = bits[2:]
+        if (
+            (len(route) >= 3 and route[:2] == ["releases", "tag"])
+            or (len(route) >= 2 and route[0] == "tree")
+            or (len(route) == 2 and route[0] == "commit")
+            or (len(route) == 2 and route[0] == "issues" and route[1].isdigit())
+        ):
+            owner = quote(unquote(bits[0]), safe="")
+            repo = quote(unquote(bits[1]).removesuffix(".git"), safe="")
+            return self.fetch_github_api(row, url, f"repos/{owner}/{repo}", route)
+        if p.path.lower().endswith(".pdf"):
+            return {**self.fetch_pdf(row, url, source_category=row.get("source_category") or "paper"),
+                    "fetch_status": "pdf", "version_resolution": "not_applicable"}
         owner, repo = bits[0], bits[1].removesuffix(".git")
         extras: list[dict] = []
         if len(bits) >= 4 and bits[2] == "pull" and bits[3].isdigit():
@@ -202,7 +289,7 @@ class Fetcher:
                     "source_artifact": artifact, "effective_url": artifact["effective_url"], "anchored": True,
                     "extras": extras, "fetch_status": "ok"}
         ref, sub = "HEAD", ""
-        if len(bits) >= 4 and bits[2] in ("tree", "blob"):
+        if len(bits) >= 4 and bits[2] == "blob":
             ref, sub = bits[3], "/".join(bits[4:])
         raw_base = f"https://raw.githubusercontent.com/{owner}/{repo}/{ref}"
         primary = None
@@ -320,11 +407,11 @@ class Fetcher:
             host = (urlsplit(url).hostname or "").lower().removeprefix("www.")
             if base:
                 got = self.fetch_arxiv(row, base)
+            elif host == "github.com":
+                got = self.fetch_github(row, url)
             elif urlsplit(url).path.lower().endswith(".pdf"):
                 got = {**self.fetch_pdf(row, url, source_category=row.get("source_category") or "paper"),
                        "fetch_status": "pdf", "version_resolution": "not_applicable"}
-            elif host == "github.com":
-                got = self.fetch_github(row, url)
             elif host == "huggingface.co":
                 got = self.fetch_hf(row, url)
             else:

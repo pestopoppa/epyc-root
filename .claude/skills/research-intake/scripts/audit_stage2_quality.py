@@ -43,7 +43,7 @@ OPUS_MAX_TURNS = 70
 SIZE_TIER_BYTE_CUTOFFS = (100_000, 500_000, 1_000_000)
 MAX_READ_CHUNK_CHARS = 24_000
 
-ALLOWED_MODELS = {"gpt-6.1-sol", "opus"}
+ALLOWED_MODELS = {"gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.3-astra", "opus"}
 ALLOWED_EFFORTS = {"medium", "high", "xhigh", "max"}
 _EFFORT_RANK = {"medium": 1, "high": 2, "xhigh": 3, "max": 4}
 _REJECTED_MODEL_TOKENS = ("sonnet", "haiku", "terra", "flash", "flash_lite", "mini", "nano")
