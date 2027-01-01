@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-28",
-      "open": 26
+      "open": 27
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -786,22 +786,22 @@
       "closed": 60,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 37,
+        "churn_48h": 14,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 35,
+          "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 35,
+        "closed_48h": 14,
+        "closed_7d": 36,
         "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 12,
@@ -809,6 +809,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2027-01-01",
+            "dest": null,
+            "id": "COLAB-PREMISELIFT-SDPO-QWEN3-4B-1",
+            "kind": "ticked",
+            "sha": "b5dc3d5b1109f9f1dfff5211e4f8cb8466a84df6",
+            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`4\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-01",
             "dest": null,
@@ -870,15 +879,6 @@
             "kind": "ticked",
             "sha": "391c1f9961151776de217643bb4b004a3e35f467",
             "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`4\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-31",
-            "dest": null,
-            "id": "COLAB-STABLEREINFORCE-TAM-VS-SDPO-1",
-            "kind": "ticked",
-            "sha": "1bcdc98eebf8806531baee47af398ba1a397774a",
-            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`2\u2026",
             "window_48h": true
           }
         ],
@@ -1662,11 +1662,11 @@
         },
         "closed_48h": 0,
         "closed_7d": 10,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 6,
+        "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -1742,7 +1742,17 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2027-01-01",
+            "id": "T4-V13-TRACE-DISTILLATION-1",
+            "intakes": [],
+            "title": "[non-inference] Distill 2-3 new real-trace archetypes for a `T4-v1.3` candidate suite from host \u2026",
+            "ts": "2027-01-01T18:39:00+00:00",
+            "via": "handoffs(eval): file T4-V13-TRACE-DISTILLATION-1 real-tr",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-29",
@@ -1770,7 +1780,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 9,
+      "open": 10,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1779,7 +1789,7 @@
       },
       "row_id": "EVL-14",
       "state": "active",
-      "total": 318
+      "total": 319
     },
     "harness-program.md": {
       "archived_closed": 280,
@@ -2858,7 +2868,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2868,11 +2878,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
