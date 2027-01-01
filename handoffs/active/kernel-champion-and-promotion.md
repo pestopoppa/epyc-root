@@ -670,3 +670,5 @@
       · done when: large-bank int64, MMQ sanitizer, and long-context F16 tile-FA parity tests pass 100% on MI210 with zero regression receipt in `epyc-inference-research` [owner: S1]
       · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/w0_llamacpp_topk_int64.md` `research/deep-dives/intake-20270101-jan01/w1_llamacpp_dfly_fattn.md` `research/deep-dives/intake-20270101-jan01/w1_llamacpp_int64_cache.md` `research/deep-dives/intake-20270101-jan01/w2_sglang_llamacpp_safety.md` `research/deep-dives/intake-20270101-jan01/w2_llamacpp_paging_cpu.md`
       · tier: opus
+
+- **2027-01-01 (`V15-STOPHARM-PER-REQUEST-OVERRIDE-1`, S2):** Delivered & verified `fork/experimental/v15-stopharm-per-req@1859a4aafb` atop `b5d3b42398` (per-request JSON `stopharm_mode`/`stopharm_alpha`/`stopharm_tau`, zero restarts, `0.0%` OFF overhead, HF `layer_index - 1` preserved, CTest `1/1 PASS` + live 5-req SSE smoke PASS on `:18455`; ready to fold into final unified `v15.0`).
