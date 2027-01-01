@@ -672,3 +672,5 @@
       · tier: opus
 
 - **2027-01-01 (`V15-STOPHARM-PER-REQUEST-OVERRIDE-1`, S2):** Delivered & verified `fork/experimental/v15-stopharm-per-req@1859a4aafb` atop `b5d3b42398` (per-request JSON `stopharm_mode`/`stopharm_alpha`/`stopharm_tau`, zero restarts, `0.0%` OFF overhead, HF `layer_index - 1` preserved, CTest `1/1 PASS` + live 5-req SSE smoke PASS on `:18455`; ready to fold into final unified `v15.0`).
+
+- **2027-01-01 (`v15.0@bc695d6a00` Pure-CPU Lockstep Staged, S2):** Built, verified, and staged `/mnt/raid0/llm/kernels/builds/cpu-20270101-bc695d6a00-v15.0` from `fork/production-consolidated-v15.0@bc695d6a00` (folds `b945aed1b8` per-request StopHarm + `bc695d6a00` default-OFF BIFOCAL v1/v2 onto `b5d3b42398`; fallback `b5d3b42398` intact): `25/25` unit tests PASS, `4/4` linkage PASS, `GPU_LIBS_LINKED=0`, `RUNPATH=[$ORIGIN]`, Cool-48T `Qwen4-35B-A3B-Q4_K_M` `pp512 1022.43 ± 10.28` / `tg128 46.77 ± 0.73` / bit-exact greedy `fac40407...`, `llama-server` SHA-256 `b788ecbb...`; `CPU_STAGED_READY_FOR_ROOT_FLIP bc695d6a00`.
