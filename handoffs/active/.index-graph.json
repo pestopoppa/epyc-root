@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-01T21:59:06Z",
-  "head_sha": "3e1b80d5bb9021d03e26403acccad88259e59b7f",
+  "generated_at": "2027-01-01T22:59:59Z",
+  "head_sha": "8dfcfbd10beee6cbae44d56aa2a6b91a674194d9",
   "inflow_summary": {
     "churn_48h": 45,
-    "churn_7d": 358,
+    "churn_7d": 343,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
@@ -207,16 +207,16 @@
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 37,
-      "ticked": 321,
+      "removed_declined": 33,
+      "ticked": 310,
       "transferred_folded": 0
     },
     "closed_48h": 43,
-    "closed_7d": 321,
+    "closed_7d": 310,
     "followup_48h": 3,
-    "followup_7d": 49,
+    "followup_7d": 24,
     "intake_48h": 48,
-    "intake_7d": 179,
+    "intake_7d": 177,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -568,7 +568,7 @@
       "id": "EVL-10",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 23,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -578,11 +578,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 19,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -765,7 +765,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -775,11 +775,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -1093,7 +1093,7 @@
         "closed_48h": 4,
         "closed_7d": 11,
         "followup_48h": 0,
-        "followup_7d": 4,
+        "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 12,
         "open_followup_backed": 1,
@@ -1180,33 +1180,6 @@
             "title": "[inference] Prototype and A/B DSpine2-Lite long-range retrieval bridge (or dynamic DFlash2-to-MT\u2026",
             "ts": "2026-12-29T21:36:13+00:00",
             "via": "wrap-up(s1): thorough Path-B boundary wrap-up (2 derived",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-DF2-QWEN4-VOCAB-EXPORT",
-            "intakes": [],
-            "title": "[non-inference] Forward-port the DF2 Qwen4 converter fix from `fork/fix/df2-qwen4-vocab-export-p\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-HIDRAFT-FOLD",
-            "intakes": [],
-            "title": "[inference] Integrate HiDraft in an experimental GPU build from `EIR@636833eee`.",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-DRAFTPORT-QWEN4-BRIDGE",
-            "intakes": [],
-            "title": "[inference] Close the Qwen4 DraftPort serving gap (`EIR@143622730`, `PILOT_GO`) with the `10240 \u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
             "window_48h": false
           }
         ],
@@ -1517,7 +1490,7 @@
         "closed_48h": 3,
         "closed_7d": 24,
         "followup_48h": 0,
-        "followup_7d": 9,
+        "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 16,
         "open_followup_backed": 2,
@@ -1596,53 +1569,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-25",
-            "id": "V141-TPOOL-NSEQ-GUARD",
-            "intakes": [],
-            "title": "[inference] Make `s2-tpool-nseq-guard-v13.1@d09dcd78b` the first `v14.1` cherry-pick on the expe\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-KPF-3BRANCH",
-            "intakes": [],
-            "title": "[inference] Forward-port the KPF checkpoint and rollback correctness series at `6d5698f0d`, `160\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-CH18B-FOLD",
-            "intakes": [],
-            "title": "[inference] Fold SWA prompt reuse from `s2-v14-ch18b-swa-reuse-20261225@f8a8d0b0f` using `ch18b_\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-ASTRA-AUDIT-4",
-            "intakes": [],
-            "title": "[inference] Integrate `D=512` MLA `Q8_0` SDWA byte conversion (`mla_d512_sdwa_byte_cvt.patch`, `\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-ASTRA-AUDIT-1-2-FITQ2",
-            "intakes": [],
-            "title": "[inference] Fold Zen 5 FITQ 2.0 `NB=2` (`28dc7b4fc`, +16.16% at 48T, `EIR@967e0d78f`) and the 0-\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2027-01-01",
@@ -1748,7 +1675,7 @@
       "id": "INF-70",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1757,7 +1684,7 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 4,
           "transferred_folded": 0
         },
@@ -1804,15 +1731,6 @@
             "kind": "ticked",
             "sha": "48afb309173dcf17598df48757f564eba82b2220",
             "text": "PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor [inference] (this is what remains of \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "2306cbc1a22307525b8bd5c3f156d4ab7dc463ca",
-            "text": "WRAP-11 \u2014 decide the fate of the 21 branches carrying unique work. [non-inference] inf70/champio\u2026",
             "window_48h": false
           }
         ],
@@ -2283,7 +2201,7 @@
         "closed_48h": 3,
         "closed_7d": 11,
         "followup_48h": 0,
-        "followup_7d": 2,
+        "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 8,
         "open_followup_backed": 1,
@@ -2362,26 +2280,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-25",
-            "id": "V141-EXL3-6-V3",
-            "intakes": [],
-            "title": "[inference] Forward-port the EXL3-6 V3 zero-LDS `reg_fwht128` path using `EXL3-6-STAGE2-MFMA-ZER\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-Q4K-HESSIAN-SCALE-REFIT",
-            "intakes": [],
-            "title": "[inference] Integrate Hessian scale refitting for `Q4_K` at identical artifact bytes (`EIR@77317\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2027-01-01",
@@ -2751,7 +2650,7 @@
       "id": "INF-88",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2760,14 +2659,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 4,
           "transferred_folded": 0
         },
         "closed_48h": 0,
         "closed_7d": 4,
         "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 5,
@@ -2808,28 +2707,9 @@
             "sha": "08fdd018913a6853483d6fc9e6b3e5c6cc191c90",
             "text": "[non-inference] Run bounded 1-day compiler codegen audit across GCC/Clang/AOCC `-march=znver5` (\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "1cd0bdda1258c790b444933c6156f39f7f4ed51c",
-            "text": "[operator-decision] Independent technical and editorial review. Ensure every public-facing claim\u2026",
-            "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-25",
-            "id": null,
-            "intakes": [],
-            "title": "[non-inference] Independent technical and editorial review. Ensure every public-facing claim and\u2026",
-            "ts": "2026-12-25T22:02:18+00:00",
-            "via": "handoffs(s5): apply operator Round-2 decisions (close EP",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-26",
@@ -2903,7 +2783,7 @@
         "closed_48h": 14,
         "closed_7d": 37,
         "followup_48h": 1,
-        "followup_7d": 2,
+        "followup_7d": 1,
         "intake_48h": 12,
         "intake_7d": 36,
         "open_followup_backed": 3,
@@ -2991,15 +2871,6 @@
             "ts": "2026-12-31T01:06:21+00:00",
             "via": "handoffs(s4): close 7/7 Dec-30 Colab sprint (RLVR SDPO G",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-COLAB-CATALYZED-FT-RECIPE",
-            "intakes": [],
-            "title": "[non-inference] Carry the Catalyzed Finetuning arm from `COLAB-CATALYZED-FT-4B-PILOT-1` (`EIR@9d\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -3343,7 +3214,7 @@
       "id": "RTG-02",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 20,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3352,7 +3223,7 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
+          "removed_declined": 1,
           "ticked": 17,
           "transferred_folded": 0
         },
@@ -3361,7 +3232,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 10,
+        "intake_7d": 8,
         "open_followup_backed": 17,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -3707,7 +3578,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 42,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3717,13 +3588,13 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 41,
+          "ticked": 36,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 41,
+        "closed_7d": 36,
         "followup_48h": 0,
-        "followup_7d": 11,
+        "followup_7d": 9,
         "intake_48h": 4,
         "intake_7d": 18,
         "open_followup_backed": 17,
@@ -4037,7 +3908,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 6,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4047,13 +3918,13 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 5,
+        "closed_7d": 3,
         "followup_48h": 0,
-        "followup_7d": 3,
+        "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 7,
@@ -4094,24 +3965,6 @@
             "sha": "d453a5f607df37928d5b4e18fa5a8cc63cb40c0b",
             "text": "[non-inference] Shard `research/intake_index.yaml` (now `55.32 MB`, crossing GitHub `GH001` 50 M\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "V141-ASTRA-P2-35MOD-SWEEP",
-            "kind": "ticked",
-            "sha": "a9dcbd7236bc5e698eca960229e36a169f87f3e7",
-            "text": "[non-inference] Use the Astra 30-day audit (`month_audit_2_orch_astra.md` \u00a7\u00a73\u20134) to classify 35 \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "ANTI-MISSED-FOLD-GATE-1",
-            "kind": "ticked",
-            "sha": "2d9eabc340b62fcbcd65b66dae1f2edd39241688",
-            "text": "[non-inference] Track Batch C.1 and C.2 structural guardrails for missed folds, covering managed\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4122,24 +3975,6 @@
             "title": "[non-inference] Split hot-path SSE/HTTP proxying and unified SQLite-WAL structured telemetry off\u2026",
             "ts": "2026-12-29T21:13:46+00:00",
             "via": "handoffs(s0): file 4 frontier architecture boxes + WAL h",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-ASTRA-P2-35MOD-SWEEP",
-            "intakes": [],
-            "title": "[non-inference] Use the Astra 30-day audit (`month_audit_2_orch_astra.md` \u00a7\u00a73\u20134) to classify 35 \u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "ANTI-MISSED-FOLD-GATE-1",
-            "intakes": [],
-            "title": "[non-inference] Track Batch C.1 and C.2 structural guardrails for missed folds, covering managed\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
             "window_48h": false
           }
         ],
@@ -4299,7 +4134,7 @@
       "id": "RTG-36",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4309,11 +4144,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4493,7 +4328,7 @@
         "closed_48h": 1,
         "closed_7d": 19,
         "followup_48h": 0,
-        "followup_7d": 3,
+        "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 14,
         "open_followup_backed": 2,
@@ -4572,35 +4407,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-25",
-            "id": "V141-FLASHHEAD-QWEN4-GATHER",
-            "intakes": [],
-            "title": "[inference] Integrate the FlashHead Qwen4 C++ gather kernel from the centroids and offline proto\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-KVQ-SEALKV-FOLD",
-            "intakes": [],
-            "title": "[inference] Run the bounded live SealKV KLD check and qualify the KVQ fold (`EIR@4a4133418`).",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "id": "V141-SEMANTIC-INT4-PAGEMEAN",
-            "intakes": [],
-            "title": "[inference] Integrate the semantic INT4 page-mean KV path behind an experimental switch (`EIR@d8\u2026",
-            "ts": "2026-12-25T22:08:20+00:00",
-            "via": "docs(v14): land cutover checklist, runbooks v1.3, handof",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2027-01-01",
@@ -4704,7 +4511,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 35,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4714,13 +4521,13 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 32,
+          "ticked": 31,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 32,
+        "closed_7d": 31,
         "followup_48h": 0,
-        "followup_7d": 7,
+        "followup_7d": 5,
         "intake_48h": 4,
         "intake_7d": 11,
         "open_followup_backed": 33,
