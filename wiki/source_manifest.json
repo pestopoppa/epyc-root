@@ -4,29 +4,35 @@
     "handoff-active": 32,
     "handoff-blocked": 1,
     "handoff-completed": 382,
-    "progress": 1543,
-    "research": 727
+    "progress": 1546,
+    "research": 821
   },
   "kind": "project-wiki-source-manifest",
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 12,
-      "changed": 1,
+      "added": 97,
+      "changed": 0,
       "removed": 0
     },
-    "at": "2026-12-29T23:29:45Z",
+    "at": "2027-01-01T18:43:50Z",
     "scope_paths": [
-      "progress/2026-12/2026-12-29-research-intake.md",
-      "research/deep-dives/intake-20261229-arch-review",
-      "research/deep-dives/intake-digests/2026-12-29-ids-5052-5073.md"
+      "progress/2026-12/2026-12-30-research-intake.md",
+      "progress/2026-12/2026-12-31-research-intake.md",
+      "progress/2027-01/2027-01-01-research-intake.md",
+      "research/deep-dives/intake-20261230-dec30",
+      "research/deep-dives/intake-20261231-dec31",
+      "research/deep-dives/intake-20270101-jan01",
+      "research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md",
+      "research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md",
+      "research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-12-29T23:29:45Z",
+  "scan_time": "2027-01-01T18:43:50Z",
   "schema_version": 1,
-  "source_set_hash": "889695a268674721e45c3a14909a1c8e90ec25a1d9f2d1aa83cd8541baa76ea5",
+  "source_set_hash": "cdf5d2f49d76ab6b44224d168f4921ea1f86a477baec19d76623e18216b7c5ad",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -5189,6 +5195,734 @@
       "type": "research"
     },
     {
+      "content_hash": "bd1f0ed3d68ce706e678981b76f2060ecc75bfdeb34336a2340314286d7f6bcb",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/stage3-plan.md",
+      "size": 271824,
+      "title": "Stage 3 Research-Intake Plan \u2014 2026-12-30 (`intake-20261230-dec30`)",
+      "type": "research"
+    },
+    {
+      "content_hash": "b0ba6c1542a230a819326e7a9445e180a771f629f7e294ec8e02d860ea4ecf7b",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_c2a_bench.md",
+      "size": 12876,
+      "title": "w0_c2a_bench",
+      "type": "research"
+    },
+    {
+      "content_hash": "77a3f3879c8452a183cbe18a97807ec1dab8800602f45398cae6c10e4ce80443",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_colabfold_a.md",
+      "size": 12049,
+      "title": "w0_colabfold_a",
+      "type": "research"
+    },
+    {
+      "content_hash": "0d0bfa3c904c64dd84348bda021894b0671199d98bbed02a27024c2e907329f7",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_colabfold_b.md",
+      "size": 9599,
+      "title": "w0_colabfold_b",
+      "type": "research"
+    },
+    {
+      "content_hash": "afa89e5560e827f0be9114687a3706a20046616d69d359f7a5d5ad22c3216eb6",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_ffn_blindspot.md",
+      "size": 5594,
+      "title": "w0_ffn_blindspot",
+      "type": "research"
+    },
+    {
+      "content_hash": "74ba01ee916efe8fa9116fc42f275ac6e4f691d5fe4dd0b468c0162a23b2c20f",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_geom_decomp.md",
+      "size": 14746,
+      "title": "w0_geom_decomp",
+      "type": "research"
+    },
+    {
+      "content_hash": "1e6c28bdd2bcae984a086830d6ab005bef23528a222237069029c5b1a8332735",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_hindsight_rulings.md",
+      "size": 5428,
+      "title": "w0_hindsight_rulings \u2014 Stage-2 deep dive (intake-20261230-dec30)",
+      "type": "research"
+    },
+    {
+      "content_hash": "a613f69a91989c7fd2ef0c5865c0006acbf3d53d837c20303b36bd6a3990fa50",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_llamacpp_cdna_mmvq.md",
+      "size": 5850,
+      "title": "w0_llamacpp_cdna_mmvq",
+      "type": "research"
+    },
+    {
+      "content_hash": "c514a7f9d733b4ef4eb3cedf64e498d10f924a824dd2aa8b1927c00d2fbe883c",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_llmasm_mitnc.md",
+      "size": 12029,
+      "title": "w0_llmasm_mitnc",
+      "type": "research"
+    },
+    {
+      "content_hash": "d6f469b8da2d9715206ff3fdee95b8ab8e2344dcce70bee069303527b9340de8",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_memory_dreaming_selfplay.md",
+      "size": 9645,
+      "title": "w0_memory_dreaming_selfplay \u2014 Memory dreaming and self-play cluster (run intake-20261230-dec30, wave k=0)",
+      "type": "research"
+    },
+    {
+      "content_hash": "7fab6ffe7988411de8b098395285fc38e7cc032c21770b9cba84a5afc9550126",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_memory_schemas_obs2act.md",
+      "size": 8661,
+      "title": "w0_memory_schemas_obs2act \u2014 Stage-2 deep dive (intake-20261230-dec30)",
+      "type": "research"
+    },
+    {
+      "content_hash": "ec1633c68ce4c8f37a1139d62e5cc58b59fb67b8ab64a8df7a9941ebdd644974",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_minicpm.md",
+      "size": 7660,
+      "title": "w0_minicpm",
+      "type": "research"
+    },
+    {
+      "content_hash": "f655abda1b35dccef85a3d94f8b5fa6e3c7d390d1eb7dda89b2805f4d359eab9",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_nano_noether.md",
+      "size": 12864,
+      "title": "w0_nano_noether",
+      "type": "research"
+    },
+    {
+      "content_hash": "496910f4e505045ef9c895bb27f1b09a89ceaf7a0c13ec6a5057ab9dc48cf6a2",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_precog_kv_a.md",
+      "size": 5140,
+      "title": "Stage-2 Deep Dive \u2014 w0_precog_kv_a (run intake-20261230-dec30, wave k=0)",
+      "type": "research"
+    },
+    {
+      "content_hash": "5eccdb912886d419ddeca5209a81dc5e86327a91f4895ecac61b9f418cf33899",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_precog_kv_b.md",
+      "size": 3754,
+      "title": "w0_precog_kv_b \u2014 PreCogKV latent KV transfer (cluster B)",
+      "type": "research"
+    },
+    {
+      "content_hash": "4f9ab805056cc15789352dc8d885bf731d8d0599063ea00d2d5314ccf68dc391",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_rl_forecast_stablereinf.md",
+      "size": 10698,
+      "title": "w0_rl_forecast_stablereinf",
+      "type": "research"
+    },
+    {
+      "content_hash": "244a516d7aa54ba56e88658205fad5a67d052ab73d1436ab89d238468021632e",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_rl_neuroevo_rlvr.md",
+      "size": 10454,
+      "title": "w0_rl_neuroevo_rlvr \u2014 RLVR & continual-learning cluster 17 (wave k=0)",
+      "type": "research"
+    },
+    {
+      "content_hash": "958911aa3afd514d044b741a5a3e4bea054def9d46db04b2a0f0bc0af9a2a354",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_rsigalaxy_inlines.md",
+      "size": 11165,
+      "title": "w0_rsigalaxy_inlines",
+      "type": "research"
+    },
+    {
+      "content_hash": "43062838f060a1919016063d9d3bb58d584ecbd3316299230e4a4b905221c67c",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_selfforge_autoclimb.md",
+      "size": 12840,
+      "title": "w0_selfforge_autoclimb",
+      "type": "research"
+    },
+    {
+      "content_hash": "aa4630681edff3be2bfdfd5d3b453e61b3d529975d80cb5f8c2a0865a66919e2",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_sglang_gdn_dflash.md",
+      "size": 7349,
+      "title": "Stage-2 Deep Dive \u2014 w0_sglang_gdn_dflash (run intake-20261230-dec30, wave k=0)",
+      "type": "research"
+    },
+    {
+      "content_hash": "2e25e9694b3ddaf3c6f5d5581ab459be33cab074510a9dfef0bc5b19a6a469f7",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_spec_flashlight_bracekv.md",
+      "size": 14003,
+      "title": "Stage-2 Deep Dive \u2014 w0_spec_flashlight_bracekv (run intake-20261230-dec30, wave k=0)",
+      "type": "research"
+    },
+    {
+      "content_hash": "95ea44208926e4a48ae8a86d31a84d127e7aa73caaf0c8a0e4af3717e7049d28",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_spec_relayspec_bifocal.md",
+      "size": 8932,
+      "title": "w0_spec_relayspec_bifocal \u2014 Stage-2 deep dive (wave k=0): speculative-decoding cluster 9",
+      "type": "research"
+    },
+    {
+      "content_hash": "7b31094c210b5c4e1c81128561d8cca5ea5d8a2c82e138c14676d7bc18892136",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_tinyasr.md",
+      "size": 8676,
+      "title": "w0_tinyasr",
+      "type": "research"
+    },
+    {
+      "content_hash": "573c8915a6ba9c9d4fa31a09e868046e05db6feac5514b8b08772a95a346eb3b",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_tundra_a.md",
+      "size": 10403,
+      "title": "w0_tundra_a",
+      "type": "research"
+    },
+    {
+      "content_hash": "be57f59f70611a83c103c7ee6491b407bdf1728d3775d40ba1223bdeef2e7762",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_tundra_b.md",
+      "size": 11210,
+      "title": "w0_tundra_b",
+      "type": "research"
+    },
+    {
+      "content_hash": "ba1c37048bccf22ff3075c460e53eaebd5edd7f822706e9d8eaf10634bf66821",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w0_weave_nc.md",
+      "size": 7895,
+      "title": "w0_weave_nc",
+      "type": "research"
+    },
+    {
+      "content_hash": "0b748e1219c3f9723543d172a9efa8b65c74da2ea53cf6f41055312cd87012bb",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w1_bracekv_tundra_spec.md",
+      "size": 13118,
+      "title": "w1_bracekv_tundra_spec",
+      "type": "research"
+    },
+    {
+      "content_hash": "e6ecb1bc514e14f3710cde60846f0d5ee4d08f218b1ab748dc86a2c01d9b98a9",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w1_memory_vayl_stale.md",
+      "size": 2078,
+      "title": "intake-5142 \u2014 Vayl: the reconciling memory layer for AI agents (ac12644/vayl, Apache-2.0)",
+      "type": "research"
+    },
+    {
+      "content_hash": "625a4851a8fce920ac1903780ee6518f74ee8eb5fcbc98e1a0d9eff3191bbb29",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w1_minicpm_les_duflex.md",
+      "size": 5501,
+      "title": "w1_minicpm_les_duflex",
+      "type": "research"
+    },
+    {
+      "content_hash": "131fe542c6f33677b4b1bb70e53b6891f5a5fc9134067069ea94ec18b019116d",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w1_precog_splice.md",
+      "size": 5577,
+      "title": "w1_precog_splice \u2014 PreCog KV splice seam and pplx-decider companions",
+      "type": "research"
+    },
+    {
+      "content_hash": "ef4057d2557bd9ea7a3da7088ad072a7f555026bb9d61748ed2b912d96d279b3",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w1_selfforge_tinker.md",
+      "size": 7614,
+      "title": "w1_selfforge_tinker",
+      "type": "research"
+    },
+    {
+      "content_hash": "a9ed6dcec3f62003f45e8deab28ef2033c3a6d031ac6efc97936d112c65fb237",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261230-dec30/w1_sglang_dflash_cdna.md",
+      "size": 7256,
+      "title": "w1_sglang_dflash_cdna: CDNA DFlash2 draft kernels, split-KV SWA verify, small-K MMVQ",
+      "type": "research"
+    },
+    {
+      "content_hash": "4f3dea80678c3f19b56edd5a9639350319183b1ec347b9a49e5abcb2692bb821",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/stage3-plan.md",
+      "size": 285195,
+      "title": "Stage 3 Research-Intake Plan \u2014 2026-12-31 (`intake-20261231-dec31`)",
+      "type": "research"
+    },
+    {
+      "content_hash": "5a765663bdaaa317c063c55d6dd88df95d0742aa27e39a00840f9f657e602fb7",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w0_aiter_tinyasr.md",
+      "size": 4553,
+      "title": "w0_aiter_tinyasr: N-major LM-head GEMM mode for ROCm and a hotword-biased local STT server",
+      "type": "research"
+    },
+    {
+      "content_hash": "afdc5162d22deb9b79e45d2dffef5b39c9f141c0870d9b1a09af18a3ac16e1dd",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w0_evimap_lorarank.md",
+      "size": 8843,
+      "title": "w0_evimap_lorarank \u2014 EviMap harness evidence memory and layer-wise LoRA rank placement",
+      "type": "research"
+    },
+    {
+      "content_hash": "3c9e62ac7e1a176dd0c352ab2aed23b82861533b0e181f0e1b6749209a4a0edb",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w0_gguflash_wavefit.md",
+      "size": 9815,
+      "title": "Stage-2 Deep Dive \u2014 w0_gguflash_wavefit (run intake-20261231-dec31, wave k=0)",
+      "type": "research"
+    },
+    {
+      "content_hash": "d91cd97d25b394317ea1d9ed15707c6c0706010b6c0af7e18d11685a124eeea0",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w0_harness_conj_a.md",
+      "size": 13891,
+      "title": "README: host authority is outside the agent image",
+      "type": "research"
+    },
+    {
+      "content_hash": "566467a2fda3a3a24120f2c703c32e435193fb4b024c710c5a19fce84e715e4a",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w0_harness_conj_b.md",
+      "size": 8552,
+      "title": "RECOVERY.md \u2014 a scoped recovery contract",
+      "type": "research"
+    },
+    {
+      "content_hash": "a2e3967f55879ef9f9cf1c3e4b19969b80a2b50046b33e471497c544e6c658a1",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w0_letta_swarms.md",
+      "size": 6817,
+      "title": "w0_letta_swarms \u2014 Letta swarm architectures and the operator measurement experiment",
+      "type": "research"
+    },
+    {
+      "content_hash": "d11fb949a3c5bcbcbe0fa247129ec18439d64b2e0becc8508dcb475ec0bc49e4",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w0_llamacpp_prs.md",
+      "size": 5864,
+      "title": "w0_llamacpp_prs",
+      "type": "research"
+    },
+    {
+      "content_hash": "978402c44bd9be07700b769538ebbca2ec235cc2f358acd7d1626aa15a96300a",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w0_mambamolt_ghostcake.md",
+      "size": 14500,
+      "title": "w0_mambamolt_ghostcake",
+      "type": "research"
+    },
+    {
+      "content_hash": "76180b0de94990436113e5629570b67646fbf4dd0a4aa1721ecf358431cc2154",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w0_optiq_mitnc_quant.md",
+      "size": 15141,
+      "title": "Tundra ae38e0d2: add companion diagnostics to INF-80",
+      "type": "research"
+    },
+    {
+      "content_hash": "c971473a866b38529b7f6429f8a9a5d156300b958bcb4063c60ce2f78007c7cc",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w0_routing_arb_rasc_stitch.md",
+      "size": 12776,
+      "title": "w0_routing_arb_rasc_stitch \u2014 mid-turn arbitrage, reversibility-aware cascades, and small pre-execution error monitors",
+      "type": "research"
+    },
+    {
+      "content_hash": "e4dc2238a9925ce05292ee4610e572b120eaeef605c9d122c12bf575fdfc581c",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w0_sglang_vllm_prs.md",
+      "size": 5847,
+      "title": "w0_sglang_vllm_prs",
+      "type": "research"
+    },
+    {
+      "content_hash": "262e11aa8209c6ac5dd933751cc22bca9438cbb362d4fe7004cc2917fd417f3f",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w0_tundra_commits.md",
+      "size": 13222,
+      "title": "w0_tundra_commits",
+      "type": "research"
+    },
+    {
+      "content_hash": "fa744858af4028dc4aa696f857efb8bddf16bda7289d29b5bc2f9a880b6fcfd3",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w1_evimap_lora_code.md",
+      "size": 7719,
+      "title": "w1_evimap_lora_code \u2014 EviMap reference code, released harnesses, and a LoRA forgetting protocol",
+      "type": "research"
+    },
+    {
+      "content_hash": "e98ac61fe0e5400664e9e6dc17dd26ce1fc8e4ab5c55984bd198398d1df18f3b",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w1_kernel_prs_aiter_vllm.md",
+      "size": 5086,
+      "title": "w1_kernel_prs_aiter_vllm: aiter small-M gate/LM-head rows and vLLM group-wide KV offload address planning",
+      "type": "research"
+    },
+    {
+      "content_hash": "e4a64a04e0a77029ce78259129735f8815d9e9fedbf6bdf5cb32bb4b73d8c6a8",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w1_letta_swarm_lit.md",
+      "size": 12200,
+      "title": "w1_letta_swarm_lit \u2014 Letta swarm literature expansion (Wave 1, intake-20261231-dec31)",
+      "type": "research"
+    },
+    {
+      "content_hash": "f16c7a70b0777089d4dd762627ef017954f65109e9d74bf53ecb086d1a16d06e",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w1_letta_swarm_repos.md",
+      "size": 4699,
+      "title": "w1_letta_swarm_repos \u2014 Letta swarm reference harness repositories (Wave 1)",
+      "type": "research"
+    },
+    {
+      "content_hash": "204cd7c15eff7616c9c7219556e539c4c8532eefc5472a93792c9b83ca47bd45",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w1_llamacpp_dflash_a.md",
+      "size": 5507,
+      "title": "w1_llamacpp_dflash_a",
+      "type": "research"
+    },
+    {
+      "content_hash": "3284d98e314889ea3a316c2da2f4587fa8a6e8c06775de47c87b4425a2919ad3",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w1_mambamolt_optiq_codex.md",
+      "size": 12973,
+      "title": "w1_mambamolt_optiq_codex",
+      "type": "research"
+    },
+    {
+      "content_hash": "61d24ff098a7cf6b0d8e34c8ee70da011d4c733fe90ad34ebb08b7c676a4c0c2",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w2_aiter_pansophia_codex.md",
+      "size": 16545,
+      "title": "AITER PR 9075 \u2014 exact-M BF16 decode and MI210 portability",
+      "type": "research"
+    },
+    {
+      "content_hash": "284c08606beed31fa94812e22ceec8309dd8609dfdae5c8b6c2b4b9661c9a61d",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w2_llamacpp_dflash_issues.md",
+      "size": 12071,
+      "title": "w2_llamacpp_dflash_issues",
+      "type": "research"
+    },
+    {
+      "content_hash": "0d5ee225a24d8a24f257ba1f1739162d79dcf2c371087f3e5f02258c24b9e59f",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w2_llamacpp_dflash_prs_a.md",
+      "size": 4100,
+      "title": "w2_llamacpp_dflash_prs_a",
+      "type": "research"
+    },
+    {
+      "content_hash": "13ff7bd1b5691106cfd045822ccbe16b66e7e78656ec4ca16d74a23531fb203e",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w2_llamacpp_dflash_prs_b.md",
+      "size": 4454,
+      "title": "w2_llamacpp_dflash_prs_b",
+      "type": "research"
+    },
+    {
+      "content_hash": "41e87e385cd3c5b5c4baffe12e41e7f4a972a00f58abbe02830c610d6919c065",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w2_swarm_internals.md",
+      "size": 5984,
+      "title": "w2_swarm_internals \u2014 SwarmChat policy and ProgramBench harness, Letta Code channels (Wave 2)",
+      "type": "research"
+    },
+    {
+      "content_hash": "112fef3130eb4f9e2b723817263ac32510a51b48af77147677088e775b3df0db",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20261231-dec31/w2_vllm_kv_offload.md",
+      "size": 4688,
+      "title": "w2_vllm_kv_offload: vLLM zero-overhead OffloadingConnector tracking and batched CPU store submission",
+      "type": "research"
+    },
+    {
+      "content_hash": "77d532553a8b96fbbd6f63997aea4faed544e0b4a0d4fcd574a7826bd2d9dab1",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/stage3-plan.md",
+      "size": 257785,
+      "title": "Stage 3 Research-Intake Plan \u2014 2027-01-01 (`intake-20270101-jan01`)",
+      "type": "research"
+    },
+    {
+      "content_hash": "962c406c851c10d268676da33eaa13ef1f4a94ac0d5fb1f7a68a806ef0b639bd",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_aiter_sglang_kernels.md",
+      "size": 9248,
+      "title": "w0_aiter_sglang_kernels",
+      "type": "research"
+    },
+    {
+      "content_hash": "60afd5efa10fde48b7bf856b9cdc56093c08007ab8f4295516fcb934cd2998c7",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_hermes_blood_a.md",
+      "size": 5900,
+      "title": "w0_hermes_blood_a",
+      "type": "research"
+    },
+    {
+      "content_hash": "d7e40f4bbe8e5a35c4f171ce99a668ef611b20ab4b36c69a0daeeed389e7c806",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_hermes_blood_b.md",
+      "size": 5921,
+      "title": "w0_hermes_blood_b",
+      "type": "research"
+    },
+    {
+      "content_hash": "f80058bca2086447415032f52896c82aded7a6c0df95db8c8a895f0a86a21ad0",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_interax_arch_runtime.md",
+      "size": 7474,
+      "title": "w0_interax_arch_runtime \u2014 Interax architecture, data flow and runtime (MIT)",
+      "type": "research"
+    },
+    {
+      "content_hash": "13efd823bfd888f88e4a20d7d0efb4cd360bb2ae095ef0a051aeefd383cf7bfa",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_interax_overview.md",
+      "size": 6669,
+      "title": "w0_interax_overview \u2014 Interax voice/work decoupling vs our Android/Linux CUA duplex controller",
+      "type": "research"
+    },
+    {
+      "content_hash": "3788b67be994bd2bf313cc001e567e79e210666033f8f5c065f3801d5e0793bc",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_interax_voice_a2a.md",
+      "size": 6727,
+      "title": "w0_interax_voice_a2a \u2014 Interax voice models, A2A work-session adapter and omni serving (MIT)",
+      "type": "research"
+    },
+    {
+      "content_hash": "de6672c723d5c26d106eaac2b129331c592561c35de28e6c17ca0c53f8baba2f",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_llamacpp_spec_kv_prs.md",
+      "size": 5747,
+      "title": "w0_llamacpp_spec_kv_prs \u2014 llama.cpp speculation and checkpoint PR cluster",
+      "type": "research"
+    },
+    {
+      "content_hash": "fcccd8571cb1dd418f086f21cd51bdc26915e5a47d694af9ad96d81d027ae891",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_llamacpp_topk_int64.md",
+      "size": 7507,
+      "title": "w0_llamacpp_topk_int64",
+      "type": "research"
+    },
+    {
+      "content_hash": "619146651f6b17a66efb1dd98cfb5b68386f8d4f42a6b9e4c10413009cd8fd32",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_llamacpp_vnni_eq.md",
+      "size": 5388,
+      "title": "w0_llamacpp_vnni_eq \u2014 llama.cpp CPU VNNI and trellis quant PR cluster",
+      "type": "research"
+    },
+    {
+      "content_hash": "c5164d9d1ca02d8358b106ac14338b9fc57d24b4d53a3936d37733a94102e34c",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_llmasm_amd_moe_codex.md",
+      "size": 15952,
+      "title": "w0_llmasm_amd_moe_codex",
+      "type": "research"
+    },
+    {
+      "content_hash": "44febfc34919e06f2046b501afb11230c49e8d8ba0ae9564629820f88bae38b3",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_lofar_oarskv.md",
+      "size": 13129,
+      "title": "w0_lofar_oarskv \u2014 LoFaR far-field RoPE and OARS-KV static mixed-precision keys",
+      "type": "research"
+    },
+    {
+      "content_hash": "6f010d390286688a7f851dbb8755d2aabbf4a191f9134a0cdfe81decaf38f168",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_mxfp4_bp211.md",
+      "size": 12963,
+      "title": "w0_mxfp4_bp211",
+      "type": "research"
+    },
+    {
+      "content_hash": "b9471d6e0cea10641e2b0babec92cb95237cefcc8ce9ac3f214f424687f15bfb",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_neuralswarms_blog.md",
+      "size": 4541,
+      "title": "Stage-2 deep dive \u2014 w0_neuralswarms_blog (intake-20270101-jan01, wave 0)",
+      "type": "research"
+    },
+    {
+      "content_hash": "b1c34ec143b6ea9b8e6457f6865252e19da7f212a6a407938205e6ba6647a7fd",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_neuralswarms_core.md",
+      "size": 6343,
+      "title": "Stage-2 deep dive \u2014 w0_neuralswarms_core (intake-20270101-jan01, wave 0)",
+      "type": "research"
+    },
+    {
+      "content_hash": "ccde9537926a6f643b8385108abd52e3ebface8bd9e778af1f8cd0b7f2fa4ca3",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_neuralswarms_envs.md",
+      "size": 10363,
+      "title": "w0_neuralswarms_envs",
+      "type": "research"
+    },
+    {
+      "content_hash": "1abf53817a5ec9498fc7ae0847ba589db1dee8f89d174bcf76f86b071477a16b",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_stopharm_premiselift.md",
+      "size": 28607,
+      "title": "StopHarm: certify the decision that actually ends reasoning",
+      "type": "research"
+    },
+    {
+      "content_hash": "3d2c5ef940401df8d2d5396e64bbcd2c5d940712efddfb3185c8c4e2ecb55c89",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_tinyasr_streaming.md",
+      "size": 6237,
+      "title": "w0_tinyasr_streaming \u2014 TinyASR streaming protocol and EOF encoder reuse (run intake-20270101-jan01, wave 0)",
+      "type": "research"
+    },
+    {
+      "content_hash": "b2d640f6bbe09fe1147030d0811ecb2f479501f399c4c008ec3c228743de4a7d",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_tundra_frost_release.md",
+      "size": 6036,
+      "title": "w0_tundra_frost_release \u2014 Tundra v0.3.0 / FROST deep dive",
+      "type": "research"
+    },
+    {
+      "content_hash": "07e2bc20166a289a018e416a715251f27d8997557956c499f51fbd3cc9b8b819",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_tundra_frost_tools.md",
+      "size": 7986,
+      "title": "w0_tundra_frost_tools \u2014 FROST quantizer, calibrator and Qwen4 FROST model card",
+      "type": "research"
+    },
+    {
+      "content_hash": "9bddb0a10860ba383fcb5e556d3d0c2e79cf2f72f35c93a392eba2fc5fb70170",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w0_tundra_v031_mf.md",
+      "size": 12035,
+      "title": "w0_tundra_v031_mf",
+      "type": "research"
+    },
+    {
+      "content_hash": "f591ea582ad2976969491f9528fb953ff19d2eef1c0c73fbf04f8f4167205f29",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w1_aiter_sglang_moe.md",
+      "size": 7000,
+      "title": "w1_aiter_sglang_moe",
+      "type": "research"
+    },
+    {
+      "content_hash": "da708e21802c55d16bf8fd65ff779f87c402082f6c2c3496c37c1a80dbb5d937",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w1_interax_a2a.md",
+      "size": 5910,
+      "title": "w1_interax_a2a",
+      "type": "research"
+    },
+    {
+      "content_hash": "30f0e31d7c0d05d3c7ff275055e0418a9d4f9b2264bd0a72ec4ac95210eb0ea9",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w1_llamacpp_checkpoints.md",
+      "size": 7828,
+      "title": "w1_llamacpp_checkpoints",
+      "type": "research"
+    },
+    {
+      "content_hash": "6cf0ff55e4b07eeb21d2d1d96b0b1ad6369a9bf162de67f9fa308bd2593aeb88",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w1_llamacpp_dfly_fattn.md",
+      "size": 6608,
+      "title": "w1_llamacpp_dfly_fattn \u2014 llama.cpp DFly2 drafting, flash-attention F16 overflow fix, CPU MUL_MAT_ID chunk claiming",
+      "type": "research"
+    },
+    {
+      "content_hash": "022955b68d5cef270ade4ec7322ec32fdeb82c0882adfd2598ea22bf3803bc6b",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w1_llamacpp_int64_cache.md",
+      "size": 8014,
+      "title": "w1_llamacpp_int64_cache",
+      "type": "research"
+    },
+    {
+      "content_hash": "7289e89e8392f71c8ed3b3ed966d049ae1e28b5df7b19027a1aad6ecccae3131",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w1_llamacpp_ngram_suffix.md",
+      "size": 9486,
+      "title": "w1_llamacpp_ngram_suffix",
+      "type": "research"
+    },
+    {
+      "content_hash": "3379c2b562ea8c0b236e546cfdc2a5f528faf27d300619bf43956f2f23a71df2",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w1_lofar_tinyasr.md",
+      "size": 3829,
+      "title": "w1_lofar_tinyasr",
+      "type": "research"
+    },
+    {
+      "content_hash": "be0809095a997f111e1fb4d2bb588bd38e03f20ad89f33c3a2d40d33bdf8fe74",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w1_quant_repos_codex.md",
+      "size": 10870,
+      "title": "Quantization companion repositories \u2014 wave 1",
+      "type": "research"
+    },
+    {
+      "content_hash": "5fce337c57553bbdc324b6682aa05e90615a0041acf4af29541cc0aba174df4d",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w1_swarms_hermes_ext.md",
+      "size": 8613,
+      "title": "w1_swarms_hermes_ext",
+      "type": "research"
+    },
+    {
+      "content_hash": "ffcb7990f9786508761e6d7e39dc55db302f4854831bcf8a5c4b298cd2cebbbb",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w1_tundra_v031_docs.md",
+      "size": 6766,
+      "title": "w1_tundra_v031_docs \u2014 Tundra v0.3.0/v0.3.1 serving, hardware and FROST docs",
+      "type": "research"
+    },
+    {
+      "content_hash": "c37dd51a67d7f410a95fdff19d44642ba3d77c64fa1d07514f6c6f1d91973f62",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w2_derpk31_hermes_ext.md",
+      "size": 11508,
+      "title": "w2_derpk31_hermes_ext",
+      "type": "research"
+    },
+    {
+      "content_hash": "8fce3bc1909a80ca9dbc4c126265457f4f7bbb05d973299e4d6706a6c561d811",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w2_llamacpp_paging_cpu.md",
+      "size": 5770,
+      "title": "w2_llamacpp_paging_cpu \u2014 Wave 2 deep dive",
+      "type": "research"
+    },
+    {
+      "content_hash": "cdf8dbe72ae4406c262ae496ea5f2d89e73bbdb25aad722b55a5964141944511",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-20270101-jan01/w2_sglang_llamacpp_safety.md",
+      "size": 6438,
+      "title": "Stage-2 Wave-2 dive: w2_sglang_llamacpp_safety",
+      "type": "research"
+    },
+    {
       "content_hash": "dd4ba49d08276b1c26a2df8cd2a1f1904a2fc7fcbed657d02b6e86ff9f455089",
       "modified": "2026-11-25T12:43:28Z",
       "path": "research/deep-dives/intake-2603-dsh-superagent-prototype.md",
@@ -6898,6 +7632,30 @@
       "path": "research/deep-dives/intake-digests/2026-12-29-ids-5052-5073.md",
       "size": 108891,
       "title": "Intake dive digest \u2014 2026-12-29, intake-5052#record .. intake-5073#record",
+      "type": "research"
+    },
+    {
+      "content_hash": "392a65f30174a052b636c7806ff308d976b07610497ee8dedd05c478390344f9",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md",
+      "size": 401821,
+      "title": "Intake dive digest \u2014 2026-12-30, intake-5074#record .. intake-5147#record",
+      "type": "research"
+    },
+    {
+      "content_hash": "3bb8578d1f0fc97bae1313b067bc84425163253f7fdbec2ee503df7b1d775e67",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md",
+      "size": 360112,
+      "title": "Intake dive digest \u2014 2026-12-31, intake-5148#record .. intake-5201#record",
+      "type": "research"
+    },
+    {
+      "content_hash": "c8635e2db291795e7f0788e1f3005219c443b7ab9fb3c71e182fa9b9e0710102",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md",
+      "size": 502495,
+      "title": "Intake dive digest \u2014 2027-01-01, intake-5202#record .. intake-5285#record",
       "type": "research"
     },
     {
@@ -21349,6 +22107,30 @@
       "type": "progress"
     },
     {
+      "content_hash": "85b3ff1f9475fb1e3992fc1e7c86351852b269285ce1273db24b83cacc9874e7",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "progress/2026-12/2026-12-30-research-intake.md",
+      "size": 4656,
+      "title": "Research Intake & Backlog Coordination \u2014 2026-12-30",
+      "type": "progress"
+    },
+    {
+      "content_hash": "ff9ee10fee16e7007fc22c487c428a8c9671c46fa1a7438fea10a8977432b884",
+      "modified": "2027-01-01T18:39:44Z",
+      "path": "progress/2026-12/2026-12-31-research-intake.md",
+      "size": 3262,
+      "title": "Research Intake & Backlog Coordination \u2014 2026-12-31",
+      "type": "progress"
+    },
+    {
+      "content_hash": "87b36f03f64fe75ed5cad59fc0027a5ae9ae33fb7aa2d6bf060988780f86f537",
+      "modified": "2027-01-01T18:43:49Z",
+      "path": "progress/2027-01/2027-01-01-research-intake.md",
+      "size": 5935,
+      "title": "Research Intake & Backlog Coordination \u2014 2027-01-01",
+      "type": "progress"
+    },
+    {
       "content_hash": "619ad894ef109967fac5529e928bae68dfcb6e202d968e05434bfebbe7ab6f3f",
       "modified": "2026-11-23T18:02:41Z",
       "path": "progress/evidence/kpf131-external-observer-20261104/PREDECLARATION.md",
@@ -26469,7 +27251,7 @@
       "type": "handoff-active"
     }
   ],
-  "total_new": 3305,
+  "total_new": 3402,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",

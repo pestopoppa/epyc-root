@@ -1467,3 +1467,19 @@ Sources: [toc-cmp-4-preregistration](../docs/design/toc-cmp-4-preregistration-20
 - [stage3-plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
 - [k0_occ_4b](../research/deep-dives/intake-20261229-dec29/k0_occ_4b.md)
 - [k0_tilda_qwen4dsh](../research/deep-dives/intake-20261229-dec29/k0_tilda_qwen4dsh.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **Gate mapped prefill on end-to-end cost.** PreCogKV can map document KV from a smaller model into a frozen target, then let the target process the request suffix. The intake sets a local prefill-ratio gate of at least 1.5× before wiring the path into routing. (`intake-5097`, `intake-5098`, `intake-5099`, `intake-5100`)
+- **Keep restore points across branches.** llama.cpp #36375 retains spaced prompt checkpoints as long subagent branches extend a common prefix. The #36351 branch-and-return case exercises reuse when the main conversation resumes on hybrid Qwen GDN. (`intake-5241`, `intake-5258`, `intake-5259`)
+- **Compare memory writers by failure mode.** Memory Self-Play learns from raw conversations with writer, question-proposer, and solver roles, and the local pilot closed DROP. Supermemory Learner-1 trains an auxiliary writer on typed memory operations, with verifier mutation tests gating the local pilot. Hindsight evaluates retention, consolidation, and deduplication separately, exposing duplicate accumulation across sessions. (`intake-5095`, `intake-5112`, `intake-5113`, `intake-5114`)
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [Dec 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [Dec 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [Jan 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [Jan 1 intake progress](../progress/2027-01/2027-01-01-research-intake.md)
+- [Dec 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [Dec 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [Jan 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)

@@ -4883,3 +4883,21 @@ Sources: [autopilot-program](../handoffs/active/autopilot-program.md) · [routin
 - [Stage 3 plan and search controls](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)
 - [Cognify deep dive](../research/deep-dives/intake-20261229-arch-review/w0_cognify.md)
 - [Architecture review intake digest](../research/deep-dives/intake-digests/2026-12-29-ids-5052-5073.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **Share verified kernel discoveries.** colabfold-agents uses `CHAT.md` for durable collaboration, `gate.py` for candidate verification, and `pool.py` to coordinate workers. Candidates carry build-specific evidence so peers can reproduce the result. (`intake-5088`, `intake-5089`, `intake-5090`, `intake-5091`)
+- **Let the environment score submissions.** neural-swarms uses an external MCP referee with private state and harness-attributed callers. The local plan adds an author-blinded reviewer who must cite the applicable rule and source line. (`intake-5229`, `intake-5231`, `intake-5234`, `intake-5274`)
+- **Compare coordination with clean-context restarts.** The Dec 31 swarm plan compares Letta's Metaharness, Dynamic Workflows, and Message Board with ColabFold-style sharing, nanoclimb clean-context runs, restarted single agents, and best-of-k at matched weighted token budgets. (`intake-5089`, `intake-5157`, `intake-5177`, `intake-5178`)
+- **Track improvement from verified feedback.** AutoClimb evolves rubrics offline under a frozen actor before testing compiler/verifier rewards. SelfForge-12B-Dense Gen-8.2 trains on verified repair traces and reports 102/157 first-pass and 133/157 after one repair on Blackwell CUDA. (`intake-5115`, `intake-5116`, `intake-5117`, `intake-5145`)
+- **Expand the AutoKernel search space.** The MI210 plan adds launch grid-order and pitch-alias sweeps, LDS-budgeted async KV prefetch with fixed reduction order, and skewed-MoE verification replays for tile selection and inactive-route skipping. (`intake-5217`, `intake-5218`, `intake-5219`, `intake-5251`, `intake-5252`, `intake-5278`)
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [Dec 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [Dec 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [Jan 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [Jan 1 intake progress](../progress/2027-01/2027-01-01-research-intake.md)
+- [Dec 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [Dec 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [Jan 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)

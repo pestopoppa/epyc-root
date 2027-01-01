@@ -7777,3 +7777,23 @@ Sources: [progress 2026-11-23 autokernel](../progress/2026-11/2026-11-23-autoker
 - [Assay and ARC deep dive](../research/deep-dives/intake-20261229-arch-review/w0_assay_arc.md)
 - [Rayline CLI and native encoder deep dive](../research/deep-dives/intake-20261229-arch-review/w1_rayline_cli_arc.md)
 - [Stage 3 plan and experimental probes](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **Tundra and AMD offload.** Upstream Tundra v0.2.1 introduced invariant reductions and packed embeddings. Its later AVX-512 VNNI/VBMI dispatch and v0.3.0–v0.3.1 FROST LDS codebook feeding INT8 MFMA informed the experimental gfx90a and Zen 5 ports. The separate llm.asm grouped offload design informed clean-room CDNA2 FP16 MFMA and ±65504 saturation. S1 kept the clamp/offload candidate default-off after parity testing (intake-5077, intake-5155, intake-5202, intake-5209, intake-5210, intake-5211).
+- **llama.cpp GPU candidates and staged fold.** Upstream #33411 CDNA MMQ-few, #36163 small-K MMVQ, #36189 expert counting sort and #36394 fused radix top-k informed MI210 candidates. S1 dropped the combined MMQ-few/small-K candidate, counting sort and radix top-k after live tests. The Jan 1 staged v14.2.4 fold at `63c1480801` includes #36431 int64 expert offsets and #36325 FP16 attention accumulator protection in the safety bundle. The #36394 wave64 port used 8 KiB LDS and was excluded from the fold (intake-5074, intake-5075, intake-5148, intake-5212, intake-5213, intake-5255).
+- **EPYC CPU reuse and reductions.** Upstream #36437 compact expert-row workspace and #36471 four-row Q8_0 VNNI activation reuse landed in the staged v14.2.4 CPU bundle, with CSR default-on and VNNI reuse opt-in. The local Cool-48T plans benchmark SGLang #62804 two-step WY state reuse against existing AVX-512 GDN and #62929 per-thread AVX-512 shared-memory all-reduce against the NPS4 reduction path (intake-5214, intake-5215, intake-5082, intake-5150).
+- **Launch order and verify tiles.** ROCm AITER #10113 targets small-M LM-head GEMM on gfx942 and #8924 examines grid order. SGLang #61058 pipelines GQA prefetch and #54307 uses full-K Marlin speculative verify tiles on NVIDIA. EPYC filed MI210 tuning work for grid order, LDS-bounded prefetch and skewed verify shapes. S1 recorded passing preflight checks (intake-5154, intake-5217, intake-5218, intake-5219).
+- **Kernel iteration and validation.** C2A-Kernel-Bench authors describe CUDA-to-Ascend migration tests, nanoattention reports dispatch fusion and ragged speculation, and ColabFold-CUDA reports faster iteration with fastcc/fastbuild. The EPYC review drew on these for held-out port checks, dispatch verification and build-cache equivalence against normal builds (intake-5083, intake-5084, intake-5085, intake-5090).
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [Dec 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [Dec 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [Jan 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [Jan 1 Stage 4 intake landing](../progress/2027-01/2027-01-01-research-intake.md)
+- [Dec 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [Dec 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [Jan 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)
+- [Jan 1 S1 MI210 assays and staged v14.2.4 fold](../progress/2027-01/2027-01-01-s1.md)
+- [Jan 1 S2 EPYC assays](../progress/2027-01/2027-01-01-s2-cpu-v12.md)

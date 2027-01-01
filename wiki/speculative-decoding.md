@@ -3612,3 +3612,23 @@ Sources: [progress 2026-11-23 autokernel](../progress/2026-11/2026-11-23-autoker
 - **`HSpec-Lite NO_TRIGGER`:** `0.362x` resident-KV storage; F16 drafter `k_set_rows` is `61.09%` of decode writes (`rocprofv3`), logged as an observation only.
 - Follow-up: `SPEC-DSPINE2-LITE-TRIGGER-1`.
 - Source: [progress/2026-12/2026-12-29-s1-mi210.md](../progress/2026-12/2026-12-29-s1-mi210.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **DFlash draft arena.** Upstream llama.cpp #33537 reports an 86% draft-buffer reduction from slicing output rows. The local DFlash2 backport preserved encoder reserve and passed exact greedy parity, with the S1 arena assay reporting 1972.05 to 96.00 MiB. The buffer and arena work entered staged v14.2.4 (intake-5149).
+- **DFly2 rotation parity.** Upstream #35929 adds native HY4 Flash DFly2 drafting and #36345 extends it to quantized KV and an mmproj. The local audit targets drafter/target Hadamard and RoPE parity for Q8_0 and Q4_0 caches. S3 recorded rotation HOLD (intake-5239, intake-5254).
+- **JSON and suffix drafting.** Upstream #36404 adds a JSON-escaped ngram-mod shadow index for #33299, #33856 adds mixed hashing and per-slot tags, and #33352 adds adaptive positional suffix drafting. EPYC S3 recorded a synthetic replay GO with 12 tests passing (intake-5240, intake-5256, intake-5257, intake-5277).
+- **Verification reuse and interactivity.** Tundra v0.3.1 describes grouped four-way codebook lookup for verification. The Dec 30 review revisited Datadog's BitsEvolve high-interactivity serving results on B200 alongside nanoattention's ragged speculation. EPYC's local FROST port and verify measurements supply separate gfx90a evidence (intake-5209, intake-5085).
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [Dec 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [Dec 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [Jan 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [Jan 1 Stage 4 intake landing](../progress/2027-01/2027-01-01-research-intake.md)
+- [Dec 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [Dec 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [Jan 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)
+- [Jan 1 S1 MI210 assays and staged v14.2.4 fold](../progress/2027-01/2027-01-01-s1.md)
+- [Jan 1 S3 CPU screen results](../progress/2027-01/2027-01-01-antigravity-s3-orch.md)
+- [BitsEvolve source review revisited on Dec 30](../research/deep-dives/intake-20261225-dec25/w0c.md)

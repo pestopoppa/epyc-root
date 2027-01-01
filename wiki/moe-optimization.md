@@ -1035,3 +1035,23 @@ Sources: [deepseek-v41-flash-evaluation](../handoffs/active/deepseek-v41-flash-e
 - [k0_playbook_basalt](../research/deep-dives/intake-20261229-dec29/k0_playbook_basalt.md)
 - [k2_maya_basalt_prs](../research/deep-dives/intake-20261229-dec29/k2_maya_basalt_prs.md)
 - [k0_patent_sleek](../research/deep-dives/intake-20261229-dec29/k0_patent_sleek.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **HIP expert mapping and bounds.** Upstream llama.cpp #36189 uses two-pass counting sort to group routed rows. S1 dropped its MI210 candidate after exact greedy parity and a decode regression. The staged v14.2.4 safety bundle includes #36431 int64 expert offsets and a short-tail MMQ guard addressing the #27792 out-of-bounds read (intake-5148, intake-5213, intake-5282).
+- **CPU expert workspace and scheduling.** Upstream #36437 compacts expert-row maps into CSR-style workspace and #25048 distributes chunks with atomic work-stealing. The EPYC assay kept compact CSR default-on in staged v14.2.4 and rejected work-stealing after it ran 3.77× slower on the measured op (intake-5214, intake-5281).
+- **Skewed and inactive routes.** SGLang #54307 uses full-K Marlin tiles for speculative expert verification and #55607 skips inactive expert-parallel routes on SM90. The local MI210 plan uses these as design inputs for skewed-routing and inactive-row cases. The preflight passed (intake-5219, intake-5279).
+- **Partial expert residency.** Tundra v0.3.1 describes keeping some experts in VRAM and mapping pinned host overflow. TheTom #364 adds device-side paging from pinned slabs. The experimental EPYC FROST gfx90a port added an overflow table and passed sanitizer checks, then entered the staged v14.2.4 fold (intake-5209, intake-5268, intake-5283).
+- **AMD grouped offload.** llm.asm describes a four-hit minimum for grouped GPU expert work and saturation at ±65504 before FP16 conversion. EPYC tested an independently written CDNA2 MFMA candidate with a tunable threshold. S1 recorded exact greedy parity and kept the candidate default-off (intake-5210, intake-5211).
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [Dec 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [Dec 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [Jan 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [Jan 1 Stage 4 intake landing](../progress/2027-01/2027-01-01-research-intake.md)
+- [Dec 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [Dec 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [Jan 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)
+- [Jan 1 S1 MI210 assays and staged v14.2.4 fold](../progress/2027-01/2027-01-01-s1.md)
+- [Jan 1 S2 EPYC assays](../progress/2027-01/2027-01-01-s2-cpu-v12.md)

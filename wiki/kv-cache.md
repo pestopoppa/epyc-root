@@ -1920,3 +1920,23 @@ Sources: `docs/reports/ea-27b-evict-audit-20261120.md`, `progress/2026-11/2026-1
 - [Kairos deep dive](../research/deep-dives/intake-20261229-arch-review/w1_kairos_r2router.md)
 - [Retained pooling patch deep dive](../research/deep-dives/intake-20261229-arch-review/w1_rayline_sr_vllm.md)
 - [Stage 3 plan and admission gates](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **Cross-model KV transfer.** PreCog-kv ships NativeMapperV3 bridges from smaller document-prefill models into frozen Qwen4-35B-A3B and Qwen3.8-Flash-Next caches. Local viability depends on mapped-prefill cost and output fidelity. (`intake-5097`, `intake-5098`, `intake-5099`, `intake-5100`)
+- **Spaced hybrid checkpoints.** Experimental v14.2.4 folded in llama.cpp #36375, the successor to #36415. Spacing from the last retained checkpoint preserves useful Qwen GDN restore points as prompts grow. The #36351 branch-and-return reproducer recorded 80% prefix reuse. (`intake-5241`, `intake-5258`, `intake-5259`)
+- **Static mixed-precision keys.** OARS-KV calibrates per-layer masks that assign key channels to 4 or 2 bits. The Jan 1 S4 Colab calibration closed GO in `048172f78`. On frozen BF16 Qwen4-35B-A3B, `pre_rope.cross_layer.2.50` reached held-out next-token KLD 0.0544 over eight 2,048-token sequences at a cost of 1.82 CU. (`intake-5243`)
+- **Far-field RoPE.** LoFaR drops selected RoPE frequency bands for far-field positions and calibrates attention sinks without retraining. The local plan compares retrieval and cost against YaRN. (`intake-5242`, `intake-5265`)
+- **F16 attention safety.** llama.cpp #36325 addresses F16 accumulator overflow in the `fattn-tile` path. Issue #35562 supplies a long-context, large-ubatch regression case for attention output shrinkage. (`intake-5255`, `intake-5280`)
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [Dec 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [Dec 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [Jan 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [Jan 1 intake progress](../progress/2027-01/2027-01-01-research-intake.md)
+- [Dec 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [Dec 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [Jan 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)
+- [Jan 1 v14.2.4 consolidation](../progress/2027-01/2027-01-01-s1.md)
+- [Jan 1 S4 Colab receipt](../progress/2027-01/2027-01-01-s4-colab.md)

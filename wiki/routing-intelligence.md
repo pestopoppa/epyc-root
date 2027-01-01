@@ -1718,3 +1718,22 @@ Sources: [routing-program](../handoffs/active/routing-program.md) · [autopilot-
 - [Architecture review intake digest](../research/deep-dives/intake-digests/2026-12-29-ids-5052-5073.md)
 - [Stage 3 plan and HW-Router cross-check](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)
 - [S0 pure-CPU closure receipts](../progress/2026-12/2026-12-29-s0-strategic.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **StopHarm early stopping.** S3 landed exact-binomial cumulative-envelope certification at the request level in `EO@95d83a8d1`. The S4 Colab Qwen3-4B predictor pilot earned GO in `7f1099f89`, saving 36.4% of thinking tokens with 0% observed lost-correct outcomes on 215 held-out GSM8K requests at a cost of 8.12 CU. (`intake-5244`)
+- **Causal streaming inputs.** The default-off SSE stop hook scores only the thinking prefix available at each decision. The STITCH audit fixed completed-trajectory leakage in the same S3 change. (`intake-5244`, `intake-5166`)
+- **Weave-8B.** The relational model produces a matrix of pairwise scores without generating tokens. The planned pre-reasoning graph pass evaluates it as a noncommercial research comparator. (`intake-5093`, `intake-5094`)
+- **PreCogKV routing.** Released latent KV mappers support a zero-training prefill preflight on Qwen4-35B-A3B and Qwen3.8-Flash-Next. The plan gates routing integration on at least 1.5× prefill speedup. (`intake-5097`, `intake-5098`, `intake-5099`, `intake-5100`)
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [December 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [December 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [January 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [January 1 intake progress](../progress/2027-01/2027-01-01-research-intake.md)
+- [December 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [December 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [January 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)
+- [January 1 S3 landing receipts](../progress/2027-01/2027-01-01-antigravity-s3-orch.md)
+- [January 1 S4 pilot results](../progress/2027-01/2027-01-01-s4-colab.md)

@@ -636,3 +636,23 @@ Sources: [workspace-f2 progress 2026-11-09](../progress/2026-11/2026-11-09-works
 - [SkillSpector and license firewalls](../research/deep-dives/intake-20261229-dec29/k0_cyber_mitnc_security.md)
 - [NVIDIA skills admission deep dive](../research/deep-dives/intake-20261229-dec29/k1_torchspec_dsh_skills.md)
 - [December 29 intake and Android CUA progress](../progress/2026-12/2026-12-29-research-intake.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **StopHarm risk certification.** The request-level cumulative envelope uses an exact binomial upper bound on lost-correct outcomes. At a 1% risk target, S4 measured a 0.923% upper bound on 323 calibration requests and observed zero lost-correct outcomes on 215 held-out requests. (`intake-5244`)
+- **Swarm sandbox and identity.** Required OS sandboxing fails closed if Linux bubblewrap is unavailable. The harness stamps caller identity for the MCP referee so workers cannot supply their own attribution. (`intake-5231`, `intake-5233`, `intake-5274`)
+- **Credential handling.** Hermes-inspired protections redact tool-output secrets before model input, logs, or SQLite writes, and launch subprocesses with a credential-free environment. (`intake-5238`, `intake-5276`, `intake-5285`)
+- **Recording retention.** Interax-inspired recording is off by default. Opted-in stores use explicit retention caps, with 31-day automatic recording disabled by default. (`intake-5221`, `intake-5225`)
+- **Source licensing.** The MITNC-1.0 firewall restricts `llm.asm` and OptiQ review to Codex and bars verbatim implementation reuse. AGPL-3.0 `mf` is confined to a personal lab oracle with no redistribution. (`intake-5080`, `intake-5184`, `intake-5208`, `intake-5210`)
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [December 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [December 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [January 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [January 1 intake progress](../progress/2027-01/2027-01-01-research-intake.md)
+- [December 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [December 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [January 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)
+- [January 1 S3 landing receipts](../progress/2027-01/2027-01-01-antigravity-s3-orch.md)
+- [January 1 S4 pilot results](../progress/2027-01/2027-01-01-s4-colab.md)

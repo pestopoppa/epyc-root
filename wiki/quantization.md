@@ -1464,3 +1464,22 @@ Sources: [kernel champion](../handoffs/active/kernel-champion-and-promotion.md) 
 - [k0_xray_shelf](../research/deep-dives/intake-20261229-dec29/k0_xray_shelf.md)
 - [k1_xray_shelf_internals](../research/deep-dives/intake-20261229-dec29/k1_xray_shelf_internals.md)
 - [k1_dspine_photon_tala_lit](../research/deep-dives/intake-20261229-dec29/k1_dspine_photon_tala_lit.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **FROST and MultiFloat.** Tundra documents FROST3/3.5/4 expert codebooks and per-layer calibration. EPYC used srose69/mf MultiFloat as a personal lab oracle only. The independent S3 calibration streamer passed 11 tests and unblocked the S4 Qwen4 pilot. The local Zen 5 VBMI/VNNI FROST port passed exact scalar parity on 1,015,680 integer sums (intake-5202, intake-5203, intake-5206, intake-5208, intake-5209, intake-5270).
+- **Generative tail metrics.** OptiQ's shared-continuation diagnostics and superalesha's critique flag rare high-impact errors that mean KLD and perplexity can obscure. The EPYC companion plan uses MIT Tundra as the clean-room basis for TV, CVaR-1% and confident argmax flips at a reference margin of at least 1 nat, alongside existing KLD and loop checks (intake-5171, intake-5172, intake-5174, intake-5184).
+- **Progressive bit planes.** MXFP4-BP211 authors describe three planes of 2, 1 and 1 bits, while derpk31duo describes residency-aware recovery and CPU correction. EPYC screened exact reconstruction and PCIe cold-expert crossover offline. S3 passed 13 tests and held M2 pending further evidence (intake-5220, intake-5266, intake-5284).
+- **Trellis comparator.** Upstream llama.cpp #36448 proposes Magnitude Elastic EQ1–8 types for CPU and CUDA. EPYC included its trellis-coded quality versus bit-rate frontier as an offline comparator for EXL3 and FROST in the S3 screen (intake-5216, intake-5203).
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [Dec 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [Dec 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [Jan 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [Jan 1 Stage 4 intake landing](../progress/2027-01/2027-01-01-research-intake.md)
+- [Dec 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [Dec 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [Jan 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)
+- [Jan 1 S2 EPYC assays](../progress/2027-01/2027-01-01-s2-cpu-v12.md)
+- [Jan 1 S3 CPU screen results](../progress/2027-01/2027-01-01-antigravity-s3-orch.md)

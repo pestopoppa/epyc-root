@@ -6103,3 +6103,22 @@ Source References:
 - [Sherlock and Aragog deep dive](../research/deep-dives/intake-20261229-arch-review/w1_sherlock_aragog.md)
 - [Rayline CLI and protocol ownership](../research/deep-dives/intake-20261229-arch-review/w1_rayline_cli_arc.md)
 - [Stage 3 plan and shadow contracts](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **Interax Voice/Work duplex.** Interruptible voice turns run independently of durable work. SQLite receipts keyed by `messageId` make retries idempotent, and revision fencing prevents late writes after redirect or cancel. S3 landed the work facade and A2A 1.0 adapter in `EO@7a7b1dfd2` and `EO@4aecfd5a7`. (`intake-5221`, `intake-5224`, `intake-5227`)
+- **Harness Conjugacy.** The portable snapshot-plus-datum checkpoint envelope landed in `EO@534388339` and supports Interax work recovery after a stream drop or server restart. (`intake-5160`, `intake-5224`)
+- **Declarative swarm scheduling.** S3 landed parent-funded YAML spawn budgets, terminal reply receipts, sleep-until-mail slot release, and an external MCP referee with private state in `EO@abba48bc4`. (`intake-5229`, `intake-5231`, `intake-5274`)
+- **Multi-agent chat and pools.** ColabFold Agents' durable chat and shared worker pool informed the standalone swarm benchmark, alongside SwarmChat threads and cursors and Letta's mention-only wake and delivery/reply tracking. The harness landed in `EO@d135e9179` with matched-budget topology comparisons. (`intake-5089`, `intake-5177`, `intake-5178`, `intake-5193`, `intake-5194`)
+- **Rulings governance.** A Git-backed ledger makes confirmed operator decisions searchable and checks their wording and source pointers against the originating commit. Partial matches and conflicts go back to the operator. (`intake-5096`)
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [December 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [December 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [January 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [January 1 intake progress](../progress/2027-01/2027-01-01-research-intake.md)
+- [December 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [December 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [January 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)
+- [January 1 S3 landing receipts](../progress/2027-01/2027-01-01-antigravity-s3-orch.md)

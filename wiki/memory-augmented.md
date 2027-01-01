@@ -1679,3 +1679,22 @@ Sources: [memory-program M-12k](../handoffs/active/memory-program.md), [custody 
 - [stage3-plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
 - [k0_hapc_slaucb_provgauge](../research/deep-dives/intake-20261229-dec29/k0_hapc_slaucb_provgauge.md)
 - [k1_hapc_slaucb_prov](../research/deep-dives/intake-20261229-dec29/k1_hapc_slaucb_prov.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **Hindsight benchmark.** The published comparison evaluates deepseek-1214, glimmer and nemochonk as backends for the same agent-memory system. Treat the results as backend comparisons within Hindsight’s harness. (`intake-5095`)
+- **Supermemory Learner-1.** The Dec 31 Qwen memory-writer LoRA pilot passed the verifier’s four mutation classes and the prior-role retention guard, earning GO for local follow-up. (`intake-5112`)
+- **Memory Self-Play.** The approach learns write and retrieval policies from raw conversations. The Dec 30 local training pilot closed DROP, leaving Learner-1 as the remaining memory-writer training track. (`intake-5113`, `intake-5114`)
+- **Interax durable work.** S3 landed SQLite receipts keyed by inbound message ID for idempotent work and fenced cancellation. Harness Conjugacy’s checkpoint envelope supports recovery after stream loss or process restart. (`intake-5160`, `intake-5223`, `intake-5224`, `intake-5272`)
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [Dec 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [Dec 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [Dec 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [Dec 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [Jan 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [Jan 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)
+- [Jan 1 research intake progress](../progress/2027-01/2027-01-01-research-intake.md)
+- [Jan 1 S3 closeouts](../progress/2027-01/2027-01-01-antigravity-s3-orch.md)
+- [Dec 31 S4 Colab results](../progress/2026-12/2026-12-31-s4-colab.md)

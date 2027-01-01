@@ -8136,3 +8136,20 @@ The November 26 intake kept source verification and local testing separate. Thre
 - [Stage 3 plan and skill-ASSAY cross-check](../research/deep-dives/intake-20261229-arch-review/stage3-plan.md)
 - [Replay Gap paper and implementation deep dive](../research/deep-dives/intake-20261229-arch-review/w0_replay_gap.md)
 - [Cascade and branched replay fixtures](../research/deep-dives/intake-20261229-arch-review/w1_cascade_replay.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **Measure generative quality tails.** On shared continuations, supplement mean KLD and perplexity with total variation, CVaR over the worst 1% and 10% of positions, reference-head logit deltas, and argmax flips where the reference margin is at least 1 nat. The intake specifies a clean-room implementation using MIT Tundra. (`intake-5171`, `intake-5172`, `intake-5184`)
+- **Verify kernel and scientific workloads.** C2A-Kernel-Bench tests CUDA-to-Ascend translation and optimization with correctness and timing checks. ColabFold's regression gate and colabfold-agents FoldBench kit use frozen public inputs, scorer lineage, device baselines, and failure-aware comparisons. (`intake-5083`, `intake-5084`, `intake-5091`, `intake-5092`)
+- **Test recovery and representation.** Harness Conjugacy's `CONJUGACY.md`, `RECOVERY.md`, and `WIDTH.md` motivate keeping host policy outside writable snapshots, round-tripping portable snapshot-plus-datum checkpoints, and checking that the Plan IR codec preserves behavior across storage and invocation. (`intake-5160`, `intake-5161`, `intake-5162`)
+- **Isolate harness overhead and prove parity per behaviour.** hermes-agent-blood's instant local mock isolates harness latency from model serving. Its parity maps tie each claimed behaviour to runnable evidence. (`intake-5235`, `intake-5236`, `intake-5237`, `intake-5238`)
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [Dec 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [Dec 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [Jan 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [Jan 1 intake progress](../progress/2027-01/2027-01-01-research-intake.md)
+- [Dec 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [Dec 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [Jan 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)

@@ -2154,3 +2154,20 @@ Source References:
 
 #### Source References (2026-12-29, S3 scoped wrap-up)
 - [progress/2026-12/2026-12-29-antigravity-s3-orch.md](../progress/2026-12/2026-12-29-antigravity-s3-orch.md), [docs/reference/models/MODEL_PROMOTION_RUNBOOK.md](../docs/reference/models/MODEL_PROMOTION_RUNBOOK.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **Hermes engineering practices.** S3 landed an instant-mock benchmark for orchestration overhead, proof-per-behavior parity lint, pre-model/pre-log/pre-database secret redaction, and a versioned stdio plugin hook contract in `EO@499da42eb`. The work involved zero Blood rewrite. (`intake-5235`, `intake-5238`, `intake-5276`, `intake-5285`)
+- **A2A conformance.** Interax's A2A 1.0 adapter uses A2A Inspector fixtures to validate context/session/task routing and full-snapshot SSE reconnect in `EO@4aecfd5a7`. (`intake-5227`, `intake-5273`)
+- **Research intake tooling.** In `c9f0bc769`, `fetch_sources.py` gained `gh api` retrieval for exact release, commit, issue, and tree evidence. `audit_stage2_quality.py` added the active Codex model slugs `gpt-6.2-sol` and `gpt-6.3-astra` to its allowlist. (`intake-5202`, `intake-5209`, `intake-5277`, `intake-5282`)
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [December 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [December 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [January 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [January 1 intake progress](../progress/2027-01/2027-01-01-research-intake.md)
+- [December 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [December 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [January 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)
+- [January 1 S3 landing receipts](../progress/2027-01/2027-01-01-antigravity-s3-orch.md)

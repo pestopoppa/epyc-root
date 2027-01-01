@@ -447,3 +447,24 @@ P1 and P15 specify three Dec-8-approved Colab pilots with a combined ceiling of 
 - [k0_mirage_torchspec](../research/deep-dives/intake-20261229-dec29/k0_mirage_torchspec.md)
 - [k0_tilda_qwen4dsh](../research/deep-dives/intake-20261229-dec29/k0_tilda_qwen4dsh.md)
 - [k0_hessian_inline](../research/deep-dives/intake-20261229-dec29/k0_hessian_inline.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **Forecasting and RL stability.** Mantic’s scalable forecasting agent blends outcome log scores with a reference ensemble’s expected log score and uses Stable-REINFORCE for asynchronous training. The Dec 31 S4 comparison kept SDPO (lam=1) over Stable-REINFORCE with tail-aware masking. Jan 1 confirmed the choice in the five-arm Premise-Lift RLVR ablation, closed at `b5dc3d5b1` as KEEP SDPO (lam=1) / DROP Premise-Lift. The final vLLM run cost 16.19 CU. (`intake-5118`, `intake-5119`, `intake-5245`)
+- **P12 decontamination and retention.** Use uniform rank-16 LoRA, four-stage decontamination, assistant loss-token accounting and acquisition/backward-transfer/net scoring. The Jan 1 guard returned HOLD_KEEP_BASE after arithmetic training degraded tool formatting. (`intake-5169`, `intake-5182`, `intake-5245`)
+- **FROST calibration.** S3’s disk-streaming dry run with per-layer checkpoints passed the ≤16 GiB RAM gate, unblocking Colab P13 for Qwen4-35B-A3B codebook calibration. (`intake-5203`, `intake-5206`)
+- **Swarm-native worker LoRA.** The landed MCP referee prep unblocked the Colab pilot. The referee attributes calls to workers and scores shared profiling traces and failure reports for the matched-budget evaluation. (`intake-5229`, `intake-5231`, `intake-5274`)
+- **Model transfer.** Weave-8B is a noncommercial research reference. SelfForge-12B-Dense’s verified-trace selection and held-out OptBench receipt inform the bounded Qwen repair LoRA transfer evaluation. (`intake-5093`, `intake-5094`, `intake-5115`, `intake-5145`, `intake-5146`)
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [Dec 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [Dec 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [Dec 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [Dec 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [Jan 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [Jan 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)
+- [Jan 1 research intake progress](../progress/2027-01/2027-01-01-research-intake.md)
+- [Jan 1 S3 closeouts](../progress/2027-01/2027-01-01-antigravity-s3-orch.md)
+- [Dec 31 S4 Colab results](../progress/2026-12/2026-12-31-s4-colab.md)
+- [Jan 1 S4 Colab results](../progress/2027-01/2027-01-01-s4-colab.md)

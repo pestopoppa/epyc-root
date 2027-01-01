@@ -1751,3 +1751,20 @@ Sources: [STT5 session record](../progress/2026-11/2026-11-01-handoff-stt5.md) Â
 - [stage3-plan](../research/deep-dives/intake-20261229-dec29/stage3-plan.md)
 - [k0_spatial_photon_blood](../research/deep-dives/intake-20261229-dec29/k0_spatial_photon_blood.md)
 - [k0_mirage_torchspec](../research/deep-dives/intake-20261229-dec29/k0_mirage_torchspec.md)
+
+### Compiled Update (2027-01-01, Dec 30-Jan 1 intakes: intake-5074..5285)
+
+- **MiniCPM-o 5.5.** The merged llama.cpp-omni support combines vision and audio input with streaming speech output for full-duplex turns. DuFlex supplies the interaction and barge-in profiles for the planned MI210 smoke. (`intake-5107`, `intake-5109`, `intake-5140`, `intake-5141`)
+- **Interax Voice/Work duplex.** Keep speech interruptible while delegated work continues in its own session. S3 landed the A2A local swap for OpenAI-compatible llama-server, whisper.cpp or TinyASR, and qwentts.cpp or Kokoro. The intake declined NVIDIA SGLang-Omni and VoxTurn weights. (`intake-5223`, `intake-5226`, `intake-5227`, `intake-5228`)
+- **TinyASR streaming and comparison.** S3 landed the streaming, EOF and comparator work at `EO@8f62b78f2`. The tinyasr-server contract covers RFC 6455 WebSocket and POST NDJSON at `/v1/audio/stream`, plus `--max-hotwords`. EouCache reuses rejected end-of-utterance encoder output at EOF. TinyASR-RU-IT supplies the INT4 QAT comparator arm for Russian and RUâ€“EN code-switching. (`intake-5110`, `intake-5173`, `intake-5246`, `intake-5247`, `intake-5271`)
+
+#### Source References (2027-01-01, Dec 30-Jan 1 intakes)
+
+- [Dec 30 Stage 3 plan](../research/deep-dives/intake-20261230-dec30/stage3-plan.md)
+- [Dec 30 intake digest](../research/deep-dives/intake-digests/2026-12-30-ids-5074-5147.md)
+- [Dec 31 Stage 3 plan](../research/deep-dives/intake-20261231-dec31/stage3-plan.md)
+- [Dec 31 intake digest](../research/deep-dives/intake-digests/2026-12-31-ids-5148-5201.md)
+- [Jan 1 Stage 3 plan](../research/deep-dives/intake-20270101-jan01/stage3-plan.md)
+- [Jan 1 intake digest](../research/deep-dives/intake-digests/2027-01-01-ids-5202-5285.md)
+- [Jan 1 research intake progress](../progress/2027-01/2027-01-01-research-intake.md)
+- [Jan 1 S3 closeouts](../progress/2027-01/2027-01-01-antigravity-s3-orch.md)
