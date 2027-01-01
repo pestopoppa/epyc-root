@@ -194,11 +194,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-01T13:54:01Z",
-  "head_sha": "458daef1660b09210efdb8cba94c82451a5ea5fa",
+  "generated_at": "2027-01-01T14:23:47Z",
+  "head_sha": "8759d04722c88edbc3f6a36b06d81c2d9631cb85",
   "inflow_summary": {
     "churn_48h": 33,
-    "churn_7d": 388,
+    "churn_7d": 386,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
@@ -208,11 +208,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 42,
-      "ticked": 346,
+      "ticked": 344,
       "transferred_folded": 0
     },
     "closed_48h": 32,
-    "closed_7d": 346,
+    "closed_7d": 344,
     "followup_48h": 1,
     "followup_7d": 49,
     "intake_48h": 48,
@@ -1757,7 +1757,7 @@
       "id": "INF-70",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1767,11 +1767,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1813,15 +1813,6 @@
             "kind": "removed_declined",
             "sha": "2306cbc1a22307525b8bd5c3f156d4ab7dc463ca",
             "text": "WRAP-11 \u2014 decide the fate of the 21 branches carrying unique work. [non-inference] inf70/champio\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "CPU-DS41F-REPLICA-VS-BATCH-AND-NOHZ-1",
-            "kind": "ticked",
-            "sha": "9a84364cdf359f61310bcd8d9cc0b752625258df",
-            "text": "[inference] Run a bounded EPYC 9655 NPS4 measurement (strictly within 48T Nodes 2+3 cooling enve\u2026",
             "window_48h": false
           }
         ],
@@ -2916,15 +2907,15 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 57,
-      "dispatchable": 8,
+      "closed": 58,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 7
+        "operator_gated": 6
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -2951,7 +2942,7 @@
         "intake_48h": 12,
         "intake_7d": 36,
         "open_followup_backed": 4,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-31",
@@ -3104,7 +3095,7 @@
       },
       "last_advanced": "2026-12-31",
       "next_action": "All unblocked Dec-29 Colab tasks closed (43/45); 2 open items held (PHOTON-KV 27B, DS41F-1214 DFlash2) pending operator un-hold",
-      "open": 8,
+      "open": 7,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -4568,7 +4559,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 21,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4578,11 +4569,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 19,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 4,

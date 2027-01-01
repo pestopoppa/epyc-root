@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 63
+      "open": 62
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -783,7 +783,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 57,
+      "closed": 58,
       "guarded": 0,
       "inflow": {
         "churn_48h": 12,
@@ -807,7 +807,7 @@
         "intake_48h": 12,
         "intake_7d": 36,
         "open_followup_backed": 4,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-31",
@@ -959,7 +959,7 @@
         ]
       },
       "last_advanced": "2026-12-31",
-      "open": 8,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1176,7 +1176,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1186,11 +1186,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1232,15 +1232,6 @@
             "kind": "removed_declined",
             "sha": "2306cbc1a22307525b8bd5c3f156d4ab7dc463ca",
             "text": "WRAP-11 \u2014 decide the fate of the 21 branches carrying unique work. [non-inference] inf70/champio\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-25",
-            "dest": null,
-            "id": "CPU-DS41F-REPLICA-VS-BATCH-AND-NOHZ-1",
-            "kind": "ticked",
-            "sha": "9a84364cdf359f61310bcd8d9cc0b752625258df",
-            "text": "[inference] Run a bounded EPYC 9655 NPS4 measurement (strictly within 48T Nodes 2+3 cooling enve\u2026",
             "window_48h": false
           }
         ],
@@ -2305,7 +2296,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 21,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2315,11 +2306,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 19,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 4,
