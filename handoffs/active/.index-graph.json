@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-01T18:48:21Z",
-  "head_sha": "5dfdea17f82a2250528cc9fe9554997574177acd",
+  "generated_at": "2027-01-01T18:51:02Z",
+  "head_sha": "7d7d9a0080db20fb988407a960cb921a71d847ff",
   "inflow_summary": {
     "churn_48h": 45,
     "churn_7d": 387,
@@ -213,8 +213,8 @@
     },
     "closed_48h": 43,
     "closed_7d": 344,
-    "followup_48h": 2,
-    "followup_7d": 50,
+    "followup_48h": 3,
+    "followup_7d": 51,
     "intake_48h": 48,
     "intake_7d": 179,
     "retired_churn_48h": [],
@@ -2080,14 +2080,14 @@
       "blocked_by": [],
       "closed": 194,
       "closed_in_file": 73,
-      "dispatchable": 6,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 1,
-        "operator_gated": 1
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
@@ -2109,11 +2109,11 @@
         },
         "closed_48h": 3,
         "closed_7d": 26,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 3,
+        "open_followup_backed": 4,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -2189,7 +2189,17 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2027-01-01",
+            "id": "UFH-DUPLEX-OMNI-FRONTEND-AB-1",
+            "intakes": [],
+            "title": "[inference] Offline M3 duplex validation A/B comparing `MiniCPM-o-5_5` (`Q4_K_M` + F16 audio/vis\u2026",
+            "ts": "2027-01-01T18:50:30+00:00",
+            "via": "handoffs(speech): file open M3 backlog box UFH-DUPLEX-OM",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2027-01-01",
@@ -2254,7 +2264,7 @@
       },
       "last_advanced": "2027-01-01",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 8,
+      "open": 9,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",

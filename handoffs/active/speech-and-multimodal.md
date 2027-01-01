@@ -610,3 +610,9 @@
       · done when: streaming/EouCache/backpressure unit tests (`pytest` + `ruff`) and frozen-WAV comparator receipt pass in `epyc-orchestrator`/`epyc-inference-research` (`0.00 CU`) [owner: S3+S2]
       · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/w0_tinyasr_streaming.md` `research/deep-dives/intake-20270101-jan01/w1_lofar_tinyasr.md`
       · tier: sonnet
+### M3 Duplex Omni Frontend A/B Backlog (2027-01-01)
+
+- [ ] **UFH-DUPLEX-OMNI-FRONTEND-AB-1** [inference] Offline M3 duplex validation A/B comparing `MiniCPM-o-5_5` (`Q4_K_M` + F16 audio/vision/tts/token2wav sidecars on MIT `tc-mb/llama.cpp-omni` `llama-omni-server`; `MM-MINICPMO55-LLAMACPP-OMNI-MI210-SMOKE-1` `EIR@e902b79d2` passed smoke at `0.116s` p95 `fc_duplex`, `1.01s` boot, **`25.43 GiB` VRAM co-residency constraint**) against our live custom `:9000` Parakeet STT -> LLM -> `:9002` Qwen3-TTS cascade on matched duplex voice turns (end-to-end turn latency, barge-in/interrupt recovery, transcript/audio quality, and MI210 VRAM co-residency budget). **EXPLICIT OPERATOR RULE: ZERO production promotion or `/mnt/raid0/llm/kernels/production` symlink unless and until M3 duplex A/B proves a clear win and clears VRAM co-residency without displacing `:8070`/`:8083`.** [owner: S1+S3]
+      · done when: offline paired duplex A/B receipt (latency, barge-in, quality, and `25.43 GiB` MI210 VRAM co-residency accounting) with explicit GO/DROP verdict is filed in `epyc-inference-research` (`0.00 CU` Colab; zero live `:9000`/`:9002` disruption) [owner: S1+S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20261230-dec30/w0_minicpm.md` `research/deep-dives/intake-20261230-dec30/w1_minicpm_les_duflex.md`
+      · tier: sonnet

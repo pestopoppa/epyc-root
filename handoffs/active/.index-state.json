@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 52
+      "open": 53
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3876,11 +3876,11 @@
         },
         "closed_48h": 3,
         "closed_7d": 26,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 3,
         "intake_7d": 8,
-        "open_followup_backed": 3,
+        "open_followup_backed": 4,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -3956,7 +3956,17 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2027-01-01",
+            "id": "UFH-DUPLEX-OMNI-FRONTEND-AB-1",
+            "intakes": [],
+            "title": "[inference] Offline M3 duplex validation A/B comparing `MiniCPM-o-5_5` (`Q4_K_M` + F16 audio/vis\u2026",
+            "ts": "2027-01-01T18:50:30+00:00",
+            "via": "handoffs(speech): file open M3 backlog box UFH-DUPLEX-OM",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2027-01-01",
@@ -4020,7 +4030,7 @@
         ]
       },
       "last_advanced": "2027-01-01",
-      "open": 6,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4033,7 +4043,7 @@
       },
       "row_id": "INF-79",
       "state": "active",
-      "total": 202
+      "total": 203
     },
     "stack-lifecycle-program.md": {
       "archived_closed": 121,
