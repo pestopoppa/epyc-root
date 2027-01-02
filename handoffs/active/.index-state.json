@@ -15,7 +15,7 @@
     "research-evaluation-index.md": {
       "blocked": 0,
       "handoffs": 3,
-      "oldest_advance": "2026-12-28",
+      "oldest_advance": "2026-12-30",
       "open": 25
     },
     "reviewer-control-plane-index.md": {
@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 101
+      "open": 100
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -340,22 +340,22 @@
       "closed_in_file": 84,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 15,
+        "churn_48h": 2,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 14,
+        "closed_48h": 2,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -363,6 +363,24 @@
         "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "beb1adf2076c8ca6d1056e2a1f7abe2cbe4a54e6",
+            "text": "[operator-decision] SEQ-B1 \u2014 OPERATOR DECISION: keep the joint gate, or move the rate axis to ad\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "W-37",
+            "kind": "ticked",
+            "sha": "beb1adf2076c8ca6d1056e2a1f7abe2cbe4a54e6",
+            "text": "[operator-decision] **Decide whether to re-arm the sequential gate.** Currently `AUTOPILOT_SEQ_V\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-31",
             "dest": null,
@@ -415,24 +433,6 @@
             "kind": "ticked",
             "sha": "8bfc3a4e7a9965dea99c5f92aadd27b81f948851",
             "text": "AP-56 \u2014 Determinism certification before N=1 promotion. [inference] llama-server fixed seed and \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": "W-29",
-            "kind": "ticked",
-            "sha": "3ed21f878d8350bdbac1159504ec0970e5e5dd74",
-            "text": "[non-inference] **OPERATOR EDIT NEEDED \u2014 `human_only_paths.yaml` still calls safety gates unenfo\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d2b66f4f8976f7d273d2f1c25df201b5d9467b57",
-            "text": "AP-72 (S3-AP-10) \u2014 metric-event physicality bound in SafetyGate. [inference] A trial whose repor\u2026",
             "window_48h": false
           }
         ],
@@ -499,7 +499,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-31",
+      "last_advanced": "2027-01-02",
       "open": 22,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -518,17 +518,17 @@
       "closed_in_file": 23,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_48h": 1,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
+          "removed_declined": 4,
           "ticked": 7,
           "transferred_folded": 0
         },
@@ -541,6 +541,15 @@
         "open_followup_backed": 10,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "beb1adf2076c8ca6d1056e2a1f7abe2cbe4a54e6",
+            "text": "CJ-GATE. Which suites to adopt is an OPERATOR decision, not the executor's. [operator-decision] \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-28",
             "dest": null,
@@ -603,21 +612,12 @@
             "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
             "text": "CJ-1e. Verify discrimination across \u22652 fleet models [inference] \u2014 vendor keys already span the f\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
-            "text": "CJ-3e. Verify discrimination across \u22652 fleet models [inference] \u2014 this is the highest-value fix \u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-28",
+      "last_advanced": "2027-01-02",
       "needs_owner": 13,
       "open": 13,
       "owner_index": "research-evaluation-index.md",
@@ -700,7 +700,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 37,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -710,11 +710,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 36,
+          "ticked": 35,
           "transferred_folded": 0
         },
         "closed_48h": 9,
-        "closed_7d": 36,
+        "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 12,
@@ -1340,22 +1340,22 @@
       "closed_in_file": 85,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 5,
+        "churn_48h": 5,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 4,
+        "closed_48h": 5,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -1363,6 +1363,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "beb1adf2076c8ca6d1056e2a1f7abe2cbe4a54e6",
+            "text": "LOOP-41 \u2014 remaining ~67 blocked worktrees. [non-inference] Re-run the gate after they age out (a\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-02",
             "dest": null,
@@ -3560,22 +3569,22 @@
       "closed_in_file": 76,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 30,
+        "churn_48h": 6,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 27,
+          "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 27,
+        "closed_48h": 5,
+        "closed_7d": 29,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -3583,6 +3592,24 @@
         "open_followup_backed": 2,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "beb1adf2076c8ca6d1056e2a1f7abe2cbe4a54e6",
+            "text": "OD-A \u2014 confirm speech host card. [operator-decision] Default card 2 beside 35B-A3B, gated on CS-\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "beb1adf2076c8ca6d1056e2a1f7abe2cbe4a54e6",
+            "text": "CS-41 \u2014 reassess model-decided routing (D5 \u2192 model-decided LOCAL answers). [operator-decision] P\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-02",
             "dest": null,
@@ -3635,24 +3662,6 @@
             "kind": "ticked",
             "sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
             "text": "[non-inference] Pure-CPU speech & duplex CUA dual deliverable: (a) wire declarative session-leve\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "VLM-SPATIAL-PHOTON-PATCH-GROUPING-1",
-            "kind": "ticked",
-            "sha": "afbc17c0bc646376882b78a57077995ddb1fb3f9",
-            "text": "[non-inference] Prototype training-free Spatial PHOTON 2D near/far/relevance patch grouping (`in\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "1b72753d1d9bd8f2da322dcff10b1caa8a17f432",
-            "text": "CS-40 \u2014 test speculative orchestration (SHANKS-like). [inference] Launch the orchestrator call f\u2026",
             "window_48h": false
           }
         ],
@@ -3743,8 +3752,8 @@
     "stack-lifecycle-program.md": {
       "archived_closed": 121,
       "blocked": 0,
-      "closed": 161,
-      "closed_in_file": 40,
+      "closed": 162,
+      "closed_in_file": 41,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -3763,11 +3772,11 @@
         },
         "closed_48h": 0,
         "closed_7d": 7,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -3834,7 +3843,17 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2027-01-02",
+            "id": "STACK-FLEET-LAYER-DEFAULT-ON-1",
+            "intakes": [],
+            "title": "[non-inference] Operator-authorized (`RULING-20270102-004`) WP-12 fleet-layer rollout: flip `ORC\u2026",
+            "ts": "2027-01-02T17:32:22+00:00",
+            "via": "chore(rulings,handoffs): record RULING-20270102-001..006",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-29",
@@ -3863,7 +3882,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 3,
+      "open": 2,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
