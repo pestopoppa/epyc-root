@@ -156,7 +156,7 @@
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 9,
         "open_followup_backed": 2,
         "open_intake_backed": 2,
@@ -269,7 +269,7 @@
             "title": "[inference] Port MIT `ROCm/aiter` `#10113`/`#10116`/`#9075` (`intake-5154`/`5185`/`5195`) princi\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -362,12 +362,12 @@
       "closed_in_file": 82,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -376,11 +376,11 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 8,
         "open_followup_backed": 17,
         "open_intake_backed": 7,
@@ -392,7 +392,7 @@
             "kind": "ticked",
             "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Port MIT `EviMap` (`intake-5165`/`5180`/`5181`, evaluated on `Qwen3.8-27B`/`Qwen\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -469,7 +469,7 @@
             "title": "[non-inference] Port MIT `EviMap` (`intake-5165`/`5180`/`5181`, evaluated on `Qwen3.8-27B`/`Qwen\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -721,12 +721,12 @@
       "closed": 63,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -735,11 +735,11 @@
           "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
+        "closed_48h": 12,
         "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 12,
+        "intake_48h": 5,
         "intake_7d": 36,
         "open_followup_backed": 2,
         "open_intake_backed": 0,
@@ -1091,12 +1091,12 @@
       "closed_in_file": 71,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1105,11 +1105,11 @@
           "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 0,
         "open_intake_backed": 3,
@@ -1157,7 +1157,7 @@
             "kind": "ticked",
             "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Zero-GPU offline Python/CPU feasibility & roofline screen on `Qwen3.6`/`Qwen4` G\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-28",
@@ -1194,7 +1194,7 @@
             "title": "[inference] Benchmark two CPU-only optimizations on `Cool-48T Nodes 2+3` (`HIP_VISIBLE_DEVICES=-\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-31",
@@ -1206,7 +1206,7 @@
             "title": "[non-inference] Zero-GPU offline Python/CPU feasibility & roofline screen on `Qwen3.6`/`Qwen4` G\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -1651,12 +1651,12 @@
       "closed_in_file": 150,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 2,
         "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1665,11 +1665,11 @@
           "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 2,
         "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 5,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 11,
         "open_followup_backed": 33,
         "open_intake_backed": 10,
@@ -1699,7 +1699,7 @@
             "kind": "ticked",
             "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Build the **standalone operator-startable swarm measurement harness** (`Items 9-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-31",
@@ -1708,7 +1708,7 @@
             "kind": "ticked",
             "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Distill MIT `LispMachineLab/harness-conjugacy` (`intake-5158`..`5162`, zero Lean\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -1827,7 +1827,7 @@
             "title": "[non-inference] Build the **standalone operator-startable swarm measurement harness** (`Items 9-\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-31",
@@ -1839,7 +1839,7 @@
             "title": "[non-inference] Distill MIT `LispMachineLab/harness-conjugacy` (`intake-5158`..`5162`, zero Lean\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -1894,7 +1894,7 @@
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 3,
         "intake_7d": 16,
         "open_followup_backed": 2,
         "open_intake_backed": 2,
@@ -2019,7 +2019,7 @@
             "title": "[inference] Backport upstream MIT `llama.cpp` PR `#36189` (`intake-5148`, `879dd6d`) replacing t\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -2139,7 +2139,7 @@
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 14,
         "open_followup_backed": 2,
         "open_intake_backed": 7,
@@ -2253,7 +2253,7 @@
             "title": "[inference] Apply Apache-2.0 `vLLM #72723/#77195/#77160/#77712` (`intake-5152`/`5186`/`5187`/`51\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-31",
@@ -2264,7 +2264,7 @@
             "title": "[inference] Extend experimental `ggml_cuda_fattn_parallel_blocks` on MI210 `gfx90a` with `WaveFi\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -2475,7 +2475,7 @@
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 9,
         "open_followup_backed": 7,
         "open_intake_backed": 2,
@@ -2562,7 +2562,7 @@
             "title": "[inference] Run Daniele's still-untested **Weave-8B pre-reasoning context-graph pass** (`Item 11\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -2845,12 +2845,12 @@
       "closed_in_file": 88,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2859,11 +2859,11 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 8,
         "open_followup_backed": 1,
         "open_intake_backed": 2,
@@ -2893,7 +2893,7 @@
             "kind": "ticked",
             "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] **STRICT CLEAN-ROOM FIREWALL (`MIT Tundra@ae38e0d2` ONLY \u2014 ZERO `MITNC-1.0`/`Opt\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -2978,7 +2978,7 @@
             "title": "[non-inference] **STRICT CLEAN-ROOM FIREWALL (`MIT Tundra@ae38e0d2` ONLY \u2014 ZERO `MITNC-1.0`/`Opt\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -3155,12 +3155,12 @@
       "closed_in_file": 88,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 1,
         "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3169,11 +3169,11 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 1,
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 9,
-        "intake_48h": 4,
+        "intake_48h": 1,
         "intake_7d": 18,
         "open_followup_backed": 17,
         "open_intake_backed": 8,
@@ -3194,7 +3194,7 @@
             "kind": "ticked",
             "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Implement `RASC` (`intake-5164`) default-off reversibility-aware shadow gate `1[\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-31",
@@ -3203,7 +3203,7 @@
             "kind": "ticked",
             "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Implement an offline replay overlay for `Token Arbitrage` (`intake-5163`) over e\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-31",
@@ -3212,7 +3212,7 @@
             "kind": "ticked",
             "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Build and CPU-train a `STITCH`-style (`intake-5166`, ~22 min on 1 CPU core \u2014 zer\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -3319,7 +3319,7 @@
             "title": "[non-inference] Implement `RASC` (`intake-5164`) default-off reversibility-aware shadow gate `1[\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-31",
@@ -3330,7 +3330,7 @@
             "title": "[non-inference] Implement an offline replay overlay for `Token Arbitrage` (`intake-5163`) over e\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-31",
@@ -3341,7 +3341,7 @@
             "title": "[non-inference] Build and CPU-train a `STITCH`-style (`intake-5166`, ~22 min on 1 CPU core \u2014 zer\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-29",
@@ -3375,12 +3375,12 @@
       "closed_in_file": 97,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3389,11 +3389,11 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 4,
+        "intake_48h": 1,
         "intake_7d": 12,
         "open_followup_backed": 1,
         "open_intake_backed": 4,
@@ -3432,7 +3432,7 @@
             "kind": "ticked",
             "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Zero-GPU offline replay on our 624 live MI210 Qwen4 traces (where DFlash2 first-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -3507,7 +3507,7 @@
             "title": "[inference] Backport MIT `llama.cpp` PR `#33537` (`intake-5149`) `inp_out_ids` output-row slicin\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-31",
@@ -3518,7 +3518,7 @@
             "title": "[inference] Extend `SPEC-TUNDRA-PASTREE16-AND-INVARIANCE-1` on experimental `v14.2.3` with Apach\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-31",
@@ -3530,7 +3530,7 @@
             "title": "[non-inference] Zero-GPU offline replay on our 624 live MI210 Qwen4 traces (where DFlash2 first-\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -3565,12 +3565,12 @@
       "closed_in_file": 73,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3579,11 +3579,11 @@
           "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 26,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 8,
         "open_followup_backed": 4,
         "open_intake_backed": 5,
@@ -3622,7 +3622,7 @@
             "kind": "ticked",
             "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Extend `epyc-orchestrator/src/voice/tinyasr_adapter.py` and `epyc-orchestrator/s\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -3706,7 +3706,7 @@
             "title": "[non-inference] Extend `epyc-orchestrator/src/voice/tinyasr_adapter.py` and `epyc-orchestrator/s\u2026",
             "ts": "2026-12-31T11:16:11+00:00",
             "via": "research(intake): land intake-20261231-dec31 Stage 4 (54",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
