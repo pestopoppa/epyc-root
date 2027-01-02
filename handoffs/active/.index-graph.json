@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-02T17:39:03Z",
-  "head_sha": "beb1adf2076c8ca6d1056e2a1f7abe2cbe4a54e6",
+  "generated_at": "2027-01-02T17:56:46Z",
+  "head_sha": "69de3f8964f2df903a83ebfb6841222c9679ae81",
   "inflow_summary": {
-    "churn_48h": 49,
-    "churn_7d": 338,
+    "churn_48h": 50,
+    "churn_7d": 339,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 4,
-      "ticked": 45,
+      "ticked": 46,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 34,
-      "ticked": 304,
+      "ticked": 305,
       "transferred_folded": 0
     },
-    "closed_48h": 45,
-    "closed_7d": 304,
+    "closed_48h": 46,
+    "closed_7d": 305,
     "followup_48h": 3,
     "followup_7d": 25,
     "intake_48h": 49,
@@ -4132,7 +4132,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -4151,22 +4151,22 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 7,
+        "churn_48h": 1,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 7,
+        "closed_48h": 1,
+        "closed_7d": 8,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -4174,6 +4174,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "STACK-FLEET-LAYER-DEFAULT-ON-1",
+            "kind": "ticked",
+            "sha": "69de3f8964f2df903a83ebfb6841222c9679ae81",
+            "text": "[non-inference] Operator-authorized (`RULING-20270102-004`) WP-12 fleet-layer rollout: flip `ORC\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -4276,7 +4285,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-29",
+      "last_advanced": "2027-01-02",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
       "open": 2,
       "priority": 0.7143,
