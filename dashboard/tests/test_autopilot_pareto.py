@@ -195,3 +195,66 @@ const tq4 = tightTexts.find(n => n.textContent === 'Qwen4 98 q/h');
 assert(t27 && tq4);
 assert(Math.abs(Number(t27.attrs.y) - Number(tq4.attrs.y)) >= 10);
 """)
+
+
+def test_latest_demoted_trial_is_ringed_and_labelled(run_scatter):
+    run_scatter(r"""
+const pareto = {
+  objective_axes: [{key:'rate', index:1}],
+  frontiers_by_tier: {'4': [trial(2000, '4', [2, 100]), trial(2074, '4', [1.5, 50])]},
+  active_instrument_eras: {eval_quality:'q', autopilot_speed:'s'},
+};
+pareto.frontiers_by_tier['4'][1].timestamp = '2027-01-02T10:02:15+00:00';
+soloRefsOn = false;
+const nodes = render(pareto, '4');
+const texts = nodes.filter(n => n.tag === 'text').map(n => n.textContent);
+assert(nodes.some(n => n.tag === 'circle' && n.attrs.stroke === '#38bdf8' && n.attrs.fill === 'none'));
+assert(texts.includes('#2074 (latest)'));
+assert(texts.includes('latest #2074 (10:02Z)'));
+""")
+
+
+def test_low_fast_worker_ref_does_not_crush_y_axis(run_scatter):
+    run_scatter(r"""
+const pareto = {
+  solo_model_refs: {by_tier: {'4': [
+    {id:'ds41f', label:'DS41F', q:1.9, qph:28, color:'#f87171', measured:true},
+    {id:'lfm25', label:'LFM2.5-1.2B', q:0.35, qph:8935, color:'#fb923c', measured:true, expandX:false},
+  ]}},
+  objective_axes: [{key:'rate', index:1}],
+  frontiers_by_tier: {'4': [trial(4, '4', [1.6, 40])]},
+};
+soloRefsOn = true;
+const texts = render(pareto, '4').filter(n => n.tag === 'text');
+const ticks = texts.filter(n => n.attrs['text-anchor'] === 'end' && n.attrs.x === '46').map(n => Number(n.textContent));
+assert(ticks.length && Math.min(...ticks) > 1.0, String(ticks));
+const b = texts.find(n => n.textContent === '↓ LFM2.5 q=0.35, 8935 q/h');
+assert(b && b.children[0].textContent.includes('0.35'));
+""")
+
+
+def test_solo_ref_dates_from_artifact_paths(run_scatter):
+    run_scatter(r"""
+const pareto = {
+  solo_model_refs: {
+    artifact_path: 'x/qwen4_solo_20270101.json',
+    q38fn_artifact_path: 'x/qwen38_27b_solo_t1_t4_baseline_20270102.json',
+    ds41f_artifact_path: 'x/ds41f_solo_20270102.json',
+    lfm25_artifact_path: 'x/lfm25_solo_20261223.json',
+    by_tier: {'4': [
+      {id:'ds41f', label:'DS41F', q:2.0, qph:28, color:'#f87171', measured:true},
+      {id:'q38fn', label:'Q38FN', q:1.9, qph:93, color:'#2dd4bf', measured:true},
+      {id:'qwen4', label:'Qwen4', q:1.8, qph:163, color:'#facc15', measured:true},
+      {id:'lfm25', label:'LFM2.5', q:1.7, qph:2400, color:'#fb923c', measured:true, expandX:false},
+    ]},
+  },
+  objective_axes: [{key:'rate', index:1}],
+  frontiers_by_tier: {'4': [trial(4, '4', [1.8, 120])]},
+};
+soloRefsOn = true;
+const texts = render(pareto, '4').filter(n => n.tag === 'text');
+assert(texts.some(n => n.textContent === 'solo refs: T4 (2027-01-02)'));
+const tip = (pfx, d) => assert(texts.find(n => n.textContent.startsWith(pfx)).children[0].textContent.includes('measured ' + d), pfx);
+tip('DS41F 2.00', '2027-01-02'); tip('Q38FN 1.90', '2027-01-02');
+tip('Qwen4 1.80', '2027-01-01'); tip('LFM2.5 1.70', '2026-12-23');
+""")

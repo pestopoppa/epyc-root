@@ -1389,6 +1389,32 @@ function pareto2dEnvelope(points){
   return {envelope, demoted4d};
 }
 
+function fmtShortUtc(ts){
+  const d = new Date(ts);
+  if (!ts || isNaN(d.getTime())) return '';
+  return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0') + 'Z';
+}
+function parseDateStr(s){
+  const str = String(s == null ? '' : s);
+  let m = str.match(/(20\d{2})-(\d{2})-(\d{2})/);
+  if (m) return m[1] + '-' + m[2] + '-' + m[3];
+  m = str.match(/_(20\d{2})(\d{2})(\d{2})\b/);
+  return m ? m[1] + '-' + m[2] + '-' + m[3] : '';
+}
+function soloRefDate(pareto, m){
+  const solo = (pareto && pareto.solo_model_refs) || {};
+  const id = String((m && m.id) || '');
+  const cands = [m && m.date, m && m.timestamp, m && m.artifact_path,
+    id === 'qwen4' ? solo.artifact_path : solo[id + '_artifact_path'], solo.timestamp];
+  for (const c of cands){ const d = parseDateStr(c); if (d) return d; }
+  return '';
+}
+function latestSoloRefDate(pareto, refs){
+  let best = '';
+  for (const m of (refs || [])){ const d = soloRefDate(pareto, m); if (d > best) best = d; }
+  return best || parseDateStr(pareto && pareto.solo_model_refs && pareto.solo_model_refs.timestamp);
+}
+
 function drawScatter(svg, pareto){
   svg.innerHTML = '';
   const W = 640, H = 340, pad = {l:52, r:14, t:12, b:46};
@@ -1422,6 +1448,16 @@ function drawScatter(svg, pareto){
       for (const p of arr) if (!keep.has(p)){ p.f = false; p.demoted4d = true; }
     }
   }
+  let latestPt = null, latestTxt = '';
+  for (const p of good){
+    const v = Number(p.t.trial_id);
+    if (Number.isFinite(v) && (!latestPt || v > Number(latestPt.t.trial_id))) latestPt = p;
+  }
+  if (latestPt){
+    const hhmm = fmtShortUtc(latestPt.t.timestamp);
+    latestTxt = 'latest #' + latestPt.t.trial_id + (hhmm ? ' (' + hhmm + ')' : '');
+    eraBits.push(latestTxt);
+  }
   const base = (sel === 'all' || sel === '4') && pareto.t4_sealed_baseline;
   const bx = base && (base.task_rate_qph || base.speed), by = base && base.quality;
   const hasBase = base && isNum(bx) && isNum(by);
@@ -1433,7 +1469,11 @@ function drawScatter(svg, pareto){
   if (showSoloRefs){
     if (dyn){
       y1 = Math.max(y1, ...refs.map(r => r.q));
-      y0 = Math.min(y0, ...refs.map(r => r.q));
+      const isStd = r => r.expandY !== false && r.expandX !== false && String(r.id || '').toLowerCase() !== 'lfm25';
+      const std = refs.filter(isStd).map(r => r.q);
+      if (std.length) y0 = Math.min(y0, ...std);
+      const span = Math.max(0.25, (y1 - y0) * 0.45);
+      for (const r of refs) if (!isStd(r) && r.expandY !== false && r.q >= y0 - span) y0 = Math.min(y0, r.q);
       const ex = refs.filter(r => r.expandX !== false).map(r => r.qph);
       if (isQph && ex.length){ x0 = Math.min(x0, ...ex); x1 = Math.max(x1, ...ex); }
     } else {
@@ -1472,7 +1512,9 @@ function drawScatter(svg, pareto){
 
   // Solo-model quality & speed reference thresholds (drawn behind frontier/points)
   if (showSoloRefs){
-    svText(svg, pad.l + 5, pad.t + 10, 'solo refs: ' + (dyn ? 'T' : '') + resolved.tierKey,
+    const soloDate = latestSoloRefDate(pareto, refs);
+    let belowN = 0;
+    svText(svg, pad.l + 5, pad.t + 10, 'solo refs: ' + (dyn ? 'T' : '') + resolved.tierKey + (soloDate ? ' (' + soloDate + ')' : ''),
       {'font-size':8, fill:'#8b949e'});
     const placedRefY = [];
     const placedSpeedBoxes = [];
@@ -1492,6 +1534,28 @@ function drawScatter(svg, pareto){
     for (const m of refs){
       const meas = dyn && m.measured === true, role = m.role || '';
       const qs = m.qph == null ? '' : (dyn ? String(Math.round(m.qph)) : String(m.qph));
+      const mDate = soloRefDate(pareto, m), mSuffix = mDate ? '\nmeasured ' + mDate : '';
+      if (m.q < y0){
+        const txt = '↓ ' + shortSoloXLabel(m) + ' q=' + m.q.toFixed(2) + (isQph && qs ? ', ' + qs + ' q/h' : '');
+        const estW = Math.max(40, txt.length * 5.0);
+        const lx = W - pad.r - 4, bx0 = lx - estW, bx1 = lx;
+        let by = pad.t + ih - 4 - belowN * 11;
+        for (let row = belowN; row < 6; row++){
+          const candY = Math.max(pad.t + 16, pad.t + ih - 4 - row * 11);
+          const collides = placedSpeedBoxes.some(b =>
+            !(bx1 + 8 <= b.x0 || bx0 >= b.x1 + 8) && Math.abs(candY - b.y) < 10.5
+          );
+          by = candY;
+          if (!collides) break;
+        }
+        placedSpeedBoxes.push({x0: bx0, x1: bx1, y: by});
+        const bl = svText(svg, lx, by, txt,
+          {'text-anchor':'end', 'font-size':8, fill:m.color, opacity:.85});
+        belowN++;
+        const bt = sv('title'); bt.textContent = m.label + ' · ' + m.role + tagOf(m) + '\n' + (m.basis || '') +
+          ' [' + (meas ? 'measured' : 'anchored') + ']\nbelow plotted range: q=' + m.q.toFixed(2) + mSuffix;
+        bl.appendChild(bt);
+      }
       if (m.q >= y0 && m.q <= y1){
         const y = Y(m.q);
         svg.appendChild(sv('line', {x1:pad.l, y1:y.toFixed(1), x2:W - pad.r, y2:y.toFixed(1),
@@ -1505,14 +1569,14 @@ function drawScatter(svg, pareto){
         placedRefY.push(labelY);
         const ql = svText(svg, pad.l + 5, labelY, m.label + ' ' + (meas ? '' : '~') + m.q.toFixed(2) + tagOf(m),
           {'text-anchor':'start', 'font-size':8.2, fill:m.color, opacity:.88});
-        const qt = sv('title'); qt.textContent = m.label + ' · ' + m.role + tagOf(m) + '\n' + (m.basis || '') + ' [' + (meas ? 'measured' : 'anchored') + ']';
+        const qt = sv('title'); qt.textContent = m.label + ' · ' + m.role + tagOf(m) + '\n' + (m.basis || '') + ' [' + (meas ? 'measured' : 'anchored') + ']' + mSuffix;
         ql.appendChild(qt);
       }
       if (isQph && m.qph > x1 && m.q >= y0 && m.q <= y1){
         const badgeY = Math.max(Y(m.q) + (m.qDy || -4), pad.t + 11 + eraBits.length * 12);
         const sl = svText(svg, W - pad.r - 4, badgeY, m.label + ' ' + (meas ? '' : '~') + qs + ' q/h →',
           {'text-anchor':'end', 'font-size':8, fill:m.color, opacity:.82});
-        const st = sv('title'); st.textContent = m.label + ' · ' + m.role + tagOf(m) + '\n' + (m.basis || '') + ' [' + (meas ? 'measured' : 'anchored') + ']';
+        const st = sv('title'); st.textContent = m.label + ' · ' + m.role + tagOf(m) + '\n' + (m.basis || '') + ' [' + (meas ? 'measured' : 'anchored') + ']' + mSuffix;
         sl.appendChild(st);
       }
       if (isQph && m.qph >= x0 && m.qph <= x1){
@@ -1537,7 +1601,7 @@ function drawScatter(svg, pareto){
         placedSpeedBoxes.push({x0: bx0, x1: bx1, y: speedY});
         const sl = svText(svg, lx, speedY, speedText,
           {'text-anchor': onRight ? 'end' : 'start', 'font-size':8, fill:m.color, opacity:.82});
-        const st = sv('title'); st.textContent = m.label + ' · ' + m.role + tagOf(m) + '\n' + (m.basis || '') + ' [' + (meas ? 'measured' : 'anchored') + ']';
+        const st = sv('title'); st.textContent = m.label + ' · ' + m.role + tagOf(m) + '\n' + (m.basis || '') + ' [' + (meas ? 'measured' : 'anchored') + ']' + mSuffix;
         sl.appendChild(st);
         if (m.q >= y0 && m.q <= y1){
           const y = Y(m.q), d = 4.2;
@@ -1548,7 +1612,7 @@ function drawScatter(svg, pareto){
           });
           const dt = sv('title');
           dt.textContent = 'SOLO REF · ' + m.label + ' (' + m.role + ')\nquality ' + (meas ? '' : '~') + m.q.toFixed(2) +
-            tagOf(m) + '\nspeed ' + (meas ? '' : '~') + qs + ' q/h' + (dyn ? '' : ' (1x live)') + '\n' + (m.basis || '');
+            tagOf(m) + '\nspeed ' + (meas ? '' : '~') + qs + ' q/h' + (dyn ? '' : ' (1x live)') + '\n' + (m.basis || '') + mSuffix;
           dm.appendChild(dt);
           svg.appendChild(dm);
         }
@@ -1629,6 +1693,8 @@ function drawScatter(svg, pareto){
       (era.autopilot_speed ? '\nspeed era ' + era.autopilot_speed : '');
     c.appendChild(tt);
     svg.appendChild(c);
+    if (p === latestPt) svg.appendChild(sv('circle', {cx:X(p.x).toFixed(1), cy:Y(p.y).toFixed(1),
+      r: p.f ? 9.2 : 6.8, fill:'none', stroke:'#38bdf8', 'stroke-width':1.8, opacity:.92}));
     if (p.f) frontLabels.push(p);
   }
   for (const p of frontLabels){
@@ -1646,7 +1712,26 @@ function drawScatter(svg, pareto){
       pick = {lx, ly, bb: {x0: lx - 14, x1: lx + 14, y0: ly - 9, y1: ly + 2}};
     }
     placed.push(pick.bb);
-    svText(svg, pick.lx, pick.ly, id, {'text-anchor':'middle', 'font-size':8.5, fill:'#34d399'});
+    const isLatest = p === latestPt;
+    svText(svg, pick.lx, pick.ly, isLatest ? '#' + id + ' (latest)' : id,
+      {'text-anchor':'middle', 'font-size':8.5, fill:isLatest ? '#38bdf8' : '#34d399'});
+  }
+  if (latestPt && !latestPt.f){
+    const cx = X(latestPt.x), cy = Y(latestPt.y), txt = '#' + latestPt.t.trial_id + ' (latest)';
+    const hw = txt.length * 2.6;
+    let pick = null;
+    for (const [dx, dy] of [[0,-10],[0,16],[28,-6],[-28,-6],[0,-21],[28,13],[-28,13]]){
+      const lx = Math.min(W - pad.r - hw, Math.max(pad.l + hw, cx + dx));
+      const ly = Math.min(pad.t + ih - 4, Math.max(pad.t + 10, cy + dy));
+      const bb = {x0: lx - hw, x1: lx + hw, y0: ly - 9, y1: ly + 2};
+      if (!placed.some(q => bb.x0 < q.x1 && bb.x1 > q.x0 && bb.y0 < q.y1 && bb.y1 > q.y0)){ pick = {lx, ly, bb}; break; }
+    }
+    if (!pick){
+      const lx = Math.min(W - pad.r - hw, Math.max(pad.l + hw, cx)), ly = Math.min(pad.t + ih - 4, Math.max(pad.t + 10, cy - 10));
+      pick = {lx, ly, bb: {x0: lx - hw, x1: lx + hw, y0: ly - 9, y1: ly + 2}};
+    }
+    placed.push(pick.bb);
+    svText(svg, pick.lx, pick.ly, txt, {'text-anchor':'middle', 'font-size':8.5, fill:'#38bdf8'});
   }
   if (hasBase){
     const x = X(bx), y = Y(by), r = 6;
@@ -1939,7 +2024,13 @@ function renderPareto(d){
   const axR = axes.find(a => a.key === 'rate' || a.key === 'speed') || {label:'speed'};
   $('#scatter-title').textContent = (axQ.label || 'quality') + ' × ' + (axR.label || 'speed') +
     ' — ' + (sel === 'all' ? 'all tiers' : 'tier ' + sel);
-  $('#scatter-note').textContent = sel === '4' && d.t4_sealed_baseline && !tierFronts(d, '4').length ? 'sealed T4 baseline — awaiting live AutoPilot T4 trials' : 'objectives: ' + axes.map(a => a.label + ' (' + a.direction + ')').join(' · ');
+  let latestT = null;
+  for (const t of tierFronts(d, sel).map(f => f.t).concat(tierDom(d, sel))){
+    const v = Number(t && t.trial_id);
+    if (Array.isArray(t.objectives) && Number.isFinite(v) && (!latestT || v > Number(latestT.trial_id))) latestT = t;
+  }
+  const latestNote = latestT ? 'latest #' + latestT.trial_id + (fmtShortUtc(latestT.timestamp) ? ' (' + fmtShortUtc(latestT.timestamp) + ')' : '') + ' · ' : '';
+  $('#scatter-note').textContent = latestNote + (sel === '4' && d.t4_sealed_baseline && !tierFronts(d, '4').length ? 'sealed T4 baseline — awaiting live AutoPilot T4 trials' : 'objectives: ' + axes.map(a => a.label + ' (' + a.direction + ')').join(' · '));
   let hvScope = (d.scope || '?') + ' scope';
   if (['all_eras', 'all', 'history'].includes(d.scope)) hvScope = 'all eras (historical)';
   else if (fh.enabled){
