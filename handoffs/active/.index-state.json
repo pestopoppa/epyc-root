@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 64
+      "open": 63
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 104
+      "open": 103
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1357,33 +1357,42 @@
     "engineering-hygiene-backlog.md": {
       "archived_closed": 317,
       "blocked": 0,
-      "closed": 400,
-      "closed_in_file": 83,
+      "closed": 401,
+      "closed_in_file": 84,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 4,
+        "churn_48h": 3,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 3,
+        "closed_48h": 3,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 6,
         "open_followup_backed": 7,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "DOCS-SINGLE-HW-IDENTITY-BUDGET-TABLES-1",
+            "kind": "ticked",
+            "sha": "1756f7740a52dea2d57ec913dc8cd4416dc7c111",
+            "text": "[non-inference] Implement Daniele's presentation steering (`Tundra v0.3.2` `HARDWARE.md` & `qwen\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-01",
             "dest": null,
@@ -1490,8 +1499,8 @@
           }
         ]
       },
-      "last_advanced": "2027-01-01",
-      "open": 7,
+      "last_advanced": "2027-01-02",
+      "open": 6,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1664,22 +1673,22 @@
       "closed_in_file": 151,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 32,
+        "churn_48h": 3,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 29,
+          "ticked": 30,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 29,
+        "closed_48h": 3,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 5,
         "intake_48h": 4,
@@ -1687,6 +1696,15 @@
         "open_followup_backed": 33,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "ORCH-LLGUIDANCE-FAILCLOSED-AND-THINKNONE-1",
+            "kind": "ticked",
+            "sha": "1756f7740a52dea2d57ec913dc8cd4416dc7c111",
+            "text": "[non-inference] Harden `epyc-orchestrator` grammar-error and Anthropic thinking/effort protocol \u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-01",
             "dest": null,
@@ -1748,15 +1766,6 @@
             "kind": "ticked",
             "sha": "b08fc4a4f997599abbd34df7f2c349cd6c4f494b",
             "text": "[inference] Run the staged 1-min 35-item :8070 frontdoor A/B against EO@6b45f4acf hardened json_\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "UFH-ANDROID-CUA-DUPLEX-1",
-            "kind": "ticked",
-            "sha": "2385c68a3822b54a396a49f8141c4b30562976ad",
-            "text": "[non-inference] Phase 3 (Continuous Hands-Free Skydive Duplex Loop): connect `clients/android/uf\u2026",
             "window_48h": false
           }
         ],
@@ -1866,7 +1875,7 @@
           }
         ]
       },
-      "last_advanced": "2027-01-01",
+      "last_advanced": "2027-01-02",
       "open": 43,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
@@ -2873,8 +2882,8 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 160,
-      "closed_in_file": 88,
+      "closed": 161,
+      "closed_in_file": 89,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -2898,7 +2907,7 @@
         "intake_48h": 4,
         "intake_7d": 10,
         "open_followup_backed": 1,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -3040,7 +3049,7 @@
         ]
       },
       "last_advanced": "2027-01-01",
-      "open": 5,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3189,22 +3198,22 @@
       "closed_in_file": 89,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 37,
+        "churn_48h": 2,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 36,
+        "closed_48h": 2,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 2,
@@ -3212,6 +3221,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "ORCH-TOOL-LEAK-SALVAGE-AND-EFFORT-ROUTE-1",
+            "kind": "ticked",
+            "sha": "1756f7740a52dea2d57ec913dc8cd4416dc7c111",
+            "text": "[non-inference] Harden `epyc-orchestrator` tool-call resilience and routine-tool effort routing \u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-01",
             "dest": null,
@@ -3273,15 +3291,6 @@
             "kind": "ticked",
             "sha": "33dfeb5f20344570e0ab2de8930a1117f7c335f5",
             "text": "[inference] Measure and serialize a BOute-style (`intake-5053`) offline P95 latency lookup DB pe\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "RTG-TRAJECTORY-OPE-AND-BRANCH-SCHEMA-1",
-            "kind": "ticked",
-            "sha": "cb550a36ed30fe50a8b714bba571b32e71dbbe34",
-            "text": "[non-inference] Harden `src/routing/propensity_ope.py` & `scripts/routing/eval_routing_ope.py` (\u2026",
             "window_48h": false
           }
         ],
@@ -3390,7 +3399,7 @@
           }
         ]
       },
-      "last_advanced": "2027-01-01",
+      "last_advanced": "2027-01-02",
       "open": 25,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {

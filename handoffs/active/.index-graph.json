@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-02T13:22:50Z",
-  "head_sha": "628b859342aa61d9d5f230bd809e76b120bf1a66",
+  "generated_at": "2027-01-02T13:30:12Z",
+  "head_sha": "1756f7740a52dea2d57ec913dc8cd4416dc7c111",
   "inflow_summary": {
-    "churn_48h": 36,
-    "churn_7d": 337,
+    "churn_48h": 39,
+    "churn_7d": 340,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 34,
+      "ticked": 37,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 32,
-      "ticked": 305,
+      "ticked": 308,
       "transferred_folded": 0
     },
-    "closed_48h": 34,
-    "closed_7d": 305,
+    "closed_48h": 37,
+    "closed_7d": 308,
     "followup_48h": 2,
     "followup_7d": 24,
     "intake_48h": 49,
@@ -2192,18 +2192,18 @@
       "track": "conversation stack (speech)"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 160,
-      "closed_in_file": 88,
-      "dispatchable": 5,
+      "closed": 161,
+      "closed_in_file": 89,
+      "dispatchable": 4,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 2,
         "operator_gated": 0
@@ -2233,7 +2233,7 @@
         "intake_48h": 4,
         "intake_7d": 10,
         "open_followup_backed": 1,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -2376,7 +2376,7 @@
       },
       "last_advanced": "2027-01-01",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 5,
+      "open": 4,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -3589,7 +3589,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -3608,22 +3608,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 37,
+        "churn_48h": 2,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 36,
+        "closed_48h": 2,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 2,
@@ -3631,6 +3631,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "ORCH-TOOL-LEAK-SALVAGE-AND-EFFORT-ROUTE-1",
+            "kind": "ticked",
+            "sha": "1756f7740a52dea2d57ec913dc8cd4416dc7c111",
+            "text": "[non-inference] Harden `epyc-orchestrator` tool-call resilience and routine-tool effort routing \u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-01",
             "dest": null,
@@ -3692,15 +3701,6 @@
             "kind": "ticked",
             "sha": "33dfeb5f20344570e0ab2de8930a1117f7c335f5",
             "text": "[inference] Measure and serialize a BOute-style (`intake-5053`) offline P95 latency lookup DB pe\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "RTG-TRAJECTORY-OPE-AND-BRANCH-SCHEMA-1",
-            "kind": "ticked",
-            "sha": "cb550a36ed30fe50a8b714bba571b32e71dbbe34",
-            "text": "[non-inference] Harden `src/routing/propensity_ope.py` & `scripts/routing/eval_routing_ope.py` (\u2026",
             "window_48h": false
           }
         ],
@@ -3809,7 +3809,7 @@
           }
         ]
       },
-      "last_advanced": "2027-01-01",
+      "last_advanced": "2027-01-02",
       "next_action": "RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1 closed 2026-12-30 (v5 pinned, :8000 reloaded); URE-1/URE-3 ablation",
       "open": 25,
       "priority": 0.5714,
@@ -3918,18 +3918,18 @@
       "track": "churn pipeline"
     },
     {
-      "actionable_open": 1,
-      "age_days": 1,
+      "actionable_open": 0,
+      "age_days": 0,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 400,
-      "closed_in_file": 83,
-      "dispatchable": 7,
+      "closed": 401,
+      "closed_in_file": 84,
+      "dispatchable": 6,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "operator_gated",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 5,
         "inference_gated": 0,
         "operator_gated": 2
@@ -3938,29 +3938,38 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 4,
+        "churn_48h": 3,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 3,
+        "closed_48h": 3,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 6,
         "open_followup_backed": 7,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "DOCS-SINGLE-HW-IDENTITY-BUDGET-TABLES-1",
+            "kind": "ticked",
+            "sha": "1756f7740a52dea2d57ec913dc8cd4416dc7c111",
+            "text": "[non-inference] Implement Daniele's presentation steering (`Tundra v0.3.2` `HARDWARE.md` & `qwen\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-01",
             "dest": null,
@@ -4067,9 +4076,9 @@
           }
         ]
       },
-      "last_advanced": "2027-01-01",
+      "last_advanced": "2027-01-02",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 8,
+      "open": 7,
       "priority": 0.8929,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep refactor-b2-producer-e-q2-20261027: harness fix",
@@ -4538,7 +4547,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -4557,22 +4566,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 32,
+        "churn_48h": 3,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 29,
+          "ticked": 30,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 29,
+        "closed_48h": 3,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 5,
         "intake_48h": 4,
@@ -4580,6 +4589,15 @@
         "open_followup_backed": 33,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "ORCH-LLGUIDANCE-FAILCLOSED-AND-THINKNONE-1",
+            "kind": "ticked",
+            "sha": "1756f7740a52dea2d57ec913dc8cd4416dc7c111",
+            "text": "[non-inference] Harden `epyc-orchestrator` grammar-error and Anthropic thinking/effort protocol \u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-01",
             "dest": null,
@@ -4641,15 +4659,6 @@
             "kind": "ticked",
             "sha": "b08fc4a4f997599abbd34df7f2c349cd6c4f494b",
             "text": "[inference] Run the staged 1-min 35-item :8070 frontdoor A/B against EO@6b45f4acf hardened json_\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-29",
-            "dest": null,
-            "id": "UFH-ANDROID-CUA-DUPLEX-1",
-            "kind": "ticked",
-            "sha": "2385c68a3822b54a396a49f8141c4b30562976ad",
-            "text": "[non-inference] Phase 3 (Continuous Hands-Free Skydive Duplex Loop): connect `clients/android/uf\u2026",
             "window_48h": false
           }
         ],
@@ -4759,7 +4768,7 @@
           }
         ]
       },
-      "last_advanced": "2027-01-01",
+      "last_advanced": "2027-01-02",
       "next_action": "Android CUA 3/3 closed; UFH-DET-TOOLS-8070-CUTOVER-1 closed 2026-12-30; CODEMODE-AB-V2 r2; CM-COMPACT Step 2",
       "open": 44,
       "priority": 0.8214,
