@@ -772,6 +772,7 @@
 ### Research intake 2027-01-02 (`intake-20270102-jan02`)
 
 - [ ] **KRN-HIP-DFLASH-SPLITKV128-AND-STAGE2-1** [inference] Evaluate Apache-2.0 `SGLang #58863` (`intake-5291`) long-window draft SWA split-KV scheduling against promoted `v15.0` `HIP-DFLASH2-SWA-SPLITKV-AND-LDS-1` on MI210 `gfx90a`: compare occupancy-scaled `n_splits = min(128, max(16, 128 // max(1, bs*hkv)))` bounded by `min(n_splits, cdiv(sw, block_n))` (excluding MLA heads and windows `<=2048`) plus per-output-row parallel 32-split stage-2 combine at 32K–64K prefixes — done when: MI210 parity (`max_abs_diff <= 1e-3` & greedy exact) and paired 32K/64K DFlash2 layer-latency ABBA receipt are filed in `epyc-inference-research` [owner: S1]
+      · status: [S1 off-GPU staged 2027-01-02: Staged off-GPU on `llama.cpp` `fork/experimental/v15p2-dflash-splitkv128@bddc916e17` (EIR@18390b4218): default-OFF `GGML_HIP_DFLASH_SPLITKV128=0`, occupancy-scaled `n_splits<=128` excl. MLA & `sw<=2048`; `gv7_merge_rows32_kernel` 32 VGPR / 0 AGPR / 0 LDS / 0 scratch on gfx90a (0 errors/new warnings); CPU test PASS (1.8e-15 FP64). Open pending post-DM-v7 MI210 assay.]
       · done when: MI210 parity (`max_abs_diff <= 1e-3` & greedy exact) and paired 32K/64K DFlash2 layer-latency ABBA receipt are filed in `epyc-inference-research` [owner: S1]
       · gate: none        · inputs: `research/deep-dives/intake-20270102-jan02/stage3-plan.md` `research/deep-dives/intake-20270102-jan02/w0_sglang_amd_qwen.md`
       · tier: sonnet
