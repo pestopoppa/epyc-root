@@ -194,25 +194,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-02T09:09:49Z",
-  "head_sha": "025ca3aad4ab8050c46dfa81448179f3dbe6396e",
+  "generated_at": "2027-01-02T11:02:40Z",
+  "head_sha": "fcd98cc2da7ba26114c0e673a2e556ab9559d356",
   "inflow_summary": {
-    "churn_48h": 46,
-    "churn_7d": 335,
+    "churn_48h": 47,
+    "churn_7d": 336,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 44,
+      "ticked": 45,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 32,
-      "ticked": 303,
+      "ticked": 304,
       "transferred_folded": 0
     },
-    "closed_48h": 44,
-    "closed_7d": 303,
+    "closed_48h": 45,
+    "closed_7d": 304,
     "followup_48h": 2,
     "followup_7d": 24,
     "intake_48h": 48,
@@ -2775,22 +2775,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 38,
+        "churn_48h": 13,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 37,
+        "closed_48h": 13,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 12,
@@ -2798,6 +2798,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "COLAB-SDPO-LORA-STACK-PILOT-1",
+            "kind": "ticked",
+            "sha": "5ca0e19dc5fd107881e04b7bc1bd456025c59b0e",
+            "text": "[inference] Apply the `k=64`-validated `SDPO` (`lam=1`, `EIR@7fbfde47b`) Colab post-training rec\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-02",
             "dest": null,
@@ -2859,15 +2868,6 @@
             "kind": "ticked",
             "sha": "9f6e141b9174077e1bb550e0f1d80aa6da94245a",
             "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`4\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-31",
-            "dest": null,
-            "id": "COLAB-SELFFORGE-QWEN-REPAIR-LORA-1",
-            "kind": "ticked",
-            "sha": "5e797ff9fe600176055d2caef752e508ad891724",
-            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`3\u2026",
             "window_48h": true
           }
         ],
