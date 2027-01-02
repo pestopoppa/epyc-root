@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-02T13:30:12Z",
-  "head_sha": "1756f7740a52dea2d57ec913dc8cd4416dc7c111",
+  "generated_at": "2027-01-02T13:32:22Z",
+  "head_sha": "c9ee1bc4e4b5419008cac8b6b9a7e6a08563cf1f",
   "inflow_summary": {
-    "churn_48h": 39,
-    "churn_7d": 340,
+    "churn_48h": 41,
+    "churn_7d": 342,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 37,
+      "ticked": 39,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 32,
-      "ticked": 308,
+      "ticked": 310,
       "transferred_folded": 0
     },
-    "closed_48h": 37,
-    "closed_7d": 308,
+    "closed_48h": 39,
+    "closed_7d": 310,
     "followup_48h": 2,
     "followup_7d": 24,
     "intake_48h": 49,
@@ -2193,7 +2193,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -2212,22 +2212,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 11,
+        "churn_48h": 3,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 11,
+        "closed_48h": 3,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2235,6 +2235,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "QUANT-LDD-CERT-AND-MULTITURN-TOOLGATE-1",
+            "kind": "ticked",
+            "sha": "c9ee1bc4e4b5419008cac8b6b9a7e6a08563cf1f",
+            "text": "[non-inference] Upgrade the zero-CU quant-eval harness (`quant_loopchk.py` + `spec_dist_gate.py`\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-01",
             "dest": null,
@@ -2296,15 +2305,6 @@
             "kind": "ticked",
             "sha": "6723a18a48b2e41a98a0df76f64b338a03632f0f",
             "text": "[inference] Build MIT `TernaryNet/llama.cpp@4fa92f14` on EPYC 9655 (`test-fork-vec-dot` 480/480 \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-Q4K-HESSIAN-SCALE-REFIT",
-            "kind": "ticked",
-            "sha": "db400ba856c58c31fab9d768d08afd3d7e1c3721",
-            "text": "[inference] Integrate Hessian scale refitting for `Q4_K` at identical artifact bytes (`EIR@77317\u2026",
             "window_48h": false
           }
         ],
@@ -2374,7 +2374,7 @@
           }
         ]
       },
-      "last_advanced": "2027-01-01",
+      "last_advanced": "2027-01-02",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
       "open": 4,
       "priority": 0.7857,
@@ -3938,22 +3938,22 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 5,
+        "churn_48h": 4,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 4,
+        "closed_48h": 4,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -3961,6 +3961,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "SEC-ORCH-CLI-CANARY-TELEMETRY-AUDIT-1",
+            "kind": "ticked",
+            "sha": "c9ee1bc4e4b5419008cac8b6b9a7e6a08563cf1f",
+            "text": "[non-inference] Port MIT `alesha-pro/telemetry-audit` (`intake-5322`/`5361`/`5362`/`5369`) paire\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-02",
             "dest": null,
@@ -4546,18 +4555,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 431,
-      "closed_in_file": 151,
-      "dispatchable": 43,
+      "closed": 432,
+      "closed_in_file": 152,
+      "dispatchable": 42,
       "domain": "user-facing-harness",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 21,
         "operator_gated": 16
@@ -4587,7 +4596,7 @@
         "intake_48h": 4,
         "intake_7d": 13,
         "open_followup_backed": 33,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2027-01-02",
@@ -4770,7 +4779,7 @@
       },
       "last_advanced": "2027-01-02",
       "next_action": "Android CUA 3/3 closed; UFH-DET-TOOLS-8070-CUTOVER-1 closed 2026-12-30; CODEMODE-AB-V2 r2; CM-COMPACT Step 2",
-      "open": 44,
+      "open": 43,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

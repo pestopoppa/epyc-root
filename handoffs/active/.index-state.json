@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 48
+      "open": 47
     }
   },
   "duplicates": {},
@@ -1361,22 +1361,22 @@
       "closed_in_file": 84,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 5,
+        "churn_48h": 4,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 4,
+        "closed_48h": 4,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -1384,6 +1384,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "SEC-ORCH-CLI-CANARY-TELEMETRY-AUDIT-1",
+            "kind": "ticked",
+            "sha": "c9ee1bc4e4b5419008cac8b6b9a7e6a08563cf1f",
+            "text": "[non-inference] Port MIT `alesha-pro/telemetry-audit` (`intake-5322`/`5361`/`5362`/`5369`) paire\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-02",
             "dest": null,
@@ -1669,8 +1678,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 431,
-      "closed_in_file": 151,
+      "closed": 432,
+      "closed_in_file": 152,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -1694,7 +1703,7 @@
         "intake_48h": 4,
         "intake_7d": 13,
         "open_followup_backed": 33,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2027-01-02",
@@ -1876,7 +1885,7 @@
         ]
       },
       "last_advanced": "2027-01-02",
-      "open": 43,
+      "open": 42,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2886,22 +2895,22 @@
       "closed_in_file": 89,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 11,
+        "churn_48h": 3,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 11,
+        "closed_48h": 3,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2909,6 +2918,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "QUANT-LDD-CERT-AND-MULTITURN-TOOLGATE-1",
+            "kind": "ticked",
+            "sha": "c9ee1bc4e4b5419008cac8b6b9a7e6a08563cf1f",
+            "text": "[non-inference] Upgrade the zero-CU quant-eval harness (`quant_loopchk.py` + `spec_dist_gate.py`\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-01",
             "dest": null,
@@ -2970,15 +2988,6 @@
             "kind": "ticked",
             "sha": "6723a18a48b2e41a98a0df76f64b338a03632f0f",
             "text": "[inference] Build MIT `TernaryNet/llama.cpp@4fa92f14` on EPYC 9655 (`test-fork-vec-dot` 480/480 \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-27",
-            "dest": null,
-            "id": "V141-Q4K-HESSIAN-SCALE-REFIT",
-            "kind": "ticked",
-            "sha": "db400ba856c58c31fab9d768d08afd3d7e1c3721",
-            "text": "[inference] Integrate Hessian scale refitting for `Q4_K` at identical artifact bytes (`EIR@77317\u2026",
             "window_48h": false
           }
         ],
@@ -3048,7 +3057,7 @@
           }
         ]
       },
-      "last_advanced": "2027-01-01",
+      "last_advanced": "2027-01-02",
       "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
