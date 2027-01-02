@@ -199,8 +199,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-02T13:17:31Z",
-  "head_sha": "a1c8455f2988b56e617ab510fc8537a501709f73",
+  "generated_at": "2027-01-02T13:19:52Z",
+  "head_sha": "c69eff89f5153088e22984d69a0f32418736dd74",
   "inflow_summary": {
     "churn_48h": 36,
     "churn_7d": 337,
@@ -2781,7 +2781,7 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 64,
+      "closed": 65,
       "dispatchable": 8,
       "domain": "inference-research",
       "effective_readiness": "blocked",

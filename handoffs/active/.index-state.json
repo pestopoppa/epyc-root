@@ -717,7 +717,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 64,
+      "closed": 65,
       "guarded": 0,
       "inflow": {
         "churn_48h": 13,
@@ -895,7 +895,7 @@
       },
       "row_id": "INF-89",
       "state": "active",
-      "total": 72
+      "total": 73
     },
     "context-and-token-economy.md": {
       "archived_closed": 213,
