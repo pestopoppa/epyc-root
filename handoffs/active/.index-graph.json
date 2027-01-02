@@ -199,8 +199,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-02T13:19:52Z",
-  "head_sha": "c69eff89f5153088e22984d69a0f32418736dd74",
+  "generated_at": "2027-01-02T13:22:50Z",
+  "head_sha": "628b859342aa61d9d5f230bd809e76b120bf1a66",
   "inflow_summary": {
     "churn_48h": 36,
     "churn_7d": 337,
@@ -3588,18 +3588,18 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 273,
-      "closed_in_file": 88,
-      "dispatchable": 26,
+      "closed": 274,
+      "closed_in_file": 89,
+      "dispatchable": 25,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 6,
         "inference_gated": 7,
         "operator_gated": 12
@@ -3629,7 +3629,7 @@
         "intake_48h": 2,
         "intake_7d": 19,
         "open_followup_backed": 17,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -3811,7 +3811,7 @@
       },
       "last_advanced": "2027-01-01",
       "next_action": "RTG-DMLORA-V6-LIVE-AB-AND-CUTOVER-1 closed 2026-12-30 (v5 pinned, :8000 reloaded); URE-1/URE-3 ablation",
-      "open": 26,
+      "open": 25,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -3918,18 +3918,18 @@
       "track": "churn pipeline"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 1,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 399,
-      "closed_in_file": 82,
-      "dispatchable": 8,
+      "closed": 400,
+      "closed_in_file": 83,
+      "dispatchable": 7,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 5,
         "inference_gated": 0,
         "operator_gated": 2
@@ -3959,7 +3959,7 @@
         "intake_48h": 4,
         "intake_7d": 6,
         "open_followup_backed": 7,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -4069,7 +4069,7 @@
       },
       "last_advanced": "2027-01-01",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 9,
+      "open": 8,
       "priority": 0.8929,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep refactor-b2-producer-e-q2-20261027: harness fix",
@@ -4537,18 +4537,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 430,
-      "closed_in_file": 150,
-      "dispatchable": 44,
+      "closed": 431,
+      "closed_in_file": 151,
+      "dispatchable": 43,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 6,
         "inference_gated": 21,
         "operator_gated": 16
@@ -4578,7 +4578,7 @@
         "intake_48h": 4,
         "intake_7d": 13,
         "open_followup_backed": 33,
-        "open_intake_backed": 12,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -4761,7 +4761,7 @@
       },
       "last_advanced": "2027-01-01",
       "next_action": "Android CUA 3/3 closed; UFH-DET-TOOLS-8070-CUTOVER-1 closed 2026-12-30; CODEMODE-AB-V2 r2; CM-COMPACT Step 2",
-      "open": 45,
+      "open": 44,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
