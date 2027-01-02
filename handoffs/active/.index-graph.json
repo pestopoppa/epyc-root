@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-02T13:35:14Z",
-  "head_sha": "292b95d0bab0cda382be980f61701ff15e3bc12a",
+  "generated_at": "2027-01-02T13:37:52Z",
+  "head_sha": "4cf67b0526e8167a3e4366bcaed0e506e0969a09",
   "inflow_summary": {
-    "churn_48h": 43,
-    "churn_7d": 344,
+    "churn_48h": 44,
+    "churn_7d": 345,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 40,
+      "ticked": 41,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 33,
-      "ticked": 311,
+      "ticked": 312,
       "transferred_folded": 0
     },
-    "closed_48h": 40,
-    "closed_7d": 311,
+    "closed_48h": 41,
+    "closed_7d": 312,
     "followup_48h": 2,
     "followup_7d": 24,
     "intake_48h": 49,
@@ -741,18 +741,18 @@
       "track": "episodic memory integrity"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 4,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 309,
-      "closed_in_file": 69,
-      "dispatchable": 10,
+      "closed": 310,
+      "closed_in_file": 70,
+      "dispatchable": 9,
       "domain": "research-evaluation",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 3,
         "inference_gated": 2,
         "operator_gated": 4
@@ -781,7 +781,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -896,7 +896,7 @@
       },
       "last_advanced": "2026-12-29",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 10,
+      "open": 9,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -1984,7 +1984,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -2003,22 +2003,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 29,
+        "churn_48h": 4,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 26,
+          "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 26,
+        "closed_48h": 3,
+        "closed_7d": 27,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -2026,6 +2026,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "SPEECH-QWENAUDIO-SPEC-AND-TINYASR-LID-1",
+            "kind": "ticked",
+            "sha": "4cf67b0526e8167a3e4366bcaed0e506e0969a09",
+            "text": "[non-inference] Extend `epyc-orchestrator` local voice stack (`0.00 CU`, zero live `:9000` distu\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-01",
             "dest": null,
@@ -2087,15 +2096,6 @@
             "kind": "ticked",
             "sha": "1b72753d1d9bd8f2da322dcff10b1caa8a17f432",
             "text": "CS-40 \u2014 test speculative orchestration (SHANKS-like). [inference] Launch the orchestrator call f\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-28",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "4b5d505970066dd26f2b91dbadac70f17e394bcc",
-            "text": "CS-45.1 - tail-length and natural-tail stratum for ranking and rejecting turn-end arms (synthesi\u2026",
             "window_48h": false
           }
         ],
@@ -2171,7 +2171,7 @@
           }
         ]
       },
-      "last_advanced": "2027-01-01",
+      "last_advanced": "2027-01-02",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
       "open": 10,
       "priority": 0.8571,
