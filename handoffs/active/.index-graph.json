@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-02T15:03:09Z",
-  "head_sha": "08235815c1f297993a2821dd1a824c60c7aae7e6",
+  "generated_at": "2027-01-02T15:07:18Z",
+  "head_sha": "0703ac9555130346bd863beb8abcef8bc492170b",
   "inflow_summary": {
-    "churn_48h": 44,
-    "churn_7d": 346,
+    "churn_48h": 46,
+    "churn_7d": 348,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 41,
+      "ticked": 43,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 33,
-      "ticked": 313,
+      "ticked": 315,
       "transferred_folded": 0
     },
-    "closed_48h": 41,
-    "closed_7d": 313,
+    "closed_48h": 43,
+    "closed_7d": 315,
     "followup_48h": 2,
     "followup_7d": 24,
     "intake_48h": 49,
@@ -4575,22 +4575,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 34,
+        "churn_48h": 6,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 31,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 31,
+        "closed_48h": 6,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 5,
         "intake_48h": 4,
@@ -4598,6 +4598,24 @@
         "open_followup_backed": 32,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0703ac9555130346bd863beb8abcef8bc492170b",
+            "text": "HS-4-P6 \u2014 serve the REPL exploration tools over the orchestrator MCP server, one implementation.\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "UFH14-B4.",
+            "kind": "ticked",
+            "sha": "0703ac9555130346bd863beb8abcef8bc492170b",
+            "text": "[inference] Prefix-cache and `--cache-ram` policy per server. Covers D5 and D6 on the server sid\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-02",
             "dest": null,
@@ -4650,24 +4668,6 @@
             "kind": "ticked",
             "sha": "459e80c1319f2efe7a5467589d2c6a7ee41b69a4",
             "text": "[non-inference] Distill MIT `LispMachineLab/harness-conjugacy` (`intake-5158`..`5162`, zero Lean\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-30",
-            "dest": null,
-            "id": "ORCH-OBS2ACT-HANDOFF-AND-SKILL-PROMOTE-GATE-1",
-            "kind": "ticked",
-            "sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
-            "text": "[non-inference] Port `Obs2Act` (`intake-5106`) patterns into `epyc-orchestrator`: (a) add typed \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-30",
-            "dest": null,
-            "id": "UFH-SANDBOX-STATEFUL-FORK-AND-MN-IMAGES-1",
-            "kind": "ticked",
-            "sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
-            "text": "[non-inference] Build clean-room stateful sandbox primitives in `epyc-orchestrator` (`src/cua/li\u2026",
             "window_48h": false
           }
         ],
