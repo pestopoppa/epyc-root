@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 103
+      "open": 102
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1682,22 +1682,22 @@
       "closed_in_file": 152,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 33,
+        "churn_48h": 4,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 30,
+          "ticked": 31,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 30,
+        "closed_48h": 4,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 5,
         "intake_48h": 4,
@@ -1705,6 +1705,15 @@
         "open_followup_backed": 33,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "UFH-SKYCUA-ASYM-SUPERVISOR-AND-VCACHE-1",
+            "kind": "ticked",
+            "sha": "c9ef35991ae02c21cb578cdc0317d17c204f523e",
+            "text": "[non-inference] Implement zero-CU `SkyCUA` + `SpeedCUA` (`intake-5298`..`5300`/`5348`/`5350`/`53\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-02",
             "dest": null,
@@ -1766,15 +1775,6 @@
             "kind": "ticked",
             "sha": "bc8a3e9a08b1d5bfe1b4b6b147542f63bf7205e9",
             "text": "[non-inference] Build clean-room stateful sandbox primitives in `epyc-orchestrator` (`src/cua/li\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-30",
-            "dest": null,
-            "id": "UFH-DET-TOOLS-8070-CUTOVER-1",
-            "kind": "ticked",
-            "sha": "b08fc4a4f997599abbd34df7f2c349cd6c4f494b",
-            "text": "[inference] Run the staged 1-min 35-item :8070 frontdoor A/B against EO@6b45f4acf hardened json_\u2026",
             "window_48h": false
           }
         ],
@@ -2488,8 +2488,8 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 196,
-      "closed_in_file": 57,
+      "closed": 197,
+      "closed_in_file": 58,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -2513,7 +2513,7 @@
         "intake_48h": 1,
         "intake_7d": 10,
         "open_followup_backed": 7,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-31",
@@ -2651,7 +2651,7 @@
       },
       "last_advanced": "2026-12-31",
       "needs_owner": 9,
-      "open": 9,
+      "open": 8,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
