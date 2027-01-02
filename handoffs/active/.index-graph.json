@@ -199,11 +199,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-02T15:31:28Z",
-  "head_sha": "19cab5169eba495ee1355676d31b8a36e7b8dc62",
+  "generated_at": "2027-01-02T16:49:41Z",
+  "head_sha": "f5da7f5ef1d9d1f4a8aca2033117039956866aa0",
   "inflow_summary": {
     "churn_48h": 46,
-    "churn_7d": 348,
+    "churn_7d": 337,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
@@ -213,15 +213,15 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 33,
-      "ticked": 315,
+      "ticked": 304,
       "transferred_folded": 0
     },
     "closed_48h": 43,
-    "closed_7d": 315,
+    "closed_7d": 304,
     "followup_48h": 2,
     "followup_7d": 24,
     "intake_48h": 49,
-    "intake_7d": 203,
+    "intake_7d": 183,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -266,7 +266,7 @@
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 0,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -367,17 +367,6 @@
             "title": "[inference] Run a bounded native parity screen on pinned Apache-2.0 `rayline-ai/ARC-1.0` (`intak\u2026",
             "ts": "2026-12-29T22:57:13+00:00",
             "via": "research(intake): land intake-20261229-arch-review Stage",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "id": "GPU-LOOP-REVIVAL-CONTROLLER-SCREEN-1",
-            "intakes": [
-              "intake-4724"
-            ],
-            "title": "[inference] Revive looped-transformer evaluation harness on MI210/CPU: evaluate training-free co\u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
             "window_48h": false
           }
         ]
@@ -564,7 +553,7 @@
       "id": "EVL-10",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 22,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -574,11 +563,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 18,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -762,7 +751,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 9,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -772,15 +761,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -878,18 +867,6 @@
             "title": "[non-inference] Port `benchrel` exact closed-form reliability decomposition (`intake-4996`, `504\u2026",
             "ts": "2026-12-29T10:37:27+00:00",
             "via": "research(intake): Stage 4 2026-12-29 (90 entries 4961-50",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "id": "EV-GOODHART-PR-TAU-PPI-1",
-            "intakes": [
-              "intake-4776",
-              "intake-4741"
-            ],
-            "title": "[non-inference] Add anti-Goodhart verifier diagnostics to EvalTower: stratified Oracle-adjudicat\u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
             "window_48h": false
           }
         ]
@@ -1502,7 +1479,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
-        "intake_7d": 18,
+        "intake_7d": 15,
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -1705,7 +1682,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 0,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -2418,7 +2395,7 @@
       "id": "INF-82",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 14,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2428,15 +2405,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 7,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
-        "intake_7d": 10,
+        "intake_7d": 8,
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2679,7 +2656,7 @@
       "id": "INF-88",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2689,15 +2666,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_7d": 0,
         "open_followup_backed": 5,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -2727,31 +2704,10 @@
             "sha": "10789a8dc1beb765b03e7bcd48a3a3559bde36ed",
             "text": "A6 \u2014 reviewer readiness. [non-inference] The guide at review date requires self-review and basel\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "INF88-ZNVER5-AMDCLANG-1DAY-AUDIT-1",
-            "kind": "ticked",
-            "sha": "08fdd018913a6853483d6fc9e6b3e5c6cc191c90",
-            "text": "[non-inference] Run bounded 1-day compiler codegen audit across GCC/Clang/AOCC `-march=znver5` (\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
-        "recent_intakes": [
-          {
-            "date": "2026-12-26",
-            "id": "INF88-ZNVER5-AMDCLANG-1DAY-AUDIT-1",
-            "intakes": [
-              "intake-4716"
-            ],
-            "title": "[non-inference] Run bounded 1-day compiler codegen audit across GCC/Clang/AOCC `-march=znver5` (\u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-12-28",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
@@ -2781,22 +2737,22 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 66,
-      "dispatchable": 7,
+      "closed": 67,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 6
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
         "churn_48h": 12,
-        "churn_7d": 40,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2806,18 +2762,27 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 39,
+          "ticked": 38,
           "transferred_folded": 0
         },
         "closed_48h": 12,
-        "closed_7d": 39,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 12,
-        "intake_7d": 43,
+        "intake_7d": 38,
         "open_followup_backed": 3,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "COLAB-VOICE-SEMANTIC-TURN-HEAD-1",
+            "kind": "ticked",
+            "sha": "f5da7f5ef1d9d1f4a8aca2033117039956866aa0",
+            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 decision, budget **`2\u20134 G4-h`** est.\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-02",
             "dest": null,
@@ -2879,15 +2844,6 @@
             "kind": "ticked",
             "sha": "7f1099f890cbb6c3d09ba19c38a3be42b321a92a",
             "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`4\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-31",
-            "dest": null,
-            "id": "COLAB-RSIGALAXY-HARNESS-DISTILL-LORA-1",
-            "kind": "ticked",
-            "sha": "2d4f1232204e87faaa432da1ef03ff1f51089ea8",
-            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`3\u2026",
             "window_48h": true
           }
         ],
@@ -2962,7 +2918,7 @@
       },
       "last_advanced": "2027-01-02",
       "next_action": "All unblocked Dec-29 Colab tasks closed (43/45); 2 open items held (PHOTON-KV 27B, DS41F-1214 DFlash2) pending operator un-hold",
-      "open": 7,
+      "open": 6,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -3245,7 +3201,7 @@
       "id": "RTG-02",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 16,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3255,15 +3211,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 8,
+        "intake_7d": 7,
         "open_followup_backed": 17,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -3609,7 +3565,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 38,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3619,11 +3575,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 37,
+          "ticked": 36,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 37,
+        "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 2,
@@ -3957,7 +3913,7 @@
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
-        "intake_7d": 6,
+        "intake_7d": 5,
         "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -4196,7 +4152,7 @@
       "id": "RTG-36",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4206,15 +4162,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 2,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -4280,15 +4236,6 @@
             "sha": "53b413a23c5fdbfc90f8a0c39ac76bb3b496e5e5",
             "text": "SEC-ART-4 \u2014 Enforce served-template pins at launch. [inference] Add a 64-hex served_template_sha\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "SEC-MODEL-4LAYER-L1L2-ADMISSION-1",
-            "kind": "ticked",
-            "sha": "8674dd4329c66fb7bffa1128acd4966a10d207cf",
-            "text": "[non-inference] Implement Layers 1-2 of the 4-layer open-weight backdoor defense across `epyc-ro\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -4315,19 +4262,6 @@
             "title": "[non-inference] Execute a Tailscale tailnet security audit for the EPYC/MI210 host and UFH Andro\u2026",
             "ts": "2026-12-28T08:33:21+00:00",
             "via": "feat(intake): land 2026-12-28 research-intake Stage 4 (7",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "id": "SEC-MODEL-4LAYER-L1L2-ADMISSION-1",
-            "intakes": [
-              "intake-4740",
-              "intake-4738",
-              "intake-4737"
-            ],
-            "title": "[non-inference] Implement Layers 1-2 of the 4-layer open-weight backdoor defense across `epyc-ro\u2026",
-            "ts": "2026-12-26T15:33:40+00:00",
-            "via": "research(intake): Stage 4 Dec 26 (intake-4708..4835 + 3 ",
             "window_48h": false
           }
         ]
@@ -4392,7 +4326,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
-        "intake_7d": 16,
+        "intake_7d": 15,
         "open_followup_backed": 2,
         "open_intake_backed": 9,
         "recent_churns": [
@@ -4576,7 +4510,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 36,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4586,15 +4520,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 33,
+          "ticked": 31,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 33,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 5,
         "intake_48h": 4,
-        "intake_7d": 13,
+        "intake_7d": 11,
         "open_followup_backed": 32,
         "open_intake_backed": 9,
         "recent_churns": [
