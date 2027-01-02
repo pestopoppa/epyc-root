@@ -809,7 +809,7 @@ Historical notes for AP-55-ARM:
 ## Track: autopilot-sequential-allocation
 
 ### Autopilot Sequential Verdicts — the allocation rule, not the effect, was the binding constraint
-  - [ ] [operator-decision] SEQ-B1 — **OPERATOR DECISION**: keep the joint gate, or move the rate axis to advisory. This
+  - [x] [operator-decision] SEQ-B1 — **OPERATOR DECISION**: keep the joint gate, or move the rate axis to advisory. This ✅ 2027-01-02 OPERATOR DECIDED (`RULING-20270102-001` — CLOSED: keep `AUTOPILOT_SEQ_VERDICT=0` & rate axis advisory `AUTOPILOT_SEQ_P0_2_BRIDGE=1`; retire obsolete E8-era SEQ-B1 until new-era v15.1/DM-v7 trials finish; `FOLD: no-code`) [no-belief: operator decision]
     - **2026-11-09 era rewrite (RTG-02):** SEQ-B1 numbers came from E8/core_v1 (E16..E20 since, rate axis carries wall-clock since E18). Re-pose the joint-gate question with fresh numbers under the new era; the decision stays human-amendment-only. The relaunch will use a brand-new instrument era, set by an operator ratify script because `orchestration/instrument_eras.yaml` and `orchestration/autopilot_baseline.yaml` are human-only (agents never edit them). E8-era premises here (core_v1 trials, E8 numbers, "E_quality 11.55 vs 20") are historical and must be re-derived under the new era before this box is acted on; the box stays open only for that reason.
         changes what counts as a promotion, so it is a measurement-trust-boundary change and is
         **human-amendment-only** per MEASUREMENT.md. Note that under a joint gate, a candidate that
@@ -827,7 +827,7 @@ Historical notes for AP-55-ARM:
 
     Folding E8-instrument z's into a `core_v1` e-process would mix non-comparable evidence, which is
     the exact defect the era registry exists to prevent. So there are two honest paths:
-- [ ] **W-37** [operator-decision] **Decide whether to re-arm the sequential gate.** Currently `AUTOPILOT_SEQ_VERDICT=0`
+- [x] **W-37** [operator-decision] **Decide whether to re-arm the sequential gate.** Currently `AUTOPILOT_SEQ_VERDICT=0` ✅ 2027-01-02 OPERATOR DECIDED (`RULING-20270102-001` — CLOSED: keep `AUTOPILOT_SEQ_VERDICT=0` & `AUTOPILOT_SEQ_P0_2_BRIDGE=1`; retire obsolete E8-era W-37 until new-era v15.1/DM-v7 trials finish; `FOLD: no-code`) [no-belief: operator decision]
   - **2026-11-09 era rewrite (RTG-02):** Daemon env today is `AUTOPILOT_SEQ_VERDICT=0`, `AUTOPILOT_SEQ_P0_2_BRIDGE=1` (`start_authority_daemon.py:96-97`); the "max E_quality 11.55 vs 20" evidence is E8-era. Re-evaluate re-arming only after the first new-era trials. The relaunch will use a brand-new instrument era, set by an operator ratify script because `orchestration/instrument_eras.yaml` and `orchestration/autopilot_baseline.yaml` are human-only (agents never edit them). E8-era premises here (core_v1 trials, E8 numbers, "E_quality 11.55 vs 20") are historical and must be re-derived under the new era before this box is acted on; the box stays open only for that reason.
       (operator unblock, 2026-08-04) because an unreachable gate meant AutoPilot could not ratchet at
       all. Re-arming changes what counts as a promotion -> human-amendment-only. **On current

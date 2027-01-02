@@ -1,7 +1,7 @@
 {
   "domains": {
     "inference-research-index.md": {
-      "blocked": 2,
+      "blocked": 0,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
       "open": 60
@@ -16,7 +16,7 @@
       "blocked": 0,
       "handoffs": 3,
       "oldest_advance": "2026-12-28",
-      "open": 26
+      "open": 25
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 102
+      "open": 101
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -336,8 +336,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 396,
-      "closed_in_file": 82,
+      "closed": 398,
+      "closed_in_file": 84,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -360,7 +360,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 7,
-        "open_followup_backed": 17,
+        "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -500,7 +500,7 @@
         ]
       },
       "last_advanced": "2026-12-31",
-      "open": 24,
+      "open": 22,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -514,8 +514,8 @@
     "benchmark-suites.md": {
       "archived_closed": 75,
       "blocked": 0,
-      "closed": 97,
-      "closed_in_file": 22,
+      "closed": 98,
+      "closed_in_file": 23,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -538,7 +538,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 11,
+        "open_followup_backed": 10,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -618,8 +618,8 @@
         "recent_intakes": []
       },
       "last_advanced": "2026-12-28",
-      "needs_owner": 14,
-      "open": 14,
+      "needs_owner": 13,
+      "open": 13,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -699,29 +699,38 @@
       "closed": 67,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 39,
+        "churn_48h": 9,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 38,
+          "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 38,
+        "closed_48h": 9,
+        "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 12,
-        "intake_7d": 38,
+        "intake_7d": 37,
         "open_followup_backed": 3,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "COLAB-FROST4-V032-FP32-RECALIB-1",
+            "kind": "ticked",
+            "sha": "5ec5d98bd4bf007eeb05de9ab629cefd57c3742d",
+            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 decision, budget **`1\u20133 G4-h`** est.\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-02",
             "dest": null,
@@ -783,15 +792,6 @@
             "kind": "ticked",
             "sha": "048172f782f3b42c966a19fca246e264fe384233",
             "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`1\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2027-01-01",
-            "dest": null,
-            "id": "COLAB-STOPHARM-PREDICTOR-QWEN-1",
-            "kind": "ticked",
-            "sha": "7f1099f890cbb6c3d09ba19c38a3be42b321a92a",
-            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`4\u2026",
             "window_48h": true
           }
         ],
@@ -1336,12 +1336,12 @@
     "engineering-hygiene-backlog.md": {
       "archived_closed": 317,
       "blocked": 0,
-      "closed": 401,
-      "closed_in_file": 84,
-      "guarded": 1,
+      "closed": 402,
+      "closed_in_file": 85,
+      "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 6,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1351,16 +1351,16 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 5,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 5,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1406,15 +1406,6 @@
             "kind": "removed_declined",
             "sha": "edc06238523948fea38dc0834c52e94568457fe5",
             "text": "[non-inference] Governance & intake-tooling hardening in `epyc-root`: (a) create a Git-backed ve\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "INTAKE-INDEX-SHARD-1",
-            "kind": "ticked",
-            "sha": "d453a5f607df37928d5b4e18fa5a8cc63cb40c0b",
-            "text": "[non-inference] Shard `research/intake_index.yaml` (now `55.32 MB`, crossing GitHub `GH001` 50 M\u2026",
             "window_48h": false
           }
         ],
@@ -1494,9 +1485,6 @@
         "blocker": "open-tasks",
         "candidate": false,
         "evidence": null
-      },
-      "refused": {
-        "126": "dep"
       },
       "row_id": "RTG-22",
       "state": "active",
@@ -2460,7 +2448,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 21,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -2470,15 +2458,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 17,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 17,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 10,
+        "intake_7d": 9,
         "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -3567,9 +3555,9 @@
     },
     "speech-and-multimodal.md": {
       "archived_closed": 121,
-      "blocked": 2,
-      "closed": 195,
-      "closed_in_file": 74,
+      "blocked": 0,
+      "closed": 197,
+      "closed_in_file": 76,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -3592,7 +3580,7 @@
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 10,
-        "open_followup_backed": 4,
+        "open_followup_backed": 2,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -3748,10 +3736,6 @@
         "candidate": false,
         "evidence": null
       },
-      "refused": {
-        "194": "dep",
-        "38": "dep"
-      },
       "row_id": "INF-79",
       "state": "active",
       "total": 205
@@ -3783,7 +3767,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 2,
+        "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -3879,7 +3863,7 @@
         ]
       },
       "last_advanced": "2026-12-29",
-      "open": 2,
+      "open": 3,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3888,7 +3872,7 @@
       },
       "row_id": "RTG-36",
       "state": "active",
-      "total": 163
+      "total": 164
     },
     "thesis-experiment-orchestrator-vs-strongest-model.md": {
       "archived_closed": 2,
