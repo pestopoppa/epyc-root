@@ -199,15 +199,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-02T13:41:58Z",
-  "head_sha": "22a0e4847b0fa0960c7de6da27159c9c6a74af17",
+  "generated_at": "2027-01-02T15:03:09Z",
+  "head_sha": "08235815c1f297993a2821dd1a824c60c7aae7e6",
   "inflow_summary": {
-    "churn_48h": 45,
+    "churn_48h": 44,
     "churn_7d": 346,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 42,
+      "ticked": 41,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -216,7 +216,7 @@
       "ticked": 313,
       "transferred_folded": 0
     },
-    "closed_48h": 42,
+    "closed_48h": 41,
     "closed_7d": 313,
     "followup_48h": 2,
     "followup_7d": 24,
@@ -2795,12 +2795,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2809,7 +2809,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
+        "closed_48h": 12,
         "closed_7d": 39,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -4560,16 +4560,16 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 432,
-      "closed_in_file": 152,
-      "dispatchable": 42,
+      "closed": 434,
+      "closed_in_file": 154,
+      "dispatchable": 40,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 6,
+        "dep_blocked": 5,
         "inference_gated": 21,
-        "operator_gated": 16
+        "operator_gated": 15
       },
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -4595,8 +4595,8 @@
         "followup_7d": 5,
         "intake_48h": 4,
         "intake_7d": 13,
-        "open_followup_backed": 33,
-        "open_intake_backed": 10,
+        "open_followup_backed": 32,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2027-01-02",
@@ -4779,7 +4779,7 @@
       },
       "last_advanced": "2027-01-02",
       "next_action": "Android CUA 3/3 closed; UFH-DET-TOOLS-8070-CUTOVER-1 closed 2026-12-30; CODEMODE-AB-V2 r2; CM-COMPACT Step 2",
-      "open": 43,
+      "open": 41,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

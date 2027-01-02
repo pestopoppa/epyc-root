@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 47
+      "open": 45
     }
   },
   "duplicates": {},
@@ -720,12 +720,12 @@
       "closed": 65,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -734,7 +734,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
+        "closed_48h": 12,
         "closed_7d": 39,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -1678,8 +1678,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 432,
-      "closed_in_file": 152,
+      "closed": 434,
+      "closed_in_file": 154,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -1702,8 +1702,8 @@
         "followup_7d": 5,
         "intake_48h": 4,
         "intake_7d": 13,
-        "open_followup_backed": 33,
-        "open_intake_backed": 10,
+        "open_followup_backed": 32,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2027-01-02",
@@ -1885,7 +1885,7 @@
         ]
       },
       "last_advanced": "2027-01-02",
-      "open": 42,
+      "open": 40,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
