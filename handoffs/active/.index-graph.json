@@ -199,25 +199,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-02T13:37:52Z",
-  "head_sha": "4cf67b0526e8167a3e4366bcaed0e506e0969a09",
+  "generated_at": "2027-01-02T13:41:58Z",
+  "head_sha": "22a0e4847b0fa0960c7de6da27159c9c6a74af17",
   "inflow_summary": {
-    "churn_48h": 44,
-    "churn_7d": 345,
+    "churn_48h": 45,
+    "churn_7d": 346,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 41,
+      "ticked": 42,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 33,
-      "ticked": 312,
+      "ticked": 313,
       "transferred_folded": 0
     },
-    "closed_48h": 41,
-    "closed_7d": 312,
+    "closed_48h": 42,
+    "closed_7d": 313,
     "followup_48h": 2,
     "followup_7d": 24,
     "intake_48h": 49,
@@ -742,7 +742,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -761,22 +761,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 8,
+        "churn_48h": 1,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 7,
+        "closed_48h": 1,
+        "closed_7d": 8,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -784,6 +784,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "T4-V13-TRACE-DISTILLATION-1",
+            "kind": "ticked",
+            "sha": "22a0e4847b0fa0960c7de6da27159c9c6a74af17",
+            "text": "[non-inference] Distill 2-3 new real-trace archetypes for a `T4-v1.3` candidate suite from host \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-29",
             "dest": null,
@@ -846,15 +855,6 @@
             "sha": "cef562dec651a29a5920db5731734d51dcc3bb08",
             "text": "[non-inference] bulk-campaign \u2014 DS-E1, A7, XMAS, hermes, kbrag, langgraph, ODLB-W3-01/02; K-ROPE\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": "EV-GOODHART-PR-TAU-PPI-1",
-            "kind": "ticked",
-            "sha": "08fdd018913a6853483d6fc9e6b3e5c6cc191c90",
-            "text": "[non-inference] Add anti-Goodhart verifier diagnostics to EvalTower: stratified Oracle-adjudicat\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -894,7 +894,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-29",
+      "last_advanced": "2027-01-02",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 9,
       "priority": 0.2143,
