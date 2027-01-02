@@ -720,22 +720,22 @@
       "closed": 64,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 39,
+        "churn_48h": 13,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 38,
+          "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 38,
+        "closed_48h": 13,
+        "closed_7d": 39,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 12,
@@ -743,6 +743,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "COLAB-OPSD-LOOPDETECT-AND-NONSENSE-PREP-1",
+            "kind": "ticked",
+            "sha": "a1c8455f2988b56e617ab510fc8537a501709f73",
+            "text": "[non-inference] Zero-CU `colab_prep` instrumentation (`0.00 CU`; prereq unblocking `COLAB-CLIPSD\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-02",
             "dest": null,
@@ -804,15 +813,6 @@
             "kind": "ticked",
             "sha": "2d4f1232204e87faaa432da1ef03ff1f51089ea8",
             "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`3\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-31",
-            "dest": null,
-            "id": "COLAB-LEARNER1-MEMORY-WRITER-LORA-1",
-            "kind": "ticked",
-            "sha": "9f6e141b9174077e1bb550e0f1d80aa6da94245a",
-            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`4\u2026",
             "window_48h": true
           }
         ],
