@@ -989,3 +989,10 @@ stays at all; this task only makes it cheaper while it does.
       · done when: exact-binomial certification unit tests, SSE early-stop hook tests, and STITCH causal-input audit pass (`pytest` + `ruff`) in `epyc-orchestrator` (`0.00 CU`) [owner: S3]
       · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/w0_stopharm_premiselift.md`
       · tier: sonnet
+
+### Research intake 2027-01-02 (`intake-20270102-jan02`)
+
+- [ ] **ORCH-TOOL-LEAK-SALVAGE-AND-EFFORT-ROUTE-1** [non-inference] Harden `epyc-orchestrator` tool-call resilience and routine-tool effort routing (`0.00 CU`): (a) extend `LlamaServerBackend._with_tool_parse_retry` (`src/backends/llama_server.py`) with typed detection and bounded salvage/retry for leaked `<function=...>` XML in plain text, tool calls buried inside `<think>` blocks, and silent `finish_reason=stop` on tool-required turns (`intake-5327`); and (b) add an offline trace replay + default-off `non_ds41f_reasoning_effort` (`src/backends/repl_thinking_budget.py`) policy testing `medium`/`low` reasoning effort on routine tool calls vs `high` (measuring thinking-token reduction vs execution accuracy paired with StopHarm) — done when: Typed tool-leak/silent-stop retry tests and routine-tool effort-routing replay pass targeted pytest + ruff in `epyc-orchestrator` [owner: S3]
+      · done when: Typed tool-leak/silent-stop retry tests and routine-tool effort-routing replay pass targeted pytest + ruff in `epyc-orchestrator` [owner: S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20270102-jan02/stage3-plan.md` `research/deep-dives/intake-20270102-jan02/w0_xspace_main.md` `research/deep-dives/intake-20270102-jan02/w1_xspace_q4.md` `research/deep-dives/intake-20270102-jan02/w1_xspace_q3.md`
+      · tier: sonnet

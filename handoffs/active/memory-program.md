@@ -565,3 +565,10 @@ Historical notes for M-20:
       · done when: paired 3-arm accuracy, reasoning-token, and E2E latency receipt with GO/DROP verdict is filed in `epyc-inference-research` [owner: S3+S4]
       · gate: none        · inputs: `research/deep-dives/intake-20261231-dec31/stage3-plan.md`
       · tier: sonnet
+
+### Research intake 2027-01-02 (`intake-20270102-jan02`)
+
+- [ ] **MEM-RESOLVED-SNAPSHOT-AND-RII-PRESCREEN-1** [non-inference] Implement zero-CU updated-fact adherence controls (`0.00 CU`; explicitly declining RII/attention-routing for Interax mid-flight redirects in favor of deterministic snapshots per `intake-5357` Table 21 40/40): (a) add harness-side resolved-state snapshot / current-value supersession reminder to `epyc-orchestrator/src/graph/session_log.py` (`check_supersession`) & Interax detached snapshots plus CICM-style operational-history / deferred-log eval fixtures (`intake-5357`); and (b) add MIT `AryaFayyazi/RII` (`intake-5321`/`5356`) label-free user-vs-assistant surprisal-gap (`>0.5 nats/tok`) admission prescreen and dense/sparse offline CPU oracle to `INF-59` (`inf59_calkv_control_eval.py`) — done when: Resolved-state snapshot supersession tests, CICM-style overwrite fixture, and RII surprisal-gap prescreen unit tests pass targeted pytest + ruff [owner: S3]
+      · done when: Resolved-state snapshot supersession tests, CICM-style overwrite fixture, and RII surprisal-gap prescreen unit tests pass targeted pytest + ruff [owner: S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20270102-jan02/stage3-plan.md` `research/deep-dives/intake-20270102-jan02/w0_rii.md` `research/deep-dives/intake-20270102-jan02/w1_rii_code.md` `research/deep-dives/intake-20270102-jan02/w1_rii_2609.md`
+      · tier: sonnet

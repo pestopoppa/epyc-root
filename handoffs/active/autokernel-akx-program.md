@@ -685,3 +685,10 @@
       · done when: AutoKernel unit tests, exact-output determinism checks, and post-soak MI210 pitch-alias/GQA/skewed-verify ABBA receipts are filed in `epyc-inference-research` [owner: S1]
       · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/w0_aiter_sglang_kernels.md` `research/deep-dives/intake-20270101-jan01/w1_aiter_sglang_moe.md` `research/deep-dives/intake-20270101-jan01/w2_sglang_llamacpp_safety.md`
       · tier: opus
+
+### Research intake 2027-01-02 (`intake-20270102-jan02`)
+
+- [ ] **KRN-HIP-FACT4-PACKK-AND-ADAPTIVE-TILE-1** [inference] Extract and benchmark Apache-2.0 `vLLM #74496`/`#74827`/`#75117` and `ROCm/vllm #1513` (`intake-5292`/`5335`/`5336`/`5367`) principles inside AutoKernel (`INF-06`/`INF-80`) on MI210 `gfx90a` wave64: (a) group-aligned factored affine dequantization (`sc*(sum a_k q_k - zp*sum a_k)`) and bias-corrected FP16/BF16 nibble unpack in `RegDequant_VGPR`; (b) half-width `PACK_K` byte-interleaved K loads with aligned/offset/tail dispatch guards; and (c) adaptive routed M-row tile sizing (full/half/quarter with floor 16) keeping native `EXL3` trellis parity distinct from affine nibble dispatch — done when: MI210 AutoKernel microbench, cancellation/parity fixtures, and `Q4`/asymmetric-vs-`EXL3` attribution receipt are filed in `epyc-inference-research` [owner: S1]
+      · done when: MI210 AutoKernel microbench, cancellation/parity fixtures, and `Q4`/asymmetric-vs-`EXL3` attribution receipt are filed in `epyc-inference-research` [owner: S1]
+      · gate: none        · inputs: `research/deep-dives/intake-20270102-jan02/stage3-plan.md` `research/deep-dives/intake-20270102-jan02/w0_mmq_vllm_moe.md` `research/deep-dives/intake-20270102-jan02/w1_sglang_vllm_prs.md` `research/deep-dives/intake-20270102-jan02/w2_kernels_prs.md`
+      · tier: opus

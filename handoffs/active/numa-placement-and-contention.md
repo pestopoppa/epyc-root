@@ -174,3 +174,10 @@ Historical notes for POST1129-NUMA-TOPOLOGY:
 
 ### Research intake 2026-12-24 (`intake-20261224-dec24`) — M6 Future Multi-XCD / Multi-GPU Monitor
 - **M6 (`intake-4506`, `4523`, `4553`, `4527`):** Retain MI300X CPX/xGMI multi-XCD placement, sDMA broadcast/swap collectives, and Tandem `/dev/shm` write-back CPU KV pool hints for future multi-GPU/TP hardware while `NUMA-MI210-SDMA-LATTE-AND-CHIPLETS-1` characterizes 2× MI210 PCIe Gen4.
+
+### Research intake 2027-01-02 (`intake-20270102-jan02`)
+
+- [ ] **CPU-MOECACHE-AFFINITY-AND-AVGROWS-MMID-1** [inference] Backport MIT `llama.cpp #36505`/`#36506` (`intake-5294`/`5332`, forwarding `--cpu-mask`/`--cpu-strict` to MoE-cache CPU-share pool, initializing draft/MTP threadpools from draft cpuparams, and routing all-generation MTP ubatches to decode pool) and `#36556` (`intake-5295`, average-rows-per-expert tiled CPU `MUL_MAT_ID` selection for cross-slot determinism) onto experimental `v15.2`, paired with an NPS4 Zen 5 CPU cold-expert thread-cap sweep below total core count (`intake-5326`) — done when: Affinity readback verification, 24-pair cross-slot determinism check (`0/24` diffs) + short-prompt cost table, and NPS4 cold-expert thread-cap sweep receipt are filed in `epyc-inference-research` [owner: S2+S1]
+      · done when: Affinity readback verification, 24-pair cross-slot determinism check (`0/24` diffs) + short-prompt cost table, and NPS4 cold-expert thread-cap sweep receipt are filed in `epyc-inference-research` [owner: S2+S1]
+      · gate: none        · inputs: `research/deep-dives/intake-20270102-jan02/stage3-plan.md` `research/deep-dives/intake-20270102-jan02/w0_cpu_mxfp6_affinity.md` `research/deep-dives/intake-20270102-jan02/w0_tundra_paged_kv.md` `research/deep-dives/intake-20270102-jan02/w1_cpu_sglang_prs.md`
+      · tier: sonnet

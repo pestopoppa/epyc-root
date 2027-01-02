@@ -474,3 +474,14 @@
       · done when: patched scripts and targeted `pytest` + `ruff` regression tests pass in `epyc-root` (`0.00 CU`) [owner: S5+S3]
       · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/stage3-plan.md`
       · tier: sonnet
+
+### Research intake 2027-01-02 (`intake-20270102-jan02`)
+
+- [ ] **DOCS-SINGLE-HW-IDENTITY-BUDGET-TABLES-1** [non-inference] Implement Daniele's presentation steering (`Tundra v0.3.2` `HARDWARE.md` & `qwen4-35b-a3b.md`, `intake-5325`/`5337`/`5338`): build a receipt-driven release-notes and hardware-budget table generator anchored on our single-hardware identity (`MI210 + Zen 5 EPYC 9655 with 1.13 TB DDR5`) emitting reproducible MI210-only, EPYC+RAM-only, and MI210+EPYC split tables (`how much fits` per quant + KV dtype, `all experts resident` vs `partial residency` GPU expert counts, prefill, plain vs DFlash2 first/median tok/s, peak memory, and one-line determinism headline) directly from existing verified benchmark receipts — done when: Generator script, targeted pytest + ruff pass, and rendered `v15.0`/`v15.1` sample tables from verified receipts are committed in `epyc-root` [owner: S3]
+      · done when: Generator script, targeted pytest + ruff pass, and rendered `v15.0`/`v15.1` sample tables from verified receipts are committed in `epyc-root` [owner: S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20270102-jan02/stage3-plan.md` `research/deep-dives/intake-20270102-jan02/w0_tundra_v032.md` `research/deep-dives/intake-20270102-jan02/w1_tundra_v032_docs.md`
+      · tier: sonnet
+- [ ] **SEC-ORCH-CLI-CANARY-TELEMETRY-AUDIT-1** [non-inference] Port MIT `alesha-pro/telemetry-audit` (`intake-5322`/`5361`/`5362`/`5369`) paired ON/OFF synthetic `.env` canary + `mitmproxy` egress-capture & failure-inclusive accounting methodology into an `epyc-orchestrator` CLI security audit harness (complementing `ORCH-HERMES-OVERHEAD-PARITY-AND-REDACT-1` & `SPEECH-MACOS-DESKTOP-AGENT-DRYRUN-1`): verify per-sink allowlists, positive-control canary detection, and separation of content redaction (`is_redacted=1`) from structural telemetry across coding CLIs wired into `orch run` — done when: Canary fixture generator, paired ON/OFF egress-diff verifier, and structural-vs-content allowlist tests pass targeted pytest + ruff [owner: S3]
+      · done when: Canary fixture generator, paired ON/OFF egress-diff verifier, and structural-vs-content allowlist tests pass targeted pytest + ruff [owner: S3]
+      · gate: none        · inputs: `research/deep-dives/intake-20270102-jan02/stage3-plan.md` `research/deep-dives/intake-20270102-jan02/w0_llama_d2t_telemetry.md` `research/deep-dives/intake-20270102-jan02/w1_pc_telemetry.md` `research/deep-dives/intake-20270102-jan02/w2_runtime_audit.md`
+      · tier: sonnet

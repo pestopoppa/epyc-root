@@ -692,3 +692,10 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       · done when: bit-exact parity and Cool-48T ABBA workspace/latency/tok/s receipt with GO/DROP verdicts are filed in `epyc-inference-research` [owner: S2]
       · gate: none        · inputs: `research/deep-dives/intake-20270101-jan01/w0_llamacpp_topk_int64.md` `research/deep-dives/intake-20270101-jan01/w0_llamacpp_vnni_eq.md` `research/deep-dives/intake-20270101-jan01/w1_llamacpp_dfly_fattn.md` `research/deep-dives/intake-20270101-jan01/w2_llamacpp_paging_cpu.md`
       · tier: opus
+
+### Research intake 2027-01-02 (`intake-20270102-jan02`)
+
+- [ ] **KRN-HIP-HC-EXPERT-PRECOPY-GATE-1** [inference] Port Apache-2.0 `SGLang #59402` + `#64085` (`intake-5297`/`5334`) hyper-connection-aware next-layer expert precopy into experimental `v15.2` MI210 hybrid `-ncmoe` serving (`Qwen4-35B-A3B` / `DS41F`): apply layer `l+1` FFN hyper-connection mix to layer `l` residual streams on a side stream, gated strictly on expert residency `<=25%` and single-row decode (`rows <= 1`, skipping speculative multi-row verify) with explicit consume-and-clear per-step stream handoff guard — done when: Hybrid MI210 precopy hit-rate delta, residency cutoff sweep (`<=25%` vs `>25%`), and BS=1/spec-verify ABBA receipt are filed in `epyc-inference-research` [owner: S1]
+      · done when: Hybrid MI210 precopy hit-rate delta, residency cutoff sweep (`<=25%` vs `>25%`), and BS=1/spec-verify ABBA receipt are filed in `epyc-inference-research` [owner: S1]
+      · gate: none        · inputs: `research/deep-dives/intake-20270102-jan02/stage3-plan.md` `research/deep-dives/intake-20270102-jan02/w0_sglang_amd_qwen.md` `research/deep-dives/intake-20270102-jan02/w1_sglang_vllm_prs.md`
+      · tier: sonnet

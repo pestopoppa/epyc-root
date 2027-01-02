@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-21",
-      "open": 47
+      "open": 65
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,13 +28,13 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-25",
-      "open": 100
+      "open": 106
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 47
+      "open": 49
     }
   },
   "duplicates": {},
@@ -159,7 +159,7 @@
         "intake_48h": 2,
         "intake_7d": 9,
         "open_followup_backed": 2,
-        "open_intake_backed": 2,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -299,7 +299,7 @@
         ]
       },
       "last_advanced": "2027-01-01",
-      "open": 4,
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -308,7 +308,7 @@
       },
       "row_id": "INF-82",
       "state": "active",
-      "total": 243
+      "total": 244
     },
     "autokernel-loop.md": {
       "archived_closed": 1269,
@@ -741,8 +741,8 @@
         "followup_7d": 1,
         "intake_48h": 5,
         "intake_7d": 36,
-        "open_followup_backed": 2,
-        "open_intake_backed": 0,
+        "open_followup_backed": 3,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2027-01-02",
@@ -885,7 +885,7 @@
         ]
       },
       "last_advanced": "2027-01-02",
-      "open": 2,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -894,7 +894,7 @@
       },
       "row_id": "INF-89",
       "state": "active",
-      "total": 65
+      "total": 72
     },
     "context-and-token-economy.md": {
       "archived_closed": 213,
@@ -1112,7 +1112,7 @@
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 0,
-        "open_intake_backed": 3,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -1234,7 +1234,7 @@
         ]
       },
       "last_advanced": "2027-01-01",
-      "open": 3,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1243,7 +1243,7 @@
       },
       "row_id": "INF-70",
       "state": "active",
-      "total": 235
+      "total": 236
     },
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
@@ -1382,7 +1382,7 @@
         "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 7,
-        "open_intake_backed": 0,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -1478,7 +1478,7 @@
         ]
       },
       "last_advanced": "2027-01-01",
-      "open": 6,
+      "open": 8,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1490,7 +1490,7 @@
       },
       "row_id": "RTG-22",
       "state": "active",
-      "total": 406
+      "total": 408
     },
     "eval-tower-program.md": {
       "archived_closed": 240,
@@ -1672,7 +1672,7 @@
         "intake_48h": 2,
         "intake_7d": 11,
         "open_followup_backed": 33,
-        "open_intake_backed": 10,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -1855,7 +1855,7 @@
         ]
       },
       "last_advanced": "2027-01-01",
-      "open": 42,
+      "open": 44,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1867,7 +1867,7 @@
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 473
+      "total": 475
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
@@ -1897,7 +1897,7 @@
         "intake_48h": 3,
         "intake_7d": 16,
         "open_followup_backed": 2,
-        "open_intake_backed": 2,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -2035,7 +2035,7 @@
         ]
       },
       "last_advanced": "2027-01-01",
-      "open": 4,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2044,7 +2044,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 427
+      "total": 429
     },
     "knowledge-pipelines.md": {
       "archived_closed": 149,
@@ -2142,7 +2142,7 @@
         "intake_48h": 2,
         "intake_7d": 14,
         "open_followup_backed": 2,
-        "open_intake_backed": 7,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -2280,7 +2280,7 @@
         ]
       },
       "last_advanced": "2027-01-01",
-      "open": 9,
+      "open": 11,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2289,7 +2289,7 @@
       },
       "row_id": "RTG-58",
       "state": "active",
-      "total": 604
+      "total": 606
     },
     "long-context-program.md": {
       "archived_closed": 138,
@@ -2457,12 +2457,12 @@
       "closed_in_file": 57,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2471,14 +2471,14 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 9,
         "open_followup_backed": 7,
-        "open_intake_backed": 2,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-31",
@@ -2487,7 +2487,7 @@
             "kind": "ticked",
             "sha": "526ae36275882fb5d6950cfe1727f558bfee564c",
             "text": "[inference] Run Daniele's still-untested **Weave-8B pre-reasoning context-graph pass** (`Item 11\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-30",
@@ -2615,7 +2615,7 @@
       },
       "last_advanced": "2026-12-31",
       "needs_owner": 9,
-      "open": 8,
+      "open": 9,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2627,7 +2627,7 @@
       },
       "row_id": "EVL-10",
       "state": "active",
-      "total": 205
+      "total": 206
     },
     "model-evaluation-queue.md": {
       "archived_closed": 134,
@@ -2811,7 +2811,7 @@
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 2,
-        "open_intake_backed": 0,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-28",
@@ -2827,7 +2827,7 @@
         "recent_intakes": []
       },
       "last_advanced": "2026-12-28",
-      "open": 2,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2836,7 +2836,7 @@
       },
       "row_id": "INF-45",
       "state": "active",
-      "total": 260
+      "total": 261
     },
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
@@ -2866,7 +2866,7 @@
         "intake_48h": 2,
         "intake_7d": 8,
         "open_followup_backed": 1,
-        "open_intake_backed": 2,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -3006,7 +3006,7 @@
         ]
       },
       "last_advanced": "2027-01-01",
-      "open": 3,
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3015,7 +3015,7 @@
       },
       "row_id": "INF-80",
       "state": "active",
-      "total": 163
+      "total": 165
     },
     "reviewer-control-plane.md": {
       "archived_closed": 102,
@@ -3176,7 +3176,7 @@
         "intake_48h": 1,
         "intake_7d": 18,
         "open_followup_backed": 17,
-        "open_intake_backed": 8,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -3357,7 +3357,7 @@
         ]
       },
       "last_advanced": "2027-01-01",
-      "open": 25,
+      "open": 26,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3366,7 +3366,7 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 298
+      "total": 299
     },
     "speculative-decoding.md": {
       "archived_closed": 336,
@@ -3396,7 +3396,7 @@
         "intake_48h": 1,
         "intake_7d": 12,
         "open_followup_backed": 1,
-        "open_intake_backed": 4,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -3547,7 +3547,7 @@
         ]
       },
       "last_advanced": "2027-01-01",
-      "open": 5,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3556,7 +3556,7 @@
       },
       "row_id": "INF-50",
       "state": "active",
-      "total": 438
+      "total": 440
     },
     "speech-and-multimodal.md": {
       "archived_closed": 121,
@@ -3586,7 +3586,7 @@
         "intake_48h": 2,
         "intake_7d": 8,
         "open_followup_backed": 4,
-        "open_intake_backed": 5,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -3735,7 +3735,7 @@
         ]
       },
       "last_advanced": "2027-01-01",
-      "open": 7,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3748,7 +3748,7 @@
       },
       "row_id": "INF-79",
       "state": "active",
-      "total": 203
+      "total": 205
     },
     "stack-lifecycle-program.md": {
       "archived_closed": 121,
