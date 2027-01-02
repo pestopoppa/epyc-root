@@ -363,7 +363,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 18,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -373,11 +373,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 17,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 17,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -721,12 +721,12 @@
       "closed": 62,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
+        "churn_48h": 12,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -735,15 +735,24 @@
           "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
+        "closed_48h": 12,
         "closed_7d": 37,
-        "followup_48h": 1,
+        "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 12,
         "intake_7d": 36,
         "open_followup_backed": 3,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2027-01-02",
+            "dest": null,
+            "id": "COLAB-FROST-CALIBRATE-QWEN4-PILOT-1",
+            "kind": "ticked",
+            "sha": "d5e5a0938993aa9d19f08d0064074200f78ce02f",
+            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`2\u2026",
+            "window_48h": true
+          },
           {
             "date": "2027-01-01",
             "dest": null,
@@ -806,15 +815,6 @@
             "sha": "5e797ff9fe600176055d2caef752e508ad891724",
             "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`3\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-31",
-            "dest": null,
-            "id": "COLAB-BIFOCAL-ANCHOR-RESIDUAL-DF2-1",
-            "kind": "ticked",
-            "sha": "fe0fe9e94add354d11d02ed6e1f8550ddf262c19",
-            "text": "[inference] Colab S4 (`INF-89`, operator-approved per Dec-8 & `RULING-20261230-001`, budget **`3\u2026",
-            "window_48h": true
           }
         ],
         "recent_followups": [
@@ -825,7 +825,7 @@
             "title": "[inference] Apply the `k=64`-validated `SDPO` (`lam=1`, `EIR@7fbfde47b`) Colab post-training rec\u2026",
             "ts": "2026-12-31T01:06:21+00:00",
             "via": "handoffs(s4): close 7/7 Dec-30 Colab sprint (RLVR SDPO G",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -884,7 +884,7 @@
           }
         ]
       },
-      "last_advanced": "2027-01-01",
+      "last_advanced": "2027-01-02",
       "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -904,7 +904,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -914,11 +914,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1092,7 +1092,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1102,11 +1102,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1166,15 +1166,6 @@
             "kind": "ticked",
             "sha": "69c57d08cfa5260eb4545f904841ff0ef2e7af93",
             "text": "[non-inference] On an isolated standalone source-complete GGML CPU kernel harness (zero hipcc/pr\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "48afb309173dcf17598df48757f564eba82b2220",
-            "text": "PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor [inference] (this is what remains of \u2026",
             "window_48h": false
           }
         ],
@@ -1661,7 +1652,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 34,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1671,11 +1662,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 31,
+          "ticked": 29,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 31,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 5,
         "intake_48h": 4,
@@ -2131,7 +2122,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 22,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -2141,11 +2132,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 19,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2467,7 +2458,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 22,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2476,7 +2467,7 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 4,
+          "removed_declined": 3,
           "ticked": 18,
           "transferred_folded": 0
         },
@@ -2646,7 +2637,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2656,11 +2647,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -2729,15 +2720,6 @@
             "kind": "ticked",
             "sha": "5d404fba0d02c715ae9a5e52bbd4eb9eec474b18",
             "text": "[inference] Revive looped-transformer evaluation harness on MI210/CPU: evaluate training-free co\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-26",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "5931ab026f1cbe6af37ba292fde45d6e640a005a",
-            "text": "[inference] Gate 2 MemoryAgentBench accuracy reproduction - GPU-only (CPU-infeasible)",
             "window_48h": false
           }
         ],
@@ -3776,7 +3758,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3786,11 +3768,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 10,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
