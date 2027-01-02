@@ -194,8 +194,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2027-01-01T23:27:41Z",
-  "head_sha": "0793d1ae75f87ed912f0cb3d43c6ce4b88801268",
+  "generated_at": "2027-01-02T00:18:38Z",
+  "head_sha": "4da8d3a136f7ca1418e33a0bd925a981bc857f98",
   "inflow_summary": {
     "churn_48h": 48,
     "churn_7d": 346,
@@ -223,7 +223,7 @@
   "nodes": [
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 134,
       "blocked": 0,
       "blocked_by": [],
@@ -408,7 +408,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -548,7 +548,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -745,7 +745,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -919,7 +919,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 7,
+      "age_days": 8,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -980,7 +980,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -1057,7 +1057,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1271,7 +1271,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1454,7 +1454,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1655,7 +1655,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -1849,7 +1849,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -1982,7 +1982,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -2192,7 +2192,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -2393,7 +2393,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2596,7 +2596,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 11,
+      "age_days": 12,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [],
@@ -2657,7 +2657,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 5,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -2773,21 +2773,21 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
         "INF-59"
       ],
-      "closed": 61,
-      "dispatchable": 4,
+      "closed": 62,
+      "dispatchable": 3,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 3
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -2814,7 +2814,7 @@
         "intake_48h": 12,
         "intake_7d": 36,
         "open_followup_backed": 3,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2027-01-01",
@@ -2958,7 +2958,7 @@
       },
       "last_advanced": "2027-01-01",
       "next_action": "All unblocked Dec-29 Colab tasks closed (43/45); 2 open items held (PHOTON-KV 27B, DS41F-1214 DFlash2) pending operator un-hold",
-      "open": 4,
+      "open": 3,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -2978,7 +2978,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [],
@@ -3067,7 +3067,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3221,7 +3221,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -3421,7 +3421,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -3585,7 +3585,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -3827,7 +3827,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3915,7 +3915,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -4072,7 +4072,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 7,
+      "age_days": 8,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -4141,7 +4141,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -4319,7 +4319,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -4518,7 +4518,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -4762,7 +4762,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 31,
+      "age_days": 32,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
